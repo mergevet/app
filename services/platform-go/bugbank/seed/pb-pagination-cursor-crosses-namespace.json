@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pagination-cursor-crosses-namespace",
+  "bank": "production",
+  "language": "Go",
+  "class": "pagination-cursor-crosses-namespace",
+  "category": "data-integrity",
+  "trigger": "Cursor holds only a row ID; namespace is re-resolved each page",
+  "guard_missing": "No check that cursor snapshot matches the newly resolved namespace",
+  "root_cause": "Cursor stores only a snapshot ID; per-page namespace re-resolution crosses namespaces silently.",
+  "example": "Deleting an override between pages makes page two continue another file's history",
+  "fix_example": "Validate cursor snapshot belongs to the resolved namespace in the same snapshot; else return stale-cursor.",
+  "trap": "Cursor IDs reused across namespaces at explicit client request are valid",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Laisky/laisky-blog-graphql",
+    "pr_number": 107,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Laisky (MIT); verbatim comment not stored. Source: https://github.com/Laisky/laisky-blog-graphql/pull/107#discussion_r4729591627 at internal/mcp/files/history_page.go:76.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pending-snapshot-commit-drops-interleaved-mutation",
+  "bank": "production",
+  "language": "Rust",
+  "class": "pending-snapshot-commit-drops-interleaved-mutation",
+  "category": "data-integrity",
+  "trigger": "Mutation applied to published state while a pending snapshot will overwrite it",
+  "guard_missing": "Removal ignores pending state and ack publishes a snapshot built earlier",
+  "root_cause": "Removal mutates only published state, and committing the stale pending snapshot resurrects the region.",
+  "example": "Region removed before ack reappears once the stale pending memory table commits",
+  "fix_example": "Apply removals to pending state when set, or reject mutations while an ack is pending.",
+  "trap": "Single state store without staged snapshots, where every mutation publishes immediately",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rust-vmm/vhost",
+    "pr_number": 381,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by stefano-garzarella (Apache-2.0); verbatim comment not stored. Source: https://github.com/rust-vmm/vhost/pull/381#discussion_r4327425050 at vhost-user-backend/src/handler.rs:720.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

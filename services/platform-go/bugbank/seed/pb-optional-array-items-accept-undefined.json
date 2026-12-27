@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-optional-array-items-accept-undefined",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "optional-array-items-accept-undefined",
+  "category": "api-contract",
+  "trigger": "Array item rule inherits optionality from the optional parent array field",
+  "guard_missing": "Force array item rule to required even when the parent array is optional",
+  "root_cause": "Array item rules inherit the parent array's optionality, admitting undefined elements JSON cannot represent.",
+  "example": "Optional array field generates z.array(z.string().optional()) that accepts undefined elements",
+  "fix_example": "Force the array item rule to required even when the parent array is optional.",
+  "trap": "When undefined array elements are deliberately permitted by the schema",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "workfloworchestrator/pydantic-forms-ui",
+    "pr_number": 322,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/workfloworchestrator/pydantic-forms-ui/pull/322#discussion_r3811895866 at frontend/packages/pydantic-forms/src/core/hooks/useGetZodSchema.tsx:41.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

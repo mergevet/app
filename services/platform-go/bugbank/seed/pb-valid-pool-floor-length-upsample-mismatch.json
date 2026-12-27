@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-valid-pool-floor-length-upsample-mismatch",
+  "bank": "production",
+  "language": "Python",
+  "class": "valid-pool-floor-length-upsample-mismatch",
+  "category": "data-integrity",
+  "trigger": "Pooling with valid padding floors a non-divisible length while upsampling assumes another factor",
+  "guard_missing": "Missing assertion that input length is divisible by pool_size before pooling",
+  "root_cause": "Valid-padding pooling floors a non-divisible length; the upsampling factor then misaligns token positions.",
+  "example": "Input length 31 with pool_size 2 pools to 15 tokens then upsamples by 3, misaligning positions",
+  "fix_example": "Assert input length divisible by pool_size at every pooling stage.",
+  "trap": "When padding is same or lengths are powers of two, pooled shapes stay consistent.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "google/trax",
+    "pr_number": 1156,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sebastianjaszczur (Apache-2.0); verbatim comment not stored. Source: https://github.com/google/trax/pull/1156#discussion_r518090679 at trax/models/research/funnel_transformer.py:51.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

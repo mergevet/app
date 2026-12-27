@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sync-decorator-wrapper-hides-async-function",
+  "bank": "production",
+  "language": "Python",
+  "class": "sync-decorator-wrapper-hides-async-function",
+  "category": "api-contract",
+  "trigger": "typing_extensions.deprecated wraps async tool in sync wrapper on Python 3.10/3.11",
+  "guard_missing": "No check that the wrapper preserves coroutine-function detection before dispatch",
+  "root_cause": "deprecated wraps async functions in sync callables on Python 3.10/3.11, losing coroutine marking.",
+  "example": "Deprecated async tool on older Python returns a coroutine object instead of running",
+  "fix_example": "Remove the deprecated decorator or use wrapping preserving coroutine-function detection for dispatch.",
+  "trap": "Python 3.12+ decorator preserves coroutine marking, so calls await correctly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "strands-agents/tools",
+    "pr_number": 604,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by strandly-the-agent (Apache-2.0); verbatim comment not stored. Source: https://github.com/strands-agents/tools/pull/604#discussion_r4008193543 at src/strands_tools/exa.py:221. Merged near-duplicate pattern: Generalized pattern from public PR review comment by strandly-the-agent (Apache-2.0); verbatim comment not stored. Source: https://github.com/strands-agents/tools/pull/604#discussion_r4008193500 at src/strands_tools/tavily.py:271.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

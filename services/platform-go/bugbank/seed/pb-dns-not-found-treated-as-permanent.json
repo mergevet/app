@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dns-not-found-treated-as-permanent",
+  "bank": "production",
+  "language": "Go",
+  "class": "dns-not-found-treated-as-permanent",
+  "category": "error-handling",
+  "trigger": "DNS NXDOMAIN treated as permanent configuration error, halting startup retries",
+  "guard_missing": "No retry for transient NXDOMAIN during slow service discovery",
+  "root_cause": "NXDOMAIN classified as permanent configuration error ends the bounded startup retry early.",
+  "example": "Orchestrator returns brief NXDOMAIN while database registers; service exits",
+  "fix_example": "Retry transient DNS failures, including NXDOMAIN, within the startup budget; fail fast on auth/DSN errors.",
+  "trap": "Invalid credentials or malformed DSN should still fail immediately without retry",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Laisky/laisky-blog-graphql",
+    "pr_number": 114,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Laisky (MIT); verbatim comment not stored. Source: https://github.com/Laisky/laisky-blog-graphql/pull/114#discussion_r4893866114 at library/db/postgres/postgres.go:118.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

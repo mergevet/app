@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-misspelled-logger-name-misses-configuration",
+  "bank": "production",
+  "language": "Python",
+  "class": "misspelled-logger-name-misses-configuration",
+  "category": "error-handling",
+  "trigger": "logger created with a typo inside its dotted package name",
+  "guard_missing": "no check that the logger name matches the module path",
+  "root_cause": "Dotted logger name contains a stray space, so it escapes the package logging hierarchy",
+  "example": "getLogger('app. utls.worker') escapes the app hierarchy and misses configured handlers and levels",
+  "fix_example": "Call getLogger with the module's exact dotted path, matching __name__",
+  "trap": "not a bug when the name is a deliberately independent logging channel",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "RaoFoundation/bittensor",
+    "pr_number": 3227,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/RaoFoundation/bittensor/pull/3227#discussion_r2659907390 at bittensor/utils/retry.py:30.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

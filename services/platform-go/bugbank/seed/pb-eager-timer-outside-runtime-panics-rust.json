@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-eager-timer-outside-runtime-panics-rust",
+  "bank": "production",
+  "language": "Rust",
+  "class": "eager-timer-outside-runtime-panics",
+  "category": "concurrency",
+  "trigger": "constructing a Tokio timer eagerly outside the runtime, such as in block_on arguments",
+  "guard_missing": "lazy async block construction and runtime with time driver enabled",
+  "root_cause": "sleep() constructs its timer eagerly at the call site, before block_on enters the runtime, so no timer is set.",
+  "example": "rt.block_on(sleep(d)) panics when timer is created before runtime entry",
+  "fix_example": "Wrap timer construction in an async block: block_on(async { sleep(d).await }) with time driver enabled.",
+  "trap": "when timer is constructed inside a tokio runtime task",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "prisma.github.io",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (prisma.github.io); verbatim page text not stored. Source: https://prisma.github.io/prisma-engines/doc/tokio/time/fn.sleep.html. Merged near-duplicate pattern: Generalized pattern from public documentation case study (tidelabs.github.io); verbatim page text not stored. Source: https://tidelabs.github.io/tidechain/tokio/time/fn.sleep.html. Merged near-duplicate pattern: Generalized pattern from public documentation case study (girderstream.gitlab.io); verbatim page text not stored. Source: https://girderstream.gitlab.io/girderstream/doc/src/tokio/time/sleep.rs.html. Merged near-duplicate pattern: Generalized pattern from public documentation case study (rage.github.io); verbatim page text not stored. Source: https://rage.github.io/tmc-langs-rust/src/tokio/time/sleep.rs.html. Merged near-duplicate pattern: Generalized pattern from public documentation case study (doc.servo.org); verbatim page text not stored. Source: https://doc.servo.org/tokio/time/fn.sleep.html. Merged near-duplicate pattern: Generalized pattern from public documentation case study (docs.rs); verbatim page text not stored. Source: https://docs.rs/tokio/1.28.0/src/tokio/time/sleep.rs.html.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "rust"
+    ]
+  }
+}

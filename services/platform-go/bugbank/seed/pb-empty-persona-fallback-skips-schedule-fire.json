@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-persona-fallback-skips-schedule-fire",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "empty-persona-fallback-skips-schedule-fire",
+  "category": "api-contract",
+  "trigger": "Schedule creation relies on agent primaryPersonaId which the schema defaults to empty",
+  "guard_missing": "Validate the inherited persona exists when creating an agent-owned schedule",
+  "root_cause": "Creation accepts an agent-owned schedule whose inherited primary persona may be an empty default.",
+  "example": "The schedule is stored enabled but silently never fires",
+  "fix_example": "Reject creation unless persona_id is provided or the agent's primary persona is non-empty.",
+  "trap": "Agents always carry a non-empty primaryPersonaId",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nick-pape/grackle",
+    "pr_number": 1590,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/nick-pape/grackle/pull/1590#discussion_r3396815871 at packages/plugin-scheduling/src/schedule-handlers.ts:69.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

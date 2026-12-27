@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-wrong-step-identifier-reused",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "wrong-step-identifier-reused",
+  "category": "api-contract",
+  "trigger": "a later operation copies an identifier produced by an earlier, different operation",
+  "guard_missing": "carrying the correct per-step identifier through the flow",
+  "root_cause": "Prepare step overrides the reply adapter identifier with the send leg's adapter identifier",
+  "example": "replying to a bridge message uses the send leg's adapter id instead of the return leg's",
+  "fix_example": "Carry each operation's own adapter identifier through the flow instead of reusing the send leg's",
+  "trap": "Both legs are guaranteed to share the same adapter identifier",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Folks-Finance/xchain-js-sdk",
+    "pr_number": 167,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gidonkatten (MIT); verbatim comment not stored. Source: https://github.com/Folks-Finance/xchain-js-sdk/pull/167#discussion_r1770317286 at src/xchain/modules/folks-gmp.ts:148.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

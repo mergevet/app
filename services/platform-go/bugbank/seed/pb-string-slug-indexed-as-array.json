@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-string-slug-indexed-as-array",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "string-slug-indexed-as-array",
+  "category": "api-contract",
+  "trigger": "Catch-all route parameter sometimes a string indexed as an array",
+  "guard_missing": "No array type check before taking element zero",
+  "root_cause": "Element-zero indexing on the catch-all parameter takes one character when it is a string.",
+  "example": "Slug foo bar becomes foo because string indexing returns the first character",
+  "fix_example": "Remove the index; use slug directly when it is an array or undefined.",
+  "trap": "When the parameter is guaranteed to be an array",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sanity-io/structured-content-2022",
+    "pr_number": 168,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by oyvind-stenhaug (unknown); verbatim comment not stored. Source: https://github.com/sanity-io/structured-content-2022/pull/168#discussion_r865112106 at web/pages/[[...slug]].tsx:258.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-capability-probe-uses-lowest-node-version",
+  "bank": "production",
+  "language": "Go",
+  "class": "capability-probe-uses-lowest-node-version",
+  "category": "api-contract",
+  "trigger": "cluster read-compatibility capability derived from the minimum node version",
+  "guard_missing": "query the highest active node version when one capable node suffices",
+  "root_cause": "Capability check uses the minimum cluster node version though one capable node suffices",
+  "example": "mixed-version cluster marks backup files with the old version, restore fails mid-run",
+  "fix_example": "Compute the maximum active node version for this probe, keeping the minimum elsewhere",
+  "trap": "when the feature genuinely requires every node, such as writes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aerospike/backup-go",
+    "pr_number": 629,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by korotkov-aerospike (Apache-2.0); verbatim comment not stored. Source: https://github.com/aerospike/backup-go/pull/629#discussion_r5028869056 at pkg/asinfo/client_cluster.go:131.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

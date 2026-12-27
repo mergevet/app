@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-self-referential-inclusion-check-always-passes",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "self-referential-inclusion-check-always-passes",
+  "category": "api-contract",
+  "trigger": "membership check tests the request value against a set derived from it",
+  "guard_missing": "validate the response circuit identifier against the derived allowed set",
+  "root_cause": "Validator checks the requested circuit against a set derived from itself, never the response circuit.",
+  "example": "validator checks the requested circuit against its own subversion list, accepting any response circuit id unchecked",
+  "fix_example": "Check that the allowed subversion set includes the response circuit identifier instead of the request's.",
+  "trap": "When the compared value intentionally belongs to its own derived set.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "iden3/js-iden3-auth",
+    "pr_number": 116,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/iden3/js-iden3-auth/pull/116#discussion_r2713048313 at src/auth/auth.ts:381.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

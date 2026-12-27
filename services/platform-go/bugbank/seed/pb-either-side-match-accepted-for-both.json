@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-either-side-match-accepted-for-both",
+  "bank": "production",
+  "language": "Rust",
+  "class": "either-side-match-accepted-for-both",
+  "category": "data-integrity",
+  "trigger": "Constraint requiring both endpoints to match is written as either-endpoint disjunction",
+  "guard_missing": "Missing conjunction of per-endpoint equality checks",
+  "root_cause": "Either-side disjunction satisfies a constraint requiring both source and target config equality.",
+  "example": "Spread scaling treats a link as matching when only source or only target config matches, spreading across mismatched links",
+  "fix_example": "Conjoin source and target config equality checks so both endpoints must match.",
+  "trap": "When either-side matching is the intended semantic for the constraint",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wasmCloud/wadm",
+    "pr_number": 431,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by brooksmtownsend (Apache-2.0); verbatim comment not stored. Source: https://github.com/wasmCloud/wadm/pull/431#discussion_r1777194976 at crates/wadm/src/scaler/spreadscaler/link.rs:157.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

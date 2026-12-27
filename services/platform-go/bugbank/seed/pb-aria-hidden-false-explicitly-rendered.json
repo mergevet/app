@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-aria-hidden-false-explicitly-rendered",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "aria-hidden-false-explicitly-rendered",
+  "category": "ui-state",
+  "trigger": "Boolean prop renders aria-hidden false attribute that browsers handle inconsistently",
+  "guard_missing": "Omit the attribute entirely via undefined when hiding does not apply",
+  "root_cause": "Boolean prop renders aria-hidden=false attribute explicitly, which assistive tech handles inconsistently",
+  "example": "Speaker present renders aria-hidden false, screen readers still hide the column",
+  "fix_example": "Render aria-hidden as undefined instead of false so the attribute is omitted when not hiding",
+  "trap": "Cases where explicit false is intentional and browser support is verified",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sanity-io/structured-content-2022",
+    "pr_number": 168,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by oyvind-stenhaug (unknown); verbatim comment not stored. Source: https://github.com/sanity-io/structured-content-2022/pull/168#discussion_r865816829 at web/components/SessionSpeakers/SessionSpeakers.tsx:65.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}
