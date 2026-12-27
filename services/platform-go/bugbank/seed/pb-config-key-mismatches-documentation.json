@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-config-key-mismatches-documentation",
+  "bank": "production",
+  "language": "Python",
+  "class": "config-key-mismatches-documentation",
+  "category": "api-contract",
+  "trigger": "Loader reads a credential key whose name differs from the documented field name",
+  "guard_missing": "Derive configuration key names from one shared constant matching documentation",
+  "root_cause": "Loader reads the credential key name the documentation does not define, so users' documented settings never apply.",
+  "example": "User sets the documented access key entry and the value is silently ignored",
+  "fix_example": "Define the credential key name as one shared constant matching documentation; reject unknown keys loudly.",
+  "trap": "When undocumented legacy keys are intentionally retained for compatibility",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "skyplane-project/skyplane",
+    "pr_number": 926,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sarahwooders (Apache-2.0); verbatim comment not stored. Source: https://github.com/skyplane-project/skyplane/pull/926#discussion_r1430888552 at skyplane/cli/cli_init.py:499.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-partial-ingest-failures-hidden-from-client",
+  "bank": "production",
+  "language": "Go",
+  "class": "partial-ingest-failures-hidden-from-client",
+  "category": "error-handling",
+  "trigger": "Batch ingest handler drops failed items yet responds 200 full success",
+  "guard_missing": "No partialSuccess body reporting rejected record counts to the client",
+  "root_cause": "Batch handler responds full success while silently dropping records that failed conversion.",
+  "example": "OTLP exporter silently loses records that failed conversion while the client sees success",
+  "fix_example": "Return a partialSuccess body reporting rejected record counts and an error message.",
+  "trap": "Best-effort pipelines that document loss and log failures server-side by design",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "redhat-et/pricetag-metering",
+    "pr_number": 208,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ishitasequeira (unknown); verbatim comment not stored. Source: https://github.com/redhat-et/pricetag-metering/pull/208#discussion_r4978174454 at internal/handler/logs.go:43.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

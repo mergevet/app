@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-aggregate-renders-only-primary-message",
+  "bank": "production",
+  "language": "Go",
+  "class": "aggregate-renders-only-primary-message",
+  "category": "error-handling",
+  "trigger": "multiple failures aggregated, renderer extracts primary error message only",
+  "guard_missing": "secondary failure details dropped from rendered text and JSON output",
+  "root_cause": "Renderer extracts only the primary error's message, discarding secondary failure details.",
+  "example": "install fails storing policy, ignore-block write also fails, recovery instructions invisible to user",
+  "fix_example": "Join all causes into one copied cli.Error preserving the primary code and exit status.",
+  "trap": "When only one failure is possible or causes are already joined.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jbaruch/agentic-context-registry",
+    "pr_number": 385,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/jbaruch/agentic-context-registry/pull/385#discussion_r4897734933 at internal/lockpolicy/application.go:76.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

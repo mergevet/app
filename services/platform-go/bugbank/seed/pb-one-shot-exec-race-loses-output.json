@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-one-shot-exec-race-loses-output",
+  "bank": "production",
+  "language": "Go",
+  "class": "one-shot-exec-race-loses-output",
+  "category": "concurrency",
+  "trigger": "poll-then-attach design used for a fast one-shot command",
+  "guard_missing": "no log replay or exit status after the pod reaches Succeeded",
+  "root_cause": "Fast command finishes between polls; pod deleted before logs read, attach carries no exit status.",
+  "example": "fast command finishes within the poll interval, pod is deleted before logs are read, attach reports exit zero",
+  "fix_example": "On Succeeded, replay container logs and surface exit status instead of failing attach.",
+  "trap": "when only long-running attached commands are supported, not one-shot commands",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "deckhouse/deckhouse-cli",
+    "pr_number": 454,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Glitchy-Sheep (Apache-2.0); verbatim comment not stored. Source: https://github.com/deckhouse/deckhouse-cli/pull/454#discussion_r3870936063 at internal/network/istio/debug.go:405.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

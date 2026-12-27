@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-interpolated-name-looked-up-literally",
+  "bank": "production",
+  "language": "Go",
+  "class": "interpolated-name-looked-up-literally",
+  "category": "api-contract",
+  "trigger": "Validation checks raw reference strings before variable interpolation runs",
+  "guard_missing": "Interpolate the expression or defer lookup to the compositor",
+  "root_cause": "Validator checks raw reference strings against top-level keys before variable interpolation",
+  "example": "A default-value variable reference is reported undefined though it resolves at deploy",
+  "fix_example": "Interpolate references with the compose environment before lookup, or skip interpolated names",
+  "trap": "When inputs are plain names and interpolation is not supported",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dargstack/dargstack",
+    "pr_number": 159,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/dargstack/dargstack/pull/159#discussion_r4397603464 at internal/resource/validate.go:218.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

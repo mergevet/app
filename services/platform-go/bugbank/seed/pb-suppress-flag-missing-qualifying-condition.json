@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-suppress-flag-missing-qualifying-condition",
+  "bank": "production",
+  "language": "Python",
+  "class": "suppress-flag-missing-qualifying-condition",
+  "category": "error-handling",
+  "trigger": "Suppress-on flag is checked alone although it should apply only to a subset",
+  "guard_missing": "No condition binding the flag to the cases it was meant to suppress",
+  "root_cause": "Suppress flag is checked without the auto-approved condition it was meant to qualify",
+  "example": "Ignore-auto-admin option set; every new policy request skips its notification, not just auto-approved ones",
+  "fix_example": "Check the flag only alongside the auto-approved condition before returning early",
+  "trap": "When the flag genuinely means suppress everything and its name matches that broad behavior",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Netflix/consoleme",
+    "pr_number": 9279,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jaydhulia (Apache-2.0); verbatim comment not stored. Source: https://github.com/Netflix/consoleme/pull/9279#discussion_r753407206 at consoleme/lib/slack.py:38.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

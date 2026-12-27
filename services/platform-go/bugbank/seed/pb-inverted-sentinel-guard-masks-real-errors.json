@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-inverted-sentinel-guard-masks-real-errors",
+  "bank": "production",
+  "language": "Go",
+  "class": "inverted-sentinel-guard-masks-real-errors",
+  "category": "error-handling",
+  "trigger": "error branch fires only when the not-found sentinel is present, ignoring every other error",
+  "guard_missing": "negating the sentinel match so real errors return and not-found continues normally",
+  "root_cause": "Error branch fires only for the not-found sentinel; real errors fall through unhandled.",
+  "example": "database failure during token lookup is swallowed while a normal missing token returns a 500",
+  "fix_example": "Negate the sentinel: return server error on other errors, continue on not-found.",
+  "trap": "when the sentinel genuinely should abort and all other errors are deliberately ignored",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "galelo04/collab-ide",
+    "pr_number": 56,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/galelo04/collab-ide/pull/56#discussion_r2280861398 at cmd/api/auth.go:87.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

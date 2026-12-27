@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-timeout-partial-output-written-silently",
+  "bank": "production",
+  "language": "Go",
+  "class": "timeout-partial-output-written-silently",
+  "category": "error-handling",
+  "trigger": "Command output buffered whole; on timeout warning prints but bytes still written",
+  "guard_missing": "Timeout aborts collection but result file written anyway",
+  "root_cause": "Timed-out command's partial output is still written, so truncated artifacts look complete",
+  "example": "Timed-out log capture writes a truncated unparseable file that looks like a complete artifact",
+  "fix_example": "On timeout mark the artifact incomplete or omit the file, never write partial bytes",
+  "trap": "Partial output is explicitly labeled incomplete by the caller",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "deckhouse/deckhouse-cli",
+    "pr_number": 472,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ldmonster (Apache-2.0); verbatim comment not stored. Source: https://github.com/deckhouse/deckhouse-cli/pull/472#discussion_r3976619323 at internal/system/cmd/collect-debug-info/debugtar/debugcommands.go:319.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

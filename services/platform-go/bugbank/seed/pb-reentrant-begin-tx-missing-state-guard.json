@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-reentrant-begin-tx-missing-state-guard",
+  "bank": "production",
+  "language": "Go",
+  "class": "reentrant-begin-tx-missing-state-guard",
+  "category": "concurrency",
+  "trigger": "Transaction begin called on connection already holding an active transaction",
+  "guard_missing": "Missing active-transaction state check returning an error",
+  "root_cause": "BeginTx lacks an active-transaction check, so one connection yields two interleaved transaction handles.",
+  "example": "Driver hands out a second transaction handle for one connection, interleaving writes from both",
+  "fix_example": "Return an error when connection.transaction is non-nil before beginning a new transaction.",
+  "trap": "When nested or savepoint transactions are explicitly supported by the driver contract",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "yokomotod/database-design-and-implementation-go",
+    "pr_number": 19,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by yokomotod (unknown); verbatim comment not stored. Source: https://github.com/yokomotod/database-design-and-implementation-go/pull/19#discussion_r1730206918 at simpledb/driver/connection.go:59.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

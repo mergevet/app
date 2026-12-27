@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-claim-released-before-state-reread",
+  "bank": "production",
+  "language": "Go",
+  "class": "claim-released-before-state-reread",
+  "category": "concurrency",
+  "trigger": "mutation claim released, then downstream step rereads state unguarded",
+  "guard_missing": "no recheck of resolved state under a held claim",
+  "root_cause": "Mutation claim is released after resolution, then realization rereads state without rechecking it.",
+  "example": "concurrent updater publishes new version after resolution, command realizes newer snapshot while reporting old",
+  "fix_example": "Carry the resolved state images into realization and verify them under the held claim.",
+  "trap": "When the claim spans the whole operation or the store serializes writers.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jbaruch/agentic-context-registry",
+    "pr_number": 386,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/jbaruch/agentic-context-registry/pull/386#discussion_r4899746119 at internal/realizeapp/application.go:162.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-verifier-ignores-extraneous-proof-data",
+  "bank": "production",
+  "language": "Rust",
+  "class": "verifier-ignores-extraneous-proof-data",
+  "category": "security",
+  "trigger": "Proof deserialization accepts entries the verifier never consumes during validation",
+  "guard_missing": "Verification never rejects authentication data outside the set the proof requires",
+  "root_cause": "Proof decoding accepts extra auth nodes that verification never checks against the required climb set",
+  "example": "A peer pads a sync delta with thousands of unused nodes and verification still accepts",
+  "fix_example": "Reject auth nodes outside the required climb set when decoding or verifying the proof",
+  "trap": "Formats where extra unauthenticated attachments are allowed and consumed by a later stage",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "0xMiden/crypto",
+    "pr_number": 1028,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by huitseeker (Apache-2.0); verbatim comment not stored. Source: https://github.com/0xMiden/crypto/pull/1028#discussion_r3382694664 at miden-crypto/src/merkle/mmr/belt/delta.rs:40.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

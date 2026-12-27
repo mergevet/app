@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fixed-layout-field-resize-shifts-downstream-offsets",
+  "bank": "production",
+  "language": "Rust",
+  "class": "fixed-layout-field-resize-shifts-downstream-offsets",
+  "category": "data-integrity",
+  "trigger": "Resizing one field in fixed-offset binary struct misaligns all later fields",
+  "guard_missing": "Downstream field offsets not recomputed when a fixed layout size changes",
+  "root_cause": "Resizing one field shifts fixed offsets of later fields, corrupting binary save reads.",
+  "example": "Growing one bitmask in a save struct shifts later masks and corrupts reads",
+  "fix_example": "Pad the resized field, or recompute all downstream offsets, preserving the existing layout.",
+  "trap": "Self-describing formats deriving offsets from data, where resizing one field stays safe",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "redstrate/Kawari",
+    "pr_number": 212,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by redstrate (AGPL-3.0); verbatim comment not stored. Source: https://github.com/redstrate/Kawari/pull/212#discussion_r2403982179 at src/ipc/zone/server/player_setup.rs:215.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-gate-conjunction-misuses-disjunction",
+  "bank": "production",
+  "language": "Python",
+  "class": "empty-gate-conjunction-misuses-disjunction",
+  "category": "error-handling",
+  "trigger": "Feature-enabled gate uses disjunction of optional lists, enabling only when both exist",
+  "guard_missing": "No decision on whether the lists are alternatives or independent requirements",
+  "root_cause": "Gate requires both config lists though either one alone should enable sync",
+  "example": "Admin configures only allowed_arns; gate sees allowed_tags empty and disables role sync entirely",
+  "fix_example": "Return early only when both configured lists are empty, not either alone",
+  "trap": "When both lists truly are required together and empty either one must disable the feature",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Netflix/consoleme",
+    "pr_number": 9212,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jaydhulia (Apache-2.0); verbatim comment not stored. Source: https://github.com/Netflix/consoleme/pull/9212#discussion_r691522246 at consoleme/lib/aws.py:1814.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

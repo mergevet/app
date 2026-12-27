@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-browser-global-default-breaks-ssr",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "browser-global-default-breaks-ssr",
+  "category": "error-handling",
+  "trigger": "Factory defaults a parameter to a browser-only global, throwing in server environments",
+  "guard_missing": "Availability check or an explicit required storage argument",
+  "root_cause": "The default parameter evaluates the browser-only sessionStorage global, throwing in server environments.",
+  "example": "A session-storage adapter defaulting to sessionStorage crashes server-rendered builds that call the factory",
+  "fix_example": "Guard with typeof sessionStorage check or require an explicit storage argument.",
+  "trap": "Client-only bundles never evaluate the default in a server runtime",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "selfagency/stately",
+    "pr_number": 4,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/selfagency/stately/pull/4#discussion_r3067583431 at src/lib/persistence/adapters/session-storage.ts:31.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

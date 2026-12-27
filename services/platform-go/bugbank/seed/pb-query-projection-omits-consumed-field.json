@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-query-projection-omits-consumed-field",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "query-projection-omits-consumed-field",
+  "category": "data-integrity",
+  "trigger": "Query projection stops selecting a field downstream code still reads",
+  "guard_missing": "No alignment between projected fields and the consumed object shape",
+  "root_cause": "Projection drops the duration field that session-time computation still consumes.",
+  "example": "API returns objects missing duration so time calculations silently drop preceding sessions",
+  "fix_example": "Keep the query projection aligned with the object shape downstream code consumes.",
+  "trap": "When the removed field is genuinely unused by consumers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sanity-io/structured-content-2022",
+    "pr_number": 166,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by oyvind-stenhaug (unknown); verbatim comment not stored. Source: https://github.com/sanity-io/structured-content-2022/pull/166#discussion_r864684075 at web/util/queries.ts:107.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}
