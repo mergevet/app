@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nil-error-check-after-unconditional-assignment",
+  "bank": "production",
+  "language": "Go",
+  "class": "nil-error-check-after-unconditional-assignment",
+  "category": "error-handling",
+  "trigger": "nil error check moved below the unconditional non-nil assignment it tests",
+  "guard_missing": "keep the nil failure check before the assignment and return error",
+  "root_cause": "The credential is assigned unconditionally, then checked for nil, so the failure branch never runs.",
+  "example": "Credential struct is assigned unconditionally, then checked for nil so failure path never runs",
+  "fix_example": "Check the retrieval error and return early before assigning the credential struct.",
+  "trap": "When the assignment is conditional and nil remains reachable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gridscale/gscloud",
+    "pr_number": 76,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nvthongswansea (MIT); verbatim comment not stored. Source: https://github.com/gridscale/gscloud/pull/76#discussion_r484253825 at cmd/kubernetes.go:207.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

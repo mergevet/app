@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hash-overwrite-merges-chained-partitions",
+  "bank": "production",
+  "language": "Go",
+  "class": "hash-overwrite-merges-chained-partitions",
+  "category": "data-integrity",
+  "trigger": "Processor overwrites an incoming discriminator attribute with its own single hash value",
+  "guard_missing": "Combine the incoming discriminator with the new partition instead of replacing it",
+  "root_cause": "Processor overwrites an incoming discriminator hash, collapsing distinct upstream partitions into one",
+  "example": "Two pipeline stages hashing different keys export their separate groups under one identity",
+  "fix_example": "Combine the incoming hash with the new partition value instead of replacing the attribute",
+  "trap": "Single-stage deployments where no upstream attribute exists cannot collide",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "elastic/opentelemetry-collector-components",
+    "pr_number": 1555,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/elastic/opentelemetry-collector-components/pull/1555#discussion_r4600526692 at processor/lsmintervalprocessor/processor.go:606.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

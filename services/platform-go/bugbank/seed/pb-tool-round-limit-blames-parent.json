@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tool-round-limit-blames-parent",
+  "bank": "production",
+  "language": "Go",
+  "class": "tool-round-limit-blames-parent",
+  "category": "error-handling",
+  "trigger": "A multi-round turn reports a provider context-limit error with no response capture recorded",
+  "guard_missing": "No check that the failing call is the turn's first model call",
+  "root_cause": "Round-limit error is reported against the parent node when restored-history acceptance has no response capture",
+  "example": "With save_context=false, round two hits the context limit and the nil capture wrongly rejects the accepted parent",
+  "fix_example": "Attribute the error to the parent only when the turn's first model call failed and lacks a capture",
+  "trap": "Error can only come from the first call, or saving always provides a capture",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CSUSTers/csust-got",
+    "pr_number": 847,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by hugefiver (MIT); verbatim comment not stored. Source: https://github.com/CSUSTers/csust-got/pull/847#discussion_r4221909518 at agent/agentv3_session.go:386.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

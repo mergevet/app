@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-computed-list-field-pins-stale-index",
+  "bank": "production",
+  "language": "Go",
+  "class": "computed-list-field-pins-stale-index",
+  "category": "data-integrity",
+  "trigger": "Computed optional field inside list block keeps value by position after deletion",
+  "guard_missing": "Computed flag on per-item field stores stale value from a different rule",
+  "root_cause": "Computed flag pins values by list position, so deletion shifts a stale claim onto another rule.",
+  "example": "Deleting the first rule makes the second rule inherit the deleted claim on plan",
+  "fix_example": "Drop the Computed flag so an unset claim reads back as an empty string.",
+  "trap": "Genuinely server-owned values that should persist across item reordering",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rootlyhq/terraform-provider-rootly",
+    "pr_number": 560,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ahmadabdelhalim (MPL-2.0); verbatim comment not stored. Source: https://github.com/rootlyhq/terraform-provider-rootly/pull/560#discussion_r4652550848 at provider/resource_status_page.go:297.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

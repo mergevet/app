@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-backend-keepalive-timeout-shorter-than-proxy",
+  "bank": "production",
+  "language": "Go",
+  "class": "backend-keepalive-timeout-shorter-than-proxy",
+  "category": "concurrency",
+  "trigger": "Backend keepalive timeout expires before proxy idle timeout on reused connection",
+  "guard_missing": "No ordering guard keeps backend keepalive longer than proxy idle timeout",
+  "root_cause": "Backend keepalive expires before proxy idle timeout, so connection reuse races the server FIN and gets RST 502.",
+  "example": "Origin sends FIN on idle socket just as load balancer reuses it, producing RST and 502",
+  "fix_example": "Order timeouts so backend keepalive exceeds proxy idle timeout, shrinking the reuse race.",
+  "trap": "When there is no proxy reusing pooled idle connections",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "ttlab.hopto.org",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (ttlab.hopto.org); verbatim page text not stored. Source: https://ttlab.hopto.org/blog/network/2026-07-26-http-keepalive-and-connection-reuse?lang=en.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "go"
+    ]
+  }
+}

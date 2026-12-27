@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-overlay-dom-order-inverts-tab-order",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "overlay-dom-order-inverts-tab-order",
+  "category": "ui-state",
+  "trigger": "Overlay renders before primary form controls, so keyboard tab order starts on secondary buttons",
+  "guard_missing": "No DOM placement or tabindex keeping primary controls before visually positioned overlays",
+  "root_cause": "Floating overlay renders before primary controls in DOM, so tab order starts on secondary buttons.",
+  "example": "Focus lands on floating example chips instead of the textarea when users first tab into the composer",
+  "fix_example": "Move the overlay after the form, keeping absolute positioning, restoring logical tab order.",
+  "trap": "Overlays after the form in DOM, or intended to be first, are correct",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "obetomuniz/web-ai-sdk",
+    "pr_number": 185,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/obetomuniz/web-ai-sdk/pull/185#discussion_r3732907832 at apps/site/src/features/playground/components/Composer.tsx:91.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

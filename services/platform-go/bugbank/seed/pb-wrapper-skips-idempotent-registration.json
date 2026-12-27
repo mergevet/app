@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-wrapper-skips-idempotent-registration",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "wrapper-skips-idempotent-registration",
+  "category": "ui-state",
+  "trigger": "render wrapper bypasses the idempotent component registration helper on first render",
+  "guard_missing": "no registration call before the wrapped component is first rendered",
+  "root_cause": "The render wrapper skips the idempotent registration helper, so the first render returns null.",
+  "example": "component rendered through the wrapper returns null until registered on a later pass",
+  "fix_example": "Call the idempotent registerComponent inside the wrapper before rendering.",
+  "trap": "When the caller already guarantees registration before wrapping occurs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "V4Fire/Client",
+    "pr_number": 1517,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shining-mind (MIT); verbatim comment not stored. Source: https://github.com/V4Fire/Client/pull/1517#discussion_r1890152625 at src/core/component/render/wrappers.ts:96.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-removal-error-raised-after-optional-imports",
+  "bank": "production",
+  "language": "Python",
+  "class": "removal-error-raised-after-optional-imports",
+  "category": "error-handling",
+  "trigger": "Migration ImportError raised after optional imports, so missing extras fail first",
+  "guard_missing": "Raise migration error before optional imports, or stub the module",
+  "root_cause": "The migration ImportError sits below optional imports, so missing extras raise ModuleNotFoundError first.",
+  "example": "Removed module raises ImportError below import graphviz, so users without graphviz get ModuleNotFoundError",
+  "fix_example": "Stub the removed module so the migration ImportError is raised before any import.",
+  "trap": "Not a bug when dependency is always installed or imported lazily",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "strands-agents/tools",
+    "pr_number": 639,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by strandly-the-agent (Apache-2.0); verbatim comment not stored. Source: https://github.com/strands-agents/tools/pull/639#discussion_r4446740978 at src/strands_tools/diagram.py:20.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

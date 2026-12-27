@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-page-iterator-starts-on-previous-page",
+  "bank": "production",
+  "language": "Python",
+  "class": "page-iterator-starts-on-previous-page",
+  "category": "data-integrity",
+  "trigger": "Paginated iterator yields the page before the current one instead of the fetched page",
+  "guard_missing": "No seeding of iteration with the current page result before requesting following pages",
+  "root_cause": "Iterator seeds with the previous page instead of the already-fetched current page, skipping its rows.",
+  "example": "Repeatedly iterating a paginated query first returns previous page rows and misses the fetched page",
+  "fix_example": "Yield the already-fetched current page first, then loop requesting subsequent pages.",
+  "trap": "When the current page was not prefetched, iteration intentionally starts one page earlier",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "encode/orm",
+    "pr_number": 66,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by fullonic (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/encode/orm/pull/66#discussion_r418514430 at orm/models.py:406.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

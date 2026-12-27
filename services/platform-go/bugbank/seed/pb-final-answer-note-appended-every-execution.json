@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-final-answer-note-appended-every-execution",
+  "bank": "production",
+  "language": "Python",
+  "class": "final-answer-note-appended-every-execution",
+  "category": "api-contract",
+  "trigger": "End-of-conversation instructions are appended to every execution result instead of only at termination",
+  "guard_missing": "Missing gate so final-answer guidelines are added only when no code remains",
+  "root_cause": "Termination guidance is appended after every execution rather than only the final message.",
+  "example": "An agent helper appends finish-the-chat text after each tool result, ending loops prematurely",
+  "fix_example": "Attach final-answer guidelines only to the terminating execution, not to every code result.",
+  "trap": "When the note is attached only to the final termination message, not intermediate results",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "h2oai/h2ogpt",
+    "pr_number": 1863,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by pseudotensor (Apache-2.0); verbatim comment not stored. Source: https://github.com/h2oai/h2ogpt/pull/1863#discussion_r1783311902 at openai_server/autogen_utils.py:437.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-commit-error-assumes-transaction-durable",
+  "bank": "production",
+  "language": "Go",
+  "class": "commit-error-assumes-transaction-durable",
+  "category": "error-handling",
+  "trigger": "Prior statement error aborts transaction; later COMMIT is treated as ROLLBACK",
+  "guard_missing": "Check errors.Is against ErrTxCommitRollback; treat matching commits as rolled back",
+  "root_cause": "Commit returns ErrTxCommitRollback after a prior statement failed, but success is assumed durable.",
+  "example": "Service commits after failed update, reports success; batched write is silently discarded",
+  "fix_example": "Treat commit errors matching ErrTxCommitRollback as rolled back and surface failure, not success.",
+  "trap": "ErrTxClosed on repeated commit means already closed, not rolled-back data",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "raw.githubusercontent.com",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (raw.githubusercontent.com); verbatim page text not stored. Source: https://raw.githubusercontent.com/jackc/pgx/master/tx.go.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "go"
+    ]
+  }
+}

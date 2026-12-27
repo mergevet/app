@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-distinct-failures-share-error-variant",
+  "bank": "production",
+  "language": "Rust",
+  "class": "distinct-failures-share-error-variant",
+  "category": "error-handling",
+  "trigger": "Helper returns the same error type for two different failure conditions",
+  "guard_missing": "Define a separate error variant per distinct failure condition",
+  "root_cause": "One error variant covers duplicate identifiers and merge-into-deleted failures, so callers cannot distinguish them.",
+  "example": "Caller matching duplicate identifier errors also swallows merge into deleted group failures",
+  "fix_example": "Return a distinct error variant per failure condition; match each variant explicitly at call sites.",
+  "trap": "When callers only log the error and never branch on its kind",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sseemayer/keepass-rs",
+    "pr_number": 329,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by droidmonkey (MIT); verbatim comment not stored. Source: https://github.com/sseemayer/keepass-rs/pull/329#discussion_r3295208606 at src/db/types/group.rs:335.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failure-status-write-clobbers-concurrent-success",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "failure-status-write-clobbers-concurrent-success",
+  "category": "concurrency",
+  "trigger": "Error handler unconditionally overwrites status after a concurrent success already marked it",
+  "guard_missing": "Re-check current status before writing the failure state",
+  "root_cause": "Failure path sets error status unconditionally, overwriting a concurrently recorded success.",
+  "example": "A parallel connect marks the environment connected, then the catch flips it to error",
+  "fix_example": "Re-read the current status and write error only when still provisioning.",
+  "trap": "No concurrent connect can finish during provisioning",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nick-pape/grackle",
+    "pr_number": 1577,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/nick-pape/grackle/pull/1577#discussion_r3391915196 at packages/plugin-core/src/spawn-orchestration.ts:129.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}
