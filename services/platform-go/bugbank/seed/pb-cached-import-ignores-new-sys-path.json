@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cached-import-ignores-new-sys-path",
+  "bank": "production",
+  "language": "Python",
+  "class": "cached-import-ignores-new-sys-path",
+  "category": "data-integrity",
+  "trigger": "Long-lived process inserts a new commit path and imports a module already in sys.modules",
+  "guard_missing": "No reload or sys.modules eviction, so cached earlier module is reused",
+  "root_cause": "Module import is cached in sys.modules, so later jobs inserting a new path reuse the first version.",
+  "example": "Compile server prepends each job's source dir via sys.path.insert, then imports hidet; later jobs reuse the first version.",
+  "fix_example": "Evict the package from sys.modules and reload, or compile each job in a fresh subprocess.",
+  "trap": "Each job runs in a fresh subprocess, or the module was never previously imported.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hidet-org/hidet",
+    "pr_number": 487,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by yaoyaoding (Apache-2.0); verbatim comment not stored. Source: https://github.com/hidet-org/hidet/pull/487#discussion_r1904446633 at apps/compile_server/resources/compilation.py:56.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

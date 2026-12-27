@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-double-unlock-after-early-explicit-unlock",
+  "bank": "production",
+  "language": "Go",
+  "class": "double-unlock-after-early-explicit-unlock",
+  "category": "concurrency",
+  "trigger": "Explicit Mutex.Unlock on a branch falls through to deferred Unlock",
+  "guard_missing": "Return after unlocking, or use a single deferred unlock",
+  "root_cause": "Early branch unlocks the mutex then falls through to deferred unlock, double-unlocking and panicking for non-closer values.",
+  "example": "Session setter unlocks under deleted check, then deferred unlock panics",
+  "fix_example": "Return after the early unlock, or restructure to one deferred unlock covering the entire function.",
+  "trap": "The early branch always returns before the deferred unlock, so double unlock cannot happen.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "obot-platform/nanobot",
+    "pr_number": 350,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/obot-platform/nanobot/pull/350#discussion_r3623090831 at pkg/mcp/session.go:369.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

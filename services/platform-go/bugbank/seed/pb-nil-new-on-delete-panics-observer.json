@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nil-new-on-delete-panics-observer",
+  "bank": "production",
+  "language": "Go",
+  "class": "nil-new-on-delete-panics-observer",
+  "category": "error-handling",
+  "trigger": "Observer handles object updates but is also invoked from delete events where new object is nil",
+  "guard_missing": "No nil check on the incoming object before reading its status fields",
+  "root_cause": "Observer dereferences new release status without nil check when delete events pass a nil object.",
+  "example": "A cache eviction callback dereferences the deleted entry and panics instead of clearing metrics",
+  "fix_example": "Return early when new release is nil, or stop registering this observer for delete events.",
+  "trap": "Observer only handles update events, where the incoming new object is guaranteed non-nil.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "fluxcd/helm-operator",
+    "pr_number": 495,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by luxas (Apache-2.0); verbatim comment not stored. Source: https://github.com/fluxcd/helm-operator/pull/495#discussion_r458583719 at pkg/status/metrics.go:44.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

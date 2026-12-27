@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-storage-field-case-mismatch-reads-undefined",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "storage-field-case-mismatch-reads-undefined",
+  "category": "data-integrity",
+  "trigger": "Stored JSON record is read with a mismatched field name or shape",
+  "guard_missing": "Validate stored payload shape and use the exact field name",
+  "root_cause": "Stored record is an array with hashedID, but code reads object field hashedId, yielding undefined.",
+  "example": "Code reads camelCase key from an array-valued storage record, silently yields undefined",
+  "fix_example": "Read the stored array item using exact hashedID field, and only hash nonempty userId after shape validation.",
+  "trap": "Not a bug when stored shape is validated and field names match by contract.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "yourssu/Yrano",
+    "pr_number": 63,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nijuy (MIT); verbatim comment not stored. Source: https://github.com/yourssu/Yrano/pull/63#discussion_r1742178369 at packages/logging-system/src/Logger.ts:28.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

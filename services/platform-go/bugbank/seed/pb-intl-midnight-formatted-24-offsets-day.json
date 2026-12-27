@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-intl-midnight-formatted-24-offsets-day",
+  "bank": "production",
+  "language": "Python",
+  "class": "intl-midnight-formatted-24-offsets-day",
+  "category": "data-integrity",
+  "trigger": "Using hour12 false with Intl formatting and unnormalized hour 24 at midnight.",
+  "guard_missing": "Normalizing hour 24 to 0 or using hourCycle h23.",
+  "root_cause": "hour12 false formats midnight as hour 24, making the computed zone offset a full day wrong",
+  "example": "A zone offset computed from formatted wall-clock parts is a full day off at midnight.",
+  "fix_example": "Use hourCycle h23, or normalize hour 24 to 0, when parsing formatted parts",
+  "trap": "Not a bug when hourCycle h23 is used or hour 24 is rejected",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "dev.to",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (dev.to); verbatim page text not stored. Source: https://dev.to/suudiptam/est-to-ist-is-not-always-1030-converting-time-zones-correctly-with-the-intl-api-56l2.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "python"
+    ]
+  }
+}

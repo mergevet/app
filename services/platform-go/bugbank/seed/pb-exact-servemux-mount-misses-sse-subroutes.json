@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-exact-servemux-mount-misses-sse-subroutes",
+  "bank": "production",
+  "language": "Go",
+  "class": "exact-servemux-mount-misses-sse-subroutes",
+  "category": "api-contract",
+  "trigger": "SSE server mounted with exact-path ServeMux pattern never matches /sse and /message suffix routes",
+  "guard_missing": "Register prefix pattern with trailing slash or concrete subroute paths",
+  "root_cause": "SSE server is registered with an exact ServeMux pattern, so its /sse and /message subroutes never match and return 404.",
+  "example": "mux.Handle(\"/mcp\", sseServer) leaves /mcp/sse and /mcp/message returning 404",
+  "fix_example": "Register a prefix pattern such as mountPath + '/' or the concrete /sse and /message routes.",
+  "trap": "Not a bug when the handler serves the exact mount path itself.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sysdiglabs/sysdig-mcp-server",
+    "pr_number": 94,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tembleking (Apache-2.0); verbatim comment not stored. Source: https://github.com/sysdiglabs/sysdig-mcp-server/pull/94#discussion_r3933123706 at internal/infra/mcp/mcp_handler.go:108.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

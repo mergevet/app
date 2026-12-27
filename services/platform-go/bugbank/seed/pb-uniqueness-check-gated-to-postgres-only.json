@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-uniqueness-check-gated-to-postgres-only",
+  "bank": "production",
+  "language": "Go",
+  "class": "uniqueness-check-gated-to-postgres-only",
+  "category": "data-integrity",
+  "trigger": "Duplicate-name validation sits inside postgres-only branch; other backends skip it",
+  "guard_missing": "Run uniqueness checks on every backend; restrict only locking to postgres",
+  "root_cause": "Duplicate-name conflict check sits in postgres-only branch; other backends store duplicates",
+  "example": "Connection creation on SQLite skips conflict query and stores duplicate names",
+  "fix_example": "Run conflict query on every backend, restricting only advisory lock to postgres",
+  "trap": "Database enforces unique index or trigger on organization, project and name",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "autokitteh/autokitteh",
+    "pr_number": 1522,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/autokitteh/autokitteh/pull/1522#discussion_r2640687672 at internal/backend/db/dbgorm/connections.go:55.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-autoid-hash-assumed-sequential-ids",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "autoid-hash-assumed-sequential-ids",
+  "category": "api-contract",
+  "trigger": "Deserializer assigns sequential ids to unannotated fields ignoring autoid hash mode",
+  "guard_missing": "Detect non-sequential autoid mode and reject schema or honor hashed ids",
+  "root_cause": "Deserializer assigns sequential ids to unannotated fields even with @autoid(HASH), reading wrong data",
+  "example": "IDL hash-autoid schema deserialized with sequential ids for unannotated fields, reading wrong data",
+  "fix_example": "Detect @autoid(HASH) and reject schema or use hashed ids instead of sequential assignment",
+  "trap": "Safe when schema guarantees sequential autoid or fields have explicit ids",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "foxglove/omgidl",
+    "pr_number": 321,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jtbandes (MIT); verbatim comment not stored. Source: https://github.com/foxglove/omgidl/pull/321#discussion_r2301638087 at packages/omgidl-serialization/src/DeserializationInfoCache.ts:191.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-processing-toast-leaks-on-cancel",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "processing-toast-leaks-on-cancel",
+  "category": "ui-state",
+  "trigger": "Saga is cancelled after showing a processing toast, before success or failure retoast runs",
+  "guard_missing": "No finally block dismissing the still-pending toast when the saga is cancelled",
+  "root_cause": "Processing toast persists when the saga is cancelled before its success or failure retoast replaces it.",
+  "example": "A long-running join request shows a loading toast; user navigates away and the spinner never clears",
+  "fix_example": "Track toast ownership in try/finally and dismiss the processing toast on cancellation.",
+  "trap": "Processing toast auto-dismisses on a timeout or another cleanup handler.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "streamr-dev/chat",
+    "pr_number": 543,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mondoreale (unknown); verbatim comment not stored. Source: https://github.com/streamr-dev/chat/pull/543#discussion_r1140478135 at src/features/room/sagas/leaveTokenGatedRoom.saga.ts:50.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

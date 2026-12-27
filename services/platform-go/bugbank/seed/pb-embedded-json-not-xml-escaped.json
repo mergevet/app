@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-embedded-json-not-xml-escaped",
+  "bank": "production",
+  "language": "Go",
+  "class": "embedded-json-not-xml-escaped",
+  "category": "api-contract",
+  "trigger": "Raw JSON containing angle brackets or ampersands is embedded in XML-like markup",
+  "guard_missing": "Escape JSON text entities before embedding it in markup",
+  "root_cause": "wrapJSONParameter embeds raw JSON without escaping ampersands or angle brackets, breaking the DSML markup.",
+  "example": "Tool call arguments with a value like a<b are emitted into an unescaped DSML body",
+  "fix_example": "Apply escapeDSMLText to the JSON payload inside wrapJSONParameter, matching wrapStringParameter.",
+  "trap": "Not a bug when the markup is parsed solely by JSON decoders",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CJackHwang/ds2api",
+    "pr_number": 360,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/CJackHwang/ds2api/pull/360#discussion_r3159770432 at internal/toolcall/tool_prompt.go:174.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

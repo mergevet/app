@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-probe-wrapper-swallows-stop-sentinel",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "probe-wrapper-swallows-stop-sentinel",
+  "category": "error-handling",
+  "trigger": "Per-call stub wrapper rebuilds closures and runs sync function twice",
+  "guard_missing": "No wrapper avoiding catch or finally swallowing the control sentinel",
+  "root_cause": "Sync helper wrappers can catch or finally-overwrite the stop sentinel, so host probes keep running.",
+  "example": "Sync helper wraps host call in catch; stop sentinel vanishes, requiring hand-listed deferred entries",
+  "fix_example": "Use one shared stub table and rethrow the stop sentinel from catch and finally blocks.",
+  "trap": "Wrapped function never catches or finally calls host methods.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pmatos/jsse",
+    "pr_number": 1342,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by pmatos (MIT); verbatim comment not stored. Source: https://github.com/pmatos/jsse/pull/1342#discussion_r4383462625 at node-lib/internal/fs/callbacks.js:41.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

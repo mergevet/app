@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cancel-error-distinguishes-unknown-from-unauthorized",
+  "bank": "production",
+  "language": "Rust",
+  "class": "cancel-error-distinguishes-unknown-from-unauthorized",
+  "category": "security",
+  "trigger": "Cancellation looks up transfer before checking whether caller owns it",
+  "guard_missing": "Same error for unknown and foreign transfers, or authorize before lookup",
+  "root_cause": "Lookup precedes authorization, so distinct errors reveal whether another user's transfer exists",
+  "example": "Unknown ID gives missing-evidence error; another user's gives invalid-cancellation",
+  "fix_example": "Verify caller owns transfer before lookup, or return one uniform not-found error",
+  "trap": "Callers are all authorized operators or error payloads are never exposed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tempoxyz/zones",
+    "pr_number": 1653,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tempoxyz-bot (Apache-2.0); verbatim comment not stored. Source: https://github.com/tempoxyz/zones/pull/1653#discussion_r4181588667 at crates/node/src/fast_service.rs:838.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-exactly-one-guard-drops-extra-results",
+  "bank": "production",
+  "language": "Go",
+  "class": "exactly-one-guard-drops-extra-results",
+  "category": "data-integrity",
+  "trigger": "Monitored transaction result list can contain multiple entries, only one carrying a receipt",
+  "guard_missing": "Iterate all result entries, record each entry's receipt when non-nil",
+  "root_cause": "Recording is gated on exactly one monitored transaction, so fee-bumped replacements leave the block number unrecorded.",
+  "example": "Fee-bumped replacement leaves two monitored entries, so block number stays unrecorded",
+  "fix_example": "Iterate all result.Txs and record from the entry whose Receipt is non-nil.",
+  "trap": "Not a bug when the result list is guaranteed exactly one entry",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "0xPolygon/zkevm-node",
+    "pr_number": 3659,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tclemos (NOASSERTION); verbatim comment not stored. Source: https://github.com/0xPolygon/zkevm-node/pull/3659#discussion_r1619621493 at sequencesender/sequencesender.go:111.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

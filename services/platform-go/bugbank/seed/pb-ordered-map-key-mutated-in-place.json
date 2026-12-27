@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ordered-map-key-mutated-in-place",
+  "bank": "production",
+  "language": "Rust",
+  "class": "ordered-map-key-mutated-in-place",
+  "category": "data-integrity",
+  "trigger": "A stored ordered-map key's ordering changes through interior mutability or shared state",
+  "guard_missing": "Keys must remain immutably ordered while stored, or be removed and reinserted",
+  "root_cause": "A stored key's ordering changes through interior mutability, corrupting lookups and iteration order",
+  "example": "A BTreeMap key wraps a Cell; updating the cell changes Ord and corrupts lookups and iteration",
+  "fix_example": "Keep keys immutable, or remove, mutate, and reinsert the key into the map",
+  "trap": "When keys are immutable values or the map is rebuilt after key changes",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "doc.rust-lang.org",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (doc.rust-lang.org); verbatim page text not stored. Source: https://doc.rust-lang.org/1.3.0/std/collections/btree_map/struct.BTreeMap.html.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "rust"
+    ]
+  }
+}
