@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-inline-fuse-repolled-in-select-loop",
+  "bank": "production",
+  "language": "Rust",
+  "class": "inline-fuse-repolled-in-select-loop",
+  "category": "concurrency",
+  "trigger": "select! runs in a loop with .fuse() applied inline to the future or stream expression",
+  "guard_missing": "Hoist .fuse() to a long-lived future or stream outside the loop",
+  "root_cause": "Fusing inline inside a looped select! recreates the fuse each iteration, so completed streams get polled again",
+  "example": "Loop's select! fuses a long-lived stream inline; a completed stream gets polled again next iteration",
+  "fix_example": "Hoist the fused future or stream into a variable outside the loop before select!",
+  "trap": "Not a bug when select! runs once, or the fused value lives outside the loop",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "rustasync.github.io",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (rustasync.github.io); verbatim page text not stored. Source: https://rustasync.github.io/runtime/futures_util/macro.select.html. Merged near-duplicate pattern: Generalized pattern from public documentation case study (rustasync.github.io); verbatim page text not stored. Source: https://rustasync.github.io/runtime/futures/macro.select.html. Merged near-duplicate pattern: Generalized pattern from public documentation case study (people.eecs.berkeley.edu); verbatim page text not stored. Source: https://people.eecs.berkeley.edu/~pschafhalter/pub/erdos/doc/futures/macro.select.html. Merged near-duplicate pattern: Generalized pattern from public documentation case study (docs.rs); verbatim page text not stored. Source: https://docs.rs/futures/latest/futures/macro.select.html.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "rust"
+    ]
+  }
+}

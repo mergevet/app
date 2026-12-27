@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-argv-path-match-selects-wrapper-binary",
+  "bank": "production",
+  "language": "Python",
+  "class": "argv-path-match-selects-wrapper-binary",
+  "category": "api-contract",
+  "trigger": "PATH-derived tool path matches a wrapper argument in the command line",
+  "guard_missing": "skip wrapper arguments or select executable after the delimiter",
+  "root_cause": "PATH matching selects the first argument inside the tool path, which is the wrapper rather than the Proton binary.",
+  "example": "a PATH entry matches a wrapper argument, so parser selects wrapper as runtime binary",
+  "fix_example": "Skip wrapper arguments before the delimiter or match the executable argument, restoring the two-pass scan.",
+  "trap": "The matched path argument is the real executable, not a wrapper",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "DeckCheatz/wemod-launcher",
+    "pr_number": 359,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by marvin1099 (AGPL-3.0); verbatim comment not stored. Source: https://github.com/DeckCheatz/wemod-launcher/pull/359#discussion_r4507151511 at src/wemod.py:910.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

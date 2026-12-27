@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unset-env-default-flips-backend",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unset-env-default-flips-backend",
+  "category": "data-integrity",
+  "trigger": "Optional environment flag changes storage backend, and default flips between releases",
+  "guard_missing": "No explicit opt-in or migration path when flag is unset on existing deployments",
+  "root_cause": "Unset environment flag defaults to local database, silently switching existing deployments away from Firestore auth storage.",
+  "example": "Unsetting queue-provider variable silently moves jobs from Redis to in-memory, losing pending work",
+  "fix_example": "Keep previous backend as default when unset, or require explicit opt-in with migration note.",
+  "trap": "Default was always local backend, so no deployment observes a switch.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "giauphan/codeatlas-platform",
+    "pr_number": 308,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by giauphan (MIT); verbatim comment not stored. Source: https://github.com/giauphan/codeatlas-platform/pull/308#discussion_r3999334979 at src/services/authService.ts:1.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

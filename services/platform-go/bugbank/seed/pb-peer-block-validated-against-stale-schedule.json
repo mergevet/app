@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-peer-block-validated-against-stale-schedule",
+  "bank": "production",
+  "language": "Rust",
+  "class": "peer-block-validated-against-stale-schedule",
+  "category": "concurrency",
+  "trigger": "Live block arrives before the subscriber publishes the leadership transition governing its anchor",
+  "guard_missing": "Sender validation runs on the stale schedule instead of awaiting the anchor",
+  "root_cause": "Live sender validation runs against a stale leadership schedule before the governing anchor transition arrives",
+  "example": "Handover block from the prior leader is discarded and recovered only via backfill",
+  "fix_example": "Defer anchor-based sender validation until the anchor is observed; validate only the body first",
+  "trap": "Blocks arriving after anchor observation validate correctly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tempoxyz/zones",
+    "pr_number": 1344,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tempoxyz-bot (Apache-2.0); verbatim comment not stored. Source: https://github.com/tempoxyz/zones/pull/1344#discussion_r4210188548 at crates/node/src/follower.rs:758.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

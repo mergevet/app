@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-requested-rate-inflates-own-ceiling-check",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "requested-rate-inflates-own-ceiling-check",
+  "category": "api-contract",
+  "trigger": "Fee ceiling divides by vbytes computed from the same rate being validated",
+  "guard_missing": "No fixed reference vbytes or rate-independent ceiling calculation",
+  "root_cause": "Fee ceiling divides by vbytes derived from the validated rate, so the ceiling is always below that rate.",
+  "example": "Explicit fee rate above one is refused with advice to lower to another refused rate",
+  "fix_example": "Compute vbytes from a fixed reference rate or the commit-time figure, so the ceiling check does not depend on the requested rate.",
+  "trap": "The vbyte count is derived independently of checked rate, so the ceiling is stable.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aibtcdev/aibtc-mcp-server",
+    "pr_number": 763,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by biwasxyz (unknown); verbatim comment not stored. Source: https://github.com/aibtcdev/aibtc-mcp-server/pull/763#discussion_r4506129580 at src/tools/legion.tools.ts:1725.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-preconverted-local-datetime-tz-rule-change",
+  "bank": "production",
+  "language": "Python",
+  "class": "preconverted-local-datetime-tz-rule-change",
+  "category": "data-integrity",
+  "trigger": "Persisted timestamps are pre-converted local wall-clock strings; timezone rules change later",
+  "guard_missing": "Store UTC instants; convert using timezone database only when rendering",
+  "root_cause": "Persisted local wall-clock strings lose the UTC anchor, so later timezone rule changes corrupt stored times",
+  "example": "Scheduler stored local meeting strings; Lebanon DST change made invites wrong two weeks",
+  "fix_example": "Persist UTC instants; convert to local time only when rendering, via the timezone database",
+  "trap": "Safe when local times are display-only or regenerated from stored UTC instants on every read",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "metrologystore.com",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (metrologystore.com); verbatim page text not stored. Source: https://metrologystore.com/arts/what-time-is-it-there-in-english-mastering-global-time-zone-conversions-for-international-coordination.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "python"
+    ]
+  }
+}

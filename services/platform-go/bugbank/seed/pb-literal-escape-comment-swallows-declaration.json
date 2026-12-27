@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-literal-escape-comment-swallows-declaration",
+  "bank": "production",
+  "language": "Go",
+  "class": "literal-escape-comment-swallows-declaration",
+  "category": "api-contract",
+  "trigger": "Generated code puts literal backslash-n in a comment before declaration",
+  "guard_missing": "Emit real newlines, or reject escaped newlines before generating code",
+  "root_cause": "Literal backslash-n in comment hides struct declaration inside it, so package fails parsing",
+  "example": "Generated Go comment has literal backslash-n before struct, hiding declaration and breaking build",
+  "fix_example": "Emit real newlines in generated doc comments, or reject escaped newlines before writing source",
+  "trap": "Comments with real newlines, or documentation-only text, cannot swallow declarations",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OpenMind/OM1",
+    "pr_number": 2697,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/OpenMind/OM1/pull/2697#discussion_r4176752236 at internal/runtime/runtime.go:53.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

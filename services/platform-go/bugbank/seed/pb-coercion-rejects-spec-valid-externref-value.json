@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-coercion-rejects-spec-valid-externref-value",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "coercion-rejects-spec-valid-externref-value",
+  "category": "api-contract",
+  "trigger": "Import value coercion only accepts numbers where externref accepts any JavaScript value",
+  "guard_missing": "Accept any JavaScript value for externref and null or function for funcref",
+  "root_cause": "Value coercion for externref global imports accepts only numbers, rejecting spec-valid JavaScript values.",
+  "example": "Instantiating externref global import with an object wrongly raises LinkError",
+  "fix_example": "Coerce externref from any JS value; accept null or function for funcref before requiring a Global wrapper",
+  "trap": "Value type is funcref and the spec truly requires a Wasm function",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pmatos/jsse",
+    "pr_number": 1414,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by pmatos (MIT); verbatim comment not stored. Source: https://github.com/pmatos/jsse/pull/1414#discussion_r4399136671 at scripts/node-wasm-shim.js:386.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

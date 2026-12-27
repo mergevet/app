@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-abort-error-swallowed-stream-ends-normally",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "abort-error-swallowed-stream-ends-normally",
+  "category": "concurrency",
+  "trigger": "Catch block filters AbortError without rethrowing it to caller",
+  "guard_missing": "Rethrow aborted stream error so consumer sees cancellation",
+  "root_cause": "Catch block filters out AbortError without rethrowing, so cancelled streams terminate normally instead of propagating cancellation.",
+  "example": "SSE stream catch ignores AbortError and returns generator normally",
+  "fix_example": "Rethrow AbortError after wrapping, or propagate it unchanged so callers observe stream cancellation.",
+  "trap": "Caller intentionally treats user abort as clean stream completion.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "i-am-bee/acp",
+    "pr_number": 210,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by pilartomas (Apache-2.0); verbatim comment not stored. Source: https://github.com/i-am-bee/acp/pull/210#discussion_r2174243905 at typescript/src/client/sse.ts:57.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

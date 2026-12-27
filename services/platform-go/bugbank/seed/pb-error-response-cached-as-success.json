@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-error-response-cached-as-success",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "error-response-cached-as-success",
+  "category": "data-integrity",
+  "trigger": "Fetch handler stores any response in cache without checking response.ok or status",
+  "guard_missing": "Check response.ok before writing response into the cache",
+  "root_cause": "Fetch handler caches responses without checking response.ok, so error pages persist and are served later",
+  "example": "A cached 404 error page is later served to visitors as if it were the real page",
+  "fix_example": "Only write to the cache after verifying response.ok and status before cache.put",
+  "trap": "Not a bug when error responses are intentionally cached as offline fallbacks",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "dev.to",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (dev.to); verbatim page text not stored. Source: https://dev.to/mobeenahmedgondal/versioning-the-service-worker-so-a-bad-cache-cannot-trap-visitors-on-old-code-5869.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "typescript"
+    ]
+  }
+}

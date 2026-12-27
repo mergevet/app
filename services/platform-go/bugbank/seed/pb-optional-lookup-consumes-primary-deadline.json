@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-optional-lookup-consumes-primary-deadline",
+  "bank": "production",
+  "language": "Rust",
+  "class": "optional-lookup-consumes-primary-deadline",
+  "category": "concurrency",
+  "trigger": "Status handler awaits optional L1 header lookup before returning local status",
+  "guard_missing": "Serve local status without awaiting optional lookup; give separate budget",
+  "root_cause": "Optional header lookup shares snapshot deadline; slow backend exhausts it, failing preflight",
+  "example": "Slow eth_getHeaderByNumber eats snapshot deadline, so leader handoff fails",
+  "fix_example": "Fetch header on independent path with own deadline; return local status unawaited",
+  "trap": "Optional lookup has own timeout, or backend answers header calls promptly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tempoxyz/zones",
+    "pr_number": 1692,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tempoxyz-bot (Apache-2.0); verbatim comment not stored. Source: https://github.com/tempoxyz/zones/pull/1692#discussion_r4281826915 at crates/node/src/rpc.rs:245.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

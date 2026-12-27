@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-maxzoom-allows-infinite-zoom",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "missing-maxzoom-allows-infinite-zoom",
+  "category": "ui-state",
+  "trigger": "View created without maxZoom, fitting a point selects zero resolution and infinite zoom",
+  "guard_missing": "Restore a finite default maxZoom when the caller omits maxZoom",
+  "root_cause": "Omitting maxZoom calls setMaxZoom(Infinity), removing OpenLayers' default cap, so fitting a point yields infinite zoom.",
+  "example": "Fit-to-point on a map view zooms to infinity instead of a capped usable resolution",
+  "fix_example": "Keep a finite default maximum zoom, such as 28, when the caller omits maxZoom instead of setting Infinity.",
+  "trap": "The view always carries an explicit finite maxZoom, or nothing fits a point-sized extent.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "camptocamp/geospatial-sdk",
+    "pr_number": 105,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/camptocamp/geospatial-sdk/pull/105#discussion_r4347894254 at packages/openlayers/lib/map/view.ts:39.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}
