@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hostname-keyed-eviction-drops-live-session",
+  "bank": "production",
+  "language": "Go",
+  "class": "hostname-keyed-eviction-drops-live-session",
+  "category": "resource-lifecycle",
+  "trigger": "A new client connects with a hostname that matches an existing still-active session",
+  "guard_missing": "Check whether the old session is still alive before removing its entry",
+  "root_cause": "New connection evicts existing active client with same hostname without checking whether the old session is alive.",
+  "example": "Two client instances on one machine share a hostname and the second evicts the first",
+  "fix_example": "Check the old session's liveness first and keep it registered when it is still active.",
+  "trap": "Hostnames are unique per client, or old entries are confirmed dead before removal.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "luantak/ToRat",
+    "pr_number": 258,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by luantak (Unlicense); verbatim comment not stored. Source: https://github.com/luantak/ToRat/pull/258#discussion_r675716075 at torat_server/server.go:143.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

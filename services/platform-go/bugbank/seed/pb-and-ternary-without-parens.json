@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-and-ternary-without-parens",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "and-ternary-without-parens",
+  "category": "api-contract",
+  "trigger": "Guard and conditional expression combined without parentheses change the false branch",
+  "guard_missing": "Parenthesize the ternary so a false guard returns false, not the branch value",
+  "root_cause": "Without parentheses, && binds tighter than ternary, so null nonZeroSince evaluates the one-day branch instead of false.",
+  "example": "Eligibility check returns a day-difference expression instead of false when the guard fails",
+  "fix_example": "Wrap the network ternary in parentheses so the non-null guard returns false before any branch is evaluated.",
+  "trap": "The guard is always true, so && versus ?: precedence cannot change the result.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "centrifuge/tinlake-subgraph",
+    "pr_number": 93,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by philipstanislaus (unknown); verbatim comment not stored. Source: https://github.com/centrifuge/tinlake-subgraph/pull/93#discussion_r555711630 at src/domain/Day.ts:37.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

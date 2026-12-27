@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-partial-creation-conflated-with-none",
+  "bank": "production",
+  "language": "Python",
+  "class": "partial-creation-conflated-with-none",
+  "category": "data-integrity",
+  "trigger": "task creation fails after creating some tasks",
+  "guard_missing": "retry check assumes zero tasks means nothing created",
+  "root_cause": "Retry decides recreation from exact zero task count though a crash can leave partial tasks created.",
+  "example": "A batch job that fails midway is skipped on retry because the count is nonzero",
+  "fix_example": "Compare existing task count against expected graph node count and recreate when fewer, relying on idempotency.",
+  "trap": "Task creation is atomic, or the check already treats any count below expected as incomplete.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ethyca/fides",
+    "pr_number": 8268,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by eastandwestwind (Apache-2.0); verbatim comment not stored. Source: https://github.com/ethyca/fides/pull/8268#discussion_r3288932928 at src/fides/api/task/create_request_tasks.py:676.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

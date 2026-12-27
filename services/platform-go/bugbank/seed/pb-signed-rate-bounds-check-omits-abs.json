@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-signed-rate-bounds-check-omits-abs",
+  "bank": "production",
+  "language": "Rust",
+  "class": "signed-rate-bounds-check-omits-abs",
+  "category": "api-contract",
+  "trigger": "Bounds check compares signed rate directly against positive limits",
+  "guard_missing": "Compare absolute value or check both lower and upper bounds",
+  "root_cause": "Rate bounds compare signed long and short values directly, allowing negative or opposite-sign rates to bypass limits.",
+  "example": "Swap rate validation allows large negative long rates to bypass cap",
+  "fix_example": "Compare absolute rate values against limits, or enforce both lower and upper bounds for each sign.",
+  "trap": "Rate type is guaranteed non-negative by construction.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "laminar-protocol/laminar-chain",
+    "pr_number": 145,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shaunxw (GPL-3.0); verbatim comment not stored. Source: https://github.com/laminar-protocol/laminar-chain/pull/145#discussion_r401923066 at modules/margin-liquidity-pools/src/lib.rs:175.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

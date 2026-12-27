@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-env-list-split-omits-carriage-return",
+  "bank": "production",
+  "language": "Go",
+  "class": "env-list-split-omits-carriage-return",
+  "category": "api-contract",
+  "trigger": "Scope list from a CRLF env file splits on spaces and commas but leaves carriage returns",
+  "guard_missing": "No carriage return in the split set and no trimming of parsed list items",
+  "root_cause": "Env list splitter omits carriage return from its separators, so CRLF values leave trailing CR on scope entries.",
+  "example": "Windows-edited SYSDIG_MCP_AUTH_SCOPES value leaves trailing CR on a scope so every token fails",
+  "fix_example": "Include carriage return in the separator set and trim whitespace from each parsed list item.",
+  "trap": "Whitespace splitting uses unicode.IsSpace or items are trimmed after splitting.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sysdiglabs/sysdig-mcp-server",
+    "pr_number": 94,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tembleking (Apache-2.0); verbatim comment not stored. Source: https://github.com/sysdiglabs/sysdig-mcp-server/pull/94#discussion_r3933124215 at internal/config/config.go:169.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

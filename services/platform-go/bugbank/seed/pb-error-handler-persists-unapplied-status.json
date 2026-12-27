@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-error-handler-persists-unapplied-status",
+  "bank": "production",
+  "language": "Go",
+  "class": "error-handler-persists-unapplied-status",
+  "category": "data-integrity",
+  "trigger": "Error handler writes newly loaded state into status before apply step fails",
+  "guard_missing": "Persist only previously applied state in status until apply call succeeds",
+  "root_cause": "Error handler after Load persists newly loaded repositories in status, so retries skip reload and keep old schema.",
+  "example": "A failure after loading records new commit hashes, so retry skips reload and keeps old schema",
+  "fix_example": "Pass schemaOrig with nil Repositories to handleError after Load, or record applied and loaded commits separately.",
+  "trap": "Status field is idempotent and retries always re-read it from the server",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sdcio/config-server",
+    "pr_number": 559,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by faebr (Apache-2.0); verbatim comment not stored. Source: https://github.com/sdcio/config-server/pull/559#discussion_r4718318043 at pkg/reconcilers/schema/reconciler.go:243.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-last-deposit-amount-not-cumulative",
+  "bank": "production",
+  "language": "Go",
+  "class": "last-deposit-amount-not-cumulative",
+  "category": "data-integrity",
+  "trigger": "Boolean threshold check uses latest row's amount, not sum of prior rows",
+  "guard_missing": "No accumulation of processed amounts before evaluating threshold",
+  "root_cause": "Threshold flag compares only latest pending deposit amount, ignoring already processed deposit totals.",
+  "example": "Spending-limit flag checks only newest transaction, ignoring earlier ones already exceeding it",
+  "fix_example": "Sum pending deposit amounts with already processed deposits, then compare total against MinActivationBalance.",
+  "trap": "Query already returns a running total per row, so latest row equals sum.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gobitfly/eth2-beaconchain-explorer",
+    "pr_number": 3047,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by remoterami (GPL-3.0); verbatim comment not stored. Source: https://github.com/gobitfly/eth2-beaconchain-explorer/pull/3047#discussion_r2039573028 at handlers/validator.go:306.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

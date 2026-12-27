@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-permit-held-across-retrying-upstream-reads",
+  "bank": "production",
+  "language": "Rust",
+  "class": "permit-held-across-retrying-upstream-reads",
+  "category": "concurrency",
+  "trigger": "Request acquires a finite permit, then performs reads retrying through backoffs",
+  "guard_missing": "Permit is released only at method return, not scoped to local work",
+  "root_cause": "Witness collection holds the shared tracing permit across retry backoff waits, blocking concurrent requests",
+  "example": "Concurrent witness requests exhaust the permit pool during upstream throttling, blocking debug callers",
+  "fix_example": "Release the permit before retry sleeps and reacquire per attempt, or bound total hold time",
+  "trap": "Holding a permit across a single awaited call is normal",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tempoxyz/zones",
+    "pr_number": 1689,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tempoxyz-bot (Apache-2.0); verbatim comment not stored. Source: https://github.com/tempoxyz/zones/pull/1689#discussion_r4259195795 at crates/node/src/rpc.rs:376.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

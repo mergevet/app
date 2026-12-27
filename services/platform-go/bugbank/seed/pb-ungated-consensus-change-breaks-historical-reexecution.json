@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ungated-consensus-change-breaks-historical-reexecution",
+  "bank": "production",
+  "language": "Rust",
+  "class": "ungated-consensus-change-breaks-historical-reexecution",
+  "category": "data-integrity",
+  "trigger": "Consensus-visible precompile behavior changes without a hardfork gate",
+  "guard_missing": "No StorageCtx spec or schedule check gates the new revert path",
+  "root_cause": "Ungated zero-amount revert changes receipt outcomes when pre-upgrade blocks are re-executed",
+  "example": "Upgraded node re-executes a pre-upgrade block, derives different receipts and stalls",
+  "fix_example": "Gate the zero-amount revert on the active hardfork spec check before returning the error",
+  "trap": "Fresh chains without pre-upgrade history never re-execute divergent blocks",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tempoxyz/zones",
+    "pr_number": 1674,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tempoxyz-bot (Apache-2.0); verbatim comment not stored. Source: https://github.com/tempoxyz/zones/pull/1674#discussion_r4265534238 at crates/precompiles/src/inbox/mod.rs:384. Merged near-duplicate pattern: Generalized pattern from public PR review comment by tempoxyz-bot (Apache-2.0); verbatim comment not stored. Source: https://github.com/tempoxyz/zones/pull/1673#discussion_r4223621150 at crates/precompiles/src/outbox/dispatch.rs:56.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

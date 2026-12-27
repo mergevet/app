@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-i18n-key-crashes-without-fallback",
+  "bank": "production",
+  "language": "Python",
+  "class": "missing-i18n-key-crashes-without-fallback",
+  "category": "error-handling",
+  "trigger": "translated string absent from a language pack",
+  "guard_missing": "lookup raises instead of falling back to English",
+  "root_cause": "Translation lookup raises KeyError when key missing from language pack instead of falling back to English.",
+  "example": "A CLI updated to new message keys crashes for users with older language packs installed",
+  "fix_example": "Try target language first, catch KeyError, then fall back to the English pack lookup.",
+  "trap": "Language packs are guaranteed complete or validated against English keys at build time.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ethereum/staking-deposit-cli",
+    "pr_number": 182,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by hwwhww (CC0-1.0); verbatim comment not stored. Source: https://github.com/ethereum/staking-deposit-cli/pull/182#discussion_r612349792 at eth2deposit/utils/intl.py:52.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

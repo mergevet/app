@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-close-detaches-before-cancel-allows-reattach",
+  "bank": "production",
+  "language": "Go",
+  "class": "close-detaches-before-cancel-allows-reattach",
+  "category": "concurrency",
+  "trigger": "Close detaches attribute closers before canceling session, concurrent getter reattaches",
+  "guard_missing": "Mark session closed before detaching resources",
+  "root_cause": "Close detaches attribute closers before canceling the session, letting a concurrent getter reattach a client never cleaned up.",
+  "example": "Concurrent GetClient recreates downstream client after deletion sweep, leaking it",
+  "fix_example": "Cancel and close the session first, then detach and invoke attribute closers under the lock.",
+  "trap": "All session operations are serialized under one lock, preventing concurrent reattachment during close.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "obot-platform/nanobot",
+    "pr_number": 350,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/obot-platform/nanobot/pull/350#discussion_r3618857981 at pkg/mcp/session.go:575.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

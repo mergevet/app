@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-options-mutated-after-init-break-consumers",
+  "bank": "production",
+  "language": "Python",
+  "class": "options-mutated-after-init-break-consumers",
+  "category": "ui-state",
+  "trigger": "Entity options become mutable after initialization while consumers snapshot them once",
+  "guard_missing": "Freeze options at initialization; later changes must recreate the entity",
+  "root_cause": "Options set after initialization, but consumers like Alexa and HomeKit snapshot once",
+  "example": "Settings entity changes options after startup, so voice assistant keeps stale mapping",
+  "fix_example": "Provide options at initialization, or recreate entity whenever options change",
+  "trap": "Consumers re-read options on every use, so late changes stay visible",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "briis/unifiprotect",
+    "pr_number": 361,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bdraco (MIT); verbatim comment not stored. Source: https://github.com/briis/unifiprotect/pull/361#discussion_r762327995 at custom_components/unifiprotect/select.py:245.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

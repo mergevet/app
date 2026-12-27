@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-global-offset-applied-to-all-markers",
+  "bank": "production",
+  "language": "Go",
+  "class": "global-offset-applied-to-all-markers",
+  "category": "data-integrity",
+  "trigger": "One reference marker shifts every citation index in the same response",
+  "guard_missing": "Apply the zero-based offset only to the marker variant that needs it",
+  "root_cause": "A text-wide zeroBased flag shifts every citation index by one, so citations link to wrong URLs.",
+  "example": "Response mixes citation and reference markers; citation links point to the wrong URL",
+  "fix_example": "Apply the plus-one offset only when the matched marker group is reference, leaving citation indices unchanged.",
+  "trap": "Not a bug when only one marker style ever appears in the text",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CJackHwang/ds2api",
+    "pr_number": 343,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/CJackHwang/ds2api/pull/343#discussion_r3152723990 at internal/httpapi/openai/shared/citation_links.go:30.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

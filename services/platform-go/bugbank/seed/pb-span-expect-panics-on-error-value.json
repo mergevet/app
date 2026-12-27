@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-span-expect-panics-on-error-value",
+  "bank": "production",
+  "language": "Rust",
+  "class": "span-expect-panics-on-error-value",
+  "category": "error-handling",
+  "trigger": "command accesses value span with expect() before matching error variant",
+  "guard_missing": "match error variant and return its error instead of panicking",
+  "root_cause": "Input span is unwrapped with expect before checking for an error value, so error inputs panic.",
+  "example": "A command unwraps the input span before checking for an error value, crashing the shell.",
+  "fix_example": "Handle missing span explicitly and return the contained error value instead of calling expect.",
+  "trap": "Safe when input is validated non-error before span extraction, or the panic is recovered.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nushell/engine-q",
+    "pr_number": 932,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sophiajt (MIT); verbatim comment not stored. Source: https://github.com/nushell/engine-q/pull/932#discussion_r799689972 at crates/nu-command/src/conversions/into/filesize.rs:114.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

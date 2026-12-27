@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-disconnected-success-omits-requeue",
+  "bank": "production",
+  "language": "Go",
+  "class": "disconnected-success-omits-requeue",
+  "category": "data-integrity",
+  "trigger": "Transaction succeeds while client disconnected; status set to not-connected without requeue",
+  "guard_missing": "Requeue the resource until reconnection is observed",
+  "root_cause": "Successful transaction while disconnected sets Ready to not-connected without requeue, so a missed reconnect leaves it stuck.",
+  "example": "Config reconciler marks resource Ready TargetNotConnected, never retrying after a missed reconnect event",
+  "fix_example": "Requeue with backoff when resource is left not-connected after a successful transaction.",
+  "trap": "Reconnection always triggers a watch event that re-runs the reconciler for the resource.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sdcio/config-server",
+    "pr_number": 572,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by steiler (Apache-2.0); verbatim comment not stored. Source: https://github.com/sdcio/config-server/pull/572#discussion_r4870226982 at pkg/sdc/target/manager/transactor.go:236.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}
