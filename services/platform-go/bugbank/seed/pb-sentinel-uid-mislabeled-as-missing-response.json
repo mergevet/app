@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sentinel-uid-mislabeled-as-missing-response",
+  "bank": "production",
+  "language": "Python",
+  "class": "sentinel-uid-mislabeled-as-missing-response",
+  "category": "error-handling",
+  "trigger": "Missing-response fallback applies to a sentinel uid designed never to respond",
+  "guard_missing": "No exclusion of the sentinel uid before assigning the missing-response penalty reason",
+  "root_cause": "Missing-response fallback runs before excluding the recycle sentinel uid, assigning a wrong no-response penalty reason.",
+  "example": "A recycle sentinel uid receives a no-response reason though it never responds",
+  "fix_example": "Skip the sentinel uid before the missing-response branch, keeping the None-response AttributeError guard for real miners",
+  "trap": "Not a bug when every uid is a miner expected to respond",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "entrius/gittensor",
+    "pr_number": 109,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by LandynDev (MIT); verbatim comment not stored. Source: https://github.com/entrius/gittensor/pull/109#discussion_r2632499202 at gittensor/validator/evaluation/inspections.py:59.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

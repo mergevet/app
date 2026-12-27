@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-early-return-cancels-in-flight-tasks",
+  "bank": "production",
+  "language": "Go",
+  "class": "early-return-cancels-in-flight-tasks",
+  "category": "concurrency",
+  "trigger": "Non-retryable error returns while up to three concurrent tasks still run",
+  "guard_missing": "Drain the concurrency semaphore and await in-flight tasks before returning",
+  "root_cause": "Non-retryable error returns immediately, so deferred context cancel aborts in-flight tasks.",
+  "example": "Fatal error exits the runner loop; deferred cancel aborts scanners before FinishTask",
+  "fix_example": "Check retryability before backoff, then drain the semaphore and await in-flight tasks.",
+  "trap": "Not a bug when tasks are stateless and safely abandoned.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ConductorOne/baton-sdk",
+    "pr_number": 1245,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by FeliLucero1 (Apache-2.0); verbatim comment not stored. Source: https://github.com/ConductorOne/baton-sdk/pull/1245#discussion_r4778855556 at pkg/connectorrunner/runner.go:342.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

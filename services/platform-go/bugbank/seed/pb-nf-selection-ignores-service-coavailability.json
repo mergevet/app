@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nf-selection-ignores-service-coavailability",
+  "bank": "production",
+  "language": "Go",
+  "class": "nf-selection-ignores-service-coavailability",
+  "category": "api-contract",
+  "trigger": "Provider chosen by one required service without checking other required services",
+  "guard_missing": "Selecting an instance providing all required services together",
+  "root_cause": "Selection picks an NF instance providing one required service without checking the other required service.",
+  "example": "UDM chosen for uecm service lacks sdm service, registration fails despite suitable UDM",
+  "fix_example": "Iterate NF instances and select one whose profile registers all required services.",
+  "trap": "Deployment or spec guarantees the services are co-located on one instance.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "free5gc/amf",
+    "pr_number": 251,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ki225 (Apache-2.0); verbatim comment not stored. Source: https://github.com/free5gc/amf/pull/251#discussion_r4583747717 at internal/gmm/handler.go:1170.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

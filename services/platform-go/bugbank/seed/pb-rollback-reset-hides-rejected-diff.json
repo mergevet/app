@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rollback-reset-hides-rejected-diff",
+  "bank": "production",
+  "language": "Python",
+  "class": "rollback-reset-hides-rejected-diff",
+  "category": "data-integrity",
+  "trigger": "Refresh after a rejected change computes diff after reset_repo reattaches the rejected commit",
+  "guard_missing": "Baseline tree and changed files not captured against last accepted commit before reset",
+  "root_cause": "Baseline diff computed after reset reattaches the rejected commit, so unchanged remotes skip validation.",
+  "example": "Rejected VLAN removal saved as accepted on next refresh against an unchanged remote",
+  "fix_example": "Capture baseline tree and changed files against the last accepted commit before resetting.",
+  "trap": "Only when remote is unchanged and baseline is computed after reset",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SUNET/cnaas-nms",
+    "pr_number": 660,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/SUNET/cnaas-nms/pull/660#discussion_r4911373494 at src/cnaas_nms/db/git.py:417.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

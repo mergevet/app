@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-uncoerced-yaml-value-fails-metadata-match",
+  "bank": "production",
+  "language": "Python",
+  "class": "uncoerced-yaml-value-fails-metadata-match",
+  "category": "api-contract",
+  "trigger": "Configuration value parsed as a number is compared uncoerced against string keys and never matches.",
+  "guard_missing": "Missing coercion of raw values through the record value type before lookup.",
+  "root_cause": "Raw YAML values are compared without running them through the record value type, so numeric keys never match.",
+  "example": "YAML port 8080 as int fails string key match, so its comment is silently dropped.",
+  "fix_example": "Coerce raw values through the record value type before building the key, falling back to raw on failure.",
+  "trap": "Not a bug when inputs are already validated to the native form upstream.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "octodns/octodns-cloudflare",
+    "pr_number": 201,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ross-automation (MIT); verbatim comment not stored. Source: https://github.com/octodns/octodns-cloudflare/pull/201#discussion_r4594555570 at octodns_cloudflare/__init__.py:1318.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-bounds-build-assumes-variable-declaration-order",
+  "bank": "production",
+  "language": "Python",
+  "class": "bounds-build-assumes-variable-declaration-order",
+  "category": "data-integrity",
+  "trigger": "contextual variable declared before regular variables breaks bounds building",
+  "guard_missing": "handle mixed variable kinds independently of declaration order",
+  "root_cause": "Bounds builder assumes contextual variables come after regular ones; declared first, slicing crashes.",
+  "example": "declaring contextual variable first crashes optimization step",
+  "fix_example": "Handle contextual variables position-independently, partitioning variables by kind before building bounds.",
+  "trap": "when contextual variables are always declared last",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "xopt-org/Xopt",
+    "pr_number": 425,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nikitakuklev (Apache-2.0); verbatim comment not stored. Source: https://github.com/xopt-org/Xopt/pull/425#discussion_r3398757698 at xopt/vocs.py:117.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

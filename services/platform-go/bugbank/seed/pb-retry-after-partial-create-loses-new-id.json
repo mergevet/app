@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-after-partial-create-loses-new-id",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "retry-after-partial-create-loses-new-id",
+  "category": "error-handling",
+  "trigger": "Retry after partial success skips create branch, losing the created group id",
+  "guard_missing": "Read the confirmed saved entity id or reuse the draft id on retry",
+  "root_cause": "Retry after failed validation rebuilds the entry without createdGroup, so complete lacks the group id.",
+  "example": "Creation succeeds, rule validation fails, user retries; completion gets undefined and returns to old group",
+  "fix_example": "Persist the created group id into the entry, or read the confirmed saved entity id.",
+  "trap": "Not a bug if retry re-enters creation or the id is recorded.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "TencentBlueKing/bk-monitor",
+    "pr_number": 14126,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by unique0lai (NOASSERTION); verbatim comment not stored. Source: https://github.com/TencentBlueKing/bk-monitor/pull/14126#discussion_r5054451914 at bkmonitor/webpack/src/trace/pages/alarm-governance/hooks/use-workflow.ts:255.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

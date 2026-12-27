@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-collision-suffix-appended-before-expansion",
+  "bank": "production",
+  "language": "Python",
+  "class": "collision-suffix-appended-before-expansion",
+  "category": "data-integrity",
+  "trigger": "unique-name suffix appended to raw path string before expansion",
+  "guard_missing": "expand environment and home before appending collision suffix",
+  "root_cause": "Collision suffix appended before path expansion, breaking environment variable and home expansion.",
+  "example": "output directory $DATA_DIR becomes literal $DATA_DIR_2 directory",
+  "fix_example": "Expand environment and user path first, then append collision suffix.",
+  "trap": "when path already expanded and suffix appended after expansion",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "xopt-org/Xopt",
+    "pr_number": 455,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nikitakuklev (Apache-2.0); verbatim comment not stored. Source: https://github.com/xopt-org/Xopt/pull/455#discussion_r3910898516 at xopt/generators/ga/base.py:137.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-candidate-set-passes-scan",
+  "bank": "production",
+  "language": "Go",
+  "class": "empty-candidate-set-passes-scan",
+  "category": "error-handling",
+  "trigger": "Validator returns success when input evidence exists but yields no candidate matches",
+  "guard_missing": "No indeterminate result for present evidence producing zero candidates",
+  "root_cause": "A present manifest yielding zero candidates returns success, though a non-exhaustive denylist proves nothing.",
+  "example": "A dependency scanner passes a binary whose manifest names a crate absent from the denylist",
+  "fix_example": "Return indeterminate or a warning when evidence exists but yields no candidates, unless another signal approves",
+  "trap": "Not a bug when absence of candidates implies compliance via exhaustive checks",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openshift/check-payload",
+    "pr_number": 360,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by smith-xyz (Apache-2.0); verbatim comment not stored. Source: https://github.com/openshift/check-payload/pull/360#discussion_r4063715261 at internal/validations/validations.go:551.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

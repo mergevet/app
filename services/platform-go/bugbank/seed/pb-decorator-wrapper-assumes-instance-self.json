@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-decorator-wrapper-assumes-instance-self",
+  "bank": "production",
+  "language": "Python",
+  "class": "decorator-wrapper-assumes-instance-self",
+  "category": "api-contract",
+  "trigger": "decorator wrapper binds first argument as self on static or free functions",
+  "guard_missing": "forward arguments unchanged without assuming an instance parameter",
+  "root_cause": "Wrapper signature assumes a leading self argument, breaking static methods; assert-based checks vanish under optimization.",
+  "example": "remap decorator on static method raises TypeError when called",
+  "fix_example": "Wrapper accepts *args, **kwargs and forwards unchanged; raise TypeError explicitly when both names present.",
+  "trap": "when decorator only wraps instance methods invoked with self",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "BerkeleyHCI/PolymorphicBlocks",
+    "pr_number": 527,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/BerkeleyHCI/PolymorphicBlocks/pull/527#discussion_r3472576851 at edg/util/__init__.py:30.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}
