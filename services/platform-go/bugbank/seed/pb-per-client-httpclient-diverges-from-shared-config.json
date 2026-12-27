@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-per-client-httpclient-diverges-from-shared-config",
+  "bank": "production",
+  "language": "Go",
+  "class": "per-client-httpclient-diverges-from-shared-config",
+  "category": "api-contract",
+  "trigger": "Client caches own http client while shared config exposes another wrapper",
+  "guard_missing": "Accessor and per-client transport must reference the same client instance",
+  "root_cause": "Per-client HTTP client is cached separately while shared config's HTTPClient pointer is overwritten by later clients.",
+  "example": "Mutating first.GetConfig().HTTPClient.Timeout has no effect on first client requests",
+  "fix_example": "Make the configuration accessor and each client transport reference one shared HTTP client instance.",
+  "trap": "Each client owns a genuinely independent config and HTTP client copy.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "thousandeyes/thousandeyes-sdk-go",
+    "pr_number": 271,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by phpinhei-te (Apache-2.0); verbatim comment not stored. Source: https://github.com/thousandeyes/thousandeyes-sdk-go/pull/271#discussion_r4871349011 at client/client.go:90.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

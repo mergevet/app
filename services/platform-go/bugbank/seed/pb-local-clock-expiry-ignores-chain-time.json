@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-local-clock-expiry-ignores-chain-time",
+  "bank": "production",
+  "language": "Rust",
+  "class": "local-clock-expiry-ignores-chain-time",
+  "category": "api-contract",
+  "trigger": "Expiry computed from local wall clock, validated by chain against block time",
+  "guard_missing": "No reconciliation with recent chain timestamp or fork's maximum window",
+  "root_cause": "Expiry derives from local wall clock while the chain validates against block time, so skew invalidates transactions",
+  "example": "Sequencer clock five seconds ahead yields transactions the pool rejects as future-dated",
+  "fix_example": "Compute valid_before from a recent L1 block timestamp plus margin, respecting fork limits",
+  "trap": "Synced clocks or wide expiry windows keep transactions inside range",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tempoxyz/zones",
+    "pr_number": 1671,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tempoxyz-bot (Apache-2.0); verbatim comment not stored. Source: https://github.com/tempoxyz/zones/pull/1671#discussion_r4211704262 at crates/sequencer/src/settlement.rs:482.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

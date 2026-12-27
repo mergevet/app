@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-open-before-validation-truncates-target",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "open-before-validation-truncates-target",
+  "category": "data-integrity",
+  "trigger": "Write API opens file with truncate flag before validating data argument",
+  "guard_missing": "No iterable check on data before opening and truncating the file",
+  "root_cause": "Write API opens and truncates the target before validating the data argument, so invalid input destroys the existing file.",
+  "example": "Write file with object argument truncates existing file then rejects with bare TypeError",
+  "fix_example": "Validate that data is a string, buffer or iterable before opening the target with truncate flags.",
+  "trap": "Data is always validated as iterable or string before opening.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pmatos/jsse",
+    "pr_number": 1342,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by pmatos (MIT); verbatim comment not stored. Source: https://github.com/pmatos/jsse/pull/1342#discussion_r4383462499 at node-lib/internal/fs/promises.js:209.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

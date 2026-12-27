@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cache-first-serves-mutable-shell-stale",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "cache-first-serves-mutable-shell-stale",
+  "category": "data-integrity",
+  "trigger": "Fetch handler serves mutable HTML or data cache-first with no freshness check",
+  "guard_missing": "Use network-first or stale-while-revalidate for mutable resources, cache-first only fingerprinted",
+  "root_cause": "Fetch handler serves mutable HTML cache-first with no freshness check, so users run outdated app versions",
+  "example": "A cache-first index.html keeps users running an app version from months ago",
+  "fix_example": "Serve mutable documents stale-while-revalidate or network-first; reserve cache-first for fingerprinted assets",
+  "trap": "Not a bug when cache-first applies only to fingerprinted immutable static assets",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "aporia.systems",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (aporia.systems); verbatim page text not stored. Source: https://aporia.systems/blog/offline-first-service-workers.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "typescript"
+    ]
+  }
+}

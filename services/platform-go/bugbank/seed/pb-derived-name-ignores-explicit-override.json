@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-derived-name-ignores-explicit-override",
+  "bank": "production",
+  "language": "Go",
+  "class": "derived-name-ignores-explicit-override",
+  "category": "api-contract",
+  "trigger": "Name option overrides service account name but shared name helper stays unaware",
+  "guard_missing": "Derived name helper must honor overrides used by reconciler consumers",
+  "root_cause": "Explicit service-account name override is stored on resource, but shared name helper still derives default name.",
+  "example": "Service account name override set in option is not picked up by adapters",
+  "fix_example": "Derive service-account name from override consistently across option, helper, and adapters.",
+  "trap": "No option overrides the service-account name, or every consumer shares one helper.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "triggermesh/triggermesh",
+    "pr_number": 1372,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tzununbekov (Apache-2.0); verbatim comment not stored. Source: https://github.com/triggermesh/triggermesh/pull/1372#discussion_r1149156619 at pkg/apis/common/v1alpha1/gcp_types.go:33.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

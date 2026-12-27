@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-refactor-drops-preserved-profile-field",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "refactor-drops-preserved-profile-field",
+  "category": "data-integrity",
+  "trigger": "Form refactor rebuilds payload from edited fields, dropping preserved web3mailPreferences",
+  "guard_missing": "Carry existing untouched fields like web3mailPreferences into rebuilt upload object",
+  "root_cause": "Upload rebuilds payload without carrying existing web3mailPreferences, erasing stored preferences on edit",
+  "example": "Profile edit uploads new JSON without existing preferences field, erasing stored preferences",
+  "fix_example": "Include preserved existing fields like web3mailPreferences in rebuilt upload payload, not only edited fields",
+  "trap": "Not a bug if deliberately deprecated or migration handles old data",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "TalentLayer-Labs/starter-kit",
+    "pr_number": 21,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by 0xRomain (Apache-2.0); verbatim comment not stored. Source: https://github.com/TalentLayer-Labs/starter-kit/pull/21#discussion_r1343626789 at src/components/Form/ProfileForm.tsx:85.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

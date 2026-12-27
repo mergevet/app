@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-genesis-invulnerable-account-missing-endowment",
+  "bank": "production",
+  "language": "Rust",
+  "class": "genesis-invulnerable-account-missing-endowment",
+  "category": "api-contract",
+  "trigger": "Chain spec lists invulnerable account absent from endowed genesis balances",
+  "guard_missing": "Validate invulnerable accounts are endowed before runtime starts",
+  "root_cause": "Genesis config accepts invulnerable authority accounts without requiring an endowed balance, so node startup panics.",
+  "example": "Substrate node panics at startup when authority account lacks existential deposit",
+  "fix_example": "Validate invulnerable accounts have an endowed balance before startup, or auto-endow them in genesis.",
+  "trap": "Not a bug when genesis auto-endows invulnerables or validates balances.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "paritytech/statemint",
+    "pr_number": 71,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by JesseAbram (Apache-2.0); verbatim comment not stored. Source: https://github.com/paritytech/statemint/pull/71#discussion_r633484984 at node/src/chain_spec.rs:489.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

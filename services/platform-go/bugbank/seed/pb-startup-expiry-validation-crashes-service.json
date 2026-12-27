@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-startup-expiry-validation-crashes-service",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "startup-expiry-validation-crashes-service",
+  "category": "api-contract",
+  "trigger": "form expiration date passes while running, then server restarts",
+  "guard_missing": "expiration checked before use, not inside startup schema parse",
+  "root_cause": "Expiration predicate evaluated during startup config parse, so dates expiring later fail schema and abort boot.",
+  "example": "An API restart after a form link expires fails schema parsing and refuses to start",
+  "fix_example": "Validate expiration when consuming the form in ticket assigner and mailer; startup schema accepts any valid date.",
+  "trap": "Config reparsed only on use, or expired forms are pruned before restart.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ducompsoc/durhack",
+    "pr_number": 294,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Lordfirespeed (unknown); verbatim comment not stored. Source: https://github.com/ducompsoc/durhack/pull/294#discussion_r4178711757 at server/src/config/schema.ts:90.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

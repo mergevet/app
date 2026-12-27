@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zero-grad-inside-microbatch-loop",
+  "bank": "production",
+  "language": "Python",
+  "class": "zero-grad-inside-microbatch-loop",
+  "category": "data-integrity",
+  "trigger": "Optimizer zero_grad runs inside gradient accumulation loop, discarding earlier micro-batch gradients",
+  "guard_missing": "Zero gradients only after optimizer step, outside micro-batch accumulation loop",
+  "root_cause": "zero_grad runs each micro-batch during accumulation, wiping earlier gradients so only last contributes",
+  "example": "Training loop calls zero_grad each micro-batch before backward, wiping accumulated gradients",
+  "fix_example": "Call zero_grad once after optimizer step, outside micro-batch accumulation loop",
+  "trap": "Not a bug when each micro-batch is stepped separately without accumulation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "PrimeIntellect-ai/prime-diloco",
+    "pr_number": 178,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Jackmin801 (Apache-2.0); verbatim comment not stored. Source: https://github.com/PrimeIntellect-ai/prime-diloco/pull/178#discussion_r1887104690 at src/zeroband/global_ddp.py:81.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

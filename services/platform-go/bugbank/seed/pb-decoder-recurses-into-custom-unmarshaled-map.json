@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-decoder-recurses-into-custom-unmarshaled-map",
+  "bank": "production",
+  "language": "Go",
+  "class": "decoder-recurses-into-custom-unmarshaled-map",
+  "category": "api-contract",
+  "trigger": "Decoder keeps recursing into map keys after a custom unmarshaler handled it",
+  "guard_missing": "Stop recursion once the custom unmarshaler returns, or decode keys properly",
+  "root_cause": "Decoder keeps recursing into map keys after custom unmarshal loads map, casting typed keys to string and panicking.",
+  "example": "Map structure casts typed architecture key to string and panics in decoder",
+  "fix_example": "Stop decoding once custom unmarshaler handles the field, or decode map keys without string casting.",
+  "trap": "Not a bug when decoder honors the custom unmarshaler as terminal.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openclarity/openclarity",
+    "pr_number": 763,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ramizpolic (Apache-2.0); verbatim comment not stored. Source: https://github.com/openclarity/openclarity/pull/763#discussion_r1726964308 at api/types/asset.go:55.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-order-cancel-skips-balance-refund",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "order-cancel-skips-balance-refund",
+  "category": "data-integrity",
+  "trigger": "Order paid from wallet balance or card is cancelled without reversing the charge",
+  "guard_missing": "Credit the prepaid amount back to user balance on cancellation",
+  "root_cause": "Order cancellation updates status without reversing wallet or card charge, leaving user balance permanently debited.",
+  "example": "Cancelling a wallet-paid order changes status to cancelled but leaves user balance debited",
+  "fix_example": "On cancellation of wallet-paid or card-paid orders, credit the paid amount back to user balance.",
+  "trap": "Not a bug when payment is cash on delivery or cancellation is rolled back.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Advanced-computer-lab-2024/Rahhal",
+    "pr_number": 219,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by AliShokryy (Apache-2.0); verbatim comment not stored. Source: https://github.com/Advanced-computer-lab-2024/Rahhal/pull/219#discussion_r1863516806 at client/src/features/home/components/my-orders-section/OrderDetails.tsx:48.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

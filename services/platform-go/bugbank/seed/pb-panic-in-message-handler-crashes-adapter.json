@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-panic-in-message-handler-crashes-adapter",
+  "bank": "production",
+  "language": "Go",
+  "class": "panic-in-message-handler-crashes-adapter",
+  "category": "error-handling",
+  "trigger": "Per-message handler panics on transient delivery failure instead of returning",
+  "guard_missing": "Error should be logged and loop continued without panicking",
+  "root_cause": "Message handler panics on transient emit failure instead of logging error and continuing the receive loop.",
+  "example": "Single failed emit panics and terminates the source adapter goroutine",
+  "fix_example": "Log the emit error, do not acknowledge the failed message, and continue the message loop.",
+  "trap": "Panic reserved for unrecoverable startup misconfiguration, not per-message delivery failures.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "triggermesh/triggermesh",
+    "pr_number": 1319,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by odacremolbap (Apache-2.0); verbatim comment not stored. Source: https://github.com/triggermesh/triggermesh/pull/1319#discussion_r1105649089 at pkg/sources/adapter/solacesource/adapter.go:143.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

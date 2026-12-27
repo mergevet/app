@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-replaced-key-silently-breaks-existing-payloads",
+  "bank": "production",
+  "language": "Go",
+  "class": "replaced-key-silently-breaks-existing-payloads",
+  "category": "data-integrity",
+  "trigger": "Stored key ID stays constant when the secret is replaced under the same name",
+  "guard_missing": "Bind key ID to a fingerprint of key material and reject mismatches",
+  "root_cause": "Key ID stays constant while material changes, so old ciphertexts silently become undecryptable after in-place rotation.",
+  "example": "Rotating the key for key-1 leaves old ciphertexts undecryptable with no error until read",
+  "fix_example": "Bind the stored ID to an HMAC-SHA256 key fingerprint and reject decryption when the fingerprint changes.",
+  "trap": "Stored key IDs are derived from key material or keys are never replaced in place",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sdcio/config-server",
+    "pr_number": 579,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by faebr (Apache-2.0); verbatim comment not stored. Source: https://github.com/sdcio/config-server/pull/579#discussion_r4974858964 at pkg/keyring/keyring.go:1.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}
