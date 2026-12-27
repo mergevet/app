@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-null-date-passed-to-formatter",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "null-date-passed-to-formatter",
+  "category": "error-handling",
+  "trigger": "Session start falls back to null when the program start is falsy",
+  "guard_missing": "Formatting code runs without checking associated program presence",
+  "root_cause": "Formatting helpers run without the hasAssociatedProgram check, so null start reaches the date formatter.",
+  "example": "Date formatter receives null and throws an invalid time value during render",
+  "fix_example": "Gate the formatting behind hasAssociatedProgram or null-check the start before formatting.",
+  "trap": "When the guard variable already short-circuits the render path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sanity-io/structured-content-2022",
+    "pr_number": 160,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by oyvind-stenhaug (unknown); verbatim comment not stored. Source: https://github.com/sanity-io/structured-content-2022/pull/160#discussion_r857527310 at web/pages/program/[slug].tsx:156.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

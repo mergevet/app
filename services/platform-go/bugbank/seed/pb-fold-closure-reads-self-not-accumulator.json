@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fold-closure-reads-self-not-accumulator",
+  "bank": "production",
+  "language": "Rust",
+  "class": "fold-closure-reads-self-not-accumulator",
+  "category": "data-integrity",
+  "trigger": "Fold or reduce closure reads the captured self instead of the accumulated value",
+  "guard_missing": "Fold step never uses the accumulator parameter it receives",
+  "root_cause": "The fold closure reads the original chain instead of the accumulator, discarding earlier reductions.",
+  "example": "Reducing chain blocks references the original chain each step, discarding earlier accumulated results",
+  "fix_example": "Replace self with the accumulator parameter inside the fold closure.",
+  "trap": "Not a bug when self is immutable source data equal to the accumulator",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ChainSafe/mina-rs",
+    "pr_number": 283,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by hanabi1224 (unknown); verbatim comment not stored. Source: https://github.com/ChainSafe/mina-rs/pull/283#discussion_r971669741 at consensus/src/common.rs:184.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

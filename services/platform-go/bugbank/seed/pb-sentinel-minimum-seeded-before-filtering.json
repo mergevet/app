@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sentinel-minimum-seeded-before-filtering",
+  "bank": "production",
+  "language": "Go",
+  "class": "sentinel-minimum-seeded-before-filtering",
+  "category": "data-integrity",
+  "trigger": "minimum accumulator seeded from index zero which filtering may skip",
+  "guard_missing": "seed from first element passing the filter and error when none",
+  "root_cause": "Minimum accumulator seeds at index zero; a filtered-out first node leaves the sentinel value.",
+  "example": "inactive first node leaves zero version minimum, restore downgrades to slow path",
+  "fix_example": "Seed from the first element passing the filter; return an error when none qualify.",
+  "trap": "filters that can never reject the first element keep the seed valid",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aerospike/backup-go",
+    "pr_number": 629,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by korotkov-aerospike (Apache-2.0); verbatim comment not stored. Source: https://github.com/aerospike/backup-go/pull/629#discussion_r5028868743 at pkg/asinfo/client_cluster.go:42.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

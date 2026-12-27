@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-signal-reset-kills-deferred-cleanup",
+  "bank": "production",
+  "language": "Go",
+  "class": "signal-reset-kills-deferred-cleanup",
+  "category": "resource-lifecycle",
+  "trigger": "signal.Reset restores default SIGINT action, aborting before deferred cleanup runs",
+  "guard_missing": "No context-independent cleanup; abrupt default-signal termination skips deferred deletion",
+  "root_cause": "signal.Reset restores default SIGINT handling, killing the process before deferred cleanup can run.",
+  "example": "Ctrl+C during a long image pull skips deferred pod deletion, leaking the pod",
+  "fix_example": "Drop signal.Reset so context cancellation still triggers; keep deferred cleanup context-independent.",
+  "trap": "Resetting signals is harmless when no deferred cleanup relies on cancellation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "deckhouse/deckhouse-cli",
+    "pr_number": 454,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Glitchy-Sheep (Apache-2.0); verbatim comment not stored. Source: https://github.com/deckhouse/deckhouse-cli/pull/454#discussion_r3870936049 at internal/network/istio/istio.go:69.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

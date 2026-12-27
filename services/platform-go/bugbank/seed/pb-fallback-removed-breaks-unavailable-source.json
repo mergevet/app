@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fallback-removed-breaks-unavailable-source",
+  "bank": "production",
+  "language": "Rust",
+  "class": "fallback-removed-breaks-unavailable-source",
+  "category": "error-handling",
+  "trigger": "A preferred data source's fallback source is deleted in a refactor",
+  "guard_missing": "No retained fallback when the preferred source cannot be opened",
+  "root_cause": "Replacing the libc fallback with mountinfo-only reads makes enumeration fail where mountinfo is unavailable",
+  "example": "Mount discovery hard-fails opening /proc/self/mountinfo in a chroot without procfs, where it previously worked",
+  "fix_example": "Fall back to getmntent when reading mountinfo fails so restricted environments still enumerate mounts",
+  "trap": "Fallback removal paired with an environment check, or the fallback itself was broken",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Byron/trash-rs",
+    "pr_number": 155,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Byron/trash-rs/pull/155#discussion_r4423062996 at src/freedesktop.rs:758.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

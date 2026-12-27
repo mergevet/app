@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-timed-out-operation-skips-retry-list",
+  "bank": "production",
+  "language": "Rust",
+  "class": "timed-out-operation-skips-retry-list",
+  "category": "data-integrity",
+  "trigger": "operation that times out then later fails exits without joining retry list",
+  "guard_missing": "record operation as pending on timeout before returning success path",
+  "root_cause": "Timeout path returns success without recording the operation as pending, so later failure is never retried.",
+  "example": "timed-out payment later settles as failed and no reconciliation ever retries it",
+  "fix_example": "Record operation in pending retry list on timeout before returning, so later failures reconcile.",
+  "trap": "when timeout already guarantees the operation was paid and completed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "MutinyWallet/mutiny-node",
+    "pr_number": 1164,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by AnthonyRonning (MIT); verbatim comment not stored. Source: https://github.com/MutinyWallet/mutiny-node/pull/1164#discussion_r1594446577 at mutiny-core/src/nostr/nwc.rs:1006.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

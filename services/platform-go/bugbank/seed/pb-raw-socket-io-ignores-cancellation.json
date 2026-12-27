@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-raw-socket-io-ignores-cancellation",
+  "bank": "production",
+  "language": "Go",
+  "class": "raw-socket-io-ignores-cancellation",
+  "category": "concurrency",
+  "trigger": "manual connection reads and writes continue after context cancellation",
+  "guard_missing": "closing the socket when the context ends so pending I/O unblocks",
+  "root_cause": "Manually managed socket reads and writes ignore context cancellation, keeping canceled probes blocked.",
+  "example": "frozen response keeps canceled prober alive until its full deadline expires",
+  "fix_example": "Close the connection when the context ends so pending reads and writes unblock.",
+  "trap": "Transports whose reads natively observe context cancellation.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "getlantern/radiance",
+    "pr_number": 844,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/getlantern/radiance/pull/844#discussion_r5002545541 at internal/proxylessprobe/probe.go:163.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

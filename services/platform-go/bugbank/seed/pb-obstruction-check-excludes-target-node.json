@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-obstruction-check-excludes-target-node",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "obstruction-check-excludes-target-node",
+  "category": "ui-state",
+  "trigger": "routed edge obstruction check omits target node from blocked rectangles",
+  "guard_missing": "target card not included in horizontal segment collision test",
+  "root_cause": "Obstruction test excludes the target node, so horizontal segments cross the target card.",
+  "example": "right-to-left goto draws initial horizontal segment straight through the target card",
+  "fix_example": "Include the target node in the blocked-rectangle check before drawing horizontal segments.",
+  "trap": "When target never shares a row with source.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jentic/jentic-arazzo-tools",
+    "pr_number": 370,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/jentic/jentic-arazzo-tools/pull/370#discussion_r4871472448 at packages/jentic-arazzo-ui/src/edges/routing.ts:35.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

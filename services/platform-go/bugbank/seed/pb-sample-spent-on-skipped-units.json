@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sample-spent-on-skipped-units",
+  "bank": "production",
+  "language": "Go",
+  "class": "sample-spent-on-skipped-units",
+  "category": "data-integrity",
+  "trigger": "random sampling allocates shares to candidates that the checker later skips unconditionally",
+  "guard_missing": "plan does not exclude units that fail the skip filter before allocation",
+  "root_cause": "Sampling allocates shares to data-only segments the checker later skips, shrinking the checked sample.",
+  "example": "validator requests ten segments, three land on manifest-less streams, only seven checked",
+  "fix_example": "Exclude data-only segments from the plan and reallocate their share to manifest-backed units.",
+  "trap": "When skipped units are legitimately part of the reported coverage",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aerospike/backup-go",
+    "pr_number": 655,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by korotkov-aerospike (Apache-2.0); verbatim comment not stored. Source: https://github.com/aerospike/backup-go/pull/655#discussion_r4753431304 at pkg/server/segvalidator/streamers/sample.go:223.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}
