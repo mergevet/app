@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unmount-fetch-cancellation-dropped",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unmount-fetch-cancellation-dropped",
+  "category": "concurrency",
+  "trigger": "Page fetches moved into shared store; unmount cleanup that aborted them was removed",
+  "guard_missing": "Abort store fetches in an effect cleanup when the page unmounts",
+  "root_cause": "Unmount cleanup that auto-aborted in-flight fetches was removed when fetches moved into shared stores.",
+  "example": "A user navigates away while series and compute plans are still loading; the requests keep running and update state.",
+  "fix_example": "Return an effect cleanup that aborts pending store fetches when the page unmounts.",
+  "trap": "Not a bug if the store fetch layer itself aborts requests on component unmount",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Substra/substra-frontend",
+    "pr_number": 159,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jmorel (Apache-2.0); verbatim comment not stored. Source: https://github.com/Substra/substra-frontend/pull/159#discussion_r1173559752 at src/routes/compare/Compare.tsx:35.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

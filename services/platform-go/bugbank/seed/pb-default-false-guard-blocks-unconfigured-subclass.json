@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-default-false-guard-blocks-unconfigured-subclass",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "default-false-guard-blocks-unconfigured-subclass",
+  "category": "ui-state",
+  "trigger": "New onClick guard reads shouldBegin from getDefaultCfgs(), whose default is false",
+  "guard_missing": "No check that the subclass actually configured shouldBegin before applying deny-by-default",
+  "root_cause": "Deny-by-default shouldBegin reads the base default for unconfigured subclasses, blocking every click.",
+  "example": "resource-graph.tsx registers the plugin with trigger:'click' only; every node click returns early",
+  "fix_example": "Apply shouldBegin only when explicitly configured, or give unconfigured registrations a permissive default.",
+  "trap": "Not a bug for subclasses that set their own shouldBegin.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "TencentBlueKing/bk-monitor",
+    "pr_number": 14114,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by liangling0628 (NOASSERTION); verbatim comment not stored. Source: https://github.com/TencentBlueKing/bk-monitor/pull/14114#discussion_r5053815473 at bkmonitor/webpack/src/trace/pages/failure/failure-topo/tooltip/resource-tooltip-plugin.ts:105.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-wasm-export-panics-on-use",
+  "bank": "production",
+  "language": "Rust",
+  "class": "missing-wasm-export-panics-on-use",
+  "category": "error-handling",
+  "trigger": "WASM module lacks an expected export that is resolved only when a font triggers shaping",
+  "guard_missing": "upfront validation of required exports during instance initialization",
+  "root_cause": "Required WASM exports resolve lazily during shaping, so a missing export panics on a bad font.",
+  "example": "A plugin binary missing the memory export passes loading, then panics the host on first shaped glyph",
+  "fix_example": "Validate all required exports at instance initialization and return an error instead of unwrapping later.",
+  "trap": "When the host already returns a typed error for missing exports instead of unwrapping",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "harfbuzz/rustybuzz",
+    "pr_number": 122,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by laurmaedje (MIT); verbatim comment not stored. Source: https://github.com/harfbuzz/rustybuzz/pull/122#discussion_r1667364892 at src/hb/shape_wasm.rs:161.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

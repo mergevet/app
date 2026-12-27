@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-discarded-status-yields-wrong-hint",
+  "bank": "production",
+  "language": "Go",
+  "class": "discarded-status-yields-wrong-hint",
+  "category": "error-handling",
+  "trigger": "A returned status value is discarded, so one fixed hint serves all cases",
+  "guard_missing": "Branch the recovery hint on the discarded status",
+  "root_cause": "Discarded Resolution status makes the recovery hint always suggest rebuilding the cache, even for archive-fetched images.",
+  "example": "A CLI always suggests rebuilding a cache, even for records fetched on demand",
+  "fix_example": "Branch the hint on the returned resolution status, mirroring the MCP handler that handles archived and conversion failures.",
+  "trap": "Not a bug when all resolution sources share the same recovery instruction",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "higebu/3gpp-mcp",
+    "pr_number": 170,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by higebu (MIT); verbatim comment not stored. Source: https://github.com/higebu/3gpp-mcp/pull/170#discussion_r3740949542 at cmd/3gpp-mcp/query.go:706.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

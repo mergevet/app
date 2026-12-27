@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-bitwise-not-byte-check-always-false",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "bitwise-not-byte-check-always-false",
+  "category": "api-contract",
+  "trigger": "Byte-value check written as bitwise complement negation copied from an 8-bit language",
+  "guard_missing": "No equality comparison for the byte value under 32-bit complement semantics",
+  "root_cause": "32-bit bitwise complement makes !~0xff false, so the intended byte-equality check never matches.",
+  "example": "JavaScript !~0xff evaluates to false, so a full-byte branch never executes",
+  "fix_example": "Compare the byte explicitly with equality instead of relying on 32-bit bitwise complement negation.",
+  "trap": "When complement negation intentionally tests for negative one only",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "creditkarma/thrift-server",
+    "pr_number": 123,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bradley-marker-ck (Apache-2.0); verbatim comment not stored. Source: https://github.com/creditkarma/thrift-server/pull/123#discussion_r364019701 at packages/thrift-server-core/src/main/Int64.ts:200.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-timestamp-recorded-at-consumption-not-creation",
+  "bank": "production",
+  "language": "Python",
+  "class": "timestamp-recorded-at-consumption-not-creation",
+  "category": "concurrency",
+  "trigger": "Background rendering delays displaying items whose timeline position uses draw time",
+  "guard_missing": "Plan creation timestamp not captured when the planned motion is built",
+  "root_cause": "Trajectory timeline uses viewer draw time instead of plan creation time, delaying each plan.",
+  "example": "Sequentially drawn plans shift each trajectory's wall-clock start by earlier plans' rendering time",
+  "fix_example": "Stamp planned_at with time.monotonic at plan build; place trajectory at planned_at minus origin.",
+  "trap": "Display order intentionally keyed to draw time, not planning timeline.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wandelbotsgmbh/wandelbots-nova",
+    "pr_number": 615,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by biering (Apache-2.0); verbatim comment not stored. Source: https://github.com/wandelbotsgmbh/wandelbots-nova/pull/615#discussion_r5031925750 at nova/viewers/manager.py:100.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

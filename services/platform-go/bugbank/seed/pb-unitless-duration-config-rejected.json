@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unitless-duration-config-rejected",
+  "bank": "production",
+  "language": "Go",
+  "class": "unitless-duration-config-rejected",
+  "category": "api-contract",
+  "trigger": "strict duration parser rejects documented unitless numeric seconds configuration",
+  "guard_missing": "accept numeric seconds or update example and document migration",
+  "root_cause": "Parser now requires duration units, but published configuration examples still use bare numeric seconds.",
+  "example": "configuration with timeout 120 aborts scanning after parser change",
+  "fix_example": "Accept unitless numbers as seconds or update documented examples to duration strings with migration note.",
+  "trap": "when configuration format explicitly requires duration units with suffixes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CompassSecurity/pipeleek",
+    "pr_number": 738,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/CompassSecurity/pipeleek/pull/738#discussion_r4205262584 at internal/cmd/gitlab/scan/scan.go:119.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

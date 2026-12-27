@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-metadata-setattr-skips-truncate-fast-path",
+  "bank": "production",
+  "language": "Rust",
+  "class": "metadata-setattr-skips-truncate-fast-path",
+  "category": "resource-lifecycle",
+  "trigger": "size combined with mode metadata forces full file copy before truncate",
+  "guard_missing": "reserve copy-up with truncate before publishing combined metadata",
+  "root_cause": "Combined size and metadata setattr forces full lower-file copy before truncating, under lock.",
+  "example": "chmod plus truncate on large file copies gigabytes under lock",
+  "fix_example": "Reserve combined metadata copy-up with truncate enabled in one operation.",
+  "trap": "when file already on upper layer needs no copy",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ChaoyiHuang/sandswap",
+    "pr_number": 112,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ChaoyiHuang (NOASSERTION); verbatim comment not stored. Source: https://github.com/ChaoyiHuang/sandswap/pull/112#discussion_r4961634066 at vmm/virtiofsd/src/sandswapfs.rs:1700.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

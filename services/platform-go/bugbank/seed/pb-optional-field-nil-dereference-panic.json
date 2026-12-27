@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-optional-field-nil-dereference-panic",
+  "bank": "production",
+  "language": "Go",
+  "class": "optional-field-nil-dereference-panic",
+  "category": "error-handling",
+  "trigger": "malformed request omits optional information element later dereferenced unchecked",
+  "guard_missing": "explicit nil checks returning mandatory field missing error",
+  "root_cause": "Mandatory location and node elements dereferenced without nil checks on malformed requests.",
+  "example": "callback handler panics when location element is absent",
+  "fix_example": "Check both elements for nil; respond 400 mandatory IE missing.",
+  "trap": "when protocol guarantees the element is always present",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "free5gc/amf",
+    "pr_number": 215,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by roundspring2003 (Apache-2.0); verbatim comment not stored. Source: https://github.com/free5gc/amf/pull/215#discussion_r3243646421 at internal/sbi/processor/callback.go:282.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

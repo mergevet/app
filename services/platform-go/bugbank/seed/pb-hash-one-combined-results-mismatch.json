@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hash-one-combined-results-mismatch",
+  "bank": "production",
+  "language": "Rust",
+  "class": "hash-one-combined-results-mismatch",
+  "category": "api-contract",
+  "trigger": "Composite hash built by calling hash_one repeatedly and combining returned u64 values",
+  "guard_missing": "Values must feed one Hasher via Hash::hash instead of combining separate hash_one outputs",
+  "root_cause": "Hash impl combines separate hash_one outputs, diverging from single-Hasher hashing of the composed key.",
+  "example": "A custom Hash impl combines hash_one outputs, so single-Hasher lookups never match stored keys",
+  "fix_example": "Feed all fields into one Hasher via Hash::hash; combine states inside write, not hash_one outputs.",
+  "trap": "Single value hashed directly for one table lookup, not a composed key.",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "docs.rs",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (docs.rs); verbatim page text not stored. Source: https://docs.rs/rustmax/latest/rustmax/core/hash/trait.BuildHasher.html.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "rust"
+    ]
+  }
+}

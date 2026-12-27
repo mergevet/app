@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mmapped-ring-read-without-volatile",
+  "bank": "production",
+  "language": "Rust",
+  "class": "mmapped-ring-read-without-volatile",
+  "category": "concurrency",
+  "trigger": "Userspace reads and writes kernel-shared mmapped ring entries through ordinary struct access",
+  "guard_missing": "Shared mmapped fields need volatile or atomic accesses with explicit ordering",
+  "root_cause": "Shared mmap ring entries use plain struct accesses, allowing compiler caching and data races with KVM.",
+  "example": "Plain loads on a device-shared ring buffer let the compiler cache stale flags",
+  "fix_example": "Use read_volatile for entries and write_volatile or atomic acquire/release for flags when updating the ring.",
+  "trap": "Not a bug when the mapping is process-private with no thread or device access.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rust-vmm/kvm",
+    "pr_number": 344,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by roypat (unknown); verbatim comment not stored. Source: https://github.com/rust-vmm/kvm/pull/344#discussion_r2332226721 at kvm-ioctls/src/ioctls/mod.rs:101.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

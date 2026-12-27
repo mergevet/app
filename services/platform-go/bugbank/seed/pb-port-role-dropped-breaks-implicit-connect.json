@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-port-role-dropped-breaks-implicit-connect",
+  "bank": "production",
+  "language": "Python",
+  "class": "port-role-dropped-breaks-implicit-connect",
+  "category": "api-contract",
+  "trigger": "refactor removes the role tag a port needs for implicit-connect resolution",
+  "guard_missing": "role tags that implicit resolution matches on must be carried over in the restructured port declaration",
+  "root_cause": "iovdd port no longer carries the Power role, so ImplicitConnect cannot resolve the power rail.",
+  "example": "Rp2040_Device.iovdd VoltageSink drops its [Power] role so ImplicitConnect(..., [Power]) no longer wires the supply rail",
+  "fix_example": "Restore the [Power] role on the iovdd VoltageSink port declaration.",
+  "trap": "Not a bug when the rail is intentionally excluded from implicit power connect",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "BerkeleyHCI/PolymorphicBlocks",
+    "pr_number": 502,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/BerkeleyHCI/PolymorphicBlocks/pull/502#discussion_r3329207593 at edg/parts/microcontroller/Rp2040.py:65.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

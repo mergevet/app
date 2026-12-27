@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nested-call-mixes-outer-and-own-ids",
+  "bank": "production",
+  "language": "Python",
+  "class": "nested-call-mixes-outer-and-own-ids",
+  "category": "data-integrity",
+  "trigger": "nested program invocation inherits outer app and run id but uses own program id",
+  "guard_missing": "route checkpoints and progress using one consistent program identity",
+  "root_cause": "Nested calls inherit outer app and run identifiers while using their own program id.",
+  "example": "inner program sends checkpoint to its own topic carrying outer run id",
+  "fix_example": "Derive one consistent program identity, passing outer context or own id uniformly.",
+  "trap": "when nested call intentionally shares the outer program identity",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wandelbotsgmbh/wandelbots-nova",
+    "pr_number": 590,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mkhe93 (Apache-2.0); verbatim comment not stored. Source: https://github.com/wandelbotsgmbh/wandelbots-nova/pull/590#discussion_r4927986751 at nova/program/function.py:158.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

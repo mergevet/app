@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-path-prefix-ignored-by-loader",
+  "bank": "production",
+  "language": "Python",
+  "class": "path-prefix-ignored-by-loader",
+  "category": "api-contract",
+  "trigger": "Builder receives a path prefix but the stack-height loader always reads the default crosswalk",
+  "guard_missing": "Thread the path prefix through every loader merged into the build",
+  "root_cause": "Stack-height and association loaders ignore path_prefix, reading the default crosswalk instead of the selected archive outputs.",
+  "example": "An archive-prefix build mixes default crosswalk with prefixed CEMS data or fails absent the default",
+  "fix_example": "Pass the path prefix into stack-height and association loaders so every merged table reads the same outputs.",
+  "trap": "Not a bug when the prefix affects nothing other loaders read.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "singularity-energy/open-grid-emissions",
+    "pr_number": 489,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/singularity-energy/open-grid-emissions/pull/489#discussion_r4655471060 at src/oge/output_egrid_file.py:625.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

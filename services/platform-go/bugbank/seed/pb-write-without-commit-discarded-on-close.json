@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-write-without-commit-discarded-on-close",
+  "bank": "production",
+  "language": "Go",
+  "class": "write-without-commit-discarded-on-close",
+  "category": "data-integrity",
+  "trigger": "Code executes INSERT or UPDATE statements on a connection with implicit transactions and never commits",
+  "guard_missing": "No commit() or rollback() before connection close, missing transaction completion check",
+  "root_cause": "Implicit transaction never committed, so connection close rolls the writes back.",
+  "example": "Banking transfer debit executes, exception skips credit, connection closes and the debit silently vanishes",
+  "fix_example": "Wrap related writes in an explicit transaction and commit, or rollback on error.",
+  "trap": "Autocommit connections and read-only SELECTs need no explicit commit.",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "pynative.com",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (pynative.com); verbatim page text not stored. Source: https://pynative.com/python-sqlite-transactions/.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "go"
+    ]
+  }
+}

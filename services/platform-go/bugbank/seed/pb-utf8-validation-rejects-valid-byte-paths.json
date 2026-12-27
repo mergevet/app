@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-utf8-validation-rejects-valid-byte-paths",
+  "bank": "production",
+  "language": "Rust",
+  "class": "utf8-validation-rejects-valid-byte-paths",
+  "category": "api-contract",
+  "trigger": "Filesystem paths cross an IPC boundary decoded as UTF-8 strings",
+  "guard_missing": "No byte-preserving path type; non-UTF8 paths rejected before use",
+  "root_cause": "IPC decodes filesystem paths as UTF-8 strings, rejecting valid non-UTF-8 byte paths.",
+  "example": "A daemon refuses to build a project whose directory name contains invalid UTF-8",
+  "fix_example": "Carry paths as raw bytes across the IPC boundary; validate only at display.",
+  "trap": "Protocol field genuinely requires text identifiers, not filesystem paths.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "target/lorri",
+    "pr_number": 407,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Profpatsch (Apache-2.0); verbatim comment not stored. Source: https://github.com/target/lorri/pull/407#discussion_r448053149 at src/daemon/internal_proto.rs:422.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-checkpoint-past-finality-skips-reorg-recovery",
+  "bank": "production",
+  "language": "Go",
+  "class": "checkpoint-past-finality-skips-reorg-recovery",
+  "category": "data-integrity",
+  "trigger": "Persisting scan checkpoints up to the unfinalized tip without reorg recovery.",
+  "guard_missing": "Retain the finalization delay or revisit unfinalized blocks after reorgs.",
+  "root_cause": "Checkpoint persists through the unfinalized tip without reorg recovery, so reorged blocks are skipped on resume.",
+  "example": "A scanned block is replaced by a one-block reorg, so scanning resumes past missed deposits.",
+  "fix_example": "Keep a finalized durable checkpoint and rescan the unfinalized range after reorgs, invalidating cached entries.",
+  "trap": "When the chain cannot reorg below the persisted checkpoint.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "MixinNetwork/safe",
+    "pr_number": 140,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/MixinNetwork/safe/pull/140#discussion_r4316374057 at observer/ethereum.go:441.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

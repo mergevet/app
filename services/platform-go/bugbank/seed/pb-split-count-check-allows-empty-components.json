@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-split-count-check-allows-empty-components",
+  "bank": "production",
+  "language": "Go",
+  "class": "split-count-check-allows-empty-components",
+  "category": "api-contract",
+  "trigger": "Import ID split validates part count while accepting empty parts around the separator",
+  "guard_missing": "Check both components are non-empty, not only that a separator exists",
+  "root_cause": "Import ID split checks part count only, so IDs with empty segments around the separator pass validation.",
+  "example": "An ID of slash-pool imports successfully with an empty required field",
+  "fix_example": "Validate that both split components are non-empty, rejecting IDs with a leading or trailing separator.",
+  "trap": "IDs where an empty trailing segment is a meaningful value.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tsuru/terraform-provider-tsuru",
+    "pr_number": 106,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/tsuru/terraform-provider-tsuru/pull/106#discussion_r4551456282 at internal/provider/resource_tsuru_pool_constraint.go:103. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/tsuru/terraform-provider-tsuru/pull/106#discussion_r4551456191 at internal/provider/resource_tsuru_cluster_pool.go:105.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-merged-fallback-bypasses-not-found-rule",
+  "bank": "production",
+  "language": "Go",
+  "class": "merged-fallback-bypasses-not-found-rule",
+  "category": "data-integrity",
+  "trigger": "lookup by global id falls back to merged user instead of reporting not found",
+  "guard_missing": "apply merged-user not-found rejection on the fallback lookup path",
+  "root_cause": "Fallback lookup by global id skips the merged-user check, so a merged account resolves as an active user.",
+  "example": "merged account resolved via global id, so handler proceeds as for active user",
+  "fix_example": "Apply the merged-user ErrNotFound check to the GlobalID fallback result too.",
+  "trap": "Not a bug when fallback queries already exclude merged users.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "apache/airavata-custos",
+    "pr_number": 797,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/apache/airavata-custos/pull/797#discussion_r4953757181 at connectors/ACCESS/AMIE-Processor/handler/handler.go:123.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-grant-loss-keeps-stale-held-keys",
+  "bank": "production",
+  "language": "Python",
+  "class": "grant-loss-keeps-stale-held-keys",
+  "category": "concurrency",
+  "trigger": "GrantLost raised after the server no longer grants the lock keys the client acquired",
+  "guard_missing": "Error path must drop lost keys from the client's held set before raising",
+  "root_cause": "GrantLost path raises without removing lost keys from client held set, leaving stale ownership.",
+  "example": "After force release and GrantLost, next acquire fails with AlreadyHeldError for locks the client no longer holds",
+  "fix_example": "Before raising GrantLost, discard lost keys from the held set and clear the stored grant.",
+  "trap": "Not a bug when the caller is documented to run release_all before any further acquire",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wandelbotsgmbh/wandelbots-nova",
+    "pr_number": 606,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Maddi97 (Apache-2.0); verbatim comment not stored. Source: https://github.com/wandelbotsgmbh/wandelbots-nova/pull/606#discussion_r4885300849 at nova/interlock/client.py:512.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

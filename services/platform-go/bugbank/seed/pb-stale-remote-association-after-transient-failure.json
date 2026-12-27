@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-remote-association-after-transient-failure",
+  "bank": "production",
+  "language": "Go",
+  "class": "stale-remote-association-after-transient-failure",
+  "category": "data-integrity",
+  "trigger": "Local reference to a remote association is cleared before deletion is confirmed",
+  "guard_missing": "Keep the old reference when a transient delete failure occurs",
+  "root_cause": "The old association ID is cleared before deletion is confirmed, so transient failure orphans the peer.",
+  "example": "Clearing the old remote ID before a confirmed delete leaves a stale peer association",
+  "fix_example": "Clear the stored association ID only after delete succeeds or the peer confirms absence.",
+  "trap": "Not a bug when deletion succeeded or the peer confirmed absence.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "free5gc/amf",
+    "pr_number": 329,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ki225 (Apache-2.0); verbatim comment not stored. Source: https://github.com/free5gc/amf/pull/329#discussion_r4885054654 at internal/gmm/handler.go:971.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

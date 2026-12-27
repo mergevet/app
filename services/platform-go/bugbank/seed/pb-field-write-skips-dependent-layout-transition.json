@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-field-write-skips-dependent-layout-transition",
+  "bank": "production",
+  "language": "Rust",
+  "class": "field-write-skips-dependent-layout-transition",
+  "category": "api-contract",
+  "trigger": "infallible write updates one field but not the typestate of size-dependent sibling fields",
+  "guard_missing": "no writer transition on fields whose layout depends on the written field",
+  "root_cause": "Writing a size field transitions only that field's typestate, not dependent sibling layout states.",
+  "example": "writing a length field then accessing dependent payload views panics although the typestate promised infallible writes",
+  "fix_example": "Transition layout state for fields depending on a written size field, or require a writer.",
+  "trap": "when fields have no size or offset dependencies on each other",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "google/emboss",
+    "pr_number": 277,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jasongraffius (Apache-2.0); verbatim comment not stored. Source: https://github.com/google/emboss/pull/277#discussion_r3731916707 at runtime/experimental/rust/src/lib.rs:449.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mutation-status-stale-without-requeue",
+  "bank": "production",
+  "language": "Go",
+  "class": "mutation-status-stale-without-requeue",
+  "category": "data-integrity",
+  "trigger": "Controller stores transitional mutation-response status, requeueing only when pending replicas exceed one",
+  "guard_missing": "Requeue after every successful mutation so a later read refreshes status",
+  "root_cause": "Status comes from the modify response and requeue only runs when pending replicas exceed one.",
+  "example": "Description-only replication group modify returns available; the CR keeps stale status for hours",
+  "fix_example": "Requeue after every successful mutation so a later read refreshes observed status.",
+  "trap": "Not a bug when mutation responses already reflect settled state.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aws-controllers-k8s/elasticache-controller",
+    "pr_number": 237,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gobos12 (Apache-2.0); verbatim comment not stored. Source: https://github.com/aws-controllers-k8s/elasticache-controller/pull/237#discussion_r4273846641 at pkg/resource/global_replication_group/hooks.go:681.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

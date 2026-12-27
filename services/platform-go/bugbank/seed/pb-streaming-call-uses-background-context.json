@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-streaming-call-uses-background-context",
+  "bank": "production",
+  "language": "Go",
+  "class": "streaming-call-uses-background-context",
+  "category": "concurrency",
+  "trigger": "Long streaming call built with context.Background ignores client disconnect and keeps generating.",
+  "guard_missing": "Derive provider call context from request context so disconnect cancels streaming.",
+  "root_cause": "Provider stream built from context.Background, so client disconnect cannot cancel token generation.",
+  "example": "Handler starts LLM stream on context.Background; client closes tab, server bills full completion.",
+  "fix_example": "Derive the provider call context from the request context so disconnects cancel streaming.",
+  "trap": "Work intentionally outlives the request under a bounded detached context.",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "blogs.lamplitlabs.com",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (blogs.lamplitlabs.com); verbatim page text not stored. Source: https://blogs.lamplitlabs.com/posts/go-context-cancellation-llm-streaming-agents.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "go"
+    ]
+  }
+}
