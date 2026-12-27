@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-async-cli-callback-discarded-exits-zero",
+  "bank": "production",
+  "language": "Go",
+  "class": "async-cli-callback-discarded-exits-zero",
+  "category": "error-handling",
+  "trigger": "CLI framework invokes async callback synchronously, discarding returned coroutine before it runs",
+  "guard_missing": "Await or run the coroutine, and fail when exit status is success",
+  "root_cause": "Framework invokes the async command synchronously, discards the coroutine, and reports success without running it",
+  "example": "An async def command passed to a sync-only CLI runner prints nothing and exits zero",
+  "fix_example": "Run the callback through asyncio.run or an event-loop-aware runner, and propagate its exit status",
+  "trap": "Not a bug when the framework runs callbacks through an event loop properly",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "async-concurrency.com",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (async-concurrency.com); verbatim page text not stored. Source: https://async-concurrency.com/asyncio-fundamentals-event-loop-architecture/async-scripts-and-clis/.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "go"
+    ]
+  }
+}

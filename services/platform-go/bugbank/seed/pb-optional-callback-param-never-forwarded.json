@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-optional-callback-param-never-forwarded",
+  "bank": "production",
+  "language": "Python",
+  "class": "optional-callback-param-never-forwarded",
+  "category": "api-contract",
+  "trigger": "Caller never forwards log_func to download helper, so progress logging disappears",
+  "guard_missing": "Forward log callback into helper or fail when callback is None",
+  "root_cause": "Caller omits optional log callback; helper defaults None, dropping download progress logs",
+  "example": "Pipeline helper accepts log_func but every call site omits it, dropping download logs",
+  "fix_example": "Forward caller log callback into helper, or require it instead of defaulting None",
+  "trap": "Safe when helper only guards logging and callers intentionally want silence",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GoogleCloudPlatform/covid-19-open-data",
+    "pr_number": 406,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by owahltinez (Apache-2.0); verbatim comment not stored. Source: https://github.com/GoogleCloudPlatform/covid-19-open-data/pull/406#discussion_r576795678 at src/pipelines/vaccinations/sk_authority.py:89. Merged near-duplicate pattern: Generalized pattern from public PR review comment by owahltinez (Apache-2.0); verbatim comment not stored. Source: https://github.com/GoogleCloudPlatform/covid-19-open-data/pull/406#discussion_r576794645 at src/pipelines/vaccinations/sk_authority.py:59.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

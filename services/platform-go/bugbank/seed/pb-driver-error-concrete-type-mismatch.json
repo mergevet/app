@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-driver-error-concrete-type-mismatch",
+  "bank": "production",
+  "language": "Go",
+  "class": "driver-error-concrete-type-mismatch",
+  "category": "error-handling",
+  "trigger": "Postgres error checked by asserting pq.Error while pgx returns pgconn.PgError",
+  "guard_missing": "Use errors.As against both driver error types",
+  "root_cause": "Postgres error type-asserted as pq.Error, but the pgx driver returns pgconn.PgError, so detection fails.",
+  "example": "Upsert handler casts error to pgx v4 type under pgx v5 driver",
+  "fix_example": "Use errors.As against both *pgconn.PgError and *pq.Error instead of one concrete type assertion.",
+  "trap": "All supported drivers return the asserted concrete error type, never a different driver error.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nucleuscloud/neosync",
+    "pr_number": 3469,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nickzelei (NOASSERTION); verbatim comment not stored. Source: https://github.com/nucleuscloud/neosync/pull/3469#discussion_r2032269854 at worker/pkg/benthos/sql/output_sql_insert.go:374.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

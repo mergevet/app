@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-issuer-fallback-uses-metadata-url-host",
+  "bank": "production",
+  "language": "Go",
+  "class": "issuer-fallback-uses-metadata-url-host",
+  "category": "security",
+  "trigger": "Metadata omits authorization_servers and resource_metadata URL host differs from base origin",
+  "guard_missing": "Derive fallback issuer from protected resource base URL origin",
+  "root_cause": "Issuer fallback uses metadata URL host, not protected resource origin, when authorization_servers is absent.",
+  "example": "WWW-Authenticate resource_metadata on CDN host selects CDN as OAuth issuer, not API origin",
+  "fix_example": "Derive fallback authorization_servers from protected resource base URL origin, not finalResourceMetadataURL.",
+  "trap": "Same-origin metadata URL makes both origins identical, so fallback is correct.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "obot-platform/nanobot",
+    "pr_number": 348,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/obot-platform/nanobot/pull/348#discussion_r3588491139 at pkg/mcp/oauth.go:140.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "protocol-spec"
+    ]
+  }
+}

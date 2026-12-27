@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unchecked-slice-indices-panic",
+  "bank": "production",
+  "language": "Go",
+  "class": "unchecked-slice-indices-panic",
+  "category": "api-contract",
+  "trigger": "Caller-supplied start and end indexes slice a sequence without bounds validation",
+  "guard_missing": "Missing checks that start is non-negative and end within length",
+  "root_cause": "Exported slice helper indexes a rune slice with caller-supplied start and end without validating bounds, panicking on out-of-range input.",
+  "example": "String slicer indexes runes with end beyond length, panicking on user input",
+  "fix_example": "Validate that start is non-negative and end is within the rune length, returning an error on invalid bounds.",
+  "trap": "Caller validates or clamps both indexes before slicing, so the helper never sees invalid bounds.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cuelang/cue",
+    "pr_number": 424,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mpvl (Apache-2.0); verbatim comment not stored. Source: https://github.com/cuelang/cue/pull/424#discussion_r441312661 at pkg/strings/manual.go:116.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

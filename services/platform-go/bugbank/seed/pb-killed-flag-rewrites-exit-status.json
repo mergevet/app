@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-killed-flag-rewrites-exit-status",
+  "bank": "production",
+  "language": "Rust",
+  "class": "killed-flag-rewrites-exit-status",
+  "category": "api-contract",
+  "trigger": "killed flag set after child exited normally with code",
+  "guard_missing": "Real exit code preserved when wait status has no signal",
+  "root_cause": "The killed flag rewrites a normal wait status into the kill signal, discarding the child's real exit code.",
+  "example": "spawnSync maxBuffer overflow reports SIGTERM instead of exit code zero",
+  "fix_example": "Report the observed wait status unchanged; only synthesize killSignal when the child was actually terminated by a signal.",
+  "trap": "Genuine signal termination legitimately reports the kill signal and no exit code.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pmatos/jsse",
+    "pr_number": 1343,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by pmatos (MIT); verbatim comment not stored. Source: https://github.com/pmatos/jsse/pull/1343#discussion_r4383578046 at src/interpreter/builtins/node_host_child_sync.rs:158.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}
