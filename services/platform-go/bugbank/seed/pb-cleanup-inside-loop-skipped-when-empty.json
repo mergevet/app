@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cleanup-inside-loop-skipped-when-empty",
+  "bank": "production",
+  "language": "Go",
+  "class": "cleanup-inside-loop-skipped-when-empty",
+  "category": "resource-lifecycle",
+  "trigger": "Best-effort cleanup runs inside a loop over items that may be empty.",
+  "guard_missing": "Hoist cleanup outside the loop so it runs unconditionally.",
+  "root_cause": "Best-effort cleanup runs inside the loop, skipped when the item list is empty.",
+  "example": "Retry handler clears its throttling annotation only when the termination list is non-empty.",
+  "fix_example": "Hoist cleanup call outside the loop so it runs unconditionally each transition.",
+  "trap": "Cleanup that logically depends on each looped item stays inside.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "atlassian-labs/cyclops",
+    "pr_number": 134,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dnorman3 (Apache-2.0); verbatim comment not stored. Source: https://github.com/atlassian-labs/cyclops/pull/134#discussion_r2734782097 at pkg/controller/cyclenoderequest/transitioner/transitions.go:586.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

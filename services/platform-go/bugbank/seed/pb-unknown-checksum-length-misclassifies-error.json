@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unknown-checksum-length-misclassifies-error",
+  "bank": "production",
+  "language": "Go",
+  "class": "unknown-checksum-length-misclassifies-error",
+  "category": "error-handling",
+  "trigger": "Unknown checksum type leaves signature length zero, corrupting verification offsets",
+  "guard_missing": "Consume the signature as a fallback for unrecognized checksum types",
+  "root_cause": "An unlisted checksum type leaves signature length zero, so failures surface as bad signature errors.",
+  "example": "Unhandled checksum type leaves length zero; the caller hashes wrong bytes and reports a bad signature",
+  "fix_example": "In the default case, consume the remaining buffer as the signature so unknown types fail explicitly.",
+  "trap": "Not a bug when every handled checksum type has an explicit length.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "go-krb5/krb5",
+    "pr_number": 148,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by james-d-elliott (Apache-2.0); verbatim comment not stored. Source: https://github.com/go-krb5/krb5/pull/148#discussion_r3830515633 at pac/signature_data.go:74.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

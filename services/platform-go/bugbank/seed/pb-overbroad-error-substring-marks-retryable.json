@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-overbroad-error-substring-marks-retryable",
+  "bank": "production",
+  "language": "Go",
+  "class": "overbroad-error-substring-marks-retryable",
+  "category": "error-handling",
+  "trigger": "Retry classifier treats any error containing a generic substring as transient",
+  "guard_missing": "No typed error checks separate transient transport failures from parse errors",
+  "root_cause": "Substring match on 'invalid character' classifies any JSON parse error as transient, causing endless retries.",
+  "example": "A retry helper matches 'invalid character' in every JSON parse error, causing endless retry loops",
+  "fix_example": "Match only a known transient prefix or use typed checks like net.Error and context.DeadlineExceeded",
+  "trap": "Not a bug when substring matching covers only known transient network failures",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "MixinNetwork/safe",
+    "pr_number": 131,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/MixinNetwork/safe/pull/131#discussion_r3138717358 at util/error.go:37.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

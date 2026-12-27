@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-alternate-annotation-removal-skips-gauge-update",
+  "bank": "production",
+  "language": "Go",
+  "class": "alternate-annotation-removal-skips-gauge-update",
+  "category": "data-integrity",
+  "trigger": "secondary removal path deletes node annotations without updating the gauge",
+  "guard_missing": "update gauge on every annotation removal path or centralize removal",
+  "root_cause": "Safety-net annotation removal path never decrements NodesWithAnnotation, leaving the gauge stale until reset.",
+  "example": "safety-net annotation cleanup leaves NodesWithAnnotation gauge stale until gauge reset",
+  "fix_example": "Update the gauge in RemoveScaleDownDisabledAnnotationsFromNode or centralize annotation removal in one helper.",
+  "trap": "Not a bug when the gauge is recomputed from API state on each scrape.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "atlassian-labs/cyclops",
+    "pr_number": 142,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by awprice (Apache-2.0); verbatim comment not stored. Source: https://github.com/atlassian-labs/cyclops/pull/142#discussion_r3255940195 at pkg/controller/node/controller.go:160.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "metrics"
+    ]
+  }
+}

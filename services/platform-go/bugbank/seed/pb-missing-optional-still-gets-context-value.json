@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-optional-still-gets-context-value",
+  "bank": "production",
+  "language": "Python",
+  "class": "missing-optional-still-gets-context-value",
+  "category": "api-contract",
+  "trigger": "Builder attaches a context field even when its setup input is absent",
+  "guard_missing": "No check that setup exists before assigning the derived context field",
+  "root_cause": "Builder always sets motion_group even when motion_group_setup is None, which the API rejects.",
+  "example": "An I/O-only routine serializes with a motion group and the server rejects it",
+  "fix_example": "Leave motion_group unset in builder and execute when motion_group_setup is None.",
+  "trap": "Field optional server-side and an empty value is accepted.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wandelbotsgmbh/wandelbots-nova",
+    "pr_number": 539,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by functionistic (Apache-2.0); verbatim comment not stored. Source: https://github.com/wandelbotsgmbh/wandelbots-nova/pull/539#discussion_r4782437412 at nova/command_routines/command_routines.py:168.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-consuming-call-ignores-move-suggests-drop",
+  "bank": "production",
+  "language": "Go",
+  "class": "consuming-call-ignores-move-suggests-drop",
+  "category": "resource-lifecycle",
+  "trigger": "analyzer suggests early drop after a call already consumed and moved the value",
+  "guard_missing": "analyzer must treat consuming functions and methods as implicit drop points",
+  "root_cause": "Lint only special-cases the drop builtin, ignoring calls that consume and move the value.",
+  "example": "tool special-cases one drop builtin but warns on foobar.finish(), whose suggested drop cannot compile",
+  "fix_example": "Treat consuming functions and methods as implicit drop points when tracking last use.",
+  "trap": "Value still borrowed or cloned later, so the early drop suggestion is valid.",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "www.goodfirstissue.org",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (www.goodfirstissue.org); verbatim page text not stored. Source: https://www.goodfirstissue.org/rust-lang/rust-clippy/issues/18188.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "go"
+    ]
+  }
+}

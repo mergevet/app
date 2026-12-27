@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-whiteout-removed-before-fallible-copy",
+  "bank": "production",
+  "language": "Rust",
+  "class": "whiteout-removed-before-fallible-copy",
+  "category": "data-integrity",
+  "trigger": "Whiteout is unlinked before metadata write, validation and copy that may fail",
+  "guard_missing": "Stage the whiteout removal at commit and restore it on any later error",
+  "root_cause": "Whiteout is unlinked before metadata write and copy; later failure exposes the previously hidden lower file.",
+  "example": "Copy-up fails after ENOSPC in metadata quota; the removed whiteout lets the hidden lower file become visible again",
+  "fix_example": "Stage whiteout removal at commit, restore it on any error, delete only after upper object publishes.",
+  "trap": "Not a bug when later steps cannot fail or the whiteout is recreated on error",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ChaoyiHuang/sandswap",
+    "pr_number": 112,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ChaoyiHuang (NOASSERTION); verbatim comment not stored. Source: https://github.com/ChaoyiHuang/sandswap/pull/112#discussion_r4946261866 at vmm/virtiofsd/src/sandswapfs.rs:1548.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

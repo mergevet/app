@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-disabled-parent-excluded-from-cleanup-retry",
+  "bank": "production",
+  "language": "Python",
+  "class": "disabled-parent-excluded-from-cleanup-retry",
+  "category": "error-handling",
+  "trigger": "child stuck in cleanup retry is unmonitored after its parent activation is disabled",
+  "guard_missing": "include terminal children of disabled parents in cleanup retry selection",
+  "root_cause": "Cleanup retry selection covers only active parents, so a disabled STOPPING parent keeps terminal children uncleaned forever.",
+  "example": "disabling parent mid-STOPPING leaves activation permanently stuck with no retry",
+  "fix_example": "Include terminal children of disabled STOPPING parents in the cleanup retry selection.",
+  "trap": "Not a bug when disabled parents never own cleanup retries.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ansible/eda-server",
+    "pr_number": 1713,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by zkayyali812 (Apache-2.0); verbatim comment not stored. Source: https://github.com/ansible/eda-server/pull/1713#discussion_r4391343510 at src/aap_eda/tasks/orchestrator.py:684.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

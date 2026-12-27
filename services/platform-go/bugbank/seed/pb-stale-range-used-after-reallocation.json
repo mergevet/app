@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-range-used-after-reallocation",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stale-range-used-after-reallocation",
+  "category": "data-integrity",
+  "trigger": "Vertex range read from a manager entry before a reallocating call",
+  "guard_missing": "Ranges into growable manager storage must be re-fetched after reallocation",
+  "root_cause": "Vertex range cloned before allocate_skeleton_mesh is reused after reallocation invalidates manager storage indices.",
+  "example": "Skeleton manager caches internal_mesh.vertex_range before allocate_skeleton_mesh, then uses the stale range",
+  "fix_example": "Re-fetch the internal mesh and its vertex range after allocate_skeleton_mesh returns, before using indices.",
+  "trap": "Not a bug when the call cannot reallocate or the range is re-fetched.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "BVE-Reborn/rend3",
+    "pr_number": 343,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by setzer22 (Apache-2.0); verbatim comment not stored. Source: https://github.com/BVE-Reborn/rend3/pull/343#discussion_r794436176 at rend3/src/managers/skeleton.rs:105.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

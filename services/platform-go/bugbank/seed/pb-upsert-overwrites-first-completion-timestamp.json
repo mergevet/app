@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-upsert-overwrites-first-completion-timestamp",
+  "bank": "production",
+  "language": "Rust",
+  "class": "upsert-overwrites-first-completion-timestamp",
+  "category": "data-integrity",
+  "trigger": "Conflict upsert rewrites completion timestamp on every retry instead of preserving first success",
+  "guard_missing": "Use conflict-do-nothing inserts or insert-or-ignore to keep first completion time",
+  "root_cause": "Conflict upsert rewrites completed_at on every retry, overwriting the first successful completion timestamp.",
+  "example": "mark_completed upsert sets completed_at from excluded value while readers check row existence only",
+  "fix_example": "Use INSERT OR IGNORE or ON CONFLICT DO NOTHING so the first completion timestamp is preserved.",
+  "trap": "Not a bug when timestamp intentionally records last completion",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "marmot-protocol/whitenoise-rs",
+    "pr_number": 845,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jgmontoya (AGPL-3.0); verbatim comment not stored. Source: https://github.com/marmot-protocol/whitenoise-rs/pull/845#discussion_r3277972895 at src/whitenoise/database/account/maintenance_tasks.rs:41.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

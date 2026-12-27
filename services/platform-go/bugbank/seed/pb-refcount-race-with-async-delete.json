@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-refcount-race-with-async-delete",
+  "bank": "production",
+  "language": "Python",
+  "class": "refcount-race-with-async-delete",
+  "category": "concurrency",
+  "trigger": "shared resource refcount incremented after ensure and released before async delete",
+  "guard_missing": "acquire refcount before ensure and release after delete finishes",
+  "root_cause": "Refcount increments after ensure and releases before awaiting delete, letting deletion race acquisition.",
+  "example": "run B ensures controller while run A drops count to zero and deletes it",
+  "fix_example": "Acquire the named refcount before ensure; release only after delete completes.",
+  "trap": "when ensure and delete are serialized under one lock",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wandelbotsgmbh/wandelbots-nova",
+    "pr_number": 589,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mkhe93 (Apache-2.0); verbatim comment not stored. Source: https://github.com/wandelbotsgmbh/wandelbots-nova/pull/589#discussion_r4928039168 at nova/program/runner.py:160.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

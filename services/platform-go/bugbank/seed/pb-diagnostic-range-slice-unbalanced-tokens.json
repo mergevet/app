@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-diagnostic-range-slice-unbalanced-tokens",
+  "bank": "production",
+  "language": "Python",
+  "class": "diagnostic-range-slice-unbalanced-tokens",
+  "category": "error-handling",
+  "trigger": "Quick fix tokenizes diagnostic range inside outer call, missing closing parenthesis.",
+  "guard_missing": "No delimiter balance check; tokenize TokenError silently skips the fix.",
+  "root_cause": "Diagnostic slice has unmatched outer open parenthesis; tokenize raises TokenError, so fix skips.",
+  "example": "Autofix slices diagnostic text opening a call but omitting closing parenthesis.",
+  "fix_example": "Include enough statement context to balance delimiters; report tokenize errors instead of skipping fix.",
+  "trap": "Not a bug when diagnostic range always covers a complete statement.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/vscode-pylint",
+    "pr_number": 608,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bschnurr (MIT); verbatim comment not stored. Source: https://github.com/microsoft/vscode-pylint/pull/608#discussion_r3974722199 at bundled/tool/lsp_server.py:724.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

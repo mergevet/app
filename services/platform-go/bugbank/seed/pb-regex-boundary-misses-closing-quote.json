@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-regex-boundary-misses-closing-quote",
+  "bank": "production",
+  "language": "Go",
+  "class": "regex-boundary-misses-closing-quote",
+  "category": "api-contract",
+  "trigger": "Disabled flag value ends at closing quote, which the trailing boundary regex rejects",
+  "guard_missing": "Accept a closing quote as a valid trailing boundary in both expressions",
+  "root_cause": "Trailing boundary allows only whitespace, comment or string end, so a closing quote blocks matching disabled flags.",
+  "example": "Quoted YAML scalar ending with autodiscover=false still reports autodiscovery enabled and flags unfiltered discovery",
+  "fix_example": "Add the closing quote to the trailing boundary alternation in both disabled-autodiscover regexes.",
+  "trap": "Not a bug when the flag value is unquoted and followed by whitespace",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CompassSecurity/pipeleek",
+    "pr_number": 777,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/CompassSecurity/pipeleek/pull/777#discussion_r4539954455 at pkg/renovate/common.go:28.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

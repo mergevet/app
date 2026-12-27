@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-inverted-parse-error-appends-duplicate-port",
+  "bank": "production",
+  "language": "Go",
+  "class": "inverted-parse-error-appends-duplicate-port",
+  "category": "api-contract",
+  "trigger": "Port appended when address parsing fails instead of succeeds, so ported addresses get double ports",
+  "guard_missing": "Append the port only when ParseAddr succeeds and the address is a bare IP",
+  "root_cause": "Port is appended when address parsing fails, inverting the check, so ported addresses get doubled ports.",
+  "example": "Resolver 8.8.8.8:53 becomes 8.8.8.8:53:53 while bare 8.8.8.8 keeps no port",
+  "fix_example": "Append the port only when ParseAddr succeeds and the address is a bare IP.",
+  "trap": "When the parser accepts host:port input so failure implies something else entirely",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dn-11/wg-quick-op",
+    "pr_number": 30,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/dn-11/wg-quick-op/pull/30#discussion_r2678425072 at lib/dns/dns.go:35.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

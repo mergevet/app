@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-closure-uses-stale-pool-snapshot",
+  "bank": "production",
+  "language": "Go",
+  "class": "retry-closure-uses-stale-pool-snapshot",
+  "category": "data-integrity",
+  "trigger": "Retry closure reuses pool state captured before the first attempt.",
+  "guard_missing": "Refetch cluster and pool membership inside the retry closure on each attempt.",
+  "root_cause": "Retry closure reuses the pool list captured before the first attempt, overwriting concurrent pool changes on retry.",
+  "example": "A concurrent pool change is silently undone when a retry sends the pre-fetched pool list.",
+  "fix_example": "Refetch cluster info and pool membership inside the retry closure so every attempt preserves current membership.",
+  "trap": "Not a bug when state is refetched per attempt or the update is idempotent.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tsuru/terraform-provider-tsuru",
+    "pr_number": 94,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/tsuru/terraform-provider-tsuru/pull/94#discussion_r4413477257 at internal/provider/resource_tsuru_cluster.go:328.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}
