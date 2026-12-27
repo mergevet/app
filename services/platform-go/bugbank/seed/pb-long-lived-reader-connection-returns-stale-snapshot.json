@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-long-lived-reader-connection-returns-stale-snapshot",
+  "bank": "production",
+  "language": "Go",
+  "class": "long-lived-reader-connection-returns-stale-snapshot",
+  "category": "data-integrity",
+  "trigger": "Second connection holds an old read snapshot in SELECT and reads after another commits",
+  "guard_missing": "Reader never ends its transaction before re-reading, no fresh snapshot boundary",
+  "root_cause": "Reader holds an old transaction snapshot across another connection's commit, so re-reads return stale rows.",
+  "example": "Validation script opens the reader first, then checks rows the writer connection wrote moments earlier",
+  "fix_example": "End the read transaction before re-reading, or open a fresh transaction per read.",
+  "trap": "Single shared connection or fresh transaction per read sees committed data.",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "bitsfolio.com",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (bitsfolio.com); verbatim page text not stored. Source: https://bitsfolio.com/fix-python-sqlite3-stale-data-after-commit/.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "go"
+    ]
+  }
+}

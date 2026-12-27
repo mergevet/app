@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-probe-error-selects-fake-attestation",
+  "bank": "production",
+  "language": "Go",
+  "class": "probe-error-selects-fake-attestation",
+  "category": "security",
+  "trigger": "Boolean platform probe maps errors to false so callers choose fake attestation fallback.",
+  "guard_missing": "Return distinguishable error or fallback only for verified non-SNP platforms.",
+  "root_cause": "SNP probe returns false on fetcher initialization errors, so callers silently choose the unsigned fake attestation path.",
+  "example": "Driver failure makes SNP check false; service silently selects unsigned fake report fetcher.",
+  "fix_example": "Return a distinguishable probe error and reserve the fake attestation fetcher for explicit test configuration.",
+  "trap": "Not a bug when fallback is safe and explicit error is still surfaced",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/confidential-sidecar-containers",
+    "pr_number": 251,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/microsoft/confidential-sidecar-containers/pull/251#discussion_r4038881846 at pkg/attest/snp_device_windows.go:15.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hashed-id-fails-format-validation",
+  "bank": "production",
+  "language": "Go",
+  "class": "hashed-id-fails-format-validation",
+  "category": "api-contract",
+  "trigger": "Sanitizer replaces duty ID with HMAC output that violates the ID naming convention",
+  "guard_missing": "Keep IDs that must satisfy downstream validation, or hash into the required format",
+  "root_cause": "HMAC hash emits 20 base32 characters without a dot, violating lowercase one-dot ID validation.",
+  "example": "Base32 hash without a dot fails lowercase one-dot validation, so sanitized files cannot reproduce rule matching",
+  "fix_example": "Keep duty IDs in valid format: pass them through unchanged or hash into lowercase one-dot form.",
+  "trap": "Not a bug when redaction format is accepted by every consumer and never needs debugging",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ConductorOne/baton-sdk",
+    "pr_number": 1226,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by GowthamiDommety (Apache-2.0); verbatim comment not stored. Source: https://github.com/ConductorOne/baton-sdk/pull/1226#discussion_r4606312579 at pkg/c1zsanitize/handlers.go:117.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

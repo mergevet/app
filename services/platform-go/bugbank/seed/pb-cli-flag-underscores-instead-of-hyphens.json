@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cli-flag-underscores-instead-of-hyphens",
+  "bank": "production",
+  "language": "Rust",
+  "class": "cli-flag-underscores-instead-of-hyphens",
+  "category": "api-contract",
+  "trigger": "New long option literal uses underscores while sibling CLI flags use hyphens",
+  "guard_missing": "No consistency check or normalization of CLI option literal names",
+  "root_cause": "Long CLI option literal uses underscores while sibling flags use hyphens, so the documented hyphenated flag is rejected.",
+  "example": "An option is registered as --foo_bar while documented usage expects --foo-bar",
+  "fix_example": "Rename the option literal to --jsonrpc-additional-endpoints so it matches the hyphenated conventions of sibling flags.",
+  "trap": "Not a bug when the CLI framework normalizes underscores and hyphens identically",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openethereum/openethereum",
+    "pr_number": 640,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rimrakhimov (GPL-3.0); verbatim comment not stored. Source: https://github.com/openethereum/openethereum/pull/640#discussion_r835743970 at bin/oe/cli/mod.rs:421.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

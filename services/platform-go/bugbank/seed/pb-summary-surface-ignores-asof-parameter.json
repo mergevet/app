@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-summary-surface-ignores-asof-parameter",
+  "bank": "production",
+  "language": "Python",
+  "class": "summary-surface-ignores-asof-parameter",
+  "category": "api-contract",
+  "trigger": "Detail query honors an as-of filter while the summary always counts today",
+  "guard_missing": "Summary path must accept and apply the same as-of filter",
+  "root_cause": "The dashboard summary count has no as-of filter, so it disagrees with the detail tool for past dates.",
+  "example": "A mid-year tie-out report shows a larger current count, implying the books are wrong",
+  "fix_example": "Accept as_of_date in the summary path and apply the same post_date filter as the detail query.",
+  "trap": "Not a bug when the summary is documented as always current.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ninetails-io/gnucash-mcp",
+    "pr_number": 99,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gomezfox (MIT); verbatim comment not stored. Source: https://github.com/ninetails-io/gnucash-mcp/pull/99#discussion_r3353970019 at src/gnucash_mcp/book/core.py:340.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

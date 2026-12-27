@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-eager-env-parse-crashes-cli",
+  "bank": "production",
+  "language": "Python",
+  "class": "eager-env-parse-crashes-cli",
+  "category": "error-handling",
+  "trigger": "CLI constructs parser by eagerly parsing env config with strict cast",
+  "guard_missing": "parse config lazily after argument handling or ignore invalid values",
+  "root_cause": "Environment config parsed eagerly with strict cast while building parser, before argparse handles arguments.",
+  "example": "invalid DEV_RELOAD value aborts novax --help before argparse runs",
+  "fix_example": "Parse DEV_RELOAD lazily after argument handling, or ignore invalid values with default.",
+  "trap": "when config parsing is deferred until the option is used",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wandelbotsgmbh/wandelbots-nova",
+    "pr_number": 591,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mkhe93 (Apache-2.0); verbatim comment not stored. Source: https://github.com/wandelbotsgmbh/wandelbots-nova/pull/591#discussion_r4927982920 at novax/cli.py:52.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

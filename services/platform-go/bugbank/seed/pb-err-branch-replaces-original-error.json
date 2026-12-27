@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-err-branch-replaces-original-error",
+  "bank": "production",
+  "language": "Rust",
+  "class": "err-branch-replaces-original-error",
+  "category": "error-handling",
+  "trigger": "Error-carrying branch is converted to a default value instead of propagated",
+  "guard_missing": "Branch must return the original error, not discard it",
+  "root_cause": "Macro expansion converts a failed Result branch to a placeholder, discarding the compile error.",
+  "example": "Macro expansion turns a failed token result into a placeholder, losing the compile error",
+  "fix_example": "Return the original error from the Some(Err) branch instead of substituting a placeholder.",
+  "trap": "Replacement error is strictly more informative than the original.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jyn514/saltwater",
+    "pr_number": 510,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jyn514 (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/jyn514/saltwater/pull/510#discussion_r484070963 at src/lex/replace.rs:260.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

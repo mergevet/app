@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-optional-dir-absent-continue-skips-backup",
+  "bank": "production",
+  "language": "Rust",
+  "class": "optional-dir-absent-continue-skips-backup",
+  "category": "data-integrity",
+  "trigger": "Missing screenshots directory makes get_screenshots_directory_for_flavor return None, continuing the backup loop",
+  "guard_missing": "Skip must be restricted to the screenshot portion of the backup",
+  "root_cause": "A missing screenshot directory continues the whole per-flavor backup loop, skipping addon data.",
+  "example": "User without a screenshots folder asks for addon backup; the None arm skips the flavor's other data",
+  "fix_example": "Restrict the None arm to the screenshot step, or continue only when screenshot is the sole target.",
+  "trap": "Not a bug if the directory must exist or nothing follows.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ajour/ajour",
+    "pr_number": 644,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tarkah (GPL-3.0); verbatim comment not stored. Source: https://github.com/ajour/ajour/pull/644#discussion_r638080851 at src/command/backup.rs:66.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

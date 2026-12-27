@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-copied-template-reuses-real-record-id",
+  "bank": "production",
+  "language": "Python",
+  "class": "copied-template-reuses-real-record-id",
+  "category": "data-integrity",
+  "trigger": "Synthesized records copy a real record's identifiers into lists apply resolves ids against",
+  "guard_missing": "Mark synthetic records so apply resolution skips them, or exclude them from source lists",
+  "root_cause": "Synthesized NS records copy a real record's id, so apply paths resolve duplicates and issue repeated deletes.",
+  "example": "Deleting two apex NS records issues four deletes against two ids, then 404s on reused ids",
+  "fix_example": "Give synthesized records a marker or synthetic id so apply never reuses real record ids.",
+  "trap": "Not a bug when synthesized entries never reach mutation paths resolving provider ids.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "octodns/octodns-cloudflare",
+    "pr_number": 184,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ross (MIT); verbatim comment not stored. Source: https://github.com/octodns/octodns-cloudflare/pull/184#discussion_r3916223210 at octodns_cloudflare/__init__.py:551.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

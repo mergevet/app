@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cli-token-fetch-honors-ambient-host",
+  "bank": "production",
+  "language": "Go",
+  "class": "cli-token-fetch-honors-ambient-host",
+  "category": "security",
+  "trigger": "Token fetched from a CLI tool honoring GH_HOST, sent to a fixed endpoint",
+  "guard_missing": "Pass an explicit hostname so ambient host variables cannot select credentials",
+  "root_cause": "Token fetch invokes gh without pinning the hostname, so GH_HOST selects enterprise credentials sent to the public endpoint.",
+  "example": "A client calls the token command without pinning the host, sending enterprise credentials to the public API",
+  "fix_example": "Pass --hostname github.com to gh auth token and use the same host in the login hint",
+  "trap": "Not a bug when the command pins the host or the credential is explicit",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kriserickson/ai-cli",
+    "pr_number": 56,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kriserickson (MIT); verbatim comment not stored. Source: https://github.com/kriserickson/ai-cli/pull/56#discussion_r4951152504 at internal/llm/copilot.go:24.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

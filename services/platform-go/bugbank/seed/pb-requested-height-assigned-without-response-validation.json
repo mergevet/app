@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-requested-height-assigned-without-response-validation",
+  "bank": "production",
+  "language": "Go",
+  "class": "requested-height-assigned-without-response-validation",
+  "category": "api-contract",
+  "trigger": "Block fetch assigns the requested height to the decoded block without checking the response",
+  "guard_missing": "No nil response check and no comparison with the returned block number",
+  "root_cause": "RPC response decoded without nil or number check, then requested height is assigned to a zero-value block.",
+  "example": "A query past the chain tip decodes a null result into a zero block labeled valid.",
+  "fix_example": "Unmarshal into a pointer, reject nil, and verify the returned block number matches the requested height.",
+  "trap": "Not a bug when callers verify block hash and number before using the data",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "MixinNetwork/safe",
+    "pr_number": 131,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/MixinNetwork/safe/pull/131#discussion_r3138717345 at apps/ethereum/rpc.go:152.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

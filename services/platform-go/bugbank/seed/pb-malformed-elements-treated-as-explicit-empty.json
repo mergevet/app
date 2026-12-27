@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-malformed-elements-treated-as-explicit-empty",
+  "bank": "production",
+  "language": "Go",
+  "class": "malformed-elements-treated-as-explicit-empty",
+  "category": "api-contract",
+  "trigger": "Presence check accepts an array whose non-string elements the parser silently drops",
+  "guard_missing": "No element type validation before the parsed result is treated as clear-all",
+  "root_cause": "Presence check accepts a nonempty array, parser drops non-string elements to nil, treated as explicit clear-all.",
+  "example": "A DnList of one null passes the assertion, normalizes to nil, and clears every DN.",
+  "fix_example": "Validate every element is a string; reject malformed lists instead of normalizing to nil.",
+  "trap": "Not a bug when malformed elements reject the request or markers are preserved",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "apache/airavata-custos",
+    "pr_number": 808,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/apache/airavata-custos/pull/808#discussion_r4947880945 at connectors/ACCESS/AMIE-Processor/handler/request_user_modify.go:234.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

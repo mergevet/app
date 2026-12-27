@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-abort-cleanup-reruns-after-partial-super",
+  "bank": "production",
+  "language": "Python",
+  "class": "abort-cleanup-reruns-after-partial-super",
+  "category": "resource-lifecycle",
+  "trigger": "Fallback cleanup runs after super() already performed the same cancellation before raising",
+  "guard_missing": "No check whether base cleanup already ran before fallback",
+  "root_cause": "Fallback abort cleanup reruns after super() already cancelled, when super raises midway after doing cleanup.",
+  "example": "Abort handler cancels the storage request twice when base call fails midway",
+  "fix_example": "Decide the compatibility path before calling super; guard fallback so each cleanup runs exactly once.",
+  "trap": "Not a bug when base raises before doing any cleanup work",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "LMCache/LMCache-Ascend",
+    "pr_number": 271,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by matthewygf (Apache-2.0); verbatim comment not stored. Source: https://github.com/LMCache/LMCache-Ascend/pull/271#discussion_r3777310614 at lmcache_ascend/integration/vllm/vllm_v1_adapter.py:722.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}
