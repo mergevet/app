@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sprintf-host-port-breaks-ipv6",
+  "bank": "production",
+  "language": "Go",
+  "class": "sprintf-host-port-breaks-ipv6",
+  "category": "api-contract",
+  "trigger": "Host may be an IPv6 literal and is joined with the port via Sprintf percent-d",
+  "guard_missing": "Use net.JoinHostPort to bracket IPv6 hosts before appending the port",
+  "root_cause": "Sprintf joins an IPv6 literal containing colons without brackets, so host and port misparse.",
+  "example": "Dial builds 2001:db8::1:8080 from an IPv6 literal and misparses host and port",
+  "fix_example": "Build addresses with net.JoinHostPort, which brackets IPv6 hosts before appending the port.",
+  "trap": "Hosts already validated as DNS names or IPv4 addresses cannot contain colons",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "go.googlesource.com",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (go.googlesource.com); verbatim page text not stored. Source: https://go.googlesource.com/website/+/HEAD/_content/doc/go1.25.md.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "go"
+    ]
+  }
+}

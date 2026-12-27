@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sync-callback-made-async-breaks-callers",
+  "bank": "production",
+  "language": "Python",
+  "class": "sync-callback-made-async-breaks-callers",
+  "category": "api-contract",
+  "trigger": "Library converts caller-supplied callback to async def for uniform invocation",
+  "guard_missing": "Async result is not awaited and breaks synchronous calling contexts",
+  "root_cause": "Converting the caller-supplied callback to async def hands sync callers an unawaited coroutine.",
+  "example": "Framework wraps a plain handler as coroutine so sync callers receive unawaited object",
+  "fix_example": "Detect coroutine functions and await them, while invoking synchronous callbacks directly.",
+  "trap": "When every documented caller is already asynchronous and awaits the result",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "google-gemini/deprecated-generative-ai-python",
+    "pr_number": 632,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by MarkDaoust (Apache-2.0); verbatim comment not stored. Source: https://github.com/google-gemini/deprecated-generative-ai-python/pull/632#discussion_r1844324773 at google/generativeai/types/content_types.py:625.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

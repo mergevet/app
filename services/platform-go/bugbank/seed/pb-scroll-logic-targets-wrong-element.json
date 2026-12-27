@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-scroll-logic-targets-wrong-element",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "scroll-logic-targets-wrong-element",
+  "category": "ui-state",
+  "trigger": "Layout mode moves overflow up; scroll handlers still watch the child",
+  "guard_missing": "Scrolling element not resolved before wiring events and geometry",
+  "root_cause": "Handlers, geometry and navigation target the inner content element, not the overflowing container.",
+  "example": "Flow mode scrolls frame; listener sees zero offset, so edges and jumps fail",
+  "fix_example": "Resolve the active scrolling element per layout; use it for listeners, geometry, edges and navigation",
+  "trap": "When the styled element provably keeps overflow in every supported mode",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Laisky/laisky-blog-graphql",
+    "pr_number": 105,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Laisky (MIT); verbatim comment not stored. Source: https://github.com/Laisky/laisky-blog-graphql/pull/105#discussion_r4698737552 at web/src/features/mcp/file-io/preview-scroll-region.tsx:65.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

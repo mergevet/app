@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-history-query-unions-overlay-namespaces",
+  "bank": "production",
+  "language": "Go",
+  "class": "history-query-unions-overlay-namespaces",
+  "category": "data-integrity",
+  "trigger": "History queries union override project with its default layer",
+  "guard_missing": "No step restricting version reads and restores to one physical namespace",
+  "root_cause": "History unions overlay and default layers instead of resolving the file's single namespace.",
+  "example": "Overlay of /a.md shows default-layer old versions; restore can resurrect an unrelated snapshot",
+  "fix_example": "Resolve the file's effective namespace first, then query only that physical project's history.",
+  "trap": "Explicit default physical project access must still show its history",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Laisky/laisky-blog-graphql",
+    "pr_number": 107,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Laisky (MIT); verbatim comment not stored. Source: https://github.com/Laisky/laisky-blog-graphql/pull/107#discussion_r4722575868 at internal/mcp/files/service_versions.go:179.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

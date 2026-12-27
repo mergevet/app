@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hover-activated-character-shortcut-unremappable",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "hover-activated-character-shortcut-unremappable",
+  "category": "ui-state",
+  "trigger": "Single-character shortcut armed by pointer hover, active without diagram focus",
+  "guard_missing": "Focus-within check plus disable or remap option",
+  "root_cause": "Single-character shortcut activates on hover without focus and cannot be disabled or remapped.",
+  "example": "Speech dictation producing the letter triggers the diagram action on a host page",
+  "fix_example": "Require keyboard focus within the diagram, or provide disable and remap options.",
+  "trap": "Shortcut requires a modifier key or explicit focus.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jentic/jentic-arazzo-tools",
+    "pr_number": 368,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/jentic/jentic-arazzo-tools/pull/368#discussion_r4678265955 at packages/jentic-arazzo-ui/src/components/DiagramView.tsx:177.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

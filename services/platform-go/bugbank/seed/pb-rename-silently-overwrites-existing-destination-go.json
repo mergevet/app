@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rename-silently-overwrites-existing-destination-go",
+  "bank": "production",
+  "language": "Go",
+  "class": "rename-silently-overwrites-existing-destination",
+  "category": "data-integrity",
+  "trigger": "renaming a file onto an existing destination path silently replaces the target on Unix",
+  "guard_missing": "explicit overwrite intent or existence check before renaming",
+  "root_cause": "Path.rename silently replaces an existing destination file on Unix, destroying data without confirmation.",
+  "example": "batch converting .txt files to .md overwrites an existing .md sharing the same stem",
+  "fix_example": "Use Path.replace only with explicit overwrite intent; otherwise refuse when the destination already exists.",
+  "trap": "destination is known absent or overwrite is intentional via replace",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "www.itechguides.com",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (www.itechguides.com); verbatim page text not stored. Source: https://www.itechguides.com/how-to-rename-files-in-python/. Merged near-duplicate pattern: Generalized pattern from public documentation case study (runebook.dev); verbatim page text not stored. Source: https://runebook.dev/en/docs/python/library/pathlib/pathlib.Path.rename. Merged near-duplicate pattern: Generalized pattern from public documentation case study (bulkrename.com); verbatim page text not stored. Source: https://bulkrename.com/guides/python-rename-files. Merged near-duplicate pattern: Generalized pattern from public documentation case study (forum.a1lab.tech); verbatim page text not stored. Source: https://forum.a1lab.tech/post/809/rename-file-or-folder-in-python.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "go"
+    ]
+  }
+}

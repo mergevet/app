@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-update-response-discarded-forces-timeout",
+  "bank": "production",
+  "language": "Go",
+  "class": "update-response-discarded-forces-timeout",
+  "category": "api-contract",
+  "trigger": "helper discards the update response reason so a waiting deletion always times out",
+  "guard_missing": "no propagation of the received unsupported reason into the deletion response",
+  "root_cause": "Notification helper discards the SMF update response, so the deletion never receives the unsupported reason.",
+  "example": "caller waits the full timeout and gets 204 instead of the required reason",
+  "fix_example": "Parse the update response and propagate its unsupported reason into the deletion response before the timeout fallback.",
+  "trap": "When the response carries no reason, the timeout fallback is correct.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "free5gc/pcf",
+    "pr_number": 101,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ki225 (Apache-2.0); verbatim comment not stored. Source: https://github.com/free5gc/pcf/pull/101#discussion_r4659175360 at internal/sbi/processor/policyauthorization_ani.go:387.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

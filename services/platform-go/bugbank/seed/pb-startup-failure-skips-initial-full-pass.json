@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-startup-failure-skips-initial-full-pass",
+  "bank": "production",
+  "language": "Go",
+  "class": "startup-failure-skips-initial-full-pass",
+  "category": "error-handling",
+  "trigger": "Watcher setup fails during startup before the initial full pass executes",
+  "guard_missing": "No retry or re-run of the full initial pass after setup errors",
+  "root_cause": "Startup setup failure skips the initial full pass, which later incremental cycles never re-run.",
+  "example": "File server crashes on first start; subsequent watch cycles only process changed directories",
+  "fix_example": "On setup failure, retry setup or re-run the full initial pass before incremental cycles.",
+  "trap": "Setup failure exits the process, so restart naturally reruns the full pass",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aspect-build/aspect-gazelle",
+    "pr_number": 465,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jbedard (Apache-2.0); verbatim comment not stored. Source: https://github.com/aspect-build/aspect-gazelle/pull/465#discussion_r4241042185 at runner/runner.go:332.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

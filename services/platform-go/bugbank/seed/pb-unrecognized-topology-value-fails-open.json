@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unrecognized-topology-value-fails-open",
+  "bank": "production",
+  "language": "Go",
+  "class": "unrecognized-topology-value-fails-open",
+  "category": "error-handling",
+  "trigger": "topology value outside the known set returns false nil",
+  "guard_missing": "no error or warning for unrecognized topology values",
+  "root_cause": "Unrecognized nonempty topology values return false with nil error, silently skipping the unsupported-topology warning.",
+  "example": "External topology skips the warning and drains stay enabled",
+  "fix_example": "Branch on recognized topologies explicitly; return an error naming the value for unsupported cases.",
+  "trap": "Only two enumerated topologies exist by contract",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NVIDIA/k8s-launch-kit",
+    "pr_number": 456,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by almaslennikov (Apache-2.0); verbatim comment not stored. Source: https://github.com/NVIDIA/k8s-launch-kit/pull/456#discussion_r4965089869 at pkg/networkoperatorplugin/ocp.go:311.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

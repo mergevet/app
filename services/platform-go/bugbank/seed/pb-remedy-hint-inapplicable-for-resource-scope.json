@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-remedy-hint-inapplicable-for-resource-scope",
+  "bank": "production",
+  "language": "Go",
+  "class": "remedy-hint-inapplicable-for-resource-scope",
+  "category": "error-handling",
+  "trigger": "error hint suggests a scope-filtering retry that cannot apply to cluster-scoped resources",
+  "guard_missing": "checking whether the requested resource is namespaced before arming the retry hint",
+  "root_cause": "Forbidden hint arms for cluster-scoped resources whose retry cannot change the server response.",
+  "example": "listing nodes without permission yields a retry hint whose retry returns the identical error",
+  "fix_example": "Resolve resource namespacing via RESTMapper and arm the hint only for namespaced resources.",
+  "trap": "when the hint only fires for genuinely namespaced resources",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "deckhouse/deckhouse-cli",
+    "pr_number": 399,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Glitchy-Sheep (Apache-2.0); verbatim comment not stored. Source: https://github.com/deckhouse/deckhouse-cli/pull/399#discussion_r3570095487 at cmd/commands/kubectl.go:646.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

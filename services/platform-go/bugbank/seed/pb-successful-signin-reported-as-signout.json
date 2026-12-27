@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-successful-signin-reported-as-signout",
+  "bank": "production",
+  "language": "Go",
+  "class": "successful-signin-reported-as-signout",
+  "category": "api-contract",
+  "trigger": "sign-in during anonymous sign-up returns nil error indistinguishable from rejection",
+  "guard_missing": "explicit signal that the account was actually replaced or rejected",
+  "root_cause": "The API signals rejection only by error absence, so a concurrent sign-in looks like a sign-out.",
+  "example": "caller signs user out and clears login state immediately after successful sign-in",
+  "fix_example": "Return ErrAccountNotRejected or a replaced flag when the account was signed in instead of nil.",
+  "trap": "Callers that compare account IDs to detect replacement.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "getlantern/radiance",
+    "pr_number": 842,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by garmr-ulfr (GPL-3.0); verbatim comment not stored. Source: https://github.com/getlantern/radiance/pull/842#discussion_r5006845600 at account/user.go:378.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

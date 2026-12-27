@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unsupported-props-older-version-silently-ignored",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unsupported-props-older-version-silently-ignored",
+  "category": "ui-state",
+  "trigger": "component props are passed that the pinned library version does not support",
+  "guard_missing": "a library version exposing those props, or checking they take effect",
+  "root_cause": "Pinned Select version lacks required and message props, so validation state never reaches users.",
+  "example": "required and message props are dropped, leaving validation state invisible to users",
+  "fix_example": "Upgrade the component library so required and message props exist and take effect.",
+  "trap": "not a bug when the target version documents support for the props",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mattermost/mattermost-plugin-confluence",
+    "pr_number": 237,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by matthewbirtch (Apache-2.0); verbatim comment not stored. Source: https://github.com/mattermost/mattermost-plugin-confluence/pull/237#discussion_r4632303919 at webapp/src/components/confluence_field.jsx:165.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}
