@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unversioned-cache-fallback-serves-stale-release",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unversioned-cache-fallback-serves-stale-release",
+  "category": "data-integrity",
+  "trigger": "New worker activates after deploy; offline navigation falls back to old cache",
+  "guard_missing": "Cleanup and fallback must target only current version's prefixed cache",
+  "root_cause": "Offline fallback opens any cache instead of the active version's, serving the previous release's page",
+  "example": "A deploy activates a new worker; offline navigation returns the previous release's cached offline page",
+  "fix_example": "Prefix cache names with the version; activate deletes stale prefixed caches; fallback opens only the current cache",
+  "trap": "When all releases intentionally share one cache and deletion is acceptable",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "coderlegion.com",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (coderlegion.com); verbatim page text not stored. Source: https://coderlegion.com/35479/reviewing-a-stale-offline-page-failure-in-service-worker-cache-updates.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "typescript"
+    ]
+  }
+}

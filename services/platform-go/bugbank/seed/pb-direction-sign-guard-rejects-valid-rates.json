@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-direction-sign-guard-rejects-valid-rates",
+  "bank": "production",
+  "language": "Rust",
+  "class": "direction-sign-guard-rejects-valid-rates",
+  "category": "api-contract",
+  "trigger": "Swap-rate validation requires long rates nonpositive and short rates nonnegative for every pair",
+  "guard_missing": "Bound swap rates only by maximum instead of assuming a sign per direction",
+  "root_cause": "Swap rate validation assumes long rates nonpositive and short rates nonnegative, rejecting valid rates for other pairs.",
+  "example": "A trading pair whose long swap rate is positive is rejected by nonpositive check",
+  "fix_example": "Validate only that each rate stays within its allowed maximum bound, without sign assumptions.",
+  "trap": "Every trading pair enforces the fixed sign convention for its direction.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "laminar-protocol/laminar-chain",
+    "pr_number": 145,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shaunxw (GPL-3.0); verbatim comment not stored. Source: https://github.com/laminar-protocol/laminar-chain/pull/145#discussion_r401232426 at modules/margin-liquidity-pools/src/lib.rs:178.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

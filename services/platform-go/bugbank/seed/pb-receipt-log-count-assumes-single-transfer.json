@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-receipt-log-count-assumes-single-transfer",
+  "bank": "production",
+  "language": "Rust",
+  "class": "receipt-log-count-assumes-single-transfer",
+  "category": "api-contract",
+  "trigger": "Transfer check counts every matching receipt log and requires exactly one",
+  "guard_missing": "Match the specific transfer log, not a unique receipt-wide count",
+  "root_cause": "Canonical-transfer check requires one matching log per receipt, so equal-amount withdrawals crash",
+  "example": "Two equal-amount withdrawals in one transaction fail count assertion and crash worker",
+  "fix_example": "Match specific transfer log by amount and recipient instead of receipt-wide unique count",
+  "trap": "Each transaction carries exactly one token transfer by construction or rule",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tempoxyz/zones",
+    "pr_number": 1653,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tempoxyz-bot (Apache-2.0); verbatim comment not stored. Source: https://github.com/tempoxyz/zones/pull/1653#discussion_r4181588656 at crates/sequencer/src/fast_replenishment.rs:2824.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

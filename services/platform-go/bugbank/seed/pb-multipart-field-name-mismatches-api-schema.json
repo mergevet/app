@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-multipart-field-name-mismatches-api-schema",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "multipart-field-name-mismatches-api-schema",
+  "category": "api-contract",
+  "trigger": "Building a multipart upload form uses a field name different from the API schema.",
+  "guard_missing": "Append the file under the exact field name the upload endpoint documents.",
+  "root_cause": "Multipart upload form appends the theme archive under field name theme, but the API schema expects file.",
+  "example": "Uploading a theme zip appends it as 'theme' while the endpoint expects 'file'.",
+  "fix_example": "Append the stream under the exact field name the upload endpoint documents, namely file.",
+  "trap": "The endpoint accepts aliases, or its schema explicitly allows the theme field name too.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bigcommerce/bigcommerce-api-node",
+    "pr_number": 23,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by matthewvolk (MIT); verbatim comment not stored. Source: https://github.com/bigcommerce/bigcommerce-api-node/pull/23#discussion_r992487620 at src/utils/buildThemeForm.ts:12.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-all-null-dict-truthy-blocks-notice",
+  "bank": "production",
+  "language": "Python",
+  "class": "all-null-dict-truthy-blocks-notice",
+  "category": "api-contract",
+  "trigger": "Presence check uses truthiness of a dict whose values are all null",
+  "guard_missing": "No check whether any dictionary value is non-null before deciding",
+  "root_cause": "Presence check tests truthiness of a dictionary whose values are all null, so the notice never prints.",
+  "example": "Budget config ships nulls; any of dict always true, fallback notice never prints",
+  "fix_example": "Treat budget as present only when at least one entry is not None.",
+  "trap": "Dictionary values are meaningful non-null entries so truthiness is the right test.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pmatos/jsse",
+    "pr_number": 1402,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by pmatos (MIT); verbatim comment not stored. Source: https://github.com/pmatos/jsse/pull/1402#discussion_r4395555870 at scripts/run-tsc-selfcompile-oracle.py:440.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

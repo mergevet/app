@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-precheck-ceiling-ignores-parent-utxo",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "precheck-ceiling-ignores-parent-utxo",
+  "category": "api-contract",
+  "trigger": "Reveal precheck derives fee ceiling from reveal amount, ignoring parent UTXO",
+  "guard_missing": "Reuse child builder's refusal condition, including parent input and dust outputs",
+  "root_cause": "Precheck subtracts dust from revealAmount alone, ignoring parent UTXO value builder spends",
+  "example": "Precheck rejects high fee rate though parent UTXO comfortably funds it",
+  "fix_example": "Derive ceiling from builder's refusal condition: commit plus parent UTXO minus fee and dust",
+  "trap": "Precheck mirrors builder's exact dust and input model, including parent UTXO",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aibtcdev/aibtc-mcp-server",
+    "pr_number": 763,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by biwasxyz (unknown); verbatim comment not stored. Source: https://github.com/aibtcdev/aibtc-mcp-server/pull/763#discussion_r4506129818 at src/tools/legion.tools.ts:1720.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

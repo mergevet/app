@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nlink-count-plus-one-off-by-one",
+  "bank": "production",
+  "language": "Go",
+  "class": "nlink-count-plus-one-off-by-one",
+  "category": "api-contract",
+  "trigger": "Stored link count already includes the file itself, yet is incremented again before reporting",
+  "guard_missing": "No handling of zero sentinel meaning unknown, and no recognition the count is absolute",
+  "root_cause": "Stored link count is already inclusive, but unconditional plus one over-reports every nonzero link count.",
+  "example": "A filesystem layer adds one to a reference count that already counts the live reference, double counting",
+  "fix_example": "Use the stored count directly when positive, mapping only the zero sentinel to one.",
+  "trap": "Stored value is a reference delta excluding live reference, so adding one is correct.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "google/crfs",
+    "pr_number": 21,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bradfitz (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/google/crfs/pull/21#discussion_r335045418 at crfs.go:949.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

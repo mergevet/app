@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-anchor-option-defaults-synthetic-header",
+  "bank": "production",
+  "language": "Rust",
+  "class": "missing-anchor-option-defaults-synthetic-header",
+  "category": "data-integrity",
+  "trigger": "RPC genesis generation accepts no anchor option and falls back to default header",
+  "guard_missing": "Require an explicit anchor option when portal or RPC mode needs an L1 checkpoint",
+  "root_cause": "RPC mode without an anchor option silently writes a default header hash as the zone's L1 checkpoint.",
+  "example": "RPC-only genesis stores default header hash so first L1 import fails on portal-bound zone",
+  "fix_example": "Require an explicit anchor option when --l1-rpc-url is given; error out instead of defaulting the header.",
+  "trap": "Offline genesis generation never needs an L1 checkpoint or caller supplies header RLP",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tempoxyz/zones",
+    "pr_number": 1665,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tempoxyz-bot (Apache-2.0); verbatim comment not stored. Source: https://github.com/tempoxyz/zones/pull/1665#discussion_r4198901674 at xtask/src/generate_zone_genesis.rs:139.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}
