@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-precheck-error-ignored-disables-rollback",
+  "bank": "production",
+  "language": "Go",
+  "class": "precheck-error-ignored-disables-rollback",
+  "category": "error-handling",
+  "trigger": "precheck error is handled only when retry is enabled",
+  "guard_missing": "no unconditional return on the precheck failure",
+  "root_cause": "Precheck error handled only when retry is enabled, silently proceeding with rollback disabled.",
+  "example": "rollback state lost and duplicate artifact uploaded after failed check",
+  "fix_example": "Return the precheck error unconditionally; compute rollback state before any conditional on retry settings.",
+  "trap": "Upload ambiguity tolerance under enabled retry is deliberate and must not be flagged as error swallowing",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GoogleCloudPlatform/terraform-provider-cdap",
+    "pr_number": 228,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bhardwaj-priyanshu (Apache-2.0); verbatim comment not stored. Source: https://github.com/GoogleCloudPlatform/terraform-provider-cdap/pull/228#discussion_r4552786697 at cdap/resource_local_artifact.go:263.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

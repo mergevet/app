@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-error-state-not-linked-aria-describedby",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "error-state-not-linked-aria-describedby",
+  "category": "ui-state",
+  "trigger": "an error flag toggles styling without associating the message with the control",
+  "guard_missing": "a message prop that links the error text via aria-describedby",
+  "root_cause": "Invalid flag only toggles styling; the error text is never linked to the control.",
+  "example": "a screen reader announces the field is invalid but never reads the reason",
+  "fix_example": "Pass message instead of invalid so aria-describedby associates the error text with the control.",
+  "trap": "not a bug when the error text is already associated through another accessible mechanism",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mattermost/mattermost-plugin-confluence",
+    "pr_number": 237,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by matthewbirtch (Apache-2.0); verbatim comment not stored. Source: https://github.com/mattermost/mattermost-plugin-confluence/pull/237#discussion_r4632303896 at webapp/src/components/confluence_field.jsx:149.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

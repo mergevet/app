@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-not-found-reported-as-bad-request",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "not-found-reported-as-bad-request",
+  "category": "error-handling",
+  "trigger": "Update affecting zero rows raises BadRequest for missing user",
+  "guard_missing": "Missing 404 mapping when affected count shows the user does not exist",
+  "root_cause": "Update path never checks user existence and maps the missing-user case to BadRequest.",
+  "example": "Request with unknown user id gets 400 bad request instead of 404",
+  "fix_example": "Look up the user first and throw NotFoundException before validating other input.",
+  "trap": "Client truly sent malformed data rather than a stale or wrong identifier",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "runbotics/runbotics",
+    "pr_number": 1171,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bhszewczyk (MIT); verbatim comment not stored. Source: https://github.com/runbotics/runbotics/pull/1171#discussion_r2451846816 at runbotics/runbotics-scheduler/src/scheduler-database/user/user.service.ts:419.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-docker-cp-root-owned-helper-unusable",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "docker-cp-root-owned-helper-unusable",
+  "category": "resource-lifecycle",
+  "trigger": "docker cp copies a credential helper into a container running as a non-root user",
+  "guard_missing": "Chown the copied helper to the container exec user before chmod",
+  "root_cause": "docker cp creates the helper root-owned, so the non-root container user cannot execute it.",
+  "example": "The helper stays root-owned, git cannot execute it, and container clones fail",
+  "fix_example": "Chown the copied helper to the container exec user, then apply mode 0700.",
+  "trap": "The container runs as root or docker cp preserves ownership",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nick-pape/grackle",
+    "pr_number": 1595,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/nick-pape/grackle/pull/1595#discussion_r3399166990 at packages/adapter-docker/src/docker.ts:360.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rwlock-nested-read-deadlock",
+  "bank": "production",
+  "language": "Rust",
+  "class": "rwlock-nested-read-deadlock",
+  "category": "concurrency",
+  "trigger": "Reader holding a read lock acquires a second read lock while a writer waits",
+  "guard_missing": "No reentrancy check or guarantee that readers outrank waiting writers",
+  "root_cause": "Non-reentrant reader lock blocks on its own second acquisition once a waiting writer is admitted between reads.",
+  "example": "Thread one holds read guard then locks read again; writer waits between the two acquisitions",
+  "fix_example": "Avoid acquiring the read lock twice in one thread; restructure to hold one guard across nested reads.",
+  "trap": "Single read acquisition with no intervening write attempt blocks only on writers, never deadlocks",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "docs.rs",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (docs.rs); verbatim page text not stored. Source: https://docs.rs/radix-common/latest/radix_common/prelude/rust/sync/struct.RwLock.html.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "rust"
+    ]
+  }
+}

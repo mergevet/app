@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-string-flag-documented-as-boolean",
+  "bank": "production",
+  "language": "Go",
+  "class": "string-flag-documented-as-boolean",
+  "category": "api-contract",
+  "trigger": "Help text shows a flag used bare while it is defined as requiring a value",
+  "guard_missing": "Match flag type with docs or document the required default path",
+  "root_cause": "Help documents a valueless flag while the definition requires a string argument",
+  "example": "A documented no-argument save flag fails command-line parsing for every user",
+  "fix_example": "Make the flag boolean with a default path, or document the required value",
+  "trap": "When the docs show the flag with its value attached",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dargstack/dargstack",
+    "pr_number": 105,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/dargstack/dargstack/pull/105#discussion_r3624350803 at internal/cli/schema.go:52.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

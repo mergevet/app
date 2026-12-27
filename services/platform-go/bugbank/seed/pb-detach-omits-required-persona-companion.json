@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-detach-omits-required-persona-companion",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "detach-omits-required-persona-companion",
+  "category": "api-contract",
+  "trigger": "Client sends the detach sentinel without the companion persona id the server requires",
+  "guard_missing": "Include the current or inherited persona when clearing the agent",
+  "root_cause": "Detach sends the empty-agent sentinel without the companion persona id the server requires.",
+  "example": "Every detach of an agent-owned schedule fails with a generic error toast",
+  "fix_example": "Include the current or inherited persona id in the same detach update.",
+  "trap": "The persona was explicitly set on the schedule",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nick-pape/grackle",
+    "pr_number": 1590,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/nick-pape/grackle/pull/1590#discussion_r3394507523 at packages/web/src/pages/ScheduleDetailPage.tsx:458.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-partial-sandbox-setup-left-applied",
+  "bank": "production",
+  "language": "Rust",
+  "class": "partial-sandbox-setup-left-applied",
+  "category": "security",
+  "trigger": "Isolation setup enters a namespace, then a later setup step fails",
+  "guard_missing": "Roll back already applied isolation or refuse to continue after failure",
+  "root_cause": "Namespace setup returns an error but leaves earlier isolation steps applied, without rollback.",
+  "example": "Mount namespace setup fails after joining user namespace, leaving process mapped to root",
+  "fix_example": "Roll back applied namespaces on failure, or abort the process instead of continuing.",
+  "trap": "Not a bug when the caller exits immediately or reloads a fresh process",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "phylum-dev/birdcage",
+    "pr_number": 45,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kylewillmon (GPL-3.0); verbatim comment not stored. Source: https://github.com/phylum-dev/birdcage/pull/45#discussion_r1339175323 at src/linux/namespaces.rs:48.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ported-lookup-assumes-genesis-state",
+  "bank": "production",
+  "language": "Rust",
+  "class": "ported-lookup-assumes-genesis-state",
+  "category": "error-handling",
+  "trigger": "reused lookup iterates from height zero on a chain never initialized there",
+  "guard_missing": "no initialization of relay state before querying earliest heights",
+  "root_cause": "Ported lookup iterates from height zero on a relay never initialized there, so calls fail.",
+  "example": "difficulty lookup ported from electrum walks from genesis on an uninitialized relay and fails every call",
+  "fix_example": "Initialize relay state at genesis or query difficulty without iterating from height zero.",
+  "trap": "Callers guarantee the relay was initialized at genesis.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "interlay/interbtc",
+    "pr_number": 1198,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sander2 (Apache-2.0); verbatim comment not stored. Source: https://github.com/interlay/interbtc/pull/1198#discussion_r1334184426 at crates/btc-relay/src/lib.rs:1321.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

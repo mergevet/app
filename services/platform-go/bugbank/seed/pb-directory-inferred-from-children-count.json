@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-directory-inferred-from-children-count",
+  "bank": "production",
+  "language": "Go",
+  "class": "directory-inferred-from-children-count",
+  "category": "data-integrity",
+  "trigger": "directory flag derived from children count during tree conversion",
+  "guard_missing": "preserving the original entry IsDir flag through the internal representation",
+  "root_cause": "IsDir is derived from child count, so childless directories are misclassified as files.",
+  "example": "empty directory serialized as regular file, breaking later tree reconstruction",
+  "fix_example": "Store the original entry IsDir flag in InternalFile and return it in toFile.",
+  "trap": "Trees that cannot contain empty directories, where child count is equivalent to directory status.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "galelo04/collab-ide",
+    "pr_number": 47,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/galelo04/collab-ide/pull/47#discussion_r2257021250 at internal/data/git.go:104.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

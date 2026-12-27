@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-iterator-error-repeats-on-next",
+  "bank": "production",
+  "language": "Rust",
+  "class": "iterator-error-repeats-on-next",
+  "category": "error-handling",
+  "trigger": "Iterator returns an error but stays in the working state instead of terminating",
+  "guard_missing": "Error arm does not advance state to Done before returning the error",
+  "root_cause": "Error path leaves iterator in working state, so repeated next calls rerun the failing query",
+  "example": "A consumer ignoring later errors re-calls next and gets the same failing query repeated forever",
+  "fix_example": "Mark the iterator done before returning the error so later next calls return nothing",
+  "trap": "Iterators designed to retry transient failures on subsequent next calls",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "0xMiden/crypto",
+    "pr_number": 1032,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by huitseeker (Apache-2.0); verbatim comment not stored. Source: https://github.com/0xMiden/crypto/pull/1032#discussion_r3334415752 at miden-crypto/src/merkle/smt/large/iter.rs:98.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}
