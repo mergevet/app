@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-readonly-required-property-forces-invalid-request",
+  "bank": "production",
+  "language": "Go",
+  "class": "readonly-required-property-forces-invalid-request",
+  "category": "api-contract",
+  "trigger": "A generator marks a server-assigned field both required and readOnly in request models.",
+  "guard_missing": "No exclusion of readOnly fields from required request construction.",
+  "root_cause": "Generator marks a server-assigned readOnly property required, forcing clients to send a value the API rejects.",
+  "example": "Clients must send an empty value the server rejects, breaking every create call.",
+  "fix_example": "Exclude readOnly properties from required request fields, or omit them when marshalling; regenerate the SDK.",
+  "trap": "Not a bug when the property is genuinely writable and required by the API.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mongodb/atlas-sdk-go",
+    "pr_number": 843,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by AgustinBettati (Apache-2.0); verbatim comment not stored. Source: https://github.com/mongodb/atlas-sdk-go/pull/843#discussion_r3830142042 at admin/model_streams_processor.go:40.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

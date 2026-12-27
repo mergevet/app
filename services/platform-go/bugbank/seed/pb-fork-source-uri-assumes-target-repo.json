@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fork-source-uri-assumes-target-repo",
+  "bank": "production",
+  "language": "Python",
+  "class": "fork-source-uri-assumes-target-repo",
+  "category": "api-contract",
+  "trigger": "PR file URL built from source repository URI assumes fork shares target host and name",
+  "guard_missing": "Use target repository URI instead of source repository URI",
+  "root_cause": "PR file URL is built from the source repository URI, assuming fork shares target host and name.",
+  "example": "A fork PR's source repository URI names a different server or repo, so the built PR file link is wrong.",
+  "fix_example": "Build the PR file URL from BUILD_REPOSITORY_URI, which names the target repository.",
+  "trap": "Not a bug when forks always stay on the same server with identical repository names",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Software-Improvement-Group/sigridci",
+    "pr_number": 1036,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dennis-sig (unknown); verbatim comment not stored. Source: https://github.com/Software-Improvement-Group/sigridci/pull/1036#discussion_r4165514179 at sigridci/sigridci/platform.py:92.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

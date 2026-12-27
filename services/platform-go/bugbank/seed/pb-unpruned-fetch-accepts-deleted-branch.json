@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unpruned-fetch-accepts-deleted-branch",
+  "bank": "production",
+  "language": "Python",
+  "class": "unpruned-fetch-accepts-deleted-branch",
+  "category": "data-integrity",
+  "trigger": "fetch without pruning leaves deleted remote branch ref accepted",
+  "guard_missing": "prune stale remote refs or verify branch exists remotely",
+  "root_cause": "Fetch without pruning keeps deleted remote branch refs, so the existence check accepts a stale branch.",
+  "example": "worktree created from stale origin ref after branch deleted upstream",
+  "fix_example": "Fetch with prune enabled, or verify the branch still exists on the remote before creating the worktree.",
+  "trap": "Not a bug when fetch pruning is already enabled or clone is fresh",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SUNET/cnaas-nms",
+    "pr_number": 600,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/SUNET/cnaas-nms/pull/600#discussion_r4215631376 at src/cnaas_nms/db/git_worktrees.py:93.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

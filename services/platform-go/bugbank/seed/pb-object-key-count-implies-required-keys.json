@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-object-key-count-implies-required-keys",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "object-key-count-implies-required-keys",
+  "category": "api-contract",
+  "trigger": "Deserialization validation counts parsed object keys instead of checking required field names",
+  "guard_missing": "No explicit presence check for each required key before field access",
+  "root_cause": "Validation counts parsed object keys instead of checking that required amount and denom fields exist.",
+  "example": "Two arbitrary JSON keys pass validation, then undefined amount and denom flow onward",
+  "fix_example": "Check each required key's presence explicitly before reading it, rather than comparing the key count.",
+  "trap": "When an upstream schema already validates exact field names",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "crypto-org-chain/chain-jslib",
+    "pr_number": 298,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by calvinaco (NOASSERTION); verbatim comment not stored. Source: https://github.com/crypto-org-chain/chain-jslib/pull/298#discussion_r674215751 at lib/src/transaction/msg/staking/MsgCreateValidator.ts:101.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

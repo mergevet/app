@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-greedy-varargs-option-swallows-positional",
+  "bank": "production",
+  "language": "Python",
+  "class": "greedy-varargs-option-swallows-positional",
+  "category": "api-contract",
+  "trigger": "argparse option defined with nargs star greedily consumes the following positional argument",
+  "guard_missing": "no bounded arity or append action on the variadic option",
+  "root_cause": "A nargs-star option greedily consumes the following positional argument, so TARGET becomes a pattern.",
+  "example": "a CLI option like --exclude pat1 pat2 target swallows the positional target into the option's list",
+  "fix_example": "Use action=\"append\" so patterns are passed by repeating the option instead of nargs star.",
+  "trap": "not a bug when the parser defines no positional argument after the variadic option",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "fox-it/dissect.target",
+    "pr_number": 1938,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by yunzheng (AGPL-3.0); verbatim comment not stored. Source: https://github.com/fox-it/dissect.target/pull/1938#discussion_r4223245999 at dissect/target/plugins/filesystem/yara.py:60.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

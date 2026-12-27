@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-guard-checks-subset-of-required-artifacts",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "guard-checks-subset-of-required-artifacts",
+  "category": "error-handling",
+  "trigger": "Code requires several artifact files but existence guard verifies only one type",
+  "guard_missing": "Guard must fail when any required artifact, including the JSON metadata file, is absent",
+  "root_cause": "Existence guard checks only the bundle file, so a missing JSON metadata file crashes later.",
+  "example": "Build script checks bundle exists but then reads a metadata file that may be missing and crashes",
+  "fix_example": "Fail when any required artifact is absent; check the overall result, not one type.",
+  "trap": "Guard already covers every artifact the code later reads.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "inkdevhub/swanky-cli",
+    "pr_number": 193,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by pmikolajczyk41 (MIT); verbatim comment not stored. Source: https://github.com/inkdevhub/swanky-cli/pull/193#discussion_r1498908792 at src/lib/contract.ts:61.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

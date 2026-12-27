@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cleanup-runs-after-owner-teardown",
+  "bank": "production",
+  "language": "Go",
+  "class": "cleanup-runs-after-owner-teardown",
+  "category": "resource-lifecycle",
+  "trigger": "Cleanup runs after the owning cluster is deleted, observing already-removed state",
+  "guard_missing": "Run dependent cleanup before deleting the owner that created the resources",
+  "root_cause": "Gateway routing cleanup runs after the owning kind cluster is deleted, seeing already-removed or stale state.",
+  "example": "Gateway routing cleanup after kind cluster deletion sees stale or partially removed entries",
+  "fix_example": "Clean up dependent gateway routing before deleting the kind cluster that owns those resources.",
+  "trap": "Not a bug when cleanup operates on state independent of the deleted owner.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ovn-kubernetes/dpu-simulator",
+    "pr_number": 26,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by wizhaoredhat (Apache-2.0); verbatim comment not stored. Source: https://github.com/ovn-kubernetes/dpu-simulator/pull/26#discussion_r3359109877 at pkg/kind/cleanup.go:25.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

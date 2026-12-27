@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-inequality-before-nullish-coalescing",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "inequality-before-nullish-coalescing",
+  "category": "ui-state",
+  "trigger": "A comparison expression is used as the left operand of ??.",
+  "guard_missing": "Use a ternary, or compare only against null or undefined.",
+  "root_cause": "Inequality comparison binds before nullish coalescing, yielding a boolean so fallback never renders.",
+  "example": "count != 0 ?? fallback always yields a boolean, so fallback markup never renders.",
+  "fix_example": "Use a ternary or explicit check: render fallback when the count is zero.",
+  "trap": "Left operand genuinely optional, possibly nullish, so ?? is correct.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "application-research/estuary-www",
+    "pr_number": 152,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jimmylee (NOASSERTION); verbatim comment not stored. Source: https://github.com/application-research/estuary-www/pull/152#discussion_r1057334658 at pages/index.tsx:226.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-async-resumed-flush-lacks-bailout-handler",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "async-resumed-flush-lacks-bailout-handler",
+  "category": "error-handling",
+  "trigger": "recovery error fires inside work resumed after a suspended thenable resolves",
+  "guard_missing": "rescheduled flush lacks the try and catch converting bailout into re-render",
+  "root_cause": "Resumed hydration flush runs outside the try/catch that converts bailout errors into client re-render.",
+  "example": "resumed lazy subtree mismatch throws uncaught, page renders with zero event listeners",
+  "fix_example": "Wrap resumed scheduled flush in the same bailout handler, routing errors to onRecoverableError.",
+  "trap": "Mismatch in the initial synchronous tree is already recovered correctly.",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "source.tanstack.com",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (source.tanstack.com); verbatim page text not stored. Source: https://source.tanstack.com/@TanStack/redact/issues/17.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "typescript"
+    ]
+  }
+}

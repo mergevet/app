@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-deserialization-assumes-origin-device",
+  "bank": "production",
+  "language": "Python",
+  "class": "deserialization-assumes-origin-device",
+  "category": "api-contract",
+  "trigger": "CUDA host snapshot pulled by a CPU-only client",
+  "guard_missing": "Deserialization must map restored tensors onto the client's device",
+  "root_cause": "Deserialization restores tensors onto their saved CUDA device instead of mapping to the client's device.",
+  "example": "Remote generator pull raises RuntimeError restoring CUDA tensors on a CPU client, aborting checkpoint dump",
+  "fix_example": "Map deserialized tensors onto the client's available device via map_location and catch load failures.",
+  "trap": "Not a bug when snapshots hold no device tensors.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "xopt-org/Xopt",
+    "pr_number": 475,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ernestow (Apache-2.0); verbatim comment not stored. Source: https://github.com/xopt-org/Xopt/pull/475#discussion_r4401967973 at xopt/generators/remote/http.py:322.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

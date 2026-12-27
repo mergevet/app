@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-date-macro-recomputed-per-file",
+  "bank": "production",
+  "language": "Rust",
+  "class": "date-macro-recomputed-per-file",
+  "category": "data-integrity",
+  "trigger": "Timestamp builtin macro recomputed per translation unit instead of per compilation",
+  "guard_missing": "Macro value not captured once and shared across all translation units",
+  "root_cause": "__DATE__ and __TIME__ are recomputed for every translation unit, so object files embed different timestamps.",
+  "example": "Two object files embed different date strings, breaking reproducible builds",
+  "fix_example": "Evaluate date and time builtins once during preprocessor construction and share the captured values across translation units.",
+  "trap": "Specification permits per-file evaluation or the value is already cached",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jyn514/saltwater",
+    "pr_number": 492,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jyn514 (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/jyn514/saltwater/pull/492#discussion_r471111331 at src/lex/cpp.rs:1177.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

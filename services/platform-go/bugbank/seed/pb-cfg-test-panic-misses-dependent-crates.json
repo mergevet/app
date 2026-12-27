@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cfg-test-panic-misses-dependent-crates",
+  "bank": "production",
+  "language": "Rust",
+  "class": "cfg-test-panic-misses-dependent-crates",
+  "category": "error-handling",
+  "trigger": "library gates panic behind cfg(test), but dependent crates compile it without cfg(test)",
+  "guard_missing": "explicit cargo feature or runtime panic flag enabled by callers",
+  "root_cause": "cfg(test) is unset when the crate is a dependency, so invariant panics stay disabled in consumer tests.",
+  "example": "shared invariant helper panics only in its own crate's tests, silent in consumer tests",
+  "fix_example": "Gate the panic behind an explicit Cargo feature, or pass a cfg!(test) flag from callers.",
+  "trap": "Not a bug when only the defining crate relies on test panics",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Mygod/slipstream-rust",
+    "pr_number": 63,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/Mygod/slipstream-rust/pull/63#discussion_r2738357985 at crates/slipstream-core/src/invariants.rs:41.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

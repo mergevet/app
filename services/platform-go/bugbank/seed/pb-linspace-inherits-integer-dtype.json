@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-linspace-inherits-integer-dtype",
+  "bank": "production",
+  "language": "Python",
+  "class": "linspace-inherits-integer-dtype",
+  "category": "data-integrity",
+  "trigger": "grid helper passes integer bounds dtype into torch.linspace",
+  "guard_missing": "preserve bounds dtype only when floating point",
+  "root_cause": "Integer bounds dtype propagates into linspace, truncating interior mesh points.",
+  "example": "integer bounds yield truncated mesh points instead of evenly spaced grid",
+  "fix_example": "Use floating dtype unless bounds are already floating point.",
+  "trap": "when bounds dtype is floating point or integer mesh intended",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "xopt-org/Xopt",
+    "pr_number": 471,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/xopt-org/Xopt/pull/471#discussion_r4285252392 at xopt/generators/bayesian/bax/algorithms.py:184.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

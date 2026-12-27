@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-include-glob-matches-directory-aborts-load",
+  "bank": "production",
+  "language": "Go",
+  "class": "include-glob-matches-directory-aborts-load",
+  "category": "error-handling",
+  "trigger": "Config include glob matches subdirectory; loader opens directory and errors.",
+  "guard_missing": "Skip non-regular include matches, like directories, as reference implementation.",
+  "root_cause": "Include loader opens matched subdirectories as files; read error aborts config load.",
+  "example": "Profile loader globs include files; filter also matches subdirectory and whole load fails.",
+  "fix_example": "Stat each matched include path and skip directories before opening and parsing files.",
+  "trap": "Not a bug when filter accepts only regular files, never directories.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "go-krb5/krb5",
+    "pr_number": 230,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by amazon7737 (Apache-2.0); verbatim comment not stored. Source: https://github.com/go-krb5/krb5/pull/230#discussion_r4595620651 at config/profile.go:355.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

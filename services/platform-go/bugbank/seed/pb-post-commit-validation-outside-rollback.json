@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-post-commit-validation-outside-rollback",
+  "bank": "production",
+  "language": "Python",
+  "class": "post-commit-validation-outside-rollback",
+  "category": "data-integrity",
+  "trigger": "new settings validated only after known-good commit saved outside rollback",
+  "guard_missing": "validate before saving commit inside rollback-guarded block",
+  "root_cause": "Settings validation runs after the known-good commit is saved, outside the rollback handler.",
+  "example": "applying architecture changes after marking checkout known-good leaves invalid config active",
+  "fix_example": "Validate arch changes inside the rollback-guarded try before saving the working commit.",
+  "trap": "Not a bug when later validation can never reject new settings",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SUNET/cnaas-nms",
+    "pr_number": 658,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/SUNET/cnaas-nms/pull/658#discussion_r4875551482 at src/cnaas_nms/db/git.py:293.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

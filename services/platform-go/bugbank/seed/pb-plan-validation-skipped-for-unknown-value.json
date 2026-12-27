@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-plan-validation-skipped-for-unknown-value",
+  "bank": "production",
+  "language": "Go",
+  "class": "plan-validation-skipped-for-unknown-value",
+  "category": "api-contract",
+  "trigger": "Plan-time validation returns early when a dependent attribute is unknown",
+  "guard_missing": "Re-run type-dependent validation at apply time or reject conflicts",
+  "root_cause": "Plan validator returns early when a dependent attribute is unknown; checks never rerun at apply.",
+  "example": "S3 type resolves at apply, so storage_id and manual credentials pass plan unchecked",
+  "fix_example": "Validate conflicting fields at apply time, or reject them when the dependent type is unknown.",
+  "trap": "Not a bug when the unknown value cannot change which rules apply.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "G-Core/terraform-provider-gcore",
+    "pr_number": 340,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/G-Core/terraform-provider-gcore/pull/340#discussion_r4104655723 at gcore/resource_gcore_cdn_origin_group.go:290.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}
