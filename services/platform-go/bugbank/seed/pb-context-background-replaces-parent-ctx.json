@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-context-background-replaces-parent-ctx",
+  "bank": "production",
+  "language": "Go",
+  "class": "context-background-replaces-parent-ctx",
+  "category": "concurrency",
+  "trigger": "middle layer replaces received context with context.Background() for spawned children",
+  "guard_missing": "propagate caller context to children or derive cancellable child context",
+  "root_cause": "Middle layer substitutes context.Background, so parent cancellation never reaches spawned child goroutines.",
+  "example": "handler accepts ctx but passes context.Background() into worker goroutines so shutdown cancel never reaches",
+  "fix_example": "Pass the received ctx down, or derive a child with context.WithCancel for teardown.",
+  "trap": "Child intentionally outlives the request via a detached context with its own lifecycle.",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "gopheria.com",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (gopheria.com); verbatim page text not stored. Source: https://gopheria.com/blog/context-cancellation-that-propagates/.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cache-hit-skips-destination-blob-check",
+  "bank": "production",
+  "language": "Go",
+  "class": "cache-hit-skips-destination-blob-check",
+  "category": "data-integrity",
+  "trigger": "Shared VFS cache hit returns object MAC without checking destination repository",
+  "guard_missing": "Cache-hit path skips BlobExists check against the current destination repo",
+  "root_cause": "Cache hit returns a cached MAC without verifying the blob exists in the current destination repository.",
+  "example": "Snapshot built with a cache from another repo references a missing RT_OBJECT blob",
+  "fix_example": "Run the BlobExists check against the destination repo even when the VFS cache hits.",
+  "trap": "Only when the cache is reused across repos or stale snapshots",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "PlakarKorp/kloset",
+    "pr_number": 503,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (ISC); verbatim comment not stored. Source: https://github.com/PlakarKorp/kloset/pull/503#discussion_r3644762993 at snapshot/backup.go:830.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

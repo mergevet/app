@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-validator-rank-set-mismatches-stimulus-shape",
+  "bank": "production",
+  "language": "Python",
+  "class": "validator-rank-set-mismatches-stimulus-shape",
+  "category": "api-contract",
+  "trigger": "Color validation accepts 3d and 4d tensors while stimuli are 4d images and 5d videos",
+  "guard_missing": "Check channel axis is three and allow the library's supported stimulus ranks",
+  "root_cause": "Validator accepts only 3d or 4d tensors, rejecting valid 5d video batches and checking the wrong channel axis.",
+  "example": "Five-dimensional video batch passed to color transform rejected as invalid tensor rank",
+  "fix_example": "Validate stimulus rank as 4d or 5d and check channel axis shape[1] equals three.",
+  "trap": "Not a bug when the transform is documented to support only single images and image batches.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "plenoptic-org/plenoptic",
+    "pr_number": 482,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by billbrod (MIT); verbatim comment not stored. Source: https://github.com/plenoptic-org/plenoptic/pull/482#discussion_r4981217242 at src/plenoptic/process/color.py:26.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

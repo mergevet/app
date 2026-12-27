@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stop-cancelled-by-own-cancel-scope",
+  "bank": "production",
+  "language": "Python",
+  "class": "stop-cancelled-by-own-cancel-scope",
+  "category": "concurrency",
+  "trigger": "Stop request awaited inside an already-cancelled anyio cancel scope is cancelled again.",
+  "guard_missing": "Shield or detach the stop request from the cancelled scope before awaiting.",
+  "root_cause": "Awaiting stop inside an already-cancelled anyio cancel scope cancels the request again, so the robot keeps moving.",
+  "example": "Program stop gets cancelled at the await while the robot routine keeps moving.",
+  "fix_example": "Shield the stop request and suppress its error so the original exception still propagates after stopping.",
+  "trap": "Not a bug when cancellation is not level-triggered or the stop is shielded.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wandelbotsgmbh/wandelbots-nova",
+    "pr_number": 616,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by biering (Apache-2.0); verbatim comment not stored. Source: https://github.com/wandelbotsgmbh/wandelbots-nova/pull/616#discussion_r5033176783 at examples/plan_and_execute.py:131.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

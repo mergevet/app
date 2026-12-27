@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dial-success-clears-clocks-before-ready",
+  "bank": "production",
+  "language": "Go",
+  "class": "dial-success-clears-clocks-before-ready",
+  "category": "error-handling",
+  "trigger": "Successful dial clears refusal count and elapsed clocks before hello, resume, or ready",
+  "guard_missing": "Reset failure evidence only after the connection reaches ready",
+  "root_cause": "Dial success clears refusal counts and clocks before hello and ready, so silent post-upgrade failures accrue no evidence.",
+  "example": "A resume connection that upgrades then goes silent never accumulates evidence and preserves prior state.",
+  "fix_example": "Reset failure evidence only after ready, keeping pre-ready failures in the resume-host accounting.",
+  "trap": "Not a bug when the ready timeout shares the clock that gets reset.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tatsuworks/gateway",
+    "pr_number": 87,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by weiyuan-tatsu (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/tatsuworks/gateway/pull/87#discussion_r3910664101 at internal/gatewayws/ws.go:391.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-logger-sink-leak-on-setup-error",
+  "bank": "production",
+  "language": "Python",
+  "class": "logger-sink-leak-on-setup-error",
+  "category": "resource-lifecycle",
+  "trigger": "per-run log sink removed only in inner finally after setup can raise",
+  "guard_missing": "remove sink in outer finally covering open and precondition failures",
+  "root_cause": "Sink removal lives in inner finally, so setup exceptions leak the registered sink.",
+  "example": "exception during Nova open leaks registered sink and retained runner closure",
+  "fix_example": "Place logger.remove(sink_id) in an outer finally covering open and preconditions.",
+  "trap": "when sink registration and removal sit in the same try block",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wandelbotsgmbh/wandelbots-nova",
+    "pr_number": 589,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mkhe93 (Apache-2.0); verbatim comment not stored. Source: https://github.com/wandelbotsgmbh/wandelbots-nova/pull/589#discussion_r4928039571 at nova/program/runner.py:493.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

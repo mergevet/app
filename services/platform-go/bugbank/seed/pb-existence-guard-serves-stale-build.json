@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-existence-guard-serves-stale-build",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "existence-guard-serves-stale-build",
+  "category": "data-integrity",
+  "trigger": "Build step is skipped whenever the output file exists, even after sources change.",
+  "guard_missing": "Rebuild when source or dependency revision is newer than the existing output.",
+  "root_cause": "Postinstall skips build whenever dist/index.js exists, so stale output survives a submodule update.",
+  "example": "Submodule update moves sources while old untracked bundle survives, so later installs keep running it.",
+  "fix_example": "Rebuild when source or submodule revision is newer than dist, not merely when output exists.",
+  "trap": "Not a bug when output is always rebuilt or sources never change in place.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/vscode-pylint",
+    "pr_number": 842,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rchiodo (MIT); verbatim comment not stored. Source: https://github.com/microsoft/vscode-pylint/pull/842#discussion_r3626449090 at build/postinstall.js:24.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

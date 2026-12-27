@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-auto-triggered-retry-evades-attempt-cap",
+  "bank": "production",
+  "language": "Go",
+  "class": "auto-triggered-retry-evades-attempt-cap",
+  "category": "error-handling",
+  "trigger": "Retry eligibility uses a history flag while the attempt cap uses another",
+  "guard_missing": "Auto-triggered retry not passed as auto, so retry_max_attempts cap is skipped",
+  "root_cause": "Auto-check-on-error triggers retry while autoRetry is false, bypassing retry_max_attempts cap enforcement.",
+  "example": "Auto-check-on-error retries with autoRetry false, so retry_max_attempts never limits repeated attempts",
+  "fix_example": "Pass auto=true for retries from auto-check-on-error so the cap applies, or unify cap logic",
+  "trap": "Not a bug when manual and automatic retries share one attempt cap",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kriserickson/ai-cli",
+    "pr_number": 50,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/kriserickson/ai-cli/pull/50#discussion_r2960337346 at internal/runner/runner.go:189.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

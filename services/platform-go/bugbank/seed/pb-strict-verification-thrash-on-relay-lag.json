@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-strict-verification-thrash-on-relay-lag",
+  "bank": "production",
+  "language": "Rust",
+  "class": "strict-verification-thrash-on-relay-lag",
+  "category": "error-handling",
+  "trigger": "Post-publish verification requires an exact remote count over eventually consistent storage",
+  "guard_missing": "Verify published identifiers instead of full count, or mark complete",
+  "root_cause": "Exact-count checks over eventually consistent relays fail on lag, looping delete and republish unmarked.",
+  "example": "Cleanup checks the relay holds exactly two key packages; lag causes repeat deletion",
+  "fix_example": "Verify the published event IDs are present, or warn and still mark completed.",
+  "trap": "Not a bug when verification rereads strongly consistent local state.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "marmot-protocol/whitenoise-rs",
+    "pr_number": 845,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jgmontoya (AGPL-3.0); verbatim comment not stored. Source: https://github.com/marmot-protocol/whitenoise-rs/pull/845#discussion_r3277962814 at src/whitenoise/session/key_packages.rs:385.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-delete-then-publish-key-package-gap",
+  "bank": "production",
+  "language": "Rust",
+  "class": "delete-then-publish-key-package-gap",
+  "category": "concurrency",
+  "trigger": "Cleanup deletes all relay key packages before publishing replacements, leaving none reachable",
+  "guard_missing": "Publish fresh key packages first, then delete events except new IDs",
+  "root_cause": "Cleanup deletes all relay key packages, sleeps, then publishes replacements, leaving a window where no key package is reachable.",
+  "example": "Invite arriving during cleanup sleep finds zero key packages on every relay",
+  "fix_example": "Publish the fresh key package pair first, then delete old relay events excluding the newly published event IDs.",
+  "trap": "Not a bug when old and new versions coexist or peers retry",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "marmot-protocol/whitenoise-rs",
+    "pr_number": 845,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-27T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jgmontoya (AGPL-3.0); verbatim comment not stored. Source: https://github.com/marmot-protocol/whitenoise-rs/pull/845#discussion_r3277964336 at src/whitenoise/session/key_packages.rs:364.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}
