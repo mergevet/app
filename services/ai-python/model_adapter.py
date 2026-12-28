@@ -120,13 +120,9 @@ REASONING_EFFORTS = frozenset({"none", "minimal", "low", "medium", "high", "xhig
 # "none" is the hard reasoning budget: providers that map effort levels
 # onto a thinking mode treat it as thinking disabled, while "minimal"
 # still thinks. It is never selected up front; review() only falls back
-# to it after a large review burns its whole output cap on reasoning
+# to it after a review burns its whole output cap on reasoning
 # and returns no structured findings (see _reasoning_exhausted).
 REASONING_DISABLED_EFFORT = "none"
-# Reviewed + context + diff characters at or above this size count as a
-# large review for the reasoning-budget fallback. Small reviews keep
-# the exact historical retry behaviour.
-LARGE_REVIEW_INPUT_CHARS = 60_000
 DEFAULT_REASONING_EFFORT_LIGHT = "low"
 DEFAULT_REASONING_EFFORT_HEAVY = "high"
 # A review is "light" only when it is small and not a security/audit job.
@@ -1298,23 +1294,10 @@ def _usage_metrics(envelope: Any) -> dict[str, Any] | None:
     }
 
 
-def _review_input_chars(
-    contents: list[dict[str, str]],
-    context_files: list[dict[str, str]],
-    diff_context: str,
-) -> int:
-    """Characters of reviewed code, read-only context, and diff supplied."""
-    return (
-        sum(len(item["content"]) for item in contents)
-        + sum(len(item["content"]) for item in context_files)
-        + len(diff_context)
-    )
-
-
 def _reasoning_exhausted(envelope: Any, max_tokens: int) -> bool:
     """Whether reasoning consumed the output cap before findings were written.
 
-    Large reviews can spend the entire completion budget thinking and
+    Reviews can spend the entire completion budget thinking and
     return empty or truncated content; retrying the same prompt with
     thinking on repeats that deterministically, and a larger cap only
     reasons longer. Detection uses provider usage when present
@@ -1846,21 +1829,18 @@ class EmberModelAdapter:
             payload["response_format"] = FINDINGS_RESPONSE_FORMAT
         retry_codes = {"model_error", "model_timeout", "adapter_invalid_output"}
         fresh_samples = self.config.retry_attempts > 1
-        large_input = (
-            _review_input_chars(contents, context_files, diff_context)
-            >= LARGE_REVIEW_INPUT_CHARS
-        )
         for cap_attempt in range(self.review_attempts):
+            reasoning_disabled_retry_available = (
+                self.cap_retry_enabled
+                and cap_attempt < self.review_attempts - 1
+                and payload.get("reasoning_effort") != REASONING_DISABLED_EFFORT
+            )
             try:
                 findings, structured_used = self._review_attempt(
                     payload,
                     contents,
                     deadline=deadline,
-                    skip_plain_on_exhaustion=(
-                        large_input
-                        and self.cap_retry_enabled
-                        and cap_attempt < self.review_attempts - 1
-                    ),
+                    skip_plain_on_exhaustion=reasoning_disabled_retry_available,
                 )
                 break
             except ModelAdapterError as exc:
@@ -1882,18 +1862,17 @@ class EmberModelAdapter:
                     if (
                         exc.code == "adapter_invalid_output"
                         and getattr(exc, "reasoning_exhausted", False)
-                        and large_input
                         and payload.get("reasoning_effort") != REASONING_DISABLED_EFFORT
                     ):
-                        # Hard reasoning budget for large reviews: the
-                        # first sample already proved thinking eats the
-                        # whole output cap before findings are written,
-                        # so the retry disables reasoning and keeps the
-                        # full cap for the structured answer. Small
-                        # reviews never take this branch.
+                        # Hard reasoning budget: the first sample already
+                        # proved thinking eats the whole output cap before
+                        # findings are written, so the retry disables
+                        # reasoning and keeps the full cap for the answer,
+                        # replacing a doomed same-mode retry regardless of
+                        # input size.
                         LOGGER.info(
-                            "large review output invalid; retrying with "
-                            "reasoning disabled"
+                            "review output invalid after reasoning exhaustion; "
+                            "retrying with reasoning disabled"
                         )
                         payload = {
                             **payload,
