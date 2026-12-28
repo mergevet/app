@@ -1346,6 +1346,7 @@ func applyDeterministicCSSFindings(
 	if len(detRaw) == 0 {
 		return findings, citations, nil
 	}
+	detRaw = mapLocalFindingsToTrueLines(detRaw, contents)
 	detVerified, detStats, err := verifyFindingCitations(ctx, detRaw, contents)
 	if err != nil {
 		return findings, citations, err

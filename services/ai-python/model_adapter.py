@@ -31,6 +31,7 @@ import json
 import logging
 import math
 import os
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -727,15 +728,137 @@ def _is_timeout_failure(exc: BaseException) -> bool:
     return False
 
 
+_LINE_BREAK_CHARS = "\n\r\v\f\x1c\x1d\x1e\x85\u2028\u2029"
+_OMISSION_MARKER_RE = re.compile(
+    r"^/\* \[TRUNCATED: lines ([0-9]+)-([0-9]+) omitted from review context\] \*/$"
+)
+
+
+def _parse_omission_marker(line: str) -> tuple[int, int] | None:
+    if line.endswith("\r"):
+        line = line[:-1]
+    match = _OMISSION_MARKER_RE.match(line)
+    if match is None:
+        return None
+    start, end = int(match.group(1)), int(match.group(2))
+    if start < 1 or end < start:
+        return None
+    return start, end
+
+
+def _content_lines(content: str) -> list[str]:
+    lines = content.splitlines()
+    if content and content[-1] in _LINE_BREAK_CHARS:
+        lines.append("")
+    return lines
+
+
+def _line_numbering(content: str) -> list[int] | None:
+    """Per-_content_lines original file line numbers, or None when unwindowed.
+
+    Windowed excerpts join disjoint windows with single-line omission markers
+    of the form ``/* [TRUNCATED: lines A-B omitted from review context] */``.
+    Non-marker lines take true original file line numbers derived from the
+    marker ranges (physical LF lines); marker lines get 0. Content without a
+    valid full-line marker returns None so historical numbering is unchanged.
+    """
+    if "TRUNCATED: lines" not in content:
+        return None
+    lf_lines = content.split("\n")
+    if content.endswith("\n"):
+        lf_lines.pop()
+    lf_true = [0] * (len(lf_lines) + 2)
+    next_true = 1
+    valid_markers = 0
+    for j, lf_line in enumerate(lf_lines):
+        phys = j + 1
+        marker = _parse_omission_marker(lf_line)
+        if marker is not None:
+            lf_true[phys] = 0
+            next_true = marker[1] + 1
+            valid_markers += 1
+        else:
+            lf_true[phys] = next_true
+            next_true += 1
+    if valid_markers == 0:
+        return None
+    trailing_true = next_true
+    if lf_lines and lf_true[len(lf_lines)] == 0:
+        # Content ends with an omission marker: the phantom trailing split
+        # line after the final newline sits in the omitted tail, not in a
+        # visible window, so keep it unnumbered (0).
+        trailing_true = 0
+    lf_true[len(lf_lines) + 1] = trailing_true
+
+    lines = _content_lines(content)
+    numbers: list[int] = []
+    if not any(ch in content for ch in "\r\v\f\x1c\x1d\x1e\x85\u2028\u2029"):
+        for i in range(len(lines)):
+            if i < len(lf_lines):
+                numbers.append(lf_true[i + 1])
+            else:
+                numbers.append(trailing_true)
+        return numbers
+
+    # Non-LF break characters (CR, CRLF, U+2028, etc.) can split one physical
+    # LF line into multiple splitlines lines; map each to its physical LF line
+    # exactly like Go's pythonSplitLineMap.
+    phys_map: list[int] = []
+    physical = 1
+    need_start = True
+    i = 0
+    n = len(content)
+    while i < n:
+        ch = content[i]
+        if need_start:
+            phys_map.append(physical)
+            need_start = False
+        if ch == "\n":
+            physical += 1
+            need_start = True
+        elif ch == "\r":
+            i += 1
+            if i < n and content[i] == "\n":
+                i += 1
+                physical += 1
+            need_start = True
+            continue
+        elif ch in "\v\f\x1c\x1d\x1e\x85\u2028\u2029":
+            need_start = True
+        i += 1
+    fallback_true = trailing_true
+    for i in range(len(lines)):
+        if i < len(phys_map) and 1 <= phys_map[i] <= len(lf_lines):
+            numbers.append(lf_true[phys_map[i]])
+        else:
+            numbers.append(fallback_true)
+    return numbers
+
+
+def _has_window_markers(content: str) -> bool:
+    if "TRUNCATED: lines" not in content:
+        return False
+    return any(_parse_omission_marker(line) is not None for line in content.split("\n"))
+
+
 def _numbered(content: str) -> str:
     # Number with splitlines(keepends=False) semantics plus a final
     # empty line when the text ends with a separator, so a masked
     # value ending the excerpt still renders its last line. This
-    # keeps prompt numbering identical to _line_bounds.
-    lines = content.splitlines()
-    if content and content[-1] in "\n\r\v\f\x1c\x1d\x1e\x85\u2028\u2029":
-        lines.append("")
-    return "\n".join(f"{index}: {line}" for index, line in enumerate(lines, start=1))
+    # keeps prompt numbering identical to _line_bounds. Omission marker
+    # lines render verbatim without a number so true file line numbers
+    # survive across omitted ranges.
+    numbers = _line_numbering(content)
+    lines = _content_lines(content)
+    if numbers is None:
+        return "\n".join(f"{index}: {line}" for index, line in enumerate(lines, start=1))
+    rendered: list[str] = []
+    for num, line in zip(numbers, lines):
+        if num > 0:
+            rendered.append(f"{num}: {line}")
+        else:
+            rendered.append(line)
+    return "\n".join(rendered)
 
 
 def _redact_excerpt(content: str) -> str:
@@ -965,10 +1088,32 @@ def _build_messages(
     state_machine_rubric = build_state_machine_rubric(rubric_inputs)
     if state_machine_rubric.active:
         parts.append(state_machine_rubric.prompt_text)
-    for item in contents:
+    windowed_contents = [item for item in contents if _has_window_markers(item["content"])]
+    if windowed_contents:
         parts.append(
-            f"--- file: {_sanitize_header_path(item['path'])} (lines are numbered) ---\n{_numbered(_redact_excerpt(item['content']))}"
+            "--- hunk-window review context note ---\n"
+            "Some files below are shown only in bounded windows around the changed diff hunks. "
+            "Each unnumbered line of the form /* [TRUNCATED: lines A-B omitted from review context] */ "
+            "marks a range of original file lines omitted from this context; numbered lines carry their "
+            "true original file line numbers, so line numbers intentionally jump across omissions. "
+            "Absence in an omitted range is NOT evidence: the absence of a guard, check, assignment, "
+            "type or payload definition, or other code in this excerpt is NOT evidence that it does not "
+            "exist in the file, because it may be defined in an omitted range. Never report a "
+            "missing-guard, missing-check, missing-assignment, or undefined-name finding inferred from "
+            "an omitted region. Report findings only for defects demonstrated in the visible numbered "
+            "lines (or the diff context / read-only context files), citing the true original file line "
+            "number and quoting code from a visible numbered line."
         )
+    windowed_paths = {item["path"] for item in windowed_contents}
+    for item in contents:
+        if item["path"] in windowed_paths:
+            header = (
+                f"--- file: {_sanitize_header_path(item['path'])} "
+                "(true original file lines numbered; unnumbered TRUNCATED lines mark omitted ranges) ---"
+            )
+        else:
+            header = f"--- file: {_sanitize_header_path(item['path'])} (lines are numbered) ---"
+        parts.append(f"{header}\n{_numbered(_redact_excerpt(item['content']))}")
     if validated_diff_context.strip():
         quoted_diff = "\n".join(
             f"diff| {line}" for line in _redact_excerpt(validated_diff_context).splitlines()
@@ -1002,6 +1147,10 @@ def _line_bounds(contents: list[dict[str, str]]) -> dict[str, int]:
     bounds: dict[str, int] = {}
     for item in contents:
         text = item["content"]
+        numbers = _line_numbering(text)
+        if numbers is not None:
+            bounds[item["path"]] = max((n for n in numbers if n > 0), default=0)
+            continue
         count = len(text.splitlines())
         if text and text[-1] in "\n\r\v\f\x1c\x1d\x1e\x85\u2028\u2029":
             count += 1
