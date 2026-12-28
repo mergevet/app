@@ -31,6 +31,16 @@ func TestGateDemotesCalibrationFalsePositives(t *testing.T) {
 			Title:    "Revisit branch leaves type and payload unset",
 			Evidence: "type = \"revisit\";",
 		}, true},
+		{"nil map read with named consequence passes", ReviewFinding{
+			Severity: "medium", File: "jobs.go", Line: 10,
+			Title:    "Nil map read skips every scheduled job",
+			Evidence: "if scheduled[id] { run(job) }",
+		}, false},
+		{"hardcoded host with interpolation passes", ReviewFinding{
+			Severity: "medium", File: "src/api.ts", Line: 3,
+			Title:    "Hardcoded localhost routes requests to the wrong server",
+			Evidence: "fetch(`http://localhost:8080/items/${id}`)",
+		}, false},
 		{"true bug passes", ReviewFinding{
 			Severity: "medium", File: "src/plumb/gatherers/model.py", Line: 161,
 			Title:    "positive_rate crashes when a slice has only zero weights",
@@ -44,7 +54,7 @@ func TestGateDemotesCalibrationFalsePositives(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			reason := gateDemotionReason(tc.finding, map[string]bool{})
+			reason := gateDemotionReason(tc.finding, map[string]string{})
 			if tc.demote && reason == "" {
 				t.Fatalf("expected demotion, passed gate")
 			}
@@ -56,10 +66,15 @@ func TestGateDemotesCalibrationFalsePositives(t *testing.T) {
 }
 
 func TestGateDemotesDuplicateAnchor(t *testing.T) {
-	seen := map[string]bool{"karakeep.go:53": true}
-	f := ReviewFinding{Severity: "medium", File: "karakeep.go", Line: 53,
-		Title: "Error from kept() is overwritten before being checked", Evidence: "err = unbookmark()"}
-	if gateDemotionReason(f, seen) == "" {
-		t.Fatal("second finding on same anchor must demote")
+	seen := map[string]string{"karakeep.go:53": "Error from kept() is overwritten before being checked"}
+	dup := ReviewFinding{Severity: "medium", File: "karakeep.go", Line: 53,
+		Title: "kept() error overwritten without being checked", Evidence: "err = unbookmark()"}
+	if gateDemotionReason(dup, seen) == "" {
+		t.Fatal("same-anchor duplicate describing same defect must demote")
+	}
+	distinct := ReviewFinding{Severity: "medium", File: "karakeep.go", Line: 53,
+		Title: "Bookmark handler leaks the response body", Evidence: "resp, err := client.Do(req)"}
+	if gateDemotionReason(distinct, seen) != "" {
+		t.Fatal("distinct defect on same anchor must pass")
 	}
 }

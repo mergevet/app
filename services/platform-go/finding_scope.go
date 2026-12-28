@@ -90,7 +90,7 @@ func classifyFindingScope(changed map[string]map[int]bool, findings []ReviewFind
 	pr := make([]ReviewFinding, 0, len(findings))
 	hardening := make([]ReviewFinding, 0)
 	audit := make([]ReviewFinding, 0)
-	seenAnchors := make(map[string]bool)
+	seenAnchors := make(map[string]string)
 	for _, finding := range findings {
 		switch {
 		case finding.Line > 0 && changed[finding.File][finding.Line] && gateDemotionReason(finding, seenAnchors) != "":
@@ -107,7 +107,7 @@ func classifyFindingScope(changed map[string]map[int]bool, findings []ReviewFind
 			hardening = append(hardening, finding)
 		case finding.Line > 0 && changed[finding.File][finding.Line]:
 			finding.Scope = findingScopeChanged
-			seenAnchors[finding.File+":"+itoa(finding.Line)] = true
+			seenAnchors[finding.File+":"+itoa(finding.Line)] = finding.Title
 			pr = append(pr, finding)
 		default:
 			finding.Scope = findingScopeAudit
