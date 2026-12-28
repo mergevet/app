@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cancelled-error-converted-to-return-value",
+  "bank": "production",
+  "language": "Go",
+  "class": "cancelled-error-converted-to-return-value",
+  "category": "concurrency",
+  "trigger": "Async handler catches CancelledError and returns a value instead of re-raising",
+  "guard_missing": "Re-raise CancelledError after cleanup so enclosing timeout still cancels task",
+  "root_cause": "Handler swallows CancelledError and returns, so enclosing timeouts can no longer stop the task.",
+  "example": "Handler catches CancelledError to return partial results, so asyncio.timeout expires while work continues",
+  "fix_example": "End CancelledError handlers with a bare raise after cleanup so cancellation propagates.",
+  "trap": "Cleanup that re-raises CancelledError, or synchronous code without cancellation, is fine.",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "agenticskills.vector-ai-lab.com",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (agenticskills.vector-ai-lab.com); verbatim page text not stored. Source: https://agenticskills.vector-ai-lab.com/skills/python-asyncio-pattern-advisor/cancellation-timeouts-and-errors/.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "go"
+    ]
+  }
+}

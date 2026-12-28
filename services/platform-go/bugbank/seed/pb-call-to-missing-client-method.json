@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-call-to-missing-client-method",
+  "bank": "production",
+  "language": "Python",
+  "class": "call-to-missing-client-method",
+  "category": "api-contract",
+  "trigger": "Code calls a method on a client object absent from the pinned dependency version",
+  "guard_missing": "Check the client exposes the method before invoking, or add it",
+  "root_cause": "cancel_session invokes a runtime client method absent from the pinned provider version.",
+  "example": "Cancelling a session invokes a runtime client method the installed provider lacks",
+  "fix_example": "Add the client method, or guard invocation until the dependency exposes cancel_session.",
+  "trap": "Not a bug when the method exists in the declared dependency version.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Qiskit/qiskit-ibm-provider",
+    "pr_number": 762,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kt474 (Apache-2.0); verbatim comment not stored. Source: https://github.com/Qiskit/qiskit-ibm-provider/pull/762#discussion_r1375616506 at qiskit_ibm_provider/ibm_backend.py:889.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

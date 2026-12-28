@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fallback-reading-ignores-rejected-candidate",
+  "bank": "production",
+  "language": "Python",
+  "class": "fallback-reading-ignores-rejected-candidate",
+  "category": "api-contract",
+  "trigger": "A parser's later fallback reading accepts input after an earlier candidate was rejected",
+  "guard_missing": "Record a conflict when the fallback answer differs from the rejected candidate",
+  "root_cause": "Mass-only fallback overrides an earlier rejected label candidate without recording a conflict.",
+  "example": "A lowercase atom label fails the mass check for carbon, then silently reads as nitrogen from mass alone",
+  "fix_example": "When fallback element differs from the rejected candidate, record a conflict instead.",
+  "trap": "Not a bug when the fallback reading is the only basis considered.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ziatdinovmax/SciLink",
+    "pr_number": 794,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ziatdinovmax (unknown); verbatim comment not stored. Source: https://github.com/ziatdinovmax/SciLink/pull/794#discussion_r4407797361 at scilink/skills/_shared/lammps_types.py:182.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

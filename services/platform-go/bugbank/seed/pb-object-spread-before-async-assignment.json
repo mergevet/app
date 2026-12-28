@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-object-spread-before-async-assignment",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "object-spread-before-async-assignment",
+  "category": "concurrency",
+  "trigger": "returned object spreads a variable assigned only later by async callback",
+  "guard_missing": "assign connection before spreading or return forwarding wrapper object",
+  "root_cause": "Spread runs while port is still null because async connect assigns it later, so methods vanish",
+  "example": "hook spreads null port variable so returned object lacks all port methods",
+  "fix_example": "Assign connection before returning, or return forwarding methods that call the current port dynamically",
+  "trap": "variable assigned synchronously before spread executes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "LiveTL/HyperChat",
+    "pr_number": 193,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by r2dev2 (AGPL-3.0); verbatim comment not stored. Source: https://github.com/LiveTL/HyperChat/pull/193#discussion_r2726464817 at src/ts/chat-utils.ts:90.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

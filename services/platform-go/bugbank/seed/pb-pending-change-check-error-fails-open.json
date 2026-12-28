@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pending-change-check-error-fails-open",
+  "bank": "production",
+  "language": "Go",
+  "class": "pending-change-check-error-fails-open",
+  "category": "error-handling",
+  "trigger": "read of pending changes fails; gateway or nameserver write proceeds",
+  "guard_missing": "abort write when pending-change check cannot be read",
+  "root_cause": "Pending-change read error only logs a warning, so gateway/nameserver writes proceed despite pending interface changes.",
+  "example": "Interface change applies after pending config read errors with only warning",
+  "fix_example": "Return an error and abort the write whenever the pending-change check fails.",
+  "trap": "Not a bug when the check is informational and nothing promises refusal.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "truenas/truenas-mcp",
+    "pr_number": 201,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by truenas-agent-neo (GPL-3.0); verbatim comment not stored. Source: https://github.com/truenas/truenas-mcp/pull/201#discussion_r4698744524 at tools/network.go:360.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

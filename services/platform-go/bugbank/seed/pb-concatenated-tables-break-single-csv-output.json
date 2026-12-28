@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-concatenated-tables-break-single-csv-output",
+  "bank": "production",
+  "language": "Python",
+  "class": "concatenated-tables-break-single-csv-output",
+  "category": "api-contract",
+  "trigger": "multiple extracted tables joined into one CSV string with blank-line separator",
+  "guard_missing": "emit each table separately or escape rows within one valid CSV",
+  "root_cause": "Joining multiple table CSV strings with blank lines produces malformed CSV containing empty records.",
+  "example": "blank line between two tables yields malformed CSV with empty records",
+  "fix_example": "Return each table as its own CSV, or escape rows inside a single valid CSV output.",
+  "trap": "Consumers explicitly accept multiple concatenated CSV documents.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CambioML/any-parser",
+    "pr_number": 79,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lingjiekong (unknown); verbatim comment not stored. Source: https://github.com/CambioML/any-parser/pull/79#discussion_r1909294479 at any_parser/any_parser.py:236.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

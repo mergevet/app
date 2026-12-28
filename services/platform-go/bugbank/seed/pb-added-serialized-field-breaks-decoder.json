@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-added-serialized-field-breaks-decoder",
+  "bank": "production",
+  "language": "Rust",
+  "class": "added-serialized-field-breaks-decoder",
+  "category": "api-contract",
+  "trigger": "A new field is appended to a binary-serialized instruction or struct layout",
+  "guard_missing": "No versioned length or backward-compatible decoder for the old layout",
+  "root_cause": "Appending builder_idx to binary-serialized OrderParams breaks existing SDK decoders that expect the old layout.",
+  "example": "Adding an optional field to an on-chain order struct makes older SDK clients fail to deserialize instructions",
+  "fix_example": "Add a new instruction version or a variable-length decoder accepting old and new OrderParams layouts.",
+  "trap": "Not a bug when the format is versioned or an explicit migration is deployed.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "velocity-exchange/protocol-v2",
+    "pr_number": 2140,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lilperp (Apache-2.0); verbatim comment not stored. Source: https://github.com/velocity-exchange/protocol-v2/pull/2140#discussion_r2921140038 at programs/drift/src/state/order_params.rs:39.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

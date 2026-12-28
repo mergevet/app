@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-release-decorator-runs-before-generator-iteration",
+  "bank": "production",
+  "language": "Python",
+  "class": "release-decorator-runs-before-generator-iteration",
+  "category": "resource-lifecycle",
+  "trigger": "Decorator releasing connection wraps generator function instead of iterated body",
+  "guard_missing": "Defer connection release until generator exhausted or closed",
+  "root_cause": "Decorator releases connection when generator object is created, before generator iteration executes its SQL.",
+  "example": "Release finally executes when generator object is created before SQL runs",
+  "fix_example": "Release connection inside generator after iteration, or defer decorator cleanup until generator exhaustion or close.",
+  "trap": "Decorated function is a plain function, not a generator.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "oceanbase/powerrag",
+    "pr_number": 58,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/oceanbase/powerrag/pull/58#discussion_r2937980208 at rag/utils/ob_redis_conn.py:564.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

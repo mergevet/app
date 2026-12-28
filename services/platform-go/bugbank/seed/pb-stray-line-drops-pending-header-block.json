@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stray-line-drops-pending-header-block",
+  "bank": "production",
+  "language": "Python",
+  "class": "stray-line-drops-pending-header-block",
+  "category": "api-contract",
+  "trigger": "Non-numeric line between thermo header and first data row discards whole block",
+  "guard_missing": "Keep pending header across stray lines until a numeric row confirms it",
+  "root_cause": "A stray non-numeric line clears the pending header, discarding the whole thermo block.",
+  "example": "Warning line printed after header makes log parser drop every temperature row",
+  "fix_example": "Keep pending header across stray lines until a numeric row confirms it.",
+  "trap": "Not a bug when no stray lines can appear between header and first row.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ziatdinovmax/SciLink",
+    "pr_number": 782,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ziatdinovmax (unknown); verbatim comment not stored. Source: https://github.com/ziatdinovmax/SciLink/pull/782#discussion_r4239318183 at scilink/skills/molecular_dynamics/lammps/lammps.py:1795.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}
