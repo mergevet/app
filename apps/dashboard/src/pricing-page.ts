@@ -1,7 +1,7 @@
 import { getCachedAuthUser } from './auth-client'
 import { observeReveals } from './motion'
 import { createPublicFooter, createPublicHeader } from './public-chrome'
-import { PRICING_FACTS } from './site-config'
+import { DODO_LIVE_CHECKOUT_URLS, PAID_PLAN_ACTIVATION_NOTE, PRICING_FACTS } from './site-config'
 
 export type PricingTier = Readonly<{
   id: string
@@ -70,8 +70,8 @@ export const PRICING_TIERS: readonly PricingTier[] = [
     kicker: 'PRIVATE REPOS · MANAGED STACK',
     name: 'Pro',
     price: '$15',
-    priceNote: '200 reviews / month',
-    availabilityNote: 'Join the waitlist · Billing opening soon',
+    priceNote: '200 reviews / month · + tax',
+    availabilityNote: 'Live Dodo Payments checkout · + tax at checkout',
     badge: 'Most Popular',
     highlighted: true,
     summary:
@@ -85,8 +85,9 @@ export const PRICING_TIERS: readonly PricingTier[] = [
       'Private repo protection: omits public review links & skips public comparators',
       'Live usage meters, spend alerts & Personal API Keys (/settings/billing)',
     ],
-    ctaLabel: 'Join Pro Waitlist →',
-    ctaHref: '/signup?plan=pro',
+    ctaLabel: 'Upgrade to Pro →',
+    ctaHref: DODO_LIVE_CHECKOUT_URLS.pro,
+    ctaExternal: true,
     secondaryCtaLabel: 'View usage & API keys →',
     secondaryCtaHref: '/settings/billing',
   },
@@ -95,8 +96,8 @@ export const PRICING_TIERS: readonly PricingTier[] = [
     kicker: 'DEDICATED CLOUD OR SELF-HOSTED',
     name: 'Team',
     price: '$30',
-    priceNote: 'per seat / month · 2-seat minimum',
-    availabilityNote: 'Join the waitlist · Billing opening soon',
+    priceNote: 'per seat / month + tax · 2-seat minimum',
+    availabilityNote: 'Live Dodo Payments checkout · + tax at checkout',
     badge: 'Pooled credits',
     summary:
       'Dedicated VPS/cluster deployment or self-hosted Docker stack (Go + Rust + Python + E2B) with your own model keys and custom limits.',
@@ -108,8 +109,9 @@ export const PRICING_TIERS: readonly PricingTier[] = [
       'Live Triage, Automations, Slack Bot & Analytics included',
       'Zero vendor lock-in — run on your own compute and model provider',
     ],
-    ctaLabel: 'Join Team Waitlist →',
-    ctaHref: '/signup?plan=team',
+    ctaLabel: 'Upgrade to Team →',
+    ctaHref: DODO_LIVE_CHECKOUT_URLS.team,
+    ctaExternal: true,
     secondaryCtaLabel: 'Read Self-Hosting Guide',
     secondaryCtaHref: '/docs#configuration',
   },
@@ -119,8 +121,8 @@ export const PRICING_COMPARISON_ROWS: readonly PricingComparisonRow[] = [
   {
     capability: 'Account & checkout',
     openAccess: 'Free GitHub/Email account (no credit card)',
-    githubApp: 'Waitlist · billing opening soon',
-    selfHosted: 'Waitlist · billing opening soon',
+    githubApp: 'Live Dodo Payments checkout · + tax at checkout',
+    selfHosted: 'Live Dodo Payments checkout · + tax at checkout',
   },
   {
     capability: 'Default rate limit',
@@ -176,12 +178,12 @@ export const PRICING_FAQS: readonly PricingFaqItem[] = [
   {
     question: 'Is MergeVet really free? Is there a paid plan or billing today?',
     answer:
-      'Your one free PR scan at /review needs no account — it covers the PR review, the pull request\'s codebase audit and sandbox PoC proof for that scan; after that a free account ($0, zero credit card required) includes 50 reviews/month. Pro ($15/mo, 200 reviews/month) and Team ($30/seat/mo, 2-seat minimum, 500 reviews/seat pooled) are opening soon via waitlist; billing is not live yet, so no card is collected today.',
+      'Your one free PR scan at /review needs no account — it covers the PR review, the pull request\'s codebase audit and sandbox PoC proof for that scan; after that a free account ($0, zero credit card required) includes 50 reviews/month. Pro ($15/mo, 200 reviews/month) and Team ($30/seat/mo, 2-seat minimum, 500 reviews/seat pooled) are available through live Dodo Payments checkout. Prices exclude tax, which is added at checkout with the final total shown before payment; activation is confirmed after payment.',
   },
   {
     question: 'How do accounts, API keys, and checkout work?',
     answer:
-      '/review allows one free PR scan per visitor (IP and device) with no account: the PR review, a codebase audit derived from that pull request, and sandbox PoC proof for its audit findings, all scoped to that scan and rate-limited. After that, review routes (/review, /verify, /secure, /workspace) and account routes (/dashboard, /triage, /settings, /analytics, /automations, attack-surface and supply-chain views) require a free GitHub or email account (no credit card) so review capacity cannot be abused and your workspace stays isolated. Full codebase audit, dedupe, and outcome recording are authenticated API operations on every plan. Once signed in, you can mint Personal API Keys (vf_live_...) in /settings/billing for CLI, SDK, and CI automation, or join the Pro or Team waitlist.',
+      '/review allows one free PR scan per visitor (IP and device) with no account: the PR review, a codebase audit derived from that pull request, and sandbox PoC proof for its audit findings, all scoped to that scan and rate-limited. After that, review routes (/review, /verify, /secure, /workspace) and account routes (/dashboard, /triage, /settings, /analytics, /automations, attack-surface and supply-chain views) require a free GitHub or email account (no credit card) so review capacity cannot be abused and your workspace stays isolated. Full codebase audit, dedupe, and outcome recording are authenticated API operations on every plan. Once signed in, you can mint Personal API Keys (vf_live_...) in /settings/billing for CLI, SDK, and CI automation, or upgrade to Pro or Team through live Dodo Payments checkout (+ tax at checkout; activation is confirmed after payment).',
   },
   {
     question: 'What counts toward the 30 requests/hour/IP review limit?',
@@ -241,10 +243,10 @@ export function resolvePricingTierCta(
 ): Readonly<{ label: string; href: string; external?: boolean }> {
   if (isAuthenticated) {
     if (tier.id === 'pro') {
-      return { label: 'Join Pro Waitlist →', href: '/signup?plan=pro' }
+      return { label: 'Upgrade to Pro →', href: DODO_LIVE_CHECKOUT_URLS.pro, external: true }
     }
     if (tier.id === 'team-self-hosted') {
-      return { label: 'Join Team Waitlist →', href: '/signup?plan=team' }
+      return { label: 'Upgrade to Team →', href: DODO_LIVE_CHECKOUT_URLS.team, external: true }
     }
     if (tier.id === 'free') {
       return { label: 'Manage Free Plan →', href: '/settings/billing' }
@@ -291,7 +293,7 @@ export function mountPricingPage(
     el('h1', 'Transparent access. Real limits.'),
     el(
       'p',
-      'Free ($0) includes 50 reviews/month. Pro ($15/mo, 200 reviews/month) and Team ($30/seat/mo, 500 reviews/seat pooled) are opening soon via waitlist; billing is not live yet and no card is collected today.',
+      'Free ($0) includes 50 reviews/month. Pro ($15/mo + tax, 200 reviews/month) and Team ($30/seat/mo + tax, 500 reviews/seat pooled) are available through live Dodo Payments checkout.',
       'vf-landing-lead',
     ),
   )
@@ -302,7 +304,8 @@ export function mountPricingPage(
     el('span', 'BILLING STATUS', 'vf-pricing-status-badge'),
     el(
       'p',
-      'Free is available now with a GitHub or email account and no credit card. Paid plans are waitlist-only until billing goes live.',
+      'Free is available now with a GitHub or email account and no credit card. Paid plans check out live through Dodo Payments; tax is added at checkout. ' +
+        PAID_PLAN_ACTIVATION_NOTE,
     ),
   )
   heroInner.append(billingBanner)
@@ -474,7 +477,7 @@ export function mountPricingPage(
     el('h2', 'Run a citation-verified review in under a minute'),
     el(
       'p',
-      'Create a free account, or join the Pro/Team waitlist for private repositories.',
+      'Create a free account, or upgrade to Pro or Team for private repositories.',
     ),
   )
   const ctaActions = el('div', undefined, 'vf-pricing-cta-actions')

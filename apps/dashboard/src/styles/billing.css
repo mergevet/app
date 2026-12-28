@@ -831,6 +831,17 @@
   width: 100%;
 }
 
+/* Plan CTAs can be anchors (live payment links) with longer labels. */
+.vf-billing-plan-card .vf-billing-btn {
+  box-sizing: border-box;
+  height: auto;
+  min-height: 36px;
+  padding: 8px 14px;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+}
+
 /* One-Time Secret Banner */
 .vf-billing-secret-banner {
   display: grid;
