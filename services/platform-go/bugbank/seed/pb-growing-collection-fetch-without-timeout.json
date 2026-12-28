@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-growing-collection-fetch-without-timeout",
+  "bank": "production",
+  "language": "Python",
+  "class": "growing-collection-fetch-without-timeout",
+  "category": "resource-lifecycle",
+  "trigger": "Per-key lookup fetches entire growing team list with default client timeout",
+  "guard_missing": "Set explicit timeout and avoid fetching full list for each key",
+  "root_cause": "Per-key flow fetches the full ever-growing team list without explicit timeout, eventually exceeding httpx default.",
+  "example": "Shared trial team grows per signup until team info request exceeds timeout and signup fails",
+  "fix_example": "Avoid fetching full team info per key; use a bounded membership lookup with an explicit generous timeout.",
+  "trap": "When team list is bounded or explicit timeout generous, lookup succeeds.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amazeeio/amazee.ai",
+    "pr_number": 906,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by pmelab (Apache-2.0); verbatim comment not stored. Source: https://github.com/amazeeio/amazee.ai/pull/906#discussion_r4681418326 at app/api/private_ai_keys.py:670.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-sealed-object-drops-later-field",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "sealed-object-drops-later-field",
+  "category": "data-integrity",
+  "trigger": "object is sealed before a lazily added property is assigned",
+  "guard_missing": "initialize all fields before sealing or verify assignment succeeded",
+  "root_cause": "Object.seal prevents adding new properties, so a lazily added field is silently dropped or throws",
+  "example": "factory returns Object.seal(obj); later assignment obj.lastLogin silently drops field in non-strict mode",
+  "fix_example": "Declare every field before sealing the object, or check assignment and throw on failure",
+  "trap": "All fields exist before sealing and later writes only update existing values",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "javascript.ac",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (javascript.ac); verbatim page text not stored. Source: https://javascript.ac/en/reference/object-seal.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "typescript",
+      "js-runtime-spec"
+    ]
+  }
+}

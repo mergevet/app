@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-chdir-not-restored-on-exception",
+  "bank": "production",
+  "language": "Python",
+  "class": "chdir-not-restored-on-exception",
+  "category": "resource-lifecycle",
+  "trigger": "Code calls os.chdir and a later exception skips restoring the previous working directory.",
+  "guard_missing": "Restore the saved working directory inside a finally block or context manager.",
+  "root_cause": "os.chdir has no finally-based restore, leaking the changed working directory after any exception.",
+  "example": "Parsing toggles directory with os.chdir, raises on bad input, and leaves later runs in the wrong directory.",
+  "fix_example": "Wrap the body in try/finally and always restore the original working directory.",
+  "trap": "not a bug when chdir is wrapped in try/finally or a context manager restores the directory",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "FreeCAD/AddonManager",
+    "pr_number": 332,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (LGPL-2.1); verbatim comment not stored. Source: https://github.com/FreeCAD/AddonManager/pull/332#discussion_r2779663338 at AddonCatalogCacheCreator.py:130.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

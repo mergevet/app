@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-string-undefined-literal-comparison",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "string-undefined-literal-comparison",
+  "category": "api-contract",
+  "trigger": "Absence check compares a property against the literal string 'undefined'",
+  "guard_missing": "No falsy or type check covering undefined, null and empty values",
+  "root_cause": "Comparison against literal string 'undefined' never matches actual undefined, null or empty values.",
+  "example": "props.messageGroupId == 'undefined' passes whenever the property is actually undefined",
+  "fix_example": "if (!props.messageGroupId) { handle missing } covers undefined, null and empty; drop literal 'undefined' comparison.",
+  "trap": "The producer documents sending the string 'undefined' as sentinel value.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "awslabs/aws-ddk",
+    "pr_number": 214,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by LeonLuttenberger (Apache-2.0); verbatim comment not stored. Source: https://github.com/awslabs/aws-ddk/pull/214#discussion_r1072881452 at src/stages/sqs-lambda.ts:122.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

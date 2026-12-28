@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-extension-allowlist-drift-mislabels-files",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "extension-allowlist-drift-mislabels-files",
+  "category": "data-integrity",
+  "trigger": "Two allowlists for accepted image extensions diverge within one feature",
+  "guard_missing": "Unknown extensions silently fall back to a fixed default extension",
+  "root_cause": "Two extension allowlists diverge and unknown MIME types silently fall back to .png storage extension.",
+  "example": "Uploaded TIFF stored at storage path ending .png instead of .tiff",
+  "fix_example": "Share one canonical extension allowlist across frontend and backend; reject unsupported types rather than defaulting to .png.",
+  "trap": "Both layers share one canonical extension allowlist.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bio-xyz/BioAgents",
+    "pr_number": 180,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by maschlr (unknown); verbatim comment not stored. Source: https://github.com/bio-xyz/BioAgents/pull/180#discussion_r3296863209 at src/services/segment-anything/chat-tool.ts:14.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

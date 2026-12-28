@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hint-omits-wrapper-env-override",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "hint-omits-wrapper-env-override",
+  "category": "error-handling",
+  "trigger": "Printed recovery command omits environment override set by project wrapper script",
+  "guard_missing": "Emit hint matching wrapper environment and credential storage location",
+  "root_cause": "Recovery hint suggests bare ntn login, which under the wrapper writes keychain and never fixes auth.json.",
+  "example": "Error tells user to run login directly, writing keychain instead of expected file",
+  "fix_example": "Point the hint at lore auth --login or prefix the command with NOTION_KEYRING=0.",
+  "trap": "Not a bug when suggested command runs inside the same wrapper environment.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "makenotion/lore",
+    "pr_number": 179,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Iron-Ham (MIT); verbatim comment not stored. Source: https://github.com/makenotion/lore/pull/179#discussion_r3175649249 at src/cli/commands/auth.ts:236.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

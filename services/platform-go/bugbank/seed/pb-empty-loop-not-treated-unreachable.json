@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-loop-not-treated-unreachable",
+  "bank": "production",
+  "language": "Rust",
+  "class": "empty-loop-not-treated-unreachable",
+  "category": "error-handling",
+  "trigger": "Reachability check ignores an empty step-level list",
+  "guard_missing": "Empty item list counted as unreachable in the reachability check",
+  "root_cause": "Reachability check ignores empty lists, so unreachable template field reads fail validation",
+  "example": "Loop filtered to zero items still validates its template field reads",
+  "fix_example": "Treat an empty item list as unreachable in the reachability check",
+  "trap": "Loop list is nonempty and the field is actually missing",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "alessiopcc/glidesh",
+    "pr_number": 58,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/alessiopcc/glidesh/pull/58#discussion_r4288106722 at src/config/checks.rs:586.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-computed-unwrapped-loses-option-reactivity",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "computed-unwrapped-loses-option-reactivity",
+  "category": "ui-state",
+  "trigger": "Computed value unwrapped once into a static option object",
+  "guard_missing": "Computed ref not passed so the option never re-evaluates",
+  "root_cause": "enabled option unwraps account.value once at setup, so later account changes never re-evaluate the query.",
+  "example": "enabled captured from account.value stays false when account later resolves",
+  "fix_example": "Pass reactive or computed source for enabled, or recompute options in computed, not a captured boolean snapshot.",
+  "trap": "When account is fixed and never changes after setup, snapshot equals reactive value.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "balancer/frontend-v2",
+    "pr_number": 4028,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by garethfuller (MIT); verbatim comment not stored. Source: https://github.com/balancer/frontend-v2/pull/4028#discussion_r1328516624 at src/composables/queries/useLockRankQuery.ts:31.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-read-all-events-filters-in-memory",
+  "bank": "production",
+  "language": "Rust",
+  "class": "read-all-events-filters-in-memory",
+  "category": "resource-lifecycle",
+  "trigger": "Postgres store loads entire event stream then applies filter and limit in memory",
+  "guard_missing": "Push position filter and row limit into the SQL query",
+  "root_cause": "Query loads every event without WHERE or LIMIT, then filters and paginates in memory.",
+  "example": "Large event store causes unbounded query result and memory growth",
+  "fix_example": "Push position and prefix filters plus LIMIT into SQL, computing global positions in a CTE.",
+  "trap": "not a bug when streams are guaranteed tiny and bounded by schema constraints",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jwilger/eventcore-archive-20260705",
+    "pr_number": 195,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/jwilger/eventcore-archive-20260705/pull/195#discussion_r2646162550 at eventcore-postgres/src/lib.rs:246.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

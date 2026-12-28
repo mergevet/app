@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-multi-resource-input-rejected-as-empty",
+  "bank": "production",
+  "language": "Go",
+  "class": "multi-resource-input-rejected-as-empty",
+  "category": "error-handling",
+  "trigger": "Namespace inference branch only accepts exactly one Kubernetes resource",
+  "guard_missing": "Iterate all resources and pick first with namespace instead of rejecting multiple",
+  "root_cause": "Namespace inference handles only exactly one resource, rejecting valid multi-resource applications as empty.",
+  "example": "Application with two resources fails generation with misleading no-resources error",
+  "fix_example": "Loop over all resources and take the first Kubernetes one, letting generation report errors.",
+  "trap": "not a bug when every application by contract has exactly one Kubernetes resource",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "thestormforge/optimize-controller",
+    "pr_number": 401,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jgustie (Apache-2.0); verbatim comment not stored. Source: https://github.com/thestormforge/optimize-controller/pull/401#discussion_r694874294 at controllers/application_poller_controller.go:193.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

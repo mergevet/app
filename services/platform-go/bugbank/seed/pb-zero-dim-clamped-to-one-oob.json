@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zero-dim-clamped-to-one-oob",
+  "bank": "production",
+  "language": "Rust",
+  "class": "zero-dim-clamped-to-one-oob",
+  "category": "error-handling",
+  "trigger": "SIMD reduction clamps outer_size to one on input with zero-sized non-reduced dimension",
+  "guard_missing": "Remove max(1) clamp and return empty output tensor when out_size is zero",
+  "root_cause": "Clamping zero-sized outer dimension to one still runs SIMD and slices empty storage",
+  "example": "Shape with zero outer dimension still enters SIMD path and slices empty storage, panicking or reading OOB",
+  "fix_example": "Return empty output tensor when outer size is zero instead of clamping",
+  "trap": "No dimension is zero so the clamp never changes size",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "antimora/burn-flex",
+    "pr_number": 47,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/antimora/burn-flex/pull/47#discussion_r3037691521 at crates/burn-flex/src/ops/reduce.rs:1391. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/antimora/burn-flex/pull/47#discussion_r3037691517 at crates/burn-flex/src/ops/reduce.rs:1554.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

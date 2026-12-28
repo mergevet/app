@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-re-enabled-check-rejects-existing-chain-data",
+  "bank": "production",
+  "language": "Go",
+  "class": "re-enabled-check-rejects-existing-chain-data",
+  "category": "api-contract",
+  "trigger": "Re-enabled validation check meets historical or genesis data predating it",
+  "guard_missing": "No grandfathering or exemption for headers already accepted under old rules",
+  "root_cause": "Re-enabled header gas floor rejects historical headers predating the rule, breaking old blocks",
+  "example": "Gas floor raised above existing chain headers; re-importing old blocks now fails verification",
+  "fix_example": "Skip or grandfather floor check for blocks below activation block or legacy chains",
+  "trap": "Fresh chains unaffected; only pre-existing nonconforming data breaks",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ethereum-optimism/go-ethereum",
+    "pr_number": 266,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gakonst (LGPL-3.0); verbatim comment not stored. Source: https://github.com/ethereum-optimism/go-ethereum/pull/266#discussion_r597656330 at consensus/ethash/consensus.go:283.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

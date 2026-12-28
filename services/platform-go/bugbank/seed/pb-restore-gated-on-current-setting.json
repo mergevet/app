@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-restore-gated-on-current-setting",
+  "bank": "production",
+  "language": "Python",
+  "class": "restore-gated-on-current-setting",
+  "category": "data-integrity",
+  "trigger": "Restore path gated on current threshold setting rather than historical action",
+  "guard_missing": "Restore keyed on recorded zeroing event not recomputed expiry",
+  "root_cause": "Restore gated on recomputed expiry from the current setting, not the recorded zeroing event",
+  "example": "Threshold raised after keys zeroed means paid top-up never restores old keys",
+  "fix_example": "Key the restore on the recorded zeroing event instead of recomputed expiry",
+  "trap": "Keys were zeroed under the same setting currently in force",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amazeeio/amazee.ai",
+    "pr_number": 846,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by pmelab (Apache-2.0); verbatim comment not stored. Source: https://github.com/amazeeio/amazee.ai/pull/846#discussion_r4663329329 at app/api/budgets.py:606.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

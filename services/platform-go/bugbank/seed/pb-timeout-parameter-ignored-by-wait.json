@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-timeout-parameter-ignored-by-wait",
+  "bank": "production",
+  "language": "Python",
+  "class": "timeout-parameter-ignored-by-wait",
+  "category": "concurrency",
+  "trigger": "wait accepts a timeout argument but the async iterator loop never enforces it",
+  "guard_missing": "Iterate the Dask future inside a timeout scope honoring the argument",
+  "root_cause": "wait ignores its timeout argument after switching to async iteration, so a hung future blocks forever",
+  "example": "A hung task makes wait block past its timeout until someone cancels it",
+  "fix_example": "Wrap the async iteration in anyio.move_on_after(timeout) and return None when the deadline expires",
+  "trap": "Not a bug when the underlying iterator already enforces its own deadline",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "prefect-archive/prefect-dask",
+    "pr_number": 102,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by zanieb (Apache-2.0); verbatim comment not stored. Source: https://github.com/prefect-archive/prefect-dask/pull/102#discussion_r1243122180 at prefect_dask/task_runners.py:318.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}
