@@ -1626,8 +1626,8 @@ class ModelTokenCapRetryTests(unittest.TestCase):
 
 
 class LargeReviewReasoningBudgetTests(unittest.TestCase):
-    """Large reviews that burn the output cap on reasoning retry once
-    with reasoning disabled; small reviews keep historical retries."""
+    """Reviews at any input size that burn the output cap on reasoning
+    retry with reasoning disabled, replacing a same-thinking retry."""
 
     EXHAUSTED = {
         "choices": [{"message": {"content": ""}, "finish_reason": "length"}],
@@ -1705,17 +1705,68 @@ class LargeReviewReasoningBudgetTests(unittest.TestCase):
         self.assertEqual(len(bodies), 2)
         self.assertNotIn("response_format", bodies[1])
 
-    def test_small_exhausted_keeps_plain_and_fresh_sample_retries(self):
-        # Small reviews keep historical behaviour: plain-format retry
-        # inside the attempt, then a fresh sample. Reasoning is never
-        # disabled below the large-input threshold.
-        findings, bodies = self._run(JOB, [self.EXHAUSTED, self.EXHAUSTED, ENVELOPE])
+    def test_small_exhausted_retries_with_reasoning_disabled(self):
+        # Small inputs no longer miss the reasoning-disabled fallback:
+        # the next attempt disables reasoning and skips the plain retry.
+        self.assertLess(len(JOB["contents"][0]["content"]), 60_000)
+        findings, bodies = self._run(JOB, [self.EXHAUSTED, ENVELOPE])
+        self.assertEqual(len(findings), 1)
+        self.assertEqual(len(bodies), 2)
+        self.assertEqual(
+            [b["reasoning_effort"] for b in bodies], ["minimal", "none"]
+        )
+        self.assertEqual([b["temperature"] for b in bodies], [0, 0])
+        self.assertIn("response_format", bodies[1])
+
+    def test_small_exhausted_plain_mode_keeps_plain_on_reasoning_disabled_retry(self):
+        captured = []
+        outcomes = [self.EXHAUSTED, ENVELOPE]
+
+        def fake_urlopen(request, base_origin, timeout=None):
+            captured.append(request)
+            return FakeResponse(outcomes[len(captured) - 1])
+
+        adapter = EmberModelAdapter(
+            ModelConfig(
+                api_key="test-key",
+                max_tokens=16000,
+                retry_attempts=3,
+                structured_output=False,
+                reasoning_effort_light="minimal",
+                reasoning_effort_heavy="minimal",
+            )
+        )
+        with mock.patch("model_adapter._urlopen_with_redirect_guard", fake_urlopen):
+            findings = adapter.review(JOB)
+        self.assertEqual(len(findings), 1)
+        bodies = [json.loads(req.data) for req in captured]
+        self.assertEqual(len(bodies), 2)
+        self.assertEqual(
+            [b["reasoning_effort"] for b in bodies], ["minimal", "none"]
+        )
+        self.assertTrue(all("response_format" not in b for b in bodies))
+
+    def test_small_invalid_output_without_exhaustion_keeps_recovery(self):
+        # Ordinary invalid output on a small input keeps the historical
+        # plain-format retry inside the attempt, then a fresh sample.
+        bad = {"choices": [{"message": {"content": "not json"}}]}
+        findings, bodies = self._run(JOB, [bad, bad, ENVELOPE])
         self.assertEqual(len(findings), 1)
         self.assertEqual(
             [b["reasoning_effort"] for b in bodies], ["minimal"] * 3
         )
         self.assertEqual([b["temperature"] for b in bodies], [0, 0, 0.3])
         self.assertNotIn("response_format", bodies[1])
+        self.assertIn("response_format", bodies[2])
+
+    def test_success_first_try_unchanged(self):
+        findings, bodies = self._run(JOB, [ENVELOPE])
+        self.assertEqual(len(findings), 1)
+        self.assertEqual(len(bodies), 1)
+        self.assertEqual(bodies[0]["reasoning_effort"], "minimal")
+        self.assertEqual(bodies[0]["temperature"], 0)
+        self.assertEqual(bodies[0]["max_tokens"], 16000)
+        self.assertIn("response_format", bodies[0])
 
     def test_reasoning_exhausted_detection(self):
         from model_adapter import _reasoning_exhausted, _usage_metrics
