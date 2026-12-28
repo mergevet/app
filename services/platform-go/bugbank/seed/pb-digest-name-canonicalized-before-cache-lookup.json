@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-digest-name-canonicalized-before-cache-lookup",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "digest-name-canonicalized-before-cache-lookup",
+  "category": "api-contract",
+  "trigger": "Digest name normalized sha-256 to sha256 before cache lookup keyed by un-normalized form",
+  "guard_missing": "Same canonical form at storage and lookup, or normalize only at output boundary",
+  "root_cause": "Canonicalizing only lookup side: stored keys sha-256: prefix, lookup sha256:, every lookup misses.",
+  "example": "digest.replace('sha-256','sha256') then digestsVisited[digest]; entries stored sha-256:...",
+  "fix_example": "hit = digestsVisited[digest]; header = digest.replace('sha-256','sha256')",
+  "trap": "Storage and lookup normalize identically, or keys are bare hash without prefix.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "webrecorder/archiveweb.page",
+    "pr_number": 408,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from the public fix PR for the regression introduced in #404; verbatim code not stored. Source: https://github.com/webrecorder/archiveweb.page/pull/408",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}
