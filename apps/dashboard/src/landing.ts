@@ -26,7 +26,7 @@ import {
   type OpenReviewTruncation,
 } from './open-review'
 import { createPublicFooter, createPublicHeader, syncPublicNavActive } from './public-chrome'
-import { EVIDENCE_REPO_URL, GITHUB_APP_INSTALL_URL, GITHUB_REPO_URL, INSTALL_COMMANDS, PRICING_FACTS, SIERA_LABS_URL } from './site-config'
+import { DODO_LIVE_CHECKOUT_URLS, EVIDENCE_REPO_URL, GITHUB_APP_INSTALL_URL, GITHUB_REPO_URL, INSTALL_COMMANDS, PRICING_FACTS, SIERA_LABS_URL } from './site-config'
 
 export { GITHUB_REPO_URL, INSTALL_COMMANDS, PRICING_FACTS }
 export const DEMO_MAX_DIFF_CHARS = 500_000
@@ -1169,9 +1169,9 @@ export const LANDING_PRICING_TIERS: readonly LandingPricingTier[] = [
   {
     id: 'pro',
     name: 'Pro',
-    badge: 'Waitlist',
+    badge: 'Live checkout',
     price: '$15',
-    unit: '/ month · 200 reviews',
+    unit: '/ month + tax · 200 reviews',
     summary: 'For engineering teams shipping private repositories.',
     bullets: [
       'Automatic GitHub App reviews on private repositories',
@@ -1179,8 +1179,9 @@ export const LANDING_PRICING_TIERS: readonly LandingPricingTier[] = [
       'Sandbox-verified finding triage (codebase audit + PoC proof, authenticated) with 200 reviews/month of quota',
       '200 reviews / month, full Security Patterns Bank hints, outcome history',
     ],
-    ctaLabel: 'Join Pro Waitlist →',
-    ctaHref: '/signup?plan=pro',
+    ctaLabel: 'Upgrade to Pro →',
+    ctaHref: DODO_LIVE_CHECKOUT_URLS.pro,
+    ctaExternal: true,
     featured: true,
     footnotePrefix: 'Already have an account? ',
     footnoteLinkLabel: 'View usage & API keys →',
@@ -1189,9 +1190,9 @@ export const LANDING_PRICING_TIERS: readonly LandingPricingTier[] = [
   {
     id: 'team',
     name: 'Team',
-    badge: 'Waitlist',
+    badge: 'Live checkout',
     price: '$30',
-    unit: '/ seat / month · 2-seat min',
+    unit: '/ seat / month + tax · 2-seat min',
     summary: 'For scale, compliance, or running in your own cloud.',
     bullets: [
       '500 reviews / seat / month pooled (1,000 minimum)',
@@ -1199,8 +1200,9 @@ export const LANDING_PRICING_TIERS: readonly LandingPricingTier[] = [
       'Custom rate limits, tenant auth & Rust Security Gateway policies',
       'Shared usage across team members',
     ],
-    ctaLabel: 'Join Team Waitlist →',
-    ctaHref: '/signup?plan=team',
+    ctaLabel: 'Upgrade to Team →',
+    ctaHref: DODO_LIVE_CHECKOUT_URLS.team,
+    ctaExternal: true,
     footnotePrefix: 'Prefer to self-host today? ',
     footnoteLinkLabel: 'Read Self-Hosting Guide →',
     footnoteLinkHref: '/docs#configuration',
@@ -2072,7 +2074,7 @@ function buildPricingSection(signal: AbortSignal, onNavigate?: (path: string) =>
     el('h2', 'Start free in seconds. Scale with your team.'),
     el(
       'p',
-      'Try a public pull request free without signing up. Pro and Team are waitlist plans, not paid subscriptions available today.',
+      'Try a public pull request free without signing up. Pro and Team are available through live Dodo Payments checkout; prices exclude tax, added at checkout.',
     ),
   )
 

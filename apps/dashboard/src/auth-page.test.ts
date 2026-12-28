@@ -274,19 +274,21 @@ describe('auth-page validation, rendering, and submission', () => {
       expect(proBtn.getAttribute('aria-checked')).toBe('true')
       expect(proBtn.textContent).toContain('$15/mo')
       expect(proBtn.textContent).not.toContain('/seat')
-      expect(proBtn.textContent).toContain('Waitlist')
+      expect(proBtn.textContent).toContain('Live checkout')
+      expect(proBtn.textContent).toContain('+ tax')
 
       const teamBtn = root.findAll((el) => el.dataset.planOption === 'team')[0]!
       expect(teamBtn.textContent).toContain('$30/seat/mo')
-      expect(teamBtn.textContent).toContain('Waitlist')
+      expect(teamBtn.textContent).toContain('Live checkout')
+      expect(teamBtn.textContent).toContain('+ tax')
 
-      const waitlistNote = root.findAll((el) => el.id === 'vf-auth-plan-waitlist')[0]!
-      expect(waitlistNote.hidden).toBe(false)
-      expect(waitlistNote.textContent).toMatch(/waitlist/i)
-      expect(waitlistNote.textContent).toMatch(/no charge today/i)
-      expect(waitlistNote.textContent).toMatch(/billing is not live/i)
+      const paidNote = root.findAll((el) => el.id === 'vf-auth-plan-paid-note')[0]!
+      expect(paidNote.hidden).toBe(false)
+      expect(paidNote.textContent).toMatch(/live Dodo Payments checkout/i)
+      expect(paidNote.textContent).toMatch(/\+ tax/i)
+      expect(paidNote.textContent).toMatch(/activation is confirmed after payment/i)
       expect(root.findAll((el) => el.className.includes('vf-auth-submit'))[0]!.textContent).toBe(
-        'Join Waitlist & Create Account',
+        'Create Account',
       )
 
       const freeBtn = root.findAll((el) => el.dataset.planOption === 'free')[0]!
@@ -294,15 +296,15 @@ describe('auth-page validation, rendering, and submission', () => {
       expect(root.findAll((el) => el.className.includes('vf-auth-submit'))[0]!.textContent).toBe(
         'Create Personal Dashboard',
       )
-      expect(waitlistNote.hidden).toBe(true)
+      expect(paidNote.hidden).toBe(true)
       teamBtn.click()
       expect(root.findAll((el) => el.className.includes('vf-auth-submit'))[0]!.textContent).toBe(
-        'Join Waitlist & Create Account',
+        'Create Account',
       )
-      expect(waitlistNote.hidden).toBe(false)
-      expect(waitlistNote.textContent).toContain('$30/seat/month')
+      expect(paidNote.hidden).toBe(false)
+      expect(paidNote.textContent).toContain('$30/seat/month')
       proBtn.click()
-      expect(waitlistNote.textContent).toContain('$15/month')
+      expect(paidNote.textContent).toContain('$15/month')
 
       const nameInput = root.findAll((el) => el.id === 'vf-auth-display-name')[0]!
       const emailInput = root.findAll((el) => el.id === 'vf-auth-email')[0]!
