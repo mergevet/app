@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-iterator-impl-shadows-partialord-methods",
+  "bank": "production",
+  "language": "Rust",
+  "class": "iterator-impl-shadows-partialord-methods",
+  "category": "api-contract",
+  "trigger": "enum implements Iterator while also deriving PartialOrd comparison",
+  "guard_missing": "avoid Iterator impl on ordered enum or call Ord method explicitly",
+  "root_cause": "Implementing Iterator on enum shadows PartialOrd, so partial_cmp compares iterators lexicographically instead of variants",
+  "example": "Step::partial_cmp resolves to lexicographic iterator comparison instead of variant order",
+  "fix_example": "Remove the Iterator implementation from the enum, or use explicit Ord comparison, not method syntax",
+  "trap": "not a bug when enum has no ordering trait or comparison never invoked",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "FuelLabs/fuel-bft",
+    "pr_number": 9,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rakita (Apache-2.0); verbatim comment not stored. Source: https://github.com/FuelLabs/fuel-bft/pull/9#discussion_r864804332 at src/step.rs:72.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

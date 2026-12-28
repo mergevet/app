@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pause-drop-asymmetric-by-request-kind",
+  "bank": "production",
+  "language": "Python",
+  "class": "pause-drop-asymmetric-by-request-kind",
+  "category": "concurrency",
+  "trigger": "Pause drop rule applies only to incremental request; queued full backup still starts",
+  "guard_missing": "Apply pause drop consistently to queued full and incremental requests",
+  "root_cause": "Pause drop rule covers only incremental requests, so queued full backups still start.",
+  "example": "Allow-incremental-only pause while full backup is queued; full backup starts when slot frees",
+  "fix_example": "Apply the pause rule to queued full and incremental requests before any stream starts.",
+  "trap": "Not a bug when policy intentionally allows queued full backups during incremental-only pause.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Aiven-Open/myhoard",
+    "pr_number": 268,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by VitaliVinahradski (Apache-2.0); verbatim comment not stored. Source: https://github.com/Aiven-Open/myhoard/pull/268#discussion_r4682762401 at myhoard/controller.py:1061.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

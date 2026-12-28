@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shared-mime-whitelist-allows-cross-type",
+  "bank": "production",
+  "language": "Python",
+  "class": "shared-mime-whitelist-allows-cross-type",
+  "category": "api-contract",
+  "trigger": "single mime whitelist shared by audio and image inputs",
+  "guard_missing": "separate whitelist per media tag before accepting mime",
+  "root_cause": "Audio and image inputs share one MIME whitelist, so audio accepts image types ffmpeg cannot decode.",
+  "example": "audio endpoint accepts image/tiff from shared whitelist then ffmpeg crashes",
+  "fix_example": "Use separate per-media allowlists, accepting only audio/* for audio and image/* for image inputs.",
+  "trap": "Not a bug when MIME types are checked against a type-specific list.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "huggingface/api-inference-community",
+    "pr_number": 287,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Narsil (Apache-2.0); verbatim comment not stored. Source: https://github.com/huggingface/api-inference-community/pull/287#discussion_r1231308179 at api_inference_community/validation.py:264.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

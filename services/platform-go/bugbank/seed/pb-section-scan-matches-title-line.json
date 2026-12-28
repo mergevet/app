@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-section-scan-matches-title-line",
+  "bank": "production",
+  "language": "Python",
+  "class": "section-scan-matches-title-line",
+  "category": "api-contract",
+  "trigger": "header scan matches any line starting with section name, including free comment",
+  "guard_missing": "skip first title line and match exact section headers",
+  "root_cause": "Section scan matches title line starting with Atoms, returning None and skipping element mapping",
+  "example": "title line beginning with Atoms aborts scan and drops element mapping",
+  "fix_example": "Skip the first title line and match exact section headers when scanning LAMMPS data",
+  "trap": "not a bug when format has no free-form leading title line",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ziatdinovmax/SciLink",
+    "pr_number": 794,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ziatdinovmax (unknown); verbatim comment not stored. Source: https://github.com/ziatdinovmax/SciLink/pull/794#discussion_r4401791960 at scilink/skills/_shared/structure_io.py:54.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

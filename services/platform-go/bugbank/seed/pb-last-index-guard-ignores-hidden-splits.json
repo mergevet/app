@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-last-index-guard-ignores-hidden-splits",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "last-index-guard-ignores-hidden-splits",
+  "category": "ui-state",
+  "trigger": "Detail view disabled for every split except the last array index",
+  "guard_missing": "Locate last visible non-collapsed split instead of assuming last index",
+  "root_cause": "Detail view disabled for every split except last array index, even when trailing splits are hidden.",
+  "example": "A flamechart user hides the final profile; detail view stays disabled on all remaining visible splits",
+  "fix_example": "Compute the last visible split from splitCollapsed state and enable detail view only there.",
+  "trap": "Last split can never be hidden or collapsed.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bytedance/perfsee",
+    "pr_number": 472,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by EYHN (Apache-2.0); verbatim comment not stored. Source: https://github.com/bytedance/perfsee/pull/472#discussion_r1316829056 at packages/flamechart/src/components/flamechart-group-container.tsx:293.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-port-check-accepts-colon-in-hostname",
+  "bank": "production",
+  "language": "Go",
+  "class": "port-check-accepts-colon-in-hostname",
+  "category": "api-contract",
+  "trigger": "URL host contains extra colon; Port returns last segment so check passes",
+  "guard_missing": "reject colons in hostname unless bracketed IPv6 and normalize port",
+  "root_cause": "Port check reads the last colon segment, so hosts containing an extra colon pass validation and fail only at dial.",
+  "example": "wss URL with doubled port passes validation and later fails to dial",
+  "fix_example": "Reject any colon in u.Hostname() unless it is a bracketed IPv6 literal, and normalize the port.",
+  "trap": "Not a bug when the host is a bracketed IPv6 literal, where colons are valid.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "truenas/truenas-mcp",
+    "pr_number": 40,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by truenas-agent-neo (GPL-3.0); verbatim comment not stored. Source: https://github.com/truenas/truenas-mcp/pull/40#discussion_r4384540766 at truenas/client.go:550.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

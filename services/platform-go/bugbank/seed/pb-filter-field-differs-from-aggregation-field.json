@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-filter-field-differs-from-aggregation-field",
+  "bank": "production",
+  "language": "Python",
+  "class": "filter-field-differs-from-aggregation-field",
+  "category": "data-integrity",
+  "trigger": "Votes filtered by target slot but weight accumulated from head",
+  "guard_missing": "Filter on the same field the weight walk uses",
+  "root_cause": "Votes filtered by target slot while weight accumulates from head, dropping honest votes.",
+  "example": "Aggregation walks ancestors from vote head while pre-filter checks target slot",
+  "fix_example": "Filter attestations on head slot, matching the field the ancestor weight walk uses.",
+  "trap": "Not a bug when filter and aggregation use the same attestation field.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "leanEthereum/leanSpec",
+    "pr_number": 820,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tcoratger (MIT); verbatim comment not stored. Source: https://github.com/leanEthereum/leanSpec/pull/820#discussion_r3354202619 at src/lean_spec/spec/forks/lstar/fork_choice.py:474.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

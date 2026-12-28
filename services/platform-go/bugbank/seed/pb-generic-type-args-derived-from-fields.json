@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-generic-type-args-derived-from-fields",
+  "bank": "production",
+  "language": "Go",
+  "class": "generic-type-args-derived-from-fields",
+  "category": "api-contract",
+  "trigger": "generic type instantiation builds type arguments from struct field declarations",
+  "guard_missing": "derive instantiated type arguments from the named type's declared parameters",
+  "root_cause": "Generic type arguments are derived from struct fields, duplicating a parameter used by several fields.",
+  "example": "two fields sharing one type parameter emit type applied twice instead of once",
+  "fix_example": "Derive instantiated type arguments from the named type's declared type parameters, not field declarations.",
+  "trap": "Not a bug when struct fields map one-to-one with declared type parameters",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "goose-lang/goose",
+    "pr_number": 61,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by upamanyus (MIT); verbatim comment not stored. Source: https://github.com/goose-lang/goose/pull/61#discussion_r1964284455 at goose.go:276.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-aggregate-lock-subtracted-from-per-item",
+  "bank": "production",
+  "language": "Python",
+  "class": "aggregate-lock-subtracted-from-per-item",
+  "category": "data-integrity",
+  "trigger": "Per-item available amount subtracts the subnet-wide locked total from each item",
+  "guard_missing": "Scope the locked total to the item, or aggregate it before clamping",
+  "root_cause": "Subtracts subnet-wide locked total from each hotkey's stake instead of the per-item locked amount",
+  "example": "Each hotkey's available stake subtracts the same subnet-wide locked balance",
+  "fix_example": "Aggregate stake per subnet first, then show min(stake_amount, max(0, subnet_total - locked))",
+  "trap": "When the lock amount genuinely applies to every item individually",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "RaoFoundation/btcli",
+    "pr_number": 978,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by thewhaleking (unknown); verbatim comment not stored. Source: https://github.com/RaoFoundation/btcli/pull/978#discussion_r3320179268 at bittensor_cli/src/commands/stake/remove.py:1411.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cached-exception-masks-transient-failure",
+  "bank": "production",
+  "language": "Python",
+  "class": "cached-exception-masks-transient-failure",
+  "category": "data-integrity",
+  "trigger": "A memoizing decorator caches raised exceptions from transient failures",
+  "guard_missing": "Only cache deterministic errors, never transient network or system exceptions",
+  "root_cause": "Memoizing decorator caches every raised exception, including transient network failures, forever.",
+  "example": "A rate-limit error raised once is cached forever, so every later call fails without retrying",
+  "fix_example": "Cache only deterministic contract errors; let transient network or system exceptions propagate for retry.",
+  "trap": "Not a bug when the memoized error is permanent and deterministic.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "yearn/yearn-exporter",
+    "pr_number": 351,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mariuspod (MIT); verbatim comment not stored. Source: https://github.com/yearn/yearn-exporter/pull/351#discussion_r944309154 at yearn/utils.py:148.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

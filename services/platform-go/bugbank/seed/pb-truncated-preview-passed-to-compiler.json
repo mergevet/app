@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-truncated-preview-passed-to-compiler",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "truncated-preview-passed-to-compiler",
+  "category": "api-contract",
+  "trigger": "source content is sliced to preview length before compiler consumes it",
+  "guard_missing": "compile full content and truncate only display previews",
+  "root_cause": "Source files are truncated to fifty characters before compilation, producing wrong verified artifacts.",
+  "example": "hook builds compiler sources from first fifty characters, so contract compiles wrong code",
+  "fix_example": "Pass full file content to the compiler; truncate only display previews.",
+  "trap": "Not a bug when the compiler consumes only a fixed header or signature excerpt.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ton-blockchain/verifier",
+    "pr_number": 123,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mrbonezy (MIT); verbatim comment not stored. Source: https://github.com/ton-blockchain/verifier/pull/123#discussion_r1064309895 at src/lib/useInBrowserCompilation.ts:15.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

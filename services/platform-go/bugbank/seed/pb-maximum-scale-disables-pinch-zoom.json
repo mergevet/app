@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-maximum-scale-disables-pinch-zoom",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "maximum-scale-disables-pinch-zoom",
+  "category": "ui-state",
+  "trigger": "viewport meta adds maximum-scale one, blocking user pinch zoom entirely",
+  "guard_missing": "omit maximum-scale; rely on large input font size against auto zoom",
+  "root_cause": "Viewport meta sets maximum-scale=1.0, blocking user pinch-zoom and violating accessibility",
+  "example": "low-vision users cannot zoom the remote web interface",
+  "fix_example": "Remove maximum-scale from viewport meta and keep inputs at least 16px to prevent auto-zoom",
+  "trap": "not a bug when zoom is offered through another documented mechanism",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "4regab/TaskSync",
+    "pr_number": 73,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/4regab/TaskSync/pull/73#discussion_r3001916434 at tasksync-chat/src/server/remoteHtmlService.ts:347.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

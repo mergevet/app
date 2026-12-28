@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-timer-callback-reads-stale-state",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "timer-callback-reads-stale-state",
+  "category": "concurrency",
+  "trigger": "Timeout callback reads component state captured at render instead of event value",
+  "guard_missing": "Pass the event current value into the timeout closure",
+  "root_cause": "setTimeout closure reads activeIndex captured at render, navigating to the previously active item after swiping.",
+  "example": "Delayed navigation replaces route with the item active before the last swipe",
+  "fix_example": "Pass e.activeIndex into the timeout closure, or read the current event value when it fires.",
+  "trap": "Not a bug when state cannot change before the timer fires.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "showtime-xyz/showtime-frontend",
+    "pr_number": 2325,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by intergalacticspacehighway (MIT); verbatim comment not stored. Source: https://github.com/showtime-xyz/showtime-frontend/pull/2325#discussion_r1279697271 at packages/app/components/swipe-list.web.tsx:97.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

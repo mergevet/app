@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-in-place-writability-missing-from-preflight",
+  "bank": "production",
+  "language": "Rust",
+  "class": "in-place-writability-missing-from-preflight",
+  "category": "data-integrity",
+  "trigger": "In-place export validates parent but never checks existing target files are writable",
+  "guard_missing": "Open or probe each existing target for write access during preflight",
+  "root_cause": "In-place export skips writability preflight for existing targets, failing midway after earlier new files were already created.",
+  "example": "Read-only existing file fails midway after earlier new files were already published",
+  "fix_example": "Probe each existing target for write access during preflight before publishing any new files.",
+  "trap": "Export stages all writes before publishing any files.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "foundry-rs/foundry-core",
+    "pr_number": 358,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by stevencartavia (Apache-2.0); verbatim comment not stored. Source: https://github.com/foundry-rs/foundry-core/pull/358#discussion_r4736180348 at crates/block-explorers/src/source_tree/export.rs:219.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

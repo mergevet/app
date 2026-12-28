@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mixed-clock-max-triggers-early-stop",
+  "bank": "production",
+  "language": "Python",
+  "class": "mixed-clock-max-triggers-early-stop",
+  "category": "data-integrity",
+  "trigger": "Early stop uses one file-wide max timestamp across mixed clocks.",
+  "guard_missing": "Check target reached per clock range, not combined maximum.",
+  "root_cause": "File-wide max mixes replayed and current clocks; target seems reached, binlogs skipped.",
+  "example": "Binlog mixed 09:00 replayed, 12:00 own events; max hit 11:00 target, restore cut.",
+  "fix_example": "Decide per clock range, or keep fetching while any range ends before target.",
+  "trap": "Replay keeps old-clock timestamps beside current-clock ones in one file.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Aiven-Open/myhoard",
+    "pr_number": 252,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by alexole (Apache-2.0); verbatim comment not stored. Source: https://github.com/Aiven-Open/myhoard/pull/252#discussion_r4062485756 at myhoard/restore_coordinator.py:1204.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

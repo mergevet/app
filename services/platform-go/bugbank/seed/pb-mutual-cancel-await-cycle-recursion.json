@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mutual-cancel-await-cycle-recursion",
+  "bank": "production",
+  "language": "Python",
+  "class": "mutual-cancel-await-cycle-recursion",
+  "category": "concurrency",
+  "trigger": "Two tasks cancel and await each other during cancellation cleanup",
+  "guard_missing": "Cleanup must not await tasks that transitively await the cancelled task",
+  "root_cause": "Cleanup cancels and awaits a task that awaits the cancelled task, recursing unboundedly.",
+  "example": "A's CancelledError handler cancels and awaits B while B awaits A, causing unbounded recursive wakeups",
+  "fix_example": "Never await, during cancellation cleanup, tasks that transitively await the current task.",
+  "trap": "Not a bug when only one side cancels and no mutual await cycle exists.",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "discuss.python.org",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (discuss.python.org); verbatim page text not stored. Source: https://discuss.python.org/t/asyncio-tasks-a-cancels-and-awaits-b-b-cancels-and-awaits-a-recursion-error/96079.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "python"
+    ]
+  }
+}
