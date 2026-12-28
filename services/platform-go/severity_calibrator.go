@@ -118,7 +118,7 @@ func calibrateAndSortFindings(
 			continue
 		}
 		if _, exists := linesByPath[item.Path]; !exists {
-			linesByPath[item.Path] = pythonSplitLines(item.Content)
+			linesByPath[item.Path] = contentLinesByTrueLine(item.Content)
 		}
 	}
 

@@ -1357,29 +1357,41 @@ func inputFromDiffWithContext(diff, mode string, fullFiles, contextFiles []Revie
 	reconstructed := diffContentsDetailed(files)
 	contents, warnings, truncated := reconstructed.contents, reconstructed.warnings, reconstructed.truncated
 	tracker := reconstructed.tracker
-	if len(fullByPath) > 0 {
-		// Upgrade modified diff files to their full postimage when supplied
-		// by the caller so unchanged functions in modified files remain visible
-		// while staying strictly bounded by the chunked review caps.
-		upgraded := make([]ReviewContentItem, len(contents))
-		totalRunes := 0
-		for i, item := range contents {
-			candidate := item.Content
-			if full, ok := fullByPath[item.Path]; ok && strings.TrimSpace(full) != "" {
-				candidate = full
-			}
-			n := utf8.RuneCountInString(candidate)
-			if totalRunes+n > maxChunkedReviewTotalContentChars {
-				candidate = item.Content
-				n = utf8.RuneCountInString(candidate)
-			}
-			upgraded[i] = ReviewContentItem{Path: item.Path, Content: candidate}
-			totalRunes += n
+	hunksByPath := make(map[string][]openDiffHunk, len(files))
+	for _, file := range files {
+		if !file.deleted && !file.binary {
+			hunksByPath[file.newPath] = append(hunksByPath[file.newPath], file.hunks...)
 		}
-		if contentsWithinChunkedCaps(maskedReviewContents(upgraded)) {
-			contents = upgraded
-			// Full-file upgrades review more than the diff excerpts the
-			// received counts were measured on.
+	}
+	// Bound every reviewed file to merged windows around its diff hunks.
+	// When full postimage content is supplied (full_files), windows are cut
+	// from the real head file; otherwise they compact the reconstructed
+	// postimage (removing blank padding outside hunks) so sparse diffs in
+	// large files do not send thousands of synthetic blank lines. Small
+	// files and small diffs are left byte-for-byte unchanged, and data or
+	// generated files never upgrade to their whole content.
+	windowed := make([]ReviewContentItem, len(contents))
+	originals := make(map[int]string, len(contents))
+	totalRunes := 0
+	for i, item := range contents {
+		source := item.Content
+		if full, ok := fullByPath[item.Path]; ok && strings.TrimSpace(full) != "" {
+			source = full
+		}
+		originals[i] = source
+		candidate := windowContentForHunks(source, hunksByPath[item.Path], isDataOrGeneratedFile(item.Path, source))
+		n := utf8.RuneCountInString(candidate)
+		if totalRunes+n > maxChunkedReviewTotalContentChars {
+			candidate = item.Content
+			n = utf8.RuneCountInString(candidate)
+		}
+		windowed[i] = ReviewContentItem{Path: item.Path, Content: candidate}
+		totalRunes += n
+	}
+	windowed = boundWindowedContentsSinglePass(windowed, originals)
+	if contentsWithinChunkedCaps(maskedReviewContents(windowed)) {
+		contents = windowed
+		if len(fullByPath) > 0 {
 			tracker.lowerBounds = true
 		}
 	}
@@ -1478,6 +1490,7 @@ func (c *githubOpenClient) inputFromPullRequestAtStableHead(ctx context.Context,
 		truncated bool
 	}
 	fallbackByPath := make(map[string]diffFallback, len(fallbackContents))
+	windowedOriginals := make(map[int]string)
 	for _, item := range fallbackContents {
 		fallbackByPath[item.Path] = diffFallback{content: item.Content, truncated: fallback.truncatedPaths[item.Path]}
 	}
@@ -1557,6 +1570,17 @@ func (c *githubOpenClient) inputFromPullRequestAtStableHead(ctx context.Context,
 		}
 		contentChars := utf8.RuneCountInString(content)
 		tracker.receivedFile(contentChars)
+		rawHeadContent := ""
+		if !usedFallback {
+			// Bound raw head content to hunk windows (with tighter windows
+			// for data/generated files) so unchanged regions of large files
+			// are never sent whole. Original line numbers are preserved via
+			// explicit omission markers. Fallback diff excerpts keep their
+			// existing reconstruction and truncation metadata unchanged.
+			rawHeadContent = content
+			content = windowContentForHunks(content, file.hunks, isDataOrGeneratedFile(path, content))
+			contentChars = utf8.RuneCountInString(content)
+		}
 		if usedFallback && fallbackByPath[path].truncated {
 			tracker.partialFile(path, truncationReasonCharacterLimit)
 		}
@@ -1592,6 +1616,9 @@ func (c *githubOpenClient) inputFromPullRequestAtStableHead(ctx context.Context,
 			tracker.dropFile(path, truncationReasonCharacterLimit)
 			continue
 		}
+		if rawHeadContent != "" && content != rawHeadContent {
+			windowedOriginals[len(contents)] = rawHeadContent
+		}
 		contents = append(contents, ReviewContentItem{Path: path, Content: content})
 		paths = append(paths, path)
 		total += contentChars
@@ -1614,6 +1641,7 @@ func (c *githubOpenClient) inputFromPullRequestAtStableHead(ctx context.Context,
 	// returned unchanged in kind, so secrets are never stored; masking is
 	// idempotent, so the worker's own masking of the trimmed contents
 	// changes nothing.
+	contents = boundWindowedContentsSinglePass(contents, windowedOriginals)
 	preTrim := contents
 	tracker.notePreTrimContents(preTrim)
 	var planTrimmed bool

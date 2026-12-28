@@ -4376,6 +4376,7 @@ func applyDeterministicStructureFindings(ctx context.Context, findings []ReviewF
 	// unverifiable quote is dropped, never published. A cancellation
 	// error propagates like the deterministic CSS path: the job must
 	// fail instead of completing with silently dropped findings.
+	detRaw = mapLocalFindingsToTrueLines(detRaw, contents)
 	detVerified, _, err := verifyFindingCitations(ctx, detRaw, contents)
 	if err != nil {
 		return findings, citations, err
