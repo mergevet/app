@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"path"
 	"slices"
 	"sort"
@@ -28,10 +29,11 @@ const (
 	hunkWindowContextLines    = 50
 	dataWindowContextLines    = 10
 	hunkWindowMinOmittedLines = 50
-	maxWindowItemRunes        = 180_000
-	windowTotalBudgetRunes    = 700_000
+	maxWindowItemRunes        = 60_000
+	windowTotalBudgetRunes    = 120_000
 	dataWindowMaxRunes        = 50_000
 	dataWindowMaxLineRunes    = 2_000
+	windowMaxLineRunes        = 2_000
 
 	omissionMarkerPrefix = "/* [TRUNCATED: lines "
 	omissionMarkerSuffix = " omitted from review context] */"
@@ -104,7 +106,9 @@ func isDataOrGeneratedFile(filePath, content string) bool {
 		return true
 	}
 	switch path.Ext(base) {
-	case ".json", ".lock", ".map", ".snap", ".po":
+	case ".json", ".lock", ".map", ".snap", ".po", ".webmanifest", ".manifest":
+		// .json already covers manifest*.json; .webmanifest and .manifest are
+		// manifest data files with potentially huge single-line values.
 		return true
 	}
 	if strings.HasSuffix(base, ".min.js") || strings.HasSuffix(base, ".min.css") || strings.HasSuffix(base, ".snapshot") {
@@ -174,6 +178,52 @@ func hunkWindowRanges(hunks []openDiffHunk, totalLines, contextLines int) []wind
 		}
 		ranges = append(ranges, windowLineRange{start: wStart, end: wEnd})
 	}
+	return mergeWindowRanges(ranges)
+}
+
+// addedWindowRanges builds merged ranges around individual added postimage
+// lines only. Every added line is inside at least one range for any
+// contextLines >= 0, so budget shrinking can tighten context around unchanged
+// lines without ever hiding an added line. Deletion-only or empty-change
+// hunks fall back to hunk postimage spans so a changed file never vanishes.
+func addedWindowRanges(hunks []openDiffHunk, totalLines, contextLines int) []windowLineRange {
+	if totalLines <= 0 || contextLines < 0 {
+		return nil
+	}
+	var ranges []windowLineRange
+	for _, h := range hunks {
+		if h.newStart < 1 || !hunkWithinReconstructionWindow(h) {
+			continue
+		}
+		n := h.newStart
+		for _, line := range h.lines {
+			switch {
+			case strings.HasPrefix(line, "+"):
+				if n >= 1 && n <= totalLines {
+					start := n - contextLines
+					if start < 1 {
+						start = 1
+					}
+					end := n + contextLines
+					if end > totalLines {
+						end = totalLines
+					}
+					ranges = append(ranges, windowLineRange{start: start, end: end})
+				}
+				n++
+			case strings.HasPrefix(line, "-"), strings.HasPrefix(line, "\\"):
+			default:
+				n++
+			}
+		}
+	}
+	if len(ranges) == 0 {
+		return hunkWindowRanges(hunks, totalLines, contextLines)
+	}
+	return mergeWindowRanges(ranges)
+}
+
+func mergeWindowRanges(ranges []windowLineRange) []windowLineRange {
 	if len(ranges) == 0 {
 		return nil
 	}
@@ -194,6 +244,14 @@ func hunkWindowRanges(hunks []openDiffHunk, totalLines, contextLines int) []wind
 		}
 	}
 	return merged
+}
+
+func coveredWindowLines(ranges []windowLineRange) int {
+	covered := 0
+	for _, r := range ranges {
+		covered += r.end - r.start + 1
+	}
+	return covered
 }
 
 func buildWindowedContent(lines []string, ranges []windowLineRange) string {
@@ -223,12 +281,27 @@ func buildWindowedContent(lines []string, ranges []windowLineRange) string {
 	return b.String() + "\n"
 }
 
+// clipLinesToRunes clips every line longer than maxLineRunes to maxLineRunes
+// total runes (prefix + inline clip marker). Clipping never adds or removes
+// lines, so true line numbering is unaffected. The clip marker deliberately
+// says "line clipped" (not "lines") so omission-marker detection and
+// lineNumbersForContent never mistake it for a window boundary.
 func clipLinesToRunes(lines []string, maxLineRunes int) []string {
 	out := make([]string, len(lines))
+	if maxLineRunes <= 0 {
+		copy(out, lines)
+		return out
+	}
+	marker := fmt.Sprintf(" /* [TRUNCATED: line clipped at %d runes] */", maxLineRunes)
+	markerRunes := utf8.RuneCountInString(marker)
+	keep := maxLineRunes - markerRunes
+	if keep < 1 {
+		keep = 1
+	}
 	for i, line := range lines {
 		if utf8.RuneCountInString(line) > maxLineRunes {
 			runes := []rune(line)
-			out[i] = string(runes[:maxLineRunes])
+			out[i] = string(runes[:keep]) + marker
 		} else {
 			out[i] = line
 		}
@@ -236,123 +309,213 @@ func clipLinesToRunes(lines []string, maxLineRunes int) []string {
 	return out
 }
 
+type windowLevel struct {
+	contextLines    int
+	anchorAddedOnly bool
+}
+
+var codeWindowLevels = []windowLevel{
+	{contextLines: hunkWindowContextLines}, // 50
+	{contextLines: 25},
+	{contextLines: 10},
+	{contextLines: 3},
+	{contextLines: 3, anchorAddedOnly: true},
+	{contextLines: 1, anchorAddedOnly: true},
+	{contextLines: 0, anchorAddedOnly: true},
+}
+
+var dataWindowLevels = []windowLevel{
+	{contextLines: dataWindowContextLines}, // 10
+	{contextLines: 5},
+	{contextLines: 3},
+	{contextLines: 1},
+	{contextLines: 1, anchorAddedOnly: true},
+	{contextLines: 0, anchorAddedOnly: true},
+}
+
+func windowRangesAtLevel(hunks []openDiffHunk, total int, lv windowLevel) []windowLineRange {
+	if lv.anchorAddedOnly {
+		return addedWindowRanges(hunks, total, lv.contextLines)
+	}
+	return hunkWindowRanges(hunks, total, lv.contextLines)
+}
+
+func renderWindowLevel(clippedLines []string, hunks []openDiffHunk, lv windowLevel) string {
+	total := len(clippedLines)
+	ranges := windowRangesAtLevel(hunks, total, lv)
+	if len(ranges) == 0 {
+		return ""
+	}
+	return buildWindowedContent(clippedLines, ranges)
+}
+
 // windowContentForHunks returns content bounded to merged hunk windows with
-// explicit omission markers, or the original content byte-for-byte when
-// windowing would omit too little (small files / small diffs) or cannot be
-// kept within the single-pass per-item budget.
+// explicit omission markers and per-line clipping (2,000 runes with an inline
+// clip marker on every windowed file), or the original content byte-for-byte
+// when windowing would omit too little and the file already fits the per-item
+// budget. Context shrinks adaptively (50 -> 25 -> 10 -> 3 for code; tighter
+// windows for data files). When hunk context alone cannot fit the per-item
+// budget, added-line-anchored windows keep every added line visible (only a
+// single added line exceeding the line clip is shortened) instead of sending
+// the un-windowed whole file back or tail-clipping away later added lines.
 func windowContentForHunks(content string, hunks []openDiffHunk, dataFile bool) string {
 	lines := splitLFContentLines(content)
 	total := len(lines)
 	if total == 0 || len(hunks) == 0 {
 		return content
 	}
-	contexts := []int{hunkWindowContextLines, 25, 10, 0}
 	minOmit := hunkWindowMinOmittedLines
 	budget := maxWindowItemRunes
-	linesClipped := false
+	levels := codeWindowLevels
 	if dataFile {
-		contexts = []int{dataWindowContextLines, 5, 2, 0}
 		minOmit = 1
 		budget = dataWindowMaxRunes
-		origLines := lines
-		lines = clipLinesToRunes(lines, dataWindowMaxLineRunes)
-		linesClipped = !slices.Equal(origLines, lines)
+		levels = dataWindowLevels
 	}
-	var lastAttempt string
-	for _, ctxLines := range contexts {
-		ranges := hunkWindowRanges(hunks, total, ctxLines)
+	origRunes := utf8.RuneCountInString(content)
+	clippedLines := clipLinesToRunes(lines, windowMaxLineRunes)
+	linesClipped := !slices.Equal(lines, clippedLines)
+	best := ""
+	bestRunes := 0
+	for i, lv := range levels {
+		ranges := windowRangesAtLevel(hunks, total, lv)
 		if len(ranges) == 0 {
 			return content
 		}
-		covered := 0
-		for _, r := range ranges {
-			covered += r.end - r.start + 1
+		omitted := total - coveredWindowLines(ranges)
+		candidate := buildWindowedContent(clippedLines, ranges)
+		candRunes := utf8.RuneCountInString(candidate)
+		if best == "" || candRunes < bestRunes {
+			best, bestRunes = candidate, candRunes
 		}
-		omitted := total - covered
-		if omitted <= 0 || omitted < minOmit {
-			if dataFile && linesClipped {
-				// A minified / single-line data file whose window covers every
-				// line still must not be sent whole with megabyte-long lines;
-				// clipping lines keeps line count (and numbering) identical.
-				clippedContent := buildWindowedContent(lines, ranges)
-				if utf8.RuneCountInString(clippedContent) <= budget {
-					return clippedContent
-				}
-				if clipped := clipRunesAtLineBoundary(clippedContent, budget); clipped != "" {
-					return clipped
-				}
+		if lv.anchorAddedOnly {
+			// Fallback levels reached only when ordinary context windows
+			// exceed the per-item budget; never emit un-windowed content here.
+			if candRunes <= budget || i == len(levels)-1 {
+				return candidate
 			}
-			// Small file / small diff (or windows already span every line):
-			// keep the caller's exact content unchanged.
-			return content
+			continue
 		}
-		candidate := buildWindowedContent(lines, ranges)
-		lastAttempt = candidate
-		if utf8.RuneCountInString(candidate) <= budget {
+		if omitted < minOmit {
+			if dataFile && linesClipped {
+				if candRunes <= budget {
+					return candidate
+				}
+				continue
+			}
+			// Small file / small omitted gap within the per-item budget: keep
+			// the caller's exact content byte-for-byte unchanged.
+			if origRunes <= maxWindowItemRunes {
+				return content
+			}
+			if candRunes <= budget {
+				return candidate
+			}
+			continue
+		}
+		if candRunes <= budget {
 			return candidate
 		}
 	}
-	if !dataFile {
-		// Could not fit single-pass per-item cap even with hunk-only context:
-		// leave un-windowed so legacy chunking handles it without markers.
-		return content
-	}
-	if clipped := clipRunesAtLineBoundary(lastAttempt, budget); clipped != "" {
-		return clipped
-	}
-	return lastAttempt
+	return best
 }
 
-// boundWindowedContentsSinglePass guarantees that if the returned contents
-// carry omission markers, they fit single-pass budgets comfortably (leaving
-// room for masking growth). Marker-bearing items over budget are replaced by
-// their un-windowed originals, which contain no generated markers.
-func boundWindowedContentsSinglePass(contents []ReviewContentItem, originals map[int]string) []ReviewContentItem {
-	if !anyOmissionMarkers(contents) {
-		return contents
+func windowBudgetSatisfied(contents []ReviewContentItem, sources map[int]string, itemCap int) (int, bool) {
+	total := 0
+	overItem := false
+	for i, item := range contents {
+		r := utf8.RuneCountInString(item.Content)
+		total += r
+		if _, windowable := sources[i]; windowable && itemCap > 0 && r > itemCap {
+			overItem = true
+		}
 	}
-	out := append([]ReviewContentItem(nil), contents...)
-	for {
-		total := 0
-		markerCount := 0
-		for _, item := range out {
-			runes := utf8.RuneCountInString(item.Content)
-			total += runes
-			if hasOmissionMarkers(item.Content) {
-				markerCount++
-			}
+	if total > windowTotalBudgetRunes || overItem {
+		return total, false
+	}
+	masked := maskedReviewContents(contents)
+	if !isSinglePassContents(contents) || !isSinglePassContents(masked) || !contentsWithinChunkedCaps(masked) {
+		return total, false
+	}
+	return total, true
+}
+
+// windowReviewContents enforces the job-wide reviewed-contents budget
+// (windowTotalBudgetRunes = 120k runes) and per-windowed-item cap
+// (maxWindowItemRunes = 60k runes) on top of per-item windowContentForHunks.
+// Items with an entry in sources are windowable from their full source; items
+// without one (e.g. PR diff-excerpt fallbacks) are kept unchanged.
+//
+// Over-budget jobs shrink the largest still-shrinkable windowable items along
+// their context schedule (50 -> 25 -> 10 -> 3, then added-line-anchored windows)
+// rather than reverting to whole un-windowed originals or dropping files. Every
+// admitted file stays present and every omitted line range carries an explicit
+// omission marker. Only when added lines themselves (after 2,000-rune line
+// clipping) exceed the job budget can the total exceed 120,000 runes.
+func windowReviewContents(items []ReviewContentItem, sources map[int]string, hunksByPath map[string][]openDiffHunk) []ReviewContentItem {
+	out := append([]ReviewContentItem(nil), items...)
+	if len(sources) == 0 {
+		return out
+	}
+	runesNow := make([]int, len(out))
+	for i, item := range out {
+		runesNow[i] = utf8.RuneCountInString(item.Content)
+		if src, ok := sources[i]; ok {
+			dataFile := isDataOrGeneratedFile(item.Path, src)
+			out[i].Content = windowContentForHunks(src, hunksByPath[item.Path], dataFile)
+			runesNow[i] = utf8.RuneCountInString(out[i].Content)
 		}
-		if markerCount == 0 {
+	}
+	if _, ok := windowBudgetSatisfied(out, sources, maxWindowItemRunes); ok {
+		return out
+	}
+
+	nextStep := make(map[int]int, len(sources))
+	levelsByIdx := make(map[int][]windowLevel, len(sources))
+	maxSteps := 0
+	for i, src := range sources {
+		levels := codeWindowLevels
+		if isDataOrGeneratedFile(out[i].Path, src) {
+			levels = dataWindowLevels
+		}
+		levelsByIdx[i] = levels
+		nextStep[i] = 1 // index 0 was the initial windowContentForHunks pass
+		maxSteps += len(levels)
+	}
+	// Greedy largest-first context shrink with strictly advancing level
+	// indices: bounded work, deterministic tie-breaking, and no path that
+	// drops a changed file or restores un-windowed whole content.
+	for steps := 0; steps < maxSteps; steps++ {
+		if _, ok := windowBudgetSatisfied(out, sources, maxWindowItemRunes); ok {
 			return out
 		}
-		overTotal := total > windowTotalBudgetRunes
-		overItem := false
-		for _, item := range out {
-			if hasOmissionMarkers(item.Content) && utf8.RuneCountInString(item.Content) > maxWindowItemRunes {
-				overItem = true
-				break
-			}
-		}
-		if !overTotal && !overItem && isSinglePassContents(out) && isSinglePassContents(maskedReviewContents(out)) {
-			return out
-		}
-		reverted := false
-		for i := range out {
-			if !hasOmissionMarkers(out[i].Content) {
+		pick := -1
+		pickSize := -1
+		for i := range sources {
+			if nextStep[i] >= len(levelsByIdx[i]) {
 				continue
 			}
-			orig, ok := originals[i]
-			if !ok || hasOmissionMarkers(orig) {
-				continue
+			if runesNow[i] > pickSize {
+				pick, pickSize = i, runesNow[i]
 			}
-			out[i].Content = orig
-			reverted = true
+		}
+		if pick < 0 {
 			break
 		}
-		if !reverted {
-			return out
+		src := sources[pick]
+		lv := levelsByIdx[pick][nextStep[pick]]
+		nextStep[pick]++
+		candidate := renderWindowLevel(clipLinesToRunes(splitLFContentLines(src), windowMaxLineRunes), hunksByPath[out[pick].Path], lv)
+		if candidate == "" {
+			continue
+		}
+		candRunes := utf8.RuneCountInString(candidate)
+		if candRunes < runesNow[pick] {
+			out[pick].Content = candidate
+			runesNow[pick] = candRunes
 		}
 	}
+	return out
 }
 
 func anyOmissionMarkers(contents []ReviewContentItem) bool {

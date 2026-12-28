@@ -705,9 +705,9 @@ func TestOpenInputDiffTruncationHonesty(t *testing.T) {
 	}
 }
 
-// --- PR path: a large raw file is kept in full ---
+// --- PR path: a 900k single-line raw head is bounded by per-line clipping ---
 
-func TestPullInputKeepsLargeRawFile(t *testing.T) {
+func TestPullInputClipsLongSingleLineRawHead(t *testing.T) {
 	sha := strings.Repeat("5", 40)
 	raw := strings.Repeat("r", 900000)
 	client := &githubOpenClient{client: &http.Client{Transport: openRoundTripFunc(func(request *http.Request) (*http.Response, error) {
@@ -725,13 +725,19 @@ func TestPullInputKeepsLargeRawFile(t *testing.T) {
 		t.Fatal(err)
 	}
 	if input.truncated {
-		t.Fatal("a 900k raw file within the chunked cap must not be marked truncated")
+		t.Fatal("line clipping/windowing must not mark review as hard-truncated")
 	}
-	if len(input.contents) != 1 || utf8.RuneCountInString(input.contents[0].Content) != len(raw) {
-		t.Fatalf("large raw file was not kept in full: %#v", input.contents)
+	// Round 2: all windowed files clip lines at 2,000 runes with an explicit
+	// clip marker, keeping per-item <=60k and job total <=120k runes.
+	if len(input.contents) != 1 {
+		t.Fatalf("expected the changed file to remain present, got %d items", len(input.contents))
 	}
-	if len(planJobChunks(input.contents)) < 2 {
-		t.Fatal("a 900k raw file must plan more than one chunk")
+	got := input.contents[0].Content
+	if maxRuneLineLen(got) > windowMaxLineRunes || utf8.RuneCountInString(got) > maxWindowItemRunes || !strings.Contains(got, "TRUNCATED: line clipped") {
+		t.Fatalf("900k single line must be clipped to %d runes with clip marker, got %d runes", windowMaxLineRunes, utf8.RuneCountInString(got))
+	}
+	if !isSinglePassContents(input.contents) || len(planJobChunks(input.contents)) != 1 {
+		t.Fatal("bounded raw head must fit single-pass review")
 	}
 }
 
