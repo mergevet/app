@@ -1,6 +1,6 @@
 # Billing with Dodo Payments (test mode)
 
-Status: **test mode only**. No live products or live keys are activated, no charges are taken, and the public pricing page call to action stays on the waitlist. This document describes the billing flow, the locked prices, what has been proven against Dodo's test API and locally, and the owner-only steps required before going live.
+Status update (December 28, 2026): live Dodo products are approved and the public pricing, landing, and billing upgrade CTAs link to live Dodo payment links (Pro quantity 1, Team quantity 2 for the 2-seat minimum; prices exclude tax, added at checkout; activation is confirmed after payment) whenever the billing API does not report `checkout_mode: 'live'`. The API checkout session path below remains test-mode in production until live secrets are provisioned, and takes over unchanged once it reports live mode. The rest of this document describes that API billing flow and the locked prices.
 
 ## Locked pricing
 

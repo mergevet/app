@@ -6,6 +6,7 @@ import {
   isAuthBootstrapped,
   setCachedAuthUser,
 } from './auth-client'
+import { DODO_LIVE_CHECKOUT_URLS, PAID_PLAN_ACTIVATION_NOTE } from './site-config'
 
 export type BillingPlan = 'free' | 'pro' | 'team'
 export type BillingTabId = 'plans' | 'usage' | 'spend-alerts' | 'api-keys' | 'invoices'
@@ -140,7 +141,7 @@ export const BILLING_PLAN_CATALOG: readonly PlanTierDefinition[] = [
     id: 'pro',
     name: 'Pro',
     priceDisplay: '$15',
-    cadenceDisplay: '/mo · 200 reviews',
+    cadenceDisplay: '/mo + tax · 200 reviews',
     tagline: 'Private repository coverage, expanded monthly quotas, and proactive spend controls.',
     features: [
       'Private repositories with isolated verification runs',
@@ -152,7 +153,7 @@ export const BILLING_PLAN_CATALOG: readonly PlanTierDefinition[] = [
     id: 'team',
     name: 'Team',
     priceDisplay: '$30',
-    cadenceDisplay: '/seat/mo · 2-seat min · 500/seat pooled',
+    cadenceDisplay: '/seat/mo + tax · 2-seat min · 500/seat pooled',
     tagline: 'Pooled team quotas, multi-repo governance, and full CLI/MCP automation.',
     features: [
       '500 reviews / seat / month pooled (2-seat minimum, 1,000 pooled minimum)',
@@ -1433,7 +1434,7 @@ export function mountBillingPage(
       statusMeta.append(renewalEl)
     }
 
-    if (current.checkout_enabled === true) {
+    if (current.checkout_mode !== 'live' || current.checkout_enabled === true) {
       const providerMeta = el('div', undefined, 'vf-billing-provider-meta')
       const providerLabel = el(
         'span',
@@ -1443,13 +1444,6 @@ export function mountBillingPage(
       providerLabel.dataset.paymentProvider = 'dodo'
       providerMeta.append(providerLabel)
 
-      if (current.checkout_mode === 'test') {
-        const sep = el('span', '·', 'vf-billing-provider-sep')
-        sep.setAttribute('aria-hidden', 'true')
-        const testCaption = el('span', 'Test environment', 'vf-billing-env-caption')
-        testCaption.dataset.checkoutMode = 'test'
-        providerMeta.append(sep, testCaption)
-      }
       statusMeta.append(providerMeta)
     }
 
@@ -1588,7 +1582,12 @@ export function mountBillingPage(
 
     const checkoutEnabled = current.checkout_enabled === true
     const portalEnabled = current.portal_enabled === true
-    const checkoutTestMode = checkoutEnabled && current.checkout_mode === 'test'
+    // The API checkout session path is used only when it reports live mode.
+    // Otherwise paid CTAs go to the live Dodo payment links, so a test-mode
+    // or disabled API checkout can never send a customer to a test checkout
+    // or a bare plan patch.
+    const apiCheckoutLive = checkoutEnabled && current.checkout_mode === 'live'
+    const useLivePaymentLinks = !apiCheckoutLive
 
     const grid = el('div', undefined, 'vf-billing-plan-grid')
     for (const tier of BILLING_PLAN_CATALOG) {
@@ -1637,31 +1636,32 @@ export function mountBillingPage(
       let btnLabel: string
       let btnClass = `vf-billing-btn vf-billing-btn-full ${isActive ? '' : 'vf-billing-btn-primary'}`.trim()
       let ariaLabel: string
-      let actionKind: 'none' | 'checkout' | 'portal' | 'patch' = 'none'
+      let actionKind: 'none' | 'checkout' | 'payment-link' | 'portal' | 'patch' = 'none'
 
       if (isActive) {
         btnLabel = 'Current Plan'
         ariaLabel = `${tier.name} is your current plan`
-      } else if (checkoutEnabled) {
-        if (tier.id === 'pro' || tier.id === 'team') {
-          const priceSuffix = tier.id === 'pro' ? '($15/mo)' : '($30/seat/mo)'
-          if (checkoutTestMode) {
-            const testPrice = tier.id === 'team' ? '$30/seat/mo, 2-seat min, no charge' : '$15/mo, no charge'
-            btnLabel = isRedirectingThis
-              ? 'Opening Dodo test checkout…'
-              : `Test checkout — ${tier.name} (${testPrice})`
-            ariaLabel =
-              tier.id === 'team'
-                ? 'Start a Dodo test-mode checkout for Team ($30/seat/mo, 2-seat minimum). No real charge is made.'
-                : 'Start a Dodo test-mode checkout for Pro ($15/mo). No real charge is made.'
-          } else {
-            btnLabel = isRedirectingThis
-              ? 'Redirecting to Dodo Checkout…'
-              : `Upgrade to ${tier.name} ${priceSuffix}`
-            ariaLabel = `Upgrade to ${tier.name} ${priceSuffix} via Dodo Payments`
-          }
+      } else if (tier.id === 'pro' || tier.id === 'team') {
+        if (apiCheckoutLive) {
+          const priceSuffix = tier.id === 'pro' ? '($15/mo + tax)' : '($30/seat/mo + tax)'
+          btnLabel = isRedirectingThis
+            ? 'Redirecting to Dodo Checkout…'
+            : `Upgrade to ${tier.name} ${priceSuffix}`
+          ariaLabel = `Upgrade to ${tier.name} ${priceSuffix} via Dodo Payments; tax is added at checkout`
           actionKind = 'checkout'
-        } else if (portalEnabled) {
+        } else {
+          btnLabel =
+            tier.id === 'team'
+              ? 'Upgrade to Team ($30/seat/mo + tax, 2-seat min)'
+              : 'Upgrade to Pro ($15/mo + tax)'
+          ariaLabel =
+            tier.id === 'team'
+              ? 'Upgrade to Team ($30/seat/month plus tax, 2-seat minimum) via live Dodo Payments checkout; tax is added at checkout'
+              : 'Upgrade to Pro ($15/month plus tax) via live Dodo Payments checkout; tax is added at checkout'
+          actionKind = 'payment-link'
+        }
+      } else if (checkoutEnabled) {
+        if (portalEnabled) {
           btnLabel = openingPortal
             ? 'Opening Billing Portal…'
             : 'Manage / Cancel in Billing Portal ↗'
@@ -1680,8 +1680,28 @@ export function mountBillingPage(
         actionKind = 'patch'
       }
 
-      const btn = el('button', btnLabel, btnClass)
-      btn.type = 'button'
+      let btn: HTMLButtonElement | HTMLAnchorElement
+      if (actionKind === 'payment-link' && (tier.id === 'pro' || tier.id === 'team')) {
+        const link = el('a', btnLabel, btnClass)
+        link.href = DODO_LIVE_CHECKOUT_URLS[tier.id]
+        link.dataset.planPaymentLink = tier.id
+        if (isBillingPatchBusy()) {
+          link.setAttribute('aria-disabled', 'true')
+          link.addEventListener(
+            'click',
+            (event) => {
+              event.preventDefault()
+            },
+            { signal: renderSignal },
+          )
+        }
+        btn = link
+      } else {
+        const button = el('button', btnLabel, btnClass)
+        button.type = 'button'
+        button.disabled = isActive || isBillingPatchBusy()
+        btn = button
+      }
       btn.dataset.focusKey = `plan-switch-${tier.id}`
       btn.dataset.planSwitch = tier.id
       if (actionKind === 'checkout') {
@@ -1689,7 +1709,6 @@ export function mountBillingPage(
       } else if (actionKind === 'portal') {
         btn.dataset.planPortalCancel = 'true'
       }
-      btn.disabled = isActive || isBillingPatchBusy()
       btn.setAttribute('aria-label', ariaLabel)
 
       if (actionKind === 'checkout' && (tier.id === 'pro' || tier.id === 'team')) {
@@ -1723,15 +1742,11 @@ export function mountBillingPage(
       grid.append(card)
     }
 
-    if (checkoutTestMode) {
-      const testNotice = el(
-        'p',
-        'Dodo test mode: the checkout buttons below open a Dodo test checkout. No real charge is made.',
-        'vf-billing-panel-desc',
-      )
-      testNotice.dataset.checkoutTestNotice = 'true'
-      testNotice.setAttribute('role', 'note')
-      panel.append(head, testNotice, grid)
+    if (useLivePaymentLinks) {
+      const activationNotice = el('p', PAID_PLAN_ACTIVATION_NOTE, 'vf-billing-panel-desc')
+      activationNotice.dataset.checkoutPaymentLinkNotice = 'true'
+      activationNotice.setAttribute('role', 'note')
+      panel.append(head, activationNotice, grid)
       return panel
     }
     panel.append(head, grid)

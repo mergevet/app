@@ -56,6 +56,7 @@ class StubEl {
   autocomplete = ''
   hidden = false
   disabled = false
+  href = ''
   checked = false
   noValidate = false
   open = false
@@ -535,7 +536,7 @@ describe('mountBillingPage interactive flows', () => {
     expect(scansMeter?.textContent).toContain('90%')
   })
 
-  it('switches plans via PATCH /v1/me/billing and syncs cached auth user plan', async () => {
+  it('switches to Free via PATCH /v1/me/billing and syncs cached auth user plan', async () => {
     const dom = createFakeDom()
     cleanups.push(dom.restore)
 
@@ -545,7 +546,7 @@ describe('mountBillingPage interactive flows', () => {
         email: 'dev@acme.dev',
         display_name: 'Dev User',
         workspace_slug: 'acme',
-        plan: 'free',
+        plan: 'pro',
         created_at: '2026-01-01T00:00:00Z',
       },
       true,
@@ -556,7 +557,7 @@ describe('mountBillingPage interactive flows', () => {
       const url = String(input)
       const method = init?.method ?? 'GET'
       if (url === '/v1/me/billing' && method === 'GET') {
-        return jsonResponse(makeBillingPayload({ plan: 'free', plan_label: 'Free', monthly_price_usd: 0 }))
+        return jsonResponse(makeBillingPayload({ plan: 'pro', plan_label: 'Pro', monthly_price_usd: 15 }))
       }
       if (url === '/v1/me/api-keys' && method === 'GET') {
         return jsonResponse({ keys: [] })
@@ -565,9 +566,9 @@ describe('mountBillingPage interactive flows', () => {
         patchBodies.push(JSON.parse(String(init?.body)))
         return jsonResponse(
           makeBillingPayload({
-            plan: 'pro',
-            plan_label: 'Pro',
-            monthly_price_usd: 15,
+            plan: 'free',
+            plan_label: 'Free',
+            monthly_price_usd: 0,
             usage: {
               reviews_used: 18,
               reviews_limit: 500,
@@ -590,25 +591,25 @@ describe('mountBillingPage interactive flows', () => {
     cleanups.push(unmount)
     await flushMicrotasks()
 
-    const proBtn = findFirst(dom.container, (el) => el.dataset.planSwitch === 'pro')
-    expect(proBtn).toBeDefined()
-    expect(proBtn?.disabled).toBe(false)
-    proBtn!.click()
+    const freeBtn = findFirst(dom.container, (el) => el.dataset.planSwitch === 'free')
+    expect(freeBtn).toBeDefined()
+    expect(freeBtn?.disabled).toBe(false)
+    freeBtn!.click()
     await flushMicrotasks()
 
-    expect(patchBodies).toEqual([{ plan: 'pro' }])
-    expect(getCachedAuthUser()?.plan).toBe('pro')
+    expect(patchBodies).toEqual([{ plan: 'free' }])
+    expect(getCachedAuthUser()?.plan).toBe('free')
 
-    const proCard = findFirst(dom.container, (el) => el.dataset.planCard === 'pro')
-    expect(proCard?.className).toContain('is-active')
-    const updatedProBtn = findFirst(dom.container, (el) => el.dataset.planSwitch === 'pro')
-    expect(updatedProBtn?.disabled).toBe(true)
-    expect(updatedProBtn?.textContent).toBe('Current Plan')
+    const freeCard = findFirst(dom.container, (el) => el.dataset.planCard === 'free')
+    expect(freeCard?.className).toContain('is-active')
+    const updatedFreeBtn = findFirst(dom.container, (el) => el.dataset.planSwitch === 'free')
+    expect(updatedFreeBtn?.disabled).toBe(true)
+    expect(updatedFreeBtn?.textContent).toBe('Current Plan')
 
     const globalStatus = findFirst(dom.container, (el) => el.dataset.billingFeedback === 'global')
     expect(globalStatus?.hidden).toBe(false)
     expect(globalStatus?.getAttribute('aria-live')).toBe('polite')
-    expect(globalStatus?.textContent).toContain('Switched to Pro ($15/mo).')
+    expect(globalStatus?.textContent).toContain('Switched to Free ($0/mo).')
   })
 
   it('preserves unsaved spend alert draft edits across background refreshes and saves via PATCH', async () => {
@@ -871,7 +872,7 @@ describe('mountBillingPage interactive flows', () => {
         billingGetCalls += 1
         // 1 initial load + 3 fast checkout sync polls -> 5th call is the manual Refresh status click
         if (billingGetCalls <= 4) {
-          return jsonResponse(makeBillingPayload({ plan: 'free', plan_label: 'Free', monthly_price_usd: 0 }))
+          return jsonResponse(makeBillingPayload({ plan: 'pro', plan_label: 'Pro', monthly_price_usd: 15 }))
         }
         return staleBillingRefresh.promise
       }
@@ -880,7 +881,7 @@ describe('mountBillingPage interactive flows', () => {
         return staleKeysRefresh.promise
       }
       if (url === '/v1/me/billing' && method === 'PATCH') {
-        return jsonResponse(makeBillingPayload({ plan: 'team', plan_label: 'Team', monthly_price_usd: 30 }))
+        return jsonResponse(makeBillingPayload({ plan: 'free', plan_label: 'Free', monthly_price_usd: 0 }))
       }
       return jsonResponse({ error: 'unexpected' }, 500)
     }
@@ -901,27 +902,27 @@ describe('mountBillingPage interactive flows', () => {
       findFirst(dom.container, (el) => el.dataset.billingRefresh === 'true')?.disabled,
     ).toBe(true)
 
-    // While refresh is pending, switch plan to Team
-    const teamBtn = findFirst(dom.container, (el) => el.dataset.planSwitch === 'team')!
-    teamBtn.click()
+    // While refresh is pending, switch plan to Free
+    const freeBtn = findFirst(dom.container, (el) => el.dataset.planSwitch === 'free')!
+    freeBtn.click()
     await flushMicrotasks()
 
-    // Mutation superseded stale load and switched plan cleanly to Team
-    expect(findFirst(dom.container, (el) => el.dataset.planCard === 'team')?.className).toContain(
+    // Mutation superseded stale load and switched plan cleanly to Free
+    expect(findFirst(dom.container, (el) => el.dataset.planCard === 'free')?.className).toContain(
       'is-active',
     )
 
-    // Now resolve the stale refresh with old 'free' plan — must be ignored!
+    // Now resolve the stale refresh with old 'pro' plan — must be ignored!
     staleBillingRefresh.resolve(
-      jsonResponse(makeBillingPayload({ plan: 'free', plan_label: 'Free', monthly_price_usd: 0 })),
+      jsonResponse(makeBillingPayload({ plan: 'pro', plan_label: 'Pro', monthly_price_usd: 15 })),
     )
     staleKeysRefresh.resolve(jsonResponse({ keys: [] }))
     await flushMicrotasks()
 
-    expect(findFirst(dom.container, (el) => el.dataset.planCard === 'team')?.className).toContain(
+    expect(findFirst(dom.container, (el) => el.dataset.planCard === 'free')?.className).toContain(
       'is-active',
     )
-    expect(findFirst(dom.container, (el) => el.dataset.planCard === 'free')?.className).not.toContain(
+    expect(findFirst(dom.container, (el) => el.dataset.planCard === 'pro')?.className).not.toContain(
       'is-active',
     )
   })
@@ -940,7 +941,7 @@ describe('mountBillingPage interactive flows', () => {
       const method = init?.method ?? 'GET'
       seenSignal = init?.signal ?? undefined
       if (url === '/v1/me/billing' && method === 'GET') {
-        return jsonResponse(makeBillingPayload())
+        return jsonResponse(makeBillingPayload({ plan: 'pro', plan_label: 'Pro', monthly_price_usd: 15 }))
       }
       if (url === '/v1/me/api-keys' && method === 'GET') {
         return jsonResponse({ keys: [makeApiKey({ name: xssName })] })
@@ -962,8 +963,8 @@ describe('mountBillingPage interactive flows', () => {
     expect(dom.container.textContent).toContain(xssName)
 
     // Trigger error with > 240 emoji code points -> truncated cleanly & aria-live="assertive"
-    const proBtn = findFirst(dom.container, (el) => el.dataset.planSwitch === 'pro')!
-    proBtn.click()
+    const freeBtn = findFirst(dom.container, (el) => el.dataset.planSwitch === 'free')!
+    freeBtn.click()
     await flushMicrotasks()
 
     const globalErr = findFirst(dom.container, (el) => el.dataset.billingFeedback === 'global')
@@ -1039,7 +1040,8 @@ describe('mountBillingPage interactive flows', () => {
     const fetchMock: typeof fetch = async (input, init) => {
       const url = String(input)
       const method = init?.method ?? 'GET'
-      if (url === '/v1/me/billing' && method === 'GET') return jsonResponse(makeBillingPayload())
+      if (url === '/v1/me/billing' && method === 'GET')
+        return jsonResponse(makeBillingPayload({ plan: 'pro', plan_label: 'Pro', monthly_price_usd: 15 }))
       if (url === '/v1/me/api-keys' && method === 'GET') return jsonResponse({ keys: [] })
       if (url === '/v1/me/billing' && method === 'PATCH') {
         return jsonResponse(
@@ -1056,7 +1058,7 @@ describe('mountBillingPage interactive flows', () => {
     cleanups.push(unmount)
     await flushMicrotasks()
 
-    findFirst(dom.container, (el) => el.dataset.planSwitch === 'pro')!.click()
+    findFirst(dom.container, (el) => el.dataset.planSwitch === 'free')!.click()
     await flushMicrotasks()
 
     const globalErr = findFirst(dom.container, (el) => el.dataset.billingFeedback === 'global')
@@ -1119,7 +1121,8 @@ describe('mountBillingPage interactive flows', () => {
     const fetchMock: typeof fetch = async (input, init) => {
       const url = String(input)
       const method = init?.method ?? 'GET'
-      if (url === '/v1/me/billing' && method === 'GET') return jsonResponse(makeBillingPayload())
+      if (url === '/v1/me/billing' && method === 'GET')
+        return jsonResponse(makeBillingPayload({ plan: 'pro', plan_label: 'Pro', monthly_price_usd: 15 }))
       if (url === '/v1/me/api-keys' && method === 'GET') return jsonResponse({ keys: [] })
       if (url === '/v1/me/billing' && method === 'PATCH') {
         patchCalls += 1
@@ -1135,7 +1138,7 @@ describe('mountBillingPage interactive flows', () => {
     await flushMicrotasks()
 
     // 1. Start plan switch -> spend alert controls & submit must be disabled and blocked
-    findFirst(dom.container, (el) => el.dataset.planSwitch === 'pro')!.click()
+    findFirst(dom.container, (el) => el.dataset.planSwitch === 'free')!.click()
     expect(patchCalls).toBe(1)
     expect(findFirst(dom.container, (el) => el.id === 'vf-billing-cap-usd')?.disabled).toBe(true)
     expect(findFirst(dom.container, (el) => el.dataset.focusKey === 'billing-save-spend')?.disabled).toBe(true)
@@ -1144,22 +1147,30 @@ describe('mountBillingPage interactive flows', () => {
     expect(patchCalls).toBe(1)
 
     firstPatch.resolve(
-      jsonResponse(makeBillingPayload({ plan: 'pro', plan_label: 'Pro', monthly_price_usd: 15 })),
+      jsonResponse(makeBillingPayload({ plan: 'free', plan_label: 'Free', monthly_price_usd: 0 })),
     )
     await flushMicrotasks()
 
-    // 2. Start spend alert save -> plan switch buttons must be disabled and blocked
+    // 2. Start spend alert save -> plan CTAs must be disabled and blocked
     findFirst(dom.container, (el) => el.dataset.spendAlertForm === 'true')!.dispatch('submit')
     expect(patchCalls).toBe(2)
-    expect(findFirst(dom.container, (el) => el.dataset.planSwitch === 'team')?.disabled).toBe(true)
+    expect(
+      findFirst(dom.container, (el) => el.dataset.planSwitch === 'team')?.getAttribute(
+        'aria-disabled',
+      ),
+    ).toBe('true')
     findFirst(dom.container, (el) => el.dataset.planSwitch === 'team')!.click()
     expect(patchCalls).toBe(2)
 
     secondPatch.resolve(
-      jsonResponse(makeBillingPayload({ plan: 'pro', plan_label: 'Pro', monthly_price_usd: 15 })),
+      jsonResponse(makeBillingPayload({ plan: 'free', plan_label: 'Free', monthly_price_usd: 0 })),
     )
     await flushMicrotasks()
-    expect(findFirst(dom.container, (el) => el.dataset.planSwitch === 'team')?.disabled).toBe(false)
+    expect(
+      findFirst(dom.container, (el) => el.dataset.planSwitch === 'team')?.getAttribute(
+        'aria-disabled',
+      ),
+    ).toBeNull()
   })
   it('supports Copy cURL Command in one-time secret banner, collapsible Quick CLI/API Usage snippet, and Never used / last_used_at rendering', async () => {
     const dom = createFakeDom()
@@ -1280,7 +1291,7 @@ describe('mountBillingPage interactive flows', () => {
     ).not.toContain('vf_live_rel123_supersecret')
   })
 
-  it('starts Dodo Checkout with loading state, credentials: include, and rejects unsafe redirect URLs', async () => {
+  it('starts live-mode Dodo API Checkout with loading state, credentials: include, and rejects unsafe redirect URLs', async () => {
     const dom = createFakeDom()
     cleanups.push(dom.restore)
 
@@ -1300,7 +1311,7 @@ describe('mountBillingPage interactive flows', () => {
             monthly_price_usd: 0,
             provider: 'dodo',
             checkout_enabled: true,
-            checkout_mode: 'test',
+            checkout_mode: 'live',
             portal_enabled: false,
             subscription_status: 'none',
           }),
@@ -1332,69 +1343,138 @@ describe('mountBillingPage interactive flows', () => {
     cleanups.push(unmount)
     await flushMicrotasks()
 
-    // Subtle provider caption + subtle Test environment caption (no loud amber TEST MODE badge)
     expect(findFirst(dom.container, (el) => el.dataset.paymentProvider === 'dodo')?.textContent).toBe(
       'Billing powered by Dodo Payments',
     )
-    expect(findFirst(dom.container, (el) => el.dataset.checkoutMode === 'test')?.textContent).toBe(
-      'Test environment',
-    )
+    expect(findFirst(dom.container, (el) => el.dataset.checkoutMode === 'test')).toBeUndefined()
     expect(dom.container.textContent).not.toContain('TEST MODE')
     expect(findFirst(dom.container, (el) => el.dataset.subscriptionStatus === 'free')?.textContent).toBe(
       'Free Tier',
     )
     expect(findFirst(dom.container, (el) => el.dataset.openPortal === 'true')).toBeUndefined()
 
-    // Test mode: checkout buttons and a visible note clearly say test / no real charge.
-    const testNotice = findFirst(dom.container, (el) => el.dataset.checkoutTestNotice === 'true')
-    expect(testNotice?.textContent).toContain('Dodo test mode')
-    expect(testNotice?.textContent).toContain('No real charge is made.')
+    // Live API mode: checkout buttons use the API session path (no payment
+    // links, no manual-activation notice) and disclose + tax.
+    expect(
+      findFirst(dom.container, (el) => el.dataset.checkoutPaymentLinkNotice === 'true'),
+    ).toBeUndefined()
+    expect(findFirst(dom.container, (el) => el.dataset.planPaymentLink === 'pro')).toBeUndefined()
     const proBtn = findFirst(dom.container, (el) => el.dataset.planCheckout === 'pro')!
     const teamBtn = findFirst(dom.container, (el) => el.dataset.planCheckout === 'team')!
-    expect(proBtn.textContent).toBe('Test checkout — Pro ($15/mo, no charge)')
-    expect(teamBtn.textContent).toBe('Test checkout — Team ($30/seat/mo, 2-seat min, no charge)')
+    expect(proBtn.textContent).toBe('Upgrade to Pro ($15/mo + tax)')
+    expect(teamBtn.textContent).toBe('Upgrade to Team ($30/seat/mo + tax)')
     expect(proBtn.getAttribute('aria-label')).toBe(
-      'Start a Dodo test-mode checkout for Pro ($15/mo). No real charge is made.',
+      'Upgrade to Pro ($15/mo + tax) via Dodo Payments; tax is added at checkout',
     )
     expect(teamBtn.getAttribute('aria-label')).toBe(
-      'Start a Dodo test-mode checkout for Team ($30/seat/mo, 2-seat minimum). No real charge is made.',
+      'Upgrade to Team ($30/seat/mo + tax) via Dodo Payments; tax is added at checkout',
     )
 
-    // Click Test checkout Pro -> shows loading state while pending
+    // Click Upgrade Pro -> shows loading state while pending
     proBtn.click()
     const loadingProBtn = findFirst(dom.container, (el) => el.dataset.planCheckout === 'pro')!
-    expect(loadingProBtn.textContent).toBe('Opening Dodo test checkout…')
+    expect(loadingProBtn.textContent).toBe('Redirecting to Dodo Checkout…')
     expect(loadingProBtn.disabled).toBe(true)
 
     checkoutDeferred.resolve(
       jsonResponse({
-        session_id: 'cs_test_1',
-        checkout_url: 'https://test.checkout.dodopayments.com/session/cs_test_1',
+        session_id: 'cs_live_1',
+        checkout_url: 'https://checkout.dodopayments.com/session/cs_live_1',
         plan: 'pro',
-        mode: 'test',
+        mode: 'live',
       }),
     )
     await flushMicrotasks()
 
     expect(checkoutRequests[0]?.init?.credentials).toBe('include')
     expect(JSON.parse(String(checkoutRequests[0]?.init?.body))).toEqual({ plan: 'pro' })
-    expect(redirectedUrls).toEqual(['https://test.checkout.dodopayments.com/session/cs_test_1'])
+    expect(redirectedUrls).toEqual(['https://checkout.dodopayments.com/session/cs_live_1'])
 
     // Checkout success re-renders button back to enabled idle state (no stuck disabled button)
     const restoredProBtn = findFirst(dom.container, (el) => el.dataset.planCheckout === 'pro')!
     expect(restoredProBtn.disabled).toBe(false)
-    expect(restoredProBtn.textContent).toBe('Test checkout — Pro ($15/mo, no charge)')
+    expect(restoredProBtn.textContent).toBe('Upgrade to Pro ($15/mo + tax)')
 
     // Test unsafe redirect URL rejection directly
     findFirst(dom.container, (el) => el.dataset.planCheckout === 'team')!.click()
     await flushMicrotasks()
 
     // Must NOT redirect to javascript: URL and must surface assertive error banner
-    expect(redirectedUrls).toEqual(['https://test.checkout.dodopayments.com/session/cs_test_1'])
+    expect(redirectedUrls).toEqual(['https://checkout.dodopayments.com/session/cs_live_1'])
     const globalErr = findFirst(dom.container, (el) => el.dataset.billingFeedback === 'global')
     expect(globalErr?.hidden).toBe(false)
     expect(globalErr?.getAttribute('role')).toBe('alert')
     expect(globalErr?.textContent).toContain('HTTPS')
+  })
+
+  it('links paid CTAs to live Dodo payment links with + tax and activation note when API checkout is not live', async () => {
+    const dom = createFakeDom()
+    cleanups.push(dom.restore)
+
+    const mutatingCalls: string[] = []
+    const fetchMock: typeof fetch = async (input, init) => {
+      const url = String(input)
+      const method = init?.method ?? 'GET'
+      if (method !== 'GET') mutatingCalls.push(`${method} ${url}`)
+      if (url === '/v1/me/billing' && method === 'GET') {
+        return jsonResponse(
+          makeBillingPayload({
+            plan: 'free',
+            plan_label: 'Free',
+            monthly_price_usd: 0,
+            provider: 'dodo',
+            checkout_enabled: true,
+            checkout_mode: 'test',
+            portal_enabled: false,
+            subscription_status: 'none',
+          }),
+        )
+      }
+      if (url === '/v1/me/api-keys' && method === 'GET') return jsonResponse({ keys: [] })
+      return jsonResponse({ error: 'unexpected' }, 500)
+    }
+
+    const unmount = mountBillingPage(dom.container as unknown as HTMLElement, {
+      fetchImpl: fetchMock,
+    })
+    cleanups.push(unmount)
+    await flushMicrotasks()
+
+    // Test-mode API checkout must never be offered to customers: paid CTAs
+    // are live payment links instead, with tax and activation disclosed.
+    expect(findFirst(dom.container, (el) => el.dataset.paymentProvider === 'dodo')?.textContent).toBe(
+      'Billing powered by Dodo Payments',
+    )
+    expect(findFirst(dom.container, (el) => el.dataset.checkoutMode === 'test')).toBeUndefined()
+    const notice = findFirst(dom.container, (el) => el.dataset.checkoutPaymentLinkNotice === 'true')
+    expect(notice?.textContent).toContain('Activation is confirmed after payment.')
+    expect(notice?.textContent).toContain('hello@mergevet.com')
+    expect(notice?.textContent).toContain('one business day')
+
+    const proLink = findFirst(dom.container, (el) => el.dataset.planPaymentLink === 'pro')!
+    const teamLink = findFirst(dom.container, (el) => el.dataset.planPaymentLink === 'team')!
+    expect(proLink.tagName).toBe('A')
+    expect(teamLink.tagName).toBe('A')
+    expect(proLink.href).toBe('https://checkout.dodopayments.com/buy/pdt_0NuYq0LVBozyIhsO4r6Yk?quantity=1&redirect_url=https%3A%2F%2Fmergevet.com%2Fpricing')
+    expect(teamLink.href).toBe('https://checkout.dodopayments.com/buy/pdt_0NuYq7yIDuHTcuCbCBjyn?quantity=2&redirect_url=https%3A%2F%2Fmergevet.com%2Fpricing')
+    expect(new URL(proLink.href).searchParams.get('quantity')).toBe('1')
+    expect(new URL(teamLink.href).searchParams.get('quantity')).toBe('2')
+    expect(proLink.textContent).toBe('Upgrade to Pro ($15/mo + tax)')
+    expect(teamLink.textContent).toBe('Upgrade to Team ($30/seat/mo + tax, 2-seat min)')
+    expect(findFirst(dom.container, (el) => el.dataset.planCard === 'pro')?.textContent).toContain(
+      '/mo + tax',
+    )
+    expect(findFirst(dom.container, (el) => el.dataset.planCard === 'team')?.textContent).toContain(
+      '/seat/mo + tax',
+    )
+    expect(findFirst(dom.container, (el) => el.dataset.planCheckout === 'pro')).toBeUndefined()
+    expect(dom.container.textContent).not.toContain('test checkout')
+    expect(dom.container.textContent).not.toContain('No real charge')
+
+    proLink.click()
+    teamLink.click()
+    await flushMicrotasks()
+    expect(mutatingCalls).toEqual([])
   })
 
   it('opens Dodo Customer Portal when portal_enabled is true, routes Free downgrade to portal, and renders invoices table', async () => {
@@ -1452,9 +1532,11 @@ describe('mountBillingPage interactive flows', () => {
     cleanups.push(unmount)
     await flushMicrotasks()
 
-    // Live mode does NOT show TEST MODE badge or test checkout notice/labeling
+    // Live mode does NOT show TEST MODE badge or payment-link notice/labeling
     expect(findFirst(dom.container, (el) => el.dataset.checkoutMode === 'test')).toBeUndefined()
-    expect(findFirst(dom.container, (el) => el.dataset.checkoutTestNotice === 'true')).toBeUndefined()
+    expect(
+      findFirst(dom.container, (el) => el.dataset.checkoutPaymentLinkNotice === 'true'),
+    ).toBeUndefined()
     expect(findFirst(dom.container, (el) => el.dataset.subscriptionStatus === 'active')?.textContent).toBe(
       'Active',
     )
@@ -1619,7 +1701,7 @@ describe('mountBillingPage interactive flows', () => {
     expect(abortedPollCount).toBe(1)
   })
 
-  it('highlights and focuses the target upgrade card for ?upgrade=team and preserves legacy PATCH when checkout_enabled is false', async () => {
+  it('highlights and focuses the target upgrade card for ?upgrade=team and links to live Dodo checkout when checkout_enabled is false', async () => {
     const dom = createFakeDom()
     cleanups.push(dom.restore)
 
@@ -1669,14 +1751,18 @@ describe('mountBillingPage interactive flows', () => {
     // Auto-focused the Team CTA button on initial load
     expect(dom.getActiveElement()?.dataset.planSwitch).toBe('team')
 
-    // checkout_enabled: false keeps legacy PATCH /v1/me/billing behavior
+    // checkout_enabled: false still links paid CTAs to live Dodo checkout
+    // (Team quantity=2 for the 2-seat minimum), never a bare plan PATCH.
     const teamBtn = findFirst(dom.container, (el) => el.dataset.planSwitch === 'team')!
-    expect(teamBtn.textContent).toBe('Switch Plan')
+    expect(teamBtn.tagName).toBe('A')
+    expect(teamBtn.dataset.planPaymentLink).toBe('team')
+    expect(teamBtn.textContent).toBe('Upgrade to Team ($30/seat/mo + tax, 2-seat min)')
+    expect(teamBtn.href).toBe('https://checkout.dodopayments.com/buy/pdt_0NuYq7yIDuHTcuCbCBjyn?quantity=2&redirect_url=https%3A%2F%2Fmergevet.com%2Fpricing')
     teamBtn.click()
     await flushMicrotasks()
 
-    expect(patchBodies).toEqual([{ plan: 'team' }])
-    expect(findFirst(dom.container, (el) => el.dataset.planCard === 'team')?.className).toContain(
+    expect(patchBodies).toEqual([])
+    expect(findFirst(dom.container, (el) => el.dataset.planCard === 'team')?.className).not.toContain(
       'is-active',
     )
   })

@@ -25,21 +25,21 @@ export type AuthPlanOption = Readonly<{
   id: AuthPlan
   label: string
   price: string
-  waitlist?: boolean
+  paid?: boolean
 }>
 
 export const AUTH_PLAN_OPTIONS: readonly AuthPlanOption[] = [
   { id: 'free', label: 'Free', price: '$0' },
-  { id: 'pro', label: 'Pro', price: '$15/mo', waitlist: true },
-  { id: 'team', label: 'Team', price: '$30/seat/mo', waitlist: true },
+  { id: 'pro', label: 'Pro', price: '$15/mo + tax', paid: true },
+  { id: 'team', label: 'Team', price: '$30/seat/mo + tax', paid: true },
 ] as const
 
-export function authPlanWaitlistNotice(plan: AuthPlan): string {
+export function authPlanPaidNotice(plan: AuthPlan): string {
   if (plan === 'pro') {
-    return 'Pro is on the waitlist — $15/month with 200 reviews/month. Billing is not live yet: no charge today and no checkout starts.'
+    return 'Pro is $15/month + tax with 200 reviews/month, billed through live Dodo Payments checkout from Billing after you create your account; activation is confirmed after payment.'
   }
   if (plan === 'team') {
-    return 'Team is on the waitlist — $30/seat/month with a 2-seat minimum (500 reviews per seat, pooled). Billing is not live yet: no charge today and no checkout starts.'
+    return 'Team is $30/seat/month + tax with a 2-seat minimum (500 reviews per seat, pooled), billed through live Dodo Payments checkout from Billing after you create your account; activation is confirmed after payment.'
   }
   return ''
 }
@@ -360,7 +360,7 @@ export function mountAuthPage(
   const planGroup = el('div', undefined, 'vf-plan-selector')
   planGroup.setAttribute('role', 'radiogroup')
   planGroup.setAttribute('aria-labelledby', 'vf-auth-plan-label')
-  planGroup.setAttribute('aria-describedby', 'vf-auth-plan-waitlist')
+  planGroup.setAttribute('aria-describedby', 'vf-auth-plan-paid-note')
 
   const planButtons = new Map<AuthPlan, HTMLButtonElement>()
   for (const option of AUTH_PLAN_OPTIONS) {
@@ -372,8 +372,8 @@ export function mountAuthPage(
       el('span', option.label, 'vf-plan-option-name'),
       el('span', option.price, 'vf-plan-option-price'),
     )
-    if (option.waitlist) {
-      btn.append(el('span', 'Waitlist', 'vf-plan-option-badge'))
+    if (option.paid) {
+      btn.append(el('span', 'Live checkout', 'vf-plan-option-badge'))
     }
     btn.addEventListener(
       'click',
@@ -386,12 +386,12 @@ export function mountAuthPage(
     planButtons.set(option.id, btn)
     planGroup.append(btn)
   }
-  const planWaitlistNote = el('p', '', 'vf-auth-plan-waitlist')
-  planWaitlistNote.id = 'vf-auth-plan-waitlist'
-  planWaitlistNote.setAttribute('role', 'status')
-  planWaitlistNote.setAttribute('aria-live', 'polite')
-  planWaitlistNote.hidden = true
-  planField.append(planLabel, planGroup, planWaitlistNote)
+  const planPaidNote = el('p', '', 'vf-auth-plan-waitlist')
+  planPaidNote.id = 'vf-auth-plan-paid-note'
+  planPaidNote.setAttribute('role', 'status')
+  planPaidNote.setAttribute('aria-live', 'polite')
+  planPaidNote.hidden = true
+  planField.append(planLabel, planGroup, planPaidNote)
 
   const errorBanner = el('div', undefined, 'vf-auth-error')
   errorBanner.setAttribute('role', 'alert')
@@ -451,10 +451,10 @@ export function mountAuthPage(
     })
   }
 
-  function selectedWaitlistPlan(): boolean {
+  function selectedPaidPlan(): boolean {
     if (activeMode !== 'signup') return false
     return (
-      AUTH_PLAN_OPTIONS.find((option) => option.id === selectedPlan)?.waitlist === true
+      AUTH_PLAN_OPTIONS.find((option) => option.id === selectedPlan)?.paid === true
     )
   }
 
@@ -464,17 +464,17 @@ export function mountAuthPage(
       btn.classList.toggle('is-selected', selected)
       btn.setAttribute('aria-checked', selected ? 'true' : 'false')
     }
-    const waitlist = selectedWaitlistPlan()
-    planWaitlistNote.textContent = waitlist ? authPlanWaitlistNotice(selectedPlan) : ''
-    planWaitlistNote.hidden = !waitlist
+    const paid = selectedPaidPlan()
+    planPaidNote.textContent = paid ? authPlanPaidNotice(selectedPlan) : ''
+    planPaidNote.hidden = !paid
     syncGitHubHref()
     updateSubmitLabel()
   }
 
   function updateSubmitLabel(): void {
     const isSignup = activeMode === 'signup'
-    if (isSignup && selectedWaitlistPlan()) {
-      submitBtn.textContent = submitting ? 'Creating account…' : 'Join Waitlist & Create Account'
+    if (isSignup && selectedPaidPlan()) {
+      submitBtn.textContent = submitting ? 'Creating account…' : 'Create Account'
     } else {
       submitBtn.textContent = submitting
         ? isSignup
