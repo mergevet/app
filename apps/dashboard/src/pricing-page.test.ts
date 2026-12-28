@@ -22,8 +22,8 @@ describe('pricing-page data and commercial tier guarantees', () => {
     expect(PRICING_TIERS.map((tier) => tier.price)).toEqual(['$0', '$15', '$30'])
     expect(PRICING_TIERS.map((tier) => tier.ctaLabel)).toEqual([
       'Sign Up Free →',
-      'Join Pro Waitlist →',
-      'Join Team Waitlist →',
+      'Upgrade to Pro →',
+      'Upgrade to Team →',
     ])
     for (const tier of PRICING_TIERS) {
       expect(tier.bullets.length).toBeGreaterThanOrEqual(5)
@@ -33,7 +33,9 @@ describe('pricing-page data and commercial tier guarantees', () => {
     }
 
     const hrefs = PRICING_TIERS.map((tier) => tier.ctaHref)
-    expect(hrefs).toEqual(['/signup?plan=free', '/signup?plan=pro', '/signup?plan=team'])
+    expect(hrefs).toEqual(['/signup?plan=free', 'https://checkout.dodopayments.com/buy/pdt_0NuYq0LVBozyIhsO4r6Yk?quantity=1&redirect_url=https%3A%2F%2Fmergevet.com%2Fpricing', 'https://checkout.dodopayments.com/buy/pdt_0NuYq7yIDuHTcuCbCBjyn?quantity=2&redirect_url=https%3A%2F%2Fmergevet.com%2Fpricing'])
+    expect(new URL(hrefs[1]!).searchParams.get('quantity')).toBe('1')
+    expect(new URL(hrefs[2]!).searchParams.get('quantity')).toBe('2')
     expect(routeForPath('/signup')).toEqual({ page: 'signup' })
     expect(routeForPath('/login')).toEqual({ page: 'login' })
     expect(routeForPath('/review')).toEqual({ page: 'review' })
@@ -59,14 +61,16 @@ describe('pricing-page data and commercial tier guarantees', () => {
     const firstAnswer = PRICING_FAQS[0]?.answer ?? ''
     expect(firstAnswer).toContain('$0')
     expect(firstAnswer).toContain('$15')
-    expect(firstAnswer).toContain('waitlist')
+    expect(firstAnswer).toContain('live Dodo Payments checkout')
+    expect(firstAnswer).not.toContain('waitlist')
 
     const tiersText = JSON.stringify(PRICING_TIERS)
     expect(tiersText.toLowerCase()).not.toContain('mockup')
     expect(tiersText).toContain('Live usage meters, spend alerts & Personal API Keys')
     expect(tiersText).toContain('Live Triage, Automations, Slack Bot & Analytics included')
     expect(firstAnswer.toLowerCase()).not.toContain('mockup')
-    expect(firstAnswer).toContain('billing is not live yet')
+    expect(firstAnswer).toContain('Prices exclude tax')
+    expect(firstAnswer).toContain('activation is confirmed after payment')
 
     const pricingSource = readFileSync(new URL('./pricing-page.ts', import.meta.url), 'utf8')
     expect(pricingSource).not.toContain('no fake checkout')
@@ -82,11 +86,13 @@ describe('pricing-page data and commercial tier guarantees', () => {
       'Available now · Free GitHub/Email account, no credit card',
     )
     expect(PRICING_TIERS[1]?.availabilityNote).toBe(
-      'Join the waitlist · Billing opening soon',
+      'Live Dodo Payments checkout · + tax at checkout',
     )
     expect(PRICING_TIERS[2]?.availabilityNote).toBe(
-      'Join the waitlist · Billing opening soon',
+      'Live Dodo Payments checkout · + tax at checkout',
     )
+    expect(PRICING_TIERS[1]?.priceNote).toContain('+ tax')
+    expect(PRICING_TIERS[2]?.priceNote).toContain('+ tax')
     expect(PRICING_HERO_GUARANTEES).toEqual([
       'Verified code citations',
       'Bug Patterns Bank + Security Patterns Bank hints',
@@ -95,7 +101,7 @@ describe('pricing-page data and commercial tier guarantees', () => {
     ])
   })
 
-  it('routes authenticated users to waitlist signup and keeps /signup for anonymous visitors', () => {
+  it('routes paid CTAs to live Dodo checkout for anonymous and authenticated users', () => {
     const proTier = PRICING_TIERS.find((t) => t.id === 'pro')!
     const teamTier = PRICING_TIERS.find((t) => t.id === 'team-self-hosted')!
     const freeTier = PRICING_TIERS.find((t) => t.id === 'free')!
@@ -106,23 +112,25 @@ describe('pricing-page data and commercial tier guarantees', () => {
       external: undefined,
     })
     expect(resolvePricingTierCta(proTier, false)).toEqual({
-      label: 'Join Pro Waitlist →',
-      href: '/signup?plan=pro',
-      external: undefined,
+      label: 'Upgrade to Pro →',
+      href: 'https://checkout.dodopayments.com/buy/pdt_0NuYq0LVBozyIhsO4r6Yk?quantity=1&redirect_url=https%3A%2F%2Fmergevet.com%2Fpricing',
+      external: true,
     })
     expect(resolvePricingTierCta(teamTier, false)).toEqual({
-      label: 'Join Team Waitlist →',
-      href: '/signup?plan=team',
-      external: undefined,
+      label: 'Upgrade to Team →',
+      href: 'https://checkout.dodopayments.com/buy/pdt_0NuYq7yIDuHTcuCbCBjyn?quantity=2&redirect_url=https%3A%2F%2Fmergevet.com%2Fpricing',
+      external: true,
     })
 
     expect(resolvePricingTierCta(proTier, true)).toEqual({
-      label: 'Join Pro Waitlist →',
-      href: '/signup?plan=pro',
+      label: 'Upgrade to Pro →',
+      href: 'https://checkout.dodopayments.com/buy/pdt_0NuYq0LVBozyIhsO4r6Yk?quantity=1&redirect_url=https%3A%2F%2Fmergevet.com%2Fpricing',
+      external: true,
     })
     expect(resolvePricingTierCta(teamTier, true)).toEqual({
-      label: 'Join Team Waitlist →',
-      href: '/signup?plan=team',
+      label: 'Upgrade to Team →',
+      href: 'https://checkout.dodopayments.com/buy/pdt_0NuYq7yIDuHTcuCbCBjyn?quantity=2&redirect_url=https%3A%2F%2Fmergevet.com%2Fpricing',
+      external: true,
     })
   })
 
@@ -268,8 +276,8 @@ describe('pricing-page data and commercial tier guarantees', () => {
       const teamAvailability = root.findAll(
         (el) => el.dataset.pricingTierAvailability === 'team-self-hosted',
       )[0]!
-      expect(proAvailability.textContent).toBe('Join the waitlist · Billing opening soon')
-      expect(teamAvailability.textContent).toBe('Join the waitlist · Billing opening soon')
+      expect(proAvailability.textContent).toBe('Live Dodo Payments checkout · + tax at checkout')
+      expect(teamAvailability.textContent).toBe('Live Dodo Payments checkout · + tax at checkout')
 
       const reviewCta = root.findAll((el) => el.tagName === 'A' && el.href === '/review')[0]!
       expect(reviewCta).toBeDefined()
@@ -281,7 +289,7 @@ describe('pricing-page data and commercial tier guarantees', () => {
       reviewCta.click()
       expect(navigated).toEqual(['/review'])
 
-      // Authenticated mount routes Pro & Team CTAs directly to /settings/billing?upgrade=...
+      // Authenticated mount keeps Pro & Team CTAs on live Dodo checkout
       setCachedAuthUser(
         {
           id: 'usr_pricing_1',
@@ -300,17 +308,14 @@ describe('pricing-page data and commercial tier guarantees', () => {
       })
       const proCta = root.findAll((el) => el.dataset.pricingTierCta === 'pro')[0]!
       const teamCta = root.findAll((el) => el.dataset.pricingTierCta === 'team-self-hosted')[0]!
-      expect(proCta.textContent).toBe('Join Pro Waitlist →')
-      expect(proCta.href).toBe('/signup?plan=pro')
-      expect(teamCta.textContent).toBe('Join Team Waitlist →')
-      expect(teamCta.href).toBe('/signup?plan=team')
+      expect(proCta.textContent).toBe('Upgrade to Pro →')
+      expect(proCta.href).toBe('https://checkout.dodopayments.com/buy/pdt_0NuYq0LVBozyIhsO4r6Yk?quantity=1&redirect_url=https%3A%2F%2Fmergevet.com%2Fpricing')
+      expect(teamCta.textContent).toBe('Upgrade to Team →')
+      expect(teamCta.href).toBe('https://checkout.dodopayments.com/buy/pdt_0NuYq7yIDuHTcuCbCBjyn?quantity=2&redirect_url=https%3A%2F%2Fmergevet.com%2Fpricing')
 
       proCta.click()
       teamCta.click()
-      expect(authNav).toEqual([
-        '/signup?plan=pro',
-        '/signup?plan=team',
-      ])
+      expect(authNav).toEqual([])
       disposeAuth()
     } finally {
       ;(globalThis as unknown as { document: unknown }).document = origDocument

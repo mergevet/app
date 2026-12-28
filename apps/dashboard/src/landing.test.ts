@@ -1002,14 +1002,16 @@ describe('true zero-code SaaS product homepage', () => {
     ])
     expect(LANDING_PRICING_TIERS.map((t) => `${t.name}:${t.price}:${t.ctaLabel}`)).toEqual([
       'Free:$0:Sign Up Free →',
-      'Pro:$15:Join Pro Waitlist →',
-      'Team:$30:Join Team Waitlist →',
+      'Pro:$15:Upgrade to Pro →',
+      'Team:$30:Upgrade to Team →',
     ])
     expect(LANDING_PRICING_TIERS.map((t) => t.ctaHref)).toEqual([
       '/signup?plan=free',
-      '/signup?plan=pro',
-      '/signup?plan=team',
+      'https://checkout.dodopayments.com/buy/pdt_0NuYq0LVBozyIhsO4r6Yk?quantity=1&redirect_url=https%3A%2F%2Fmergevet.com%2Fpricing',
+      'https://checkout.dodopayments.com/buy/pdt_0NuYq7yIDuHTcuCbCBjyn?quantity=2&redirect_url=https%3A%2F%2Fmergevet.com%2Fpricing',
     ])
+    expect(LANDING_PRICING_TIERS.slice(1).every((t) => t.ctaExternal === true)).toBe(true)
+    expect(LANDING_PRICING_TIERS.slice(1).every((t) => t.unit.includes('+ tax'))).toBe(true)
     expect(routeForPath('/login')).toEqual({ page: 'login' })
     expect(routeForPath('/signup')).toEqual({ page: 'signup' })
     expect(LANDING_FAQS).toHaveLength(4)
@@ -1252,7 +1254,7 @@ describe('true zero-code SaaS product homepage', () => {
 
     const pricingCopy = JSON.stringify(LANDING_PRICING_TIERS)
     expect(pricingCopy.toLowerCase()).not.toContain('mockup')
-    expect(LANDING_PRICING_TIERS.slice(1).every(plan => plan.badge === 'Waitlist')).toBe(true)
+    expect(LANDING_PRICING_TIERS.slice(1).every(plan => plan.badge === 'Live checkout')).toBe(true)
     expect(pricingCopy).toContain('View usage & API keys →')
     expect(pricingCopy).not.toContain('Most Popular')
   })

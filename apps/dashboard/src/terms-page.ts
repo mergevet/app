@@ -7,7 +7,7 @@ import {
 
 export const TERMS_CONTACT_EMAIL = 'hello@mergevet.com'
 export const TERMS_CONTACT_MAILTO = `mailto:${TERMS_CONTACT_EMAIL}`
-export const TERMS_EFFECTIVE_DATE = 'December 21, 2026'
+export const TERMS_EFFECTIVE_DATE = 'December 28, 2026'
 
 export const TERMS_PLAN_FACTS: readonly LegalKvRow[] = [
   {
@@ -44,7 +44,7 @@ export const TERMS_PLAN_FACTS: readonly LegalKvRow[] = [
   },
   {
     key: 'Paid plan availability',
-    value: 'Pro and Team subscriptions are opening through the waitlist while billing is being rolled out; the price and quota shown at checkout apply when you subscribe.',
+    value: 'Pro and Team subscriptions are billed live through Dodo Payments. Prices exclude tax, which is calculated and added at checkout; your plan is activated after payment is confirmed. If your plan is not activated within one business day, email hello@mergevet.com.',
   },
 ] as const
 
@@ -188,7 +188,7 @@ export const TERMS_SECTIONS: readonly LegalSection[] = [
             kicker: 'SUBSCRIPTIONS & CANCELLATION',
             title: 'Billing through Dodo Payments, cancel anytime',
             summary:
-              'Paid plans are billed in advance for the period you choose through Dodo Payments. Prices exclude tax, which is calculated and added at checkout with the final total shown before payment. You can cancel at any time.',
+              'Paid plans are billed in advance for the period you choose through Dodo Payments. Prices exclude tax, which is calculated and added at checkout with the final total shown before payment. Your plan is activated after payment is confirmed; if it is not activated within one business day, email hello@mergevet.com. You can cancel at any time.',
             bullets: [
               {
                 lead: 'Payment provider: ',
