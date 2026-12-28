@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unknown-status-treated-as-deletable",
+  "bank": "production",
+  "language": "Python",
+  "class": "unknown-status-treated-as-deletable",
+  "category": "data-integrity",
+  "trigger": "cleanup command treats records with unknown liveness status as deletable",
+  "guard_missing": "exclude unknown-status records or require explicit opt-in before deletion",
+  "root_cause": "Cleanup deletes UNKNOWN-status debuggees by default, with no option to exclude agents that never report status",
+  "example": "debuggee cleanup deletes entries whose agent status could not be determined",
+  "fix_example": "Skip UNKNOWN debuggees unless explicitly selected, and warn users to update old debug agents",
+  "trap": "not a bug when unknown status is provably terminal or deletion is reversible",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GoogleCloudPlatform/snapshot-debugger",
+    "pr_number": 93,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mctavish (Apache-2.0); verbatim comment not stored. Source: https://github.com/GoogleCloudPlatform/snapshot-debugger/pull/93#discussion_r1051006034 at snapshot_dbg_cli/delete_debuggees_command.py:166.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

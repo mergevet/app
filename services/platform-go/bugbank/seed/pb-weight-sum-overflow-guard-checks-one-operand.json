@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-weight-sum-overflow-guard-checks-one-operand",
+  "bank": "production",
+  "language": "Go",
+  "class": "weight-sum-overflow-guard-checks-one-operand",
+  "category": "data-integrity",
+  "trigger": "Accumulated uint64 path weight adds a timer while guard checks only timer",
+  "guard_missing": "Check pathWeight plus timer against MaxUint64 before adding",
+  "root_cause": "Guard checks only timer, so pathWeight plus timer can wrap past MaxUint64",
+  "example": "Path weight MaxUint64 minus 2 plus timer 7 wraps to 4",
+  "fix_example": "if pathWeight > MaxUint64 minus timer then saturate, or use saturating unsigned add",
+  "trap": "When timers are small and total weight is bounded",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OffchainLabs/bold",
+    "pr_number": 634,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by eljobe (NOASSERTION); verbatim comment not stored. Source: https://github.com/OffchainLabs/bold/pull/634#discussion_r1851783445 at challenge-manager/challenge-tree/paths.go:122.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

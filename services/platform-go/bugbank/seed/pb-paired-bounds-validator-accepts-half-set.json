@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-paired-bounds-validator-accepts-half-set",
+  "bank": "production",
+  "language": "Python",
+  "class": "paired-bounds-validator-accepts-half-set",
+  "category": "api-contract",
+  "trigger": "validator treats optional paired bounds as present when only one side set",
+  "guard_missing": "require both low and high set, rejecting partially specified bounds",
+  "root_cause": "Validator treats either low or high as sufficient, accepting histogram items with only one paired bound.",
+  "example": "histogram item has low score but null high and passes validation",
+  "fix_example": "Require both low and high set, or neither, rejecting partially specified bounds.",
+  "trap": "Schema explicitly permits one bound alone without its pair.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "arthur-ai/bench",
+    "pr_number": 84,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by cheungrowan (MIT); verbatim comment not stored. Source: https://github.com/arthur-ai/bench/pull/84#discussion_r1347999866 at arthur_bench/models/models.py:298.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

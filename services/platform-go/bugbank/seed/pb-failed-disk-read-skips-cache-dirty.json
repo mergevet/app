@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-disk-read-skips-cache-dirty",
+  "bank": "production",
+  "language": "Rust",
+  "class": "failed-disk-read-skips-cache-dirty",
+  "category": "data-integrity",
+  "trigger": "In-memory source imports a file absent on disk; cache entry removed and dependency not marked dirty",
+  "guard_missing": "Mark dependency dirty before attempting the disk read, even on read failure",
+  "root_cause": "Missing on-disk import drops cache entry without marking dependency dirty, so parent edits reuse stale child bytecode.",
+  "example": "Virtual source imports a generated file only held in memory; parent edit reuses child's stale cached bytecode",
+  "fix_example": "Mark the graph dependency dirty before attempting the disk read, even when reading fails.",
+  "trap": "Missing file never had a cache entry or sources are reparsed.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "foundry-rs/foundry-core",
+    "pr_number": 371,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mattsse (Apache-2.0); verbatim comment not stored. Source: https://github.com/foundry-rs/foundry-core/pull/371#discussion_r4805187431 at crates/compilers/crates/compilers/src/cache.rs:1111.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

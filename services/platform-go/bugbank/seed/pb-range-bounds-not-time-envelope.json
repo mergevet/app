@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-range-bounds-not-time-envelope",
+  "bank": "production",
+  "language": "Python",
+  "class": "range-bounds-not-time-envelope",
+  "category": "data-integrity",
+  "trigger": "Binlog range start_ts/end_ts are read as the earliest and latest event times they include.",
+  "guard_missing": "Compute bounds as min and max over event timestamps, not the lowest and highest GNO events.",
+  "root_cause": "Range start_ts and end_ts taken from lowest and highest GNO events, not timestamp extremes",
+  "example": "(ts 1000, gno 2), (ts 1001, gno 1) folds to start_ts 1001; target 1001 then skips the ts 1000 event.",
+  "fix_example": "Track start_ts as min and end_ts as max over all events folded into each range",
+  "trap": "Transactions can arrive out of GNO order, so first-by-GNO is not chronologically first.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Aiven-Open/myhoard",
+    "pr_number": 252,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by alexole (Apache-2.0); verbatim comment not stored. Source: https://github.com/Aiven-Open/myhoard/pull/252#discussion_r4016844870 at myhoard/util.py:293.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-thread-pool-fixed-to-first-batch",
+  "bank": "production",
+  "language": "Rust",
+  "class": "thread-pool-fixed-to-first-batch",
+  "category": "concurrency",
+  "trigger": "Shared parser pool sized from first parse input count and later reused",
+  "guard_missing": "Size the pool independently of input count or avoid binding it to the current thread",
+  "root_cause": "First parse sizes pool by input count; one-file parse pins single worker to calling thread permanently.",
+  "example": "Single-file parse creates one-worker pool on caller thread; later parallel parses run serially",
+  "fix_example": "Size the pool independently of input count, or avoid binding it to the current thread.",
+  "trap": "Each parse owns its own pool or pool is never reused.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "foundry-rs/foundry-core",
+    "pr_number": 372,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by stevencartavia (Apache-2.0); verbatim comment not stored. Source: https://github.com/foundry-rs/foundry-core/pull/372#discussion_r4804990271 at crates/compilers/crates/compilers/src/compilers/solc/mod.rs:654.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

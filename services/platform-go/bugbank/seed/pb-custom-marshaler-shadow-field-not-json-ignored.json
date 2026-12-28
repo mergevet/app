@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-custom-marshaler-shadow-field-not-json-ignored",
+  "bank": "production",
+  "language": "Go",
+  "class": "custom-marshaler-shadow-field-not-json-ignored",
+  "category": "api-contract",
+  "trigger": "Marshaler-backed typed twin field keeps a real json tag, not json:\"-\"",
+  "guard_missing": "Tag marshaler-backed field json:\"-\" so typed representation is never serialized",
+  "root_cause": "Typed field sharing key with custom marshaler lacks json:\"-\", so embedding emits wrong-shaped value.",
+  "example": "Struct has typed field plus MarshalJSON with another shape; when embedded, encoding/json emits typed field as wrong type",
+  "fix_example": "Tag the marshaler-backed field json:\"-\" so only MarshalJSON output is serialized when embedded.",
+  "trap": "Not a bug when field type matches marshaler output or is never embedded",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "manicminer/hamilton",
+    "pr_number": 262,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by manicminer (Apache-2.0); verbatim comment not stored. Source: https://github.com/manicminer/hamilton/pull/262#discussion_r1371924561 at msgraph/models.go:707.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

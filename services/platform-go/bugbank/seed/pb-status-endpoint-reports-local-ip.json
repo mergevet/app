@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-status-endpoint-reports-local-ip",
+  "bank": "production",
+  "language": "Rust",
+  "class": "status-endpoint-reports-local-ip",
+  "category": "api-contract",
+  "trigger": "Status API location fallback returns hosts own local interface IP.",
+  "guard_missing": "Report configured external address, or missing, not a local address.",
+  "root_cause": "Fallback returns local interface IP instead of an address peers can reach.",
+  "example": "NAT node reported private interface IP as location, unreachable by peers.",
+  "fix_example": "Return null location when unknown; dashboard uses node's external IP.",
+  "trap": "Single-host tests hide mismatch; local IP matches external until multi-machine deployment.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "EspressoSystems/espresso",
+    "pr_number": 642,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jbearer (unknown); verbatim comment not stored. Source: https://github.com/EspressoSystems/espresso/pull/642#discussion_r989304894 at apis/status/src/api.rs:107.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

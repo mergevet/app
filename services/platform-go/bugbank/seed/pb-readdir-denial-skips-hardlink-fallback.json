@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-readdir-denial-skips-hardlink-fallback",
+  "bank": "production",
+  "language": "Rust",
+  "class": "readdir-denial-skips-hardlink-fallback",
+  "category": "error-handling",
+  "trigger": "Directory listing returns permission denied because directory lacks read but allows creation",
+  "guard_missing": "Fall back to existence check by candidate name when read_dir is denied",
+  "root_cause": "read_dir fails with PermissionDenied for execute-only directories, aborting instead of falling back to candidate-name existence checks.",
+  "example": "Export dedups against two hard-linked names in an execute-only directory; listing fails wrongly",
+  "fix_example": "When read_dir is denied but creation is allowed, fall back to checking candidate names.",
+  "trap": "Directory denies both listing and creating entries.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "foundry-rs/foundry-core",
+    "pr_number": 358,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mattsse (Apache-2.0); verbatim comment not stored. Source: https://github.com/foundry-rs/foundry-core/pull/358#discussion_r4736220762 at crates/block-explorers/src/source_tree/export.rs:350.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

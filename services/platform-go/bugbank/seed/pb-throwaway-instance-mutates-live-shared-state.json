@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-throwaway-instance-mutates-live-shared-state",
+  "bank": "production",
+  "language": "Python",
+  "class": "throwaway-instance-mutates-live-shared-state",
+  "category": "data-integrity",
+  "trigger": "new object built for an entity already live mutates its shared backing file",
+  "guard_missing": "reuse the live instance when present before constructing another",
+  "root_cause": "Helper builds throwaway stream instance for live id, mutating shared state file behind live object's back.",
+  "example": "helper rebuilds stream and reverts file while the live stream keeps old state",
+  "fix_example": "Look up and reuse the existing live stream instance by id before constructing a new one.",
+  "trap": "No live stream instance exists for that id at call time.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Aiven-Open/myhoard",
+    "pr_number": 242,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by VitaliVinahradski (Apache-2.0); verbatim comment not stored. Source: https://github.com/Aiven-Open/myhoard/pull/242#discussion_r3665838600 at myhoard/controller.py:1393.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}
