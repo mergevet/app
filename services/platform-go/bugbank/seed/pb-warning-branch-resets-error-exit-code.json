@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-warning-branch-resets-error-exit-code",
+  "bank": "production",
+  "language": "Python",
+  "class": "warning-branch-resets-error-exit-code",
+  "category": "error-handling",
+  "trigger": "CI check sets exit code zero when at least one warning exists alongside errors",
+  "guard_missing": "Keep nonzero exit code once any error counted; warnings never lower it",
+  "root_cause": "Warning branch overwrites exit code with zero even after errors were already recorded.",
+  "example": "A linter sets exit code 1 for errors, then its warning branch assigns zero, so CI passes despite broken files",
+  "fix_example": "Only set exit code on errors; warnings must never reset a previously nonzero exit status.",
+  "trap": "Not a bug when warnings are the only findings and zero is the intended outcome",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "instructlab/taxonomy",
+    "pr_number": 1374,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bjhargrave (Apache-2.0); verbatim comment not stored. Source: https://github.com/instructlab/taxonomy/pull/1374#discussion_r1904717512 at scripts/check-yaml.py:87.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

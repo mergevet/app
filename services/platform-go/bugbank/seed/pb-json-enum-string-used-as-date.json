@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-json-enum-string-used-as-date",
+  "bank": "production",
+  "language": "Python",
+  "class": "json-enum-string-used-as-date",
+  "category": "api-contract",
+  "trigger": "Deserialized JSON enum value passed where a date object is expected",
+  "guard_missing": "Parse the string with date.fromisoformat before calling isoformat",
+  "root_cause": "Loader assigns raw JSON enum string to a date variable, then calls isoformat on it.",
+  "example": "Loader assigns raw enum string to typed date variable then calls isoformat",
+  "fix_example": "Parse enum string with date.fromisoformat before assigning, then format the validated date as ISO string.",
+  "trap": "Not a bug if schema validator already converts the enum string to a date object",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "IBM-Labs/ibm-generative-ai",
+    "pr_number": 312,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jezekra1 (Apache-2.0); verbatim comment not stored. Source: https://github.com/IBM-Labs/ibm-generative-ai/pull/312#discussion_r1481175037 at scripts/types_generator/extractor.py:38.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

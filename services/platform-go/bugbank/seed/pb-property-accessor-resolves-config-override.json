@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-property-accessor-resolves-config-override",
+  "bank": "production",
+  "language": "Python",
+  "class": "property-accessor-resolves-config-override",
+  "category": "api-contract",
+  "trigger": "Reads executor name through property consulting runtime config instead of stored class",
+  "guard_missing": "Read stored executor_class attribute directly rather than resolving through property",
+  "root_cause": "Reading executor property falls back to configured executor, so job's actual executor class is misreported.",
+  "example": "Serialized job reports config-selected executor, not executor class assigned to that job",
+  "fix_example": "Read stored executor class field directly instead of property that falls back to configuration.",
+  "trap": "Not a bug when property returns same stored value without config fallback.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "astronomer/astro-sdk",
+    "pr_number": 2149,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by pankajastro (Apache-2.0); verbatim comment not stored. Source: https://github.com/astronomer/astro-sdk/pull/2149#discussion_r1595339181 at python-sdk/src/astro/sql/operators/cleanup.py:228.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sql-predicate-check-missing-post-query",
+  "bank": "production",
+  "language": "Go",
+  "class": "sql-predicate-check-missing-post-query",
+  "category": "security",
+  "trigger": "Query refactor moves required nonce predicate out of SQL into application code",
+  "guard_missing": "Re-check stored NonceRequired flag and nonce equality against supplied value post-fetch",
+  "root_cause": "Refactored query drops SQL nonce match; post-query check compares presence only, accepting mismatched nonces.",
+  "example": "Refactored query stops filtering by nonce; presence-only post-check lets mismatched nonces claim reports",
+  "fix_example": "Restore nonce filter, or verify supplied nonce equals stored required nonce after fetching.",
+  "trap": "Not a bug when row predicate remains in SQL join or WHERE clause",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "google/exposure-notifications-verification-server",
+    "pr_number": 2354,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mikehelmick (Apache-2.0); verbatim comment not stored. Source: https://github.com/google/exposure-notifications-verification-server/pull/2354#discussion_r919188891 at pkg/database/token.go:274.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

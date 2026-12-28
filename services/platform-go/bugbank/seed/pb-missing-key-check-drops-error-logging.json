@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-key-check-drops-error-logging",
+  "bank": "production",
+  "language": "Python",
+  "class": "missing-key-check-drops-error-logging",
+  "category": "error-handling",
+  "trigger": "Central key validation replaced by inline condition without logging",
+  "guard_missing": "Invalid configuration now silently skips the consumer without reporting which key",
+  "root_cause": "Replacing the central key check with an inline condition silently drops the error log naming the missing key.",
+  "example": "Refactored config validation returns false quietly, hiding the misconfigured section",
+  "fix_example": "Log an error naming the missing key and config section before returning false.",
+  "trap": "Callers that already log validation failures need no duplicate reporting",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "martomi/chiadog",
+    "pr_number": 363,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by martomi (MIT); verbatim comment not stored. Source: https://github.com/martomi/chiadog/pull/363#discussion_r1096796829 at src/chia_log/log_consumer.py:219.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

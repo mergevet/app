@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-serialized-browser-context-lacks-node-imports",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "serialized-browser-context-lacks-node-imports",
+  "category": "api-contract",
+  "trigger": "Injected init script calls helper imported from Node-only module",
+  "guard_missing": "Inline browser context code must use only page globals",
+  "root_cause": "addInitScript serializes the callback into the browser page, where module-scoped helper imports are undefined.",
+  "example": "Playwright addInitScript references imported storage helper, throwing reference error on every page load",
+  "fix_example": "Inline the literal localStorage call inside addInitScript, or pass the key and value as arguments.",
+  "trap": "Not a bug when the injected script is bundled with its imports before execution.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sugyan/claude-code-webui",
+    "pr_number": 226,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sugyan/claude-code-webui/pull/226#discussion_r2253878201 at frontend/scripts/capture-screenshots.ts:91.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

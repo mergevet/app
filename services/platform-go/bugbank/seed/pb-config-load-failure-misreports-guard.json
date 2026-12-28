@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-config-load-failure-misreports-guard",
+  "bank": "production",
+  "language": "Go",
+  "class": "config-load-failure-misreports-guard",
+  "category": "error-handling",
+  "trigger": "Config file load fails and the check silently uses defaults instead",
+  "guard_missing": "Return warn or fail reporting load error, marking guard status unknown",
+  "root_cause": "Config load errors are swallowed and defaults used, so the passphrase guard status is misreported.",
+  "example": "Doctor check reports passphrase guard as disabled after unreadable config, because it reads default values",
+  "fix_example": "On config load failure, return warn or fail with the error, marking guard status unknown.",
+  "trap": "When default config matches loaded config, or load errors already surface elsewhere.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "danieljustus/symaira-vault",
+    "pr_number": 234,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/danieljustus/symaira-vault/pull/234#discussion_r3305539364 at internal/health/doctor_session.go:240.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

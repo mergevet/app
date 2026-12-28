@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-remount-effect-undefined-instance",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "remount-effect-undefined-instance",
+  "category": "ui-state",
+  "trigger": "Switching layout container remounts child assets before graph instance is ready",
+  "guard_missing": "Keep layout empty until graph is ready, or guard effect cleanup against undefined",
+  "root_cause": "Switching layout container remounts assets; effect cleanup runs while the graph instance is still undefined.",
+  "example": "Changing the canvas layout mounts an asset whose effect cleanup dereferences an uninitialized graph object",
+  "fix_example": "Keep layout empty until graph is ready, or guard effect cleanup against undefined graph.",
+  "trap": "Not a bug when graph context is always initialized before effects run",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "antvis/G6VP",
+    "pr_number": 242,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by pomelo-nwu (Apache-2.0); verbatim comment not stored. Source: https://github.com/antvis/G6VP/pull/242#discussion_r1192898071 at packages/gi-sdk/src/hooks/useComponents.tsx:27.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

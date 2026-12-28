@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-close-races-with-in-flight-fd-io",
+  "bank": "production",
+  "language": "Python",
+  "class": "close-races-with-in-flight-fd-io",
+  "category": "concurrency",
+  "trigger": "close runs between open check and pread, releasing fd that another file may reuse",
+  "guard_missing": "track active I/O under lock and refuse close while active count is nonzero",
+  "root_cause": "Close can release the descriptor between the open check and pread/pwrite, letting another file reuse it mid-I/O.",
+  "example": "thread closes database after require_open check; another opens socket on reused fd and page write corrupts it",
+  "fix_example": "Track active I/O under the lock and make close raise while any operation is still in flight.",
+  "trap": "Not a bug when close acquires the same lock held across the entire I/O operation.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "danieldeer/seriousdb",
+    "pr_number": 336,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mohammedFawzy0111 (MIT); verbatim comment not stored. Source: https://github.com/danieldeer/seriousdb/pull/336#discussion_r4204846931 at src/seriousdb/disk_manager.py:171.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

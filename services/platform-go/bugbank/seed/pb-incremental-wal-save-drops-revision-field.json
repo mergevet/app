@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-incremental-wal-save-drops-revision-field",
+  "bank": "production",
+  "language": "Rust",
+  "class": "incremental-wal-save-drops-revision-field",
+  "category": "data-integrity",
+  "trigger": "Incremental persistence serializes only key and value, omitting changed_at revision",
+  "guard_missing": "Serialize full record including revision, consistent with full snapshot path",
+  "root_cause": "Incremental persistence serializes only key and value, dropping changed_at revision saved by the full snapshot path.",
+  "example": "WAL append writes key-value bytes without change timestamp",
+  "fix_example": "Serialize the full record including changed_at revision in the incremental path, matching full snapshots.",
+  "trap": "Not a bug when replay does not need original change revisions for these entries",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bearcove/picante",
+    "pr_number": 37,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/bearcove/picante/pull/37#discussion_r2644122769 at crates/picante/src/ingredient/input.rs:312.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

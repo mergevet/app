@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-duplicate-constant-value-collapses-flags",
+  "bank": "production",
+  "language": "Python",
+  "class": "duplicate-constant-value-collapses-flags",
+  "category": "api-contract",
+  "trigger": "Two distinct flag constants given the same numeric value",
+  "guard_missing": "Each encoded flag discriminant needs a unique value",
+  "root_cause": "Two distinct leaf-record flag constants share value zero, so the decoder cannot distinguish inline from overflow records.",
+  "example": "Inline and overflow flags both zero so decoder cannot distinguish record storage",
+  "fix_example": "Give each flag discriminant a unique value, e.g. inline zero and overflow one, and add a uniqueness test.",
+  "trap": "Not a bug when both constants intentionally alias one encoding mode.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "danieldeer/seriousdb",
+    "pr_number": 310,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by VihaanReddyM (MIT); verbatim comment not stored. Source: https://github.com/danieldeer/seriousdb/pull/310#discussion_r4145869783 at src/seriousdb/storage_format.py:37.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}
