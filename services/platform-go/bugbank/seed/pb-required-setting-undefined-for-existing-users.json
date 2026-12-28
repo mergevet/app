@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-required-setting-undefined-for-existing-users",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "required-setting-undefined-for-existing-users",
+  "category": "api-contract",
+  "trigger": "Newly added required settings field is absent from previously saved user settings",
+  "guard_missing": "Make new settings field optional and handle undefined values from older settings",
+  "root_cause": "New required locale setting is absent from stored settings of existing users, yielding undefined at runtime.",
+  "example": "Existing Obsidian users have undefined locale because stored settings lack the new field",
+  "fix_example": "Make the new settings field optional and handle undefined with a sensible default for older users.",
+  "trap": "Not a bug when settings migration always populates the new field for existing users",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "community-archive/obsidian-full-calendar",
+    "pr_number": 491,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by davish (MIT); verbatim comment not stored. Source: https://github.com/community-archive/obsidian-full-calendar/pull/491#discussion_r1317289136 at src/ui/settings.ts:31.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

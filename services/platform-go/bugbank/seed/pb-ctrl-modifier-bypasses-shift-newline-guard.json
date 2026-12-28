@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ctrl-modifier-bypasses-shift-newline-guard",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "ctrl-modifier-bypasses-shift-newline-guard",
+  "category": "ui-state",
+  "trigger": "Enter handler submits when shift is held with meta or ctrl pressed",
+  "guard_missing": "Check only absence of shift key for submit shortcut",
+  "root_cause": "Boolean condition lets metaKey or ctrlKey override shiftKey, so Shift+Ctrl+Enter submits instead of newlining.",
+  "example": "Shift plus Ctrl Enter sends message instead of inserting newline as documented",
+  "fix_example": "Submit only when e.key === 'Enter' && !e.shiftKey; always insert a newline whenever Shift is held.",
+  "trap": "Not a bug when Shift-plus-modifier submission is an intentional documented shortcut.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "delinoio/dexdex",
+    "pr_number": 187,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/delinoio/dexdex/pull/187#discussion_r2767980531 at apps/tauri-app/src/components/chat/ChatInput.tsx:41.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

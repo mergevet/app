@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-isolation-group-omits-bridge-endpoint-siblings",
+  "bank": "production",
+  "language": "Rust",
+  "class": "isolation-group-omits-bridge-endpoint-siblings",
+  "category": "security",
+  "trigger": "Group walk follows only type-1 bridge siblings, skipping endpoint siblings on same slot",
+  "guard_missing": "Add non-bridge siblings of each non-isolating upstream bridge to isolation group",
+  "root_cause": "Group walk follows only type-1 bridge siblings, omitting non-bridge endpoints on upstream bridge slot.",
+  "example": "Bridge 00:05.0 with disk 00:05.1, NIC 02:00.0 yields group [02:00.0]; disk exposed to peer DMA",
+  "fix_example": "When traversing non-isolating upstream bridge, also add its non-bridge sibling endpoints to group.",
+  "trap": "Not a bug when ACS blocks path or bridge-slot siblings already grouped",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "losfair/l4h",
+    "pr_number": 142,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by losfair (GPL-2.0); verbatim comment not stored. Source: https://github.com/losfair/l4h/pull/142#discussion_r4559566360 at host/l4h-root/src/acs.rs:247.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

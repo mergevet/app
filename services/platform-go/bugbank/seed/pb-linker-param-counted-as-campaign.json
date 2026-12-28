@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-linker-param-counted-as-campaign",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "linker-param-counted-as-campaign",
+  "category": "data-integrity",
+  "trigger": "Attribution predicate accepts cross-domain linker parameter as a campaign trigger",
+  "guard_missing": "Match only real campaign parameters before recording attribution",
+  "root_cause": "Attribution predicate treats _gl linker parameter as campaign, recording attribution with null fields.",
+  "example": "In-app navigation carrying only linker parameter records install attribution with empty campaign fields",
+  "fix_example": "Require at least one non-linker campaign parameter before recording attribution; keep _gl only in raw referrer.",
+  "trap": "Not a bug when linker parameter appears only on genuinely external entries.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "decentraland/bevy-explorer",
+    "pr_number": 1547,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by regenesis-claw (Apache-2.0); verbatim comment not stored. Source: https://github.com/decentraland/bevy-explorer/pull/1547#discussion_r4349227577 at react-web/src/lib/analytics.ts:167.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

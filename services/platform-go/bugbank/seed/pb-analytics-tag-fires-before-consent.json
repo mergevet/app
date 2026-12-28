@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-analytics-tag-fires-before-consent",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "analytics-tag-fires-before-consent",
+  "category": "data-integrity",
+  "trigger": "Conversion tag posts on first scene without checking accepted terms",
+  "guard_missing": "Gate the tag on accepted terms or set consent mode denied first",
+  "root_cause": "The conversion tag loads and posts on the first scene without checking accepted terms, bypassing the consent gate.",
+  "example": "Guest navigation loads the page and GA4 reports a conversion before consent",
+  "fix_example": "Check terms-accepted before loading the tag, or default gtag consent to denied until consent is granted.",
+  "trap": "Not a bug when terms are guaranteed accepted before the page can load.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "decentraland/bevy-explorer",
+    "pr_number": 1531,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by decentraland-bot (Apache-2.0); verbatim comment not stored. Source: https://github.com/decentraland/bevy-explorer/pull/1531#discussion_r4332104127 at react-web/src/shell/googleTag.ts:39.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

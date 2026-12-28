@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-early-continue-skips-audio-volume-command",
+  "bank": "production",
+  "language": "Rust",
+  "class": "early-continue-skips-audio-volume-command",
+  "category": "ui-state",
+  "trigger": "Audio streams hit an early continue before the volume command is sent",
+  "guard_missing": "Apply the volume command to audio sinks without skipping the loop body",
+  "root_cause": "The loop requires a video sink and continues early for audio streams, so they never receive volume or mute commands.",
+  "example": "Audio stream ignores scene volume and mute because only video sinks receive commands",
+  "fix_example": "Apply volume and mute commands to both audio and video sinks, moving sent_volume tracking onto AVSinks.",
+  "trap": "Not a bug when a separate system applies audio volume and mute.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "decentraland/bevy-explorer",
+    "pr_number": 1502,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by robtfm (Apache-2.0); verbatim comment not stored. Source: https://github.com/decentraland/bevy-explorer/pull/1502#discussion_r4285312367 at crates/av/src/video_player.rs:274.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

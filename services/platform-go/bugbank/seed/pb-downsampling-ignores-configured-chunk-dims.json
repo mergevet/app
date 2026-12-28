@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-downsampling-ignores-configured-chunk-dims",
+  "bank": "production",
+  "language": "Python",
+  "class": "downsampling-ignores-configured-chunk-dims",
+  "category": "api-contract",
+  "trigger": "Writer accepts preferred chunk dims but the downsampling path still sizes chunks from computed plane count",
+  "guard_missing": "Plumb configured chunk dims into the downsampling chunk size calculation",
+  "root_cause": "Downsampled levels compute chunking from plane count, ignoring preferred chunk dims the caller supplied.",
+  "example": "Caller passes preferred 2D chunk dims; downsampled levels silently get plane-based chunks instead",
+  "fix_example": "Use the configured preferred chunk dims when computing chunk sizes for every downsampled level.",
+  "trap": "Not a bug when downsampling always recomputes chunks by design",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AllenCellModeling/aicsimageio",
+    "pr_number": 519,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by toloudis (NOASSERTION); verbatim comment not stored. Source: https://github.com/AllenCellModeling/aicsimageio/pull/519#discussion_r1263030319 at aicsimageio/writers/ome_zarr_writer.py:292.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-remediation-hint-disables-protective-guard",
+  "bank": "production",
+  "language": "Go",
+  "class": "remediation-hint-disables-protective-guard",
+  "category": "security",
+  "trigger": "warning hint tells user to remove a security flag blocking risky input",
+  "guard_missing": "hint does not check whether removal re-enables the guarded exposure",
+  "root_cause": "Remediation hint tells users to remove disable_env_passphrase, re-enabling ingestion of the leaked environment passphrase.",
+  "example": "doctor warning suggests deleting the kill switch instead of unsetting the leaky variable",
+  "fix_example": "Advise unsetting the environment variable, and only disabling the guard when env-var unlock is truly intended.",
+  "trap": "Not a bug when the flag only relaxes a preference, not security.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "danieljustus/symaira-vault",
+    "pr_number": 234,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/danieljustus/symaira-vault/pull/234#discussion_r3305539454 at internal/health/doctor_session.go:255.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

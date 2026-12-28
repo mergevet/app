@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-path-params-forwarded-as-query-params",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "path-params-forwarded-as-query-params",
+  "category": "api-contract",
+  "trigger": "framework merges dynamic route segments into the query object passed to handlers",
+  "guard_missing": "path parameters are not filtered out before binding contract query arguments",
+  "root_cause": "Path parameter keys remain inside req.query, so handlers receive path parameters duplicated within the query object.",
+  "example": "folder named [id] injects an id key into query the contract never declared",
+  "fix_example": "Build path params from URL chunks and filter those keys out of req.query before passing query.",
+  "trap": "Not a bug when handlers never read path parameters from the query object.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ts-rest/ts-rest",
+    "pr_number": 503,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Gabrola (MIT); verbatim comment not stored. Source: https://github.com/ts-rest/ts-rest/pull/503#discussion_r1531517762 at libs/ts-rest/next/src/lib/ts-rest-next.ts:252.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

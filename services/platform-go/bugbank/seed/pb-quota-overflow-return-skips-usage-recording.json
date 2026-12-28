@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-quota-overflow-return-skips-usage-recording",
+  "bank": "production",
+  "language": "Go",
+  "class": "quota-overflow-return-skips-usage-recording",
+  "category": "data-integrity",
+  "trigger": "Metering loop returns early when product exceeds free quota, skipping remaining usage recording",
+  "guard_missing": "Record consumed usage for current and later products before returning quota error",
+  "root_cause": "Early return on quota overflow skips recording consumed usage and remaining products in loop.",
+  "example": "Usage handler errors on first product over free tier, so consumed usage and later products are unrecorded",
+  "fix_example": "Record consumed usage for overflowing and remaining products, then return quota error after loop.",
+  "trap": "Not a bug when no usage was consumed before quota rejection is returned",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "textileio/textile",
+    "pr_number": 564,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sanderpick (MIT); verbatim comment not stored. Source: https://github.com/textileio/textile/pull/564#discussion_r692507620 at api/billingd/service/service.go:1019.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

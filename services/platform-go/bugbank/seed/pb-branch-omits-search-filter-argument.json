@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-branch-omits-search-filter-argument",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "branch-omits-search-filter-argument",
+  "category": "ui-state",
+  "trigger": "Refactor drops search argument in one owned-listing branch",
+  "guard_missing": "Pass trimmed query to every branch that fetches a list",
+  "root_cause": "My branch drops trimmed search argument, so searching in My places returns unfiltered own list.",
+  "example": "Searching inside My places returns full unfiltered own list",
+  "fix_example": "Pass trimmed search query into owned destinations fetch, like previous shared helper.",
+  "trap": "Not a bug when owned branch intentionally ignores the search box.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "decentraland/bevy-explorer",
+    "pr_number": 1478,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by regenesis-claw (Apache-2.0); verbatim comment not stored. Source: https://github.com/decentraland/bevy-explorer/pull/1478#discussion_r4252488126 at react-web/src/features/places/usePlaces.ts:90.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

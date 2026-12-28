@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-debug-log-records-email-pii",
+  "bank": "production",
+  "language": "Python",
+  "class": "debug-log-records-email-pii",
+  "category": "security",
+  "trigger": "A debug log statement includes sender and recipient email addresses or subject",
+  "guard_missing": "Sensitive fields are dropped or redacted before logging even at debug level",
+  "root_cause": "Debug log records sender and recipient email addresses, leaking personal data into logs at debug level.",
+  "example": "An email API logs from, to, cc, bcc and subject fields at debug level when a send starts",
+  "fix_example": "Log only non-personal metadata such as request id, flags, and presence of raw message.",
+  "trap": "Not a bug when logged fields contain only hashed or non-personal metadata",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "frappe/mail",
+    "pr_number": 519,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/frappe/mail/pull/519#discussion_r3418499511 at mail/api/outbound.py:148. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/frappe/mail/pull/519#discussion_r3418499493 at mail/api/outbound.py:86.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

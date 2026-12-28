@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-source-cutout-shifts-diagnostic-offsets",
+  "bank": "production",
+  "language": "Rust",
+  "class": "source-cutout-shifts-diagnostic-offsets",
+  "category": "api-contract",
+  "trigger": "Preprocessor removes matched source text instead of replacing it with spaces",
+  "guard_missing": "Blank removed text with equal-length spaces so error positions stay aligned",
+  "root_cause": "Preprocessor deletes matched macro text instead of overwriting it with same-length spaces, shifting later diagnostic offsets.",
+  "example": "Macro expansion deletes a keyword so every later error column shifts left",
+  "fix_example": "Replace removed macro text with space characters of equal length so source offsets stay unchanged.",
+  "trap": "Not a bug when the replacement preserves exact character length",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pontem-network/dove",
+    "pr_number": 150,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by RIg410 (MIT); verbatim comment not stored. Source: https://github.com/pontem-network/dove/pull/150#discussion_r735345603 at lang/src/compiler/preprocessor.rs:81.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

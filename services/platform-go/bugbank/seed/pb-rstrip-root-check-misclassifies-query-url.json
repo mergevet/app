@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-rstrip-root-check-misclassifies-query-url",
+  "bank": "production",
+  "language": "Python",
+  "class": "rstrip-root-check-misclassifies-query-url",
+  "category": "api-contract",
+  "trigger": "Path-less endpoint URL carrying a query or fragment reaches signal resolution",
+  "guard_missing": "Path emptiness check runs after naive trailing-slash strip, ignoring query",
+  "root_cause": "Trailing-slash strip leaves a root URL with query unchanged, so its non-empty path skips appending the signal path.",
+  "example": "OTLP base http://collector:4318/?tenant=foo keeps signals posting to collector root",
+  "fix_example": "Parse the endpoint once, treat an empty or slash-only path as root, then rebuild the URL.",
+  "trap": "Not a bug when the endpoint carries a genuine non-root ingest path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pavelzbornik/whisperX-FastAPI",
+    "pr_number": 576,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/pavelzbornik/whisperX-FastAPI/pull/576#discussion_r3837816460 at app/observability/tracing.py:49.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python",
+      "protocol-spec"
+    ]
+  }
+}

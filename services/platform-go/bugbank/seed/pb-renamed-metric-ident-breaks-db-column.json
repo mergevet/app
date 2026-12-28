@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-renamed-metric-ident-breaks-db-column",
+  "bank": "production",
+  "language": "Python",
+  "class": "renamed-metric-ident-breaks-db-column",
+  "category": "data-integrity",
+  "trigger": "Renaming an in-code identifier that doubles as persisted database column key",
+  "guard_missing": "Migration or alias mapping old identifier to new column for existing data",
+  "root_cause": "Renaming persisted metric identifier changes stored dataframe column key, breaking queries over existing analyses.",
+  "example": "Renaming distance-to-border identifier changes stored dataframe column name; persisted analyses no longer match",
+  "fix_example": "Keep identifier unchanged, or add migration and alias mapping old column key to new.",
+  "trap": "Not a bug when identifier is display-only and never persisted or queried by name",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "encord-team/encord-active",
+    "pr_number": 612,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by james-encord (Apache-2.0); verbatim comment not stored. Source: https://github.com/encord-team/encord-active/pull/612#discussion_r1314937462 at src/encord_active/analysis/metrics/annotation/distance_to_border.py:24.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

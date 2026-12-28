@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unfiltered-console-passthrough-bypasses-permission",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unfiltered-console-passthrough-bypasses-permission",
+  "category": "security",
+  "trigger": "Editor host forwards raw engine console commands without any filter",
+  "guard_missing": "Allow-list editor commands or reuse the chat deny-list",
+  "root_cause": "The editor host forwards arbitrary engine console commands with no filter, letting callers spawn privileged scenes or switch identity.",
+  "example": "Console call spawns a privileged scene URL without hash check or permission",
+  "fix_example": "Allow-list only the documented editor console commands, or reuse the chat deny-list, inside the console passthrough.",
+  "trap": "Not a bug when the console is reachable only by trusted local code.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "decentraland/bevy-explorer",
+    "pr_number": 1425,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by regenesis-claw (Apache-2.0); verbatim comment not stored. Source: https://github.com/decentraland/bevy-explorer/pull/1425#discussion_r4175317669 at react-web/src/features/editorHost/host/host.ts:225.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}
