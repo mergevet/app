@@ -1089,8 +1089,9 @@ def _build_messages(
     if state_machine_rubric.active:
         parts.append(state_machine_rubric.prompt_text)
     windowed_contents = [item for item in contents if _has_window_markers(item["content"])]
-    if windowed_contents:
-        parts.append(
+    has_line_clips = any("/* [TRUNCATED: line clipped at " in item["content"] for item in contents)
+    if windowed_contents or has_line_clips:
+        note = (
             "--- hunk-window review context note ---\n"
             "Some files below are shown only in bounded windows around the changed diff hunks. "
             "Each unnumbered line of the form /* [TRUNCATED: lines A-B omitted from review context] */ "
@@ -1104,6 +1105,12 @@ def _build_messages(
             "lines (or the diff context / read-only context files), citing the true original file line "
             "number and quoting code from a visible numbered line."
         )
+        if has_line_clips:
+            note += (
+                " Lines ending with an inline /* [TRUNCATED: line clipped at ...] */ marker are "
+                "shortened at that point; text after the marker on that same file line is omitted."
+            )
+        parts.append(note)
     windowed_paths = {item["path"] for item in windowed_contents}
     for item in contents:
         if item["path"] in windowed_paths:

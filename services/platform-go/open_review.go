@@ -1354,6 +1354,9 @@ func inputFromDiffWithContext(diff, mode string, fullFiles, contextFiles []Revie
 	if len(files) == 0 {
 		return openReviewInput{}, invalidOpenRequest("diff must contain at least one unified diff file header")
 	}
+	// Bound every reviewed file to hunk windows with a per-item cap (60k runes)
+	// and a job-wide total budget (120k runes). Long lines are clipped to
+	// 2,000 runes with an explicit clip marker on all windowed files.
 	reconstructed := diffContentsDetailed(files)
 	contents, warnings, truncated := reconstructed.contents, reconstructed.warnings, reconstructed.truncated
 	tracker := reconstructed.tracker
@@ -1370,25 +1373,18 @@ func inputFromDiffWithContext(diff, mode string, fullFiles, contextFiles []Revie
 	// large files do not send thousands of synthetic blank lines. Small
 	// files and small diffs are left byte-for-byte unchanged, and data or
 	// generated files never upgrade to their whole content.
-	windowed := make([]ReviewContentItem, len(contents))
-	originals := make(map[int]string, len(contents))
-	totalRunes := 0
+	sources := make(map[int]string, len(contents))
 	for i, item := range contents {
+		if len(hunksByPath[item.Path]) == 0 {
+			continue
+		}
 		source := item.Content
 		if full, ok := fullByPath[item.Path]; ok && strings.TrimSpace(full) != "" {
 			source = full
 		}
-		originals[i] = source
-		candidate := windowContentForHunks(source, hunksByPath[item.Path], isDataOrGeneratedFile(item.Path, source))
-		n := utf8.RuneCountInString(candidate)
-		if totalRunes+n > maxChunkedReviewTotalContentChars {
-			candidate = item.Content
-			n = utf8.RuneCountInString(candidate)
-		}
-		windowed[i] = ReviewContentItem{Path: item.Path, Content: candidate}
-		totalRunes += n
+		sources[i] = source
 	}
-	windowed = boundWindowedContentsSinglePass(windowed, originals)
+	windowed := windowReviewContents(contents, sources, hunksByPath)
 	if contentsWithinChunkedCaps(maskedReviewContents(windowed)) {
 		contents = windowed
 		if len(fullByPath) > 0 {
@@ -1490,7 +1486,13 @@ func (c *githubOpenClient) inputFromPullRequestAtStableHead(ctx context.Context,
 		truncated bool
 	}
 	fallbackByPath := make(map[string]diffFallback, len(fallbackContents))
-	windowedOriginals := make(map[int]string)
+	rawHeadSources := make(map[int]string)
+	hunksByPath := make(map[string][]openDiffHunk, len(diffFiles))
+	for _, file := range diffFiles {
+		if !file.deleted && !file.binary {
+			hunksByPath[file.newPath] = append(hunksByPath[file.newPath], file.hunks...)
+		}
+	}
 	for _, item := range fallbackContents {
 		fallbackByPath[item.Path] = diffFallback{content: item.Content, truncated: fallback.truncatedPaths[item.Path]}
 	}
@@ -1616,8 +1618,8 @@ func (c *githubOpenClient) inputFromPullRequestAtStableHead(ctx context.Context,
 			tracker.dropFile(path, truncationReasonCharacterLimit)
 			continue
 		}
-		if rawHeadContent != "" && content != rawHeadContent {
-			windowedOriginals[len(contents)] = rawHeadContent
+		if rawHeadContent != "" && len(file.hunks) > 0 {
+			rawHeadSources[len(contents)] = rawHeadContent
 		}
 		contents = append(contents, ReviewContentItem{Path: path, Content: content})
 		paths = append(paths, path)
@@ -1628,12 +1630,16 @@ func (c *githubOpenClient) inputFromPullRequestAtStableHead(ctx context.Context,
 	}
 	if len(contents) == 0 && len(fallbackContents) > 0 {
 		contents = fallbackContents
+		rawHeadSources = map[int]string{}
 		warnings = append(warnings, fallback.warnings...)
 		truncated = truncated || fallback.truncated
 		// The admitted input is the diff-excerpt fallback, so its
 		// accounting is the fallback accounting.
 		tracker = fallback.tracker
 	}
+	// Enforce the 120k job-wide reviewed-contents budget and 60k per-windowed-item
+	// cap by shrinking contexts (never by reverting to whole raw head files).
+	contents = windowReviewContents(contents, rawHeadSources, hunksByPath)
 	// Both chunked bounds must hold on the masked contents the worker
 	// dispatches; trim from the tail when overlap pushed the masked plan
 	// past the chunk count or the masked total over the chunked cap, and
@@ -1641,7 +1647,6 @@ func (c *githubOpenClient) inputFromPullRequestAtStableHead(ctx context.Context,
 	// returned unchanged in kind, so secrets are never stored; masking is
 	// idempotent, so the worker's own masking of the trimmed contents
 	// changes nothing.
-	contents = boundWindowedContentsSinglePass(contents, windowedOriginals)
 	preTrim := contents
 	tracker.notePreTrimContents(preTrim)
 	var planTrimmed bool
