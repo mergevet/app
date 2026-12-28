@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-init-handler-wipes-persisted-accounts",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "init-handler-wipes-persisted-accounts",
+  "category": "data-integrity",
+  "trigger": "Initialized callback fires again on per-action reinit and clears persisted accounts",
+  "guard_missing": "Clear accounts only on first startup or preserve connected account",
+  "root_cause": "Initialized handler unconditionally clears stored accounts on every reinitialization, erasing the connected account.",
+  "example": "Wallet dialog reopens after connect, onInitialized wipes accounts, sendCalls fails",
+  "fix_example": "Clear accounts only on first startup, or preserve existing connected account across reinitialization.",
+  "trap": "Initialized event fires only once, before any connected account exists.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ithacaxyz/porto",
+    "pr_number": 1040,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by godsflaw (Apache-2.0); verbatim comment not stored. Source: https://github.com/ithacaxyz/porto/pull/1040#discussion_r2607894203 at apps/dialog/src/main.tsx:40.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

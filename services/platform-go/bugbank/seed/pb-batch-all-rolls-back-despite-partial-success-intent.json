@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-batch-all-rolls-back-despite-partial-success-intent",
+  "bank": "production",
+  "language": "Python",
+  "class": "batch-all-rolls-back-despite-partial-success-intent",
+  "category": "error-handling",
+  "trigger": "Batch wrapper uses atomic batch_all while callers expect failed calls to skip",
+  "guard_missing": "Use force_batch or per-call submission when partial success is intended",
+  "root_cause": "Uses atomic batch_all while callers expect failed calls to skip, so one error reverts all.",
+  "example": "CLI wraps several stake calls in batch_all so one failure reverts all transfers",
+  "fix_example": "Use force_batch or submit each call individually when partial success is intended.",
+  "trap": "All-or-nothing atomicity is genuinely intended.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "RaoFoundation/btcli",
+    "pr_number": 787,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by basfroman (unknown); verbatim comment not stored. Source: https://github.com/RaoFoundation/btcli/pull/787#discussion_r2756448239 at bittensor_cli/src/commands/stake/add.py:570.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

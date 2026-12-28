@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-prerelease-build-metadata-dropped-in-lookup",
+  "bank": "production",
+  "language": "Rust",
+  "class": "prerelease-build-metadata-dropped-in-lookup",
+  "category": "api-contract",
+  "trigger": "Version lookup drops prerelease build metadata used in the install path",
+  "guard_missing": "Match both the full prerelease installation path and the normalized version form",
+  "root_cause": "Lookup drops build metadata when normalizing prerelease, missing installed compiler stored under full version path",
+  "example": "Compiler 0.9.0-pre.1+commit.abc installed under full name; lookup checks shortened path",
+  "fix_example": "Check both the full prerelease installation path with build metadata and the normalized svm path",
+  "trap": "Release versions lack build metadata, or only the normalized path exists",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "foundry-rs/foundry-core",
+    "pr_number": 368,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mattsse (Apache-2.0); verbatim comment not stored. Source: https://github.com/foundry-rs/foundry-core/pull/368#discussion_r4773664093 at crates/compilers/crates/compilers/src/compilers/solc/compiler.rs:262.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

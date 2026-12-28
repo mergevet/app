@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-gas-limit-check-panics-before-recording",
+  "bank": "production",
+  "language": "Go",
+  "class": "gas-limit-check-panics-before-recording",
+  "category": "data-integrity",
+  "trigger": "Meter checks lower limit and panics before delegating consumption",
+  "guard_missing": "Record consumption before panicking on exceeded limit",
+  "root_cause": "Meter panics on limit breach before delegating consumption, leaving gas unconsumed and out-of-gas flags false.",
+  "example": "Recovered out-of-gas panic leaves IsOutOfGas and IsPastLimit returning false",
+  "fix_example": "Delegate consumption to wrapped meter first, then check the limit and panic if exceeded.",
+  "trap": "Meter state is never inspected after recovering the panic",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "neutron-org/neutron",
+    "pr_number": 978,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by swelf19 (Apache-2.0); verbatim comment not stored. Source: https://github.com/neutron-org/neutron/pull/978#discussion_r2580148468 at utils/proxygasmeter.go:76.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

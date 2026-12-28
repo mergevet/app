@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-subset-compile-drops-library-remapping",
+  "bank": "production",
+  "language": "Rust",
+  "class": "subset-compile-drops-library-remapping",
+  "category": "api-contract",
+  "trigger": "Subset compile swaps compiled-source remappings for project-wide graph remappings",
+  "guard_missing": "Keep compiled-source remappings, or add include path for library files.",
+  "root_cause": "Subset compile replaces compiled-source remappings and drops include path, breaking library imports.",
+  "example": "Building a script under lib/dep loses dep/ remapping; solc reports source not found.",
+  "fix_example": "Keep compiled-source remappings, or add include paths for out-of-root library files.",
+  "trap": "All compiled sources lie inside project source, test and script roots.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "foundry-rs/foundry-core",
+    "pr_number": 342,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by stevencartavia (Apache-2.0); verbatim comment not stored. Source: https://github.com/foundry-rs/foundry-core/pull/342#discussion_r4632861214 at crates/compilers/crates/compilers/src/compile/project.rs:418.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

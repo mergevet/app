@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-inblock-stray-line-accepted-as-header",
+  "bank": "production",
+  "language": "Python",
+  "class": "inblock-stray-line-accepted-as-header",
+  "category": "api-contract",
+  "trigger": "In-block stray line with same token width as header confirmed as new header",
+  "guard_missing": "Accept header candidate only when no data block is currently open",
+  "root_cause": "Same-width stray line inside an open block is confirmed as a new header.",
+  "example": "Words-only stray line beginning with Step splits open thermo block and hides later density",
+  "fix_example": "Accept a header candidate only when no data block is currently open.",
+  "trap": "Not a bug when stray lines cannot start with a header token.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ziatdinovmax/SciLink",
+    "pr_number": 782,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ziatdinovmax (unknown); verbatim comment not stored. Source: https://github.com/ziatdinovmax/SciLink/pull/782#discussion_r4239318180 at scilink/skills/molecular_dynamics/lammps/lammps.py:1776. Merged near-duplicate pattern: Generalized pattern from public PR review comment by ziatdinovmax (unknown); verbatim comment not stored. Source: https://github.com/ziatdinovmax/SciLink/pull/782#discussion_r4239237859 at scilink/skills/molecular_dynamics/lammps/lammps.py:1773.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

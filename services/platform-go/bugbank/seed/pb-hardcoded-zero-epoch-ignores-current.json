@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hardcoded-zero-epoch-ignores-current",
+  "bank": "production",
+  "language": "Rust",
+  "class": "hardcoded-zero-epoch-ignores-current",
+  "category": "data-integrity",
+  "trigger": "new record stores epoch literal zero instead of current epoch",
+  "guard_missing": "load current epoch from request context before persisting record",
+  "root_cause": "New transaction record hardcodes epoch zero instead of reading the current epoch from request context",
+  "example": "validator saves submitted transaction with epoch zero while chain advanced",
+  "fix_example": "Populate epoch from the request context's current_epoch instead of literal zero",
+  "trap": "zero epoch is intentional sentinel for pending transactions",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Irys-xyz/validator",
+    "pr_number": 16,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mikonieminen (unknown); verbatim comment not stored. Source: https://github.com/Irys-xyz/validator/pull/16#discussion_r832461306 at src/server/routes/post_tx.rs:111.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

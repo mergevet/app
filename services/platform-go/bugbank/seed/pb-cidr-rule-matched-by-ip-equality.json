@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cidr-rule-matched-by-ip-equality",
+  "bank": "production",
+  "language": "Go",
+  "class": "cidr-rule-matched-by-ip-equality",
+  "category": "api-contract",
+  "trigger": "CIDR rule matched by comparing the network IP to the request IP with equality.",
+  "guard_missing": "Test the request IP with the network's Contains match, not equality to the base address.",
+  "root_cause": "Rule association compares the network base IP with equality instead of testing CIDR membership, missing other hosts.",
+  "example": "Allowlist stores 10.0.0.0/8 as IPNet; rule.Src.IP.Equal(addr.IP) accepts only 10.0.0.0 and rejects other hosts.",
+  "fix_example": "Use rule.Src.Contains(addr.IP) so interfaces inside the source CIDR range are associated.",
+  "trap": "Stored source value is a single host IP without any prefix.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "google/dranet",
+    "pr_number": 280,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/google/dranet/pull/280#discussion_r2518300813 at pkg/driver/dra_hooks.go:347.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

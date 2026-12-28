@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-axis-collapses-mask-to-scalar",
+  "bank": "production",
+  "language": "Python",
+  "class": "missing-axis-collapses-mask-to-scalar",
+  "category": "data-integrity",
+  "trigger": "norm without axis returns scalar; Python and collapses per-box mask to boolean",
+  "guard_missing": "Pass axis to norm and combine masks elementwise",
+  "root_cause": "norm lacks axis, yielding scalar; Python and collapses per-box mask to bool",
+  "example": "distance filter turns per-box mask into one boolean, inverting or crashing on multi-box input",
+  "fix_example": "Compute norm with axis=1, then combine per-box comparisons elementwise using & operators.",
+  "trap": "Not a bug when input always holds one box and scalar result is intended",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tier4/AWML",
+    "pr_number": 221,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/tier4/AWML/pull/221#discussion_r3802037617 at autoware_ml/detection3d/datasets/transforms/object_min_points_filter.py:92.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-callable-factory-not-invoked",
+  "bank": "production",
+  "language": "Python",
+  "class": "callable-factory-not-invoked",
+  "category": "api-contract",
+  "trigger": "Parameter typed as union of Session and callable factory; code reads attribute on factory itself",
+  "guard_missing": "Invoke callable session factory before accessing region_name attribute",
+  "root_cause": "Session parameter accepts callable factory, but get_region assigns it directly and reads region_name.",
+  "example": "get_region receives lambda returning Session and calls region_name on the lambda",
+  "fix_example": "Invoke the callable session factory first, else use session or create a new one.",
+  "trap": "Parameter type only accepts Session instances, never callable factories.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "awslabs/seed-farmer",
+    "pr_number": 814,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by weklund (Apache-2.0); verbatim comment not stored. Source: https://github.com/awslabs/seed-farmer/pull/814#discussion_r2127361735 at seedfarmer/services/_service_utils.py:226.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}
