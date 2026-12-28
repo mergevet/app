@@ -1917,3 +1917,31 @@ class HunkWindowPromptTests(unittest.TestCase):
         self.assertEqual(rendered[1], "951: first")
         self.assertEqual(rendered[2], "951: second")
         self.assertEqual(rendered[3], "952: third")
+
+    def test_line_clip_marker_preserves_numbering_and_prompt_note(self):
+        from model_adapter import _line_bounds, _line_numbering, _numbered
+
+        clip = " /* [TRUNCATED: line clipped at 2000 runes] */"
+        long_line = "const big = '" + ("a" * 1955) + clip
+        content = self.MARKER_A + "\n" + long_line + "\nshort after\n" + self.MARKER_B + "\n"
+        nums = _line_numbering(content)
+        self.assertEqual(nums[1], 950)
+        self.assertEqual(nums[2], 951)
+        rendered = _numbered(content).split("\n")
+        self.assertTrue(rendered[1].startswith("950: const big = '"))
+        self.assertTrue(rendered[1].endswith("line clipped at 2000 runes] */"))
+        self.assertEqual(rendered[2], "951: short after")
+        bounds = _line_bounds([{"path": "src/big.html", "content": content}])
+        self.assertEqual(bounds["src/big.html"], 951)
+        job = dict(JOB, contents=[{"path": "src/big.html", "content": content}])
+        user = _build_messages(job, job["contents"])[1]["content"]
+        self.assertIn("Lines ending with an inline /* [TRUNCATED: line clipped at ...] */ marker", user)
+        self.assertIn("hunk-window review context note", user)
+
+        # Clip-only content (all lines shown, lines clipped) has sequential true numbering.
+        clip_only = long_line + "\nplain\n"
+        self.assertIsNone(_line_numbering(clip_only))
+        self.assertEqual(_numbered(clip_only).split("\n")[:2], ["1: " + long_line, "2: plain"])
+        job2 = dict(JOB, contents=[{"path": "src/clip.html", "content": clip_only}])
+        user2 = _build_messages(job2, job2["contents"])[1]["content"]
+        self.assertIn("Lines ending with an inline /* [TRUNCATED: line clipped at ...] */ marker", user2)
