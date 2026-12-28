@@ -927,6 +927,11 @@ export function mountEvalPage(
     ),
     el(
       'p',
+      'External random-50 check, 28 Dec 2026: the same 50 public pull requests (10 from the 23 Dec check plus 40 fresh stratified across 8 languages) were reviewed before and after a verification-gate and prompt fix round, every changed-line finding adjudicated strictly. Before: 13 findings, 2 verified true bugs (15.4% strict precision), median latency 66s. After: 6 findings, 0 verified true bugs in this sample (the two true bugs from the before round were not re-reported), median latency 68s. False-positive findings halved, but strict precision on this small denominator did not reach the 50% target; recall variance, not noise volume, is now the binding constraint. A known digest canonicalization bug class missed before the fix round is now caught deterministically.',
+      'vf-eval-note',
+    ),
+    el(
+      'p',
       'Python calibration loop, 23 Dec 2026: eight rounds of fresh random public Python pull requests (15, 15, 20, 30, 40, 60, 80 and 98 PRs; no PR reused), every changed-line finding adjudicated manually against head source. Strict true-bug precision per round: 0 / 9, 2 / 6, 0 / 6, 2 / 18, 3 / 7, 6 / 12, 5 / 19 and 12 / 34 (35.3% on the largest round). From round 5, low/info findings sit in a separate visible hardening bucket and are not counted as PR findings, so later denominators are medium-or-higher findings only; round 5 also contained a deliberate demo-regression PR supplying 2 of its 3 true bugs. The 90% external-precision target is not met yet; calibration continues.',
       'vf-eval-note',
     ),
