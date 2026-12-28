@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-memoized-probe-hides-disappearance",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "memoized-probe-hides-disappearance",
+  "category": "error-handling",
+  "trigger": "Post-login recheck reuses memoized existence probe result cached before login",
+  "guard_missing": "Invalidate or bypass memoized probe before rechecking tool presence",
+  "root_cause": "Post-login recheck reuses the memoized install probe, so a binary vanished from PATH goes undetected.",
+  "example": "Second probe returns cached true result so vanished binary goes undetected",
+  "fix_example": "Bypass or reset the memoized probe before the post-login recheck to read live state.",
+  "trap": "Not a bug when probe re-reads live filesystem state on every call.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "makenotion/lore",
+    "pr_number": 179,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Iron-Ham (MIT); verbatim comment not stored. Source: https://github.com/makenotion/lore/pull/179#discussion_r3175584531 at src/cli/commands/auth.ts:547.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

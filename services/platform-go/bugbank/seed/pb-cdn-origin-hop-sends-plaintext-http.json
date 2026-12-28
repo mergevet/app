@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-cdn-origin-hop-sends-plaintext-http",
+  "bank": "production",
+  "language": "Python",
+  "class": "cdn-origin-hop-sends-plaintext-http",
+  "category": "security",
+  "trigger": "CloudFront terminates HTTPS then forwards tokens to origin over plain HTTP",
+  "guard_missing": "HTTPS-only origin with certificate-backed listener or private VPC origin",
+  "root_cause": "CloudFront terminates TLS but forwards cookies and bearer tokens to a public HTTP origin.",
+  "example": "CDN fronting an HTTP-only load balancer sends session cookies and bearer tokens in cleartext",
+  "fix_example": "Serve origins over HTTPS with certificate-backed listeners, or use a private VPC origin.",
+  "trap": "not a bug when the origin hop stays inside a trusted network and is encrypted",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "agencyenterprise/draft-detective",
+    "pr_number": 1259,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/agencyenterprise/draft-detective/pull/1259#discussion_r5036744371 at infra/deploy/cdn.py:57.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python",
+      "cleartext-transport"
+    ]
+  }
+}

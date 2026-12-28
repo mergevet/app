@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ping-timeout-unit-differs-by-platform",
+  "bank": "production",
+  "language": "Rust",
+  "class": "ping-timeout-unit-differs-by-platform",
+  "category": "api-contract",
+  "trigger": "Ping timeout flag passed with Linux seconds value on macOS millisecond flag",
+  "guard_missing": "Select timeout arguments per target operating system semantics",
+  "root_cause": "The timeout flag value assumes Linux seconds, but macOS ping interprets -W as milliseconds.",
+  "example": "macOS doctor check times out after two milliseconds and warns spuriously",
+  "fix_example": "Select ping timeout arguments per operating system, or replace ping with an HTTP probe.",
+  "trap": "Not a bug when only one target platform is supported.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "noah-qin/vex",
+    "pr_number": 103,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/noah-qin/vex/pull/103#discussion_r2982610030 at src/commands/doctor/checks/runtime/network.rs:6.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

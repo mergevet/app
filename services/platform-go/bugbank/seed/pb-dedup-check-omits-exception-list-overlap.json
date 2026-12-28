@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dedup-check-omits-exception-list-overlap",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "dedup-check-omits-exception-list-overlap",
+  "category": "data-integrity",
+  "trigger": "Token validation checks duplicates only in main list, ignoring exception entries",
+  "guard_missing": "Cross-check validated token mints against community exception entries before accepting",
+  "root_cause": "Duplicate detection checks only main token list, ignoring duplicates against exception entries",
+  "example": "CSV validator flags duplicate mints per file yet accepts mints in override file",
+  "fix_example": "Check validated token mints against both main list and exception list before accepting",
+  "trap": "When upstream process guarantees exception entries are disjoint from additions",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jup-ag/token-list",
+    "pr_number": 1129,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by 9yoi (unknown); verbatim comment not stored. Source: https://github.com/jup-ag/token-list/pull/1129#discussion_r1454376015 at src/utils/validate.ts:24.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

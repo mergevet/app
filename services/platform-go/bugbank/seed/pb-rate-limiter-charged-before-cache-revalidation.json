@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rate-limiter-charged-before-cache-revalidation",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "rate-limiter-charged-before-cache-revalidation",
+  "category": "data-integrity",
+  "trigger": "Rate limiter is charged for a cached key before the cache entry is validated",
+  "guard_missing": "Charge only after confirming the cache entry is still valid",
+  "root_cause": "Cached-key path charges the rate limiter before validating the entry, then charges again after refetch.",
+  "example": "A cached API key lookup charges the limiter, then a stale entry triggers a second charge",
+  "fix_example": "Charge only after the cache entry is validated, or skip the first charge when stale.",
+  "trap": "Not a bug when the cache check never continues to a second charge.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pydantic/pydantic-ai-gateway",
+    "pr_number": 131,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/pydantic/pydantic-ai-gateway/pull/131#discussion_r2508159167 at gateway/src/auth.ts:58.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

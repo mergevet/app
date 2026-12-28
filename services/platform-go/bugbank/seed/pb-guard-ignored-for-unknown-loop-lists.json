@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-guard-ignored-for-unknown-loop-lists",
+  "bank": "production",
+  "language": "Rust",
+  "class": "guard-ignored-for-unknown-loop-lists",
+  "category": "error-handling",
+  "trigger": "Unknown loop list early return skips the task guard reachability",
+  "guard_missing": "Task guard evaluated independently of list item knowledge",
+  "root_cause": "Unknown list early return ignores the task guard, reporting false missing-field errors",
+  "example": "Task guarded by an always-false condition fails validation for missing field",
+  "fix_example": "Preserve task-guard reachability for unknown lists and keep item-field presence unknown",
+  "trap": "Task guard is undecided and the field genuinely missing on all items",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "alessiopcc/glidesh",
+    "pr_number": 58,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/alessiopcc/glidesh/pull/58#discussion_r4307583897 at src/config/checks.rs:482. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/alessiopcc/glidesh/pull/58#discussion_r4289166179 at src/config/checks.rs:518.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

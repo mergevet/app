@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-trace-ranks-recomputed-after-rerank",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "trace-ranks-recomputed-after-rerank",
+  "category": "data-integrity",
+  "trigger": "Explain trace rebuilt from reranked list instead of raw scoring ranks",
+  "guard_missing": "Preserve original rank per page before reordering results",
+  "root_cause": "Explain trace enumerates reranked results, so containsRank becomes output index instead of raw scoring rank.",
+  "example": "Reordered results report contains=0 for a page scored at raw rank one",
+  "fix_example": "Record page id to raw contains rank map before reranking and use it when building trace.",
+  "trap": "Reranking disabled, so final order equals raw contains order and enumeration is accurate.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "makenotion/lore",
+    "pr_number": 900,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Iron-Ham (MIT); verbatim comment not stored. Source: https://github.com/makenotion/lore/pull/900#discussion_r3284466692 at src/core/memory-search.ts:1787.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

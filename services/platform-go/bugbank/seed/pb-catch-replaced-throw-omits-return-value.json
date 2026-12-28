@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-catch-replaced-throw-omits-return-value",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "catch-replaced-throw-omits-return-value",
+  "category": "error-handling",
+  "trigger": "Throw statement in catch replaced with logging, function falls through without returning",
+  "guard_missing": "Catch block must return a value matching the declared signature",
+  "root_cause": "Catch branch now only logs, so function falls through returning undefined instead of throwing.",
+  "example": "Caller destructures the returned CLI object and crashes on undefined",
+  "fix_example": "Return a valid LoadedCLI from catch branch or rethrow the original error.",
+  "trap": "When the function's return type already permits undefined or null",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nx-dotnet/nx-dotnet",
+    "pr_number": 953,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bcallaghan-et (MIT); verbatim comment not stored. Source: https://github.com/nx-dotnet/nx-dotnet/pull/953#discussion_r2240421094 at packages/dotnet/src/lib/core/dotnet.factory.ts:31.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

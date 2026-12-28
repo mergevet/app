@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-grayscale-contrast-drops-color-figures",
+  "bank": "production",
+  "language": "Python",
+  "class": "grayscale-contrast-drops-color-figures",
+  "category": "data-integrity",
+  "trigger": "Image filter measures contrast only from luminance greys",
+  "guard_missing": "Contrast measured across flattened RGB channels instead",
+  "root_cause": "Contrast measured on grayscale luminance rejects isoluminant color figures with strong color contrast",
+  "example": "Isoluminant red and blue diagram scores low range and gets dropped",
+  "fix_example": "Measure contrast across flattened RGB channels instead of grayscale only",
+  "trap": "Figure genuinely has low contrast in every color channel",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "agencyenterprise/draft-detective",
+    "pr_number": 1255,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/agencyenterprise/draft-detective/pull/1255#discussion_r5019654887 at lib/services/converters/pdf_images.py:84.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

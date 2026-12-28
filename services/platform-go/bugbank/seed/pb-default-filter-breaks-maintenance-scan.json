@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-default-filter-breaks-maintenance-scan",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "default-filter-breaks-maintenance-scan",
+  "category": "data-integrity",
+  "trigger": "List query applies default exclusion filter when caller omits filter options",
+  "guard_missing": "Maintenance callers need explicit opt-out or full-scan policy flag",
+  "root_cause": "Default exclusion filters apply when source omitted, silently skipping rows from maintenance scans.",
+  "example": "Migration scan calls list() without source filter and silently skips excluded kinds",
+  "fix_example": "Add explicit all-sources policy and have maintenance scans opt out of knowledge filter.",
+  "trap": "Not a bug when every caller intends the knowledge-only default filter",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "makenotion/lore",
+    "pr_number": 932,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Iron-Ham (MIT); verbatim comment not stored. Source: https://github.com/makenotion/lore/pull/932#discussion_r3325327902 at src/core/memory-list.ts:352.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-absent-upstream-field-silently-defaults",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "absent-upstream-field-silently-defaults",
+  "category": "error-handling",
+  "trigger": "Upstream response field absent or malformed silently replaced with fallback text",
+  "guard_missing": "Missing identifier neither validated nor logged",
+  "root_cause": "Missing or non-string upstream uniprotId silently falls back to the user's raw query text instead of failing.",
+  "example": "Missing uniprotId renders lookup result as the user's raw query text",
+  "fix_example": "Validate uniprotId is a string; log warning and render explicit 'no UniProt ID' or throw 502 error.",
+  "trap": "Fallback text is the documented intended presentation.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bio-xyz/BioAgents",
+    "pr_number": 183,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jiggyjo11 (unknown); verbatim comment not stored. Source: https://github.com/bio-xyz/BioAgents/pull/183#discussion_r3324260373 at src/services/target/chat-tool.ts:120.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

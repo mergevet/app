@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-capability-inferred-from-runtime-attribute-value",
+  "bank": "production",
+  "language": "Python",
+  "class": "capability-inferred-from-runtime-attribute-value",
+  "category": "api-contract",
+  "trigger": "Support flags derived from current attribute presence or value",
+  "guard_missing": "Capabilities must come from stable model metadata",
+  "root_cause": "Hood support inferred from current attribute presence, so sentinel values and fetch failures misreport capabilities",
+  "example": "Zero-valued hood attribute advertises controls while failed fetch reports none",
+  "fix_example": "Derive hood capabilities from stable model metadata and use them in support checks and getters",
+  "trap": "Attributes always carry meaningful non-sentinel values for every model",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "abmantis/whirlpool-sixth-sense",
+    "pr_number": 244,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/abmantis/whirlpool-sixth-sense/pull/244#discussion_r4714878312 at whirlpool/httpapi/microwave.py:321.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}
