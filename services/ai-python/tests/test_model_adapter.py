@@ -383,6 +383,16 @@ class ModelAdapterTests(unittest.TestCase):
             adapter.review(big)
         self.assertFalse(ctx.exception.retryable)
 
+    def test_prompt_teaches_normalization_mismatch_and_guard_tracing(self):
+        # archiveweb.page#404: sha-256 normalized to sha256 before a
+        # cache lookup whose keys keep the hyphenated form.
+        self.assertIn("Canonicalization and format-name mismatch", _SYSTEM_PROMPT)
+        self.assertIn("sha-256 to sha256", _SYSTEM_PROMPT)
+        # 28 Dec random-50 false positives: guards in validators and
+        # test-asserted semantics were missed.
+        self.assertIn("Guard tracing before reporting", _SYSTEM_PROMPT)
+        self.assertIn("test explicitly asserts is intended semantics", _SYSTEM_PROMPT)
+
     def test_unchecked_failure_guard_names_leaked_resources(self):
         # Ignoring a failed temporary-file removal leaks the file without a
         # panic or a wrong value, so the guard has to name it.
@@ -504,7 +514,9 @@ class SystemPromptCoverageTests(unittest.TestCase):
         # Keep a hard ceiling so the prompt cannot grow without review
         # (includes checklist item (k) for frontend/CSS/a11y/WebGL defects,
         # plus the calibrated diff-only/budget/low-speculation guidance).
-        self.assertLess(len(_SYSTEM_PROMPT.split()), 1700)
+        # 28 Dec 2026: +73 words for checklist (m) canonicalization mismatch
+        # and guard tracing, measured against random-50 false positives.
+        self.assertLess(len(_SYSTEM_PROMPT.split()), 1800)
 
     def test_prompt_covers_frontend_css_a11y_and_webgl(self):
         from model_adapter import _SYSTEM_PROMPT
