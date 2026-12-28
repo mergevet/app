@@ -51,6 +51,21 @@ def _store_re(var: str) -> re.Pattern[str]:
 def analyze_file(path: str, content: str) -> list[dict[str, Any]]:
     lines = content.splitlines()
     findings: list[dict[str, Any]] = []
+    # Windowed excerpts join disjoint ranges with omission markers;
+    # finding lines must be true file lines, not excerpt indices.
+    true_lines: list[int] = []
+    next_true = 1
+    for raw_line in lines:
+        marker = re.match(
+            r"/\* \[TRUNCATED: lines (\d+)-(\d+) omitted from review context\] \*/",
+            raw_line.strip(),
+        )
+        if marker:
+            true_lines.append(next_true)
+            next_true = int(marker.group(2)) + 1
+        else:
+            true_lines.append(next_true)
+            next_true += 1
     for idx, line in enumerate(lines):
         match = _REPLACE_RE.search(line) or _SLICE_RE.search(line)
         if not match:
@@ -72,9 +87,10 @@ def analyze_file(path: str, content: str) -> list[dict[str, Any]]:
             {
                 "severity": "medium",
                 "file": path,
-                "line": idx + 1,
+                "line": true_lines[idx],
                 "title": _TITLE.format(raw=raw, canon=canon),
                 "evidence": line.strip(),
+                "validated": False,
             }
         )
     return findings
