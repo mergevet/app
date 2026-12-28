@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fail-open-constructor-outside-try",
+  "bank": "production",
+  "language": "Python",
+  "class": "fail-open-constructor-outside-try",
+  "category": "error-handling",
+  "trigger": "Fail-open helper builds its dependency client outside the try block guarding its fallback",
+  "guard_missing": "Client construction must sit inside the try so constructor exceptions take the fallback path",
+  "root_cause": "Redis client is constructed before the try block, so constructor exceptions escape the fail-open fallback.",
+  "example": "Redis client built before try; malformed URL raises and turns a status endpoint into a 5xx",
+  "fix_example": "Move client construction inside the try block so all Redis setup failures return the fail-open default.",
+  "trap": "Not a bug when the constructor cannot raise for the inputs it receives.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "abhi1693/openclaw-mission-control",
+    "pr_number": 344,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/abhi1693/openclaw-mission-control/pull/344#discussion_r3171669421 at backend/app/services/queue.py:317.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-goroutine-launched-without-controlling-channel",
+  "bank": "production",
+  "language": "Go",
+  "class": "goroutine-launched-without-controlling-channel",
+  "category": "concurrency",
+  "trigger": "Server goroutine started with no channel or wait to track completion",
+  "guard_missing": "No done channel or WaitGroup ties the goroutine to process lifetime",
+  "root_cause": "Server goroutine launched without any completion signal or wait, so main can return while it still runs.",
+  "example": "A debug server goroutine outlives main, leaving the process hung after return",
+  "fix_example": "Pass a done channel from main and wait until the server goroutine closes it before returning.",
+  "trap": "Fire-and-forget background work intentionally outliving the caller is not a leak",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hashicorp/terraform-provider-kubernetes-alpha",
+    "pr_number": 122,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by alexsomesan (MPL-2.0); verbatim comment not stored. Source: https://github.com/hashicorp/terraform-provider-kubernetes-alpha/pull/122#discussion_r492090006 at provider/plugin.go:74.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

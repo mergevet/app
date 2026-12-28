@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-visibility-folded-into-clipped-flag",
+  "bank": "production",
+  "language": "Rust",
+  "class": "visibility-folded-into-clipped-flag",
+  "category": "ui-state",
+  "trigger": "Clipped flag derives from a rect that also folds in visibility emptiness",
+  "guard_missing": "Compute clipped status independently of whether the node is visible",
+  "root_cause": "clipped derives from a rect already folded with visibility, so fully clipped nodes report unclipped like hidden ones.",
+  "example": "Fully clipped element reports unclipped, indistinguishable from a hidden one",
+  "fix_example": "Compute clipped by comparing the unclipped rect with the clip rect, independently of whether the visible rect is empty.",
+  "trap": "Not a bug when clipped is documented to mean partially clipped and visible.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "decentraland/bevy-explorer",
+    "pr_number": 1546,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by regenesis-claw (Apache-2.0); verbatim comment not stored. Source: https://github.com/decentraland/bevy-explorer/pull/1546#discussion_r4347768900 at crates/scene_inspector/src/ui_layout.rs:185.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

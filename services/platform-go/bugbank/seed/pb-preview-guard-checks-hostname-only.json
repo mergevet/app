@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-preview-guard-checks-hostname-only",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "preview-guard-checks-hostname-only",
+  "category": "data-integrity",
+  "trigger": "analytics guard excludes previews by hostname but not preview query flag",
+  "guard_missing": "also check preview query parameter before firing event",
+  "root_cause": "Preview guard checks only hostname, so creator previews on the production host still fire Ads conversion events.",
+  "example": "creator preview on production host still fires Ads conversion",
+  "fix_example": "Also return early when the preview query parameter is true before firing the conversion event.",
+  "trap": "Not a bug when previews are served from a separate hostname.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "decentraland/bevy-explorer",
+    "pr_number": 1531,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by regenesis-claw (Apache-2.0); verbatim comment not stored. Source: https://github.com/decentraland/bevy-explorer/pull/1531#discussion_r4332104474 at react-web/src/shell/googleTag.ts:16.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

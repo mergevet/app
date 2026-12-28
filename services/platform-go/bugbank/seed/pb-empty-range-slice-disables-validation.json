@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-range-slice-disables-validation",
+  "bank": "production",
+  "language": "Python",
+  "class": "empty-range-slice-disables-validation",
+  "category": "api-contract",
+  "trigger": "Slice start equals end offset so reserved-area check always empty",
+  "guard_missing": "Validation range must start at base header size",
+  "root_cause": "Reserved-byte validation starts at full page-header size so its end-equal slice is always empty.",
+  "example": "Reserved bytes check slices data[32:32] and can never detect nonzero bytes",
+  "fix_example": "Slice the reserved region from base header size to full header size before testing for nonzero bytes.",
+  "trap": "Not a bug when both slice bounds come from distinct variables yielding non-empty range",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "danieldeer/seriousdb",
+    "pr_number": 310,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by VihaanReddyM (MIT); verbatim comment not stored. Source: https://github.com/danieldeer/seriousdb/pull/310#discussion_r4148297351 at src/seriousdb/serializer.py:212.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

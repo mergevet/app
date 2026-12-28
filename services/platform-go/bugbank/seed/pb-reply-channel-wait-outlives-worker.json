@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-reply-channel-wait-outlives-worker",
+  "bank": "production",
+  "language": "Go",
+  "class": "reply-channel-wait-outlives-worker",
+  "category": "concurrency",
+  "trigger": "Caller sends work to a worker goroutine and ranges over its reply channel",
+  "guard_missing": "Context cancellation or worker liveness is not checked while receiving replies",
+  "root_cause": "Admin goroutine sends an event, then blocks ranging the reply channel even if the target worker stopped.",
+  "example": "An admin command forwards work to another user's goroutine, then blocks reading until that goroutine exits first",
+  "fix_example": "Select on ctx.Done() while receiving replies, or close the reply channel when the worker stops.",
+  "trap": "Not a bug when the worker always closes or drains the reply channel",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "emersion/soju",
+    "pr_number": 46,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by emersion (AGPL-3.0); verbatim comment not stored. Source: https://github.com/emersion/soju/pull/46#discussion_r1072533367 at service.go:1089.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}
