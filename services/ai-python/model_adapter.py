@@ -115,7 +115,17 @@ MAX_TOKENS = 130000
 # prompt_tokens_details.cached_tokens with real prompt-cache hits on a
 # repeated stable prefix. Optional fields are stripped and retried once
 # on HTTP 400 so a provider/model without them degrades gracefully.
-REASONING_EFFORTS = frozenset({"minimal", "low", "medium", "high", "xhigh", "max"})
+REASONING_EFFORTS = frozenset({"none", "minimal", "low", "medium", "high", "xhigh", "max"})
+# "none" is the hard reasoning budget: providers that map effort levels
+# onto a thinking mode treat it as thinking disabled, while "minimal"
+# still thinks. It is never selected up front; review() only falls back
+# to it after a large review burns its whole output cap on reasoning
+# and returns no structured findings (see _reasoning_exhausted).
+REASONING_DISABLED_EFFORT = "none"
+# Reviewed + context + diff characters at or above this size count as a
+# large review for the reasoning-budget fallback. Small reviews keep
+# the exact historical retry behaviour.
+LARGE_REVIEW_INPUT_CHARS = 60_000
 DEFAULT_REASONING_EFFORT_LIGHT = "low"
 DEFAULT_REASONING_EFFORT_HEAVY = "high"
 # A review is "light" only when it is small and not a security/audit job.
@@ -1113,6 +1123,10 @@ def _usage_metrics(envelope: Any) -> dict[str, Any] | None:
     reasoning_tokens = (
         _count(completion_details.get("reasoning_tokens")) if isinstance(completion_details, dict) else 0
     )
+    if not reasoning_tokens:
+        # Some OpenAI-compatible providers report it at the usage top
+        # level instead of inside completion_tokens_details.
+        reasoning_tokens = _count(usage.get("reasoning_tokens"))
     cost_usd = (
         (prompt_tokens - cached_tokens) * PRICE_INPUT_USD_PER_MTOK
         + cached_tokens * PRICE_CACHED_INPUT_USD_PER_MTOK
@@ -1126,6 +1140,45 @@ def _usage_metrics(envelope: Any) -> dict[str, Any] | None:
         "reasoning_tokens": reasoning_tokens,
         "cost_usd": cost_usd,
     }
+
+
+def _review_input_chars(
+    contents: list[dict[str, str]],
+    context_files: list[dict[str, str]],
+    diff_context: str,
+) -> int:
+    """Characters of reviewed code, read-only context, and diff supplied."""
+    return (
+        sum(len(item["content"]) for item in contents)
+        + sum(len(item["content"]) for item in context_files)
+        + len(diff_context)
+    )
+
+
+def _reasoning_exhausted(envelope: Any, max_tokens: int) -> bool:
+    """Whether reasoning consumed the output cap before findings were written.
+
+    Large reviews can spend the entire completion budget thinking and
+    return empty or truncated content; retrying the same prompt with
+    thinking on repeats that deterministically, and a larger cap only
+    reasons longer. Detection uses provider usage when present
+    (completion at the cap, almost all of it reasoning) and otherwise
+    the length finish reason with no usable content.
+    """
+    metrics = _usage_metrics(envelope)
+    if metrics is not None and max_tokens > 0:
+        completion = metrics["completion_tokens"]
+        reasoning = metrics["reasoning_tokens"]
+        if completion >= max_tokens and reasoning >= completion * 0.9:
+            return True
+    if isinstance(envelope, dict):
+        choices = envelope.get("choices")
+        if isinstance(choices, list) and choices and isinstance(choices[0], dict):
+            if choices[0].get("finish_reason") == "length":
+                message = choices[0].get("message")
+                content = message.get("content") if isinstance(message, dict) else None
+                return not (isinstance(content, str) and content.strip())
+    return False
 
 
 _AI_USAGE_LOG_ENV = "MERGEVET_AI_METERING_LOG"
@@ -1553,6 +1606,7 @@ class EmberModelAdapter:
         contents: list[dict[str, str]],
         *,
         deadline: float,
+        skip_plain_on_exhaustion: bool = False,
     ) -> tuple[list[dict[str, Any]], bool]:
         """Run one review attempt (structured call plus plain retry on parse)."""
         envelope, stripped = self._post_chat(payload, log_label="model request", deadline=deadline)
@@ -1561,7 +1615,24 @@ class EmberModelAdapter:
         line_bounds = _line_bounds(contents)
         try:
             findings = _parse_findings(_message_content(envelope), known_files, line_bounds)
-        except ModelAdapterError:
+        except ModelAdapterError as exc:
+            if _reasoning_exhausted(envelope, int(payload.get("max_tokens") or 0)):
+                # Tag the failure so review() can tell reasoning
+                # exhaustion apart from ordinary invalid output; only
+                # exhaustion earns the reasoning-disabled retry, other
+                # failures keep their configured recovery (fresh sample
+                # or larger cap).
+                exc.reasoning_exhausted = True  # type: ignore[attr-defined]
+                if skip_plain_on_exhaustion:
+                    # The plain retry would think just as long and
+                    # return just as little; surface the failure so
+                    # review() can retry with reasoning disabled. Only
+                    # skipped when review() guarantees that replacement
+                    # attempt, otherwise the plain retry still runs.
+                    LOGGER.info(
+                        "reasoning consumed the output cap; skipping plain retry"
+                    )
+                    raise
             if not self.config.structured_output:
                 raise
             # Structured output is an aid, not a gate: if its payload does
@@ -1574,7 +1645,16 @@ class EmberModelAdapter:
                 plain_payload, log_label="model request", deadline=deadline
             )
             structured_used = False
-            findings = _parse_findings(_message_content(envelope), known_files, line_bounds)
+            try:
+                findings = _parse_findings(
+                    _message_content(envelope), known_files, line_bounds
+                )
+            except ModelAdapterError as exc:
+                if _reasoning_exhausted(
+                    envelope, int(payload.get("max_tokens") or 0)
+                ):
+                    exc.reasoning_exhausted = True  # type: ignore[attr-defined]
+                raise
         return findings, structured_used
 
     def review(self, job: Mapping[str, Any]) -> list[dict[str, Any]]:
@@ -1610,10 +1690,21 @@ class EmberModelAdapter:
             payload["response_format"] = FINDINGS_RESPONSE_FORMAT
         retry_codes = {"model_error", "model_timeout", "adapter_invalid_output"}
         fresh_samples = self.config.retry_attempts > 1
+        large_input = (
+            _review_input_chars(contents, context_files, diff_context)
+            >= LARGE_REVIEW_INPUT_CHARS
+        )
         for cap_attempt in range(self.review_attempts):
             try:
                 findings, structured_used = self._review_attempt(
-                    payload, contents, deadline=deadline
+                    payload,
+                    contents,
+                    deadline=deadline,
+                    skip_plain_on_exhaustion=(
+                        large_input
+                        and self.cap_retry_enabled
+                        and cap_attempt < self.review_attempts - 1
+                    ),
                 )
                 break
             except ModelAdapterError as exc:
@@ -1632,7 +1723,29 @@ class EmberModelAdapter:
                         self.config.max_tokens,
                         self.config.retry_max_tokens,
                     )
-                    if fresh_samples:
+                    if (
+                        exc.code == "adapter_invalid_output"
+                        and getattr(exc, "reasoning_exhausted", False)
+                        and large_input
+                        and payload.get("reasoning_effort") != REASONING_DISABLED_EFFORT
+                    ):
+                        # Hard reasoning budget for large reviews: the
+                        # first sample already proved thinking eats the
+                        # whole output cap before findings are written,
+                        # so the retry disables reasoning and keeps the
+                        # full cap for the structured answer. Small
+                        # reviews never take this branch.
+                        LOGGER.info(
+                            "large review output invalid; retrying with "
+                            "reasoning disabled"
+                        )
+                        payload = {
+                            **payload,
+                            "max_tokens": self.config.max_tokens,
+                            "temperature": 0,
+                            "reasoning_effort": REASONING_DISABLED_EFFORT,
+                        }
+                    elif fresh_samples:
                         # Same cap, slight temperature: a new sample often
                         # finishes where a larger cap only reasons longer.
                         payload = {
