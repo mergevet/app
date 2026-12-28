@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-catch-assumes-error-response-data",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "catch-assumes-error-response-data",
+  "category": "error-handling",
+  "trigger": "Catch block reads err.response.data before checking error is an HTTP response error",
+  "guard_missing": "Type guard confirming error is an Axios error with a response",
+  "root_cause": "Catch block reads err.response.data before verifying error is an HTTP response with data.",
+  "example": "Promise rejection handler inspecting err.response.data when a generic runtime error has no response",
+  "fix_example": "Check error is an axios error with a response before inspecting response data.",
+  "trap": "Not a bug when rejection value is guaranteed to be an HTTP response error",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "opstrace/opstrace",
+    "pr_number": 1398,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by MoSattler (Apache-2.0); verbatim comment not stored. Source: https://github.com/opstrace/opstrace/pull/1398#discussion_r710238897 at packages/app/src/state/cortex-config/sagas/cortexConfigSubscription.ts:119.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

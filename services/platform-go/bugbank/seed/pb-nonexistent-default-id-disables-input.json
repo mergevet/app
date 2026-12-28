@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nonexistent-default-id-disables-input",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "nonexistent-default-id-disables-input",
+  "category": "ui-state",
+  "trigger": "Single-select picker disables input when a configured default ID is listed, even nonexistent",
+  "guard_missing": "Count only resolved people, not configured default IDs",
+  "root_cause": "Single-select flag counts configured default IDs without checking resolved people, disabling the input for nonexistent IDs.",
+  "example": "A deleted default user ID keeps the single-select people picker input disabled",
+  "fix_example": "Derive max-selection state only from loaded selected people and validate default IDs against resolved people.",
+  "trap": "Not a bug when default IDs are validated against loaded people first",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoftgraph/microsoft-graph-toolkit",
+    "pr_number": 3119,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gavinbarron (NOASSERTION); verbatim comment not stored. Source: https://github.com/microsoftgraph/microsoft-graph-toolkit/pull/3119#discussion_r1515251518 at packages/mgt-components/src/components/mgt-people-picker/mgt-people-picker.ts:938.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

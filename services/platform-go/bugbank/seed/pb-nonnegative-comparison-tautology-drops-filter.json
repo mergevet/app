@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nonnegative-comparison-tautology-drops-filter",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "nonnegative-comparison-tautology-drops-filter",
+  "category": "data-integrity",
+  "trigger": "Minimum-players constant is zero and tested with greater-or-equal",
+  "guard_missing": "Compare strictly greater than zero or use a positive minimum",
+  "root_cause": "The minimum players constant is zero and compared with greater-or-equal, so the filter is always true and empty destinations appear.",
+  "example": "LIVE NOW lists empty destinations because the player filter is always true",
+  "fix_example": "Set the minimum users constant to one with greater-or-equal, or restore a strict greater-than-zero check.",
+  "trap": "Not a bug when zero players is the intended minimum.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "decentraland/bevy-explorer",
+    "pr_number": 1478,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by regenesis-claw (Apache-2.0); verbatim comment not stored. Source: https://github.com/decentraland/bevy-explorer/pull/1478#discussion_r4252488106 at react-web/src/features/places/PlacesBrowser.tsx:26.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-marker-suffixed-wheel-bypasses-parser",
+  "bank": "production",
+  "language": "Python",
+  "class": "marker-suffixed-wheel-bypasses-parser",
+  "category": "api-contract",
+  "trigger": "Wheel filename carrying an environment marker parsed as a requirement name",
+  "guard_missing": "Wheel detection runs after name extraction, which stops too late at the marker",
+  "root_cause": "Requirement-name regex accepts a wheel filename followed by a marker, so the wheel-name fallback never runs.",
+  "example": "Torch wheel with platform marker goes unrecognized, unfiltered, and pulls a 2.5GB CUDA tree",
+  "fix_example": "Check the wheel-filename parser before requirement-name parsing, or reject names ending in .whl.",
+  "trap": "Not a bug for plain PEP 508 names without .whl filenames",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "runpod/flash",
+    "pr_number": 390,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by deanq (MIT); verbatim comment not stored. Source: https://github.com/runpod/flash/pull/390#discussion_r4289705147 at src/runpod_flash/cli/commands/build.py:456.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

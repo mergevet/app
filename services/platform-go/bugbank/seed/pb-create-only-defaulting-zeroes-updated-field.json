@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-create-only-defaulting-zeroes-updated-field",
+  "bank": "production",
+  "language": "Go",
+  "class": "create-only-defaulting-zeroes-updated-field",
+  "category": "api-contract",
+  "trigger": "Optional LogLevel field defaults only on CREATE; UPDATE leaving it nil renders zero",
+  "guard_missing": "Apply the default on UPDATE too, or treat nil as inherited, not zero",
+  "root_cause": "LogLevel default applies only on CREATE; on UPDATE a nil pointer still renders as zero.",
+  "example": "UPDATE with LogLevel nil starts the apiserver at level 0 instead of the operator's level",
+  "fix_example": "Apply the operator default on UPDATE too, or distinguish nil from an explicit zero.",
+  "trap": "Not a bug when LogLevel is required or defaulting also fires on UPDATE",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kubermatic/kubecarrier",
+    "pr_number": 516,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jiachengxu (Apache-2.0); verbatim comment not stored. Source: https://github.com/kubermatic/kubecarrier/pull/516#discussion_r459950089 at pkg/internal/resources/apiserver/apiserver.go:66.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

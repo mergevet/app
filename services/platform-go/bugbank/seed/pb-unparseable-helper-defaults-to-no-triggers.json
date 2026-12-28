@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unparseable-helper-defaults-to-no-triggers",
+  "bank": "production",
+  "language": "Python",
+  "class": "unparseable-helper-defaults-to-no-triggers",
+  "category": "error-handling",
+  "trigger": "Symbol analysis excludes package __init__ modules defining remote helpers during source scan",
+  "guard_missing": "Analysis failure and success both yield empty trigger sets, indistinguishably",
+  "root_cause": "When source extraction fails, analysis returns empty trigger set indistinguishable from helper with no triggers.",
+  "example": "Nested lambda makes extraction return fragment, so endpoint loses required credential entry",
+  "fix_example": "Return unanalyzed trigger sentinel on extraction or parse failure so endpoint keeps key.",
+  "trap": "Not a bug when unanalyzable code is deliberately safe or failure is surfaced",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "runpod/flash",
+    "pr_number": 389,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by OneAsterisk (MIT); verbatim comment not stored. Source: https://github.com/runpod/flash/pull/389#discussion_r4284445453 at src/runpod_flash/cli/commands/build_utils/scanner.py:582.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

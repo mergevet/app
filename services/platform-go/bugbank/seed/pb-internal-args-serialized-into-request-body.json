@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-internal-args-serialized-into-request-body",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "internal-args-serialized-into-request-body",
+  "category": "api-contract",
+  "trigger": "Internal dispatch arguments parsed from request body that may be absent or user-owned",
+  "guard_missing": "Use dedicated request metadata field removed before forwarding",
+  "root_cause": "Dispatcher encodes internal arguments in the request body, overwriting the user's existing body or parsing an absent body.",
+  "example": "Dispatcher overwrites incoming fetch body with JSON-encoded internal options",
+  "fix_example": "Carry arguments in a request metadata field stripped before forwarding the original body unchanged.",
+  "trap": "Not a bug when the body is guaranteed empty and created internally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cloudflare/miniflare",
+    "pr_number": 679,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mrbbot (MIT); verbatim comment not stored. Source: https://github.com/cloudflare/miniflare/pull/679#discussion_r1330032636 at packages/miniflare/src/plugins/core/index.ts:483.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}
