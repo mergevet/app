@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-jsonrpc-error-omits-null-id",
+  "bank": "production",
+  "language": "Go",
+  "class": "jsonrpc-error-omits-null-id",
+  "category": "api-contract",
+  "trigger": "Error response serialized with omitempty id drops required null id member",
+  "guard_missing": "Always emit id field explicitly even when it is null",
+  "root_cause": "Response id tagged omitempty, so error responses with nil id omit required JSON-RPC id:null member.",
+  "example": "JSON-RPC parse error with unparsed request id returns object lacking id key, violating the protocol",
+  "fix_example": "Emit error responses with explicit id field always serialized, including null when request id unparsed.",
+  "trap": "Not a bug in methods where responses always include a non-null id",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "truenas/truenas-mcp",
+    "pr_number": 40,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by truenas-agent-neo (GPL-3.0); verbatim comment not stored. Source: https://github.com/truenas/truenas-mcp/pull/40#discussion_r4384540753 at cmd/truenas-mcp/main.go:239.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "protocol-spec"
+    ]
+  }
+}

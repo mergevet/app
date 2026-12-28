@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-scaled-threshold-comparison-always-true",
+  "bank": "production",
+  "language": "Rust",
+  "class": "scaled-threshold-comparison-always-true",
+  "category": "data-integrity",
+  "trigger": "threshold scaled down and then compared against current timestamp, always true",
+  "guard_missing": "compare current age against unscaled reminder threshold",
+  "root_cause": "Threshold multiplied by three makes the comparison against current timestamp always true, so reminder inclusion logic is broken.",
+  "example": "lookup threshold multiplies reminder age by three, making sentinel comparison always pass",
+  "fix_example": "Keep the ×3 scaling only in the SELECT cutoff, compare current age against the unscaled threshold.",
+  "trap": "Not a bug when the scaled threshold is intentionally used only for the query cutoff.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lightningdevkit/rapid-gossip-sync-server",
+    "pr_number": 83,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TheBlueMatt (NOASSERTION); verbatim comment not stored. Source: https://github.com/lightningdevkit/rapid-gossip-sync-server/pull/83#discussion_r1643557741 at src/lookup.rs:540.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

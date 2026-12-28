@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nested-state-gated-on-cached-state",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "nested-state-gated-on-cached-state",
+  "category": "ui-state",
+  "trigger": "nested navigator state getter skipped while route.state is still undefined",
+  "guard_missing": "detect registered child navigator instead of trusting cached route state",
+  "root_cause": "State getter only recurses when route.state is truthy, skipping registered child navigators before their first state exists.",
+  "example": "first state snapshot omits nested navigator state because route state absent",
+  "fix_example": "Always call getStateForRoute(route.key) and let it return undefined for unregistered keys.",
+  "trap": "Not a bug when route.state is always populated for child navigators.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "react-navigation/navigation-ex",
+    "pr_number": 119,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by satya164 (unknown); verbatim comment not stored. Source: https://github.com/react-navigation/navigation-ex/pull/119#discussion_r329706586 at packages/core/src/useOnGetState.tsx:22.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-in-memory-filter-requires-sibling-param",
+  "bank": "production",
+  "language": "Go",
+  "class": "in-memory-filter-requires-sibling-param",
+  "category": "api-contract",
+  "trigger": "In-memory row filtering appends only when both an optional name filter and match hold",
+  "guard_missing": "Append rows unfiltered when the optional name filter is empty",
+  "root_cause": "Rows appended only when optional name filter is non-empty and matches, so empty name drops every row",
+  "example": "Listing worker pools by partial_name with name blank returns empty results",
+  "fix_example": "Append every row unless name is set and does not match; skip check when name empty",
+  "trap": "When callers always supply the name filter alongside partial_name",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OctopusDeployLabs/terraform-provider-octopusdeploy",
+    "pr_number": 537,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mjhilton (MPL-2.0); verbatim comment not stored. Source: https://github.com/OctopusDeployLabs/terraform-provider-octopusdeploy/pull/537#discussion_r1758082059 at octopusdeploy/data_source_worker_pools.go:46.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

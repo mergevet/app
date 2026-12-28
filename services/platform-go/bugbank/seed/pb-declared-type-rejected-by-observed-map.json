@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-declared-type-rejected-by-observed-map",
+  "bank": "production",
+  "language": "Python",
+  "class": "declared-type-rejected-by-observed-map",
+  "category": "api-contract",
+  "trigger": "Element map built from present atoms rejects declared atom type with zero atoms",
+  "guard_missing": "Derive type map from declared Masses section including unused declared types",
+  "root_cause": "Type map rebuilt from observed atoms rejects declared unused types and misreads labelled masses.",
+  "example": "Template file declares three atom types but uses two; extractor reports missing Masses",
+  "fix_example": "Derive the type map from the declared Masses section, including types without atoms.",
+  "trap": "Not a bug when every declared atom type must appear in coordinates.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ziatdinovmax/SciLink",
+    "pr_number": 794,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ziatdinovmax (unknown); verbatim comment not stored. Source: https://github.com/ziatdinovmax/SciLink/pull/794#discussion_r4401791901 at scilink/skills/_shared/structure_io.py:37.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pagination-loop-trusts-server-exit",
+  "bank": "production",
+  "language": "Python",
+  "class": "pagination-loop-trusts-server-exit",
+  "category": "api-contract",
+  "trigger": "Pagination loop exits only when server stops returning a next-page token",
+  "guard_missing": "Client-side page cap, seen-token set, stale-item limit and timeout",
+  "root_cause": "Pagination loop's only exit trusts the server to stop returning next-page tokens.",
+  "example": "API returns fresh tokens for empty pages and the exporter loops forever",
+  "fix_example": "Add a client page cap, seen-token set, empty-page limit and timeout.",
+  "trap": "Not a bug when the API guarantees termination or a bounded result set.",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "dev.to",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (dev.to); verbatim page text not stored. Source: https://dev.to/rajan_elangovan_5f24de9a5/the-api-cursor-that-never-ended-five-exits-for-a-pagination-loop-4jfo.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "python"
+    ]
+  }
+}

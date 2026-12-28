@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-dev-proxy-cors-bypasses-backend-policy",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "dev-proxy-cors-bypasses-backend-policy",
+  "category": "security",
+  "trigger": "Dev proxy answers CORS preflight for any loopback origin",
+  "guard_missing": "Disable dev server CORS layer; let backend enforce origin policy",
+  "root_cause": "Vite answers CORS preflight for any loopback origin before backend policy runs.",
+  "example": "Another localhost page reads and submits wallet requests through the proxy.",
+  "fix_example": "Set server.cors false so proxied requests reach backend's narrower origin policy.",
+  "trap": "Not a bug when only trusted processes share developer loopback.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "foundry-rs/foundry-core",
+    "pr_number": 366,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mattsse (Apache-2.0); verbatim comment not stored. Source: https://github.com/foundry-rs/foundry-core/pull/366#discussion_r4769904122 at crates/wallets/src/wallet_browser/app/src/vite.config.ts:9.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "cors"
+    ]
+  }
+}

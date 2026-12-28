@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-equality-version-check-allows-stale-overwrite",
+  "bank": "production",
+  "language": "Go",
+  "class": "equality-version-check-allows-stale-overwrite",
+  "category": "data-integrity",
+  "trigger": "Cache upsert skips only on equal versions, replacing older-wins ordering.",
+  "guard_missing": "Older stale version must not overwrite a cached newer version.",
+  "root_cause": "Upsert checks version equality only, so an older snapshot overwrites a newer resource.",
+  "example": "Reconciler A writes version 18 over concurrent version 20 because 18 != 20.",
+  "fix_example": "Compare ordered versions: skip upsert when incoming version is older than cached.",
+  "trap": "Not a bug when one writer serializes updates and reads latest.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hashicorp/consul-api-gateway",
+    "pr_number": 467,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by andrewstucki (MPL-2.0); verbatim comment not stored. Source: https://github.com/hashicorp/consul-api-gateway/pull/467#discussion_r1036280221 at internal/k8s/reconciler/gatewayclass.go:54.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}
