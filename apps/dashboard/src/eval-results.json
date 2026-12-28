@@ -2,13 +2,13 @@
   "schema_version": 1,
   "daily_benchmark": {
     "benchmark": "veriforge-daily-benchmark",
-    "date": "2026-12-23",
+    "date": "2026-12-28",
     "delta": {
       "bank_totals": {
-        "bug": 249,
+        "bug": 2880,
         "hard_negative": null,
         "outcome": 0,
-        "security": 4471
+        "security": 2760
       },
       "comparison": "previous_dated_run",
       "historical": {
@@ -18,38 +18,38 @@
       },
       "modes": {
         "on": {
-          "precision": 0.2037,
-          "precision_fp": -17,
-          "precision_tp": -6,
+          "precision": 0.2338,
+          "precision_fp": -7,
+          "precision_tp": -4,
           "recall_caught": 0,
           "recall_rate": 0.0,
           "recall_total": 12,
-          "total_findings": -23,
+          "total_findings": -11,
           "trap_fp_mechanism_targeted": 0,
-          "trap_fp_strict": -1
+          "trap_fp_strict": -2
         }
       },
       "note": "delta vs the previous published dated result's bank-ON numbers",
-      "previous_commit": "93c1e90ccf4d0766f6a473551f9e93664b76dcdb",
-      "previous_date": "2026-12-22"
+      "previous_commit": "25cfda8900d0188e86b4c0d8a05b1de8c3dc1818",
+      "previous_date": "2026-12-23"
     },
-    "finalized_at": "2026-12-22T23:17:00Z",
+    "finalized_at": "2026-12-28T01:52:44Z",
     "freeze": {
       "bank_totals": {
-        "bug": 10231,
+        "bug": 13111,
         "hard_negative": null,
         "outcome": 47,
-        "security": 19680
+        "security": 22440
       },
-      "captured_at": "2026-12-22T23:01:26Z",
-      "commit": "25cfda8900d0188e86b4c0d8a05b1de8c3dc1818",
+      "captured_at": "2026-12-28T01:41:32Z",
+      "commit": "2e0606e6d09a087010577a8ea5fdcf3ea5a0900d",
       "config": {
         "label": "default",
         "mode": "review",
         "single_run": true,
         "temperature": "provider-default"
       },
-      "date": "2026-12-23",
+      "date": "2026-12-28",
       "sample_benchmark_id": "miss-audit-21dec",
       "sample_cases_sha256": "a654f4e5d9395432e7ccd441cdeed2b4210a4b90ea8c4b001301bdab094d6974",
       "sample_count": 22,
@@ -66,7 +66,7 @@
       },
       "sample_manifest_sha256": "ba8e1f7ea218ef9d530be854850e144c3f144394aa92db87ac82919ce78c97d5"
     },
-    "generated_at": "2026-12-22T23:01:26Z",
+    "generated_at": "2026-12-28T01:41:32Z",
     "historical": {
       "label": "16 Dec held-out recall",
       "note": "historical, different sample; reported for context only and never compared to the daily sample",
@@ -75,18 +75,18 @@
     "modes": {
       "on": {
         "adjudicated_precision": {
-          "fp": 8,
+          "fp": 1,
           "note": "",
-          "precision": 0.7037,
+          "precision": 0.9375,
           "status": "adjudicated",
-          "tp": 19
+          "tp": 15
         },
         "cost": {
           "cases": 22,
           "cases_with_usage": 22,
           "status": "measured",
-          "tokens": 442614,
-          "usd": 0.051086
+          "tokens": 776425,
+          "usd": 0.085873
         },
         "hint_stats": {
           "cases_with_hints": 22,
@@ -95,10 +95,10 @@
         },
         "hints": true,
         "latency_ms": {
-          "mean": 14943.77,
-          "median": 5221.88,
+          "mean": 23363.78,
+          "median": 8867.13,
           "n": 22,
-          "p95": 49352.27
+          "p95": 66932.23
         },
         "recall": {
           "caught": 12,
@@ -119,17 +119,17 @@
           },
           "total_misses": 0
         },
-        "total_findings": 27,
+        "total_findings": 16,
         "trap_fp_mechanism_targeted": {
           "false_positives": 0,
           "label": "0/10",
           "total": 10
         },
         "trap_fp_strict": {
-          "clean": 7,
+          "clean": 9,
           "errored": 0,
-          "false_positives": 3,
-          "label": "3/10",
+          "false_positives": 1,
+          "label": "1/10",
           "total": 10
         }
       }
