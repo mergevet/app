@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-project-env-not-unset-on-leave",
+  "bank": "production",
+  "language": "Rust",
+  "class": "project-env-not-unset-on-leave",
+  "category": "security",
+  "trigger": "Shell hook exports project variables but never removes them when changing directories",
+  "guard_missing": "Track managed exports and unset them before loading the next project",
+  "root_cause": "Shell hook exports project env variables but never unsets them when the directory changes.",
+  "example": "Secret variable from project A stays exported after moving into project B",
+  "fix_example": "Track hook-exported variable names and unset them before exporting the next project's variables.",
+  "trap": "Not a bug when the hook unsets previously managed variables before exporting new ones.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "noah-qin/vex",
+    "pr_number": 89,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/noah-qin/vex/pull/89#discussion_r2936324530 at src/shell.rs:183.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

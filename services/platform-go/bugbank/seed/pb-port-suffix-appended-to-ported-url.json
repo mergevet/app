@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-port-suffix-appended-to-ported-url",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "port-suffix-appended-to-ported-url",
+  "category": "api-contract",
+  "trigger": "Default port appended to an endpoint string that may already contain a port number",
+  "guard_missing": "Detect an existing port in the host or URL before appending the suffix",
+  "root_cause": "Default port appended unconditionally to endpoints that may already include a port",
+  "example": "Existing stored node endpoint http://host:8551 gains another :8551 yielding an invalid URL",
+  "fix_example": "Test for an existing port pattern in the endpoint before appending the default port suffix",
+  "trap": "Endpoint is guaranteed to be a bare host without any port",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NiceNode/nice-node",
+    "pr_number": 523,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jgresham (MIT); verbatim comment not stored. Source: https://github.com/NiceNode/nice-node/pull/523#discussion_r1609079743 at src/main/ports.ts:174.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

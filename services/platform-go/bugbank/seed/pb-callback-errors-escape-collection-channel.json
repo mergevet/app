@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-callback-errors-escape-collection-channel",
+  "bank": "production",
+  "language": "Go",
+  "class": "callback-errors-escape-collection-channel",
+  "category": "error-handling",
+  "trigger": "Errors raised inside library callbacks never reach the collecting channel.",
+  "guard_missing": "Callbacks lack recovery plumbing, and channel is unused in synchronous flow.",
+  "root_cause": "Errors raised inside callbacks never reach error channel, and synchronous code cannot collect channel results.",
+  "example": "Scraper callback failure vanishes, so search returns partial results error free.",
+  "fix_example": "Use slice collected inside callbacks, or route callback errors into channel before synchronous draining.",
+  "trap": "Library itself captures callback panics and forwards them to collector.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hearchco/agent",
+    "pr_number": 209,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by k4lizen (AGPL-3.0); verbatim comment not stored. Source: https://github.com/hearchco/agent/pull/209#discussion_r1502618692 at src/search/engines/bing/bing.go:66.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

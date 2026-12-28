@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-non-canonical-config-file-triggers-discovery",
+  "bank": "production",
+  "language": "Rust",
+  "class": "non-canonical-config-file-triggers-discovery",
+  "category": "api-contract",
+  "trigger": "Explicit config path whose basename is not the canonical config name",
+  "guard_missing": "Discovery never checks specified filename before expanding into workspace",
+  "root_cause": "Explicit config expanded into workspace discovery without checking it matches canonical config",
+  "example": "Passing helper-config.json starts workspace discovery though it cannot be a workspace root",
+  "fix_example": "Run discovery only when explicit config equals config loaded from its parent directory",
+  "trap": "Loading canonical config from its own directory should still trigger discovery",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "denoland/deno_config",
+    "pr_number": 95,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dsherret (MIT); verbatim comment not stored. Source: https://github.com/denoland/deno_config/pull/95#discussion_r1683560986 at src/workspace/discovery.rs:340.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

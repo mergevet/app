@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-config-entry-overwritten-every-launch",
+  "bank": "production",
+  "language": "Python",
+  "class": "config-entry-overwritten-every-launch",
+  "category": "data-integrity",
+  "trigger": "Launcher rewrites one managed config entry unconditionally on each run",
+  "guard_missing": "No existence check or marker skipping rewrite when the entry already exists",
+  "root_cause": "Launcher unconditionally rewrites the managed config entry, silently discarding user edits on every run.",
+  "example": "Startup regenerates one server entry in shared config, erasing user edits each launch",
+  "fix_example": "Skip writing the entry when its key already exists, or merge rather than overwrite.",
+  "trap": "not a bug when the entry is version-pinned and user edits are intentionally reset",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rysweet/amplihack",
+    "pr_number": 2364,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/rysweet/amplihack/pull/2364#discussion_r2810916523 at src/amplihack/launcher/copilot.py:127.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}
