@@ -1625,6 +1625,144 @@ class ModelTokenCapRetryTests(unittest.TestCase):
             )
 
 
+class LargeReviewReasoningBudgetTests(unittest.TestCase):
+    """Large reviews that burn the output cap on reasoning retry once
+    with reasoning disabled; small reviews keep historical retries."""
+
+    EXHAUSTED = {
+        "choices": [{"message": {"content": ""}, "finish_reason": "length"}],
+        "usage": {
+            "prompt_tokens": 44000,
+            "completion_tokens": 16000,
+            "total_tokens": 60000,
+            "completion_tokens_details": {"reasoning_tokens": 16000},
+        },
+    }
+    LARGE_JOB = {
+        **JOB,
+        "contents": [{"path": "app.py", "content": "x = 1\n" * 20000}],
+    }
+
+    def _adapter(self):
+        return EmberModelAdapter(
+            ModelConfig(
+                api_key="test-key",
+                max_tokens=16000,
+                retry_attempts=3,
+                reasoning_effort_light="minimal",
+                reasoning_effort_heavy="minimal",
+            )
+        )
+
+    def _run(self, job, outcomes):
+        captured = []
+
+        def fake_urlopen(request, base_origin, timeout=None):
+            captured.append(request)
+            return FakeResponse(outcomes[len(captured) - 1])
+
+        with mock.patch("model_adapter._urlopen_with_redirect_guard", fake_urlopen):
+            findings = self._adapter().review(job)
+        return findings, [json.loads(req.data) for req in captured]
+
+    def test_large_exhausted_retries_with_reasoning_disabled(self):
+        findings, bodies = self._run(self.LARGE_JOB, [self.EXHAUSTED, ENVELOPE])
+        self.assertEqual(len(findings), 1)
+        # No plain retry: it would exhaust the same way.
+        self.assertEqual(len(bodies), 2)
+        self.assertEqual(
+            [b["reasoning_effort"] for b in bodies], ["minimal", "none"]
+        )
+        self.assertEqual([b["temperature"] for b in bodies], [0, 0])
+        self.assertIn("response_format", bodies[1])
+
+    def test_large_invalid_output_without_exhaustion_keeps_recovery(self):
+        # Ordinary invalid output is not reasoning exhaustion: the
+        # configured fresh-sample recovery runs, reasoning stays on.
+        bad = {"choices": [{"message": {"content": "not json"}}]}
+        findings, bodies = self._run(self.LARGE_JOB, [bad, bad, ENVELOPE])
+        self.assertEqual(len(findings), 1)
+        self.assertEqual(
+            [b["reasoning_effort"] for b in bodies], ["minimal"] * 3
+        )
+        self.assertEqual([b["temperature"] for b in bodies], [0, 0, 0.3])
+
+    def test_large_exhausted_without_replacement_keeps_plain_retry(self):
+        # Default config has a single attempt, so the plain-format
+        # retry must still run instead of being skipped.
+        captured = []
+        outcomes = [self.EXHAUSTED, ENVELOPE]
+
+        def fake_urlopen(request, base_origin, timeout=None):
+            captured.append(request)
+            return FakeResponse(outcomes[len(captured) - 1])
+
+        adapter = EmberModelAdapter(ModelConfig(api_key="test-key", max_tokens=16000))
+        with mock.patch("model_adapter._urlopen_with_redirect_guard", fake_urlopen):
+            findings = adapter.review(self.LARGE_JOB)
+        self.assertEqual(len(findings), 1)
+        bodies = [json.loads(req.data) for req in captured]
+        self.assertEqual(len(bodies), 2)
+        self.assertNotIn("response_format", bodies[1])
+
+    def test_small_exhausted_keeps_plain_and_fresh_sample_retries(self):
+        # Small reviews keep historical behaviour: plain-format retry
+        # inside the attempt, then a fresh sample. Reasoning is never
+        # disabled below the large-input threshold.
+        findings, bodies = self._run(JOB, [self.EXHAUSTED, self.EXHAUSTED, ENVELOPE])
+        self.assertEqual(len(findings), 1)
+        self.assertEqual(
+            [b["reasoning_effort"] for b in bodies], ["minimal"] * 3
+        )
+        self.assertEqual([b["temperature"] for b in bodies], [0, 0, 0.3])
+        self.assertNotIn("response_format", bodies[1])
+
+    def test_reasoning_exhausted_detection(self):
+        from model_adapter import _reasoning_exhausted, _usage_metrics
+
+        self.assertTrue(_reasoning_exhausted(self.EXHAUSTED, 16000))
+        # Top-level reasoning_tokens reporting is honoured too.
+        top_level = {
+            "choices": [{"message": {"content": ""}}],
+            "usage": {
+                "prompt_tokens": 44000,
+                "completion_tokens": 16000,
+                "reasoning_tokens": 16000,
+            },
+        }
+        self.assertTrue(_reasoning_exhausted(top_level, 16000))
+        self.assertEqual(_usage_metrics(top_level)["reasoning_tokens"], 16000)
+        # A finished answer below the cap is not exhaustion.
+        done = {
+            "choices": [{"message": {"content": "{}"}, "finish_reason": "stop"}],
+            "usage": {
+                "prompt_tokens": 44000,
+                "completion_tokens": 5000,
+                "completion_tokens_details": {"reasoning_tokens": 4500},
+            },
+        }
+        self.assertFalse(_reasoning_exhausted(done, 16000))
+        # Length-truncated with usable content is not exhaustion either.
+        truncated = {
+            "choices": [
+                {"message": {"content": "partial"}, "finish_reason": "length"}
+            ]
+        }
+        self.assertFalse(_reasoning_exhausted(truncated, 16000))
+
+    def test_complete_chat_accepts_reasoning_disabled(self):
+        captured = []
+        adapter = self._adapter()
+        with mock.patch(
+            "model_adapter._urlopen_with_redirect_guard",
+            adapter_with(captured, ENVELOPE),
+        ):
+            adapter.complete_chat(
+                [{"role": "user", "content": "hi"}], reasoning_effort="none"
+            )
+        self.assertEqual(json.loads(captured[0].data)["reasoning_effort"], "none")
+
+
 if __name__ == "__main__":
     unittest.main()
 
