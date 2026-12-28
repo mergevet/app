@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-profile-select-bypasses-proposed-default",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "profile-select-bypasses-proposed-default",
+  "category": "data-integrity",
+  "trigger": "Enabling conversational profile alone leaves proposed-by-default capture off",
+  "guard_missing": "Derive review default consistently from active profile or capture mode",
+  "root_cause": "Proposed-by-default depends only on capture mode; conversational profile enables autosave into accepted recall",
+  "example": "Operator picks conversational profile without capture mode; memories enter accepted recall",
+  "fix_example": "Derive proposed-by-default from profile or capture mode, so conversational also requires proposed status",
+  "trap": "Profile selection always also sets memoryCaptureMode to conversational, enabling the guard",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "makenotion/lore",
+    "pr_number": 904,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Iron-Ham (MIT); verbatim comment not stored. Source: https://github.com/makenotion/lore/pull/904#discussion_r3284176532 at src/hooks/prompts.ts:418.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

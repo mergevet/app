@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-debug-assert-zero-size-product-mismatch",
+  "bank": "production",
+  "language": "Rust",
+  "class": "debug-assert-zero-size-product-mismatch",
+  "category": "error-handling",
+  "trigger": "Zero-sized shape product is zero but max(1) expected in debug assert",
+  "guard_missing": "Special-case only rank-zero scalar as one, keep product zero for empty dimensions",
+  "root_cause": "max(1) clamps empty-product to one, so zero-sized shapes mismatch the element count in debug builds.",
+  "example": "Collapsing tensor shape containing zero dimension fails debug assertion because product clamped to one",
+  "fix_example": "Use the raw product, special-casing only the rank-zero scalar shape as one.",
+  "trap": "When no dimension is zero, max(1) equals product and assertion holds.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "antimora/burn-flex",
+    "pr_number": 65,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/antimora/burn-flex/pull/65#discussion_r3059305374 at crates/burn-flex/src/tensor.rs:325.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

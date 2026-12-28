@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-partial-initialization-mismatched-usability-check",
+  "bank": "production",
+  "language": "Go",
+  "class": "partial-initialization-mismatched-usability-check",
+  "category": "error-handling",
+  "trigger": "Code initializes one backend but usability check accepts second unconfigured backend",
+  "guard_missing": "Usability check must match exactly the backend that was initialized",
+  "root_cause": "Usability check accepts alternate backends although only Postgres connection was initialized, enabling nil dereference.",
+  "example": "SQLite selected with no host yet check passes and later nil-dereferences unopened store",
+  "fix_example": "Make usability check true only for initialized backend, or initialize selected backend instead.",
+  "trap": "Not a bug when unconfigured backend shares the already initialized connection pool",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "flyteorg/flytestdlib",
+    "pr_number": 121,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by EngHabu (Apache-2.0); verbatim comment not stored. Source: https://github.com/flyteorg/flytestdlib/pull/121#discussion_r836934768 at database/config.go:81.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-trim-strips-significant-trailing-spaces",
+  "bank": "production",
+  "language": "Rust",
+  "class": "trim-strips-significant-trailing-spaces",
+  "category": "api-contract",
+  "trigger": "Command output is trimmed beyond its terminating newline",
+  "guard_missing": "Strip only line terminator, compare raw remainder",
+  "root_cause": "trim() strips significant trailing spaces from command output before comparing home paths",
+  "example": "Home path ending in space reports drift every run after applying",
+  "fix_example": "Strip only the terminating newline, then compare the raw remainder",
+  "trap": "Surrounding whitespace is never significant for this value",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "alessiopcc/glidesh",
+    "pr_number": 74,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/alessiopcc/glidesh/pull/74#discussion_r4916728466 at src/modules/user.rs:152.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pending-state-stuck-on-missing-widget",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "pending-state-stuck-on-missing-widget",
+  "category": "ui-state",
+  "trigger": "Pending flag set before optional widget invocation whose callbacks clear it",
+  "guard_missing": "No null-ref fallback or timeout resetting pending flag on silent failure",
+  "root_cause": "Busy flag is set before an optional widget call that never runs when its ref is null.",
+  "example": "Login button sets busy before optional captcha ref; spinner never clears when ref is null",
+  "fix_example": "Null-check the widget ref and reset isVerifying in a finally block or on failure.",
+  "trap": "not a bug when the call is wrapped in try/finally or the ref is guaranteed non-null",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gear-tech/gear-bridges",
+    "pr_number": 815,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/gear-tech/gear-bridges/pull/815#discussion_r2865280188 at js/frontend/src/features/faucet/components/get-balance-button/get-balance-button.tsx:46.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

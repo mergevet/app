@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fork-activation-checked-against-origin-timestamp",
+  "bank": "production",
+  "language": "Rust",
+  "class": "fork-activation-checked-against-origin-timestamp",
+  "category": "api-contract",
+  "trigger": "Fork activation is decided from batch_origin.timestamp rather than the batch's own timestamp",
+  "guard_missing": "Evaluate fork activeness against the batch timestamp, not the origin block",
+  "root_cause": "Fork activation checked against L1 origin block timestamp instead of batch's own timestamp.",
+  "example": "An Isthmus 7702 transaction check reads the L1 origin timestamp and drops valid batches",
+  "fix_example": "Evaluate fork activeness using the batch timestamp rather than batch_origin timestamp.",
+  "trap": "Not a bug when batch and origin timestamps always share the same fork schedule",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "op-rs/maili",
+    "pr_number": 199,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sebastianst (Apache-2.0); verbatim comment not stored. Source: https://github.com/op-rs/maili/pull/199#discussion_r1946711549 at crates/protocol/src/batch/single.rs:166.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

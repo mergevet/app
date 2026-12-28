@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-leftover-symlink-crashes-rerun",
+  "bank": "production",
+  "language": "Python",
+  "class": "leftover-symlink-crashes-rerun",
+  "category": "resource-lifecycle",
+  "trigger": "Idempotent re-import fails because a symlink from a previous run still exists",
+  "guard_missing": "Remove or replace the existing symlink before creating a new one",
+  "root_cause": "A leftover snapshot link from a previous run makes os.link fail with FileExistsError on re-import",
+  "example": "Importing the same snapshot twice raises FileExistsError on the stale bootstrap link",
+  "fix_example": "Unlink or replace any existing destination before linking, so reruns overwrite stale artifacts safely",
+  "trap": "When the artifact is deliberately preserved and the rerun must detect and reuse it",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "serokell/tezos-packaging",
+    "pr_number": 730,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by DMozhevitin (MIT); verbatim comment not stored. Source: https://github.com/serokell/tezos-packaging/pull/730#discussion_r1342840833 at baking/src/tezos_baking/tezos_setup_wizard.py:599.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

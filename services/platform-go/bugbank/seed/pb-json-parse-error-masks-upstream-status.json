@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-json-parse-error-masks-upstream-status",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "json-parse-error-masks-upstream-status",
+  "category": "error-handling",
+  "trigger": "Non-JSON upstream body makes res.json throw and catch overwrites assigned status",
+  "guard_missing": "Parse JSON in separate try or check content-type before assigning generic status",
+  "root_cause": "res.json() inside the shared try throws on non-JSON bodies, and catch overwrites the real upstream status.",
+  "example": "Upstream nginx HTML error page parsed as JSON throws SyntaxError, client receives generic bad gateway",
+  "fix_example": "Check content-type before parsing; on non-JSON, return the upstream status with captured body text.",
+  "trap": "When upstream always returns valid JSON, parse cannot throw.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bio-xyz/BioAgents",
+    "pr_number": 183,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jiggyjo11 (unknown); verbatim comment not stored. Source: https://github.com/bio-xyz/BioAgents/pull/183#discussion_r3324260351 at src/routes/tools/contacts.ts:28.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

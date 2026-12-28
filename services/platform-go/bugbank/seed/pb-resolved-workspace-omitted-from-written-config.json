@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-resolved-workspace-omitted-from-written-config",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "resolved-workspace-omitted-from-written-config",
+  "category": "data-integrity",
+  "trigger": "Init writes config from page id only, dropping workspace resolved from auth",
+  "guard_missing": "Pass resolved workspace identifier into generated config always",
+  "root_cause": "Init writes config from page id only, omitting workspace id resolved from auth.",
+  "example": "Multi-workspace token resolves workspace; next command fails ambiguity without env var",
+  "fix_example": "Pass resolved auth workspace id to config builder and always write it.",
+  "trap": "when token maps to a single workspace or workspace is stored elsewhere",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "makenotion/lore",
+    "pr_number": 177,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Iron-Ham (MIT); verbatim comment not stored. Source: https://github.com/makenotion/lore/pull/177#discussion_r3175584530 at src/cli/commands/init.ts:229.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

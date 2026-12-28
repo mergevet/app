@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pre-write-read-aborts-state-update",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "pre-write-read-aborts-state-update",
+  "category": "concurrency",
+  "trigger": "Fallible read awaited before primary state write, aborting close on failure",
+  "guard_missing": "Write terminal state first and treat auxiliary read failures as partial failures",
+  "root_cause": "Auxiliary markdown read awaited before state write; its rejection aborts the task close.",
+  "example": "Markdown fetch rejects with 429, so task close never writes done state",
+  "fix_example": "Write state and Done At first; run markdown check afterward and report partial failures.",
+  "trap": "when the read is required to compute the state being written",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "makenotion/lore",
+    "pr_number": 717,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Iron-Ham (MIT); verbatim comment not stored. Source: https://github.com/makenotion/lore/pull/717#discussion_r3249310776 at src/core/task.ts:795.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}
