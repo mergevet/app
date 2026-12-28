@@ -51,8 +51,18 @@ func gateDemotionReason(finding ReviewFinding, seenAnchors map[string]string) st
 	// claim whose quoted line interpolates or increments is disproven
 	// by the citation itself (voidful/PalmRender#359 grappleId).
 	if (strings.Contains(title, "constant literal")) &&
-		(strings.Contains(evidence, "${") || strings.Contains(evidence, "++") || strings.Contains(evidence, "+=")) {
+		(strings.Contains(evidence, "${") || strings.Contains(evidence, "++") || strings.Contains(evidence, "+=") ||
+			strings.Contains(evidence, "`") || strings.Contains(evidence, "[REDACTED]")) {
 		return "evidence contradicts constant claim"
+	}
+
+	// Process Arguments interpolation is the classic hardening class
+	// from external calibration (unitystation/PuduLauncher#41, both
+	// rounds): validated inputs and shell-free exec make it
+	// defense-in-depth unless unvalidated input reaches a shell.
+	if strings.Contains(title, "arguments") && strings.Contains(title, "interpolat") &&
+		!strings.Contains(title, "shell") && !strings.Contains(title, "unvalidated") {
+		return "arguments interpolation hardening"
 	}
 
 	// Known-safe idiom: reading a nil map in Go returns the zero
