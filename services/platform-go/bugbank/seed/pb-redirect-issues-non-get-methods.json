@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-redirect-issues-non-get-methods",
+  "bank": "production",
+  "language": "Rust",
+  "class": "redirect-issues-non-get-methods",
+  "category": "api-contract",
+  "trigger": "Redirect condition excludes only POST so PUT, DELETE and PATCH get redirected",
+  "guard_missing": "Restrict redirects to GET and HEAD methods only",
+  "root_cause": "Redirect condition only excludes POST, so PUT, PATCH and DELETE requests receive redirect responses instead of normal handling.",
+  "example": "SPA fallback redirects a PUT request to the HTML shell",
+  "fix_example": "Redirect only when method is GET or HEAD, and skip JavaScript-originated AJAX requests.",
+  "trap": "When only browser GET navigations can reach the redirect path.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "fastn-stack/fastn-old",
+    "pr_number": 593,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by amitu (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/fastn-stack/fastn-old/pull/593#discussion_r1014623743 at src/commands/serve.rs:173.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust",
+      "protocol-spec"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-coercion-before-validation-accepts-non-string",
+  "bank": "production",
+  "language": "Rust",
+  "class": "coercion-before-validation-accepts-non-string",
+  "category": "api-contract",
+  "trigger": "Validator type-checks value after lossy coercion to string",
+  "guard_missing": "Type check applied to original value before coerced copy",
+  "root_cause": "Validator checks type after lossy float-to-string coercion, accepting non-string values",
+  "example": "Float attribute accepted as string filename instead of rejected",
+  "fix_example": "Validate the original value's string type before coercion to the string parameter",
+  "trap": "Any scalar is intentionally accepted as text",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "alessiopcc/glidesh",
+    "pr_number": 73,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/alessiopcc/glidesh/pull/73#discussion_r4901742359 at src/config/plan.rs:1103.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

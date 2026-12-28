@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unvalidated-map-keys-panic-conversion",
+  "bank": "production",
+  "language": "Go",
+  "class": "unvalidated-map-keys-panic-conversion",
+  "category": "api-contract",
+  "trigger": "Loosely typed map is converted by length or fixed positions without validating its keys",
+  "guard_missing": "Validate that keys match the expected field names before conversion",
+  "root_cause": "Conversion indexes fixed map keys without validating presence, panicking on arbitrary validator keys.",
+  "example": "User YAML validator with three arbitrary keys panics during compatibility conversion",
+  "fix_example": "Validate validator map has check, assert, expect keys before positional conversion; return error otherwise.",
+  "trap": "Not a bug when input was already schema-validated before reaching the conversion code",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "httprunner/hrp",
+    "pr_number": 118,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by debugtalk (Apache-2.0); verbatim comment not stored. Source: https://github.com/httprunner/hrp/pull/118#discussion_r816829680 at convert.go:85.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

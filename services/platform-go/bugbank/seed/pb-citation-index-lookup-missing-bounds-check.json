@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-citation-index-lookup-missing-bounds-check",
+  "bank": "production",
+  "language": "Python",
+  "class": "citation-index-lookup-missing-bounds-check",
+  "category": "error-handling",
+  "trigger": "Model-produced citation index looks up a sentence without a bounds check.",
+  "guard_missing": "No validation that the index exists in the sentence mapping before lookup.",
+  "root_cause": "Model-produced citation index is looked up in sentence mapping without bounds check, raising KeyError.",
+  "example": "A hallucinated citation number crashes output processing with an unhandled KeyError.",
+  "fix_example": "Validate citation index exists in sentence mapping before lookup, or reject out-of-range indexes upstream.",
+  "trap": "Upstream parsing already clamps or rejects out-of-range indexes.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ibm-granite/granite-io",
+    "pr_number": 211,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by frreiss (Apache-2.0); verbatim comment not stored. Source: https://github.com/ibm-granite/granite-io/pull/211#discussion_r2164734514 at src/granite_io/io/citations/citations.py:124.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

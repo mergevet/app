@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-static-assets-blocked-by-auth-middleware",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "static-assets-blocked-by-auth-middleware",
+  "category": "api-contract",
+  "trigger": "Auth middleware guards all paths but only exempts /_next, /favicon and /public prefixes",
+  "guard_missing": "Root-served public assets such as /next.svg or /robots.txt are not matched for exemption",
+  "root_cause": "Middleware redirects unauthenticated requests for root-served public assets because exemptions omit them",
+  "example": "Unauthenticated request for /robots.txt is redirected to /signin, breaking public page assets",
+  "fix_example": "Exempt requests for paths with file extensions and common assets, or narrow the matcher to app routes",
+  "trap": "Asset lives under an already exempted prefix such as /_next",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CLoaKY233/Valymux",
+    "pr_number": 5,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/CLoaKY233/Valymux/pull/5#discussion_r3037265963 at dashboard/proxy.ts:26.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

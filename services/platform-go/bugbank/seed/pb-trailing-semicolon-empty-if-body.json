@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-trailing-semicolon-empty-if-body",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "trailing-semicolon-empty-if-body",
+  "category": "error-handling",
+  "trigger": "An if condition is terminated with a semicolon so its intended body is empty",
+  "guard_missing": "No braces after the conditional; the following statement runs unconditionally",
+  "root_cause": "Semicolon terminates the if statement so its intended guard body never executes",
+  "example": "Guard against missing geometry is written as if (cond); and the next block always executes",
+  "fix_example": "Remove the stray semicolon and brace the intended guard body",
+  "trap": "Statement whose body is intentionally empty carries the semicolon",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ECCC-MSC/msc-pygeoapi",
+    "pr_number": 476,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tomkralidis (MIT); verbatim comment not stored. Source: https://github.com/ECCC-MSC/msc-pygeoapi/pull/476#discussion_r2756381667 at theme/static/js/composables/useMap.js:24.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

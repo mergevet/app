@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-protocol-fields-parsed-from-wrong-message",
+  "bank": "production",
+  "language": "Rust",
+  "class": "protocol-fields-parsed-from-wrong-message",
+  "category": "api-contract",
+  "trigger": "New protocol parameters decoded from the legacy update type instead of the dedicated one",
+  "guard_missing": "Parse each field set from the message type the protocol defines for it",
+  "root_cause": "Operator fee scalars decoded from FEE_SCALARS update instead of dedicated OPERATOR_FEE_PARAMS update.",
+  "example": "Operator fee scalars read from fee-scalar update yield garbage or missing values",
+  "fix_example": "Decode operator fee scalars from OPERATOR_FEE_PARAMS config update message.",
+  "trap": "When the specification defines both parameter sets inside the same update message",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "op-rs/maili",
+    "pr_number": 10,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by leruaa (Apache-2.0); verbatim comment not stored. Source: https://github.com/op-rs/maili/pull/10#discussion_r1940008557 at crates/protocol/src/info/variant.rs:111.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

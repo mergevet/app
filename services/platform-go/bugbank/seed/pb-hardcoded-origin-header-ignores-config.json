@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-hardcoded-origin-header-ignores-config",
+  "bank": "production",
+  "language": "Go",
+  "class": "hardcoded-origin-header-ignores-config",
+  "category": "security",
+  "trigger": "Client builds a fixed Origin header instead of deriving it from the configured server URL",
+  "guard_missing": "Derive Origin from the configured base URL on every request",
+  "root_cause": "setOrigin adds a hardcoded localhost Origin header instead of the configured provider URL.",
+  "example": "An API client sends Origin http://localhost:8080 to a server configured at https://api.example.com, failing CSRF checks",
+  "fix_example": "Derive the Origin header from the configured provider base URL for each request.",
+  "trap": "When the server ignores Origin or the constant matches the deployment",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "DeterminateSystems/terraform-provider-hydra",
+    "pr_number": 6,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by grahamc (MPL-2.0); verbatim comment not stored. Source: https://github.com/DeterminateSystems/terraform-provider-hydra/pull/6#discussion_r620623136 at hydra/utils.go:11.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "cors"
+    ]
+  }
+}

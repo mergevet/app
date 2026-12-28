@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-reapplied-clamp-corrupts-encoded-length",
+  "bank": "production",
+  "language": "Rust",
+  "class": "reapplied-clamp-corrupts-encoded-length",
+  "category": "api-contract",
+  "trigger": "Helper applying clamp is inlined and clamp applied again before length computation",
+  "guard_missing": "No assertion that payload length stays within bounds after the first clamp",
+  "root_cause": "Clamp applied twice before length computation makes encoded length disagree with stored payload for oversize inputs.",
+  "example": "min(payload, PAYLOAD) runs twice, so oversize inputs encode shorter length than stored payload",
+  "fix_example": "Clamp payload length once inside shared length helper, called from both encoded_len and Repr.",
+  "trap": "Single clamp before length formula is correct; only double clamping corrupts.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dusk-network/canonical",
+    "pr_number": 106,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ZER0 (MPL-2.0); verbatim comment not stored. Source: https://github.com/dusk-network/canonical/pull/106#discussion_r647399992 at canon/src/id.rs:142.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

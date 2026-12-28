@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ragged-batch-flatten-includes-padding",
+  "bank": "production",
+  "language": "Python",
+  "class": "ragged-batch-flatten-includes-padding",
+  "category": "data-integrity",
+  "trigger": "Flattening a padded batch tensor whose rows contain different numbers of valid states.",
+  "guard_missing": "Select or pack only each row's valid entries before flattening the batch.",
+  "root_cause": "Flatten mixes padded entries into results when groups have different num_states values.",
+  "example": "A batch padded to maximum group size is flattened directly, mixing padding values into subsequent groups.",
+  "fix_example": "Mask entries beyond each group's num_states before flattening the padded batch tensor.",
+  "trap": "All groups share the same state count so no padding exists in the tensor.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "vicariousinc/PGMax",
+    "pr_number": 136,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by StannisZhou (MIT); verbatim comment not stored. Source: https://github.com/vicariousinc/PGMax/pull/136#discussion_r858067605 at pgmax/groups/variables.py:112.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}
