@@ -41,6 +41,16 @@ func TestGateDemotesCalibrationFalsePositives(t *testing.T) {
 			Title:    "Hardcoded localhost routes requests to the wrong server",
 			Evidence: "fetch(`http://localhost:8080/items/${id}`)",
 		}, false},
+		{"constant literal with redacted template evidence demotes", ReviewFinding{
+			Severity: "medium", File: "src/core/grapple-escape.ts", Line: 247,
+			Title:    "grappleId is a constant literal, so every start() overwrites the previous active grapple",
+			Evidence: "const grappleId = `[REDACTED]`",
+		}, true},
+		{"arguments interpolation demotes to hardening", ReviewFinding{
+			Severity: "medium", File: "PingService.cs", Line: 46,
+			Title:    "Server IP interpolated into ping Arguments string without quoting",
+			Evidence: "Arguments = pingArgs",
+		}, true},
 		{"true bug passes", ReviewFinding{
 			Severity: "medium", File: "src/plumb/gatherers/model.py", Line: 161,
 			Title:    "positive_rate crashes when a slice has only zero weights",
