@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-overbroad-iam-grant-in-loop",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "overbroad-iam-grant-in-loop",
+  "category": "security",
+  "trigger": "Iterating all registered functions to grant a shared resource permission",
+  "guard_missing": "Grant only functions whose endpoint handles the resource",
+  "root_cause": "Loop grants every registered MCP lambda read-write access to the Bedrock agent approvals table.",
+  "example": "Every MCP lambda gets read-write access to Bedrock agent approvals table",
+  "fix_example": "Grant table permission only to lambdas whose endpoint handles Bedrock agent approval routes.",
+  "trap": "All registered functions legitimately need read-write access to the table.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "awslabs/LISA",
+    "pr_number": 928,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/awslabs/LISA/pull/928#discussion_r3041445860 at lib/chat/api/mcp.ts:273.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

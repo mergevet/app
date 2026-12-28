@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-declared-size-mismatch-reported-success",
+  "bank": "production",
+  "language": "Rust",
+  "class": "declared-size-mismatch-reported-success",
+  "category": "error-handling",
+  "trigger": "Header declares more uncompressed bytes than seek table yields; short output reported success",
+  "guard_missing": "Verify written byte total matches declared uncompressed size before reporting success",
+  "root_cause": "Extractor never compares declared uncompressed size with written bytes, reporting truncated output as success.",
+  "example": "Crafted archive header claims larger size; extractor writes truncated file and exits successfully",
+  "fix_example": "Compare total written bytes with header uncompressed size; error on any mismatch.",
+  "trap": "Not a bug when output length is validated against the header before success.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rom-weaver/rom-weaver",
+    "pr_number": 2230,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by brandonocasey (AGPL-3.0); verbatim comment not stored. Source: https://github.com/rom-weaver/rom-weaver/pull/2230#discussion_r5053131792 at crates/rom-weaver-containers/src/handlers/z3ds.rs:1.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

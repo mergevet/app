@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-inactive-profile-ref-validation-skipped",
+  "bank": "production",
+  "language": "Rust",
+  "class": "inactive-profile-ref-validation-skipped",
+  "category": "data-integrity",
+  "trigger": "cache entry validated only for the active profile, leaving stale references unchecked",
+  "guard_missing": "validate cached build references across every profile, not just current",
+  "root_cause": "Cache validation checks only selected profile's build, so stale references under other profiles never heal.",
+  "example": "unused profile points to deleted coverage build, forcing full rebuild on every compile",
+  "fix_example": "Validate every profile's referenced build id exists in cached builds, then look up selected profile.",
+  "trap": "Stale references under other profiles cannot affect read builds.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "foundry-rs/foundry-core",
+    "pr_number": 338,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mablr (Apache-2.0); verbatim comment not stored. Source: https://github.com/foundry-rs/foundry-core/pull/338#discussion_r4824119653 at crates/compilers/crates/compilers/src/cache.rs:1018.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

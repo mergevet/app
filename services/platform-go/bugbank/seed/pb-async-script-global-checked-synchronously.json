@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-async-script-global-checked-synchronously",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "async-script-global-checked-synchronously",
+  "category": "concurrency",
+  "trigger": "Async script injected then its provider global checked in the same tick",
+  "guard_missing": "Await script onload, poll, or timeout before checking the global",
+  "root_cause": "Async script appended then its global checked in the same tick, so the complete state is never set.",
+  "example": "Chat widget loader appends async script then checks window.userlike; placeholder widget remains permanently",
+  "fix_example": "Wait for script onload, poll until the global exists, or retry via setTimeout.",
+  "trap": "Global is already defined or the script loads synchronously.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "calibreapp/react-live-chat-loader",
+    "pr_number": 43,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mikedijkstra (MIT); verbatim comment not stored. Source: https://github.com/calibreapp/react-live-chat-loader/pull/43#discussion_r563413254 at src/providers/userlike.js:22.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

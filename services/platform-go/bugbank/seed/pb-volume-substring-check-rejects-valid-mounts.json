@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-volume-substring-check-rejects-valid-mounts",
+  "bank": "production",
+  "language": "Go",
+  "class": "volume-substring-check-rejects-valid-mounts",
+  "category": "api-contract",
+  "trigger": "User volume option checked with strings.Contains against stack mount path",
+  "guard_missing": "Split mount spec on colon and compare container target exactly",
+  "root_cause": "Substring match against stack volume paths rejects valid user mounts sharing a prefix, like /app-data.",
+  "example": "Valid mount to /app-data rejected because stack mount /app is its substring",
+  "fix_example": "Split mount spec on colon and compare container target paths for exact equality.",
+  "trap": "User mount targets never share a substring with stack paths.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "appsody/appsody",
+    "pr_number": 962,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by groeges (unknown); verbatim comment not stored. Source: https://github.com/appsody/appsody/pull/962#discussion_r400270677 at cmd/dev_common.go:102.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

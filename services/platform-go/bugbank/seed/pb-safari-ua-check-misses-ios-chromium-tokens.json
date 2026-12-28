@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-safari-ua-check-misses-ios-chromium-tokens",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "safari-ua-check-misses-ios-chromium-tokens",
+  "category": "ui-state",
+  "trigger": "Safari user-agent check excludes only Chrome token, not CriOS or FxiOS tokens",
+  "guard_missing": "exclude all Chromium and Gecko iOS browser tokens or detect feature",
+  "root_cause": "Safari check excludes only Chrome token, so iOS CriOS and FxiOS user agents match Safari",
+  "example": "Chrome on iOS classified as Safari and takes wrong code path",
+  "fix_example": "Exclude CriOS, FxiOS, EdgiOS and OPiOS tokens or detect the browser via feature check",
+  "trap": "not a bug when only desktop Chromium user agents reach this code",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "4regab/TaskSync",
+    "pr_number": 73,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/4regab/TaskSync/pull/73#discussion_r3001916325 at tasksync-chat/src/webview-ui/adapter.js:11.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

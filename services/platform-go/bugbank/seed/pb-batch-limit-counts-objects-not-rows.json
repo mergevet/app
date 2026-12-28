@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-batch-limit-counts-objects-not-rows",
+  "bank": "production",
+  "language": "Python",
+  "class": "batch-limit-counts-objects-not-rows",
+  "category": "api-contract",
+  "trigger": "Bulk insert slices parent objects by fixed count while backend limit counts unwrapped rows",
+  "guard_missing": "Compute batch size from total unwrapped rows per object, not object count",
+  "root_cause": "Batch slicing counts Django objects while the backend limit counts unwrapped database rows.",
+  "example": "Batching 100 Django models where each expands into child rows exceeds Spanner mutation limit",
+  "fix_example": "Count unwrapped rows per object, then slice batches by total row count.",
+  "trap": "Not a bug when each object maps to exactly one database row.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "googleapis/python-spanner-django",
+    "pr_number": 775,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by IlyaFaer (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/googleapis/python-spanner-django/pull/775#discussion_r915513295 at django/db/models/query.py:1219.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

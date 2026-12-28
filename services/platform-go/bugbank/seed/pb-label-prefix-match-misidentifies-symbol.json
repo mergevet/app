@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-label-prefix-match-misidentifies-symbol",
+  "bank": "production",
+  "language": "Python",
+  "class": "label-prefix-match-misidentifies-symbol",
+  "category": "api-contract",
+  "trigger": "Comment label matched by leading element-symbol regex instead of exact symbol resolution",
+  "guard_missing": "Require exact element label or cross-check labelled mass against declared mass",
+  "root_cause": "Label parser takes the first element-symbol regex match, so Carbon resolves as calcium.",
+  "example": "Mass line comment reads Carbon, regex extracts Ca, run script deploys calcium instead of carbon",
+  "fix_example": "Require exact element labels, or check labelled element mass against declared mass and fall back.",
+  "trap": "Not a bug when labels are exact element symbols with verified masses.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ziatdinovmax/SciLink",
+    "pr_number": 794,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ziatdinovmax (unknown); verbatim comment not stored. Source: https://github.com/ziatdinovmax/SciLink/pull/794#discussion_r4404434871 at scilink/skills/_shared/structure_io.py:50.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

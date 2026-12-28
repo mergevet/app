@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ignored-publish-rejection-drops-messages",
+  "bank": "production",
+  "language": "Rust",
+  "class": "ignored-publish-rejection-drops-messages",
+  "category": "error-handling",
+  "trigger": "Publisher sends without confirm mode or channel error listener",
+  "guard_missing": "Handle channel error and retry with bounded exponential backoff",
+  "root_cause": "Publisher ignores broker channel errors, so rejected publishes are silently dropped without retry.",
+  "example": "Queue at max-length rejects publish; unchecked channel error silently drops messages",
+  "fix_example": "Enable publisher confirms, handle channel errors, retry with bounded exponential backoff.",
+  "trap": "Not a bug when the publisher awaits confirms and handles rejection errors.",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "jream.com",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (jream.com); verbatim page text not stored. Source: https://jream.com/learn/system-design/queues/backpressure.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "rust"
+    ]
+  }
+}

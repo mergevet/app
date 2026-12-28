@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-cors-multi-origin-collapsed-to-first",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "cors-multi-origin-collapsed-to-first",
+  "category": "security",
+  "trigger": "Static CORS response header set from only the first configured origin",
+  "guard_missing": "Echo validated request origin or reject multi-origin config",
+  "root_cause": "Non-OPTIONS handler sends only first configured origin as static header while preflight allows all.",
+  "example": "Allowlist has two origins; responses always send the first, so browsers on the second origin block",
+  "fix_example": "Echo request Origin after validating it is allowlisted, or permit only single-origin configuration.",
+  "trap": "Configuration permits exactly one explicit origin or a wildcard.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "awslabs/LISA",
+    "pr_number": 987,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/awslabs/LISA/pull/987#discussion_r3127131952 at mcp_server_deployer/src/lib/ecsMcpServer.ts:281. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/awslabs/LISA/pull/987#discussion_r3127131886 at lib/util/corsOriginAspect.ts:45.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "cors"
+    ]
+  }
+}
