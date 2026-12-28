@@ -146,6 +146,10 @@ func redactionSensitiveLine(line string) bool {
 type citationSource struct {
 	lines       []string
 	maskedLines []string
+	// trueLines, when non-nil, maps each local 0-based index in lines to
+	// the 1-based original file line number (0 for omission marker lines).
+	// It is nil for content without hunk-window omission markers.
+	trueLines []int
 	// redactableCache memoizes lineRedactable per line index; the drift
 	// scan would otherwise re-run the redactor on the same lines for
 	// every finding. Shared across copies of the struct value.
@@ -498,6 +502,11 @@ func (s citationSource) evidenceLineQuality(i int, evidence string) int {
 	if i < 0 || i >= len(s.lines) || evidence == "" {
 		return citationMatchNone
 	}
+	if s.trueLines != nil && (i >= len(s.trueLines) || s.trueLines[i] == 0) {
+		// Omission markers are synthetic context notes, not source code:
+		// a model quoting one is never citing repository evidence.
+		return citationMatchNone
+	}
 	best := lineMatchQuality(s.lines[i], evidence)
 	if i < len(s.maskedLines) {
 		if quality := lineMatchQuality(s.maskedLines[i], evidence); quality > best {
@@ -754,6 +763,7 @@ func buildCitationSources(contents []ReviewContentItem) map[string][]citationSou
 	sources := make(map[string][]citationSource)
 	for _, item := range contents {
 		source := citationSource{redactableCache: map[int]bool{}}
+		source.trueLines = lineNumbersForContent(item.Content)
 		for _, line := range pythonSplitLines(item.Content) {
 			source.lines = append(source.lines, normalizeCitationText(line))
 		}
@@ -856,6 +866,18 @@ func verifyCitationLine(ctx context.Context, finding ReviewFinding, sources map[
 	for _, source := range sources[finding.File] {
 		if ctx.Err() != nil {
 			return 0, false
+		}
+		if source.trueLines != nil {
+			// Model findings carry true original file line numbers. Map the
+			// claimed true line to the local index in the shown windowed
+			// content for matching, then translate the verified local line
+			// back to its true original file line number. Drift and window
+			// ranges then operate purely on local indices.
+			claimedLocal := localLineForTrueLine(source.trueLines, finding.Line)
+			if local, ok := verifyCitationInSource(ctx, source, claimedLocal, variants); ok && local >= 1 && local <= len(source.trueLines) && source.trueLines[local-1] > 0 {
+				return source.trueLines[local-1], true
+			}
+			continue
 		}
 		if line, ok := verifyCitationInSource(ctx, source, finding.Line, variants); ok {
 			return line, true
