@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-removed-unpack-leaves-used-variable-undefined",
+  "bank": "production",
+  "language": "Python",
+  "class": "removed-unpack-leaves-used-variable-undefined",
+  "category": "api-contract",
+  "trigger": "A destructuring assignment is deleted while a later line still references one bound name",
+  "guard_missing": "delete or rebind every variable whose only assignment was removed",
+  "root_cause": "Destructuring split was deleted, but the endpoint template still references id, raising NameError on every request.",
+  "example": "Removing split-based tuple binding leaves the id variable referenced in the request path",
+  "fix_example": "Use self.name, the document key the split produced, in place of the removed id variable.",
+  "trap": "Not a bug when the same name is bound by another parameter or import",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "frappe/mail",
+    "pr_number": 447,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/frappe/mail/pull/447#discussion_r3128924117 at mail/server/doctype/message_queue/message_queue.py:79.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

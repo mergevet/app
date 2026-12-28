@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-isoch-cancel-clobbers-packet-lengths",
+  "bank": "production",
+  "language": "Rust",
+  "class": "isoch-cancel-clobbers-packet-lengths",
+  "category": "api-contract",
+  "trigger": "Cancelling an isochronous URB overwrites total actual with current TD bytes",
+  "guard_missing": "Keep earlier per-packet byte counts and derive total from descriptors",
+  "root_cause": "Cancelling isochronous URB overwrites total actual with current TD bytes, leaving earlier packets inconsistent.",
+  "example": "Two-packet isoch transfer cancelled after 64 bytes reports total 64 while packet zero keeps 192",
+  "fix_example": "Update only the stopped TD's iso descriptor, retain earlier completed packet counts, derive total from descriptors.",
+  "trap": "Not a bug when only a single-packet URB is cancelled",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "losfair/l4h",
+    "pr_number": 89,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by losfair (GPL-2.0); verbatim comment not stored. Source: https://github.com/losfair/l4h/pull/89#discussion_r4508406394 at host/l4h-usbd/src/main.rs:367.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

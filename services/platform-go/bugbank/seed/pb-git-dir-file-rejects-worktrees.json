@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-git-dir-file-rejects-worktrees",
+  "bank": "production",
+  "language": "Rust",
+  "class": "git-dir-file-rejects-worktrees",
+  "category": "api-contract",
+  "trigger": "Repo validation requires .git to be a directory, rejecting file-style gitdirs",
+  "guard_missing": "Validate with git rev-parse --is-inside-work-tree instead of filesystem shape",
+  "root_cause": "Repository validation checks .git is directory, rejecting valid worktrees and submodules whose .git is a file.",
+  "example": "Worktree or submodule with .git file pointing at real gitdir gets rejected as not a repository",
+  "fix_example": "Validate with git rev-parse --is-inside-work-tree instead of checking .git filesystem shape.",
+  "trap": "Requiring .git directory is correct when tool must operate only on primary checkout",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "delinoio/dexdex",
+    "pr_number": 235,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/delinoio/dexdex/pull/235#discussion_r2778574181 at crates/git_ops/src/patch.rs:237.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

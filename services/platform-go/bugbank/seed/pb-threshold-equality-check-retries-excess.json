@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-threshold-equality-check-retries-excess",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "threshold-equality-check-retries-excess",
+  "category": "api-contract",
+  "trigger": "Retry loop compares progress against exact target using inequality instead of at-least",
+  "guard_missing": "Check should treat values at or above target as satisfied",
+  "root_cause": "The health check requires redundancy to equal the default, so redundancy above the default is treated as unhealthy and retried.",
+  "example": "Health check retries whenever redundancy differs from three, even when redundancy is four",
+  "fix_example": "Treat redundancy at or above the default threshold as healthy instead of requiring exact equality.",
+  "trap": "Not a bug when the target is an exact enum or state equality check.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SkynetLabs/skynet-webportal",
+    "pr_number": 2012,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by peterjan (NOASSERTION); verbatim comment not stored. Source: https://github.com/SkynetLabs/skynet-webportal/pull/2012#discussion_r860585582 at packages/health-check/src/utils.js:172.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

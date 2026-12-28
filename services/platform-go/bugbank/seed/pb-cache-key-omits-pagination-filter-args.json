@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cache-key-omits-pagination-filter-args",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "cache-key-omits-pagination-filter-args",
+  "category": "data-integrity",
+  "trigger": "Offset pagination policy configured without filter arguments in its cache key",
+  "guard_missing": "keyArgs must include filter arguments so distinct filters get separate cache entries",
+  "root_cause": "offsetLimitPagination keyArgs omits the filter argument, so distinct filtered queries share one cache entry.",
+  "example": "Two list queries with different filters share one cached paginated result and clobber each other",
+  "fix_example": "Pass every filter argument as keyArgs, not only the offset and limit defaults.",
+  "trap": "Not a bug when only offset and limit affect results.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "freeCodeCamp/chapter",
+    "pr_number": 2340,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gikf (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/freeCodeCamp/chapter/pull/2340#discussion_r1114806068 at client/src/pages/_app.tsx:61.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-injected-field-violates-strict-tool-schema",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "injected-field-violates-strict-tool-schema",
+  "category": "api-contract",
+  "trigger": "Code adds cwd field to tool payload whose published schema forbids extra properties",
+  "guard_missing": "Validate payload against declared strict schema before injecting field",
+  "root_cause": "Injecting cwd into shell_session_exec payload violates its published strict schema forbidding additional properties.",
+  "example": "Middleware injects working directory key into session tool call with additionalProperties false",
+  "fix_example": "Restrict cwd injection to tools whose schema accepts it; reuse session's established working directory.",
+  "trap": "Not a bug when receiver schema permits extra properties or includes cwd.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "zhu1090093659/deepseek-pp",
+    "pr_number": 457,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by zhu1090093659 (Apache-2.0); verbatim comment not stored. Source: https://github.com/zhu1090093659/deepseek-pp/pull/457#discussion_r3690705730 at core/tool/local-skill-cwd.ts:24.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

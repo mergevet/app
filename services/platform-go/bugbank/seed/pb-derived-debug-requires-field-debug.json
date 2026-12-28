@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-derived-debug-requires-field-debug",
+  "bank": "production",
+  "language": "Rust",
+  "class": "derived-debug-requires-field-debug",
+  "category": "api-contract",
+  "trigger": "Debug derive added on struct holding non-Debug trait object field",
+  "guard_missing": "Hand-write Debug impl or drop derive instead of adding bound",
+  "root_cause": "Deriving Debug on a struct holding a trait object fails because that trait object does not implement Debug.",
+  "example": "Derived Debug on wrapper over dyn Trait without Debug fails compilation",
+  "fix_example": "Implement Debug manually with finish_non_exhaustive, or omit Debug from the derive list so compilation succeeds.",
+  "trap": "Not a bug when every field's type already implements Debug, including the trait object.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "teloxide/teloxide-core",
+    "pr_number": 131,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by WaffleLapkin (MIT); verbatim comment not stored. Source: https://github.com/teloxide/teloxide-core/pull/131#discussion_r739821384 at src/adaptors/erased.rs:18.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}
