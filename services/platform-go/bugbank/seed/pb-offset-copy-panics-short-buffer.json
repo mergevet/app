@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-offset-copy-panics-short-buffer",
+  "bank": "production",
+  "language": "Rust",
+  "class": "offset-copy-panics-short-buffer",
+  "category": "api-contract",
+  "trigger": "Directory entries copied into guest buffer at offset without checking remaining length",
+  "guard_missing": "Bounds-check offset plus entry size against buffer length before copying",
+  "root_cause": "Directory entries are copied at a guest-supplied offset without checking that the buffer has room, so copy_from_slice panics.",
+  "example": "Guest passes a tiny buffer with a large cookie; copy_from_slice panics the host runtime",
+  "fix_example": "Bounds-check offset plus entry size against buffer length and return an error or clamped count.",
+  "trap": "Not a bug when caller guarantees the buffer fits or copy clamps to fit",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CraneStation/wasi-common",
+    "pr_number": 116,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kubkon (Apache-2.0); verbatim comment not stored. Source: https://github.com/CraneStation/wasi-common/pull/116#discussion_r335135503 at src/sys/unix/linux/hostcalls_impl.rs:127.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

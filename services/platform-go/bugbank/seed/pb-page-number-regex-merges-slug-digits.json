@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-page-number-regex-merges-slug-digits",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "page-number-regex-merges-slug-digits",
+  "category": "api-contract",
+  "trigger": "Page number derived by stripping non-digits from URL whose slug contains digits",
+  "guard_missing": "Use trailing path segment or router-supplied page metadata instead",
+  "root_cause": "Stripping all non-digits from the whole URL merges digits from the slug into the page number.",
+  "example": "Category slug containing 12 makes page number parse as 123 instead of 3",
+  "fix_example": "Read the page number from router source metadata, or parse only the trailing page path segment.",
+  "trap": "Not a bug when slug and URL format guarantee digits appear only in the page segment.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "frontity/frontity",
+    "pr_number": 881,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by luisherranz (Apache-2.0); verbatim comment not stored. Source: https://github.com/frontity/frontity/pull/881#discussion_r738298672 at packages/mars-theme/src/components/nav.js:13.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

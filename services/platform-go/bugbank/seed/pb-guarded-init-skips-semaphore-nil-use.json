@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-guarded-init-skips-semaphore-nil-use",
+  "bank": "production",
+  "language": "Go",
+  "class": "guarded-init-skips-semaphore-nil-use",
+  "category": "concurrency",
+  "trigger": "Concurrency limit below zero skips semaphore initialization entirely",
+  "guard_missing": "Later use path assumes initialization and calls Acquire on nil",
+  "root_cause": "Negative concurrency limit skips semaphore initialization, so the later Acquire call dereferences a nil semaphore.",
+  "example": "A feature flag disabling a pool skips creation, and callers panic on nil",
+  "fix_example": "Always initialize the semaphore regardless of the configured limit, or guard Acquire with a nil check.",
+  "trap": "When every configuration path initializes the resource before use, panic is impossible",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "karimra/gnmic",
+    "pr_number": 239,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by karimra (Apache-2.0); verbatim comment not stored. Source: https://github.com/karimra/gnmic/pull/239#discussion_r535827488 at outputs/file/file.go:120.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

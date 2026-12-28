@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-seqlock-writer-breaks-version-protocol",
+  "bank": "production",
+  "language": "Rust",
+  "class": "seqlock-writer-breaks-version-protocol",
+  "category": "concurrency",
+  "trigger": "Writer publishes sequence lock by writing version bitwise-or one first",
+  "guard_missing": "Odd pre-write version must equal previous version plus one for retry detection",
+  "root_cause": "Pre-write odd version uses bitwise-or instead of incrementing, so a concurrent reader can accept a torn read.",
+  "example": "Guest reader computes odd version from stale value and accepts a torn read",
+  "fix_example": "Write odd version+1, publish fields, then write even version+2 so the sequence stays monotonic.",
+  "trap": "Writers only of even-to-odd monotonic versions following the kernel protocol are safe",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "losfair/l4h",
+    "pr_number": 231,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by CommaBot (GPL-2.0); verbatim comment not stored. Source: https://github.com/losfair/l4h/pull/231#discussion_r4664896002 at host/l4h-hvm/src/x86/pvclock.rs:83.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

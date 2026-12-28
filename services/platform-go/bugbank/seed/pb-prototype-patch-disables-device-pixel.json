@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-prototype-patch-disables-device-pixel",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "prototype-patch-disables-device-pixel",
+  "category": "ui-state",
+  "trigger": "Deleting prototype property at module load, before config, for every user",
+  "guard_missing": "Patch must be gated on detected need; memoization makes late install unreliable",
+  "root_cause": "Prototype deletion at module load makes winit memoize no device-pixel support, rounding DPI framebuffers.",
+  "example": "Deleting devicePixelContentBoxSize makes winit memoize no support, so fractional-DPI browsers look blurry",
+  "fix_example": "Remove prototype deletion; fix render scale in winit or use targeted reversible workaround.",
+  "trap": "Prototype patching is legitimate when targeted reversible workaround for one browser is meant",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "decentraland/bevy-explorer",
+    "pr_number": 1538,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by regenesis-claw (Apache-2.0); verbatim comment not stored. Source: https://github.com/decentraland/bevy-explorer/pull/1538#discussion_r4347033510 at deploy/web/engine/engine.js:12.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

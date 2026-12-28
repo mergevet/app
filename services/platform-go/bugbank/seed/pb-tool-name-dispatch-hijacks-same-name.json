@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tool-name-dispatch-hijacks-same-name",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "tool-name-dispatch-hijacks-same-name",
+  "category": "api-contract",
+  "trigger": "Special-case behavior dispatched on a bare tool name without checking provider identity",
+  "guard_missing": "Dispatch must be qualified by verified provider or descriptor identity, not name alone",
+  "root_cause": "Dispatch special-cases the bare tool name, hijacking same-named third-party tools into Shell-specific parsing.",
+  "example": "Any third-party MCP tool with the same name gets shell-specific result parsing applied",
+  "fix_example": "Qualify the special case by verified provider or descriptor identity, not the bare tool name.",
+  "trap": "Not a bug when only one trusted built-in provider can register that name.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "zhu1090093659/deepseek-pp",
+    "pr_number": 483,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by zhu1090093659 (Apache-2.0); verbatim comment not stored. Source: https://github.com/zhu1090093659/deepseek-pp/pull/483#discussion_r3701375083 at core/mcp/client.ts:171.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

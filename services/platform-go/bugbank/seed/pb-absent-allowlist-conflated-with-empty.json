@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-absent-allowlist-conflated-with-empty",
+  "bank": "production",
+  "language": "Python",
+  "class": "absent-allowlist-conflated-with-empty",
+  "category": "data-integrity",
+  "trigger": "Missing protect-list parameter treated as empty list so exclusion check passes for all",
+  "guard_missing": "Absent parameter should skip pruning instead of failing open",
+  "root_cause": "An absent protect list becomes an empty set, so the exclusion check passes and pruning drops transitively required packages.",
+  "example": "Caller omits roots and pruning drops numpy although torch transitively requires it",
+  "fix_example": "Skip pruning when the protect list is absent, and prune only packages outside a provided list.",
+  "trap": "Not a bug when an empty list genuinely means protect nothing and prune everything",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "runpod/flash",
+    "pr_number": 390,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by OneAsterisk (MIT); verbatim comment not stored. Source: https://github.com/runpod/flash/pull/390#discussion_r4380786529 at src/runpod_flash/cli/commands/build.py:1212.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

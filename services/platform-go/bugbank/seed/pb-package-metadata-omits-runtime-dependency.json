@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-package-metadata-omits-runtime-dependency",
+  "bank": "production",
+  "language": "Python",
+  "class": "package-metadata-omits-runtime-dependency",
+  "category": "api-contract",
+  "trigger": "Imported modules used on package runtime paths absent from declared install dependencies",
+  "guard_missing": "Dependency list never checked against modules imported at runtime",
+  "root_cause": "Install requirements omit modules imported on runtime paths, so fresh installs raise ModuleNotFoundError.",
+  "example": "Fresh sdk install raises ModuleNotFoundError for tiktoken on first detection call",
+  "fix_example": "Declare every runtime-imported dependency in install requirements; move dev-only libraries out of runtime list.",
+  "trap": "Not a bug when modules serve only optional extras or documented dev flows",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "protectai/rebuff",
+    "pr_number": 88,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ristomcgehee (Apache-2.0); verbatim comment not stored. Source: https://github.com/protectai/rebuff/pull/88#discussion_r1443903764 at python-sdk/setup.py:7.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

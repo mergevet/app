@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cross-source-reconcile-picks-stale-root",
+  "bank": "production",
+  "language": "Rust",
+  "class": "cross-source-reconcile-picks-stale-root",
+  "category": "concurrency",
+  "trigger": "One of two event streams skips an update while the other applies it",
+  "guard_missing": "Reconcile assumes every root exists; no fallback for missed updates",
+  "root_cause": "Reconcile assumes both event streams deliver every update; missed one stream causes stale root or panic.",
+  "example": "Bridged update reaches tree while canonical update missed, choosing stale root or panicking",
+  "fix_example": "Track per-source updates and reconcile safely, returning error instead of expecting root to exist.",
+  "trap": "Not a bug when both streams are guaranteed complete and ordered",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "worldcoin/world-tree",
+    "pr_number": 107,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by 0xKitsune (MIT); verbatim comment not stored. Source: https://github.com/worldcoin/world-tree/pull/107#discussion_r1663203265 at src/tree/tasks.rs:134.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

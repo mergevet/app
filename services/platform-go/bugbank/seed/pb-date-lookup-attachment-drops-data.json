@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-date-lookup-attachment-drops-data",
+  "bank": "production",
+  "language": "Python",
+  "class": "date-lookup-attachment-drops-data",
+  "category": "data-integrity",
+  "trigger": "Scraped values attach only to an existing row whose date matches, silently",
+  "guard_missing": "Create the week-end record when no existing row matches",
+  "root_cause": "Weekly scraped counts attach only to existing rows whose date matches, so a missing date is silently dropped.",
+  "example": "A missing week-end row silently drops newly scraped isolated and quarantined counts",
+  "fix_example": "Create a new week-end record with the scraped dates and counts instead of reusing existing rows.",
+  "trap": "Not a bug when the scraped rows always include that week-end date",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openZH/covid_19",
+    "pr_number": 1025,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by metaodi (CC-BY-4.0); verbatim comment not stored. Source: https://github.com/openZH/covid_19/pull/1025#discussion_r480116333 at scrapers/scrape_vs.py:47.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

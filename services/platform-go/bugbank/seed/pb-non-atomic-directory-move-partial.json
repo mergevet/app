@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-non-atomic-directory-move-partial",
+  "bank": "production",
+  "language": "Rust",
+  "class": "non-atomic-directory-move-partial",
+  "category": "data-integrity",
+  "trigger": "Moving directory entries one by one fails midway, splitting data across directories",
+  "guard_missing": "Stage move and rename atomically, or roll back already-moved entries on failure",
+  "root_cause": "Renames directory entries one by one; midway failure leaves data split across old and new directories.",
+  "example": "Relocation renames half the user data files, then errors, leaving Pulsar unusable until manual repair",
+  "fix_example": "Stage move in temporary directory then rename atomically, or roll back moved entries on failure.",
+  "trap": "Not a bug when one directory rename moves whole tree atomically on same filesystem",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "autonomys/pulsar",
+    "pr_number": 294,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ParthDesai (GPL-3.0); verbatim comment not stored. Source: https://github.com/autonomys/pulsar/pull/294#discussion_r1487825661 at pulsar/src/utils.rs:413.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}
