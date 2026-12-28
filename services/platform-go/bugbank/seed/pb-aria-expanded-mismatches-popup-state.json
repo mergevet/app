@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-aria-expanded-mismatches-popup-state",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "aria-expanded-mismatches-popup-state",
+  "category": "ui-state",
+  "trigger": "Control derives aria-expanded from state that differs from the condition forcing the popup closed",
+  "guard_missing": "aria-expanded must match the same value that actually governs the popup visibility",
+  "root_cause": "aria-expanded reflects merged state while popup is forced closed when tabs are empty.",
+  "example": "Tabs component exposes aria-expanded true while Dropdown is forced closed because tabs length is zero",
+  "fix_example": "Derive aria-expanded from the same expression controlling dropdown open state.",
+  "trap": "Not a bug when aria-expanded is derived from the exact variable passed to the popup",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "react-component/tabs",
+    "pr_number": 1030,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ytahirkose (MIT); verbatim comment not stored. Source: https://github.com/react-component/tabs/pull/1030#discussion_r4819743623 at src/TabNavList/OperationNode.tsx:239.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

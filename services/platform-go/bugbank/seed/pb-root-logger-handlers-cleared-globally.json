@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-root-logger-handlers-cleared-globally",
+  "bank": "production",
+  "language": "Python",
+  "class": "root-logger-handlers-cleared-globally",
+  "category": "resource-lifecycle",
+  "trigger": "A library function clears the root logger handlers and disables propagation",
+  "guard_missing": "Dedicated module logger or save-and-restore of previous root logger configuration",
+  "root_cause": "Library code mutates the shared root logger, disabling host application logging",
+  "example": "Importing the module removes host application log handlers, silently dropping all later logs",
+  "fix_example": "Use logging.getLogger(__name__), or save and restore the previous root handlers and level",
+  "trap": "Application owns the process and intends to replace global logging",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "FreeCAD/AddonManager",
+    "pr_number": 354,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (LGPL-2.1); verbatim comment not stored. Source: https://github.com/FreeCAD/AddonManager/pull/354#discussion_r2791223835 at MacroCacheCreator.py:86.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

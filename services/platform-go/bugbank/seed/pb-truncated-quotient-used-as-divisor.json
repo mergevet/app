@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-truncated-quotient-used-as-divisor",
+  "bank": "production",
+  "language": "Rust",
+  "class": "truncated-quotient-used-as-divisor",
+  "category": "error-handling",
+  "trigger": "Integer division truncates to zero when dividend is smaller than divisor, then result divides again",
+  "guard_missing": "Check quotient is nonzero before dividing the budget by it",
+  "root_cause": "Truncated integer quotient can be zero, then dividing the budget by it panics",
+  "example": "gas_burnt below num_blocks gives gas_per_block zero and budget division panics",
+  "fix_example": "Early return when the computed per-unit quotient equals zero before dividing the budget",
+  "trap": "Divisor is a constant or validated to never exceed the dividend",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Near-One/btc-light-client-contract",
+    "pr_number": 136,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Near-One/btc-light-client-contract/pull/136#discussion_r2898422585 at relayer/src/adaptive_batch.rs:86.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

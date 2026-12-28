@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unused-backend-env-vars-required",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unused-backend-env-vars-required",
+  "category": "error-handling",
+  "trigger": "Selected backend ignores credentials that another backend requires at startup.",
+  "guard_missing": "Validate each setting only when the chosen backend consumes it.",
+  "root_cause": "Startup reads backend credentials unconditionally, panicking even when sqlite backend ignores them.",
+  "example": "Embedded database selected but remote host credentials still demanded, so valid startup panics.",
+  "fix_example": "Read and validate host, user, password only when the selected backend actually needs them.",
+  "trap": "When all backends genuinely share the same required settings",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "confidential-containers/simple-kbs",
+    "pr_number": 30,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dubek (Apache-2.0); verbatim comment not stored. Source: https://github.com/confidential-containers/simple-kbs/pull/30#discussion_r928622878 at src/db.rs:48.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

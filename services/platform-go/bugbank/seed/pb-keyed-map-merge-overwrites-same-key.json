@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-keyed-map-merge-overwrites-same-key",
+  "bank": "production",
+  "language": "Python",
+  "class": "keyed-map-merge-overwrites-same-key",
+  "category": "data-integrity",
+  "trigger": "Merging two keyed feature maps by flat dictionary update",
+  "guard_missing": "Duplicate-key values must merge fields instead of replacing whole entries",
+  "root_cause": "Flat dictionary update replaces whole feature entries, dropping batch fields on key collision",
+  "example": "Realtime feature dictionary update replaces batch feature fields for matching identifier key",
+  "fix_example": "Merge colliding entries field-by-field instead of replacing the whole value",
+  "trap": "Keys never collide or wholesale replacement is the intended behavior",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Skyvern-AI/wyvern",
+    "pr_number": 48,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by wintonzheng (NOASSERTION); verbatim comment not stored. Source: https://github.com/Skyvern-AI/wyvern/pull/48#discussion_r1315415030 at wyvern/wyvern_request.py:82.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

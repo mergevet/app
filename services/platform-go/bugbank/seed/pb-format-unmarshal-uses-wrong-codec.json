@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-format-unmarshal-uses-wrong-codec",
+  "bank": "production",
+  "language": "Go",
+  "class": "format-unmarshal-uses-wrong-codec",
+  "category": "api-contract",
+  "trigger": "A format-specific unmarshal method decodes input bytes with a different format codec",
+  "guard_missing": "Decoder must match the wire format the method claims to accept",
+  "root_cause": "UnmarshalJSON decodes bytes with CBOR codec, so valid JSON payloads fail to parse.",
+  "example": "UnmarshalJSON calls a CBOR decoder, so every valid JSON payload fails to parse",
+  "fix_example": "Decode UnmarshalJSON input using the JSON codec matching the declared wire format.",
+  "trap": "Not a bug when both formats share an identical encoding, such as plain text passthrough",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "filecoin-project/go-fil-markets",
+    "pr_number": 796,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rvagg (NOASSERTION); verbatim comment not stored. Source: https://github.com/filecoin-project/go-fil-markets/pull/796#discussion_r1296668847 at retrievalmarket/bindnodeoptions.go:109.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

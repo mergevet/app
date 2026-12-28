@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nil-upper-bound-treats-range-as-empty",
+  "bank": "production",
+  "language": "Go",
+  "class": "nil-upper-bound-treats-range-as-empty",
+  "category": "api-contract",
+  "trigger": "Bounded iterator's HasNext returns false when upper bound is nil, meaning unbounded scan",
+  "guard_missing": "Nil upper-bound check returning cursor validity instead of comparison result",
+  "root_cause": "HasNext treats nil upper bound as exhausted, so unbounded prefix or range scans return no rows.",
+  "example": "Prefix scan iterator with no stop prefix returns zero rows, silently emptying results",
+  "fix_example": "When upper bound is nil, return whether next key exists; otherwise compare next key against bound.",
+  "trap": "When nil bound is intentionally invalid input rejected at construction.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ledgerwatch/erigon-lib",
+    "pr_number": 803,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by elee1766 (Apache-2.0); verbatim comment not stored. Source: https://github.com/ledgerwatch/erigon-lib/pull/803#discussion_r1056929969 at kv/mdbx/kv_mdbx.go:620.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

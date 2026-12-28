@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-presence-assumed-for-unbound-fields",
+  "bank": "production",
+  "language": "Rust",
+  "class": "presence-assumed-for-unbound-fields",
+  "category": "error-handling",
+  "trigger": "Validator marks fields present that the runtime never binds",
+  "guard_missing": "Presence derived from actual runtime-injected names only",
+  "root_cause": "Validator treats every error variable field as present though runtime injects only two fields",
+  "example": "Guard tests an error field that only exists as message at runtime",
+  "fix_example": "Treat unsupported error field names as absent before applying presence rules",
+  "trap": "Reference namespace is fully bound by the runtime",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "alessiopcc/glidesh",
+    "pr_number": 58,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/alessiopcc/glidesh/pull/58#discussion_r4307764798 at src/config/checks.rs:641. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/alessiopcc/glidesh/pull/58#discussion_r4307583861 at src/config/checks.rs:384.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

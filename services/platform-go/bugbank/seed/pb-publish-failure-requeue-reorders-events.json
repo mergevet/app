@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-publish-failure-requeue-reorders-events",
+  "bank": "production",
+  "language": "Go",
+  "class": "publish-failure-requeue-reorders-events",
+  "category": "concurrency",
+  "trigger": "Failed AMQP publish pushes message back into channel behind newer queued events",
+  "guard_missing": "Hold failed message in local variable and retry before reading next item",
+  "root_cause": "Failed publish re-enqueues the message behind newer ones, breaking FIFO event ordering.",
+  "example": "Event ordering breaks after transient publish error while later events already queued",
+  "fix_example": "Hold the failed message in a local variable and retry it before reading the next.",
+  "trap": "not a bug when consumers do not depend on ordering or messages carry sequence numbers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openziti/fabric",
+    "pr_number": 742,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by plorenz (Apache-2.0); verbatim comment not stored. Source: https://github.com/openziti/fabric/pull/742#discussion_r1219915548 at events/amqp_logger.go:62.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

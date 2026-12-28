@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stop-timeout-exceeds-default-grace-period",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stop-timeout-exceeds-default-grace-period",
+  "category": "resource-lifecycle",
+  "trigger": "Service stop timeout defaults longer than the platform's default termination grace period",
+  "guard_missing": "Match the stop timeout to the platform default when unset",
+  "root_cause": "Unset grace period leaves systemd 90-second stop timeout, exceeding Kubernetes' 30-second kill.",
+  "example": "Systemd TimeoutStopSec defaults to 90s while Kubernetes kills pods after 30s",
+  "fix_example": "Default TimeoutStopSec to 30 seconds when terminationGracePeriodSeconds is unset.",
+  "trap": "Not a bug when the termination grace period is always explicitly provided.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "stackabletech/agent",
+    "pr_number": 138,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by siegfriedweber (Apache-2.0); verbatim comment not stored. Source: https://github.com/stackabletech/agent/pull/138#discussion_r619015432 at src/provider/systemdmanager/systemdunit.rs:249.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

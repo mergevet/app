@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-subprocess-timeout-passed-as-bufsize",
+  "bank": "production",
+  "language": "Python",
+  "class": "subprocess-timeout-passed-as-bufsize",
+  "category": "error-handling",
+  "trigger": "subprocess.run receives the timeout value as the second positional argument",
+  "guard_missing": "Keyword timeout= is omitted so the value binds to bufsize instead",
+  "root_cause": "Timeout passed positionally binds to bufsize, so the subprocess never times out",
+  "example": "subprocess.run(cmd, 60) sets buffering to 60 and the clone has no timeout at all",
+  "fix_example": "Pass the timeout as a keyword argument, subprocess.run(command, timeout=timeout_value)",
+  "trap": "Wrapped API takes buffering as its second positional parameter",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "FreeCAD/AddonManager",
+    "pr_number": 332,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (LGPL-2.1); verbatim comment not stored. Source: https://github.com/FreeCAD/AddonManager/pull/332#discussion_r2779663303 at AddonCatalogCacheCreator.py:422.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

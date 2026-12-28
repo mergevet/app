@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-mutation-commit-raises-valueerror",
+  "bank": "production",
+  "language": "Python",
+  "class": "empty-mutation-commit-raises-valueerror",
+  "category": "api-contract",
+  "trigger": "Row commit invokes mutate_row with an empty mutation list",
+  "guard_missing": "Short-circuit before calling mutate_row when the row has no pending mutations",
+  "root_cause": "Commit passes an empty mutation list to mutate_row, which raises ValueError contrary to the documented no-op.",
+  "example": "Committing a row with no pending changes raises ValueError instead of returning silently",
+  "fix_example": "Return early or catch the empty-mutation error in commit so a clean row commits as success.",
+  "trap": "When raising on empty mutation lists is the documented contract.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "googleapis/python-bigtable",
+    "pr_number": 1276,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by daniel-sanche (Apache-2.0); verbatim comment not stored. Source: https://github.com/googleapis/python-bigtable/pull/1276#discussion_r2734295268 at google/cloud/bigtable/row.py:471.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

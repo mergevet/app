@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-transfer-list-detaches-unattached-buffer",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "transfer-list-detaches-unattached-buffer",
+  "category": "resource-lifecycle",
+  "trigger": "Passing a resource in the transfer list without including it in message data",
+  "guard_missing": "Confirm every transfer-listed resource is reachable in the message data",
+  "root_cause": "Transfer list detaches a buffer even when it is not attached to the message, losing it",
+  "example": "postMessage(message, [buffer]) where buffer is not referenced by message still detaches buffer",
+  "fix_example": "Ensure every transfer-listed resource is attached to the message data, or omit it from the transfer list",
+  "trap": "Not a bug when every transfer-listed resource is attached to the sent message",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "docs.w3cub.com",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-28T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (docs.w3cub.com); verbatim page text not stored. Source: https://docs.w3cub.com/dom/web_workers_api/transferable_objects. Merged near-duplicate pattern: Generalized pattern from public documentation case study (raw.githubusercontent.com); verbatim page text not stored. Source: https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/web_workers_api/transferable_objects/index.md. Merged near-duplicate pattern: Generalized pattern from public documentation case study (developer.mozilla.org); verbatim page text not stored. Source: https://developer.mozilla.org/en-US/docs/Web/API/DedicatedWorkerGlobalScope/postMessage.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "typescript",
+      "js-runtime-spec"
+    ]
+  }
+}
