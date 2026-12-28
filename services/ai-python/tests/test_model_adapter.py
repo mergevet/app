@@ -1779,3 +1779,141 @@ class SeverityCalibrationPromptTests(unittest.TestCase):
         self.assertIn("max_length", _SYSTEM_PROMPT)
         self.assertIn("pre-existing, not a PR finding", _SYSTEM_PROMPT)
         self.assertIn("documents as", _SYSTEM_PROMPT)
+
+
+class HunkWindowPromptTests(unittest.TestCase):
+    MARKER_A = "/* [TRUNCATED: lines 1-949 omitted from review context] */"
+    MARKER_B = "/* [TRUNCATED: lines 1054-2500 omitted from review context] */"
+
+    def _window_content(self, end_lf=True):
+        body = [f"const line{n} = compute({n})" for n in range(950, 1054)]
+        text = "\n".join([self.MARKER_A] + body + [self.MARKER_B])
+        return text + ("\n" if end_lf else "")
+
+    def test_window_numbering_true_lines_and_marker_rendering(self):
+        from model_adapter import _line_bounds, _numbered
+
+        content = self._window_content(end_lf=True)
+        numbered = _numbered(content)
+        lines = numbered.split("\n")
+        self.assertEqual(lines[0], self.MARKER_A)
+        self.assertEqual(lines[1], "950: const line950 = compute(950)")
+        self.assertEqual(lines[54], "1003: const line1003 = compute(1003)")
+        # Second marker sits after the 104 window lines and renders unnumbered.
+        self.assertEqual(lines[105], self.MARKER_B)
+        # Phantom trailing line after trailing marker is unnumbered too.
+        self.assertEqual(lines[-1], "")
+        bounds = _line_bounds([{"path": "src/big.ts", "content": content}])
+        self.assertEqual(bounds["src/big.ts"], 1053)
+
+        # Without trailing newline, last window line is numbered 1053 and bounds match.
+        content_no_lf = self._window_content(end_lf=False)
+        lines_no_lf = _numbered(content_no_lf).split("\n")
+        self.assertEqual(lines_no_lf[105], self.MARKER_B)
+        self.assertEqual(len(lines_no_lf), 106)
+        self.assertEqual(
+            _line_bounds([{"path": "src/big.ts", "content": content_no_lf}])["src/big.ts"],
+            1053,
+        )
+
+    def test_unmarked_content_numbering_and_prompt_unchanged(self):
+        from model_adapter import _line_bounds, _numbered
+
+        plain = "alpha\nbeta\n"
+        self.assertEqual(_numbered(plain), "1: alpha\n2: beta\n3: ")
+        self.assertEqual(_line_bounds([{"path": "a.py", "content": plain}])["a.py"], 3)
+        inline = 'const s = "/* [TRUNCATED: lines 1-5 omitted from review context] */"\nconst x = 1\n'
+        self.assertEqual(_numbered(inline).split("\n")[0], '1: const s = "/* [TRUNCATED: lines 1-5 omitted from review context] */"')
+        messages = _build_messages(JOB, JOB["contents"])
+        self.assertIn("--- file: app.py (lines are numbered) ---", messages[1]["content"])
+        self.assertNotIn("hunk-window review context note", messages[1]["content"])
+
+    def test_build_messages_renders_markers_and_absence_instruction(self):
+        from model_adapter import _line_bounds, _numbered
+
+        content = self._window_content(end_lf=True)
+        item = {"path": "src/big.ts", "content": content}
+        job = dict(JOB, contents=[item])
+        messages = _build_messages(job, [item])
+        user = messages[1]["content"]
+        self.assertIn("hunk-window review context note", user)
+        self.assertIn("Absence in an omitted range is NOT evidence", user)
+        self.assertIn("NOT evidence that it does not", user)
+        self.assertIn("true original file line numbers", user)
+        self.assertIn(self.MARKER_A, user)
+        self.assertIn("1053: const line1053 = compute(1053)", user)
+        self.assertIn(
+            "--- file: src/big.ts (true original file lines numbered; unnumbered TRUNCATED lines mark omitted ranges) ---",
+            user,
+        )
+        # Bounds allow true line ~1053 (the hunk near line 1000) through parsing.
+        bounds = _line_bounds([item])
+        self.assertEqual(bounds["src/big.ts"], 1053)
+        from model_adapter import _parse_findings
+
+        raw = json.dumps(
+            {
+                "findings": [
+                    {
+                        "severity": "high",
+                        "file": "src/big.ts",
+                        "line": 1003,
+                        "title": "bug at true line 1003",
+                        "evidence": "const line1003 = compute(1003)",
+                    },
+                    {
+                        "severity": "high",
+                        "file": "src/big.ts",
+                        "line": 999999,
+                        "title": "impossible line",
+                        "evidence": "const line1003 = compute(1003)",
+                    },
+                ]
+            }
+        )
+        parsed = _parse_findings(raw, frozenset(["src/big.ts"]), bounds)
+        self.assertEqual(len(parsed), 1)
+        self.assertEqual(parsed[0]["line"], 1003)
+
+    def test_crlf_window_numbering_matches_lf_true_lines(self):
+        from model_adapter import _line_bounds, _numbered
+
+        crlf = (
+            "/* [TRUNCATED: lines 1-950 omitted from review context] */\r\n"
+            "alpha\r\nbeta\r\n"
+            "/* [TRUNCATED: lines 1050-2000 omitted from review context] */\r\n"
+            "omega\r\n"
+        )
+        lines = _numbered(crlf).split("\n")
+        self.assertEqual(lines[0], "/* [TRUNCATED: lines 1-950 omitted from review context] */")
+        self.assertEqual(lines[1], "951: alpha")
+        self.assertEqual(lines[2], "952: beta")
+        self.assertEqual(lines[3], "/* [TRUNCATED: lines 1050-2000 omitted from review context] */")
+        self.assertEqual(lines[4], "2001: omega")
+        self.assertEqual(lines[5], "2002: ")
+        self.assertEqual(
+            _line_bounds([{"path": "a.ts", "content": crlf}])["a.ts"], 2002
+        )
+
+    def test_non_lf_breaks_within_window_map_to_physical_line(self):
+        from model_adapter import _line_numbering, _numbered
+
+        # Line 951 contains an embedded U+2028: splitlines splits it into two
+        # prompt lines but physical LF numbering keeps both on line 951 (the
+        # second half follows the physical LF line rule identically to Go).
+        content = (
+            "/* [TRUNCATED: lines 1-950 omitted from review context] */\n"
+            "first\u2028second\nthird\n"
+            "/* [TRUNCATED: lines 954-1000 omitted from review context] */\n"
+        )
+        nums = _line_numbering(content)
+        self.assertIsNotNone(nums)
+        # phys line 2 is "first\u2028second": splitlines gives "first" and "second"
+        # -> phys_map maps both to physical line 2 (true line 951), then "third" phys 3 -> 952.
+        self.assertEqual(nums[1], 951)
+        self.assertEqual(nums[2], 951)
+        self.assertEqual(nums[3], 952)
+        rendered = _numbered(content).split("\n")
+        self.assertEqual(rendered[1], "951: first")
+        self.assertEqual(rendered[2], "951: second")
+        self.assertEqual(rendered[3], "952: third")

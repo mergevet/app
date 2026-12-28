@@ -503,6 +503,7 @@ func applyDeterministicSupplyChainFindings(ctx context.Context, findings []Revie
 			Evidence: f.Evidence,
 		})
 	}
+	detRaw = mapLocalFindingsToTrueLines(detRaw, contents)
 	detVerified, _, err := verifyFindingCitations(ctx, detRaw, contents)
 	if err != nil {
 		return findings, citations, err

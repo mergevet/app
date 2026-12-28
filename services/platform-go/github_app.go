@@ -1240,7 +1240,7 @@ func (s *githubAppService) runPullRequestReview(req githubAppReviewRequest) {
 		input.identity = fmt.Sprintf("pull\x00%s\x00%d\x00%s\x00%s", req.FullName, req.PullRequest, req.HeadSHA, diffHash(diff))
 	}
 	if len(fullFiles) > 0 || len(contextFiles) > 0 {
-		input.warnings = append(input.warnings, "review input was prepared with full modified files and repository context via the GitHub App")
+		input.warnings = append(input.warnings, "review input was prepared with modified-file and repository context via the GitHub App")
 	} else {
 		input.warnings = append(input.warnings, "review input was reconstructed from pull request diff excerpts via the GitHub App")
 	}
