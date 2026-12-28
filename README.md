@@ -64,7 +64,8 @@ get an evidence-backed review — no signup, no API key.
   50 reviews. Authenticated API-key traffic bypasses the anonymous budget
   and counts against the monthly quota instead. Pro raises the quota to
   200/month and Team to 500/seat/month pooled (2-seat minimum); paid
-  checkout is waitlist-only today, so no card is collected.
+  checkout is live through Dodo Payments (prices exclude tax, added at
+  checkout; activation is confirmed after payment).
 - **Authenticated on every plan:** full-codebase audit
   (`POST /v1/audits`), sandbox PoC proof (`POST /v1/audits/{job_id}/prove`),
   fail-before / pass-after patch verification

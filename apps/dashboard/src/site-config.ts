@@ -37,6 +37,18 @@ export const INSTALL_COMMANDS = {
   apiPollCurl: 'curl -sS https://mergevet.com/v1/open/reviews/{job_id}',
 } as const
 
+// Live Dodo Payments checkout links (tax-exclusive pricing; tax is added at
+// checkout). Team quantity is 2 to enforce the 2-seat minimum. These are
+// public payment links, not secrets. The API checkout path takes over when
+// the billing API reports checkout_mode 'live'.
+export const DODO_LIVE_CHECKOUT_URLS = {
+  pro: 'https://checkout.dodopayments.com/buy/pdt_0NuYq0LVBozyIhsO4r6Yk?quantity=1&redirect_url=https%3A%2F%2Fmergevet.com%2Fpricing',
+  team: 'https://checkout.dodopayments.com/buy/pdt_0NuYq7yIDuHTcuCbCBjyn?quantity=2&redirect_url=https%3A%2F%2Fmergevet.com%2Fpricing',
+} as const
+
+export const PAID_PLAN_ACTIVATION_NOTE =
+  'Activation is confirmed after payment. If your plan is not activated within one business day, email hello@mergevet.com.'
+
 export const PRICING_FACTS = {
   priceLabel: '$0',
   accessModel: 'One free PR scan — then a free account, 50 reviews/month, no credit card',
@@ -49,5 +61,5 @@ export const PRICING_FACTS = {
   maxChunks: 20,
   maxRequestBodyMiB: 8,
   sandboxTimeoutSeconds: 10,
-  paidPlanStatus: 'Pro and Team are opening soon via waitlist; billing is not live yet.',
+  paidPlanStatus: 'Pro and Team are available through live Dodo Payments checkout; prices exclude tax, added at checkout.',
 } as const
