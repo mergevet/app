@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-undefined-fails-blank-string-validation",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "undefined-fails-blank-string-validation",
+  "category": "api-contract",
+  "trigger": "Optional slug is undefined when token auth skips CI slug detection",
+  "guard_missing": "Treat nullish value as blank before applying format validation",
+  "root_cause": "Slug validation treats undefined as malformed instead of blank, throwing before upload when token auth skips slug detection.",
+  "example": "Validator rejects absent slug with format error and aborts the whole upload",
+  "fix_example": "Treat undefined or null slug as blank before format validation, rejecting only non-empty malformed strings.",
+  "trap": "Not a bug when the slug is required and absence must be rejected",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "codecov/uploader",
+    "pr_number": 823,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sorliem (Apache-2.0); verbatim comment not stored. Source: https://github.com/codecov/uploader/pull/823#discussion_r951873872 at src/index.ts:331.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

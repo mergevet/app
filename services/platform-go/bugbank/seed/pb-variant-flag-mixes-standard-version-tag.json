@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-variant-flag-mixes-standard-version-tag",
+  "bank": "production",
+  "language": "Go",
+  "class": "variant-flag-mixes-standard-version-tag",
+  "category": "api-contract",
+  "trigger": "Feature flag picks variant image while explicit standard version tag stays unchanged",
+  "guard_missing": "Validate explicit version belongs to flagged variant or override it",
+  "root_cause": "Feature flag selects the variant image path while an explicit standard version still supplies the tag.",
+  "example": "dalec image path combined with standard controller tag yields a nonexistent image",
+  "fix_example": "Validate that an explicit version belongs to the flagged variant, or override the version when the flag is set.",
+  "trap": "Not a bug when the image path is derived from the version rather than the flag",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Azure/aks-app-routing-operator",
+    "pr_number": 577,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by OliverMKing (MIT); verbatim comment not stored. Source: https://github.com/Azure/aks-app-routing-operator/pull/577#discussion_r3053131301 at pkg/manifests/nginx.go:75.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

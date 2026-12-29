@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-hardcoded-http-scheme-ignores-tls",
+  "bank": "production",
+  "language": "Go",
+  "class": "hardcoded-http-scheme-ignores-tls",
+  "category": "security",
+  "trigger": "building service URL as http even when TLS security is enabled",
+  "guard_missing": "choose http or https scheme from the TLS security configuration",
+  "root_cause": "PrometheusURL hardcodes the http scheme even when server security enables TLS and requires https.",
+  "example": "test helper returns http URL while server requires TLS, so requests fail",
+  "fix_example": "Select http or https scheme from the server security configuration when building the URL.",
+  "trap": "Not a bug when the service always runs without TLS enabled",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hyperledger-labs/orion-server",
+    "pr_number": 488,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tock-ibm (Apache-2.0); verbatim comment not stored. Source: https://github.com/hyperledger-labs/orion-server/pull/488#discussion_r1142257796 at test/setup/server_setup.go:1531.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "cleartext-transport"
+    ]
+  }
+}

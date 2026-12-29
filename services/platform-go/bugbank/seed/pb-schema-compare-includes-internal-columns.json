@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-schema-compare-includes-internal-columns",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "schema-compare-includes-internal-columns",
+  "category": "data-integrity",
+  "trigger": "schema comparison feeds a migration while an adapt flag injects internal columns",
+  "guard_missing": "comparison does not exclude internal columns added by the adapt flag",
+  "root_cause": "Schema comparison includes internal system columns, so adapted migration emits columns absent from target database",
+  "example": "generated migration adds internal columns the target lacks, so applying it fails",
+  "fix_example": "Filter internal columns out of both source and target column lists before comparing schemas",
+  "trap": "Internal columns legitimately present in both schemas and expected in the migration",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "xataio/client-ts",
+    "pr_number": 1573,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by eemmiillyy (Apache-2.0); verbatim comment not stored. Source: https://github.com/xataio/client-ts/pull/1573#discussion_r1756898654 at cli/src/utils/compareSchema.ts:24.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

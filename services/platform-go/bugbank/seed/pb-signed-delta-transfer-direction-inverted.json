@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-signed-delta-transfer-direction-inverted",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "signed-delta-transfer-direction-inverted",
+  "category": "data-integrity",
+  "trigger": "Internal-balance delta signed amount mocked as transfer with fixed direction",
+  "guard_missing": "Choose mocked transfer from and to from delta sign",
+  "root_cause": "Mocked transfer direction ignores the sign of the internal-balance delta, misstating the vault share.",
+  "example": "Withdrawing BPT from internal balance mocks user-to-vault transfer, inflating vault share",
+  "fix_example": "Choose the mocked transfer direction from the delta sign so withdrawals reverse the deposit direction.",
+  "trap": "Not a bug when only deposits reach this handler and deltas stay positive",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "balancer/balancer-subgraph-v2",
+    "pr_number": 443,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mendesfabio (MIT); verbatim comment not stored. Source: https://github.com/balancer/balancer-subgraph-v2/pull/443#discussion_r1187208285 at src/mappings/vault.ts:103.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

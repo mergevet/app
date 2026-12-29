@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-event-poll-loop-missing-pacing-delay",
+  "bank": "production",
+  "language": "Python",
+  "class": "event-poll-loop-missing-pacing-delay",
+  "category": "concurrency",
+  "trigger": "Poll loop re-polls events with no delay",
+  "guard_missing": "Inter-poll sleep after each event batch",
+  "root_cause": "Post-event sleep dropped; loop re-polls immediately, hammering controller during event bursts",
+  "example": "Removed sleep lets continuous event batches hammer controller without pause",
+  "fix_example": "Restore short sleep after each non-empty event batch before next poll",
+  "trap": "Server long-poll blocks requests until timeout, pacing polls implicitly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "maximvelichko/pyvera",
+    "pr_number": 87,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by pavoni (GPL-2.0); verbatim comment not stored. Source: https://github.com/maximvelichko/pyvera/pull/87#discussion_r173319837 at pyvera/subscribe.py:136.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-migration-edit-rename-breaks-existing-databases",
+  "bank": "production",
+  "language": "Python",
+  "class": "migration-edit-rename-breaks-existing-databases",
+  "category": "data-integrity",
+  "trigger": "A field name is changed inside an already-applied migration instead of adding a rename operation",
+  "guard_missing": "No new migration with a rename operation for existing databases",
+  "root_cause": "Editing an already-applied migration to rename a field skips a rename for existing databases",
+  "example": "Editing an applied migration to rename a column upgrades fresh installs but corrupts production",
+  "fix_example": "Revert the edit and add a new migration using RenameField, preserving existing column data on deployed databases",
+  "trap": "Unreleased migrations not yet applied anywhere may still be edited freely",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "svthalia/concrexit",
+    "pr_number": 3961,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by DeD1rk (NOASSERTION); verbatim comment not stored. Source: https://github.com/svthalia/concrexit/pull/3961#discussion_r2474145042 at website/members/migrations/0042_profile_is_minimized_alter_profile_address_city_and_more.py:16.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

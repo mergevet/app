@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nested-pool-query-self-deadlocks",
+  "bank": "production",
+  "language": "Go",
+  "class": "nested-pool-query-self-deadlocks",
+  "category": "concurrency",
+  "trigger": "Callback holds one pooled connection while issuing another query needing a connection",
+  "guard_missing": "Acquire connection outside callback or use separate pool for inner query",
+  "root_cause": "DeleteEntity holds one pooled DB connection while calling ForEachComment, which acquires another, deadlocking when pool exhausted.",
+  "example": "Database helper invoked inside connection callback stalls once connection pool is exhausted",
+  "fix_example": "Release outer connection before nested queries, or pass the existing connection into the callback.",
+  "trap": "Not a bug when pool always holds enough connections for nested callback queries",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "seed-hypermedia/mintter",
+    "pr_number": 1692,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by burdiyan (Apache-2.0); verbatim comment not stored. Source: https://github.com/seed-hypermedia/mintter/pull/1692#discussion_r1576677680 at backend/daemon/api/entities/v1alpha/entities.go:442.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}
