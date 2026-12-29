@@ -9,6 +9,8 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"sync"
@@ -730,5 +732,465 @@ func TestDodoPatchBillingSecurityGuard(t *testing.T) {
 	}, cookie, nil)
 	if downRec.Code != http.StatusOK {
 		t.Fatalf("PATCH plan=free status = %d, want 200", downRec.Code)
+	}
+}
+
+func readDodoAuditEntriesForTest(t *testing.T, dir string) []dodoActivationAuditEntry {
+	t.Helper()
+	raw, err := os.ReadFile(filepath.Join(dir, dodoActivationAuditFile))
+	if err != nil {
+		t.Fatalf("read audit log: %v", err)
+	}
+	if strings.Contains(string(raw), "whsec_") || strings.Contains(string(raw), "stranger@example.com") || strings.Contains(string(raw), "auto@example.com") {
+		t.Fatalf("audit log leaked secret or email: %s", string(raw))
+	}
+	lines := strings.Split(strings.TrimSpace(string(raw)), "\n")
+	entries := make([]dodoActivationAuditEntry, 0, len(lines))
+	for _, line := range lines {
+		if strings.TrimSpace(line) == "" {
+			continue
+		}
+		var e dodoActivationAuditEntry
+		if err := json.Unmarshal([]byte(line), &e); err != nil {
+			t.Fatalf("parse audit line %q: %v", line, err)
+		}
+		entries = append(entries, e)
+	}
+	return entries
+}
+
+func readBillingForTest(t *testing.T, mux http.Handler, cookie *http.Cookie) BillingPayload {
+	t.Helper()
+	rec := doJSONRequest(t, mux, http.MethodGet, "http://veriforge.local/v1/me/billing", nil, cookie, nil)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("GET /v1/me/billing status = %d body=%s", rec.Code, rec.Body.String())
+	}
+	var billing BillingPayload
+	if err := json.Unmarshal(rec.Body.Bytes(), &billing); err != nil {
+		t.Fatalf("decode billing: %v", err)
+	}
+	return billing
+}
+
+func TestDodoActivationReplayPendingCancelAndAudit(t *testing.T) {
+	dir := t.TempDir()
+	mux, svc := newTestUserAccountMux(t, dir)
+	user, cookie := signupTestUser(t, mux, "auto@example.com")
+	if rec := doJSONRequest(t, mux, http.MethodPatch, "http://veriforge.local/v1/me/billing", map[string]any{"plan": "free"}, cookie, nil); rec.Code != http.StatusOK {
+		t.Fatalf("reset to free status=%d body=%s", rec.Code, rec.Body.String())
+	}
+
+	secret := "whsec_" + base64.StdEncoding.EncodeToString([]byte("super-secret-dodo-webhook-key-32"))
+	fixedNow := time.Date(2026, 12, 29, 10, 0, 0, 0, time.UTC)
+	svc.now = func() time.Time { return fixedNow }
+	svc.dodo = newDodoPaymentsService(dodoPaymentsConfig{
+		Env:           "test",
+		APIKey:        "dodo_key_test",
+		WebhookSecret: secret,
+		ProductProID:  "pdt_pro_auto",
+		ProductTeamID: "pdt_team_auto",
+		PublicBaseURL: "https://mergevet.com",
+	})
+	sendSigned := func(webhookID string, payload any) *httptest.ResponseRecorder {
+		raw, err := json.Marshal(payload)
+		if err != nil {
+			t.Fatalf("marshal payload: %v", err)
+		}
+		sig := signDodoWebhookForTest(secret, webhookID, fixedNow.Unix(), raw)
+		return doDodoWebhookRequest(t, mux, raw, map[string]string{
+			"webhook-id":        webhookID,
+			"webhook-timestamp": strconv.FormatInt(fixedNow.Unix(), 10),
+			"webhook-signature": sig,
+		})
+	}
+
+	nextBilling := fixedNow.Add(30 * 24 * time.Hour).Format(time.RFC3339)
+	activePayload := map[string]any{
+		"type": "subscription.active",
+		"data": map[string]any{
+			"subscription_id":   "sub_auto_001",
+			"product_id":        "pdt_pro_auto",
+			"next_billing_date": nextBilling,
+			"customer":          map[string]any{"customer_id": "cus_auto_001", "email": user.Email},
+			"metadata":          map[string]any{"user_id": user.ID},
+		},
+	}
+	if rec := sendSigned("msg_auto_active_1", activePayload); rec.Code != http.StatusOK {
+		t.Fatalf("subscription.active status=%d body=%s", rec.Code, rec.Body.String())
+	}
+	billing := readBillingForTest(t, mux, cookie)
+	if billing.Plan != "pro" || billing.Usage.ReviewsLimit != 200 || billing.SubscriptionStatus != "active" {
+		t.Fatalf("expected pro/200 reviews/active after subscription.active, got %+v", billing)
+	}
+
+	// Replay exact event -> idempotent 200, no state change, audit duplicate_ignored.
+	if rec := sendSigned("msg_auto_active_1", activePayload); rec.Code != http.StatusOK {
+		t.Fatalf("replay status=%d", rec.Code)
+	}
+	// Replay same subscription/period under a rotated webhook-id -> still deduped by subscription id.
+	if rec := sendSigned("msg_auto_active_retry", activePayload); rec.Code != http.StatusOK {
+		t.Fatalf("rotated-id replay status=%d", rec.Code)
+	}
+	billing = readBillingForTest(t, mux, cookie)
+	if billing.Plan != "pro" || billing.CurrentPeriodEnd == nil || billing.CurrentPeriodEnd.UTC().Format(time.RFC3339) != nextBilling {
+		t.Fatalf("replay changed billing state: %+v", billing)
+	}
+
+	// Unknown account: recorded as pending, never guessed onto an existing account.
+	unknownPayload := map[string]any{
+		"type": "subscription.active",
+		"data": map[string]any{
+			"subscription_id":   "sub_unknown_001",
+			"product_id":        "pdt_pro_auto",
+			"next_billing_date": nextBilling,
+			"customer":          map[string]any{"customer_id": "cus_unknown_001", "email": "stranger@example.com"},
+		},
+	}
+	if rec := sendSigned("msg_unknown_active_1", unknownPayload); rec.Code != http.StatusOK {
+		t.Fatalf("unknown account status=%d body=%s", rec.Code, rec.Body.String())
+	}
+	if rec := sendSigned("msg_unknown_active_retry", unknownPayload); rec.Code != http.StatusOK {
+		t.Fatalf("unknown account replay status=%d", rec.Code)
+	}
+	pendingRaw, err := os.ReadFile(filepath.Join(dir, dodoPendingActivationsFile))
+	if err != nil {
+		t.Fatalf("read pending activations: %v", err)
+	}
+	var pendingFile dodoPendingActivationsFileShape
+	if err := json.Unmarshal(pendingRaw, &pendingFile); err != nil {
+		t.Fatalf("parse pending activations: %v", err)
+	}
+	if len(pendingFile.Pending) != 1 || pendingFile.Pending[0].Plan != "pro" ||
+		pendingFile.Pending[0].CustomerEmail != "stranger@example.com" ||
+		pendingFile.Pending[0].SubscriptionID != "sub_unknown_001" {
+		t.Fatalf("unexpected pending activations: %+v", pendingFile.Pending)
+	}
+	// The signed-in user must remain on Pro and the unknown event must not have created an account.
+	billing = readBillingForTest(t, mux, cookie)
+	if billing.Plan != "pro" {
+		t.Fatalf("unknown event changed existing user's plan: %+v", billing)
+	}
+
+	// Cancellation downgrades to free; replay under a new webhook-id is idempotent.
+	cancelPayload := map[string]any{
+		"type": "subscription.cancelled",
+		"data": map[string]any{"subscription_id": "sub_auto_001"},
+	}
+	if rec := sendSigned("msg_auto_cancel_1", cancelPayload); rec.Code != http.StatusOK {
+		t.Fatalf("cancel status=%d", rec.Code)
+	}
+	if rec := sendSigned("msg_auto_cancel_retry", cancelPayload); rec.Code != http.StatusOK {
+		t.Fatalf("cancel replay status=%d", rec.Code)
+	}
+	billing = readBillingForTest(t, mux, cookie)
+	if billing.Plan != "free" || billing.Usage.ReviewsLimit != 50 || billing.SubscriptionStatus != "cancelled" {
+		t.Fatalf("expected free/50 reviews/cancelled, got %+v", billing)
+	}
+
+	// Re-activate with a different subscription, then expire it -> free again.
+	secondPayload := map[string]any{
+		"type": "subscription.active",
+		"data": map[string]any{
+			"subscription_id":   "sub_auto_002",
+			"product_id":        "pdt_team_auto",
+			"next_billing_date": nextBilling,
+			"customer":          map[string]any{"email": user.Email},
+		},
+	}
+	if rec := sendSigned("msg_auto_active_2", secondPayload); rec.Code != http.StatusOK {
+		t.Fatalf("second activation status=%d", rec.Code)
+	}
+	billing = readBillingForTest(t, mux, cookie)
+	if billing.Plan != "team" || billing.Usage.ReviewsLimit != 1000 {
+		t.Fatalf("expected team/1000 pooled reviews, got %+v", billing)
+	}
+	expirePayload := map[string]any{
+		"type": "subscription.expired",
+		"data": map[string]any{"subscription_id": "sub_auto_002"},
+	}
+	if rec := sendSigned("msg_auto_expire_1", expirePayload); rec.Code != http.StatusOK {
+		t.Fatalf("expire status=%d", rec.Code)
+	}
+	billing = readBillingForTest(t, mux, cookie)
+	if billing.Plan != "free" || billing.SubscriptionStatus != "expired" {
+		t.Fatalf("expected free/expired, got %+v", billing)
+	}
+
+	// Audit log exists, is mode 0600, records decisions, and contains no secrets/emails.
+	info, err := os.Stat(filepath.Join(dir, dodoActivationAuditFile))
+	if err != nil {
+		t.Fatalf("stat audit log: %v", err)
+	}
+	if info.Mode().Perm() != 0o600 {
+		t.Fatalf("audit log mode = %o, want 0600", info.Mode().Perm())
+	}
+	entries := readDodoAuditEntriesForTest(t, dir)
+	results := map[string]int{}
+	for _, e := range entries {
+		results[e.Result]++
+		if e.EventID == "" {
+			t.Fatalf("audit entry missing event id: %+v", e)
+		}
+	}
+	if results["activated"] != 2 || results["pending_activation"] != 1 || results["duplicate_ignored"] < 3 ||
+		results["downgraded"] != 2 {
+		t.Fatalf("unexpected audit result counts: %v (entries=%+v)", results, entries)
+	}
+}
+
+func TestDodoActivationForgedUnsignedAndFailedPayment(t *testing.T) {
+	dir := t.TempDir()
+	mux, svc := newTestUserAccountMux(t, dir)
+	user, cookie := signupTestUser(t, mux, "forged@example.com")
+	if rec := doJSONRequest(t, mux, http.MethodPatch, "http://veriforge.local/v1/me/billing", map[string]any{"plan": "free"}, cookie, nil); rec.Code != http.StatusOK {
+		t.Fatalf("reset to free status=%d body=%s", rec.Code, rec.Body.String())
+	}
+
+	secret := "whsec_" + base64.StdEncoding.EncodeToString([]byte("another-secret-dodo-webhook-key-32"))
+	fixedNow := time.Date(2026, 12, 29, 11, 0, 0, 0, time.UTC)
+	svc.now = func() time.Time { return fixedNow }
+	svc.dodo = newDodoPaymentsService(dodoPaymentsConfig{
+		Env:           "test",
+		APIKey:        "dodo_key_test",
+		WebhookSecret: secret,
+		ProductProID:  "pdt_pro_forged",
+		ProductTeamID: "pdt_team_forged",
+		PublicBaseURL: "https://mergevet.com",
+	})
+
+	activePayload := map[string]any{
+		"type": "subscription.active",
+		"data": map[string]any{
+			"subscription_id": "sub_forged_001",
+			"product_id":      "pdt_pro_forged",
+			"customer":        map[string]any{"email": user.Email},
+			"metadata":        map[string]any{"user_id": user.ID},
+		},
+	}
+	raw, _ := json.Marshal(activePayload)
+
+	// Unsigned event rejected, no activation.
+	if rec := doDodoWebhookRequest(t, mux, raw, nil); rec.Code != http.StatusUnauthorized {
+		t.Fatalf("unsigned status=%d, want 401", rec.Code)
+	}
+	// Forged signature rejected, no activation.
+	forgedHeaders := map[string]string{
+		"webhook-id":        "msg_forged_1",
+		"webhook-timestamp": strconv.FormatInt(fixedNow.Unix(), 10),
+		"webhook-signature": "v1," + base64.StdEncoding.EncodeToString([]byte("forged-signature-bytes")),
+	}
+	if rec := doDodoWebhookRequest(t, mux, raw, forgedHeaders); rec.Code != http.StatusUnauthorized {
+		t.Fatalf("forged status=%d, want 401", rec.Code)
+	}
+	if billing := readBillingForTest(t, mux, cookie); billing.Plan != "free" || billing.Usage.ReviewsLimit != 50 {
+		t.Fatalf("forged/unsigned event activated plan: %+v", billing)
+	}
+
+	signAndSend := func(webhookID string, payload any) *httptest.ResponseRecorder {
+		rawPayload, err := json.Marshal(payload)
+		if err != nil {
+			t.Fatalf("marshal: %v", err)
+		}
+		sig := signDodoWebhookForTest(secret, webhookID, fixedNow.Unix(), rawPayload)
+		return doDodoWebhookRequest(t, mux, rawPayload, map[string]string{
+			"webhook-id":        webhookID,
+			"webhook-timestamp": strconv.FormatInt(fixedNow.Unix(), 10),
+			"webhook-signature": sig,
+		})
+	}
+
+	// Signed payment.failed never activates.
+	failedPayload := map[string]any{
+		"type": "payment.failed",
+		"data": map[string]any{
+			"payment_id": "pay_failed_001",
+			"product_id": "pdt_pro_forged",
+			"customer":   map[string]any{"email": user.Email},
+			"metadata":   map[string]any{"user_id": user.ID},
+		},
+	}
+	if rec := signAndSend("msg_failed_1", failedPayload); rec.Code != http.StatusOK {
+		t.Fatalf("payment.failed status=%d", rec.Code)
+	}
+	if billing := readBillingForTest(t, mux, cookie); billing.Plan != "free" {
+		t.Fatalf("payment.failed activated plan: %+v", billing)
+	}
+
+	// Signed payment.succeeded activates Pro with the 200 review quota.
+	paidPayload := map[string]any{
+		"type": "payment.succeeded",
+		"data": map[string]any{
+			"payment_id": "pay_ok_001",
+			"product_id": "pdt_pro_forged",
+			"customer":   map[string]any{"email": user.Email},
+			"metadata":   map[string]any{"user_id": user.ID},
+		},
+	}
+	if rec := signAndSend("msg_paid_1", paidPayload); rec.Code != http.StatusOK {
+		t.Fatalf("payment.succeeded status=%d", rec.Code)
+	}
+	billing := readBillingForTest(t, mux, cookie)
+	if billing.Plan != "pro" || billing.Usage.ReviewsLimit != 200 || len(billing.Invoices) != 1 {
+		t.Fatalf("expected pro/200 reviews/1 invoice, got %+v", billing)
+	}
+}
+
+func TestDodoSecretFileResolutionFailsClosed(t *testing.T) {
+	dir := t.TempDir()
+	good := filepath.Join(dir, "webhook_secret")
+	if err := os.WriteFile(good, []byte("whsec_file_secret_value\n"), 0o600); err != nil {
+		t.Fatalf("write secret: %v", err)
+	}
+	getenv := func(name string) string {
+		if name == dodoWebhookSecretFileEnvVar {
+			return good
+		}
+		return ""
+	}
+	if got := resolveDodoSecretEnv(getenv, dodoWebhookSecretEnvVar, dodoWebhookSecretFileEnvVar); got != "whsec_file_secret_value" {
+		t.Fatalf("file secret = %q", got)
+	}
+	if err := os.Chmod(good, 0o644); err != nil {
+		t.Fatalf("chmod: %v", err)
+	}
+	if got := resolveDodoSecretEnv(getenv, dodoWebhookSecretEnvVar, dodoWebhookSecretFileEnvVar); got != "" {
+		t.Fatalf("group/world-readable file must fail closed, got %q", got)
+	}
+	if err := os.Chmod(good, 0o600); err != nil {
+		t.Fatalf("chmod: %v", err)
+	}
+	link := filepath.Join(dir, "secret_link")
+	if err := os.Symlink(good, link); err != nil {
+		t.Fatalf("symlink: %v", err)
+	}
+	linkEnv := func(name string) string {
+		if name == dodoWebhookSecretFileEnvVar {
+			return link
+		}
+		return ""
+	}
+	if got := resolveDodoSecretEnv(linkEnv, dodoWebhookSecretEnvVar, dodoWebhookSecretFileEnvVar); got != "" {
+		t.Fatalf("symlink file must fail closed, got %q", got)
+	}
+	inlineEnv := func(name string) string {
+		if name == dodoWebhookSecretEnvVar {
+			return "whsec_inline_secret"
+		}
+		return ""
+	}
+	if got := resolveDodoSecretEnv(inlineEnv, dodoWebhookSecretEnvVar, dodoWebhookSecretFileEnvVar); got != "whsec_inline_secret" {
+		t.Fatalf("inline secret = %q", got)
+	}
+}
+
+func TestDodoPendingActivationAdminApply(t *testing.T) {
+	dir := t.TempDir()
+	mux, svc := newTestUserAccountMux(t, dir)
+	user, cookie := signupTestUser(t, mux, "pendingapply@example.com")
+	if rec := doJSONRequest(t, mux, http.MethodPatch, "http://veriforge.local/v1/me/billing", map[string]any{"plan": "free"}, cookie, nil); rec.Code != http.StatusOK {
+		t.Fatalf("reset to free status=%d body=%s", rec.Code, rec.Body.String())
+	}
+
+	secret := "whsec_" + base64.StdEncoding.EncodeToString([]byte("pending-secret-dodo-webhook-key-32"))
+	fixedNow := time.Date(2026, 12, 29, 12, 0, 0, 0, time.UTC)
+	svc.now = func() time.Time { return fixedNow }
+	svc.dodo = newDodoPaymentsService(dodoPaymentsConfig{
+		Env:           "test",
+		APIKey:        "dodo_key_test",
+		WebhookSecret: secret,
+		ProductProID:  "pdt_pro_pending",
+		ProductTeamID: "pdt_team_pending",
+		PublicBaseURL: "https://mergevet.com",
+	})
+	payload := map[string]any{
+		"type": "subscription.active",
+		"data": map[string]any{
+			"subscription_id": "sub_pending_001",
+			"product_id":      "pdt_team_pending",
+			"customer":        map[string]any{"customer_id": "cus_pending_001", "email": "buyer-other@example.com"},
+		},
+	}
+	raw, _ := json.Marshal(payload)
+	sig := signDodoWebhookForTest(secret, "msg_pending_1", fixedNow.Unix(), raw)
+	rec := doDodoWebhookRequest(t, mux, raw, map[string]string{
+		"webhook-id":        "msg_pending_1",
+		"webhook-timestamp": strconv.FormatInt(fixedNow.Unix(), 10),
+		"webhook-signature": sig,
+	})
+	if rec.Code != http.StatusOK {
+		t.Fatalf("unknown event status=%d", rec.Code)
+	}
+	pending := svc.store.listPendingDodoActivations()
+	if len(pending) != 1 {
+		t.Fatalf("pending count = %d, want 1", len(pending))
+	}
+
+	adminToken := strings.Repeat("a", 40)
+	env := map[string]string{"MERGEVET_ADMIN_ISSUE_TOKEN": adminToken}
+	getenv := func(name string) string {
+		if strings.HasPrefix(name, "VERIFORGE_") {
+			name = "MERGEVET_" + strings.TrimPrefix(name, "VERIFORGE_")
+		}
+		return env[name]
+	}
+	deps := adminDodoPendingDeps{users: svc, getenv: getenv, now: func() time.Time { return fixedNow }}
+	adminMux := http.NewServeMux()
+	adminMux.HandleFunc("GET /v1/internal/admin/dodo-pending", newAdminDodoPendingHandler(deps, false))
+	adminMux.HandleFunc("POST /v1/internal/admin/dodo-pending/apply", newAdminDodoPendingHandler(deps, true))
+
+	doAdmin := func(method, path string, body any, remoteAddr, token string) *httptest.ResponseRecorder {
+		var reader *bytes.Reader
+		if body != nil {
+			b, _ := json.Marshal(body)
+			reader = bytes.NewReader(b)
+		} else {
+			reader = bytes.NewReader(nil)
+		}
+		req := httptest.NewRequest(method, "http://veriforge.local"+path, reader)
+		req.RemoteAddr = remoteAddr
+		if token != "" {
+			req.Header.Set(adminIssueTokenHeader, token)
+		}
+		w := httptest.NewRecorder()
+		adminMux.ServeHTTP(w, req)
+		return w
+	}
+
+	if w := doAdmin(http.MethodGet, "/v1/internal/admin/dodo-pending", nil, "203.0.113.5:4000", adminToken); w.Code != http.StatusForbidden {
+		t.Fatalf("public listener status=%d, want 403", w.Code)
+	}
+	if w := doAdmin(http.MethodGet, "/v1/internal/admin/dodo-pending", nil, "127.0.0.1:4000", ""); w.Code != http.StatusUnauthorized {
+		t.Fatalf("missing admin token status=%d, want 401", w.Code)
+	}
+	if w := doAdmin(http.MethodGet, "/v1/internal/admin/dodo-pending", nil, "127.0.0.1:4000", "wrong-token"); w.Code != http.StatusUnauthorized {
+		t.Fatalf("wrong admin token status=%d, want 401", w.Code)
+	}
+	listRec := doAdmin(http.MethodGet, "/v1/internal/admin/dodo-pending", nil, "127.0.0.1:4000", adminToken)
+	if listRec.Code != http.StatusOK || !strings.Contains(listRec.Body.String(), pending[0].ID) {
+		t.Fatalf("list pending status=%d body=%s", listRec.Code, listRec.Body.String())
+	}
+	// Unknown field rejected at boundary.
+	if w := doAdmin(http.MethodPost, "/v1/internal/admin/dodo-pending/apply", map[string]any{
+		"pending_id": pending[0].ID, "user_id": user.ID, "extra": true,
+	}, "127.0.0.1:4000", adminToken); w.Code != http.StatusBadRequest {
+		t.Fatalf("unknown field status=%d, want 400", w.Code)
+	}
+	applyRec := doAdmin(http.MethodPost, "/v1/internal/admin/dodo-pending/apply", map[string]any{
+		"pending_id": pending[0].ID, "user_id": user.ID, "applied_by": "operator-test",
+	}, "127.0.0.1:4000", adminToken)
+	if applyRec.Code != http.StatusOK {
+		t.Fatalf("apply pending status=%d body=%s", applyRec.Code, applyRec.Body.String())
+	}
+	billing := readBillingForTest(t, mux, cookie)
+	if billing.Plan != "team" || billing.Usage.ReviewsLimit != 1000 || billing.SubscriptionStatus != "active" {
+		t.Fatalf("expected applied team plan, got %+v", billing)
+	}
+	if len(svc.store.listPendingDodoActivations()) != 0 {
+		t.Fatal("pending activation not removed after apply")
+	}
+	if w := doAdmin(http.MethodPost, "/v1/internal/admin/dodo-pending/apply", map[string]any{
+		"pending_id": pending[0].ID, "user_id": user.ID,
+	}, "127.0.0.1:4000", adminToken); w.Code != http.StatusNotFound {
+		t.Fatalf("replayed apply status=%d, want 404", w.Code)
 	}
 }
