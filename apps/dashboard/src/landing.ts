@@ -1591,6 +1591,42 @@ function buildBenchmarkProofBand(signal: AbortSignal, onNavigate?: (path: string
   section.append(container)
   return section
 }
+/* ---------- Section 2a: Startup Program ---------- */
+// Acceptance only: this section states program acceptance and nothing more.
+function buildStartupProgramSection(): HTMLElement {
+  const section = el('section', undefined, 'vf-landing-section vf-startup-program')
+  section.id = 'startup-program'
+  section.setAttribute('aria-label', 'Startup program')
+
+  const container = el('div', undefined, 'vf-landing-container')
+  const head = el('div', undefined, 'vf-landing-section-head vf-section-head-center vf-startup-head')
+  head.dataset.reveal = ''
+  head.append(
+    el('p', 'STARTUP PROGRAM', 'vf-landing-eyebrow vf-startup-eyebrow'),
+    el('h2', "Programs supporting MergeVet's next stage", 'vf-startup-subtitle'),
+  )
+
+  const card = el('article', undefined, 'vf-startup-card')
+  card.dataset.reveal = ''
+  const logo = el('img', undefined, 'vf-startup-logo')
+  logo.src = '/mongodb-logo.svg'
+  logo.setAttribute('src', '/mongodb-logo.svg')
+  logo.alt = 'MongoDB logo'
+  logo.setAttribute('alt', 'MongoDB logo')
+  logo.width = 364
+  logo.height = 110
+  logo.loading = 'lazy'
+  logo.decoding = 'async'
+  card.append(
+    logo,
+    el('h3', 'MongoDB for Startups', 'vf-startup-card-title'),
+    el('p', 'Accepted into the program', 'vf-startup-card-status'),
+  )
+
+  container.append(head, card)
+  section.append(container)
+  return section
+}
 /* ---------- Section 2b: Live Bank Stats (Bug Patterns Bank + Security Patterns Bank) ---------- */
 // Aggregate counts only, served by /v1/open/bank-stats. The security bank
 // lives in a private repository; only its signed aggregate snapshot reaches
@@ -2333,6 +2369,7 @@ export function mountLandingPage(
     notFoundContainer,
     buildHero(mountSignal, options.onNavigate),
     buildBenchmarkProofBand(mountSignal, options.onNavigate),
+    buildStartupProgramSection(),
     buildProductStories(mountSignal, options.onNavigate),
     buildBankStatsSection(mountSignal),
     buildWorkflowSection(mountSignal, options.onNavigate),
