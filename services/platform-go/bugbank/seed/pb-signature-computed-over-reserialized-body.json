@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-signature-computed-over-reserialized-body",
+  "bank": "production",
+  "language": "Go",
+  "class": "signature-computed-over-reserialized-body",
+  "category": "security",
+  "trigger": "Webhook HMAC computed over re-encoded JSON body after parsing instead of raw bytes",
+  "guard_missing": "Compute and verify HMAC on raw request bytes before any JSON decoding",
+  "root_cause": "Webhook HMAC computed over re-marshaled JSON instead of raw request bytes, breaking signature verification",
+  "example": "Handler unmarshals webhook payload, re-marshals it, then checks HMAC against the re-marshaled bytes",
+  "fix_example": "Read raw body bytes, verify HMAC with hmac.Equal over them before JSON decoding",
+  "trap": "Not a bug when signature covers a canonical form both sides serialize identically",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "mojoauth.com",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (mojoauth.com); verbatim page text not stored. Source: https://mojoauth.com/security-guides/hmac-sha256-in-go.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "go",
+      "protocol-spec"
+    ]
+  }
+}

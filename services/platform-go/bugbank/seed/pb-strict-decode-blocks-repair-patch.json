@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-strict-decode-blocks-repair-patch",
+  "bank": "production",
+  "language": "Rust",
+  "class": "strict-decode-blocks-repair-patch",
+  "category": "error-handling",
+  "trigger": "Admin token patch hits strict decode failure on unreadable old ciphertext",
+  "guard_missing": "Metadata-only existence check before updating encrypted field on repair paths",
+  "root_cause": "Existence check strictly decodes token, blocking replacement patch on unreadable legacy ciphertext",
+  "example": "Valid new instance token PATCH fails decrypting legacy ciphertext, returns 500",
+  "fix_example": "Metadata-only existence check for token replacement; keep strict decryption on auth reads",
+  "trap": "Old ciphertext decrypts, or request supplies no replacement token",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nearai/chat-api",
+    "pr_number": 407,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by think-in-universe (NOASSERTION); verbatim comment not stored. Source: https://github.com/nearai/chat-api/pull/407#discussion_r4145094020 at crates/database/src/repositories/agent_repository.rs:241.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

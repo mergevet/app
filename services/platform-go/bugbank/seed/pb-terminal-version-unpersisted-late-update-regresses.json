@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-terminal-version-unpersisted-late-update-regresses",
+  "bank": "production",
+  "language": "Rust",
+  "class": "terminal-version-unpersisted-late-update-regresses",
+  "category": "concurrency",
+  "trigger": "notify_terminated broadcasts terminal version but never stores it",
+  "guard_missing": "Termination state not persisted; later updates do not return early",
+  "root_cause": "notify_terminated broadcasts sentinel version without storing it, so late updates regress it",
+  "example": "Watchers see terminated version, pollers get older one, then late update lowers it",
+  "fix_example": "Store TERMINATED_VERSION under lock; make later update calls return early unchanged",
+  "trap": "Termination only happens after all updaters stop, so no late updates",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "knitli/recoco",
+    "pr_number": 120,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/knitli/recoco/pull/120#discussion_r2963115050 at crates/core/src/engine/stats.rs:221.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

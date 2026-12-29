@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-advance-overwrites-postponed-deadline",
+  "bank": "production",
+  "language": "Go",
+  "class": "advance-overwrites-postponed-deadline",
+  "category": "data-integrity",
+  "trigger": "Advancement recomputes deadline from completion time, overwriting deadline extended during restart",
+  "guard_missing": "Use later of stored row deadline and recomputed completion-based deadline",
+  "root_cause": "Advancement recomputes deadline from completion time, overwriting a later deadline pushed forward during startup postpone.",
+  "example": "Restart extends deadline; first tick resets it from pre-outage completion and times out node",
+  "fix_example": "Use the later of stored row deadline and recomputed completion-based deadline when extending.",
+  "trap": "Not a bug when row deadline was never extended or remains earlier",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kairos-io/AuroraBoot",
+    "pr_number": 997,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by itxaka-agent (Apache-2.0); verbatim comment not stored. Source: https://github.com/kairos-io/AuroraBoot/pull/997#discussion_r4481904712 at internal/store/gorm/batches.go:397.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

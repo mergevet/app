@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-proto-scalar-presence-check-always-passes",
+  "bank": "production",
+  "language": "Go",
+  "class": "proto-scalar-presence-check-always-passes",
+  "category": "api-contract",
+  "trigger": "Partial update uses non-nullable proto scalar whose presence check always passes",
+  "guard_missing": "Use optional proto wrapper or sentinel separating omitted from zero",
+  "root_cause": "Non-nullable proto scalar lacks presence tracking, treating omitted parameter as zero",
+  "example": "Params update absence check on min deposit scalar: omitted values are zero, fail",
+  "fix_example": "Declare proto optional wrapper; apply update only when wrapper non-nil",
+  "trap": "Presence check on optional wrapper field where nil genuinely indicates omission",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lum-network/chain",
+    "pr_number": 40,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lebascou (Apache-2.0); verbatim comment not stored. Source: https://github.com/lum-network/chain/pull/40#discussion_r1253101578 at x/dfract/handler_proposal.go:30.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

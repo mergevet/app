@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-close-omits-field-guard-checks",
+  "bank": "production",
+  "language": "Python",
+  "class": "close-omits-field-guard-checks",
+  "category": "resource-lifecycle",
+  "trigger": "close clears most fields but leaves one that a relaxed entry guard checks",
+  "guard_missing": "teardown does not clear the config field the guard reads",
+  "root_cause": "close() clears other ring fields but not ring_config, so the relaxed guard allows creating a record runtime after teardown.",
+  "example": "after engine close, create runtime passes its null check and starts a sinkless worker",
+  "fix_example": "Clear ring_config in close(), or raise when the engine is closed before creating a record runtime.",
+  "trap": "Not a bug when close() clears every field the post-close entry guard inspects",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ProjectDMX/DMI",
+    "pr_number": 131,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by zaoxing (Apache-2.0); verbatim comment not stored. Source: https://github.com/ProjectDMX/DMI/pull/131#discussion_r3950156442 at src/dmi/engine.py:264.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

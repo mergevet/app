@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-decoder-panics-on-unsupported-variant",
+  "bank": "production",
+  "language": "Rust",
+  "class": "decoder-panics-on-unsupported-variant",
+  "category": "api-contract",
+  "trigger": "Parser panics when it encounters a legal but unsupported key material format variant",
+  "guard_missing": "Skip the structure or return raw bytes for unknown formats instead of panicking",
+  "root_cause": "Decoder panics on legal but unsupported key material format variants instead of skipping or returning raw bytes.",
+  "example": "A response carries an unsupported key format and the scanner aborts with a panic",
+  "fix_example": "Skip the unknown structure or return the raw structure bytes instead of panicking on unsupported variants.",
+  "trap": "Not a bug when callers guarantee every format reaching this branch is supported",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NLnetLabs/kmip-protocol",
+    "pr_number": 40,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ximon18 (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/NLnetLabs/kmip-protocol/pull/40#discussion_r2608262030 at src/types/common.rs:445.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

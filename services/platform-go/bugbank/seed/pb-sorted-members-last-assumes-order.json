@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sorted-members-last-assumes-order",
+  "bank": "production",
+  "language": "Rust",
+  "class": "sorted-members-last-assumes-order",
+  "category": "data-integrity",
+  "trigger": "Code marks last member as signer assuming insertion order, but members arrive sorted",
+  "guard_missing": "Find the signer by identity instead of taking the positional last element",
+  "root_cause": "Signer is assumed to be the last member, but multisig_of returns members sorted, so the wrong account is marked signed.",
+  "example": "Multisig migration marks the largest account as signed and checks the wrong member status",
+  "fix_example": "Locate the signer by account identity within the members instead of taking the positional last element.",
+  "trap": "Not a bug when the member list preserves insertion order or signer is always last",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "darwinia-network/darwinia-2.0",
+    "pr_number": 272,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by boundless-forest (unknown); verbatim comment not stored. Source: https://github.com/darwinia-network/darwinia-2.0/pull/272#discussion_r1100932023 at pallet/account-migration/src/lib.rs:219.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}
