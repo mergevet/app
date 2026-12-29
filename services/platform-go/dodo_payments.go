@@ -1052,41 +1052,48 @@ func (s *userAccountStore) applyDodoWebhookEvent(ev normalizedDodoWebhookEvent) 
 	}
 
 	comp.ProcessedWebhookIDs = appendBoundedWebhookID(comp.ProcessedWebhookIDs, ev.WebhookID)
-	s.markBillingEventProcessedLocked(dedupeKey)
 
 	if err := s.persistCompleteLocked(acct.ID, comp); err != nil {
 		*acct = prevAcct
 		s.complete[acct.ID] = prevComp
-		s.processedBillingKeys = prevProcessed
 		return dodoWebhookApplyResult{}, err
 	}
 	if accountChanged {
 		if err := s.persistAccountsLocked(); err != nil {
 			*acct = prevAcct
 			s.complete[acct.ID] = prevComp
-			s.processedBillingKeys = prevProcessed
 			if rbErr := s.persistCompleteLocked(acct.ID, prevComp); rbErr != nil {
 				log.Printf("veriforge platform: failed to roll back complete.json after Dodo webhook accounts failure for %s: %v", acct.ID, rbErr)
 			}
 			return dodoWebhookApplyResult{}, err
 		}
 	}
+	if err := s.appendDodoActivationAudit(ev.auditEntry(result, acct.ID, acct.Plan, previousPlan)); err != nil {
+		*acct = prevAcct
+		s.complete[acct.ID] = prevComp
+		if rbErr := s.persistCompleteLocked(acct.ID, prevComp); rbErr != nil {
+			log.Printf("veriforge platform: failed to roll back complete.json after Dodo audit failure for %s: %v", acct.ID, rbErr)
+		}
+		if accountChanged {
+			if rbErr := s.persistAccountsLocked(); rbErr != nil {
+				log.Printf("veriforge platform: failed to roll back accounts.json after Dodo audit failure for %s: %v", acct.ID, rbErr)
+			}
+		}
+		return dodoWebhookApplyResult{}, err
+	}
+	s.markBillingEventProcessedLocked(dedupeKey)
 	if err := s.persistProcessedBillingEventsLocked(); err != nil {
 		*acct = prevAcct
 		s.complete[acct.ID] = prevComp
 		s.processedBillingKeys = prevProcessed
+		if rbErr := s.persistCompleteLocked(acct.ID, prevComp); rbErr != nil {
+			log.Printf("veriforge platform: failed to roll back complete.json after Dodo webhook dedupe failure for %s: %v", acct.ID, rbErr)
+		}
 		if accountChanged {
 			if rbErr := s.persistAccountsLocked(); rbErr != nil {
 				log.Printf("veriforge platform: failed to roll back accounts.json after Dodo webhook dedupe failure for %s: %v", acct.ID, rbErr)
 			}
 		}
-		if rbErr := s.persistCompleteLocked(acct.ID, prevComp); rbErr != nil {
-			log.Printf("veriforge platform: failed to roll back complete.json after Dodo webhook dedupe failure for %s: %v", acct.ID, rbErr)
-		}
-		return dodoWebhookApplyResult{}, err
-	}
-
-	if err := s.appendDodoActivationAudit(ev.auditEntry(result, acct.ID, acct.Plan, previousPlan)); err != nil {
 		return dodoWebhookApplyResult{}, err
 	}
 
@@ -1117,23 +1124,28 @@ func (s *userAccountStore) applyUnmatchedDodoWebhookLocked(ev normalizedDodoWebh
 	} else if ev.EventType == "payment.failed" {
 		result = "payment_failed_unknown_account"
 	}
-	s.markBillingEventProcessedLocked(dedupeKey)
 	if err := s.persistPendingDodoActivationsLocked(); err != nil {
 		s.processedBillingKeys = prevProcessed
 		s.pendingDodoActivations = prevPending
 		return dodoWebhookApplyResult{}, err
 	}
+	entry := ev.auditEntry(result, "", ev.ResolvedPlan, "")
+	entry.PendingID = pendingID
+	if err := s.appendDodoActivationAudit(entry); err != nil {
+		s.processedBillingKeys = prevProcessed
+		s.pendingDodoActivations = prevPending
+		if rbErr := s.persistPendingDodoActivationsLocked(); rbErr != nil {
+			log.Printf("veriforge platform: failed to roll back pending Dodo activations after audit failure: %v", rbErr)
+		}
+		return dodoWebhookApplyResult{}, err
+	}
+	s.markBillingEventProcessedLocked(dedupeKey)
 	if err := s.persistProcessedBillingEventsLocked(); err != nil {
 		s.processedBillingKeys = prevProcessed
 		s.pendingDodoActivations = prevPending
 		if rbErr := s.persistPendingDodoActivationsLocked(); rbErr != nil {
 			log.Printf("veriforge platform: failed to roll back pending Dodo activations: %v", rbErr)
 		}
-		return dodoWebhookApplyResult{}, err
-	}
-	entry := ev.auditEntry(result, "", ev.ResolvedPlan, "")
-	entry.PendingID = pendingID
-	if err := s.appendDodoActivationAudit(entry); err != nil {
 		return dodoWebhookApplyResult{}, err
 	}
 	return dodoWebhookApplyResult{
