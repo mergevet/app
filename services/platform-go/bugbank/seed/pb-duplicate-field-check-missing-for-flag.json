@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-duplicate-field-check-missing-for-flag",
+  "bank": "production",
+  "language": "Go",
+  "class": "duplicate-field-check-missing-for-flag",
+  "category": "api-contract",
+  "trigger": "serialized map supplies the same key twice for a scalar flag",
+  "guard_missing": "reject second occurrence before overwriting existing value",
+  "root_cause": "Deserializer lacks duplicate-field check for blinded issuance flag, so a repeated map key silently overwrites the first value.",
+  "example": "input map repeats the blinded issuance key and second value silently wins",
+  "fix_example": "Return duplicated-field error when the blinded issuance flag is already set before assigning its value.",
+  "trap": "Not a bug when the format explicitly specifies last-value-wins semantics for repeated map keys",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "vulpemventures/go-elements",
+    "pr_number": 211,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by altafan (MIT); verbatim comment not stored. Source: https://github.com/vulpemventures/go-elements/pull/211#discussion_r1008173536 at psetv2/input.go:1153.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

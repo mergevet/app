@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-filter-before-empty-check-conflates-unknown-key",
+  "bank": "production",
+  "language": "Python",
+  "class": "filter-before-empty-check-conflates-unknown-key",
+  "category": "api-contract",
+  "trigger": "filtering records by requested key before emptiness check hides unknown key",
+  "guard_missing": "validate requested key exists before empty-result early return",
+  "root_cause": "Empty-after-filter check returns None even when requested family is unknown and other families exist.",
+  "example": "misspelled family filter returns None and silently reports no copies exist",
+  "fix_example": "Return None only when GIG records no elements; raise when a requested family matches none.",
+  "trap": "GIG records no elements at all, so None legitimately means every copy was lost.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hyanwong/giglib",
+    "pr_number": 438,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/hyanwong/giglib/pull/438#discussion_r5069666517 at giglib/tools/simulation/transposable_elements.py:669.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

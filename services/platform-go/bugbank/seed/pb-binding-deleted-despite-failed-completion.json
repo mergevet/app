@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-binding-deleted-despite-failed-completion",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "binding-deleted-despite-failed-completion",
+  "category": "resource-lifecycle",
+  "trigger": "Cleanup deletes the only session binding even when completion returns failure or throws",
+  "guard_missing": "Retain the binding or a tombstone until completion succeeds or session is terminal",
+  "root_cause": "Completion failure still deletes the only session binding, eliminating retry of leaked harness session.",
+  "example": "A transient completion failure removes the session ID, so the stale sweep can never retry cleanup",
+  "fix_example": "Delete binding only after completion succeeds or session confirmed terminal or not found.",
+  "trap": "Completion failure confirms the session is already terminal or not found",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "vinilana/dotcontext",
+    "pr_number": 79,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by vinilana (MIT); verbatim comment not stored. Source: https://github.com/vinilana/dotcontext/pull/79#discussion_r3555663845 at src/integrations/shared/hookSessionStore.ts:219.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

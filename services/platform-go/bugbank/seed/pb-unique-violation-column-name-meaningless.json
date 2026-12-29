@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unique-violation-column-name-meaningless",
+  "bank": "production",
+  "language": "Go",
+  "class": "unique-violation-column-name-meaningless",
+  "category": "error-handling",
+  "trigger": "Code branches on Postgres unique_violation pgErr.ColumnName to find conflicting field",
+  "guard_missing": "Match constraint name or mapped constraint instead of column name",
+  "root_cause": "Postgres unique violations give no meaningful ColumnName for multi-column constraints, breaking matching",
+  "example": "CreateUser checks pgErr.ColumnName equals email for duplicates; this is always false",
+  "fix_example": "Match pgErr.ConstraintName against known unique constraint names instead of ColumnName",
+  "trap": "Branch already checks ConstraintName against known constraint names instead of ColumnName",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "leaderboardsgg/leaderboard-backend-go",
+    "pr_number": 60,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TheTedder (GPL-3.0); verbatim comment not stored. Source: https://github.com/leaderboardsgg/leaderboard-backend-go/pull/60#discussion_r738881263 at database/gorm_user_store.go:53.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

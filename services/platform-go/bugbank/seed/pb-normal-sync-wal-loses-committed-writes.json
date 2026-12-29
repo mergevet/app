@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-normal-sync-wal-loses-committed-writes",
+  "bank": "production",
+  "language": "Rust",
+  "class": "normal-sync-wal-loses-committed-writes",
+  "category": "data-integrity",
+  "trigger": "SQLite opened with WAL journal mode and synchronous set to NORMAL",
+  "guard_missing": "Use synchronous FULL when acknowledged commits must survive host power loss",
+  "root_cause": "SQLite WAL mode with synchronous NORMAL can lose acknowledged commits when the host restarts abruptly.",
+  "example": "Config sets journal_mode WAL and synchronous Normal, so a crash can drop committed transactions",
+  "fix_example": "Configure SQLite synchronous mode as FULL when committed writes must survive sudden host restarts.",
+  "trap": "Not a bug for a rebuildable cache or when the OS never loses buffered writes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "EspressoSystems/hotshot-query-service",
+    "pr_number": 728,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jbearer (GPL-3.0); verbatim comment not stored. Source: https://github.com/EspressoSystems/hotshot-query-service/pull/728#discussion_r1847033834 at src/data_source/storage/sql.rs:240.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

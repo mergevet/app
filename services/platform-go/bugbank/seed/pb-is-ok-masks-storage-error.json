@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-is-ok-masks-storage-error",
+  "bank": "production",
+  "language": "Rust",
+  "class": "is-ok-masks-storage-error",
+  "category": "error-handling",
+  "trigger": "Membership check calls Result::is_ok(), so storage read errors look like missing records",
+  "guard_missing": "Distinguish storage errors from not-found before deciding membership",
+  "root_cause": "Membership check calls Result::is_ok, conflating ledger storage errors with missing accounts and reporting unknown.",
+  "example": "Keystore lookup maps ledger I/O failure to is_ok() false and reports account unknown",
+  "fix_example": "Match the lookup Result and propagate storage errors while treating only Ok results as membership.",
+  "trap": "Not a bug when lookup cannot fail or callers only need boolean existence",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "EspressoSystems/seahorse",
+    "pr_number": 255,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jbearer (GPL-3.0); verbatim comment not stored. Source: https://github.com/EspressoSystems/seahorse/pull/255#discussion_r953109149 at src/lib.rs:1173.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

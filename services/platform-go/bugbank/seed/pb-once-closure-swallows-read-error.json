@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-once-closure-swallows-read-error",
+  "bank": "production",
+  "language": "Go",
+  "class": "once-closure-swallows-read-error",
+  "category": "error-handling",
+  "trigger": "sync.Once closure discards read errors and caches an empty value permanently",
+  "guard_missing": "Store the error and return it from every cached call afterward",
+  "root_cause": "Once-closure drops Stat and ReadAll errors, and the getter still returns a nil error.",
+  "example": "Stdin read fails on broken pipe, callers silently receive empty string forever",
+  "fix_example": "Store the first read error in the once closure and return it from later calls.",
+  "trap": "Not a bug when stdin read failures propagate through another checked error path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "meowshed/meowg1k",
+    "pr_number": 86,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/meowshed/meowg1k/pull/86#discussion_r2892615291 at internal/adapters/command/service.go:139.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

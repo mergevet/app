@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-repeated-join-leave-drains-grant",
+  "bank": "production",
+  "language": "Rust",
+  "class": "repeated-join-leave-drains-grant",
+  "category": "security",
+  "trigger": "Validator joins and leaves repeatedly below threshold, collecting a grant each round",
+  "guard_missing": "Grant funding once per address or lock stake across join and leave",
+  "root_cause": "Non-initial validators receive funding whenever set is small, without tracking past grants, so join-leave cycles drain gateway funds.",
+  "example": "Validator cycles join and leave on small subnet, draining gateway balance one grant at a time",
+  "fix_example": "Fund each address once, or lock stake across leave and rejoin, so repeated cycles cannot collect grants.",
+  "trap": "Not a bug when leaving forfeits a deposit larger than the grant",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "consensus-shipyard/ipc-actors",
+    "pr_number": 102,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by adlrocha (MIT); verbatim comment not stored. Source: https://github.com/consensus-shipyard/ipc-actors/pull/102#discussion_r1185018434 at gateway/src/lib.rs:727.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}
