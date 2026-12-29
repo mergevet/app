@@ -1193,6 +1193,21 @@ test("--no-context sends only the unified diff without full_files or context_fil
   assert.match(stderr, /Only that diff leaves this machine/);
 });
 
+test("review --api-key sends Authorization so repeat reviews are not anonymous", async (t) => {
+  const dir = await makeRepo(t, { "a.txt": "before\n" });
+  await writeFile(path.join(dir, "a.txt"), "after\n");
+  let capturedAuth: string | null = null;
+  const { code, stderr } = await runCliCaptured(["review", "--no-context", "--json", "--api-key", "vf_live_reviewtest"], {
+    cwd: dir,
+    fetchImpl: async (_input, init) => {
+      capturedAuth = new Headers(init?.headers).get("authorization");
+      return new Response(JSON.stringify(completedResult([])), { status: 200, headers: { "content-type": "application/json" } });
+    },
+  });
+  assert.equal(code, 0, "stderr: " + stderr);
+  assert.equal(capturedAuth, "Bearer vf_live_reviewtest");
+});
+
 test("sanitizeLine handles many unterminated OSC prefixes in linear time", () => {
   const payload = "\x1b]".repeat(25_000) + "clean";
   const started = Date.now();

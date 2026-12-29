@@ -109,6 +109,7 @@ export class MergeVetRequestError extends Error {
 
 export interface SubmitAndPollOptions {
   baseUrl: string;
+  apiKey?: string;
   diff: string;
   fullFiles?: RepoContextFile[];
   contextFiles?: RepoContextFile[];
@@ -145,10 +146,11 @@ export async function submitAndPoll(options: SubmitAndPollOptions): Promise<Open
     body.context_files = options.contextFiles;
   }
 
+  const authHeaders: Record<string, string> = options.apiKey ? { authorization: `Bearer ${options.apiKey}` } : {};
   let result = await request(options, "/v1/open/reviews", {
     method: "POST",
     body: JSON.stringify(body),
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", ...authHeaders },
     signal: AbortSignal.timeout(
       Math.min(serverWaitSeconds * 1000 + REQUEST_TIMEOUT_MARGIN_MS, options.overallTimeoutMs),
     ),
@@ -171,7 +173,7 @@ export async function submitAndPoll(options: SubmitAndPollOptions): Promise<Open
     result = await request(
       options,
       `/v1/open/reviews/${encodeURIComponent(jobId)}`,
-      { signal: AbortSignal.timeout(Math.min(POLL_REQUEST_TIMEOUT_MS, Math.max(1, deadline - now()))) },
+      { headers: authHeaders, signal: AbortSignal.timeout(Math.min(POLL_REQUEST_TIMEOUT_MS, Math.max(1, deadline - now()))) },
     );
   }
   return result;
