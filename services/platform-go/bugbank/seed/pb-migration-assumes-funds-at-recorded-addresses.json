@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-migration-assumes-funds-at-recorded-addresses",
+  "bank": "production",
+  "language": "Go",
+  "class": "migration-assumes-funds-at-recorded-addresses",
+  "category": "data-integrity",
+  "trigger": "Migration nukes accounted deposits by moving coins from recorded depositor addresses",
+  "guard_missing": "iterate live bank balances or handle addresses no longer holding funds",
+  "root_cause": "Migration moves coins from deposit-recorded addresses rather than live bank balances, failing once holders transfer tokens away.",
+  "example": "Token migration fails once users transfer deposited tokens to another address",
+  "fix_example": "Iterate live bank balances for the token denomination and move coins from each current holder address.",
+  "trap": "Not a bug when recorded balances are provably locked and non-transferable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lum-network/chain",
+    "pr_number": 57,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lebascou (Apache-2.0); verbatim comment not stored. Source: https://github.com/lum-network/chain/pull/57#discussion_r1366050694 at x/dfract/migrations/v162/store.go:22.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

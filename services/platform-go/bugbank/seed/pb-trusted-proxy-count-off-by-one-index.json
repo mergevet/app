@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-trusted-proxy-count-off-by-one-index",
+  "bank": "production",
+  "language": "Rust",
+  "class": "trusted-proxy-count-off-by-one-index",
+  "category": "security",
+  "trigger": "Forwarded-for selection subtracts trusted proxy count plus one, picking a client-supplied entry",
+  "guard_missing": "Skip exactly the trusted proxy hops appended by the ingress when selecting client IP",
+  "root_cause": "Forwarded-for index subtracts trusted proxy count plus one, selecting a client-forged header entry.",
+  "example": "With one trusted proxy, a forged-then-client forwarded chain limits on the forged address",
+  "fix_example": "Pick client address trusting only ingress-appended hops, accounting for socket peer as one hop.",
+  "trap": "Proxy overwrites the header instead of appending, or no proxy count is configured",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nearai/chat-api",
+    "pr_number": 438,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by think-in-universe (NOASSERTION); verbatim comment not stored. Source: https://github.com/nearai/chat-api/pull/438#discussion_r4509856082 at crates/api/src/routes/oauth_rate_limit.rs:72.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust",
+      "http-header-trust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-head-version-comparator-ignores-suffix",
+  "bank": "production",
+  "language": "Rust",
+  "class": "head-version-comparator-ignores-suffix",
+  "category": "api-contract",
+  "trigger": "HEAD-1 and HEAD-2 compare equal since only underscore revision is considered",
+  "guard_missing": "Suffix after HEAD is not tokenized or compared as a tie-breaker",
+  "root_cause": "For HEAD-style versions comparator returns only underscore revision comparison, so HEAD-1 and HEAD-2 compare equal.",
+  "example": "Sorting HEAD-1 and HEAD-2 kegs yields Equal, so newest selection depends on directory order",
+  "fix_example": "Compare the differing HEAD version suffix as a tie-breaker before comparing underscore revisions.",
+  "trap": "Not a bug when underscore revisions distinguish HEAD builds or kegs are never compared",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Homebrew/brew-rs",
+    "pr_number": 77,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/Homebrew/brew-rs/pull/77#discussion_r3252619529 at src/pkg_version.rs:16.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

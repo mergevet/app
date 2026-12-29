@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-top-n-command-returns-one-extra",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "top-n-command-returns-one-extra",
+  "category": "api-contract",
+  "trigger": "leaderboard command claims top ten but implementation returns eleven entries",
+  "guard_missing": "limit applied inclusively or slice length computed one too large",
+  "root_cause": "Top command slices one extra user, printing eleven entries instead of the stated top ten.",
+  "example": "ranking command slices first N+1 users so an extra entry appears below the stated top ten",
+  "fix_example": "Slice exactly N users so the top command prints only the stated top ten.",
+  "trap": "Requirement intentionally includes tied users or an extra ranked entry.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kentcdodds/kcd-discord-bot-v1",
+    "pr_number": 60,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by fildon (MIT); verbatim comment not stored. Source: https://github.com/kentcdodds/kcd-discord-bot-v1/pull/60#discussion_r631849692 at src/commands/command-fns/__tests__/thanks.ts:338.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

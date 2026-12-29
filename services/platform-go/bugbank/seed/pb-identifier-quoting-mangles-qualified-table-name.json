@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-identifier-quoting-mangles-qualified-table-name",
+  "bank": "production",
+  "language": "Rust",
+  "class": "identifier-quoting-mangles-qualified-table-name",
+  "category": "api-contract",
+  "trigger": "table_name carries a schema dot prefix while the schema field is unset",
+  "guard_missing": "quoting helper does not split or reject dot-qualified identifiers",
+  "root_cause": "Quote helper quotes whole dotted table_name as one identifier when schema field unset.",
+  "example": "config table name myschema.mytable becomes one quoted identifier referencing a different relation",
+  "fix_example": "Reject dots in table_name or split on dots and quote each identifier component separately.",
+  "trap": "Dotted table names are rejected or schema field is always populated.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "knitli/recoco",
+    "pr_number": 111,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/knitli/recoco/pull/111#discussion_r2944213192 at crates/recoco-core/src/ops/targets/postgres.rs:559.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-props-mapped-to-wrong-field-names",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "props-mapped-to-wrong-field-names",
+  "category": "ui-state",
+  "trigger": "Values are passed under keys that map them to the wrong named fields",
+  "guard_missing": "No named arguments or keyed mapping binding each value to its intended field",
+  "root_cause": "Health panel passes second and third health metrics under wrong prop names, rendering mismatched statuses",
+  "example": "A dashboard passes cpu and memory positionally and renders memory under the cpu label",
+  "fix_example": "Pass explicitly named props matching each definition field so every health value binds correctly",
+  "trap": "Not a bug when prop keys match the component's declared field names exactly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "trento-project/trento",
+    "pr_number": 809,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by arbulu89 (Apache-2.0); verbatim comment not stored. Source: https://github.com/trento-project/trento/pull/809#discussion_r812599464 at web/frontend/components/HealthSummary/HealthSummary.js:111.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}
