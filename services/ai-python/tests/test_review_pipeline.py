@@ -5130,6 +5130,51 @@ class ExtractorPostfinderTests(unittest.TestCase):
         )
         self.assertEqual(len(merged), 1)
 
+    def test_own_detector_source_is_not_flagged_for_its_fence_patterns(self):
+        # Regression: dogfood review of the detector's own diff flagged its
+        # _FENCE_CALL pattern definition as a fence-extraction bug.
+        own = (
+            "import re\n"
+            "_FENCE_CALL = re.compile(r\"\\.?split\\s*\\(\\s*(?:r?['\\\"]`{3})\")\n"
+            "_FENCE_TITLE = 'fence'\n"
+            "def merge_extractor_findings(job, findings):\n"
+            "    return findings\n"
+        )
+        path = "services/ai-python/extractor_postfinder.py"
+        self.assertEqual(analyze_extractor(path, own), [])
+        chunk = path + "#chunk0-seg0-L1-50"
+        self.assertEqual(analyze_extractor(chunk, own), [])
+        # A model fence finding on the detector source is dropped in merge.
+        model_finding = {
+            "title": "Fenced code extraction matches only exactly three backticks (CommonMark fence rules)",
+            "file": path,
+            "line": 2,
+            "severity": "medium",
+        }
+        merged = merge_extractor_findings(
+            {"contents": [{"path": path, "content": own}]}, [model_finding]
+        )
+        self.assertEqual(merged, [])
+        # A finding about a defect in the detector itself (not anchored on a
+        # pattern definition) is preserved.
+        detector_defect = {
+            "title": "An unrelated tilde literal disables fence checks",
+            "file": path,
+            "line": 4,
+            "severity": "medium",
+            "evidence": "def merge_extractor_findings(job, findings):",
+        }
+        kept = merge_extractor_findings(
+            {"contents": [{"path": path, "content": own}]}, [detector_defect]
+        )
+        self.assertEqual(kept, [detector_defect])
+        # Same filename without detector markers is not exempt, and a real
+        # fence bug in another file is still caught.
+        impostor = analyze_extractor(path, EXTRACTOR_FENCE_PY_TP)
+        self.assertEqual(len(impostor), 1)
+        real = analyze_extractor("scripts/extract.py", EXTRACTOR_FENCE_PY_TP)
+        self.assertEqual(len(real), 1)
+
     def test_length_or_tilde_aware_fence_parsing_is_not_flagged(self):
         length_aware = (
             "const FENCE_RE = /^(`{3,}|~{3,})\\s*([\\w-]*)\\s*$/;\n"
