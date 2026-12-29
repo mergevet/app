@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-file-rotation-races-concurrent-flush-sync",
+  "bank": "production",
+  "language": "Go",
+  "class": "file-rotation-races-concurrent-flush-sync",
+  "category": "concurrency",
+  "trigger": "Journal rotation starts while flush and sync run concurrently on the previous file",
+  "guard_missing": "No mutual exclusion between rotation, flush and sync phases of the log pipeline",
+  "root_cause": "Flush, sync and journal rotation run concurrently without shared lock, producing corrupted checksums",
+  "example": "Logger rotates a segment while background flusher and syncer use old segment without a shared lock",
+  "fix_example": "Serialize journal rotation, flush and sync under one lock, or coordinate target switch atomically",
+  "trap": "Benign when rotation, flush and sync are serialized or rotation is atomic under lock",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "ayende.com",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (ayende.com); verbatim page text not stored. Source: https://ayende.com/Blog/186273-c/production-postmortem-this-data-corruption-bug-requires-3-simultaneous-race-conditions.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "go"
+    ]
+  }
+}

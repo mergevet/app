@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-prev-page-offset-check-skips-partial",
+  "bank": "production",
+  "language": "Rust",
+  "class": "prev-page-offset-check-skips-partial",
+  "category": "api-contract",
+  "trigger": "Offset pagination computes previous-page link only when offset is at least limit",
+  "guard_missing": "Previous page exists whenever offset is positive, not only full pages",
+  "root_cause": "Previous-page link condition offset minus limit at least zero omits links whenever offset is positive but smaller than limit.",
+  "example": "API page at offset five with limit ten omits previous link although earlier rows exist",
+  "fix_example": "Emit previous-page link whenever offset is positive, clamping new offset to max(offset - limit, 0).",
+  "trap": "Not a bug when offsets always advance in exact page-size multiples from the first page",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "7086cmd/navign",
+    "pr_number": 110,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/7086cmd/navign/pull/110#discussion_r2553201274 at server/src/pg/repository.rs:159.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

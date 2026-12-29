@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hardcoded-container-resources-override-manifest",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "hardcoded-container-resources-override-manifest",
+  "category": "api-contract",
+  "trigger": "Task setup hardcodes one CPU and four GB instead of manifest requirements",
+  "guard_missing": "Read cpus and memory_gb from task manifest, defaulting only missing values",
+  "root_cause": "Container setup hardcodes one CPU and four GB instead of reading task manifest resources.",
+  "example": "Task requesting eight CPUs and sixteen GB memory starts with one CPU and four GB",
+  "fix_example": "Read cpus and memory from task manifest resources, using defaults only when absent.",
+  "trap": "Not a bug when manifest omits resources and hardcoded defaults are intended",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "METR/vivaria",
+    "pr_number": 1112,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/METR/vivaria/pull/1112#discussion_r2505665314 at server/src/docker/tasks.ts:99.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

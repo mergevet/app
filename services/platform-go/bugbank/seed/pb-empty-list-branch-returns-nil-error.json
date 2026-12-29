@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-list-branch-returns-nil-error",
+  "bank": "production",
+  "language": "Go",
+  "class": "empty-list-branch-returns-nil-error",
+  "category": "error-handling",
+  "trigger": "list query returns zero items and code treats empty result as error",
+  "guard_missing": "error return must be non-nil when empty list signals failure",
+  "root_cause": "Empty-list check joins error branch but returns nil error because List succeeded.",
+  "example": "fetching rows with no matches falls into error branch but returns nil error",
+  "fix_example": "Return an explicit non-nil error when the list result contains zero items.",
+  "trap": "Empty list is a valid success result, not an error condition.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "getporter/operator",
+    "pr_number": 211,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by troy0820 (Apache-2.0); verbatim comment not stored. Source: https://github.com/getporter/operator/pull/211#discussion_r1230076384 at controllers/agentconfig_controller.go:587.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

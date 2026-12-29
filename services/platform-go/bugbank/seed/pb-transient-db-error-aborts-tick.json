@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-transient-db-error-aborts-tick",
+  "bank": "production",
+  "language": "Rust",
+  "class": "transient-db-error-aborts-tick",
+  "category": "error-handling",
+  "trigger": "Tick propagates db::due_waiting error via ?, skipping remaining due jobs and cleanup",
+  "guard_missing": "Log or retry failed due-job query instead of returning early from whole tick",
+  "root_cause": "Tick propagates transient due-job query error with ? instead of retrying, skipping remaining jobs and cleanup.",
+  "example": "Momentary SQLite busy error makes one tick abandon every due job until later ticks",
+  "fix_example": "Catch query errors per tick, log them, and continue deferred jobs and cleanup later.",
+  "trap": "Not a bug when failed query makes whole tick useless and next tick retries",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "radiosilence/seanced",
+    "pr_number": 146,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by radiosilence (MIT); verbatim comment not stored. Source: https://github.com/radiosilence/seanced/pull/146#discussion_r4431291683 at crates/slsk-mcp/src/jobs.rs:640.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-lazy-ring-drops-captured-device-context",
+  "bank": "production",
+  "language": "Python",
+  "class": "lazy-ring-drops-captured-device-context",
+  "category": "resource-lifecycle",
+  "trigger": "Lazy ring allocation runs without CUDA device active at engine creation",
+  "guard_missing": "Remember active device at construction and allocate ring inside that context",
+  "root_cause": "Lazy ring allocation runs outside the CUDA device context captured at engine creation, landing on wrong GPU.",
+  "example": "Engine created under torch.cuda.device(1) builds its ring on cuda:0 during capacity query",
+  "fix_example": "Remember the device active at construction and allocate the ring inside that device context.",
+  "trap": "Not a bug when engine creation and capacity queries use default device",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ProjectDMX/DMI",
+    "pr_number": 168,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Samfisheryu (Apache-2.0); verbatim comment not stored. Source: https://github.com/ProjectDMX/DMI/pull/168#discussion_r4265831207 at src/dmi/engine.py:253.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

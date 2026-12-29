@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fallback-lookup-wrong-attachment-id",
+  "bank": "production",
+  "language": "Go",
+  "class": "fallback-lookup-wrong-attachment-id",
+  "category": "data-integrity",
+  "trigger": "peer TGW discovery passes peering attachment ID as fallback for every VPC",
+  "guard_missing": "fallback CIDR lookup does not use each VPC's own attachment ID",
+  "root_cause": "Peer TGW discovery passes the peering attachment ID as fallback for every VPC, so routeCIDRs lookup never matches per-VPC keys.",
+  "example": "cross-account subnet fetch fails and route CIDR map keyed by VPC attachment always misses",
+  "fix_example": "Pass each VPC's own transit gateway attachment ID, not the peering attachment ID, into fallback CIDR lookup.",
+  "trap": "Not a bug when route CIDRs are keyed by peering attachment ID",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "castai/kvisor",
+    "pr_number": 669,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by patrickpichler (Apache-2.0); verbatim comment not stored. Source: https://github.com/castai/kvisor/pull/669#discussion_r2961047549 at pkg/cloudprovider/aws/transit_gateway.go:181.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

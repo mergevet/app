@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-wrong-wire-tag-constant",
+  "bank": "production",
+  "language": "Rust",
+  "class": "wrong-wire-tag-constant",
+  "category": "api-contract",
+  "trigger": "serializing a protocol type with a hardcoded tag constant that differs from its spec tag",
+  "guard_missing": "no test asserts serialized tag bytes against the specification value",
+  "root_cause": "KeyMaterial tag constant is 0x420043 but the wire specification assigns 0x420042 to that type.",
+  "example": "KeyMaterial encoder writes tag 0x420043 where KMIP defines 0x420042, so strict decoders reject the field",
+  "fix_example": "Set the tag constant to the specification-defined value 0x420042 and assert encoded tag bytes in tests.",
+  "trap": "Not a bug when the tag registry intentionally assigns this type that value",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NLnetLabs/kmip-protocol",
+    "pr_number": 40,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ximon18 (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/NLnetLabs/kmip-protocol/pull/40#discussion_r2608254603 at src/types/common.rs:452.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}
