@@ -1691,6 +1691,9 @@ describe('startup program section', () => {
       expect(landingCss).toMatch(/\.vf-startup-logo\s*\{[^}]*width:\s*144px;[^}]*height:\s*auto;/s)
       expect(landingCss).toMatch(/\.vf-startup-logo\s*\{\s*width:\s*136px;/s)
       expect(landingCss).not.toMatch(/\.vf-startup-logo\s*\{[^}]*width:\s*min\((?:480|320)px/s)
+      // Specific selector so compact padding beats the shared section rule.
+      expect(landingCss).toMatch(/\.vf-landing-section\.vf-startup-program\s*\{[^}]*padding:\s*36px 0 40px;/s)
+      expect(landingCss).toMatch(/\.vf-landing-section\.vf-startup-program\s*\{\s*padding:\s*28px 0 32px;/s)
 
       cleanup()
     })

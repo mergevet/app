@@ -955,7 +955,7 @@
    auto-fit grid, so more programs can join without growing the section.
    Each cell uses the program's dark slate surface so the official
    spring-green logo keeps full contrast at normal logo size. */
-.vf-startup-program {
+.vf-landing-section.vf-startup-program {
   border-top: 0;
   padding: 36px 0 40px;
 }
@@ -1026,7 +1026,7 @@
 }
 
 @media (max-width: 760px) {
-  .vf-startup-program {
+  .vf-landing-section.vf-startup-program {
     padding: 28px 0 32px;
   }
 
