@@ -1641,7 +1641,7 @@ describe('landing calibration benchmark', () => {
 })
 
 describe('startup program section', () => {
-  it('renders the MongoDB for Startups acceptance card between benchmark and pricing', () => {
+  it('renders the compact MongoDB for Startups logo strip between benchmark and pricing', () => {
     withLandingDom((root) => {
       const cleanup = mountLandingPage(
         root as unknown as HTMLElement,
@@ -1683,8 +1683,17 @@ describe('startup program section', () => {
       expect(section.textContent).not.toMatch(/MongoDB Partner|Official Member|Built with MongoDB/i)
       expect(section.textContent).not.toMatch(/credit|token/i)
 
+      // Compact logo strip, not a feature card: small auto-fit cells and a
+      // normal-size logo (~120-160px) on desktop and mobile alike.
+      expect(findStubElements(section, (node) => node.className.includes('vf-startup-strip'))).toHaveLength(1)
+      expect(landingCss).toMatch(/\.vf-startup-strip\s*\{[^}]*grid-template-columns:\s*repeat\(auto-fit, minmax\(180px, 220px\)\);/s)
       expect(landingCss).toMatch(/\.vf-startup-card\s*\{[^}]*background:\s*#001e2b;/s)
-      expect(landingCss).toMatch(/\.vf-startup-logo\s*\{[^}]*height:\s*auto;/s)
+      expect(landingCss).toMatch(/\.vf-startup-logo\s*\{[^}]*width:\s*144px;[^}]*height:\s*auto;/s)
+      expect(landingCss).toMatch(/\.vf-startup-logo\s*\{\s*width:\s*136px;/s)
+      expect(landingCss).not.toMatch(/\.vf-startup-logo\s*\{[^}]*width:\s*min\((?:480|320)px/s)
+      // Specific selector so compact padding beats the shared section rule.
+      expect(landingCss).toMatch(/\.vf-landing-section\.vf-startup-program\s*\{[^}]*padding:\s*36px 0 40px;/s)
+      expect(landingCss).toMatch(/\.vf-landing-section\.vf-startup-program\s*\{\s*padding:\s*28px 0 32px;/s)
 
       cleanup()
     })

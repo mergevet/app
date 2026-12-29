@@ -951,101 +951,116 @@
 /* Section 2a: Startup Program                                                */
 /* ========================================================================== */
 /* The proof band above already draws the hairline, so this section adds no
-   second top border. The card uses the program's dark slate surface so the
-   official spring-green logo keeps full contrast. */
-.vf-startup-program {
+   second top border. Compact logo strip: one small cell per program in an
+   auto-fit grid, so more programs can join without growing the section.
+   Each cell uses the program's dark slate surface so the official
+   spring-green logo keeps full contrast at normal logo size. */
+.vf-landing-section.vf-startup-program {
   border-top: 0;
-  padding: 72px 0 80px;
+  padding: 36px 0 40px;
 }
 
 .vf-startup-head {
-  margin-bottom: 38px;
+  margin-bottom: 20px;
 }
 
 .vf-startup-program .vf-startup-eyebrow {
   font-family: inherit;
-  font-size: 1.0625rem;
+  font-size: 0.8125rem;
   font-weight: 800;
   color: var(--brand-gold);
-  letter-spacing: 0.38em;
-  text-indent: 0.38em;
-  margin: 0 0 16px;
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+  margin: 0 0 8px;
 }
 
 .vf-landing-section-head h2.vf-startup-subtitle {
   margin: 0;
-  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  font-size: clamp(0.95rem, 1.6vw, 1.05rem);
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: -0.008em;
   color: var(--text-secondary);
 }
 
-.vf-startup-card {
+.vf-startup-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 220px));
+  justify-content: center;
+  gap: 14px;
   max-width: 880px;
   margin: 0 auto;
-  padding: 58px 48px 52px;
-  border-radius: 24px;
+}
+
+.vf-startup-card {
+  padding: 18px 16px 16px;
+  border-radius: 16px;
   background: #001e2b;
   border: 1px solid rgba(0, 237, 100, 0.2);
   text-align: center;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
 }
 
 .vf-startup-logo {
   display: block;
-  width: min(480px, 84%);
+  width: 144px;
+  max-width: 100%;
   height: auto;
   margin: 0 auto;
 }
 
 .vf-startup-card-title {
-  margin: 38px 0 10px;
-  font-size: 1.75rem;
+  margin: 12px 0 4px;
+  font-size: 0.9375rem;
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   color: #ffffff;
 }
 
 .vf-startup-card-status {
   margin: 0;
-  font-size: 1.0625rem;
-  line-height: 1.55;
+  font-size: 0.8125rem;
+  line-height: 1.5;
   color: #b6c4ca;
 }
 
 @media (max-width: 760px) {
-  .vf-startup-program {
-    padding: 56px 0 64px;
+  .vf-landing-section.vf-startup-program {
+    padding: 28px 0 32px;
   }
 
   .vf-startup-head {
-    margin-bottom: 30px;
+    margin-bottom: 16px;
   }
 
   .vf-startup-program .vf-startup-eyebrow {
-    font-size: 0.875rem;
-    letter-spacing: 0.3em;
-    text-indent: 0.3em;
+    font-size: 0.75rem;
+    letter-spacing: 0.28em;
+    text-indent: 0.28em;
+  }
+
+  .vf-startup-strip {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 200px));
+    gap: 12px;
   }
 
   .vf-startup-card {
-    padding: 42px 22px 38px;
-    border-radius: 20px;
+    padding: 16px 14px 14px;
+    border-radius: 14px;
   }
 
   .vf-startup-logo {
-    width: min(320px, 88%);
+    width: 136px;
   }
 
   .vf-startup-card-title {
-    margin-top: 30px;
-    font-size: 1.375rem;
+    margin-top: 10px;
+    font-size: 0.9rem;
   }
 
   .vf-startup-card-status {
-    font-size: 1rem;
+    font-size: 0.8rem;
   }
 }
 
