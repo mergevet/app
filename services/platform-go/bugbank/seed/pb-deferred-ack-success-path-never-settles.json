@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-deferred-ack-success-path-never-settles",
+  "bank": "production",
+  "language": "Python",
+  "class": "deferred-ack-success-path-never-settles",
+  "category": "concurrency",
+  "trigger": "Global deferred-ack mode leaves successful on_receive messages unsettled",
+  "guard_missing": "Settle the deferred ack on the success path when deferral is enabled",
+  "root_cause": "Global deferred-ack mode leaves successful on_receive messages unsettled because success path never calls settle.",
+  "example": "Unacked messages accumulate until the broker's unacked limit stops all delivery to the gateway",
+  "fix_example": "Settle deferred ack on success path whenever global deferral is enabled.",
+  "trap": "Not a bug when handler always acks or nacks inside callback.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SolaceLabs/solace-agent-mesh-core-plugins",
+    "pr_number": 100,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mo-radwan1 (Apache-2.0); verbatim comment not stored. Source: https://github.com/SolaceLabs/solace-agent-mesh-core-plugins/pull/100#discussion_r2818561728 at sam-event-mesh-gateway/src/sam_event_mesh_gateway/component.py:1751.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

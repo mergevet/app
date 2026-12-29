@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-truncated-prefix-resume-skips-content",
+  "bank": "production",
+  "language": "Go",
+  "class": "truncated-prefix-resume-skips-content",
+  "category": "data-integrity",
+  "trigger": "416 no-growth response for blob sharing fingerprint prefix, shorter than offset",
+  "guard_missing": "Fetch authoritative size; reset offset to zero if smaller than offset",
+  "root_cause": "416 assumes size equals offset; shorter same-prefix replacement keeps stale offset, skipping content",
+  "example": "Incremental reader keeps stale offset for truncated replacement, then resumes mid-record after regrowth",
+  "fix_example": "On 416, fetch authoritative size; if smaller than offset, reset offset to zero as replacement",
+  "trap": "Not a bug when replacement grows, prefix differs, or size unknown",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "observIQ/bindplane-otel-contrib",
+    "pr_number": 966,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by eKuG (Apache-2.0); verbatim comment not stored. Source: https://github.com/observIQ/bindplane-otel-contrib/pull/966#discussion_r4026115209 at receiver/azureblobpollingreceiver/receiver.go:1116.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

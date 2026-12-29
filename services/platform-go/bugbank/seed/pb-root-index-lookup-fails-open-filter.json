@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-root-index-lookup-fails-open-filter",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "root-index-lookup-fails-open-filter",
+  "category": "ui-state",
+  "trigger": "Feedback filter resolves element id through optional root index; missing root makes lookup false.",
+  "guard_missing": "Record feedback ids during decorate while the element is at hand.",
+  "root_cause": "Route filter resolves ids via optional root index, so missing root makes feedback lookup false.",
+  "example": "After cleanup clears root, route filter treats feedback route as real and exports it.",
+  "fix_example": "Record feedback route ids during decorate and filter using that set.",
+  "trap": "Not a bug when root index always contains every routed element id.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eclipse-glsp/glsp-client",
+    "pr_number": 531,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tortmayr (NOASSERTION); verbatim comment not stored. Source: https://github.com/eclipse-glsp/glsp-client/pull/531#discussion_r3820520403 at packages/client/src/features/bounds/glsp-hidden-bounds-updater.ts:145.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-direct-fetch-omits-oauth-auth-header",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "direct-fetch-omits-oauth-auth-header",
+  "category": "security",
+  "trigger": "When code calls fetch directly instead of shared client, OAuth requests omit required auth-type header.",
+  "guard_missing": "Reuse client auth-header logic or branch on OAuth config before fetching.",
+  "root_cause": "Direct fetch handles token auth only, omitting OAuth auth-type header required by server.",
+  "example": "Direct document fetch sets bearer token only and drops X-Glean-Auth-Type for OAuth configs.",
+  "fix_example": "Reuse shared client header builder or add OAuth auth-type header when config is OAuth.",
+  "trap": "Not a bug when endpoint ignores auth type or only token auth exists.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gleanwork/mcp-server",
+    "pr_number": 163,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rwjblue-glean (MIT); verbatim comment not stored. Source: https://github.com/gleanwork/mcp-server/pull/163#discussion_r2153096754 at packages/local-mcp-server/src/tools/read_documents.ts:72.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-state-refresh-overwrites-existing-substate",
+  "bank": "production",
+  "language": "Go",
+  "class": "state-refresh-overwrites-existing-substate",
+  "category": "data-integrity",
+  "trigger": "Populating state allocates fresh nested struct, discarding fields from existing state",
+  "guard_missing": "Only allocate nested state when nil, preserving prior fields",
+  "root_cause": "Refresh unconditionally assigns a fresh nested STS struct, erasing previously stored role and policy fields.",
+  "example": "Refresh overwrites populated STS block with empty struct, losing stored role and policy",
+  "fix_example": "Allocate nested STS state only when nil, then populate fields without replacing existing values.",
+  "trap": "Not a bug when nested struct is newly created with no prior fields",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openshift-online/terraform-provider-ocm",
+    "pr_number": 62,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bardielle (Apache-2.0); verbatim comment not stored. Source: https://github.com/openshift-online/terraform-provider-ocm/pull/62#discussion_r1042194552 at provider/cluster_rosa_classic_resource.go:732.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

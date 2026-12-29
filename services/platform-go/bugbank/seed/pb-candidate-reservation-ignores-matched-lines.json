@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-candidate-reservation-ignores-matched-lines",
+  "bank": "production",
+  "language": "Rust",
+  "class": "candidate-reservation-ignores-matched-lines",
+  "category": "data-integrity",
+  "trigger": "Reservation scans lines already matched by earlier parent, consuming a unique candidate.",
+  "guard_missing": "Exclude lines already attributed by previous parents from candidate reservation.",
+  "root_cause": "Candidate reservation ignores lines already matched by earlier parents, consuming unique candidates.",
+  "example": "At an ignored merge, an already-credited line reserves the sole candidate for a genuinely moved line, discarding override",
+  "fix_example": "Pass matched mask and exclude already-credited lines from candidate reservations.",
+  "trap": "Every candidate line is uncredited or parent already anchored it.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "officialunofficial/mkit",
+    "pr_number": 523,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by christopherwxyz (Apache-2.0); verbatim comment not stored. Source: https://github.com/officialunofficial/mkit/pull/523#discussion_r3521658302 at rust/crates/mkit-core/src/ops/blame/walk.rs:334.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

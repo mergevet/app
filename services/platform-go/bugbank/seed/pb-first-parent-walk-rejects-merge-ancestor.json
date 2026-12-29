@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-first-parent-walk-rejects-merge-ancestor",
+  "bank": "production",
+  "language": "Rust",
+  "class": "first-parent-walk-rejects-merge-ancestor",
+  "category": "api-contract",
+  "trigger": "Range validation walks first parents only, so a start reached through a merge's second parent errors.",
+  "guard_missing": "Walk full ancestry or accept start commits reachable from any parent.",
+  "root_cause": "Reverse chain walks only first parents, rejecting starts reachable through merge second parent.",
+  "example": "Reverse blame over feature-tip..main fails when the feature landed through a merge commit.",
+  "fix_example": "Walk full ancestry or accept start reachable from any parent.",
+  "trap": "Documented contract deliberately requires first-parent linear history.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "officialunofficial/mkit",
+    "pr_number": 498,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by christopherwxyz (Apache-2.0); verbatim comment not stored. Source: https://github.com/officialunofficial/mkit/pull/498#discussion_r3494937151 at rust/crates/mkit-core/src/ops/blame/mod.rs:480.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

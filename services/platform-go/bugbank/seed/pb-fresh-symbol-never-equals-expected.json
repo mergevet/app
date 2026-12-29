@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fresh-symbol-never-equals-expected",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "fresh-symbol-never-equals-expected",
+  "category": "api-contract",
+  "trigger": "Error reason compared against locally created symbol instead of library exported constant",
+  "guard_missing": "Import and compare with the exported well-known cancel symbol",
+  "root_cause": "Locally created Symbol is unique, so comparison against library cancel symbol never matches.",
+  "example": "A cancel handler compares reason against a new Symbol() so cancellation handling never runs",
+  "fix_example": "Import and compare against the exported well-known cancel symbol constant.",
+  "trap": "Not a bug when compared value is a string or number literal.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "celo-org/react-celo",
+    "pr_number": 340,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by aaronmgdr (MIT); verbatim comment not stored. Source: https://github.com/celo-org/react-celo/pull/340#discussion_r1101879332 at packages/react-celo/src/hooks/use-wallet-connect-connector.ts:99.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

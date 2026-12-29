@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rewards-double-counted-in-staked-total",
+  "bank": "production",
+  "language": "Rust",
+  "class": "rewards-double-counted-in-staked-total",
+  "category": "data-integrity",
+  "trigger": "Eden boost rewards added to staked balance and again to rewards total.",
+  "guard_missing": "Count program rewards in one place only, excluding them from staked assets.",
+  "root_cause": "Eden boost rewards added to staked balance and again to rewards total, double-counting portfolio.",
+  "example": "Portfolio total counts the same reward twice, inflating the reported balance.",
+  "fix_example": "Exclude program rewards from staked assets and count them only in rewards.",
+  "trap": "Not a bug when rewards are excluded from separate rewards total.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "elys-network/bindings",
+    "pr_number": 287,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Wgil (Apache-2.0); verbatim comment not stored. Source: https://github.com/elys-network/bindings/pull/287#discussion_r1569136205 at contracts/account-history-contract/src/types/account_snapshot_generator.rs:544.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

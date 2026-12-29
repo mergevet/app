@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shared-validator-relaxed-drops-caller-constraint",
+  "bank": "production",
+  "language": "Go",
+  "class": "shared-validator-relaxed-drops-caller-constraint",
+  "category": "api-contract",
+  "trigger": "A 64-char name check is removed from a shared validator used by title-derived names",
+  "guard_missing": "keeping the cap only on the title-derived name call site",
+  "root_cause": "Removing shared 64-character cap also relaxes title-derived names that become frontmatter names.",
+  "example": "A shared name validator is relaxed for one caller, leaving another caller writing names over the length limit",
+  "fix_example": "Keep length cap on title-derived names; truncate or skip with warning.",
+  "trap": "Not a bug when every caller genuinely has no length limit.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "port-experimental/port-cli",
+    "pr_number": 103,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by EricFernandezPort (MIT); verbatim comment not stored. Source: https://github.com/port-experimental/port-cli/pull/103#discussion_r3525583375 at internal/modules/skills/skill_name.go:61.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unbounded-rag-retry-loop",
+  "bank": "production",
+  "language": "Go",
+  "class": "unbounded-rag-retry-loop",
+  "category": "concurrency",
+  "trigger": "Loop deletes unknown chunks and re-queries without iteration cap",
+  "guard_missing": "No maximum retry count before retrying the RAG query",
+  "root_cause": "Cleanup loop re-queries without iteration cap, so delayed deletion or self chunk causes infinite loop.",
+  "example": "A cleanup loop re-queries until chunks vanish, spinning forever when deletion is delayed",
+  "fix_example": "Cap retries and break with fallback parent id when limit reached.",
+  "trap": "Not a bug when result set strictly shrinks each iteration.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "chaitin/KoalaQA",
+    "pr_number": 240,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by xbingW (unknown); verbatim comment not stored. Source: https://github.com/chaitin/KoalaQA/pull/240#discussion_r2883350045 at backend/pkg/cron/hot_question.go:270.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

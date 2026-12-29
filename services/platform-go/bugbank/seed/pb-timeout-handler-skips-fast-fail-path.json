@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-timeout-handler-skips-fast-fail-path",
+  "bank": "production",
+  "language": "Python",
+  "class": "timeout-handler-skips-fast-fail-path",
+  "category": "error-handling",
+  "trigger": "Timeout exception translated on one wait path but not fast-fail path.",
+  "guard_missing": "Wrap both wait paths in same timeout exception handler.",
+  "root_cause": "Timeout translation wraps only normal subscription path, leaving fast-fail wait unhandled.",
+  "example": "Pool wait translates timeouts for normal subscribers but fast-fail waiters get bare TimeoutError.",
+  "fix_example": "Wrap both subscription paths in the same timeout exception handler.",
+  "trap": "Fast-fail path never raises TimeoutError or shares handler.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ydb-platform/ydb-python-sdk",
+    "pr_number": 965,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/ydb-platform/ydb-python-sdk/pull/965#discussion_r5031488010 at ydb/pool.py:600.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

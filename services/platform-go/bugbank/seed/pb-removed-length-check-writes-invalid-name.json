@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-removed-length-check-writes-invalid-name",
+  "bank": "production",
+  "language": "Go",
+  "class": "removed-length-check-writes-invalid-name",
+  "category": "api-contract",
+  "trigger": "Dropping a spec length limit lets a computed identifier longer than allowed reach output.",
+  "guard_missing": "Derive an on-disk name within the limit or truncate and hash deterministically.",
+  "root_cause": "Shared name validator lost 64-character cap, allowing overlong frontmatter names to be written.",
+  "example": "Skill identifier over 64 characters becomes frontmatter name that downstream consumers refuse to load.",
+  "fix_example": "Keep length cap for title-derived names; truncate or hash deterministically before writing frontmatter.",
+  "trap": "Not a bug when downstream consumers accept names over 64 characters.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "port-experimental/port-cli",
+    "pr_number": 106,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by EricFernandezPort (MIT); verbatim comment not stored. Source: https://github.com/port-experimental/port-cli/pull/106#discussion_r3528593439 at internal/modules/skills/skill_name.go:44.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}
