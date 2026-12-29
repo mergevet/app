@@ -661,11 +661,26 @@ func (s *auditService) submitDecodedAudit(w http.ResponseWriter, r *http.Request
 	// Stage 1: deterministic surface map across validated bundle files.
 	surface, detFindings := buildAuditSurfaceMap(req.Files, req.Ecosystem)
 
+	// Stage 2: enforce bundle caps with PR #230 explicit truncation tracking.
+	// Truncation is computed before structure findings so a partial bundle
+	// describes endpoints as absent from the submitted subset, not from the
+	// codebase.
+	admittedContents, trunc, warnings := prepareAuditBundleContents(req.Files, surface)
+	if len(admittedContents) == 0 {
+		writeError(w, http.StatusBadRequest, "invalid_audit_request", "bundle contains no reviewable files within size limits")
+		return
+	}
+
 	// Stage 1b: deterministic architecture structure findings across
 	// the whole validated bundle (docs vs code, example vs schema,
-	// anchors/links, claim vs evidence). The bundle is the complete
-	// submission, so absence is provable here.
-	structureDet, structureWarnings := structureFindingsWithOptions(req.Files, nil, true, structureOptions{})
+	// anchors/links, claim vs evidence).
+	structureOpts := structureOptions{}
+	if trunc != nil && (trunc.Truncated || trunc.Partial) {
+		structureOpts.partialBundle = true
+		structureOpts.filesReviewed = trunc.FilesReviewed
+		structureOpts.filesSubmitted = trunc.FilesReceived
+	}
+	structureDet, structureWarnings := structureFindingsWithOptions(req.Files, nil, true, structureOpts)
 	detFindings = append(detFindings, structureDet...)
 
 	// Stage 1c: deterministic config/supply-chain findings (leaked
@@ -676,14 +691,7 @@ func (s *auditService) submitDecodedAudit(w http.ResponseWriter, r *http.Request
 	// waiting on the network. Evidence is pre-redacted because
 	// audit records persist deterministic findings.
 	detFindings = append(detFindings, supplyChainLocalFindings(req.Files, true)...)
-
-	// Stage 2: enforce bundle caps with PR #230 explicit truncation tracking.
-	admittedContents, trunc, warnings := prepareAuditBundleContents(req.Files, surface)
 	warnings = append(warnings, structureWarnings...)
-	if len(admittedContents) == 0 {
-		writeError(w, http.StatusBadRequest, "invalid_audit_request", "bundle contains no reviewable files within size limits")
-		return
-	}
 
 	jobID, err := generateAuditJobID()
 	if err != nil {
