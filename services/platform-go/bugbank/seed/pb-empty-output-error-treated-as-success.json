@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-output-error-treated-as-success",
+  "bank": "production",
+  "language": "Go",
+  "class": "empty-output-error-treated-as-success",
+  "category": "error-handling",
+  "trigger": "command fails with non-nil error and empty output, check treats empty output as success",
+  "guard_missing": "require err == nil before accepting empty output as healthy",
+  "root_cause": "Condition treats empty command output as success even when err is non-nil, skipping setup",
+  "example": "SSH check errors with empty stderr; code assumes service running and skips setup",
+  "fix_example": "Treat only err == nil and non-empty output as running; otherwise configure or return error",
+  "trap": "Commands that fail always emit output so empty result implies success",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openshift/windows-machine-config-bootstrapper",
+    "pr_number": 322,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by saifshaikh48 (Apache-2.0); verbatim comment not stored. Source: https://github.com/openshift/windows-machine-config-bootstrapper/pull/322#discussion_r816842117 at internal/test/wmcb/wmcb_test.go:337.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

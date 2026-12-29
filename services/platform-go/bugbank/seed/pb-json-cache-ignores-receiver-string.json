@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-json-cache-ignores-receiver-string",
+  "bank": "production",
+  "language": "Rust",
+  "class": "json-cache-ignores-receiver-string",
+  "category": "data-integrity",
+  "trigger": "Repeated .json() calls on different response bodies reuse first cached parse",
+  "guard_missing": "Key cached parse by receiver content or scope to one value",
+  "root_cause": "OnceLock initialized from first receiver string, so later json() calls on other bodies reuse it.",
+  "example": "Second assertion calling .json() on another response returns first response's parsed object",
+  "fix_example": "Key the cache by receiver string, or parse each receiver without a shared single-value cache.",
+  "trap": "Not a bug when only one response body is ever parsed per context",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "matt-andrews/Tempest",
+    "pr_number": 37,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/matt-andrews/Tempest/pull/37#discussion_r3696753408 at tempest/src/cel/functions/json.rs:23.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}
