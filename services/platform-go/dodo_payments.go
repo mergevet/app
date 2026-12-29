@@ -15,22 +15,25 @@ import (
 	"math"
 	"net/http"
 	"net/url"
+	"os"
 	"sort"
 	"strings"
 	"time"
 )
 
 const (
-	dodoEnvVar               = "VERIFORGE_DODO_ENV"
-	dodoAPIBaseURLEnvVar     = "VERIFORGE_DODO_API_BASE_URL"
-	dodoAPIKeyEnvVar         = "VERIFORGE_DODO_API_KEY"
-	dodoWebhookSecretEnvVar  = "VERIFORGE_DODO_WEBHOOK_SECRET"
-	dodoProductProIDEnvVar   = "VERIFORGE_DODO_PRODUCT_PRO_ID"
-	dodoProductTeamIDEnvVar  = "VERIFORGE_DODO_PRODUCT_TEAM_ID"
-	dodoPublicBaseURLEnvVar  = "VERIFORGE_PUBLIC_BASE_URL"
-	defaultDodoPublicBaseURL = "https://veriforge.sieralabs.com"
-	dodoTestAPIBaseURL       = "https://test.dodopayments.com"
-	dodoLiveAPIBaseURL       = "https://live.dodopayments.com"
+	dodoEnvVar                  = "VERIFORGE_DODO_ENV"
+	dodoAPIBaseURLEnvVar        = "VERIFORGE_DODO_API_BASE_URL"
+	dodoAPIKeyEnvVar            = "VERIFORGE_DODO_API_KEY"
+	dodoAPIKeyFileEnvVar        = "VERIFORGE_DODO_API_KEY_FILE"
+	dodoWebhookSecretEnvVar     = "VERIFORGE_DODO_WEBHOOK_SECRET"
+	dodoWebhookSecretFileEnvVar = "VERIFORGE_DODO_WEBHOOK_SECRET_FILE"
+	dodoProductProIDEnvVar      = "VERIFORGE_DODO_PRODUCT_PRO_ID"
+	dodoProductTeamIDEnvVar     = "VERIFORGE_DODO_PRODUCT_TEAM_ID"
+	dodoPublicBaseURLEnvVar     = "VERIFORGE_PUBLIC_BASE_URL"
+	defaultDodoPublicBaseURL    = "https://veriforge.sieralabs.com"
+	dodoTestAPIBaseURL          = "https://test.dodopayments.com"
+	dodoLiveAPIBaseURL          = "https://live.dodopayments.com"
 
 	dodoHTTPTimeout         = 15 * time.Second
 	dodoMaxAPIResponseBytes = 256 * 1024
@@ -91,12 +94,44 @@ func dodoPaymentsConfigFromEnv() dodoPaymentsConfig {
 	return dodoPaymentsConfig{
 		Env:           strings.TrimSpace(mergevetGetenv(dodoEnvVar)),
 		APIBaseURL:    strings.TrimSpace(mergevetGetenv(dodoAPIBaseURLEnvVar)),
-		APIKey:        strings.TrimSpace(mergevetGetenv(dodoAPIKeyEnvVar)),
-		WebhookSecret: strings.TrimSpace(mergevetGetenv(dodoWebhookSecretEnvVar)),
+		APIKey:        resolveDodoSecretEnv(mergevetGetenv, dodoAPIKeyEnvVar, dodoAPIKeyFileEnvVar),
+		WebhookSecret: resolveDodoSecretEnv(mergevetGetenv, dodoWebhookSecretEnvVar, dodoWebhookSecretFileEnvVar),
 		ProductProID:  strings.TrimSpace(mergevetGetenv(dodoProductProIDEnvVar)),
 		ProductTeamID: strings.TrimSpace(mergevetGetenv(dodoProductTeamIDEnvVar)),
 		PublicBaseURL: strings.TrimSpace(mergevetGetenv(dodoPublicBaseURLEnvVar)),
 	}
+}
+
+// resolveDodoSecretEnv reads a secret from the inline env var, or from a
+// mode-0600 regular file when the *_FILE variable is set (which wins). Any
+// unsafe file (symlink, group/world permissions, unreadable) fails closed by
+// returning an empty secret so the dependent billing surface stays disabled.
+func resolveDodoSecretEnv(getenv func(string) string, valueName, fileName string) string {
+	if getenv == nil {
+		return ""
+	}
+	if path := strings.TrimSpace(getenv(fileName)); path != "" {
+		info, err := os.Lstat(path)
+		if err != nil {
+			log.Printf("veriforge platform: %s unreadable (%s); failing closed", fileName, sanitizeForLog(err.Error()))
+			return ""
+		}
+		if !info.Mode().IsRegular() || info.Mode()&os.ModeSymlink != 0 {
+			log.Printf("veriforge platform: %s must be a regular non-symlink file; failing closed", fileName)
+			return ""
+		}
+		if info.Mode().Perm()&0o077 != 0 {
+			log.Printf("veriforge platform: %s must not be group/world accessible (mode %o); failing closed", fileName, info.Mode().Perm())
+			return ""
+		}
+		data, err := os.ReadFile(path)
+		if err != nil {
+			log.Printf("veriforge platform: %s read failed (%s); failing closed", fileName, sanitizeForLog(err.Error()))
+			return ""
+		}
+		return strings.TrimSpace(string(data))
+	}
+	return strings.TrimSpace(getenv(valueName))
 }
 
 func decodeStandardWebhookSecret(raw string) ([]byte, error) {
@@ -853,34 +888,69 @@ func (s *userAccountStore) resolveDodoWebhookUserLocked(ev normalizedDodoWebhook
 type dodoWebhookApplyResult struct {
 	Matched          bool
 	AlreadyProcessed bool
+	Pending          bool
 	UserID           string
+	Plan             string
 	PlanChanged      bool
+	Result           string
+	DedupeKey        string
 }
 
 func (s *userAccountStore) applyDodoWebhookEvent(ev normalizedDodoWebhookEvent) (dodoWebhookApplyResult, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
+	dedupeKey := ev.dedupeKey()
 	acct, comp, err := s.resolveDodoWebhookUserLocked(ev)
 	if err != nil {
 		return dodoWebhookApplyResult{}, err
 	}
+
+	if s.isBillingEventProcessedLocked(dedupeKey) {
+		userID := ""
+		plan := ev.ResolvedPlan
+		if acct != nil {
+			userID = acct.ID
+			plan = acct.Plan
+		}
+		if err := s.appendDodoActivationAudit(ev.auditEntry("duplicate_ignored", userID, plan, "")); err != nil {
+			return dodoWebhookApplyResult{}, err
+		}
+		return dodoWebhookApplyResult{
+			Matched:          acct != nil,
+			AlreadyProcessed: true,
+			UserID:           userID,
+			Plan:             plan,
+			Result:           "duplicate_ignored",
+			DedupeKey:        dedupeKey,
+		}, nil
+	}
+
 	if acct == nil || comp == nil {
-		return dodoWebhookApplyResult{Matched: false}, nil
+		return s.applyUnmatchedDodoWebhookLocked(ev, dedupeKey)
 	}
 
 	if ev.WebhookID != "" && containsString(comp.ProcessedWebhookIDs, ev.WebhookID) {
+		if err := s.appendDodoActivationAudit(ev.auditEntry("duplicate_ignored", acct.ID, acct.Plan, acct.Plan)); err != nil {
+			return dodoWebhookApplyResult{}, err
+		}
 		return dodoWebhookApplyResult{
 			Matched:          true,
 			AlreadyProcessed: true,
 			UserID:           acct.ID,
+			Plan:             acct.Plan,
+			Result:           "duplicate_ignored",
+			DedupeKey:        dedupeKey,
 		}, nil
 	}
 
 	prevAcct := *acct
 	prevComp := cloneUserCompleteRecord(comp)
+	prevProcessed := append([]string(nil), s.processedBillingKeys...)
+	previousPlan := acct.Plan
 
 	accountChanged := false
+	result := "ignored_event_type"
 	if ev.CustomerID != "" {
 		comp.DodoCustomerID = ev.CustomerID
 	}
@@ -900,6 +970,11 @@ func (s *userAccountStore) applyDodoWebhookEvent(ev normalizedDodoWebhookEvent) 
 		if ev.NextBillingDate != nil {
 			comp.CurrentPeriodEnd = cloneTimePtr(ev.NextBillingDate)
 		}
+		if accountChanged {
+			result = "activated"
+		} else {
+			result = "already_active"
+		}
 
 	case "subscription.on_hold", "subscription.failed":
 		if ev.SubscriptionID != "" && comp.DodoSubscriptionID == "" {
@@ -908,6 +983,9 @@ func (s *userAccountStore) applyDodoWebhookEvent(ev normalizedDodoWebhookEvent) 
 		// Ignore stale events from a superseded subscription while a newer one is active.
 		if comp.DodoSubscriptionID == "" || ev.SubscriptionID == "" || comp.DodoSubscriptionID == ev.SubscriptionID || comp.SubscriptionStatus != "active" {
 			comp.SubscriptionStatus = "past_due"
+			result = "past_due_marked"
+		} else {
+			result = "stale_ignored"
 		}
 
 	case "subscription.cancelled", "subscription.expired":
@@ -925,7 +1003,12 @@ func (s *userAccountStore) applyDodoWebhookEvent(ev normalizedDodoWebhookEvent) 
 			if acct.Plan != "free" {
 				acct.Plan = "free"
 				accountChanged = true
+				result = "downgraded"
+			} else {
+				result = targetStatus + "_recorded"
 			}
+		} else {
+			result = "stale_ignored"
 		}
 
 	case "payment.succeeded":
@@ -949,38 +1032,116 @@ func (s *userAccountStore) applyDodoWebhookEvent(ev normalizedDodoWebhookEvent) 
 		}
 		comp.Invoices, _ = upsertBillingInvoice(comp.Invoices, inv)
 
-		// If product_id authoritatively matches a paid plan and user is still free, activate it.
-		if (ev.AuthoritativePlan == "pro" || ev.AuthoritativePlan == "team") && acct.Plan == "free" {
+		// If product_id authoritatively matches a paid plan, activate a free
+		// account or upgrade pro -> team; never downgrade a higher paid plan.
+		if (ev.AuthoritativePlan == "pro" || ev.AuthoritativePlan == "team") && planRank(ev.AuthoritativePlan) > planRank(acct.Plan) {
 			acct.Plan = ev.AuthoritativePlan
 			accountChanged = true
 			comp.SubscriptionStatus = "active"
+			result = "activated"
+		} else {
+			result = "payment_recorded"
 		}
+
+	case "payment.failed":
+		// A failed payment never activates or extends a plan.
+		result = "payment_failed_ignored"
+
 	default:
-		// Verified unknown event type: record webhook ID for idempotency and acknowledge 200.
+		// Verified unknown event type: record dedupe key and acknowledge 200.
 	}
 
 	comp.ProcessedWebhookIDs = appendBoundedWebhookID(comp.ProcessedWebhookIDs, ev.WebhookID)
+	s.markBillingEventProcessedLocked(dedupeKey)
 
 	if err := s.persistCompleteLocked(acct.ID, comp); err != nil {
 		*acct = prevAcct
 		s.complete[acct.ID] = prevComp
+		s.processedBillingKeys = prevProcessed
 		return dodoWebhookApplyResult{}, err
 	}
 	if accountChanged {
 		if err := s.persistAccountsLocked(); err != nil {
 			*acct = prevAcct
 			s.complete[acct.ID] = prevComp
+			s.processedBillingKeys = prevProcessed
 			if rbErr := s.persistCompleteLocked(acct.ID, prevComp); rbErr != nil {
 				log.Printf("veriforge platform: failed to roll back complete.json after Dodo webhook accounts failure for %s: %v", acct.ID, rbErr)
 			}
 			return dodoWebhookApplyResult{}, err
 		}
 	}
+	if err := s.persistProcessedBillingEventsLocked(); err != nil {
+		*acct = prevAcct
+		s.complete[acct.ID] = prevComp
+		s.processedBillingKeys = prevProcessed
+		if accountChanged {
+			if rbErr := s.persistAccountsLocked(); rbErr != nil {
+				log.Printf("veriforge platform: failed to roll back accounts.json after Dodo webhook dedupe failure for %s: %v", acct.ID, rbErr)
+			}
+		}
+		if rbErr := s.persistCompleteLocked(acct.ID, prevComp); rbErr != nil {
+			log.Printf("veriforge platform: failed to roll back complete.json after Dodo webhook dedupe failure for %s: %v", acct.ID, rbErr)
+		}
+		return dodoWebhookApplyResult{}, err
+	}
+
+	if err := s.appendDodoActivationAudit(ev.auditEntry(result, acct.ID, acct.Plan, previousPlan)); err != nil {
+		return dodoWebhookApplyResult{}, err
+	}
 
 	return dodoWebhookApplyResult{
 		Matched:     true,
 		UserID:      acct.ID,
+		Plan:        acct.Plan,
 		PlanChanged: accountChanged,
+		Result:      result,
+		DedupeKey:   dedupeKey,
+	}, nil
+}
+
+func (s *userAccountStore) applyUnmatchedDodoWebhookLocked(ev normalizedDodoWebhookEvent, dedupeKey string) (dodoWebhookApplyResult, error) {
+	prevProcessed := append([]string(nil), s.processedBillingKeys...)
+	prevPending := append([]dodoPendingActivation(nil), s.pendingDodoActivations...)
+	result := "ignored_unknown_account"
+	pendingID := ""
+
+	if isDodoActivationIntent(ev.EventType) && (ev.ResolvedPlan == "pro" || ev.ResolvedPlan == "team") {
+		pending, created := s.recordPendingDodoActivationLocked(ev, ev.ResolvedPlan, s.now())
+		pendingID = pending.ID
+		if created {
+			result = "pending_activation"
+		} else {
+			result = "pending_activation_duplicate"
+		}
+	} else if ev.EventType == "payment.failed" {
+		result = "payment_failed_unknown_account"
+	}
+	s.markBillingEventProcessedLocked(dedupeKey)
+	if err := s.persistPendingDodoActivationsLocked(); err != nil {
+		s.processedBillingKeys = prevProcessed
+		s.pendingDodoActivations = prevPending
+		return dodoWebhookApplyResult{}, err
+	}
+	if err := s.persistProcessedBillingEventsLocked(); err != nil {
+		s.processedBillingKeys = prevProcessed
+		s.pendingDodoActivations = prevPending
+		if rbErr := s.persistPendingDodoActivationsLocked(); rbErr != nil {
+			log.Printf("veriforge platform: failed to roll back pending Dodo activations: %v", rbErr)
+		}
+		return dodoWebhookApplyResult{}, err
+	}
+	entry := ev.auditEntry(result, "", ev.ResolvedPlan, "")
+	entry.PendingID = pendingID
+	if err := s.appendDodoActivationAudit(entry); err != nil {
+		return dodoWebhookApplyResult{}, err
+	}
+	return dodoWebhookApplyResult{
+		Matched:   false,
+		Pending:   pendingID != "",
+		Plan:      ev.ResolvedPlan,
+		Result:    result,
+		DedupeKey: dedupeKey,
 	}, nil
 }
 

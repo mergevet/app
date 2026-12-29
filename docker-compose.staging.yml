@@ -211,6 +211,17 @@ services:
       VERIFORGE_DODO_WEBHOOK_SECRET: "${VERIFORGE_DODO_WEBHOOK_SECRET:-}"
       VERIFORGE_DODO_PRODUCT_PRO_ID: "${VERIFORGE_DODO_PRODUCT_PRO_ID:-}"
       VERIFORGE_DODO_PRODUCT_TEAM_ID: "${VERIFORGE_DODO_PRODUCT_TEAM_ID:-}"
+      # Public MERGEVET_* names take precedence over the legacy VERIFORGE_*
+      # values above. The *_FILE variants point at mode-600 regular files
+      # readable by UID 10001 (needs a bind mount into the container).
+      MERGEVET_DODO_ENV: "${MERGEVET_DODO_ENV:-}"
+      MERGEVET_DODO_API_KEY: "${MERGEVET_DODO_API_KEY:-}"
+      MERGEVET_DODO_API_KEY_FILE: "${MERGEVET_DODO_API_KEY_FILE:-}"
+      MERGEVET_DODO_WEBHOOK_SECRET: "${MERGEVET_DODO_WEBHOOK_SECRET:-}"
+      MERGEVET_DODO_WEBHOOK_SECRET_FILE: "${MERGEVET_DODO_WEBHOOK_SECRET_FILE:-}"
+      MERGEVET_DODO_PRODUCT_PRO_ID: "${MERGEVET_DODO_PRODUCT_PRO_ID:-}"
+      MERGEVET_DODO_PRODUCT_TEAM_ID: "${MERGEVET_DODO_PRODUCT_TEAM_ID:-}"
+      MERGEVET_PUBLIC_BASE_URL: "${MERGEVET_PUBLIC_BASE_URL:-}"
     volumes:
       - "${VERIFORGE_EVAL_DATASET_DIR:-/var/lib/veriforge/eval-dataset}:/var/lib/veriforge/eval-dataset"
       - sandbox_sock:/run/veriforge-sandbox

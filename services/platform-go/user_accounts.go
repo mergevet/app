@@ -341,19 +341,21 @@ func pruneTimestamps(ts []time.Time, cutoff time.Time) []time.Time {
 }
 
 type userAccountStore struct {
-	mu             sync.RWMutex
-	dir            string
-	wal            *tenantWAL
-	accountsByID   map[string]*userAccountRecord
-	emailToID      map[string]string
-	githubIDToID   map[int64]string
-	sessions       map[string]userSessionRecord // token SHA-256 hex -> session
-	passwordResets map[string]passwordResetRecord
-	apiKeyIndex    map[string]apiKeyIndexEntry // key SHA-256 hex -> {UserID, KeyID}
-	dashboards     map[string]*userTenantDashboard
-	features       map[string]*userFeaturesRecord
-	complete       map[string]*userCompleteRecord
-	now            func() time.Time
+	mu                     sync.RWMutex
+	dir                    string
+	wal                    *tenantWAL
+	accountsByID           map[string]*userAccountRecord
+	emailToID              map[string]string
+	githubIDToID           map[int64]string
+	sessions               map[string]userSessionRecord // token SHA-256 hex -> session
+	passwordResets         map[string]passwordResetRecord
+	apiKeyIndex            map[string]apiKeyIndexEntry // key SHA-256 hex -> {UserID, KeyID}
+	dashboards             map[string]*userTenantDashboard
+	features               map[string]*userFeaturesRecord
+	complete               map[string]*userCompleteRecord
+	processedBillingKeys   []string
+	pendingDodoActivations []dodoPendingActivation
+	now                    func() time.Time
 }
 
 func newUserAccountStore(dir string) (*userAccountStore, error) {
@@ -387,6 +389,10 @@ func newUserAccountStore(dir string) (*userAccountStore, error) {
 	}
 	store.wal = wal
 	if err := store.loadFromDisk(); err != nil {
+		_ = wal.Close()
+		return nil, err
+	}
+	if err := store.loadDodoActivationState(); err != nil {
 		_ = wal.Close()
 		return nil, err
 	}
