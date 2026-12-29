@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nonempty-stderr-fails-successful-subprocess",
+  "bank": "production",
+  "language": "Go",
+  "class": "nonempty-stderr-fails-successful-subprocess",
+  "category": "error-handling",
+  "trigger": "Subprocess wrapper treats any non-empty stderr as failure alongside exit-code errors",
+  "guard_missing": "Fail only on execution error or nonzero exit; ignore stderr warnings",
+  "root_cause": "Non-empty stderr treated as failure, so warnings from successful commands become errors",
+  "example": "CLI warns on stderr, exits zero, yet wrapper errors and discards stdout JSON",
+  "fix_example": "Decide failure only from execution error or nonzero exit; ignore stderr on zero exit",
+  "trap": "Contract defines any stderr output as failure regardless of exit status",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ariga/atlas-go-sdk",
+    "pr_number": 127,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by a8m (Apache-2.0); verbatim comment not stored. Source: https://github.com/ariga/atlas-go-sdk/pull/127#discussion_r2139748333 at atlasexec/atlas.go:284.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

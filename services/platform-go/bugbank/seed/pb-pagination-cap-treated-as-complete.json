@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pagination-cap-treated-as-complete",
+  "bank": "production",
+  "language": "Python",
+  "class": "pagination-cap-treated-as-complete",
+  "category": "api-contract",
+  "trigger": "Bounded pagination loop exits at page cap while response next link remains non-null",
+  "guard_missing": "Treat reaching maximum page count with remaining next links as failed incomplete fetch",
+  "root_cause": "Loop stops at page cap while next link remains, returning partial versions as success.",
+  "example": "Release check stops after five pages despite remaining pages and reports stale version list",
+  "fix_example": "Fail the check whenever page cap is reached and next link is still set.",
+  "trap": "Loop either drains every page cursor or signals explicit failure when page cap trips",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ChiefGyk3D/siem-docker-stack",
+    "pr_number": 213,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-2.0); verbatim comment not stored. Source: https://github.com/ChiefGyk3D/siem-docker-stack/pull/213#discussion_r4711091830 at scripts/twingate-update-metric.py:159.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

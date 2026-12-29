@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cv-groups-not-forwarded-to-estimator",
+  "bank": "production",
+  "language": "Python",
+  "class": "cv-groups-not-forwarded-to-estimator",
+  "category": "data-integrity",
+  "trigger": "Cross-validator uses groups only for fold splitting; estimator fit needs them",
+  "guard_missing": "Build group-aware folds manually and pass group labels into estimator fit",
+  "root_cause": "scikit-learn cross_validate uses groups only for splitting, never forwards them to fit",
+  "example": "Sequence model cross-validation receives no country groups during fit, mixing samples across countries",
+  "fix_example": "Build leave-one-group-out folds manually and call train/predict directly, passing groups explicitly",
+  "trap": "Estimator ignores groups, or data has independent identically distributed samples",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "open-energy-transition/demandcast",
+    "pr_number": 135,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by eantonini (AGPL-3.0); verbatim comment not stored. Source: https://github.com/open-energy-transition/demandcast/pull/135#discussion_r3721663353 at demandcast/cross_validate.py:123.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

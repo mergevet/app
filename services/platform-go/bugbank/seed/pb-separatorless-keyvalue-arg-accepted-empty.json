@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-separatorless-keyvalue-arg-accepted-empty",
+  "bank": "production",
+  "language": "Python",
+  "class": "separatorless-keyvalue-arg-accepted-empty",
+  "category": "api-contract",
+  "trigger": "CLI key-value argument without separator is stored as key with empty value",
+  "guard_missing": "Reject key-value arguments that lack the separator before applying them",
+  "root_cause": "partition('=') on argument without separator returns whole string and empty value, silently storing empty parameter",
+  "example": "User passes key,val instead of key=val and parameter silently becomes empty value",
+  "fix_example": "Require a separator in every key=value argument and reject values lacking '=' with clear error",
+  "trap": "Argument format intentionally allows bare flag names with no value",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "opensafely-core/cohort-extractor",
+    "pr_number": 860,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rebkwok (NOASSERTION); verbatim comment not stored. Source: https://github.com/opensafely-core/cohort-extractor/pull/860#discussion_r958688224 at cohortextractor/cohortextractor.py:584.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

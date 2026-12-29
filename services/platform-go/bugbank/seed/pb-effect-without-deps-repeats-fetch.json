@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-effect-without-deps-repeats-fetch",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "effect-without-deps-repeats-fetch",
+  "category": "resource-lifecycle",
+  "trigger": "Component effect launches batch of network fetches without dependency array or abort cleanup",
+  "guard_missing": "Pass empty mount-only dependency array and abort in-flight requests during effect cleanup",
+  "root_cause": "Effect has no dependency array or abort cleanup, so every render repeats fetches.",
+  "example": "List component rerenders repeatedly for state changes and refires full asset preload burst every render",
+  "fix_example": "Run fetch once on mount with AbortController and abort in effect cleanup.",
+  "trap": "Effect fetches once on mount or intentionally refetches on specific prop changes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "i-am-bee/bee-ui",
+    "pr_number": 140,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Tomas2D (Apache-2.0); verbatim comment not stored. Source: https://github.com/i-am-bee/bee-ui/pull/140#discussion_r1901875070 at src/modules/apps/library/AppsList.tsx:63.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

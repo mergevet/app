@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-array-containment-fallback-omits-array-wrap",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "array-containment-fallback-omits-array-wrap",
+  "category": "api-contract",
+  "trigger": "Postgres @> containment fallback passes the value raw when element type is absent",
+  "guard_missing": "Always wrap the value in ARRAY[...] and only apply the cast when element type is known",
+  "root_cause": "Fallback without elemType passes raw scalar to containment, which needs arrays both sides",
+  "example": "Calling buildArrayContains without elemType produces field @> scalar, which Postgres rejects as an operator type error",
+  "fix_example": "Always wrap value in ARRAY[...] first; add explicit typed cast only when element type is provided",
+  "trap": "Not a bug when elemType supplied and value is already array",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "zenstackhq/zenstack-v3",
+    "pr_number": 662,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/zenstackhq/zenstack-v3/pull/662#discussion_r2773710299 at packages/orm/src/client/crud/dialects/postgresql.ts:298.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

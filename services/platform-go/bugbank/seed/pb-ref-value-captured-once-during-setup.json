@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ref-value-captured-once-during-setup",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "ref-value-captured-once-during-setup",
+  "category": "ui-state",
+  "trigger": "composable caches ref.value into a constant at setup time",
+  "guard_missing": "read ref.value inside function or watch for later assignment",
+  "root_cause": "Composable caches ref.value at setup while manager is null, so getStream never sees it",
+  "example": "audio helper stores null manager captured at setup although provided ref is filled after connecting",
+  "fix_example": "Read ref.value inside getStream each call, or watch the ref for later assignment",
+  "trap": "Not a bug when the ref is guaranteed filled before setup runs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "frappe/meet",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/frappe/meet/pull/49#discussion_r3195689886 at frontend/src/composables/useAudioLevels.ts:19.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-floating-model-revision-refetches-commit",
+  "bank": "production",
+  "language": "Python",
+  "class": "floating-model-revision-refetches-commit",
+  "category": "data-integrity",
+  "trigger": "model loaded with a floating revision such as main instead of commit",
+  "guard_missing": "resolve or pin the exact commit hash for the model revision",
+  "root_cause": "Floating revision 'main' resolves to a new commit each start, requiring network and loading unreviewed code",
+  "example": "server startup resolves revision main each time and needs network even when cached",
+  "fix_example": "Pin revision to a fixed commit hash constant so the reviewed checkpoint loads offline",
+  "trap": "Revision is a mutable branch intentionally tracking latest releases with network access",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "trillion-labs/trida-stack",
+    "pr_number": 86,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by guks-trl (Apache-2.0); verbatim comment not stored. Source: https://github.com/trillion-labs/trida-stack/pull/86#discussion_r4545532101 at inference/gravityocr/serve_mac.py:72.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

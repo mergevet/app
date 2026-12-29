@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-genesis-fallback-none-folder",
+  "bank": "production",
+  "language": "Rust",
+  "class": "missing-genesis-fallback-none-folder",
+  "category": "data-integrity",
+  "trigger": "genesis timestamp file absent when uploader starts, as indexer-only resume",
+  "guard_missing": "refuse upload or recover real timestamp folder when genesis state missing",
+  "root_cause": "Missing genesis timestamp file falls back to placeholder none folder, so uploads land under wrong prefix",
+  "example": "block uploader writes under placeholder none prefix because genesis timestamp file absent on disk",
+  "fix_example": "Refuse upload or recover the real timestamp folder from storage when genesis state missing",
+  "trap": "Not a bug when genesis timestamp file always exists before uploads begin",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hyli-org/hyli",
+    "pr_number": 1832,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/hyli-org/hyli/pull/1832#discussion_r2731172987 at crates/hyli-modules/src/modules/gcs_uploader.rs:358.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}
