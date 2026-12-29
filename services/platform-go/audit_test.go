@@ -292,3 +292,73 @@ func TestAuditTruncationHardWarningOnOverLimitBundle(t *testing.T) {
 		}
 	}
 }
+
+func TestAuditPartialBundleStructureFindingUsesSubmittedSubsetWording(t *testing.T) {
+	handler, _, worker, _ := newAuditTestHandler(t, false)
+	files := make([]ReviewContentItem, 0, 55)
+	files = append(files, ReviewContentItem{
+		Path:    "README.md",
+		Content: "# API\n\n`GET /v1/missing/route` is documented here.\n",
+	})
+	files = append(files, ReviewContentItem{
+		Path:    "z/main.go",
+		Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /workspace\", nil)\n}\n",
+	})
+	for i := 0; i < 53; i++ {
+		files = append(files, ReviewContentItem{
+			Path:    fmt.Sprintf("z/file-%02d.txt", i),
+			Content: fmt.Sprintf("plain note %d\n", i),
+		})
+	}
+	waitFalse := false
+	payload, _ := json.Marshal(auditSubmitRequest{Repository: "wp/test-plugin", Files: files, Wait: &waitFalse})
+	req := httptest.NewRequest(http.MethodPost, "/v1/audits", bytes.NewReader(payload))
+	req.Header.Set("Authorization", "Bearer owner-audit-token")
+	req.Header.Set("X-Veriforge-Tenant", "tenant-a")
+	rec := httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+	if rec.Code != http.StatusAccepted {
+		t.Fatalf("expected 202 Accepted for truncated bundle, got %d: %s", rec.Code, rec.Body.String())
+	}
+	var submitted AuditResult
+	if err := json.Unmarshal(rec.Body.Bytes(), &submitted); err != nil {
+		t.Fatalf("decode submit response: %v", err)
+	}
+	if submitted.Truncation == nil || !submitted.Truncation.Partial || submitted.Truncation.FilesReviewed != 50 || submitted.Truncation.FilesReceived != 55 {
+		t.Fatalf("expected 50 of 55 files reviewed, got %+v", submitted.Truncation)
+	}
+	if !worker.processOnce(t.Context()) {
+		t.Fatal("expected worker to process queued audit job")
+	}
+	pollReq := httptest.NewRequest(http.MethodGet, "/v1/audits/"+submitted.JobID, nil)
+	pollReq.Header.Set("Authorization", "Bearer owner-audit-token")
+	pollReq.Header.Set("X-Veriforge-Tenant", "tenant-a")
+	pollRec := httptest.NewRecorder()
+	handler.ServeHTTP(pollRec, pollReq)
+	if pollRec.Code != http.StatusOK {
+		t.Fatalf("expected 200 OK on poll, got %d: %s", pollRec.Code, pollRec.Body.String())
+	}
+	var done AuditResult
+	if err := json.Unmarshal(pollRec.Body.Bytes(), &done); err != nil {
+		t.Fatalf("decode poll response: %v", err)
+	}
+	found := false
+	for _, f := range done.Findings {
+		if !strings.Contains(f.Title, "/v1/missing/route") {
+			continue
+		}
+		found = true
+		if !strings.Contains(f.Title, "submitted subset") || !strings.Contains(f.Title, "50 of 55") {
+			t.Fatalf("partial bundle must be scoped to the submitted subset, got title %q", f.Title)
+		}
+		if strings.Contains(f.Title, "does not exist in the submitted code") {
+			t.Fatalf("partial bundle must not claim codebase absence, got title %q", f.Title)
+		}
+		if f.Severity != "low" {
+			t.Fatalf("partial-bundle finding severity = %q, want low", f.Severity)
+		}
+	}
+	if !found {
+		t.Fatalf("expected partial-bundle missing-route finding, got %+v", done.Findings)
+	}
+}

@@ -964,3 +964,1035 @@ func TestStructureSchemaDiscoveryBeyondSchemaJSON(t *testing.T) {
 		t.Fatalf("ambiguous tie must stay silent, got %+v", findings)
 	}
 }
+
+func TestStructureDocsVsCodeExternalAPIAndPartialBundle(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# HackerOne\n\n" +
+			"List programs with `GET /v1/hackers/programs/` against `https://api.hackerone.com/v1/hackers/programs/`.\n" +
+			"Fetch reports from `GET /v1/hackers/reports`.\n" +
+			"Bind the workspace with `POST /v1/workspace/bind`.\n"},
+		{Path: "src/client.js", Content: "export function programs() {\n" +
+			"  return fetch(`https://api.hackerone.com/v1/hackers/programs/`);\n" +
+			"}\n" +
+			"export function reports() {\n" +
+			"  return fetch(\"https://api.hackerone.com/v1/hackers/reports\");\n" +
+			"}\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /workspace\", nil)\n}\n"},
+	}
+	// Complete bundle: the external HackerOne API URL and the fetch-called
+	// path are not missing internal routes; the relative documented route
+	// with no handler remains reportable.
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 {
+		t.Fatalf("want only the missing relative route, got: %s", structureTitles(findings))
+	}
+	if !strings.Contains(findings[0].Title, "POST /v1/workspace/bind") ||
+		!strings.Contains(findings[0].Title, "does not exist in the submitted code") ||
+		findings[0].Severity != "medium" {
+		t.Fatalf("missing relative route must stay reportable, got: %+v", findings[0])
+	}
+	// Partial bundle: the same absence is described as not found in the
+	// submitted subset, never as non-existent in the codebase.
+	findings, _ = structureFindingsWithOptions(files, nil, true, structureOptions{
+		partialBundle: true, filesReviewed: 50, filesSubmitted: 78,
+	})
+	if len(findings) != 1 {
+		t.Fatalf("want only the unresolved route in partial bundle, got: %s", structureTitles(findings))
+	}
+	if !strings.Contains(findings[0].Title, "not found in the submitted subset") ||
+		!strings.Contains(findings[0].Title, "50 of 78") ||
+		strings.Contains(findings[0].Title, "does not exist in the submitted code") ||
+		findings[0].Severity != "low" {
+		t.Fatalf("partial bundle must not claim codebase absence, got: %+v", findings[0])
+	}
+}
+
+func TestStructureDocsVsCodeBracketedIPv6LoopbackURL(t *testing.T) {
+	const line = "GET /missing at http://[::1]:8080/missing\n"
+	if got := structureAbsoluteURLRe.FindString(line); got != "http://[::1]:8080/missing" {
+		t.Fatalf("bracketed IPv6 URL must not be truncated, got %q", got)
+	}
+	if structureLineHasExternalURL(line) {
+		t.Fatal("loopback IPv6 URL must not count as external")
+	}
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# API\n\n" + line},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /workspace\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /missing") {
+		t.Fatalf("missing route at loopback IPv6 URL must stay reportable, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodePublicDeploymentURLIsNotExternal(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# App\n\nGET /v1/missing at https://app.example.com/v1/missing\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /v1/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /v1/missing") {
+		t.Fatalf("public deployment URL must not suppress missing route, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeRelativeHTTPClientTargetsStayReportable(t *testing.T) {
+	clients := []string{
+		"export const missing = () => fetch('/api/missing');\n",
+		"export const missing = () => fetch('http://localhost:3000/api/missing');\n",
+		"export const missing = () => fetch('http://[::1]:8080/api/missing');\n",
+	}
+	for _, client := range clients {
+		files := []ReviewContentItem{
+			{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+			{Path: "src/client.js", Content: client},
+			{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+		}
+		findings, _ := structureFindings(files, nil, true)
+		if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+			t.Fatalf("client %q must not suppress missing server route, got: %s", client, structureTitles(findings))
+		}
+	}
+	external := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{Path: "src/client.js", Content: "export const missing = () => fetch('https://api.github.com/api/missing');\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(external, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("external API client target must stay suppressed, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeProviderOnlyPublicHostStaysReportable(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# App\n\nGET /v1/missing at https://api.example.com/v1/missing\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /v1/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /v1/missing") {
+		t.Fatalf("api host label alone must not suppress missing route, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeUnrelatedExternalURLLineDoesNotSuppress(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# API\n\nGET /orders; see https://api.acme.example/reference\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /orders") {
+		t.Fatalf("unrelated external URL on claim line must not suppress, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeURLPathMustMatchExactly(t *testing.T) {
+	for _, externalPath := range []string{"/api/orders", "/api/order/items"} {
+		files := []ReviewContentItem{
+			{Path: "README.md", Content: "# API\n\nGET /api/order\n"},
+			{Path: "src/client.js", Content: "export const orders = () => fetch('https://api.github.com" + externalPath + "');\n"},
+			{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+		}
+		findings, _ := structureFindings(files, nil, true)
+		if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/order") {
+			t.Fatalf("longer external path %s must not suppress missing route, got: %s", externalPath, structureTitles(findings))
+		}
+	}
+	exact := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/order\n"},
+		{Path: "src/client.js", Content: "export const orders = () => fetch('https://api.github.com/api/order');\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(exact, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("exact external path must stay suppressed, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeProviderHostRequiresDomainBoundary(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{Path: "src/client.js", Content: "export const missing = () => fetch('https://api.github.com.example.com/api/missing');\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+		t.Fatalf("provider label in unrelated hostname must not suppress, got: %s", structureTitles(findings))
+	}
+	external := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{Path: "src/client.js", Content: "export const missing = () => fetch('https://api.github.com/api/missing');\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ = structureFindings(external, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("provider-owned host must stay suppressed, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeReassignedURLBaseStaysReportable(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{
+			Path: "src/client.js",
+			Content: "let base = 'https://api.github.com';\n" +
+				"base = 'http://localhost:3000';\n" +
+				"export const missing = () => fetch(`${base}/api/missing`);\n",
+		},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+		t.Fatalf("reassigned local URL base must not suppress, got: %s", structureTitles(findings))
+	}
+	external := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{
+			Path: "src/client.js",
+			Content: "const base = 'https://api.github.com';\n" +
+				"export const missing = () => fetch(`${base}/api/missing`);\n",
+		},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ = structureFindings(external, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("single unambiguous external URL base must stay suppressed, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeQueryURLIsNotRequestTarget(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{Path: "src/client.js", Content: "export const missing = () => fetch('/api/missing?next=https://api.github.com/api/missing');\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+		t.Fatalf("URL inside query string must not suppress relative fetch, got: %s", structureTitles(findings))
+	}
+	external := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{Path: "src/client.js", Content: "export const missing = () => fetch('https://api.github.com/api/missing?next=https://api.github.com/api/missing');\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ = structureFindings(external, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("absolute request target must stay suppressed, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeLocalCallBlocksExternalSuppression(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{
+			Path: "src/client.js",
+			Content: "export const local = () => fetch('/api/missing');\n" +
+				"export const external = () => fetch('https://api.github.com/api/missing');\n",
+		},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+		t.Fatalf("local call must block external-only suppression, got: %s", structureTitles(findings))
+	}
+	externalOnly := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{Path: "src/client.js", Content: "export const external = () => fetch('https://api.github.com/api/missing');\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ = structureFindings(externalOnly, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("external-only call must stay suppressed, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeFileLocalURLBase(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{Path: "src/external.js", Content: "export const base = 'https://api.github.com';\n"},
+		{Path: "src/local.js", Content: "const base = 'http://localhost:3000';\nexport const missing = () => fetch(`${base}/api/missing`);\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+		t.Fatalf("local URL base must not resolve from another file, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeExternalURLNotTheClientTarget(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{Path: "src/client.js", Content: "const reference = 'https://api.github.com/api/missing';\nexport const missing = () => fetch('/api/missing');\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+		t.Fatalf("external URL elsewhere in window must not suppress relative fetch, got: %s", structureTitles(findings))
+	}
+	external := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{Path: "src/client.js", Content: "export const missing = () => fetch('https://api.github.com/api/missing');\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ = structureFindings(external, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("external absolute client target must stay suppressed, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeQuotedParenInCallArgument(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{
+			Path: "src/client.js",
+			Content: "export const local = () => fetch('/api/missing?label=)');\n" +
+				"export const external = () => fetch('https://api.github.com/api/missing');\n",
+		},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+		t.Fatalf("quoted closing paren must not hide local fetch, got: %s", structureTitles(findings))
+	}
+	external := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{Path: "src/client.js", Content: "export const external = () => fetch('https://api.github.com/api/missing');\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ = structureFindings(external, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("external absolute client target must stay suppressed, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeLocalRoutePrecedenceOverUpstreamURL(t *testing.T) {
+	readme := "Local proxy: GET /api/missing; upstream https://api.github.com/api/missing\n"
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: readme},
+		{Path: "src/client.js", Content: "export const local = () => fetch('/api/missing');\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+		t.Fatalf("local call must keep claim despite upstream URL, got: %s", structureTitles(findings))
+	}
+	explicitLocalExternalCall := []ReviewContentItem{
+		{Path: "README.md", Content: readme},
+		{Path: "src/client.js", Content: "export const external = () => fetch('https://api.github.com/api/missing');\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ = structureFindings(explicitLocalExternalCall, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+		t.Fatalf("explicit local claim must survive external client call, got: %s", structureTitles(findings))
+	}
+	externalOnly := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing against https://api.github.com/api/missing\n"},
+		{Path: "src/client.js", Content: "export const external = () => fetch('https://api.github.com/api/missing');\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ = structureFindings(externalOnly, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("external-only claim with upstream URL must stay suppressed, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeConcatenatedLiteralIsNotExactTarget(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{Path: "src/client.js", Content: "export const missing = () => fetch('https://api.github.com/api/missing' + '/items');\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+		t.Fatalf("concatenated target must not match partial path, got: %s", structureTitles(findings))
+	}
+	standalone := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{Path: "src/client.js", Content: "export const missing = () => fetch('https://api.github.com/api/missing');\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ = structureFindings(standalone, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("standalone external literal must stay suppressed, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeCommentedOrQuotedFetchIsNotEvidence(t *testing.T) {
+	for name, content := range map[string]string{
+		"comment": "// fetch('https://api.github.com/api/missing')\n",
+		"string":  "const example = \"fetch('https://api.github.com/api/missing')\";\n",
+	} {
+		files := []ReviewContentItem{
+			{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+			{Path: "src/client.js", Content: content},
+			{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+		}
+		findings, _ := structureFindings(files, nil, true)
+		if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+			t.Fatalf("%s fetch must not suppress local route, got: %s", name, structureTitles(findings))
+		}
+	}
+	real := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{Path: "src/client.js", Content: "export const missing = () => fetch('https://api.github.com/api/missing');\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(real, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("real external fetch must stay suppressed, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeNonliteralURLBaseReassignmentStaysReportable(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{
+			Path: "src/client.js",
+			Content: "let base = 'https://api.github.com';\n" +
+				"base = location.origin;\n" +
+				"export const missing = () => fetch(`${base}/api/missing`);\n",
+		},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+		t.Fatalf("nonliteral URL base reassignment must not resolve external, got: %s", structureTitles(findings))
+	}
+	constant := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{
+			Path: "src/client.js",
+			Content: "const base = 'https://api.github.com';\n" +
+				"export const missing = () => fetch(`${base}/api/missing`);\n",
+		},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ = structureFindings(constant, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("single constant external URL base must stay suppressed, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeTemplateQueryDoesNotSupplyOrigin(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{
+			Path: "src/client.js",
+			Content: "const base = 'https://api.github.com';\n" +
+				"export const missing = () => fetch(`/api/missing?next=${base}/api/missing`);\n",
+		},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+		t.Fatalf("query interpolation must not supply request origin, got: %s", structureTitles(findings))
+	}
+	origin := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{
+			Path: "src/client.js",
+			Content: "const base = 'https://api.github.com';\n" +
+				"export const missing = () => fetch(`${base}/api/missing`);\n",
+		},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ = structureFindings(origin, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("external base at template origin must stay suppressed, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeHostingPlatformDomainIsNotExternalAPI(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# Vercel API\n\nGET /api/missing\n"},
+		{Path: "src/client.js", Content: "export const missing = () => fetch('https://my-app.vercel.app/api/missing');\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+		t.Fatalf("hosting deployment domain must not count as external API, got: %s", structureTitles(findings))
+	}
+	provider := []ReviewContentItem{
+		{Path: "README.md", Content: "# Vercel API\n\nGET /api/missing\n"},
+		{Path: "src/client.js", Content: "export const missing = () => fetch('https://api.vercel.com/api/missing');\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ = structureFindings(provider, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("provider API host must stay suppressed, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeProviderHostUsesExactDomainSuffix(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{Path: "src/client.js", Content: "export const missing = () => fetch('https://api.github.internal/api/missing');\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+		t.Fatalf("interior provider label must not count as provider domain, got: %s", structureTitles(findings))
+	}
+	control := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{Path: "src/client.js", Content: "export const missing = () => fetch('https://api.github.com/api/missing');\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ = structureFindings(control, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("provider API domain must stay suppressed, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeLocalTargetPrecedesProviderLineExclusion(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# API\n\nGET /user; upstream https://api.hackerone.com/user\n"},
+		{Path: "src/client.js", Content: "export const user = () => fetch('/user');\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /user") {
+		t.Fatalf("local fetch target must keep provider-annotated claim reportable, got: %s", structureTitles(findings))
+	}
+	external := []ReviewContentItem{
+		{Path: "README.md", Content: "# API\n\nGET /user; upstream https://api.hackerone.com/user\n"},
+		{Path: "src/client.js", Content: "export const user = () => fetch('https://api.hackerone.com/user');\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /health\", nil)\n}\n"},
+	}
+	findings, _ = structureFindings(external, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("external-only provider target must stay suppressed, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeCompoundURLAssignmentNotResolved(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{
+			Path: "src/client.js",
+			Content: "const base = 'https://api.github.com' + '.internal';\n" +
+				"export const missing = () => fetch(`${base}/api/missing`);\n",
+		},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+		t.Fatalf("compound URL base assignment must not resolve external, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeURLArgumentSelectedByClientAPI(t *testing.T) {
+	clients := []string{
+		"requests.request(\"GET\", \"http://localhost:3000/api/missing\");\n",
+		"http.NewRequest(\"GET\", \"http://localhost:3000/api/missing\", nil);\n",
+	}
+	for _, client := range clients {
+		files := []ReviewContentItem{
+			{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+			{Path: "src/client.js", Content: client + "fetch('https://api.github.com/api/missing');\n"},
+			{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+		}
+		findings, _ := structureFindings(files, nil, true)
+		if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+			t.Fatalf("local target in %q must keep claim reportable, got: %s", client, structureTitles(findings))
+		}
+	}
+	external := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{Path: "src/client.js", Content: "requests.request(\"GET\", \"https://api.github.com/api/missing\");\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(external, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("external-only target must stay suppressed, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeTemplateMustBeCompleteRequestTarget(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{
+			Path: "src/client.js",
+			Content: "const base = 'https://api.github.com';\n" +
+				"export const missing = () => fetch(new URL(`${base}/api/missing`).pathname);\n",
+		},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+		t.Fatalf("nested template URL must not count as external request target, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeShadowedURLBaseStaysReportable(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{
+			Path: "src/client.js",
+			Content: "const base = 'https://api.github.com';\n" +
+				"function load(base) { return fetch(`${base}/api/missing`); }\n" +
+				"load(location.origin);\n",
+		},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+		t.Fatalf("shadowed URL base must not resolve external, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeExecuteAPIDeploymentHostStaysLocal(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# AWS API\n\nGET /api/missing\n"},
+		{
+			Path:    "src/client.js",
+			Content: "export const missing = () => fetch('https://abc123.execute-api.us-east-1.amazonaws.com/api/missing');\n",
+		},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+		t.Fatalf("execute-api deployment host must not suppress local claim, got: %s", structureTitles(findings))
+	}
+	files[1].Content = "export const missing = () => fetch('https://apigateway.us-east-1.amazonaws.com/api/missing');\n"
+	findings, _ = structureFindings(files, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("provider service API host must stay external, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeTemplateConcatPreservesExactPath(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /v1/beta/users\n"},
+		{
+			Path: "src/client.js",
+			Content: "const base = 'https://api.github.com/v1';\n" +
+				"export const users = () => fetch(`${base}beta/users`);\n",
+		},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "/v1/beta/users") {
+		t.Fatalf("template concat must not insert slashes, got: %s", structureTitles(findings))
+	}
+	files[0].Content = "# GitHub API\n\nGET /v1beta/users\n"
+	findings, _ = structureFindings(files, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("exact template concatenation target must resolve, got: %s", structureTitles(findings))
+	}
+	files[0].Content = "# API\n\nGET /api/missing\n"
+	files[1].Content = "const base = 'https://api.github.com/';\n" +
+		"export const missing = () => fetch(`${base}/api/missing`);\n"
+	findings, _ = structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "/api/missing") {
+		t.Fatalf("duplicate slash in template must be preserved, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeURLPunctuationPreserved(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{
+			Path:    "src/client.js",
+			Content: "export const missing = () => fetch('https://api.github.com/api/missing.');\n",
+		},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "/api/missing") {
+		t.Fatalf("trailing punctuation in URL literal must be preserved, got: %s", structureTitles(findings))
+	}
+	files[1].Content = "export const missing = () => fetch('https://api.github.com/api/missing');\n"
+	findings, _ = structureFindings(files, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("exact URL literal target must still resolve, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeSingleQuotedInterpolationNotResolved(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{
+			Path: "src/client.js",
+			Content: "const base = 'https://api.github.com';\n" +
+				"export const missing = () => fetch('${base}/api/missing');\n",
+		},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "/api/missing") {
+		t.Fatalf("single-quoted interpolation must stay literal, got: %s", structureTitles(findings))
+	}
+	files[1].Content = "const base = 'https://api.github.com';\n" +
+		"export const missing = () => fetch(`${base}/api/missing`);\n"
+	findings, _ = structureFindings(files, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("backtick template interpolation must still resolve, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeStringLiteralAssignmentsIgnored(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{
+			Path: "src/client.js",
+			Content: "import { base } from './config';\n" +
+				"const example = `base = 'https://api.github.com';`;\n" +
+				"fetch(`${base}/api/missing`);\n",
+		},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "/api/missing") {
+		t.Fatalf("assignment inside string must not resolve base, got: %s", structureTitles(findings))
+	}
+	files[1].Content = "const base = 'https://api.github.com';\n" +
+		"fetch(`${base}/api/missing`);\n"
+	findings, _ = structureFindings(files, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("executable assignment must still resolve base, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureClaimHTTPClientTargetsIndexesBundleOnce(t *testing.T) {
+	checker := &structureChecker{
+		primary: []ReviewContentItem{
+			{
+				Path: "src/client.js",
+				Content: "const base = 'https://api.github.com';\n" +
+					"export const missing = () => fetch(`${base}/api/missing`);\n" +
+					"export const local = () => fetch('/api/local');\n",
+			},
+		},
+	}
+	local, external := checker.claimHTTPClientTargets("/api/missing")
+	if !external || local {
+		t.Fatalf("expected external target, got local=%v external=%v", local, external)
+	}
+	local, external = checker.claimHTTPClientTargets("/api/local")
+	if !local || external {
+		t.Fatalf("expected local target, got local=%v external=%v", local, external)
+	}
+	if len(checker.clientTargets) != 2 {
+		t.Fatalf("expected indexed targets for both paths, got %d", len(checker.clientTargets))
+	}
+	checker.primary = nil
+	local, external = checker.claimHTTPClientTargets("/api/missing")
+	if !external || local {
+		t.Fatalf("cached index must serve repeated claims, got local=%v external=%v", local, external)
+	}
+}
+
+func TestStructureDocsVsCodeDynamicTemplatePrefixNotIndexed(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/orders\n"},
+		{
+			Path: "src/client.js",
+			Content: "export const order = (id) => fetch(`/api/orders/${encodeURIComponent(id)}/details`);\n" +
+				"export const remote = () => fetch('https://api.github.com/api/orders');\n",
+		},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("dynamic local template prefix must not mask external target, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeTestFileFetchNotIndexedAsLocal(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /user\n"},
+		{Path: "src/client.js", Content: "export const user = () => fetch('https://api.github.com/user');\n"},
+		{Path: "src/client.test.js", Content: "export const local = () => fetch('/user');\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("test-file fetch must not block external suppression, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeURLBaseRespectsLexicalScope(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{
+			Path: "src/client.js",
+			Content: "function helper() {\n" +
+				"  const base = 'https://api.github.com';\n" +
+				"  return base;\n" +
+				"}\n" +
+				"export const local = () => fetch(`${base}/api/missing`);\n",
+		},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+		t.Fatalf("helper-local binding must not resolve top-level import, got: %s", structureTitles(findings))
+	}
+	control := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{
+			Path: "src/client.js",
+			Content: "const base = 'https://api.github.com';\n" +
+				"export const remote = () => fetch(`${base}/api/missing`);\n",
+		},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ = structureFindings(control, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("visible top-level base must stay suppressed, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeProviderFreeLocalClaimNotSuppressedByExternalCall(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# API\n\nGET /api/users\n"},
+		{Path: "src/client.js", Content: "export const call = () => fetch('https://api.github.com/api/users');\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/users") {
+		t.Fatalf("provider-free local claim must stay reportable, got: %s", structureTitles(findings))
+	}
+	control := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/users\n"},
+		{Path: "src/client.js", Content: "export const call = () => fetch('https://api.github.com/api/users');\n"},
+		{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"},
+	}
+	findings, _ = structureFindings(control, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("provider-associated claim must stay suppressed, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeTemplateHostUsesResolvedTarget(t *testing.T) {
+	mainGo := ReviewContentItem{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"}
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{
+			Path: "src/client.js",
+			Content: "const base = 'https://api.github.com';\n" +
+				"export const call = () => fetch(`${base}.internal/api/missing`);\n",
+		},
+		mainGo,
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "/api/missing") {
+		t.Fatalf("host must come from resolved target, got: %s", structureTitles(findings))
+	}
+	control := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{
+			Path: "src/client.js",
+			Content: "const base = 'https://api.github.com';\n" +
+				"export const call = () => fetch(`${base}/api/missing`);\n",
+		},
+		mainGo,
+	}
+	findings, _ = structureFindings(control, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("provider host target must stay suppressed, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeDynamicQueryPreservesLocalPathname(t *testing.T) {
+	mainGo := ReviewContentItem{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"}
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{
+			Path: "src/client.js",
+			Content: "export const local = () => fetch(`/api/missing?nonce=${nonce}`);\n" +
+				"export const remote = () => fetch('https://api.github.com/api/missing');\n",
+		},
+		mainGo,
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+		t.Fatalf("fixed local pathname with dynamic query must stay indexed, got: %s", structureTitles(findings))
+	}
+	control := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{
+			Path: "src/client.js",
+			Content: "export const local = (segment) => fetch(`/api/${segment}?nonce=${nonce}`);\n" +
+				"export const remote = () => fetch('https://api.github.com/api/missing');\n",
+		},
+		mainGo,
+	}
+	findings, _ = structureFindings(control, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("dynamic pathname must stay unresolved, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeEscapedQuoteFirstArgumentIndexed(t *testing.T) {
+	mainGo := ReviewContentItem{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"}
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{
+			Path: "src/client.js",
+			Content: "export const local = () => fetch('/api/missing?label=\\'', { method: 'GET' });\n" +
+				"export const remote = () => fetch('https://api.github.com/api/missing');\n",
+		},
+		mainGo,
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+		t.Fatalf("escaped quote first argument must stay indexed, got: %s", structureTitles(findings))
+	}
+	control := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{
+			Path: "src/client.js",
+			Content: "export const local = () => fetch('/api/missing', { method: 'GET' });\n" +
+				"export const remote = () => fetch('https://api.github.com/api/missing');\n",
+		},
+		mainGo,
+	}
+	findings, _ = structureFindings(control, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+		t.Fatalf("plain local first argument must stay indexed, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeLaterWriteInvalidatesMutableBinding(t *testing.T) {
+	mainGo := ReviewContentItem{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"}
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{
+			Path: "src/client.js",
+			Content: "let base = 'https://api.github.com';\n" +
+				"function load() { return fetch(`${base}/api/missing`); }\n" +
+				"base = location.origin;\n" +
+				"load();\n",
+		},
+		mainGo,
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+		t.Fatalf("later write must invalidate external binding, got: %s", structureTitles(findings))
+	}
+	control := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{
+			Path: "src/client.js",
+			Content: "let base = 'https://api.github.com';\n" +
+				"function load() { return fetch(`${base}/api/missing`); }\n" +
+				"load();\n",
+		},
+		mainGo,
+	}
+	findings, _ = structureFindings(control, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("stable external binding must stay suppressed, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeStringEscapesDecodedInTargetPath(t *testing.T) {
+	mainGo := ReviewContentItem{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"}
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{
+			Path: "src/client.js",
+			Content: "export const local = () => fetch('/api/miss\\u0069ng');\n" +
+				"export const remote = () => fetch('https://api.github.com/api/missing');\n",
+		},
+		mainGo,
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+		t.Fatalf("escaped target path must decode to local route, got: %s", structureTitles(findings))
+	}
+	control := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{
+			Path:    "src/client.js",
+			Content: "export const remote = () => fetch('https://api.github.com/api/missing');\n",
+		},
+		mainGo,
+	}
+	findings, _ = structureFindings(control, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("external-only target must stay suppressed, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodePythonBraceStringNotInterpolated(t *testing.T) {
+	mainGo := ReviewContentItem{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"}
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{
+			Path: "src/client.py",
+			Content: "base = \"https://api.github.com\"\n" +
+				"requests.get(\"{base}/api/missing\")\n",
+		},
+		mainGo,
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+		t.Fatalf("ordinary Python brace string must not resolve externally, got: %s", structureTitles(findings))
+	}
+	control := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{
+			Path:    "src/client.py",
+			Content: "requests.get(\"https://api.github.com/api/missing\")\n",
+		},
+		mainGo,
+	}
+	findings, _ = structureFindings(control, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("direct external Python target must still suppress, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeLocalProxyClaimSurvivesUpstreamURL(t *testing.T) {
+	mainGo := ReviewContentItem{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"}
+	files := []ReviewContentItem{
+		{Path: "README.md", Content: "Local proxy: GET /api/missing; upstream https://api.github.com/api/missing\n"},
+		mainGo,
+	}
+	findings, _ := structureFindings(files, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+		t.Fatalf("local proxy claim must survive upstream URL, got: %s", structureTitles(findings))
+	}
+	otherRoutes := ReviewContentItem{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /health\", nil)\n}\n"}
+	explicitLocal := []ReviewContentItem{
+		{Path: "README.md", Content: "Local proxy: GET /api/missing; upstream https://api.github.com/api/missing\n"},
+		otherRoutes,
+	}
+	findings, _ = structureFindings(explicitLocal, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+		t.Fatalf("explicitly local claim must not be dropped without a route namespace, got: %s", structureTitles(findings))
+	}
+	control := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing against https://api.github.com/api/missing\n"},
+		otherRoutes,
+	}
+	findings, _ = structureFindings(control, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("external provider claim must stay suppressed, got: %s", structureTitles(findings))
+	}
+}
+
+func TestStructureDocsVsCodeEscapedTemplateInterpolationNotExternal(t *testing.T) {
+	mainGo := ReviewContentItem{Path: "main.go", Content: "package main\n\nimport \"net/http\"\n\nfunc routes(mux *http.ServeMux) {\n\tmux.HandleFunc(\"GET /api/health\", nil)\n}\n"}
+	escaped := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{Path: "src/client.js", Content: "const base = 'https://api.github.com';\nexport const local = () => fetch(`\\${base}/api/missing`);\n"},
+		mainGo,
+	}
+	findings, _ := structureFindings(escaped, nil, true)
+	if len(findings) != 1 || !strings.Contains(findings[0].Title, "GET /api/missing") {
+		t.Fatalf("escaped template interpolation must not resolve to provider host, got: %s", structureTitles(findings))
+	}
+	interpolated := []ReviewContentItem{
+		{Path: "README.md", Content: "# GitHub API\n\nGET /api/missing\n"},
+		{Path: "src/client.js", Content: "const base = 'https://api.github.com';\nexport const remote = () => fetch(`${base}/api/missing`);\n"},
+		mainGo,
+	}
+	findings, _ = structureFindings(interpolated, nil, true)
+	if len(findings) != 0 {
+		t.Fatalf("real provider template target must still suppress, got: %s", structureTitles(findings))
+	}
+}
