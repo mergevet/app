@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-timer-handle-local-to-callback",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "timer-handle-local-to-callback",
+  "category": "concurrency",
+  "trigger": "Timeout handle declared inside event callback closure so every event schedules an independent timer chain",
+  "guard_missing": "Persist timeout handle in outer closure scope and clear it on reschedule and teardown",
+  "root_cause": "Timeout handle local to each callback cannot clear previous timer, letting chains race.",
+  "example": "Rapid speaker events spawn concurrent stability timers that overwrite state and survive component cleanup",
+  "fix_example": "Store timeout handle in outer scope, clear before rescheduling and during teardown.",
+  "trap": "Timer handle lives in persistent scope and is cancelled before rescheduling or disposal",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "frappe/meet",
+    "pr_number": 24,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/frappe/meet/pull/24#discussion_r2780785647 at frontend/src/composables/useMeetingLogic.js:1635.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

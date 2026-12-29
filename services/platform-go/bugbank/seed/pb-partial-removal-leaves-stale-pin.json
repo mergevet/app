@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-partial-removal-leaves-stale-pin",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "partial-removal-leaves-stale-pin",
+  "category": "ui-state",
+  "trigger": "one of several pinned items removed while others keep list non-empty",
+  "guard_missing": "reconcile pinned entries against current active items on every update",
+  "root_cause": "Cleanup unpins shares only when signature empty; ending one of several shares leaves stale pinned entry",
+  "example": "ending one of two screen shares leaves stale pinned tile rendering empty panel",
+  "fix_example": "Unpin every pinned screenshare whose id is absent from the current shares list",
+  "trap": "Not a bug when pinned entries are cleared whenever the list changes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "frappe/meet",
+    "pr_number": 59,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/frappe/meet/pull/59#discussion_r3311889434 at frontend/src/composables/useScreenShareTiles.ts:75.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

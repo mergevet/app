@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-subtract-added-bias-loses-precision",
+  "bank": "production",
+  "language": "Python",
+  "class": "subtract-added-bias-loses-precision",
+  "category": "data-integrity",
+  "trigger": "Code recovers original value by subtracting a large bias it had added",
+  "guard_missing": "Gather original values directly instead of reconstructing through add and subtract",
+  "root_cause": "Recovering weights via (probs + bias) - bias in FP32 cancels precision when bias dominates",
+  "example": "Recovering router probabilities as (probs plus bias) minus bias loses precision for large bias",
+  "fix_example": "Gather original probabilities by index directly instead of adding then subtracting the bias",
+  "trap": "Bias is zero or negligible relative to probs so cancellation cannot occur",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "vllm-project/vllm-sail",
+    "pr_number": 620,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kaiw-95 (Apache-2.0); verbatim comment not stored. Source: https://github.com/vllm-project/vllm-sail/pull/620#discussion_r4867934098 at vllm_sail/models/step5/ops/fused_router.py:189.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}
