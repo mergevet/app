@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-aria-hidden-on-visible-control",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "aria-hidden-on-visible-control",
+  "category": "ui-state",
+  "trigger": "Overflow scroll button marked aria-hidden while still visible and interactive",
+  "guard_missing": "No removal of aria-hidden when control becomes visible or focusable",
+  "root_cause": "Interactive overflow button always has aria-hidden true, removing it from accessibility tree when visible.",
+  "example": "A carousel next-arrow button has aria-hidden=true so screen reader users cannot find it",
+  "fix_example": "Bind aria-hidden to hidden state or remove it from the interactive button.",
+  "trap": "Not a bug when control is decorative duplicate of accessible control.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "carbon-design-system/carbon-components-angular",
+    "pr_number": 3352,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/carbon-design-system/carbon-components-angular/pull/3352#discussion_r3164417351 at src/tabs/tab-headers.component.ts:45.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

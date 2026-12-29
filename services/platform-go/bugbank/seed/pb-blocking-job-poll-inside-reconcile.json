@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-blocking-job-poll-inside-reconcile",
+  "bank": "production",
+  "language": "Go",
+  "class": "blocking-job-poll-inside-reconcile",
+  "category": "concurrency",
+  "trigger": "Controller reconcile waits in a loop for a migration job to finish",
+  "guard_missing": "Return a short requeue result instead of sleeping on the reconciliation thread",
+  "root_cause": "Reconcile loop blocks polling migration job, stalling controller worker and other reconciliations.",
+  "example": "Database migration reconcile loops checking job status, stalling all other platform reconciliations",
+  "fix_example": "Return a short requeue result when job is incomplete instead of sleeping in reconcile.",
+  "trap": "Not a bug when job check is bounded, short, and runs outside reconcile workers.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "apache/incubator-kie-kogito-serverless-operator",
+    "pr_number": 544,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ricardozanini (Apache-2.0); verbatim comment not stored. Source: https://github.com/apache/incubator-kie-kogito-serverless-operator/pull/544#discussion_r1792104121 at internal/controller/platform/dbMigratorJob.go:214.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

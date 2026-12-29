@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-candidate-filter-matches-pair-not-source",
+  "bank": "production",
+  "language": "Rust",
+  "class": "candidate-filter-matches-pair-not-source",
+  "category": "data-integrity",
+  "trigger": "Candidate exclusion compares source and target pair instead of source alone",
+  "guard_missing": "Exclude candidates whose source is already handled by an ordinary rule",
+  "root_cause": "Candidate exclusion compares source-target pair, so ordinary-rule sources with different targets remain unresolved.",
+  "example": "Converter reports unresolved mapping for word whose source ordinary rules already convert to another target",
+  "fix_example": "Exclude candidates whose source appears in ordinary rules regardless of target.",
+  "trap": "Not a bug when ordinary rule produces same target as candidate.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "c4se-jp/segzi-tools",
+    "pr_number": 32,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ne-sachirou (NOASSERTION); verbatim comment not stored. Source: https://github.com/c4se-jp/segzi-tools/pull/32#discussion_r4124797105 at src/lib.rs:191.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

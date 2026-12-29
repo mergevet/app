@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-default-none-field-rejected-by-adapter",
+  "bank": "production",
+  "language": "Python",
+  "class": "default-none-field-rejected-by-adapter",
+  "category": "api-contract",
+  "trigger": "Pydantic v1 int field with None default accepts None, adapter validates annotation only",
+  "guard_missing": "Honor field allow_none or default None when encoding row values",
+  "root_cause": "Pydantic v1 allows None for int field with default None, but adapter validates annotation only.",
+  "example": "Model built with id None validates but writing the row fails adapter NULL rejection",
+  "fix_example": "When building adapter, honor field.allow_none or default None so NULL values encode.",
+  "trap": "Not a bug when field is required and None never reaches the model.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ydb-platform/ydb-python-sdk",
+    "pr_number": 947,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by vgvoleg (Apache-2.0); verbatim comment not stored. Source: https://github.com/ydb-platform/ydb-python-sdk/pull/947#discussion_r4737168442 at ydb/models.py:120.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

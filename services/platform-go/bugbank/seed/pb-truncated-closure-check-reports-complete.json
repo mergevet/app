@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-truncated-closure-check-reports-complete",
+  "bank": "production",
+  "language": "Rust",
+  "class": "truncated-closure-check-reports-complete",
+  "category": "data-integrity",
+  "trigger": "Closure reachability drops truncation flag, so capped walk returns Ok for incompletely checked store.",
+  "guard_missing": "Treat a truncated reachable-closure walk as failure on the completeness-check path.",
+  "root_cause": "Reachable-closure walk drops truncation flag, so capped incomplete verification returns success.",
+  "example": "A closure above MAX_REACHABLE over a partially wiped store passes verification, publishing a remote ref over missing objects.",
+  "fix_example": "Treat truncated closure walk as hard error on completeness-check path.",
+  "trap": "Not a bug when reachable set can never exceed the cap.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "officialunofficial/mkit",
+    "pr_number": 520,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by christopherwxyz (Apache-2.0); verbatim comment not stored. Source: https://github.com/officialunofficial/mkit/pull/520#discussion_r3521658051 at rust/crates/mkit-cli/src/remote_dispatch/packmap.rs:334.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

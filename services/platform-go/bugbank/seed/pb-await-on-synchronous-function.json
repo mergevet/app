@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-await-on-synchronous-function",
+  "bank": "production",
+  "language": "Python",
+  "class": "await-on-synchronous-function",
+  "category": "concurrency",
+  "trigger": "Async unload awaits library calls that are synchronous, returning non-awaitables",
+  "guard_missing": "Only await functions that actually return awaitables or remove extra awaits",
+  "root_cause": "Async unload awaits synchronous library calls returning bool or None, raising TypeError.",
+  "example": "cog_unload awaits task.cancel and remove_dev_env_value which return bool or None",
+  "fix_example": "Await only coroutine-returning APIs; remove awaits from synchronous calls or wrap them.",
+  "trap": "Not a bug when awaited library methods actually return awaitables.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Kreusada/Kreusada-Cogs",
+    "pr_number": 211,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Just-Jojo (MIT); verbatim comment not stored. Source: https://github.com/Kreusada/Kreusada-Cogs/pull/211#discussion_r863307479 at termino/termino.py:73.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

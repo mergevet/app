@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-route-fallback-fabricates-origin-point",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "empty-route-fallback-fabricates-origin-point",
+  "category": "ui-state",
+  "trigger": "Router returns empty route when endpoint missing; fallback builds a point at origin.",
+  "guard_missing": "Skip fallback unless both source and target endpoints resolve.",
+  "root_cause": "Empty router result treated as missing anchors, fabricating origin point when endpoint unresolved.",
+  "example": "Edge with unresolvable target gets route to point at zero, overwriting the server-calculated route.",
+  "fix_example": "Apply fallback only when both source and target endpoints resolve; otherwise omit route.",
+  "trap": "Not a bug when empty route only means missing anchors and endpoints exist.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eclipse-glsp/glsp-client",
+    "pr_number": 531,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tortmayr (NOASSERTION); verbatim comment not stored. Source: https://github.com/eclipse-glsp/glsp-client/pull/531#discussion_r3851129576 at packages/client/src/utils/gmodel-util.ts:423.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

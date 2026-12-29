@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-current-slot-absent-from-slot-history",
+  "bank": "production",
+  "language": "Rust",
+  "class": "current-slot-absent-from-slot-history",
+  "category": "data-integrity",
+  "trigger": "Lookup of current slot in history fails because the history stores only past slots.",
+  "guard_missing": "Treat absence of current slot as pending, not skipped.",
+  "root_cause": "current slot absent from slot history, so lookup failure is misread as skipped slot and credits awarded.",
+  "example": "History map lacks the current slot, so absent lookup is misread as skipped slot.",
+  "fix_example": "treat missing current slot as pending and award no credits when skip slot equals current.",
+  "trap": "Not a bug when queried slot is strictly older than current.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "solana-program/alpenglow-vote",
+    "pr_number": 15,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by AshwinSekar (unknown); verbatim comment not stored. Source: https://github.com/solana-program/alpenglow-vote/pull/15#discussion_r1956462727 at program/src/vote_processor.rs:239.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

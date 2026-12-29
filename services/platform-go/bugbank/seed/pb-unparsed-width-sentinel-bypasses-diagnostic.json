@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unparsed-width-sentinel-bypasses-diagnostic",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unparsed-width-sentinel-bypasses-diagnostic",
+  "category": "api-contract",
+  "trigger": "Failed numeric width parse maps to maximum sentinel and invalid type without diagnostics.",
+  "guard_missing": "Reject unparseable width at the declaration site with a diagnostic.",
+  "root_cause": "Unparseable width maps to sentinel and invalid type, which file-scope sema never diagnoses.",
+  "example": "Malformed _BitInt width silently compiles a one-byte global instead of reporting an error.",
+  "fix_example": "Reject unparseable width at declaration site with a diagnostic instead of sentinel.",
+  "trap": "Not a bug when unparsed literals still trigger a later validation error.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "frontiers-labs/tir",
+    "pr_number": 750,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by alexbatashev (Apache-2.0); verbatim comment not stored. Source: https://github.com/frontiers-labs/tir/pull/750#discussion_r4399977448 at fcc/src/parser/declarations.rs:978.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

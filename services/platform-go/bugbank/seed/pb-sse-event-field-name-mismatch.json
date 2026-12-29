@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sse-event-field-name-mismatch",
+  "bank": "production",
+  "language": "Go",
+  "class": "sse-event-field-name-mismatch",
+  "category": "api-contract",
+  "trigger": "Backend streams status events under one field name while client reads another field",
+  "guard_missing": "Shared event schema or type contract between producer and consumer",
+  "root_cause": "Backend emits type field while frontend reads event, so status updates never match.",
+  "example": "Server sends type field while UI reads event, so progress states never render",
+  "fix_example": "Align event schema or read both type and event fields on client.",
+  "trap": "Not a bug when both sides share typed schema or same field name.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "chaitin/KoalaQA",
+    "pr_number": 218,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by xbingW (unknown); verbatim comment not stored. Source: https://github.com/chaitin/KoalaQA/pull/218#discussion_r2761979059 at backend/svc/discussion.go:2265.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

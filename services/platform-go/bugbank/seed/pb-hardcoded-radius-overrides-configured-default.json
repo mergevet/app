@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hardcoded-radius-overrides-configured-default",
+  "bank": "production",
+  "language": "Rust",
+  "class": "hardcoded-radius-overrides-configured-default",
+  "category": "api-contract",
+  "trigger": "Every robot gets a hardcoded radius literal, so configured default radius is never used for collisions.",
+  "guard_missing": "Leave the configured radius unless an explicit per-robot override is supplied.",
+  "root_cause": "Hardcoded footprint radius overrides configured default radius for every robot.",
+  "example": "A configured default radius of 0.30 is ignored for robot-robot collision checks because footprints use 0.49.",
+  "fix_example": "Use configured default radius unless explicit per-robot override is supplied.",
+  "trap": "Hardcoded value intentionally overrides config for all deployments.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "open-rmf/next_gen_prototype",
+    "pr_number": 105,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by JDai16 (Apache-2.0); verbatim comment not stored. Source: https://github.com/open-rmf/next_gen_prototype/pull/105#discussion_r5039166500 at path_server/rmf_navgraph_path_server/src/lib.rs:326.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

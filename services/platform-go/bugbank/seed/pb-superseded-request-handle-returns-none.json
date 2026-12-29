@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-superseded-request-handle-returns-none",
+  "bank": "production",
+  "language": "Rust",
+  "class": "superseded-request-handle-returns-none",
+  "category": "concurrency",
+  "trigger": "A late handle for a superseded sequence returns None, keeping the stale goal running.",
+  "guard_missing": "Return the handle for cancellation when its sequence no longer matches.",
+  "root_cause": "Superseded sequence returns None instead of handle, so stale goal is not cancelled.",
+  "example": "An older navigation request arriving after a newer goal returns None and drives the robot to the stale target.",
+  "fix_example": "Return handle for cancellation when sequence no longer matches active goal.",
+  "trap": "Superseded sequence can never reach handle registration.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "open-rmf/next_gen_prototype",
+    "pr_number": 77,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by cardboardcode (Apache-2.0); verbatim comment not stored. Source: https://github.com/open-rmf/next_gen_prototype/pull/77#discussion_r4815852458 at nav2_integration/rmf_nav2_traffic/src/inner_navigation_client.rs:549.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}
