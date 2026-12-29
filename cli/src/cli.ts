@@ -81,6 +81,7 @@ Review options:
                            critical|major|minor|trivial|nitpick|high|medium|low|info|never (default high/major)
   --mode <mode>            Review mode passed to the server: review|security|qa (default review)
   --no-context             Send only the unified diff without full modified files or related repo context
+  --api-key <key>          MergeVet API key (or set MERGEVET_API_KEY); without it the review is anonymous (one free scan per IP)
   -h, --help               Show this help
 
 Bug report options (mergevet report-bug):
@@ -204,6 +205,7 @@ export interface ParsedArgs {
   failOn: string;
   mode?: string;
   noContext: boolean;
+  apiKey?: string;
 }
 
 class UsageError extends Error {}
@@ -940,6 +942,9 @@ function parseArgs(argv: string[]): ParsedArgs {
       i += 1;
     } else if (arg === "--no-context") {
       parsed.noContext = true;
+    } else if (arg === "--api-key") {
+      parsed.apiKey = takeValue("--api-key", argv.slice(i + 1));
+      i += 1;
     } else {
       throw new UsageError(`unknown option "${arg}"`);
     }
@@ -1481,6 +1486,7 @@ export async function runCli(argv: string[], io: CliIo = {}): Promise<number> {
     try {
       result = await submitAndPoll({
         baseUrl,
+        apiKey: (parsed.apiKey ?? env.MERGEVET_API_KEY ?? env.VERIFORGE_API_KEY ?? "").trim() || undefined,
         diff: collection.diff,
         fullFiles,
         contextFiles,
