@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-subscribe-before-replay-duplicates-events",
+  "bank": "production",
+  "language": "Rust",
+  "class": "subscribe-before-replay-duplicates-events",
+  "category": "concurrency",
+  "trigger": "Consumer subscribes to live stream before reading replay buffer without overlap deduplication",
+  "guard_missing": "Filter live deliveries against highest replayed event identifier or deduplicate by event identifier",
+  "root_cause": "Subscribing before replaying buffered entries lets events sent in between arrive twice.",
+  "example": "Metric event produced during snapshot query arrives twice on client event stream",
+  "fix_example": "Record highest replayed id and skip live events at or below it.",
+  "trap": "Replay cursor starts strictly after snapshot watermark or consumer deduplicates identifiers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Lay3rLabs/WAVS",
+    "pr_number": 1137,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/Lay3rLabs/WAVS/pull/1137#discussion_r2926413018 at packages/wavs/src/http/handlers/logs.rs:107.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

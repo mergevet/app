@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-builtin-identity-checked-against-global",
+  "bank": "production",
+  "language": "Go",
+  "class": "builtin-identity-checked-against-global",
+  "category": "api-contract",
+  "trigger": "type guard compares constructor against runtime global object lookup",
+  "guard_missing": "compare against imported module binding instead of global",
+  "root_cause": "Type guards compare constructors against runtime globals, failing for module-imported bindings absent from global object",
+  "example": "ESM module imports Blob without exposing it globally so blob guard returns false",
+  "fix_example": "Compare against the saved module binding for each type instead of global object properties",
+  "trap": "Not a bug when constructors are always defined on the runtime global object",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "grafana-cold-storage/xk6-websockets",
+    "pr_number": 74,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mstoykov (AGPL-3.0); verbatim comment not stored. Source: https://github.com/grafana-cold-storage/xk6-websockets/pull/74#discussion_r1663625166 at websockets/helpers.go:37.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "js-runtime-spec"
+    ]
+  }
+}

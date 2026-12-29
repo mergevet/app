@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-settings-alias-shadows-yaml-section-key",
+  "bank": "production",
+  "language": "Python",
+  "class": "settings-alias-shadows-yaml-section-key",
+  "category": "api-contract",
+  "trigger": "Pydantic settings field aliased to env-var name then loaded from YAML",
+  "guard_missing": "Validation alias choices include the plain YAML section key",
+  "root_cause": "Field alias matches only prefixed environment variable name, so YAML section key is ignored.",
+  "example": "Settings field alias only matches prefixed variable so YAML configuration section is ignored",
+  "fix_example": "Use validation_alias with AliasChoices listing both the prefixed environment name and plain section key.",
+  "trap": "Not a bug when configuration comes only from prefixed environment variables",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/planetary-computer-tasks",
+    "pr_number": 322,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ghidalgo3 (MIT); verbatim comment not stored. Source: https://github.com/microsoft/planetary-computer-tasks/pull/322#discussion_r2023013980 at pctasks/core/pctasks/core/settings.py:165.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

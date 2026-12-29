@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unbuffered-sse-event-rewrite",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unbuffered-sse-event-rewrite",
+  "category": "api-contract",
+  "trigger": "Stream transformer parses each network body chunk as complete SSE events",
+  "guard_missing": "Buffer stream bytes into complete SSE frames before rewriting",
+  "root_cause": "SSE injection assumes each body chunk holds complete event, missing usage frame split across chunks.",
+  "example": "Upstream splits final token usage frame across two packets, so usage rewriting silently misses it",
+  "fix_example": "Buffer SSE stream by event boundaries before injection and drop stale Content-Length header.",
+  "trap": "Events are already framed by a buffering decoder before transformation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "doublewordai/onwards",
+    "pr_number": 215,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/doublewordai/onwards/pull/215#discussion_r3434893115 at src/cache_usage.rs:265.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}
