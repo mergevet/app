@@ -193,6 +193,14 @@ services:
       VERIFORGE_GITHUB_OAUTH_REDIRECT_URI: "${VERIFORGE_GITHUB_OAUTH_REDIRECT_URI:-https://veriforge.sieralabs.com/v1/auth/github/callback}"
       ADMIN_GITHUB_LOGINS: "${ADMIN_GITHUB_LOGINS:-}"
       ADMIN_EMAILS: "${ADMIN_EMAILS:-}"
+      # Operator-only admin API-key issuance (loopback endpoint inside the
+      # platform container, driven by the admin-issue-key subcommand).
+      # Empty disables issuance (fail closed). Set a long random value in
+      # the droplet env. The file variant needs a custom bind mount (none
+      # is shipped here) with the file mode 600 and readable by UID 10001.
+      # Never commit a real value.
+      VERIFORGE_ADMIN_ISSUE_TOKEN: "${VERIFORGE_ADMIN_ISSUE_TOKEN:-}"
+      VERIFORGE_ADMIN_ISSUE_TOKEN_FILE: "${VERIFORGE_ADMIN_ISSUE_TOKEN_FILE:-}"
       # Shared metering logs read by the admin overview aggregates.
       VERIFORGE_METERING_LOG: "/var/lib/veriforge/metering/reviews.jsonl"
       VERIFORGE_AI_METERING_LOG: "/var/lib/veriforge/metering/ai-usage.jsonl"
