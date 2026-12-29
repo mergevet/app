@@ -1639,3 +1639,54 @@ describe('landing calibration benchmark', () => {
     expect(landingCss).toMatch(/\.vf-calibration-grid\s*\{[^}]*grid-template-columns:\s*repeat\(4,/s)
   })
 })
+
+describe('startup program section', () => {
+  it('renders the MongoDB for Startups acceptance card between benchmark and pricing', () => {
+    withLandingDom((root) => {
+      const cleanup = mountLandingPage(
+        root as unknown as HTMLElement,
+        { page: 'landing', notFound: false, pathname: '/' },
+        { onNavigate: () => {} },
+      )
+
+      const main = findStubElements(root, (node) => node.tagName === 'MAIN')[0]!
+      const sections = main.children.filter(
+        (node): node is StubElement => node instanceof StubElement && node.tagName === 'SECTION',
+      )
+      const benchmarkIndex = sections.findIndex(
+        (node) => node.getAttribute('aria-label') === 'Latest benchmark results',
+      )
+      const startupIndex = sections.findIndex(
+        (node) => node.getAttribute('aria-label') === 'Startup program',
+      )
+      const pricingIndex = sections.findIndex(
+        (node) => node.getAttribute('aria-label') === 'Pricing plans',
+      )
+      expect(benchmarkIndex).toBeGreaterThanOrEqual(0)
+      expect(startupIndex).toBe(benchmarkIndex + 1)
+      expect(pricingIndex).toBeGreaterThan(startupIndex)
+
+      const section = sections[startupIndex]!
+      expect(section.className).toContain('vf-startup-program')
+      expect(section.textContent).toContain('STARTUP PROGRAM')
+      expect(section.textContent).toContain("Programs supporting MergeVet's next stage")
+      expect(section.textContent).toContain('MongoDB for Startups')
+      expect(section.textContent).toContain('Accepted into the program')
+
+      const logos = findStubElements(section, (node) => node.tagName === 'IMG')
+      expect(logos).toHaveLength(1)
+      expect(logos[0]?.getAttribute('src')).toBe('/mongodb-logo.svg')
+      expect(logos[0]?.getAttribute('alt')).toBe('MongoDB logo')
+      expect(findStubElements(section, (node) => node.tagName === 'A')).toHaveLength(0)
+
+      // Acceptance only: no partnership, membership, build, or credit claims.
+      expect(section.textContent).not.toMatch(/MongoDB Partner|Official Member|Built with MongoDB/i)
+      expect(section.textContent).not.toMatch(/credit|token/i)
+
+      expect(landingCss).toMatch(/\.vf-startup-card\s*\{[^}]*background:\s*#001e2b;/s)
+      expect(landingCss).toMatch(/\.vf-startup-logo\s*\{[^}]*height:\s*auto;/s)
+
+      cleanup()
+    })
+  })
+})
