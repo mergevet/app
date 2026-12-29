@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-validated-probe-discarded-before-scored-run",
+  "bank": "production",
+  "language": "Rust",
+  "class": "validated-probe-discarded-before-scored-run",
+  "category": "error-handling",
+  "trigger": "Benchmark accepts a calibration probe then discards output and scores a fresh run.",
+  "guard_missing": "Retain and validate the probe output or require the assertion in the scored run.",
+  "root_cause": "Calibration probe output is discarded, so fresh scored run may miss required validation line.",
+  "example": "CoreMark probe runs past ten seconds, then fresh scored run exits before printing the validation banner.",
+  "fix_example": "Keep confirming probe stdout, require validation line, and record that probe as sample.",
+  "trap": "Not a bug when the scored run always prints the same validation line.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "frontiers-labs/tir",
+    "pr_number": 747,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by alexbatashev (Apache-2.0); verbatim comment not stored. Source: https://github.com/frontiers-labs/tir/pull/747#discussion_r4389354045 at fcc/benches/coremark.rs:105.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

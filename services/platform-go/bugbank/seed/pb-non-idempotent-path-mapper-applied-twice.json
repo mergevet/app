@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-non-idempotent-path-mapper-applied-twice",
+  "bank": "production",
+  "language": "Rust",
+  "class": "non-idempotent-path-mapper-applied-twice",
+  "category": "api-contract",
+  "trigger": "Non-idempotent path mapper is applied twice to the same URL.",
+  "guard_missing": "Apply mapping once or make the mapper idempotent before reuse.",
+  "root_cause": "non-idempotent path mapper applied twice, joining base path twice and creating database at wrong location.",
+  "example": "create_database receives mapper(mapper(url)), so the base path is joined twice.",
+  "fix_example": "apply mapping once and reuse mapped URL for existence check, creation, and connection.",
+  "trap": "Not a bug when mapper is idempotent or input already mapped.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tauri-apps/tauri-plugin-sql",
+    "pr_number": 34,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by FabianLars (Apache-2.0); verbatim comment not stored. Source: https://github.com/tauri-apps/tauri-plugin-sql/pull/34#discussion_r769588217 at src/plugin.rs:324.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

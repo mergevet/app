@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-x509-dn-compared-by-der-bytes",
+  "bank": "production",
+  "language": "Go",
+  "class": "x509-dn-compared-by-der-bytes",
+  "category": "security",
+  "trigger": "issuer and subject names compared as raw DER bytes instead",
+  "guard_missing": "RFC 5280 per-attribute case folding and whitespace normalization",
+  "root_cause": "Issuer and subject names compared as raw DER bytes instead of RFC 5280 attribute normalization, rejecting valid chains.",
+  "example": "chain with CN=Example issuer and CN=example subject rejected as mismatched",
+  "fix_example": "Compare names using RFC 5280 per-attribute matching rules, including case folding and whitespace normalization.",
+  "trap": "not a bug when names are pre-normalized and byte-identical comparison required",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "mercemay.com",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (mercemay.com); verbatim page text not stored. Source: https://mercemay.com/articles/internet-protocols/tls/certificate-chain-validation/.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "go"
+    ]
+  }
+}

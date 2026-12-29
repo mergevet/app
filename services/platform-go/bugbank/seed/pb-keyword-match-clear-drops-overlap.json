@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-keyword-match-clear-drops-overlap",
+  "bank": "production",
+  "language": "Go",
+  "class": "keyword-match-clear-drops-overlap",
+  "category": "security",
+  "trigger": "After a keyword match clears matcher state, an overlapping keyword sharing the tail leaks.",
+  "guard_missing": "Buffer matched word length and continue scanning after a match.",
+  "root_cause": "Clearing matcher state after a keyword match prevents detecting overlapping keywords sharing suffix.",
+  "example": "Masker clears automaton on 'he', so 'ushers' leaks the overlapping keyword 'hers' to output.",
+  "fix_example": "Return matched keyword length, mask only that length, and keep automaton state for overlaps.",
+  "trap": "Not a bug when configured keywords cannot overlap or streaming masking is unnecessary.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "chaitin/KoalaQA",
+    "pr_number": 243,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by xbingW (unknown); verbatim comment not stored. Source: https://github.com/chaitin/KoalaQA/pull/243#discussion_r2904667897 at backend/svc/llm.go:215.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

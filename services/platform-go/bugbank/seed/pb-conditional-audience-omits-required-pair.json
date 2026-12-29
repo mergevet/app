@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-conditional-audience-omits-required-pair",
+  "bank": "production",
+  "language": "Go",
+  "class": "conditional-audience-omits-required-pair",
+  "category": "api-contract",
+  "trigger": "Identity type is emitted unconditionally while its required audience key is emitted only when non-empty.",
+  "guard_missing": "Missing fallback or rejection when the required audience field is empty.",
+  "root_cause": "identity type emitted unconditionally while required audience key only emitted when non-empty.",
+  "example": "Federated-JWT config emits identity type spiffe without jwt_audience when audience unset, crashing startup.",
+  "fix_example": "fall back to issuer or reject config when audience missing for spiffe identity.",
+  "trap": "Downstream consumer treats missing audience as optional or defaults safely.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rossoctl/operator",
+    "pr_number": 447,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by huang195 (Apache-2.0); verbatim comment not stored. Source: https://github.com/rossoctl/operator/pull/447#discussion_r3443546946 at kagenti-operator/internal/webhook/injector/pod_mutator.go:912.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}
