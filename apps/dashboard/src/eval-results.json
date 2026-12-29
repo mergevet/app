@@ -2,10 +2,10 @@
   "schema_version": 1,
   "daily_benchmark": {
     "benchmark": "veriforge-daily-benchmark",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "delta": {
       "bank_totals": {
-        "bug": 307,
+        "bug": 325,
         "hard_negative": null,
         "outcome": 0,
         "security": 0
@@ -18,38 +18,38 @@
       },
       "modes": {
         "on": {
-          "precision": -0.114,
-          "precision_fp": 2,
-          "precision_tp": -1,
-          "recall_caught": 0,
-          "recall_rate": 0.0,
+          "precision": 0.0,
+          "precision_fp": 0,
+          "precision_tp": 0,
+          "recall_caught": -1,
+          "recall_rate": -0.0833,
           "recall_total": 12,
-          "total_findings": 1,
+          "total_findings": 0,
           "trap_fp_mechanism_targeted": 0,
-          "trap_fp_strict": 0
+          "trap_fp_strict": 1
         }
       },
       "note": "delta vs the previous published dated result's bank-ON numbers",
-      "previous_commit": "2e0606e6d09a087010577a8ea5fdcf3ea5a0900d",
-      "previous_date": "2026-12-28"
+      "previous_commit": "add692b6a809d86e18cddb96749779fcbac34994",
+      "previous_date": "2026-12-29"
     },
-    "finalized_at": "2026-12-28T23:08:54Z",
+    "finalized_at": "2026-12-29T23:06:08Z",
     "freeze": {
       "bank_totals": {
-        "bug": 13418,
+        "bug": 13743,
         "hard_negative": null,
         "outcome": 47,
         "security": 22440
       },
-      "captured_at": "2026-12-28T22:57:46Z",
-      "commit": "add692b6a809d86e18cddb96749779fcbac34994",
+      "captured_at": "2026-12-29T22:57:40Z",
+      "commit": "88451ccad982ea565bb60ad838aa4b60dcc9e857",
       "config": {
         "label": "default",
         "mode": "review",
         "single_run": true,
         "temperature": "provider-default"
       },
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "sample_benchmark_id": "miss-audit-21dec",
       "sample_cases_sha256": "a654f4e5d9395432e7ccd441cdeed2b4210a4b90ea8c4b001301bdab094d6974",
       "sample_count": 22,
@@ -66,7 +66,7 @@
       },
       "sample_manifest_sha256": "ba8e1f7ea218ef9d530be854850e144c3f144394aa92db87ac82919ce78c97d5"
     },
-    "generated_at": "2026-12-28T22:57:46Z",
+    "generated_at": "2026-12-29T22:57:40Z",
     "historical": {
       "label": "16 Dec held-out recall",
       "note": "historical, different sample; reported for context only and never compared to the daily sample",
@@ -85,8 +85,8 @@
           "cases": 22,
           "cases_with_usage": 22,
           "status": "measured",
-          "tokens": 388701,
-          "usd": 0.023556
+          "tokens": 398428,
+          "usd": 0.024134
         },
         "hint_stats": {
           "cases_with_hints": 22,
@@ -95,16 +95,16 @@
         },
         "hints": true,
         "latency_ms": {
-          "mean": 6637.09,
-          "median": 3762.83,
+          "mean": 5635.4,
+          "median": 3824.71,
           "n": 22,
-          "p95": 10909.88
+          "p95": 11726.78
         },
         "recall": {
-          "caught": 12,
+          "caught": 11,
           "errored": 0,
-          "label": "12/12",
-          "rate": 1.0,
+          "label": "11/12",
+          "rate": 0.9167,
           "total": 12
         },
         "taxonomy": {
@@ -113,11 +113,11 @@
             "context_file_incomplete": 0,
             "deterministic_checker_missing": 0,
             "hint_selected_but_dismissed": 0,
-            "other": 0,
+            "other": 1,
             "retrieval_hint_not_selected": 0,
             "trap_discipline_over_suppressed": 0
           },
-          "total_misses": 0
+          "total_misses": 1
         },
         "total_findings": 17,
         "trap_fp_mechanism_targeted": {
@@ -126,10 +126,10 @@
           "total": 10
         },
         "trap_fp_strict": {
-          "clean": 9,
+          "clean": 8,
           "errored": 0,
-          "false_positives": 1,
-          "label": "1/10",
+          "false_positives": 2,
+          "label": "2/10",
           "total": 10
         }
       }
