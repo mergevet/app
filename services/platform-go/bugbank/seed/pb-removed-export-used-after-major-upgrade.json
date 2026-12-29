@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-removed-export-used-after-major-upgrade",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "removed-export-used-after-major-upgrade",
+  "category": "api-contract",
+  "trigger": "code imports component removed in installed dependency major version",
+  "guard_missing": "verify imported symbols against installed dependency version at build",
+  "root_cause": "Import uses NotificationsProvider removed in the installed dependency major version, breaking the build",
+  "example": "app imports NotificationsProvider from Mantine v6 which no longer exports it",
+  "fix_example": "Replace the removed provider with the component exported by the installed dependency version",
+  "trap": "Installed dependency version still exports the imported component, so build passes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "LibrePhotos/librephotos-frontend",
+    "pr_number": 406,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sickelap (MIT); verbatim comment not stored. Source: https://github.com/LibrePhotos/librephotos-frontend/pull/406#discussion_r1390372600 at src/App.tsx:3.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

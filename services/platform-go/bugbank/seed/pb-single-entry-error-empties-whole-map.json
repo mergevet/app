@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-single-entry-error-empties-whole-map",
+  "bank": "production",
+  "language": "Rust",
+  "class": "single-entry-error-empties-whole-map",
+  "category": "error-handling",
+  "trigger": "Fallible map conversion aborts on one unconvertible entry and caller substitutes empty map",
+  "guard_missing": "Skip or isolate invalid entries while preserving valid entries in the resulting map",
+  "root_cause": "One non-UTF-8 header fails conversion; caller swallows error and replaces entire map with empty object.",
+  "example": "One binary-valued response header fails UTF-8 conversion and replaces entire header map with empty object",
+  "fix_example": "Skip only offending header value and keep remaining headers in the liquid object.",
+  "trap": "Consumers treat missing map keys as explicit errors rather than rendering empty lookups",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "matt-andrews/Tempest",
+    "pr_number": 34,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/matt-andrews/Tempest/pull/34#discussion_r3687455549 at tempest/src/models/test_result.rs:47.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-daemon-task-dies-with-cli-process",
+  "bank": "production",
+  "language": "Rust",
+  "class": "daemon-task-dies-with-cli-process",
+  "category": "resource-lifecycle",
+  "trigger": "Daemon spawned as in-process task inside short-lived CLI command instead of detached process",
+  "guard_missing": "Spawn persistent daemon as detached process so lifetime exceeds invoking command",
+  "root_cause": "Daemon runs as tokio task inside short-lived CLI process, so it dies at process exit.",
+  "example": "Worker creation CLI starts background daemon task then exits, immediately killing daemon and stranding stale PID file",
+  "fix_example": "Spawn persistent daemon as detached child process, or keep the host process alive.",
+  "trap": "Background task intentionally shares host process lifetime and persists no PID file.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ApiariTools/swarm",
+    "pr_number": 114,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/ApiariTools/swarm/pull/114#discussion_r3171497567 at src/daemon/lifecycle.rs:30.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

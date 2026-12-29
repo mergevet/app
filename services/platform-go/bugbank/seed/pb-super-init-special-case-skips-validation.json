@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-super-init-special-case-skips-validation",
+  "bank": "production",
+  "language": "Rust",
+  "class": "super-init-special-case-skips-validation",
+  "category": "api-contract",
+  "trigger": "Special-case initializer intercepts builtin method and handles only happy-path arguments",
+  "guard_missing": "Delegate non-matching or extra arguments to original initializer type and arity checks",
+  "root_cause": "Special initialize path pushes nil without type or arity validation",
+  "example": "Subclass super call into builtin constructor passes wrong argument type or surplus arguments yet silently succeeds",
+  "fix_example": "Validate argument type and arity first; raise TypeError on invalid super arguments.",
+  "trap": "Fast path handles exact signatures; other arguments delegate to full implementation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "linyiru/rubyrs",
+    "pr_number": 377,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/linyiru/rubyrs/pull/377#discussion_r4089940655 at crates/rubyrs/src/vm/lookup.rs:4087.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

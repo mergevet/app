@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-check-then-makedirs-race-raises-fileexistserror",
+  "bank": "production",
+  "language": "Python",
+  "class": "check-then-makedirs-race-raises-fileexistserror",
+  "category": "concurrency",
+  "trigger": "Existence check precedes non-idempotent directory creation outside the coordinating lock",
+  "guard_missing": "Use atomic exist-ok directory creation, then validate ownership inside lock",
+  "root_cause": "Check and non-idempotent makedirs race before lock, colliding with FileExistsError",
+  "example": "Concurrent callers both pass missing-directory check; one then raises FileExistsError from makedirs",
+  "fix_example": "Create directory with exist_ok=True, then validate ownership and mode inside lock",
+  "trap": "Creation uses exist_ok=True with ownership checks, or directory already exists",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ChiefGyk3D/siem-docker-stack",
+    "pr_number": 238,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-2.0); verbatim comment not stored. Source: https://github.com/ChiefGyk3D/siem-docker-stack/pull/238#discussion_r4715023431 at scripts/live-deploy/twingate-generation.py:63.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-accuracy-floor-within-sampling-noise",
+  "bank": "production",
+  "language": "Python",
+  "class": "accuracy-floor-within-sampling-noise",
+  "category": "api-contract",
+  "trigger": "benchmark pass threshold sits within one standard error of the baseline",
+  "guard_missing": "average several runs or raise sample size before gating on accuracy",
+  "root_cause": "Acceptance floor sits within one standard error of baseline accuracy, so unchanged model fails randomly",
+  "example": "small benchmark run fails unchanged model about a quarter of the time",
+  "fix_example": "Require floor on mean of several runs or increase sample size and document variance",
+  "trap": "Large sample size places floor many standard errors below baseline accuracy",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "trillion-labs/trida-stack",
+    "pr_number": 68,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by guks-trl (Apache-2.0); verbatim comment not stored. Source: https://github.com/trillion-labs/trida-stack/pull/68#discussion_r4438897681 at inference/zoro-1/speedrun/leaderboard.py:35.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

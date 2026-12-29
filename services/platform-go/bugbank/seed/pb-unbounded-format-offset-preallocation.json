@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unbounded-format-offset-preallocation",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unbounded-format-offset-preallocation",
+  "category": "resource-lifecycle",
+  "trigger": "Format offset directive resizes buffer without size guard",
+  "guard_missing": "bound offset before resizing or check against max size",
+  "root_cause": "Format offset directive resizes output buffer to arbitrary parsed offset without size or cap guard.",
+  "example": "Huge offset in format string triggers multi-exabyte allocation",
+  "fix_example": "Check requested offset against configured byte cap and reserve fallibly before resizing the buffer.",
+  "trap": "Not a bug when format offsets are bounded before packing or capped elsewhere",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "linyiru/rubyrs",
+    "pr_number": 377,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/linyiru/rubyrs/pull/377#discussion_r4090156486 at crates/rubyrs/src/vm/string.rs:5820.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

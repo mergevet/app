@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-signed-int-key-breaks-lexicographic-order",
+  "bank": "production",
+  "language": "Go",
+  "class": "signed-int-key-breaks-lexicographic-order",
+  "category": "data-integrity",
+  "trigger": "Signed integers cast directly to unsigned integers produce byte keys where negatives sort after positives",
+  "guard_missing": "Bias the sign bit by adding half the unsigned range before encoding bytes",
+  "root_cause": "Direct signed-to-unsigned byte cast places negatives above positives, breaking lexicographic order",
+  "example": "Encoding negative signed integers as raw unsigned bytes makes them sort after positive keys during range scans",
+  "fix_example": "Add 2^(bits-1) before big-endian encoding so negatives sort before positives.",
+  "trap": "Keys encode only unsigned integers, or ordering never uses lexicographic bytes.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CosmWasm/cosmwasm-go",
+    "pr_number": 115,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ethanfrey (Apache-2.0); verbatim comment not stored. Source: https://github.com/CosmWasm/cosmwasm-go/pull/115#discussion_r763183346 at std/storage/keys/keys.go:28.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}
