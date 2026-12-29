@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-assertion-loop-passes-when-tag-missing",
+  "bank": "production",
+  "language": "Go",
+  "class": "assertion-loop-passes-when-tag-missing",
+  "category": "error-handling",
+  "trigger": "Assertion helper loops over tags and only asserts on matching key",
+  "guard_missing": "Fail explicitly when no tag matches the expected name",
+  "root_cause": "Helper asserts only on matching tag key and never fails when tag absent.",
+  "example": "Volume lacks requested tag entirely yet the helper reports success",
+  "fix_example": "Track match and assert tag key exists after the loop.",
+  "trap": "Not a bug when absence is checked separately before the loop.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "HBOCodeLabs/infratest",
+    "pr_number": 37,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by yardbirdsax (MIT); verbatim comment not stored. Source: https://github.com/HBOCodeLabs/infratest/pull/37#discussion_r878126993 at pkg/aws/ec2.go:254.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

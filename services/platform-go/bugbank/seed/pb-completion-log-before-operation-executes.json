@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-completion-log-before-operation-executes",
+  "bank": "production",
+  "language": "Go",
+  "class": "completion-log-before-operation-executes",
+  "category": "error-handling",
+  "trigger": "Commit-done log line is emitted before the commit function it reports on runs",
+  "guard_missing": "No ordering guard: log call should follow the commit invocation that does the work",
+  "root_cause": "Completion log emitted before commitGroup runs, so logs report success before operation outcome.",
+  "example": "Committer logs 'Commit resource group done' before commitGroup processes the resource batch",
+  "fix_example": "Invoke commitGroup first, then log completion only after it returns successfully.",
+  "trap": "Not a bug when log intentionally announces an upcoming operation or is debug-only.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "TencentBlueKing/blueking-apigateway-operator",
+    "pr_number": 104,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/TencentBlueKing/blueking-apigateway-operator/pull/104#discussion_r2562826539 at pkg/core/committer/committer.go:99.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

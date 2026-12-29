@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-effect-depends-on-its-own-set-state",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "effect-depends-on-its-own-set-state",
+  "category": "ui-state",
+  "trigger": "Effect depends on URL params it writes, refiring on every change",
+  "guard_missing": "Depend only on the search input, not the whole params object",
+  "root_cause": "Effect depends on searchParams it updates, so URL changes retrigger effect and duplicate loads.",
+  "example": "Typing one search term fires the loader twice because setSearchParams updates the watched dependency",
+  "fix_example": "Depend only on search input, skip first mount, and update params only when changed.",
+  "trap": "Not a bug when effect only reads params it never writes.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "chaitin/KoalaQA",
+    "pr_number": 242,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by xbingW (unknown); verbatim comment not stored. Source: https://github.com/chaitin/KoalaQA/pull/242#discussion_r2895207347 at ui/admin/src/pages/ai/kbDetail.tsx:416. Merged near-duplicate pattern: Generalized pattern from public PR review comment by xbingW (unknown); verbatim comment not stored. Source: https://github.com/chaitin/KoalaQA/pull/242#discussion_r2895021180 at ui/admin/src/pages/ai/kbDetail.tsx:416.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

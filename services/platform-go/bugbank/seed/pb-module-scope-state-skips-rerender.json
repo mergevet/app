@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-module-scope-state-skips-rerender",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "module-scope-state-skips-rerender",
+  "category": "ui-state",
+  "trigger": "Chain and signer moved to module variables outside React state",
+  "guard_missing": "Keep values in React state so changes trigger re-render",
+  "root_cause": "Wallet chain and signer stored in module variables, so updates bypass React state and re-render.",
+  "example": "Wallet chain changes update module variable while components keep stale chain",
+  "fix_example": "Keep provider, chainId, and signer in React state or context so updates trigger renders.",
+  "trap": "Not a bug when an explicit subscription triggers re-render on every change.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "xmtp/example-chat-react",
+    "pr_number": 97,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by neekolas (MIT); verbatim comment not stored. Source: https://github.com/xmtp/example-chat-react/pull/97#discussion_r964084428 at components/WalletProvider.tsx:24.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

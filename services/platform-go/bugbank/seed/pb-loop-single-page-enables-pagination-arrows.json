@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-loop-single-page-enables-pagination-arrows",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "loop-single-page-enables-pagination-arrows",
+  "category": "ui-state",
+  "trigger": "Pagination arrows stay enabled when loop is true and total pages is one",
+  "guard_missing": "Disable arrows when total pages is one, regardless of loop",
+  "root_cause": "Looping disables boundary checks even when only one page exists, leaving arrows enabled.",
+  "example": "Single-page pagination lets users click next and emits redundant page-select events",
+  "fix_example": "Disable both arrows when total pages is one; apply loop checks only otherwise.",
+  "trap": "Not a bug when more than one page exists.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "carbon-design-system/carbon-components-angular",
+    "pr_number": 3355,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/carbon-design-system/carbon-components-angular/pull/3355#discussion_r3192862365 at src/pagination/pagination-nav/pagination-nav.component.ts:214.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rate-limit-key-includes-ephemeral-port",
+  "bank": "production",
+  "language": "Rust",
+  "class": "rate-limit-key-includes-ephemeral-port",
+  "category": "security",
+  "trigger": "Rate limiter keys on the full peer socket address including the ephemeral source port.",
+  "guard_missing": "Normalize the peer address to IP only before using it as rate-limit key.",
+  "root_cause": "Rate-limit key uses full peer socket address including ephemeral port, so reconnects bypass per-IP limit.",
+  "example": "Client opens a new source port per request, bypassing a per-IP hourly limit keyed on address and port.",
+  "fix_example": "Normalize peer address to IP only before using it as rate-limit key.",
+  "trap": "Not a bug when rate limiting is intentionally per connection or source port.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SOVEREIGN-NET/The-Sovereign-Network",
+    "pr_number": 2923,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/SOVEREIGN-NET/The-Sovereign-Network/pull/2923#discussion_r3615311482 at zhtp/src/api/handlers/identity/mod.rs:1973.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

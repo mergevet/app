@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mapped-url-misses-original-map-key",
+  "bank": "production",
+  "language": "Rust",
+  "class": "mapped-url-misses-original-map-key",
+  "category": "data-integrity",
+  "trigger": "Database URL is rewritten to an absolute path before map lookup.",
+  "guard_missing": "Preserve the original URL as map key during lookup and insertion.",
+  "root_cause": "URL rewritten to absolute path before migration map lookup, so original URL key never matches.",
+  "example": "Migrations keyed by original sqlite URL are missed after the path is rewritten.",
+  "fix_example": "preserve original URL as map key for lookup and insertion while connecting with mapped path.",
+  "trap": "Not a bug when map keys are also rewritten to mapped paths.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tauri-apps/tauri-plugin-sql",
+    "pr_number": 34,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by FabianLars (Apache-2.0); verbatim comment not stored. Source: https://github.com/tauri-apps/tauri-plugin-sql/pull/34#discussion_r770912555 at src/plugin.rs:326. Merged near-duplicate pattern: Generalized pattern from public PR review comment by FabianLars (Apache-2.0); verbatim comment not stored. Source: https://github.com/tauri-apps/tauri-plugin-sql/pull/34#discussion_r769588751 at src/plugin.rs:328.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}
