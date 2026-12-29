@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-superseded-goal-marks-cancel-success",
+  "bank": "production",
+  "language": "Rust",
+  "class": "superseded-goal-marks-cancel-success",
+  "category": "concurrency",
+  "trigger": "An older superseded goal finishing Cancelled sets cancelling.success while a newer goal is still being cancelled",
+  "guard_missing": "Return early for superseded goals before mutating cancellation state",
+  "root_cause": "Stale superseded goal cancellation mutates shared cancellation success before newer goal finishes.",
+  "example": "External cancellation of goal seq 2 is reported successful because the stale goal seq 1 finished cancelled first",
+  "fix_example": "Return early for superseded goals before updating cancellation state.",
+  "trap": "Not a bug when only one goal can be active per agent at a time.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "open-rmf/next_gen_prototype",
+    "pr_number": 77,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by cardboardcode (Apache-2.0); verbatim comment not stored. Source: https://github.com/open-rmf/next_gen_prototype/pull/77#discussion_r4815889911 at nav2_integration/rmf_nav2_traffic/src/inner_navigation_client.rs:673.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

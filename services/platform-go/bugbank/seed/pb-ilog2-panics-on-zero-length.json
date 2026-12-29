@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ilog2-panics-on-zero-length",
+  "bank": "production",
+  "language": "Rust",
+  "class": "ilog2-panics-on-zero-length",
+  "category": "error-handling",
+  "trigger": "Log-shape helper takes bit-width of a count that can be zero",
+  "guard_missing": "No check that length exceeds one before integer log2",
+  "root_cause": "Log-shape helper calls ilog2 on zero when a bucket is empty, causing an integer panic.",
+  "example": "Counting orders in an empty bucket calls ilog2 on zero and panics",
+  "fix_example": "Guard zero length before ilog2, or compute bit width via checked leading_zeros/max(1) so empty buckets yield zero.",
+  "trap": "When the zero-length case is impossible by construction",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "trade-vex/vex-prover",
+    "pr_number": 20,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rahulghangas (unknown); verbatim comment not stored. Source: https://github.com/trade-vex/vex-prover/pull/20#discussion_r2074723148 at src/executor/record.rs:509.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

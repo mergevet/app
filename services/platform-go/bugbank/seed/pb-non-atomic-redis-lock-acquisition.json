@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-non-atomic-redis-lock-acquisition",
+  "bank": "production",
+  "language": "Go",
+  "class": "non-atomic-redis-lock-acquisition",
+  "category": "concurrency",
+  "trigger": "Redis lock checks key existence then sets it in separate non-atomic commands.",
+  "guard_missing": "Lock acquisition does not use a single atomic SET NX operation.",
+  "root_cause": "Lock checks key existence then sets it in separate commands, allowing concurrent acquisition.",
+  "example": "Two worker instances acquire the same lock concurrently and both proceed.",
+  "fix_example": "Acquire lock atomically with SET key value NX and expiry.",
+  "trap": "When lock acquisition uses SET NX or equivalent atomic compare-and-set.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rtlnl/phoenix",
+    "pr_number": 32,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by arkady-emelyanov (MIT); verbatim comment not stored. Source: https://github.com/rtlnl/phoenix/pull/32#discussion_r380108322 at pkg/db/redis.go:145.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

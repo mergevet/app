@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-list-metadata-coerced-to-first-element",
+  "bank": "production",
+  "language": "Python",
+  "class": "list-metadata-coerced-to-first-element",
+  "category": "api-contract",
+  "trigger": "Field documented as list is indexed without normalizing to list, keeping first element",
+  "guard_missing": "Coerce or normalize the metadata value to a list before use",
+  "root_cause": "Event metadata list is treated as scalar, so only first acquisition UID is used.",
+  "example": "Event handler reads acquisition field as scalar, so list input silently loses all but first",
+  "fix_example": "Normalize acquisition UID to list before use, or track iteration via dedicated event key.",
+  "trap": "Not a bug when field is guaranteed scalar by schema.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bluesky/blop",
+    "pr_number": 376,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by thopkins32 (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/bluesky/blop/pull/376#discussion_r4073637969 at src/blop/callbacks/logger.py:206.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

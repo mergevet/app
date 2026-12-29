@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-env-restore-deletes-unset-variable",
+  "bank": "production",
+  "language": "Python",
+  "class": "env-restore-deletes-unset-variable",
+  "category": "resource-lifecycle",
+  "trigger": "Teardown deletes an environment variable whenever saved value was None, even if setup never set it",
+  "guard_missing": "Delete only when setup actually set the variable, otherwise restore by assignment",
+  "root_cause": "Teardown deletes environment variable whenever saved value was None, even when setup never set it.",
+  "example": "A test fixture sets a plugin rank variable only on WSL, but teardown always deletes it on Linux",
+  "fix_example": "Track whether setup set the variable and delete only in that case.",
+  "trap": "Not a bug when setup unconditionally sets the variable and teardown restores unconditionally.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "intel/vaapi-fits",
+    "pr_number": 670,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by uartie (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/intel/vaapi-fits/pull/670#discussion_r1715505475 at lib/gstreamer/msdk/encoder.py:159.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

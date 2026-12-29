@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-signature-header-first-value-only",
+  "bank": "production",
+  "language": "Rust",
+  "class": "signature-header-first-value-only",
+  "category": "security",
+  "trigger": "Webhook verifier reads only first repeated signature value during key rotation, rejecting valid deliveries",
+  "guard_missing": "Parse all v1 values and accept when any matches",
+  "root_cause": "Verifier reads only first v1 signature element, so rotated-secret deliveries with multiple v1 values are rejected.",
+  "example": "Verifier takes header[0] instead of iterating repeated v1 elements, rejecting payload signed with rotated secret",
+  "fix_example": "Parse every v1 element and accept when any matches, using constant-time comparison for each candidate.",
+  "trap": "Not a bug when header grammar permits exactly one signature element",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "docs.binarybridges.co",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (docs.binarybridges.co); verbatim page text not stored. Source: https://docs.binarybridges.co/en/sign/developers/webhook-signature-spec.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "rust"
+    ]
+  }
+}

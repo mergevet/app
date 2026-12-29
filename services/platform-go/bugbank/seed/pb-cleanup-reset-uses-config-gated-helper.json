@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cleanup-reset-uses-config-gated-helper",
+  "bank": "production",
+  "language": "Go",
+  "class": "cleanup-reset-uses-config-gated-helper",
+  "category": "resource-lifecycle",
+  "trigger": "Delete reset path reuses update helpers that consult desired resource configuration",
+  "guard_missing": "Unconditional reset helper that ignores desired resource configuration",
+  "root_cause": "Delete reset reuses config-gated update helpers, so desired layer2 config prevents default L3 reset.",
+  "example": "Port reset calls layer conversion helper that no-ops when config requests layer2 mode",
+  "fix_example": "Add unconditional port-to-default helper that ignores resource config and clears VLANs, bond, then converts to L3.",
+  "trap": "Not a bug when reset helper ignores resource configuration and acts unconditionally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "equinix/terraform-provider-metal",
+    "pr_number": 116,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by t0mk (MPL-2.0); verbatim comment not stored. Source: https://github.com/equinix/terraform-provider-metal/pull/116#discussion_r686799824 at metal/resource_metal_port.go:207.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

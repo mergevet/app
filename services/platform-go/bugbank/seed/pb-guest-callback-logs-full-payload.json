@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-guest-callback-logs-full-payload",
+  "bank": "production",
+  "language": "Python",
+  "class": "guest-callback-logs-full-payload",
+  "category": "security",
+  "trigger": "Unauthenticated guest callback endpoint logs the entire request JSON to the error log",
+  "guard_missing": "Authenticate the callback and log only non-sensitive fields or a redacted summary",
+  "root_cause": "Unauthenticated guest callback logs entire attacker-controlled JSON payload to error log.",
+  "example": "Anyone can POST arbitrary JSON to bulk_invoice_callback and flood the Error Log with attacker-controlled entries",
+  "fix_example": "Require authentication or signature and log only redacted non-sensitive summary fields.",
+  "trap": "Not a bug when endpoint rejects unauthenticated callers before logging.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "navariltd/kenya-compliance-via-slade",
+    "pr_number": 234,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/navariltd/kenya-compliance-via-slade/pull/234#discussion_r3302691003 at kenya_compliance_via_slade/kenya_compliance_via_slade/apis/apis.py:176.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

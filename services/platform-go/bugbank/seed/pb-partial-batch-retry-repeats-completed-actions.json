@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-partial-batch-retry-repeats-completed-actions",
+  "bank": "production",
+  "language": "Go",
+  "class": "partial-batch-retry-repeats-completed-actions",
+  "category": "data-integrity",
+  "trigger": "A batch marks all actions dispatched only after every action succeeds, so retry resends completed ones",
+  "guard_missing": "persisting each action's result immediately after it completes",
+  "root_cause": "Batch marks all actions dispatched only after full success, so retry resends completed actions.",
+  "example": "Two pending actions run, the second fails, and retry repeats the first because its success was not saved",
+  "fix_example": "Persist each action's result immediately after it completes before processing the next.",
+  "trap": "Not a bug when actions are idempotent or duplicates are deduplicated downstream.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Axway/agent-sdk",
+    "pr_number": 1097,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sbolosan (Apache-2.0); verbatim comment not stored. Source: https://github.com/Axway/agent-sdk/pull/1097#discussion_r3993800494 at pkg/agent/handler/credential.go:664.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

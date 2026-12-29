@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zero-sentinel-trailing-values-unchecked",
+  "bank": "production",
+  "language": "Rust",
+  "class": "zero-sentinel-trailing-values-unchecked",
+  "category": "api-contract",
+  "trigger": "Parser accepts nonzero layer sizes after the zero terminator marker.",
+  "guard_missing": "Validate all values following the zero terminator are zero.",
+  "root_cause": "Parser stops at zero sentinel without validating that trailing layer sizes are zero.",
+  "example": "Malformed layered image index [0, 10, 0] is returned unchanged instead of ignored.",
+  "fix_example": "After zero sentinel, verify remaining entries are zero; ignore index when validation fails.",
+  "trap": "Format permits nonzero values after sentinel zero.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mozilla/mp4parse-rust",
+    "pr_number": 456,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kinetiknz (MPL-2.0); verbatim comment not stored. Source: https://github.com/mozilla/mp4parse-rust/pull/456#discussion_r4068272720 at mp4parse/src/lib.rs:4009.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

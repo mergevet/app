@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-http-client-omits-required-signature-headers",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "http-client-omits-required-signature-headers",
+  "category": "security",
+  "trigger": "API gateway client sends requests without the signing headers the endpoint requires",
+  "guard_missing": "No sigV4 signing middleware added to the request pipeline",
+  "root_cause": "API Gateway client sends requests without SigV4 signing headers required by authenticated endpoints.",
+  "example": "An authenticated deployment returns 403 on every call because requests are unsigned",
+  "fix_example": "Add SigV4 signing middleware to the request pipeline for authenticated API Gateway calls.",
+  "trap": "Not a bug for intentionally public endpoints that require no signing.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aws/aws-connected-device-framework",
+    "pr_number": 139,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by canavandl (Apache-2.0); verbatim comment not stored. Source: https://github.com/aws/aws-connected-device-framework/pull/139#discussion_r1268636384 at source/packages/libraries/clients/commands-client/src/client/commands.apigw.service.ts:43.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

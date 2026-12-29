@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-line-index-broken-by-whitespace-collapse",
+  "bank": "production",
+  "language": "Rust",
+  "class": "line-index-broken-by-whitespace-collapse",
+  "category": "data-integrity",
+  "trigger": "Line index computed on multiline text, then reused after whitespace collapses to one line.",
+  "guard_missing": "Line index is not recomputed after text transformation.",
+  "root_cause": "Line index is computed before whitespace collapse, then reused on single-line text.",
+  "example": "A linker script parser records the RAM line number, flattens the script, and edits line zero.",
+  "fix_example": "Recompute line index after transformation or preserve line boundaries during whitespace normalization.",
+  "trap": "Not a bug when line numbers are recomputed or transformation preserves line boundaries.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "knurling-rs/flip-link",
+    "pr_number": 69,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by emilyalbini (Apache-2.0); verbatim comment not stored. Source: https://github.com/knurling-rs/flip-link/pull/69#discussion_r841602256 at src/main.rs:305.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}
