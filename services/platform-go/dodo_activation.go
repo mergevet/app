@@ -15,6 +15,11 @@ import (
 	"time"
 )
 
+var (
+	errPendingActivationNotFound = errors.New("pending activation not found")
+	errPendingActivationPlan     = errors.New("pending activation has unknown plan")
+)
+
 const (
 	dodoProcessedBillingEventsFile = "dodo-processed-billing-events.json"
 	dodoPendingActivationsFile     = "dodo-pending-activations.json"
@@ -348,11 +353,11 @@ func (s *userAccountStore) applyPendingDodoActivation(pendingID, userID, actor s
 		}
 	}
 	if idx < 0 {
-		return UserProfile{}, errors.New("pending activation not found")
+		return UserProfile{}, errPendingActivationNotFound
 	}
 	pending := s.pendingDodoActivations[idx]
 	if pending.Plan != "pro" && pending.Plan != "team" {
-		return UserProfile{}, errors.New("pending activation has unknown plan")
+		return UserProfile{}, errPendingActivationPlan
 	}
 	comp, err := s.ensureCompleteLocked(acct.ID)
 	if err != nil {
@@ -487,7 +492,7 @@ func newAdminDodoPendingHandler(deps adminDodoPendingDeps, apply bool) http.Hand
 			switch {
 			case errors.Is(err, errUserNotFound):
 				writeError(w, http.StatusNotFound, "account_not_found", "account not found")
-			case strings.Contains(err.Error(), "pending activation not found"):
+			case errors.Is(err, errPendingActivationNotFound):
 				writeError(w, http.StatusNotFound, "pending_not_found", "pending activation not found")
 			default:
 				writeError(w, http.StatusBadRequest, "pending_apply_failed", err.Error())
