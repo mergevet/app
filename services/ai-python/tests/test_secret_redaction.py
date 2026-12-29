@@ -281,5 +281,167 @@ class CodeRabbitRegressionTests(unittest.TestCase):
         )
 
 
+class BugReportRedactionNarrowingTests(unittest.TestCase):
+    def test_ordinary_templates_and_command_labels_stay_visible(self):
+        for line in (
+            "headers.Authorization = `Bearer ${token}`;",
+            "const url = `${base}/v1/hackers/programs/`;",
+            "headers.Authorization = 'Bearer ' + token;",
+            "cmd = 'verify:secrets'",
+            "url: `/v1/hackers/programs/`,",
+        ):
+            self.assertEqual(redact_sensitive(line), line)
+
+    def test_real_secrets_and_redacted_marker_still_masked_or_preserved(self):
+        self.assertNotIn(
+            "abc.def.ghi",
+            redact_sensitive('headers.Authorization = "Bearer abc.def.ghi";'),
+        )
+        self.assertNotIn(FAKE_GITHUB, redact_sensitive(f"const token = '{FAKE_GITHUB}';"))
+        self.assertNotIn("correct horse battery", redact_sensitive('password = "correct horse battery"'))
+        self.assertIn("[REDACTED]", redact_sensitive("apiKey = '[REDACTED]'"))
+        self.assertIn("[REDACTED]", redact_sensitive("cmd = '[REDACTED]'"))
+
+    def test_route_template_under_sensitive_key_still_masks_credential(self):
+        self.assertNotIn("hunter2", redact_sensitive("password = `/v1/hunter2/${id}`;"))
+        visible = "url = `/v1/programs/${id}`;"
+        self.assertEqual(redact_sensitive(visible), visible)
+
+    def test_quoted_literal_inside_template_expression_is_masked(self):
+        for line in (
+            "headers.Authorization = `Bearer ${'hunter2'}`;",
+            "Authorization: Bearer ${'hunter2'}",
+            'const h = "Bearer ${\'hunter2\'}";',
+            "const u = `/v1/${'hunter2'}`;",
+        ):
+            self.assertNotIn("hunter2", redact_sensitive(line), line)
+        for line in (
+            "headers.Authorization = `Bearer ${token}`;",
+            "const header = `Bearer ${process.env.API_TOKEN}`;",
+        ):
+            self.assertEqual(redact_sensitive(line), line)
+
+    def test_colon_joined_credential_masked_in_auth_context_label_kept(self):
+        self.assertNotIn("account:secret", redact_sensitive('login("account:secret")'))
+        line = "cmd = 'verify:secrets'"
+        self.assertEqual(redact_sensitive(line), line)
+
+    def test_computed_route_interpolation_stays_visible(self):
+        for line in (
+            "const route = `/v1/${id+1}`;",
+            "const url = `/v1/programs/${id+1}`;",
+            "const url = `/v1/programs/${id}`;",
+        ):
+            self.assertEqual(redact_sensitive(line), line, line)
+        self.assertNotIn("hunter2", redact_sensitive("const u = `/v1/${'hunter2'}`;"))
+
+    def test_literal_secret_inside_route_template_is_masked(self):
+        self.assertNotIn("s3cr3tvalue", redact_sensitive('login("alice", `/s3cr3tvalue/${id}`)'))
+        for line in (
+            "const url = `/v1/${id}`;",
+            "const url = `/v1/programs/${id}`;",
+            'login("alice", `/v1/${id}`)',
+        ):
+            self.assertEqual(redact_sensitive(line), line, line)
+
+    def test_bracket_indexed_template_reference_stays_visible(self):
+        for line in (
+            'fetch(`/api/${params["id"]}`)',
+            "fetch(`/api/${params['id']}`)",
+        ):
+            self.assertEqual(redact_sensitive(line), line, line)
+        self.assertNotIn(
+            "s3cr3tvalue", redact_sensitive('fetch(`/api/${"s3cr3tvalue"}`)')
+        )
+
+    def test_credential_pair_exempt_only_in_command_context(self):
+        source = (
+            'const encoded = btoa("alice:supersecret");\n'
+            'headers.Authorization = "Basic " + encoded;'
+        )
+        redacted = redact_sensitive(source)
+        self.assertNotIn("alice:supersecret", redacted)
+        self.assertNotIn("supersecret", redacted)
+        for line in (
+            "cmd = 'verify:secrets'",
+            "script = 'verify:secrets'",
+        ):
+            self.assertEqual(redact_sensitive(line), line, line)
+        self.assertNotIn("account:secret", redact_sensitive('login("account:secret")'))
+
+    def test_scheme_word_exempt_only_for_authorization_values(self):
+        for line in (
+            'password = "bearer"',
+            'clientSecret = "basic"',
+            'token = "digest"',
+            'secret = "negotiate"',
+            'api_key = "oauth"',
+        ):
+            self.assertIn("[REDACTED]", redact_sensitive(line), line)
+        for line in (
+            'headers.Authorization = "Bearer";',
+            'headers.Authorization = "Basic";',
+        ):
+            self.assertEqual(redact_sensitive(line), line, line)
+
+    def test_backtick_authorization_template_masks_embedded_literal(self):
+        for line in (
+            "Authorization: `Bearer ${'hunter2'}`",
+            "Authorization: `${prefix}hunter2`",
+            "Authorization: `${'hunter2'}`",
+        ):
+            self.assertNotIn("hunter2", redact_sensitive(line), line)
+        for line in (
+            "Authorization: `${token}`",
+            "Authorization: `Bearer ${token}`",
+            "headers.Authorization = `Bearer ${token}`;",
+        ):
+            self.assertEqual(redact_sensitive(line), line, line)
+        for line in (
+            'Authorization: "${token}"',
+            'Authorization: "Bearer ${token}"',
+        ):
+            self.assertIn("[REDACTED]", redact_sensitive(line), line)
+
+    def test_curl_credential_argument_masked_but_command_label_stays_visible(self):
+        for line in (
+            "execFile('curl', ['-u', 'riley:supersecret']);",
+            "execFile('curl', ['--user', 'riley:supersecret']);",
+            "execFile('curl', ['--proxy-user', 'riley:supersecret']);",
+            "execFile('curl', ['-u', /* account */ 'riley:supersecret']);",
+        ):
+            redacted = redact_sensitive(line)
+            self.assertNotIn("riley:supersecret", redacted, line)
+        for line in (
+            "run('verify:secrets')",
+            "execFile('npm', ['run', 'verify:secrets'])",
+            "cmd = 'verify:secrets'",
+        ):
+            self.assertEqual(redact_sensitive(line), line, line)
+
+    def test_url_adjacent_curl_credential_option_is_masked(self):
+        line = "execFile('curl', ['https://example.com', '-u', 'riley:supersecret']);"
+        redacted = redact_sensitive(line)
+        self.assertIn("[REDACTED]", redacted)
+        self.assertNotIn("riley:supersecret", redacted)
+        for control in (
+            "execFile('curl', ['-u', 'riley:supersecret']);",
+            "execFile('curl', ['https://example.com', /* account */ '--user', 'riley:supersecret']);",
+        ):
+            self.assertNotIn("riley:supersecret", redact_sensitive(control), control)
+        label = "execFile('npm', ['https://example.com', 'run', 'verify:secrets']);"
+        self.assertEqual(redact_sensitive(label), label)
+
+    def test_url_plus_block_comment_before_credential_is_masked(self):
+        line = 'execFile("curl", ["https://example.com", "-u", /* account */ "riley:supersecret"])'
+        redacted = redact_comprehensive(line)
+        self.assertIn("[REDACTED]", redacted)
+        self.assertNotIn("riley:supersecret", redacted)
+        control = 'execFile("curl", ["https://example.com", "-u", "riley:supersecret"])'
+        self.assertNotIn("riley:supersecret", redact_comprehensive(control))
+        label = 'execFile("npm", ["https://example.com", "run", "verify:secrets"])'
+        self.assertEqual(redact_comprehensive(label), label)
+
+
 if __name__ == "__main__":
     unittest.main()
