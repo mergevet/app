@@ -85,6 +85,46 @@ _PLACEHOLDER_WORD = re.compile(
 )
 _REPEATED_CHAR = re.compile(r"^(.)\1{3,}$")
 _ONLY_X_OR_STAR = re.compile(r"^[xX*._-]{3,}$")
+_TEMPLATE_EXPR = re.compile(r"\$\{[^{}\s]{1,128}\}|\{\{[^{}\s]{1,128}\}\}")
+_TEMPLATE_REFERENCE = re.compile(
+    r"^[A-Za-z_$][A-Za-z0-9_$]*"
+    r"(?:(?:\??\.[A-Za-z_$][A-Za-z0-9_$]*)|(?:\[\s*['\"][^'\"\n]{1,64}['\"]\s*\]))*$"
+)
+_ROUTE_TEMPLATE_CHARS = re.compile(r"^/[A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%-]*$")
+_COMMAND_LABEL = re.compile(r"^[a-z][a-z0-9-]*(?::[a-z][a-z0-9-]*)+$")
+_COMMAND_LABEL_CONTEXT = re.compile(
+    r"\b(?:cmd|commands?|scripts?|exec\w*|shell|bash|zsh|sh|npm|pnpm|yarn|npx|run|cli)\b",
+    re.IGNORECASE,
+)
+_CREDENTIAL_OPTION_ARGUMENT = re.compile(
+    r"(?:^|[\s,(\[])(?:['\"])?"
+    r"(?:-u|-U|-p|-H|--user|--proxy-user|--password|--pass|--passwd|--token|--secret|--api-key|--auth|--header)"
+    r"(?:['\"])?\s*(?:,|:|=)?\s*$",
+    re.IGNORECASE,
+)
+_SCHEME_ONLY = re.compile(r"(?:bearer|basic|token|negotiate|oauth|digest)\s*", re.I)
+
+
+def is_safe_template_reference(expr: str) -> bool:
+    """Return True when a template expression body is a variable or dotted
+    (or bracket-indexed) reference rather than an embedded literal."""
+    return bool(_TEMPLATE_REFERENCE.match(expr.strip()))
+
+
+def is_scheme_only_value(value: str) -> bool:
+    """Return True for a bare authentication scheme word."""
+    return bool(_SCHEME_ONLY.fullmatch(value.strip()))
+
+
+def has_unsafe_template_expr(value: str) -> bool:
+    """Return True when any ``${...}``/``{{...}}`` in *value* embeds
+    something other than a plain reference (for example a quoted literal)."""
+    for match in _TEMPLATE_EXPR.finditer(value):
+        token = match.group(0)
+        body = token[2:-1] if token.startswith("${") else token[2:-2]
+        if not is_safe_template_reference(body):
+            return True
+    return False
 
 
 def is_placeholder_value(value: str) -> bool:
@@ -92,6 +132,8 @@ def is_placeholder_value(value: str) -> bool:
     inner = value.strip().strip("\"'`").strip()
     if not inner:
         return True
+    if has_quoted_template_literal(inner):
+        return False
     low = inner.lower()
     if low in _PLACEHOLDER_EXACT:
         return True
@@ -100,9 +142,9 @@ def is_placeholder_value(value: str) -> bool:
     if inner.startswith("<") and inner.endswith(">"):
         return True
     if inner.startswith("${") and inner.endswith("}"):
-        return True
+        return is_safe_template_reference(inner[2:-1])
     if inner.startswith("{{") and inner.endswith("}}"):
-        return True
+        return is_safe_template_reference(inner[2:-2])
     if _PLACEHOLDER_PREFIX.match(inner):
         return True
     # A placeholder phrase embedded in a short template value, e.g.
@@ -143,13 +185,48 @@ def env_reference_span(text: str, start: int = 0) -> int:
     return match.end() if match else -1
 
 
-def is_safe_assignment_value(value: str) -> bool:
+def is_safe_template_literal(
+    value: str, *, route_templates: bool = True, allow_scheme: bool = False
+) -> bool:
+    """Return True for a backtick template of route text, placeholders,
+    or an auth scheme plus interpolations.
+
+    ``headers.Authorization = `Bearer ${token}``` and
+    ``url: `/v1/programs/${id}``` contain no literal secret; masking the
+    whole template hides ordinary source structure from the reviewer.
+    Sensitive assignments pass ``route_templates=False`` so a route-shaped
+    template can never smuggle a literal credential past masking.
+    """
+    stripped = value.strip()
+    if len(stripped) < 3 or stripped[0] != "`" or stripped[-1] != "`":
+        return False
+    inner = stripped[1:-1]
+    if not _TEMPLATE_EXPR.search(inner):
+        return False
+    if has_unsafe_template_expr(inner):
+        return False
+    literal = _TEMPLATE_EXPR.sub("", inner).strip()
+    if not literal or (allow_scheme and _SCHEME_ONLY.fullmatch(literal)) or is_placeholder_value(literal):
+        return True
+    if not route_templates:
+        return False
+    substituted = _TEMPLATE_EXPR.sub("x", inner).strip()
+    if any(ch.isspace() for ch in substituted):
+        return False
+    if _PATH_LIKE.match(substituted):
+        return True
+    return bool(_ROUTE_TEMPLATE_CHARS.match(substituted))
+
+
+def is_safe_assignment_value(value: str, *, allow_scheme: bool = False) -> bool:
     """Return True when a sensitive assignment value is a trap to preserve.
 
     Covers quoted/bare placeholders, environment lookups, empty and
-    null-like values, template references, and dotted attribute
-    references. Anything else assigned to a sensitive name is masked by
-    the caller regardless of shape.
+    null-like values, template references, route templates, and dotted
+    attribute references. An auth scheme word is only a safe value when
+    *allow_scheme* is set (authorization headers); under any other
+    sensitive assignment key it is masked. Anything else assigned to a
+    sensitive name is masked by the caller regardless of shape.
     """
     stripped = value.strip().rstrip(",;)")
     if not stripped:
@@ -161,7 +238,21 @@ def is_safe_assignment_value(value: str) -> bool:
     if _DOTTED_REFERENCE.match(stripped):
         return True
     if len(stripped) >= 2 and stripped[0] in "\"'`" and stripped[-1] == stripped[0]:
-        return is_placeholder_value(stripped[1:-1])
+        inner = stripped[1:-1]
+        if stripped[0] == "`":
+            if is_safe_template_literal(
+                stripped, route_templates=False, allow_scheme=allow_scheme
+            ):
+                return True
+            # A backtick template that failed the template check must not
+            # fall back to the "${...}" placeholder exemption: a trailing
+            # literal such as `${prefix}hunter2` is a credential.
+            if _TEMPLATE_EXPR.search(inner):
+                return False
+            return is_placeholder_value(inner)
+        if allow_scheme and is_scheme_only_value(inner):
+            return True
+        return is_placeholder_value(inner)
     return is_placeholder_value(stripped)
 
 
@@ -310,6 +401,20 @@ def _is_word_like(value: str) -> bool:
     )
 
 
+def has_quoted_template_literal(value: str) -> bool:
+    """Return True when a template interpolation embeds a quoted or
+    backtick literal, which can carry a credential; ordinary computed
+    expressions such as ``${id+1}`` are not flagged."""
+    for match in _TEMPLATE_EXPR.finditer(value):
+        token = match.group(0)
+        body = token[2:-1] if token.startswith("${") else token[2:-2]
+        if is_safe_template_reference(body):
+            continue
+        if re.search(r"['\"`]", body):
+            return True
+    return False
+
+
 def is_secret_shaped_literal(inner: str, context_before: str = "", context_after: str = "") -> bool:
     """Return True when a plain string literal looks like a secret value.
 
@@ -323,6 +428,8 @@ def is_secret_shaped_literal(inner: str, context_before: str = "", context_after
         return False
     if is_placeholder_value(value):
         return False
+    if _TEMPLATE_EXPR.search(value) and has_quoted_template_literal(value):
+        return True
     if any(ch.isspace() for ch in value):
         # Passphrases with spaces are only recognised under a sensitive
         # name (masked by the caller) or as a known format / PEM block.
@@ -346,6 +453,16 @@ def is_secret_shaped_literal(inner: str, context_before: str = "", context_after
         # URL credentials are masked by redact_known_secrets; the URL
         # itself stays visible for review context.
         return False
+    if _TEMPLATE_EXPR.search(value):
+        substituted = _TEMPLATE_EXPR.sub("x", value)
+        if _PATH_LIKE.match(substituted) or _ROUTE_TEMPLATE_CHARS.match(substituted):
+            # Route/URL templates such as `/v1/programs/${id}` carry no
+            # literal secret in the expressions; the literal segments
+            # must still pass the same secret checks as plain literals.
+            literal = _TEMPLATE_EXPR.sub("", value)
+            if not literal.strip():
+                return False
+            return is_secret_shaped_literal(literal, context_before, context_after)
     if (
         _UUID.match(value)
         or _SEMVER_OR_DATE.match(value)
@@ -360,6 +477,21 @@ def is_secret_shaped_literal(inner: str, context_before: str = "", context_after
     classes = _character_classes(value)
     auth_context = bool(_AUTH_CONTEXT.search(context_before[-120:]))
     generic_assignment = bool(_GENERIC_ASSIGNMENT.search(context_before[-80:]))
+    without_block_comments = re.sub(
+        r"/\*.*?\*/", " ", context_before, flags=re.DOTALL
+    )
+
+    def strip_line_comment(match: re.Match[str]) -> str:
+        if re.search(
+            r"[A-Za-z][A-Za-z0-9+.-]*:$",
+            without_block_comments[: match.start()],
+        ):
+            return match.group(0)
+        return " "
+
+    option_context = re.sub(
+        r"//[^\n]*", strip_line_comment, without_block_comments
+    )[-120:]
 
     if _HEX_DIGEST.match(value):
         # Indistinguishable from a digest/checksum unless the context
@@ -367,11 +499,27 @@ def is_secret_shaped_literal(inner: str, context_before: str = "", context_after
         return auth_context and len(value) >= 24
 
     normalized = value.lower().translate(_LEET).replace("-", "").replace("_", "")
-    if _SECRET_SUBSTRING.search(normalized) and not _is_word_like(value):
+    if (
+        _SECRET_SUBSTRING.search(normalized)
+        and not _is_word_like(value)
+        and not (
+            _COMMAND_LABEL.match(value)
+            and not auth_context
+            and not _CREDENTIAL_OPTION_ARGUMENT.search(option_context)
+            and _COMMAND_LABEL_CONTEXT.search(
+                context_before[-160:] + " " + context_after[:80]
+            )
+        )
+    ):
         # e.g. "s3cr3tvalue", "dev-secret-123", "myPasswordValue1".
         # Pure labels such as "secret" / "token" are placeholders above
         # or too short; kebab/snake identifiers such as "secret-leak"
-        # (a pattern class name) stay visible.
+        # (a pattern class name) stay visible. Colon-joined command
+        # labels such as "verify:secrets" stay visible only in command
+        # or script context outside an authentication context;
+        # "account:secret" passed to login() is still treated as a
+        # credential candidate, as is btoa("alice:supersecret") with
+        # no command context.
         if any(ch.isdigit() for ch in value) or len(value) >= 14:
             return True
 
