@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-save-rerender-awaits-unrelated-fetch-timeout",
+  "bank": "production",
+  "language": "Rust",
+  "class": "save-rerender-awaits-unrelated-fetch-timeout",
+  "category": "concurrency",
+  "trigger": "Save re-renders through a path that waits on unrelated server answers or timeout",
+  "guard_missing": "rasterize success from the saved result without waiting on unrelated late answers",
+  "root_cause": "Save re-renders through own(), which blocks until all three server answers arrive or a 5-second timeout expires.",
+  "example": "clicking Save hangs five seconds until a dropped broadcast answer times out",
+  "fix_example": "Render the saved result directly from the local save response without calling own() or awaiting unrelated server answers.",
+  "trap": "Not a bug when the re-render path reads only locally available saved state",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "radiosilence/seanced",
+    "pr_number": 139,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by radiosilence (MIT); verbatim comment not stored. Source: https://github.com/radiosilence/seanced/pull/139#discussion_r4431163210 at crates/slsk-mcp/src/ui/profile.rs:394.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

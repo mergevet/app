@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-presence-guard-narrowed-to-one-enum-value",
+  "bank": "production",
+  "language": "Go",
+  "class": "presence-guard-narrowed-to-one-enum-value",
+  "category": "data-integrity",
+  "trigger": "Guard treats field as set only when equal to one value",
+  "guard_missing": "test field for emptiness/nil, not equality to single value like active",
+  "root_cause": "Guard checks desiredState equals active, so inactive value allows overwriting user-managed stack fields.",
+  "example": "stack with desiredState inactive fails == active check and has pipelines, images, skipCertVerification overwritten",
+  "fix_example": "Guard on non-empty desiredState length > 0 so any user-set value blocks updates.",
+  "trap": "Only empty and active desiredState values occur for existing stacks",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kabanero-io/kabanero-operator",
+    "pr_number": 562,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kaczyns (Apache-2.0); verbatim comment not stored. Source: https://github.com/kabanero-io/kabanero-operator/pull/562#discussion_r389105843 at pkg/controller/kabaneroplatform/featured_stacks.go:85.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

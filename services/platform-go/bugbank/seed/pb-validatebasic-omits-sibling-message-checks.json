@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-validatebasic-omits-sibling-message-checks",
+  "bank": "production",
+  "language": "Go",
+  "class": "validatebasic-omits-sibling-message-checks",
+  "category": "api-contract",
+  "trigger": "New message omits address and sponsor-winner validation used by sibling",
+  "guard_missing": "Reuse sibling ValidateBasic address parsing and sponsor-winner combo check",
+  "root_cause": "ValidateBasic omits winner bech32 and sponsor-winner checks, letting invalid fields pass",
+  "example": "New deposit-edit message accepts invalid winner address or invalid sponsor-winner combo",
+  "fix_example": "Require non-empty winner bech32 address; reject IsSponsor when non-empty winner differs from depositor",
+  "trap": "Handler revalidates winner address and sponsor-winner combo before mutating state",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lum-network/chain",
+    "pr_number": 32,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lebascou (Apache-2.0); verbatim comment not stored. Source: https://github.com/lum-network/chain/pull/32#discussion_r1224336707 at x/millions/types/message_deposit_edit.go:35.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

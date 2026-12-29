@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-discarded-fallback-error-yields-nil",
+  "bank": "production",
+  "language": "Go",
+  "class": "discarded-fallback-error-yields-nil",
+  "category": "error-handling",
+  "trigger": "Fallback constructor error ignored after primary failure, nil result stored for later use",
+  "guard_missing": "Handle fallback error and store a guaranteed non-nil fallback instance",
+  "root_cause": "Fallback limiter creation error is discarded, so a failed fallback returns a nil limiter as success.",
+  "example": "Database-backed limiter creation fails twice, nil stored in map, later call panics",
+  "fix_example": "Handle the fallback limiter error too, returning an error or a guaranteed non-nil limiter.",
+  "trap": "Not a bug when limiter creation is infallible or callers handle a nil limiter",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "meowshed/meowg1k",
+    "pr_number": 38,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/meowshed/meowg1k/pull/38#discussion_r2414598364 at internal/services/gateway/factory.go:100.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}
