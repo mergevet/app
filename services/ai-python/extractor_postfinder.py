@@ -94,6 +94,38 @@ _PROVENANCE_SIBLING = re.compile(
 )
 _FENCE_SIBLING = re.compile(r"\bfence\w*\b|backtick|tilde|commonmark|```", re.IGNORECASE)
 
+# Self-exclusion: this detector's own source defines the fence patterns it
+# searches for, so reviewing it (whole or chunked) must not flag its own
+# pattern definitions as a fence-extraction bug. Narrow by provenance:
+# only this module's filename plus its detector markers in the content.
+_OWN_DETECTOR_SUFFIX = "services/ai-python/extractor_postfinder.py"
+_OWN_DETECTOR_MARKERS = ("_FENCE_CALL", "merge_extractor_findings", "_FENCE_TITLE")
+_OWN_PATTERN_LINE = re.compile(
+    r"^\s*_(?:FENCE_CALL|REGEX_LITERAL_FENCE|FENCE_TITLE|FENCE_SIBLING)\b"
+)
+
+
+def _is_own_detector_source(path: str, content: str) -> bool:
+    clean = _CHUNK_ALIAS.sub("", path).replace("\\", "/")
+    if not (clean == _OWN_DETECTOR_SUFFIX or clean.endswith("/" + _OWN_DETECTOR_SUFFIX)):
+        return False
+    return all(marker in content for marker in _OWN_DETECTOR_MARKERS)
+
+
+def _anchors_own_pattern_definition(
+    finding: Mapping[str, Any], content: str
+) -> bool:
+    """True only when the finding anchors on a detector pattern definition
+    line, so findings about defects in the detector itself are preserved."""
+    line = finding.get("line")
+    lines = content.split("\n")
+    if isinstance(line, int) and 1 <= line <= len(lines):
+        # Chunked contents may offset lines; also accept evidence match.
+        if _OWN_PATTERN_LINE.search(lines[line - 1]):
+            return True
+    evidence = str(finding.get("evidence") or "")
+    return bool(evidence and _OWN_PATTERN_LINE.search(evidence))
+
 
 def _strip(line: str) -> str:
     return re.sub(r"\s+", " ", line.strip())
@@ -567,7 +599,8 @@ def analyze_file(path: str, content: str) -> list[dict[str, Any]]:
         anchor = content.count("\n", 0, matched_read) + 1
         findings.append(_finding(_PROVENANCE_TITLE, path, anchor, lines))
     if (
-        _FENCE_CONTEXT_EVIDENCE.search(content)
+        not _is_own_detector_source(path, content)
+        and _FENCE_CONTEXT_EVIDENCE.search(content)
         and not _LENGTH_AWARE_FENCE.search(code)
         and not _uses_length_aware_parser(content)
     ):
@@ -595,7 +628,26 @@ def merge_extractor_findings(
 ) -> list[dict[str, Any]]:
     if not isinstance(findings, list):
         return findings
-    merged = list(findings)
+    own_contents = {
+        item["path"]: item["content"]
+        for item in job.get("contents") or []
+        if isinstance(item, Mapping)
+        and isinstance(item.get("path"), str)
+        and isinstance(item.get("content"), str)
+        and _is_own_detector_source(item["path"], item["content"])
+    }
+    merged = [
+        finding
+        for finding in findings
+        if not (
+            isinstance(finding, Mapping)
+            and str(finding.get("file") or "") in own_contents
+            and _FENCE_SIBLING.search(str(finding.get("title") or ""))
+            and _anchors_own_pattern_definition(
+                finding, own_contents[str(finding.get("file") or "")]
+            )
+        )
+    ]
     for candidate in analyze_items(job):
         sibling = (
             _PROVENANCE_SIBLING
