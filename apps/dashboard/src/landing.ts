@@ -1606,6 +1606,9 @@ function buildStartupProgramSection(): HTMLElement {
     el('h2', "Programs supporting MergeVet's next stage", 'vf-startup-subtitle'),
   )
 
+  // Compact logo strip: one small cell per program, so later programs slot
+  // into the same auto-fit grid without resizing the section.
+  const strip = el('div', undefined, 'vf-startup-strip')
   const card = el('article', undefined, 'vf-startup-card')
   card.dataset.reveal = ''
   const logo = el('img', undefined, 'vf-startup-logo')
@@ -1613,8 +1616,8 @@ function buildStartupProgramSection(): HTMLElement {
   logo.setAttribute('src', '/mongodb-logo.svg')
   logo.alt = 'MongoDB logo'
   logo.setAttribute('alt', 'MongoDB logo')
-  logo.width = 364
-  logo.height = 110
+  logo.width = 144
+  logo.height = 44
   logo.loading = 'lazy'
   logo.decoding = 'async'
   card.append(
@@ -1622,8 +1625,9 @@ function buildStartupProgramSection(): HTMLElement {
     el('h3', 'MongoDB for Startups', 'vf-startup-card-title'),
     el('p', 'Accepted into the program', 'vf-startup-card-status'),
   )
+  strip.append(card)
 
-  container.append(head, card)
+  container.append(head, strip)
   section.append(container)
   return section
 }
