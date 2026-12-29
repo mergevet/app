@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cross-file-copy-first-parent-only",
+  "bank": "production",
+  "language": "Rust",
+  "class": "cross-file-copy-first-parent-only",
+  "category": "data-integrity",
+  "trigger": "At a merge, cross-file copy search only checks first parent, missing second-parent copies",
+  "guard_missing": "Widen cross-file detection to every parent with first-parent-wins tie-break",
+  "root_cause": "Cross-file copy detection at merges checks only first parent, so copies from second parent remain unattributed.",
+  "example": "Blame of merged file credits merge for block copied from second parent's file",
+  "fix_example": "Search cross-file copies across every merge parent, using first-parent-wins tie-break when multiple parents match.",
+  "trap": "When a single parent exists, first-parent-only equals all-parents",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "officialunofficial/mkit",
+    "pr_number": 503,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by christopherwxyz (Apache-2.0); verbatim comment not stored. Source: https://github.com/officialunofficial/mkit/pull/503#discussion_r3507093393 at rust/crates/mkit-core/src/ops/blame/walk.rs:378.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

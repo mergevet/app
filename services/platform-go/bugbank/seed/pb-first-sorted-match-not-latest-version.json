@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-first-sorted-match-not-latest-version",
+  "bank": "production",
+  "language": "Go",
+  "class": "first-sorted-match-not-latest-version",
+  "category": "data-integrity",
+  "trigger": "Directory listing sorted by filename, taking first suffix match instead of highest version",
+  "guard_missing": "No version-aware selection among multiple matching kernel directories",
+  "root_cause": "Returns first filename-sorted raspi kernel directory instead of selecting highest version.",
+  "example": "Two raspi kernel directories 6.9 and 6.10 exist; the first sorted match returns the older 6.9.",
+  "fix_example": "Parse kernel versions and select the highest matching raspi directory.",
+  "trap": "Not a bug when only one matching entry can exist or versions sort identically lexicographically.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kairos-io/kairos-init",
+    "pr_number": 395,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/kairos-io/kairos-init/pull/395#discussion_r3537426254 at pkg/stages/steps_init.go:764.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

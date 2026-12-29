@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-line-offset-ignores-previous-line-spans",
+  "bank": "production",
+  "language": "Go",
+  "class": "line-offset-ignores-previous-line-spans",
+  "category": "api-contract",
+  "trigger": "Source line offset adds item index without counting previous multi-line values",
+  "guard_missing": "Cumulative line span of prior entries not tracked when assigning offsets",
+  "root_cause": "Line offset adds item index without accumulating prior multi-line spans, so later starts precede earlier ends.",
+  "example": "Parser assigns each input line as base plus index, so later input starts above prior multi-line input",
+  "fix_example": "Track cumulative line span of previous entries and add it to each subsequent start offset.",
+  "trap": "Not a bug when each entry is guaranteed to occupy exactly one source line.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "argonsecurity/pipeline-parser",
+    "pr_number": 23,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by orizerah (Apache-2.0); verbatim comment not stored. Source: https://github.com/argonsecurity/pipeline-parser/pull/23#discussion_r907573035 at pkg/parsers/github/steps.go:139.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

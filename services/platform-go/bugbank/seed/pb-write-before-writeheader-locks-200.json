@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-write-before-writeheader-locks-200",
+  "bank": "production",
+  "language": "Go",
+  "class": "write-before-writeheader-locks-200",
+  "category": "error-handling",
+  "trigger": "Response body written via w.Write before w.WriteHeader(errorStatus) in an HTTP handler.",
+  "guard_missing": "Call WriteHeader(errorStatus) before body bytes, or set status first in every branch.",
+  "root_cause": "Writing body before WriteHeader flushes implicit 200, making later 400 status a no-op.",
+  "example": "Auth handler writes error message then WriteHeader(400); first Write sends implicit 200 OK, making 400 a no-op.",
+  "fix_example": "Call WriteHeader with error status before writing response body.",
+  "trap": "WriteHeader is called before Write or handler only writes 200.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "port-experimental/port-cli",
+    "pr_number": 29,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by EricFernandezPort (MIT); verbatim comment not stored. Source: https://github.com/port-experimental/port-cli/pull/29#discussion_r2977572017 at internal/auth/auth.go:71.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "protocol-spec"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-merge-state-bypasses-empty-index-gate",
+  "bank": "production",
+  "language": "Rust",
+  "class": "merge-state-bypasses-empty-index-gate",
+  "category": "data-integrity",
+  "trigger": "Skipping the empty-index check whenever merge state exists also admits an empty commit after a reset.",
+  "guard_missing": "Verify the merge result tree is legitimately empty and differs from a parent before skipping.",
+  "root_cause": "Empty-index gate bypassed whenever merge state exists, even after index reset.",
+  "example": "Merge without commit, reset the index, then commit creates a two-parent empty merge commit while git refuses.",
+  "fix_example": "Skip gate only when merge result tree is legitimately empty and differs from parent.",
+  "trap": "Index is never externally reset during merge conclusion.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "officialunofficial/mkit",
+    "pr_number": 398,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by christopherwxyz (Apache-2.0); verbatim comment not stored. Source: https://github.com/officialunofficial/mkit/pull/398#discussion_r3438202471 at rust/crates/mkit-cli/src/commands/commit.rs:247.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

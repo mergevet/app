@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-copy-same-file-truncates-source",
+  "bank": "production",
+  "language": "Rust",
+  "class": "copy-same-file-truncates-source",
+  "category": "data-integrity",
+  "trigger": "Copying a file when source and destination resolve to the same path",
+  "guard_missing": "No same-file identity check before opening destination with truncation",
+  "root_cause": "Copy opens destination with truncation before reading source; same-file paths truncate the source to zero.",
+  "example": "Calling fs::copy on a path and a symlink pointing to that same file",
+  "fix_example": "Check source and destination identity before opening destination; reject or use temporary file when same file.",
+  "trap": "Copying distinct files, or when destination truncation is explicitly intended",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "doc.rust-lang.org",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (doc.rust-lang.org); verbatim page text not stored. Source: https://doc.rust-lang.org/std/fs/fn.copy.html.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "rust"
+    ]
+  }
+}

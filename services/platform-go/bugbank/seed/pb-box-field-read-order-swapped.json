@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-box-field-read-order-swapped",
+  "bank": "production",
+  "language": "Rust",
+  "class": "box-field-read-order-swapped",
+  "category": "api-contract",
+  "trigger": "Parser reads colour primaries x array before y, unlike spec interleaving.",
+  "guard_missing": "Read each x/y pair per primary in the spec-defined order.",
+  "root_cause": "Parser reads all x values then all y values instead of interleaved x/y pairs.",
+  "example": "Mastering display colour volume values are assigned to the wrong channels.",
+  "fix_example": "Read each primary's x/y pair in spec-defined order.",
+  "trap": "Documented box layout matches parsed order.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mozilla/mp4parse-rust",
+    "pr_number": 448,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kinetiknz (MPL-2.0); verbatim comment not stored. Source: https://github.com/mozilla/mp4parse-rust/pull/448#discussion_r3114431287 at mp4parse/src/lib.rs:3735.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

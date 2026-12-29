@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-regex-syntax-passed-to-glob-matcher",
+  "bank": "production",
+  "language": "Go",
+  "class": "regex-syntax-passed-to-glob-matcher",
+  "category": "api-contract",
+  "trigger": "A field named regex is passed verbatim into a matcher that interprets glob syntax.",
+  "guard_missing": "Missing validation or translation from regex syntax to the matcher's glob dialect.",
+  "root_cause": "regex field passed verbatim to glob matcher, so regex metacharacters never match.",
+  "example": "CRD hostRegex value .*\\.team1\\.svc.cluster.local never matches because glob expects different wildcards.",
+  "fix_example": "validate or translate regex syntax to glob dialect, or document and rename field.",
+  "trap": "Matcher actually compiles regex, or field is documented and validated as glob.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rossoctl/operator",
+    "pr_number": 517,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by cwiklik (Apache-2.0); verbatim comment not stored. Source: https://github.com/rossoctl/operator/pull/517#discussion_r3881002334 at operator/internal/webhook/injector/pod_mutator.go:1347.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}
