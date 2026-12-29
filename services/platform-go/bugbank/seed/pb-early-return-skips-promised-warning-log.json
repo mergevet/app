@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-early-return-skips-promised-warning-log",
+  "bank": "production",
+  "language": "Rust",
+  "class": "early-return-skips-promised-warning-log",
+  "category": "error-handling",
+  "trigger": "spawn failure uses ? before warning log while callers discard errors",
+  "guard_missing": "log spawn error before returning or log discarded errors at callers",
+  "root_cause": "Spawn error propagates via ? before the warning log, contradicting documented behavior while callers discard errors",
+  "example": "git checkout helper returns spawn error unlogged and caller checks is_ok",
+  "fix_example": "Match the spawn result, log a warning, then return the error to callers",
+  "trap": "Callers log the returned error themselves at every invocation site",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ApiariTools/swarm",
+    "pr_number": 92,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/ApiariTools/swarm/pull/92#discussion_r2990706210 at src/core/git.rs:358.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

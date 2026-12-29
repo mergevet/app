@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-join-error-aborts-polling-loop",
+  "bank": "production",
+  "language": "Rust",
+  "class": "join-error-aborts-polling-loop",
+  "category": "error-handling",
+  "trigger": "Daemon polling loop propagates spawn_blocking JoinError out of main return type",
+  "guard_missing": "Catch JoinError in loop, log worker panic, continue polling",
+  "root_cause": "JoinError propagation exits main, killing watcher after one worker panic",
+  "example": "One poll worker panic propagates JoinError, terminating entire file watcher daemon",
+  "fix_example": "Match JoinError in loop, log failure, continue next iteration",
+  "trap": "Loop catches and logs worker JoinErrors without exiting process",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "HidekiAI/TokenMin",
+    "pr_number": 3,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/HidekiAI/TokenMin/pull/3#discussion_r2902204563 at src/main.rs:37.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

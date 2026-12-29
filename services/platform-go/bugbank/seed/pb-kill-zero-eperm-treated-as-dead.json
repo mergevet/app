@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-kill-zero-eperm-treated-as-dead",
+  "bank": "production",
+  "language": "Rust",
+  "class": "kill-zero-eperm-treated-as-dead",
+  "category": "error-handling",
+  "trigger": "Liveness check treats kill with signal zero failing on EPERM as process death",
+  "guard_missing": "Return alive on EPERM and dead only on ESRCH from kill signal zero probes",
+  "root_cause": "Treating every nonzero kill(pid,0) result as dead misreads EPERM for an existing process.",
+  "example": "Service removes live daemon PID file owned by another user and spawns a duplicate daemon process",
+  "fix_example": "Return alive on EPERM and dead only when errno equals ESRCH.",
+  "trap": "Probe caller always has signal permission or only same-user child processes are checked",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ApiariTools/swarm",
+    "pr_number": 110,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/ApiariTools/swarm/pull/110#discussion_r3168803356 at src/daemon/mod.rs:50.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

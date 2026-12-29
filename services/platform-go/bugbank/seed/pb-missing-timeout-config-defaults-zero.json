@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-timeout-config-defaults-zero",
+  "bank": "production",
+  "language": "Go",
+  "class": "missing-timeout-config-defaults-zero",
+  "category": "api-contract",
+  "trigger": "New required timeout config field omitted, deserialized to zero duration",
+  "guard_missing": "No default applied when config omits the timeout field",
+  "root_cause": "New DefaultTimeout config field has no default, so omitted configuration yields zero RPC deadline failing immediately.",
+  "example": "Plugin config without defaultTimeout yields zero RPC deadline and every agent call fails immediately",
+  "fix_example": "Apply a safe fallback timeout when config value is missing or zero, or make field required.",
+  "trap": "Not a bug when zero duration is documented as meaning no timeout or rejected upstream.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "flyteorg/flyteplugins",
+    "pr_number": 368,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by honnix (Apache-2.0); verbatim comment not stored. Source: https://github.com/flyteorg/flyteplugins/pull/368#discussion_r1253583417 at go/tasks/plugins/webapi/agent/config.go:88.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

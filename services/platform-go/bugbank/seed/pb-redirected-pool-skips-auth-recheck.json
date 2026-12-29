@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-redirected-pool-skips-auth-recheck",
+  "bank": "production",
+  "language": "Rust",
+  "class": "redirected-pool-skips-auth-recheck",
+  "category": "security",
+  "trigger": "Routing rule reassigns request to stricter keyed pool after initial authentication",
+  "guard_missing": "Revalidate bearer token against final serving pool keys before dispatch",
+  "root_cause": "Routing redirect reassigns serving pool after authentication, allowing unauthenticated requests into keyed pool.",
+  "example": "Open public pool rule forwards anonymous request into private tenant pool without credential check",
+  "fix_example": "Re-validate bearer token against final pool keys before forwarding upstream.",
+  "trap": "Redirects never cross authentication boundaries or target pools share identical credentials",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "doublewordai/onwards",
+    "pr_number": 218,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-29T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/doublewordai/onwards/pull/218#discussion_r3437392237 at src/handlers.rs:533.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}
