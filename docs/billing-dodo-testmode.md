@@ -32,11 +32,17 @@ The Team quota is read as 500 reviews per seat per month pooled across the team 
 
 - Signature: `webhook-id`, `webhook-timestamp` and `webhook-signature` headers; `v1,<base64(HMAC-SHA256(secret, "<id>.<timestamp>.<raw body>"))>`. The secret is `whsec_` plus base64 key material.
 - A missing or malformed header, a timestamp more than 5 minutes from the server clock, or a signature mismatch returns `401` and changes nothing.
-- Idempotency: each processed `webhook-id` is recorded on the user record; a replay returns `200` and is not applied again, even if the replayed body differs.
+- Fail-closed: with no webhook secret configured the route returns `503`; an unsigned, forged, stale or malformed delivery returns `401` and changes nothing.
+- Idempotency: processed business keys are persisted in `<MERGEVET_USERS_DIR>/dodo-processed-billing-events.json` (bounded to the newest 2,000), in addition to per-account `webhook-id` dedupe. Keys are the payment id for payment events, the subscription id plus event type and billing period for `subscription.active`/`subscription.renewed`, and the subscription id plus event type for cancellation/lifecycle events. A replay returns `200` and is not applied again, even with a rotated `webhook-id`.
 - Event handling:
   - `subscription.active`, `subscription.renewed`: plan is resolved from the product id (Pro product to `pro`, Team product to `team`), subscription status becomes `active`, and the next billing date is stored as the current period end.
   - `subscription.on_hold`, `subscription.failed`: subscription status becomes `past_due`; the plan is kept and surfaced explicitly.
-  - `subscription.cancelled`, `subscription.expired`: subscription status is recorded and the plan returns to `free` (50 reviews/month).
+  - `subscription.cancelled`, `subscription.expired`: subscription status is recorded and the plan returns to `free` (50 reviews/month), per existing plan semantics.
+  - `payment.succeeded`: records the paid invoice and activates the product's plan when the account is free (or upgrades Pro to Team); never downgrades a higher paid plan.
+  - `payment.failed`: recorded as ignored; never activates or extends a plan.
+- Unknown account: a verified activation event (`payment.succeeded`, `subscription.active`, `subscription.renewed`) whose customer email or metadata does not match any account is never guessed onto an account. It is persisted in `<MERGEVET_USERS_DIR>/dodo-pending-activations.json` with the customer id/email, subscription/payment id and resolved plan; replays do not duplicate it.
+- Audit: every decision is appended as JSONL to `<MERGEVET_USERS_DIR>/dodo-activation-audit.jsonl` (mode 0600, or `MERGEVET_DODO_ACTIVATION_AUDIT_LOG`) with timestamp, event id/type, payment/subscription id, account id (empty for unknown), plan, previous plan and result (`activated`, `already_active`, `downgraded`, `pending_activation`, `duplicate_ignored`, `payment_failed_ignored`, ...). No secrets or customer emails are written to the audit log.
+- Operator pending resolution (loopback-only, admin token, nginx returns 404 publicly): `GET /v1/internal/admin/dodo-pending` lists pending activations; `POST /v1/internal/admin/dodo-pending/apply` with `{"pending_id","user_id","applied_by"?}` applies one explicitly to an account and audits `pending_activation_applied`.
 - `GET /v1/me/billing` returns the stored state: `plan`, `usage.reviews_used`, `usage.reviews_limit`, `subscription_status`, `checkout_enabled`, `checkout_mode` and provider metadata.
 
 ### Monthly review quota
@@ -61,9 +67,12 @@ Environment variable names only; values live in the deployment's secret store an
 | `MERGEVET_DODO_ENV` | `test` (default when empty) or `live` |
 | `MERGEVET_DODO_API_BASE_URL` | Optional override; defaults to `https://test.dodopayments.com` for test and `https://live.dodopayments.com` for live |
 | `MERGEVET_DODO_API_KEY` | Dodo API key for the selected environment |
+| `MERGEVET_DODO_API_KEY_FILE` | Alternative to the inline key: path to a mode-0600 regular non-symlink file; wins when set; any unsafe file fails closed |
 | `MERGEVET_DODO_PRODUCT_PRO_ID` | Product id for the Pro plan |
 | `MERGEVET_DODO_PRODUCT_TEAM_ID` | Product id for the Team plan |
 | `MERGEVET_DODO_WEBHOOK_SECRET` | Standard Webhooks signing secret (`whsec_...`) |
+| `MERGEVET_DODO_WEBHOOK_SECRET_FILE` | Alternative to the inline webhook secret: path to a mode-0600 regular non-symlink file; wins when set; any unsafe file fails closed |
+| `MERGEVET_DODO_ACTIVATION_AUDIT_LOG` | Optional audit JSONL path override (default `<MERGEVET_USERS_DIR>/dodo-activation-audit.jsonl`) |
 | `MERGEVET_PUBLIC_BASE_URL` | Public platform origin used for checkout return URLs |
 | `MERGEVET_USERS_DIR` | Persisted account state (where plan, subscription status and processed webhook ids are stored) |
 | `MERGEVET_PLATFORM_AUTH_IDENTITIES` | Platform token identities |
