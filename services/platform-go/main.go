@@ -1349,6 +1349,10 @@ func newHandlerWithOrchestratorUsersOutcomesAndRetriever(o *Orchestrator, author
 	// Operator-only key issuance: loopback + admin token, never proxied by
 	// the dashboard nginx (see admin_issue_key.go).
 	mux.HandleFunc("POST /v1/internal/admin/api-keys", newAdminIssueKeyHandler(adminIssueKeyDeps{users: userAccounts}))
+	// Operator-only Dodo pending-activation resolution (loopback + admin token,
+	// never proxied by the dashboard nginx; see dodo_activation.go).
+	mux.HandleFunc("GET /v1/internal/admin/dodo-pending", newAdminDodoPendingHandler(adminDodoPendingDeps{users: userAccounts}, false))
+	mux.HandleFunc("POST /v1/internal/admin/dodo-pending/apply", newAdminDodoPendingHandler(adminDodoPendingDeps{users: userAccounts}, true))
 	mux.HandleFunc("GET /v1/admin/overview", newAdminOverviewHandler(adminOverviewDeps{
 		orchestrator:  o,
 		users:         userAccounts,

@@ -66,6 +66,12 @@ ingress overlay (`docker-compose.public.yml`).
 | `MERGEVET_PLATFORM_RETENTION` | No | `24h` | Retention for terminal records in durable mode, e.g. `24h` or `168h`; cleanup is ON by default and runs on access and mutation, removing only completed, cancelled, and exhausted-failed records past their cutoff (queued/running records are never pruned). Set an explicit `0` to disable age-based cleanup. Without durable state the in-memory 30-minute retention stays in effect |
 | `MERGEVET_AI_ANALYZE_URL` | No | `http://ai:8090/v1/analyze` | AI analyze endpoint used by the worker |
 | `MERGEVET_AI_ANALYZE_TIMEOUT` | No | derived (690s at defaults) | End-to-end analyze deadline, e.g. `90s` |
+| `MERGEVET_DODO_ENV` | No | `test` | Dodo billing environment: `test` or `live` |
+| `MERGEVET_DODO_API_KEY` / `MERGEVET_DODO_API_KEY_FILE` | Checkout only | — | Dodo API key inline or from a mode-0600 regular file (file wins; unsafe files fail closed) |
+| `MERGEVET_DODO_WEBHOOK_SECRET` / `MERGEVET_DODO_WEBHOOK_SECRET_FILE` | Webhook only | — | Dodo Standard Webhooks secret inline or from a mode-0600 regular file; empty disables the webhook route (503) |
+| `MERGEVET_DODO_PRODUCT_PRO_ID` / `MERGEVET_DODO_PRODUCT_TEAM_ID` | Billing only | — | Dodo product ids mapped to `pro` / `team` on verified webhooks |
+| `MERGEVET_PUBLIC_BASE_URL` | Checkout only | `https://veriforge.sieralabs.com` | Public origin used for checkout return URLs |
+| `MERGEVET_DODO_ACTIVATION_AUDIT_LOG` | No | `<MERGEVET_USERS_DIR>/dodo-activation-audit.jsonl` | Audit JSONL path for Dodo activation decisions (mode 0600, no secrets) |
 | `MERGEVET_GITHUB_WEBHOOK_SECRET` | Webhook only | — | HMAC secret for `POST /v1/webhooks/github` |
 | `MERGEVET_GITHUB_ALLOWED_REPOSITORIES` | Webhook only | — | Comma-separated `org/repo` allowlist |
 | `MERGEVET_GITHUB_WEBHOOK_TENANT` | Webhook only | — | Tenant that owns webhook-accepted jobs |
