@@ -1257,17 +1257,1360 @@ def _corroborated(finding: Mapping[str, Any], hints: list[Any]) -> bool:
     return False
 
 
+_REDACTED_MARKER = "[REDACTED]"
+_REDACTED_MARKER_TITLE = re.compile(
+    r"(?:"
+    r"\b(?:literal|hardcoded|hard-coded)\b[^\n]{0,40}\[REDACTED\]"
+    r"|\[REDACTED\][^\n]{0,40}\b(?:literal|hardcoded|hard-coded)\b"
+    r")",
+    re.IGNORECASE,
+)
+_MISSING_REDACTION_CLAIM = re.compile(
+    r"\b(?:missing|absent|without|lacks?|unredacted|not\s+redacted|exposes?)\b",
+    re.IGNORECASE,
+)
+_PORT_TERM = re.compile(r"\bports?\b", re.IGNORECASE)
+_PORT_CHANGE_TERMS = re.compile(
+    r"\b(?:port\s+(?:change|changes|differs|difference|mismatch|number|ignored|"
+    r"not\s+checked)|different\s+ports?|cross[- ]port|non[- ]default\s+port|"
+    r"other\s+port|another\s+port|port\s+is\s+(?:changed|different|ignored))\b",
+    re.IGNORECASE,
+)
+_CREDENTIAL_TERMS = re.compile(
+    r"\b(?:credentials?|authorization|cookies?|auth(?:entication)?\s+header|"
+    r"headers?|tokens?|secrets?|bearer)\b",
+    re.IGNORECASE,
+)
+_PORT_FORWARD_TERMS = re.compile(
+    r"\b(?:forward\w*|leak\w*|sent|send\w*|transmit\w*|attach\w*|strip\w*|"
+    r"remov\w*|redirect\w*|follow\w*|bound|origin)\b",
+    re.IGNORECASE,
+)
+_PORT_AWARE_REF = re.compile(r"\.(?:host|origin|port)\b", re.IGNORECASE)
+_GUARD_COMPARISON = re.compile(
+    r"!==|!=|===|==|<=|>=|<|>|\b(?:if|when|unless|guard|while|switch)\b",
+    re.IGNORECASE,
+)
+_ENDPOINT_MISSING_CLAIM = re.compile(
+    r"\b(?:documented\s+)?(?:endpoint|route|path)\b[^\n]{0,160}"
+    r"\b(?:does\s+not\s+exist|doesn'?t\s+exist|not\s+exist|missing|not\s+found|"
+    r"no\s+handler|undefined)\b"
+    r"|\b(?:does\s+not\s+exist|doesn'?t\s+exist|missing\s+(?:endpoint|route)|"
+    r"no\s+handler)\b[^\n]{0,160}\b(?:endpoint|route)\b",
+    re.IGNORECASE,
+)
+_ROUTE_PATH = re.compile(r"(?<![\w:/.])/(?:[A-Za-z0-9_.~:/{}\-]+)")
+_LOCAL_ROUTE_CLAIM = re.compile(
+    r"\blocal(?:ly)?\s+(?:proxy|route|endpoint|server|api|handler)\b"
+    r"|\b(?:served|proxied|handled|defined)\s+locally\b",
+    re.IGNORECASE,
+)
+_EXTERNAL_ROUTE_CLAIM = re.compile(
+    r"\b(?:is|are)\s+(?:an?\s+)?(?:external|provider|third[- ]party)\s+"
+    r"(?:route|endpoint|api)\b"
+    r"|\bbelongs?\s+to\s+(?:the\s+)?(?:external|provider|third[- ]party)\b",
+    re.IGNORECASE,
+)
+_ABSOLUTE_URL = re.compile(
+    r"https?://(?:\[[^\]\s]+\]|[^\s\"'`<>)\]]+)[^\s\"'`<>)\]]*",
+    re.IGNORECASE,
+)
+_LOOPBACK_HOST = re.compile(
+    r"^(?:localhost|127(?:\.\d{1,3}){3}|0\.0\.0\.0|\[::1\])(?::\d+)?$",
+    re.IGNORECASE,
+)
+_HTTP_CLIENT_CALL = re.compile(
+    r"\b(?:fetch|axios(?:\.\w+)?|got|ky|superagent|http\.(?:Get|Post|Do|NewRequest)|"
+    r"requests\.(?:get|post|request)|urllib\.request|urlopen)\b",
+    re.IGNORECASE,
+)
+
+
+def _contents_map(raw: Any) -> dict[str, str]:
+    contents: dict[str, str] = {}
+    if not isinstance(raw, list):
+        return contents
+    for item in raw:
+        if (
+            isinstance(item, Mapping)
+            and isinstance(item.get("path"), str)
+            and isinstance(item.get("content"), str)
+        ):
+            contents[item["path"]] = item["content"]
+    return contents
+
+
+def _claims_redacted_marker(finding: Mapping[str, Any]) -> bool:
+    title = str(finding.get("title") or "")
+    evidence = str(finding.get("evidence") or "")
+    if _REDACTED_MARKER not in title or _REDACTED_MARKER not in evidence:
+        return False
+    if _MISSING_REDACTION_CLAIM.search(title):
+        return False
+    return bool(_REDACTED_MARKER_TITLE.search(title))
+
+
+def _original_line_has_marker(
+    originals: Mapping[str, str], finding: Mapping[str, Any]
+) -> bool:
+    resolved = _resolve_file(finding, originals)
+    if resolved is None:
+        return False
+    content = originals.get(resolved, "")
+    line = finding.get("line")
+    if isinstance(line, int) and not isinstance(line, bool) and line > 0:
+        lines = content.splitlines()
+        if line > len(lines):
+            return False
+        return _REDACTED_MARKER in lines[line - 1]
+    return _REDACTED_MARKER in content
+
+
+def is_spurious_redacted_marker_finding(
+    finding: Mapping[str, Any], originals: Mapping[str, str]
+) -> bool:
+    if not _claims_redacted_marker(finding):
+        return False
+    return not _original_line_has_marker(originals, finding)
+
+
+def _port_change_claim(finding: Mapping[str, Any]) -> bool:
+    if not _CREDENTIAL_TERMS.search(title := str(finding.get("title") or "")):
+        if not _CREDENTIAL_TERMS.search(str(finding.get("evidence") or "")):
+            return False
+    text = title + " " + str(finding.get("evidence") or "")
+    if not (_PORT_TERM.search(title) or _PORT_CHANGE_TERMS.search(text)):
+        return False
+    return bool(
+        _PORT_CHANGE_TERMS.search(text) or _PORT_FORWARD_TERMS.search(title)
+    )
+
+
+_PROTOCOL_REF = re.compile(r"\.protocol\b", re.IGNORECASE)
+_CONJUNCTIVE_GUARD = re.compile(r"&&|\band\b", re.IGNORECASE)
+_DISJUNCTIVE_GUARD = re.compile(r"\|\||\bor\b", re.IGNORECASE)
+_PORT_MISMATCH = re.compile(
+    r"(?:\.(?:host|origin|port)\b[^\n]{0,40}(?:!==|!=)"
+    r"|(?:!==|!=)[^\n]{0,40}\.(?:host|origin|port)\b)",
+    re.IGNORECASE,
+)
+_PORT_EQUAL = re.compile(
+    r"(?:\.(?:host|origin|port)\b[^\n]{0,40}(?:===|==)"
+    r"|(?:===|==)[^\n]{0,40}\.(?:host|origin|port)\b)",
+    re.IGNORECASE,
+)
+_PORT_SPECIFIC_MISMATCH = re.compile(
+    r"(?:\.port\b[^\n]{0,40}(?:!==|!=)|(?:!==|!=)[^\n]{0,40}\.port\b)",
+    re.IGNORECASE,
+)
+_PORT_SPECIFIC_EQUAL = re.compile(
+    r"(?:\.port\b[^\n]{0,40}(?:===|==)|(?:===|==)[^\n]{0,40}\.port\b)",
+    re.IGNORECASE,
+)
+_CREDENTIAL_FIELD_TOKEN = re.compile(
+    r"(?:authorization|proxy-authorization|cookie|set-cookie|x-api-key|"
+    r"api-?key|access-?token|auth-?token|bearer)",
+    re.IGNORECASE,
+)
+_STRIP_METHOD_CALL = re.compile(
+    r"((?:[A-Za-z_$][\w$]*\s*\.\s*)*[A-Za-z_$][\w$]*)\s*"
+    r"(?:\.delete|\.remove|\.pop)\s*\(\s*['\"]?([A-Za-z0-9_-]+)['\"]?\s*\)",
+    re.IGNORECASE,
+)
+_DELETE_FIELD = re.compile(
+    r"\bdelete\s+([A-Za-z_$][\w$]*(?:\s*(?:\.|\[)\s*['\"]?[A-Za-z0-9_-]+['\"]?\s*\]?)?)",
+    re.IGNORECASE,
+)
+_HEADERS_REASSIGN = re.compile(r"\bheaders?\s*=\s*\{([^{}]*)\}", re.IGNORECASE)
+_CREDENTIAL_HELPER_CALL = re.compile(
+    r"\b((?:strip|remove|delete|drop|clear|scrub|sanitize)[A-Za-z0-9_$]*)\s*\(([^()\n]*)\)",
+    re.IGNORECASE,
+)
+
+_CREDENTIAL_KIND_ALL = frozenset({"authorization", "cookie", "api-key", "token"})
+
+
+def _credential_field_kinds(field: str) -> set[str]:
+    name = field.strip().strip("'\"").strip().lower()
+    kinds: set[str] = set()
+    if "authorization" in name or name == "bearer":
+        kinds.add("authorization")
+    if "cookie" in name:
+        kinds.add("cookie")
+    if re.search(r"api-?key", name):
+        kinds.add("api-key")
+    if "token" in name:
+        kinds.add("token")
+    return kinds
+
+
+def _claimed_credential_kinds(text: str) -> set[str]:
+    kinds: set[str] = set()
+    if re.search(
+        r"\bauthorization\b|\bproxy-authorization\b|\bauthenticat\w*\s+header\b|\bbearer\b",
+        text,
+        re.IGNORECASE,
+    ):
+        kinds.add("authorization")
+    if re.search(r"\bcookies?\b", text, re.IGNORECASE):
+        kinds.add("cookie")
+    if re.search(r"\bapi[-_ ]?key\b|\bx-api-key\b", text, re.IGNORECASE):
+        kinds.add("api-key")
+    if re.search(
+        r"\b(?:access[-_ ]?token|auth[-_ ]?token|refresh[-_ ]?token|tokens?)\b",
+        text,
+        re.IGNORECASE,
+    ):
+        kinds.add("token")
+    return kinds
+
+
+def _executable_matches(pattern: re.Pattern[str], text: str, mask: str):
+    for match in pattern.finditer(text):
+        if match.start() < len(mask) and not mask[match.start()].isspace():
+            yield match
+
+
+def _strip_action_credential_events(
+    text: str,
+) -> list[tuple[int, str, set[str]]]:
+    events: list[tuple[int, str, set[str]]] = []
+    mask = _executable_code_mask(text)
+    removal_assignment = re.compile(
+        r"(?:\bauthorization\b|\bheaders\s*(?:\.|\[)\s*['\"]?authorization['\"]?\s*\]?)\s*=\s*"
+        r"(?:undefined|null|['\"]['\"]|false)(?![A-Za-z0-9_$])",
+        re.IGNORECASE,
+    )
+    for match in _executable_matches(removal_assignment, text, mask):
+        events.append((match.start(), "remove", {"authorization"}))
+    for match in _executable_matches(_STRIP_METHOD_CALL, text, mask):
+        receiver = re.split(r"\s*\.\s*", match.group(1))[-1]
+        if not re.search(r"headers?$", receiver, re.IGNORECASE):
+            continue
+        events.append(
+            (match.start(), "remove", _credential_field_kinds(match.group(2)))
+        )
+    for match in _executable_matches(_DELETE_FIELD, text, mask):
+        field = match.group(1)
+        parts = [
+            part.strip("'\" ")
+            for part in re.split(r"[.\[\]]+", field)
+            if part.strip("'\" ")
+        ]
+        if len(parts) < 2:
+            continue
+        if not re.search(r"headers?$", parts[-2], re.IGNORECASE):
+            continue
+        events.append(
+            (match.start(), "remove", _credential_field_kinds(parts[-1]))
+        )
+    for match in _executable_matches(_HEADERS_REASSIGN, text, mask):
+        inner = match.group(1)
+        if "..." in inner:
+            events.append((match.start(), "restore", set(_CREDENTIAL_KIND_ALL)))
+        elif not _CREDENTIAL_FIELD_TOKEN.search(inner):
+            events.append((match.start(), "remove", set(_CREDENTIAL_KIND_ALL)))
+        else:
+            kinds: set[str] = set()
+            for token in _CREDENTIAL_FIELD_TOKEN.findall(inner):
+                kinds |= _credential_field_kinds(token)
+            if kinds:
+                events.append((match.start(), "restore", kinds))
+    for match in _executable_matches(_CREDENTIAL_HELPER_CALL, text, mask):
+        args = match.group(2)
+        before = text[: match.start()]
+        statement_before = before[before.rfind(";") + 1 :].rstrip()
+        assigned_to_headers = bool(
+            re.search(
+                r"(?:^|[^=!<>])(?:[A-Za-z_$][A-Za-z0-9_$]*\.)*headers?\s*=\s*(?:await\s+)?$",
+                statement_before,
+                re.IGNORECASE,
+            )
+        )
+        method_on_headers = bool(
+            re.search(
+                r"(?:^|[^A-Za-z0-9_$.])(?:[A-Za-z_$][A-Za-z0-9_$]*\.)*headers?\s*\.\s*$",
+                statement_before,
+                re.IGNORECASE,
+            )
+        )
+        if not (assigned_to_headers or method_on_headers):
+            continue
+        kinds = set()
+        for quoted in re.findall(r"['\"]([A-Za-z0-9_-]+)['\"]", args):
+            kinds |= _credential_field_kinds(quoted)
+        if kinds:
+            events.append((match.start(), "remove", kinds))
+    header_field = (
+        r"(?:authorization|cookie|proxy-authorization|x-api-key|api-?key|"
+        r"access-?token|auth-?token|bearer)"
+    )
+    set_call = re.compile(
+        r"((?:[A-Za-z_$][\w$]*\s*\.\s*)*[A-Za-z_$][\w$]*)\s*\.\s*(?:set|append)\s*\(\s*"
+        r"['\"]?([A-Za-z0-9_-]+)['\"]?\s*,\s*([^)\n]*)",
+        re.IGNORECASE,
+    )
+    for match in _executable_matches(set_call, text, mask):
+        receiver = re.split(r"\s*\.\s*", match.group(1))[-1]
+        if not re.search(r"headers?$", receiver, re.IGNORECASE):
+            continue
+        kinds = _credential_field_kinds(match.group(2))
+        if not kinds:
+            continue
+        empty = bool(
+            re.fullmatch(
+                r"(?:undefined|null|false|['\"]['\"])\s*",
+                match.group(3).strip(),
+                re.IGNORECASE,
+            )
+        )
+        events.append(
+            (match.start(), "remove" if empty else "restore", kinds)
+        )
+    header_assignment = re.compile(
+        r"(?:\bheaders?\s*(?:\.\s*([A-Za-z0-9_-]+)|\[\s*['\"]?([A-Za-z0-9_-]+)['\"]?\s*\])"
+        r"|\b(" + header_field + r")\b)\s*=(?!=)\s*([^;\n]*)",
+        re.IGNORECASE,
+    )
+    for match in _executable_matches(header_assignment, text, mask):
+        field = next(
+            (group for group in match.groups()[:3] if group), ""
+        )
+        kinds = _credential_field_kinds(field)
+        if not kinds:
+            continue
+        empty = bool(
+            re.fullmatch(
+                r"(?:undefined|null|false|['\"]['\"])\s*",
+                match.group(4).strip(),
+                re.IGNORECASE,
+            )
+        )
+        events.append(
+            (match.start(), "remove" if empty else "restore", kinds)
+        )
+    events.sort(key=lambda item: item[0])
+    return events
+_EXTERNAL_PROVIDER_DOMAINS = (
+    "github.com", "githubusercontent.com", "gitlab.com", "bitbucket.org",
+    "stripe.com", "openai.com", "anthropic.com", "slack.com", "discord.com",
+    "discord.gg", "telegram.org", "cloudflare.com", "amazonaws.com",
+    "googleapis.com", "microsoftonline.com", "supabase.co", "vercel.com",
+    "netlify.com", "sentry.io", "twilio.com", "sendgrid.com", "sendgrid.net",
+    "mailgun.org", "mailgun.net", "hackerone.com", "bugcrowd.com",
+)
+_EXTERNAL_PROVIDER_HOST = re.compile(
+    r"(?:^|\.)(?:"
+    + "|".join(re.escape(domain) for domain in _EXTERNAL_PROVIDER_DOMAINS)
+    + r")$",
+    re.IGNORECASE,
+)
+_TEMPLATE_VAR_REF = re.compile(
+    r"\$\{([A-Za-z_$][A-Za-z0-9_$.]*)\}|\{([A-Za-z_$][A-Za-z0-9_$.]*)\}"
+)
+
+
+_CONDITIONAL_STATEMENT = re.compile(
+    r"^(?:if|else|for|while|do|switch|try|catch|function|class)\b", re.IGNORECASE
+)
+_CONDITIONAL_EXPRESSION = re.compile(r"(?<!\?)\?(?![.?])|&&|\|\||=>")
+
+
+def _matching_delimiter(text: str, open_idx: int, open_ch: str, close_ch: str) -> int:
+    depth = 0
+    quote = ""
+    i = open_idx
+    while i < len(text):
+        ch = text[i]
+        if quote:
+            if ch == "\\":
+                i += 2
+                continue
+            if ch == quote:
+                quote = ""
+            i += 1
+            continue
+        if ch in "\"'`":
+            quote = ch
+            i += 1
+            continue
+        if ch == open_ch:
+            depth += 1
+        elif ch == close_ch:
+            depth -= 1
+            if depth == 0:
+                return i
+        i += 1
+    return -1
+
+
+def _skip_whitespace_and_comments(text: str, idx: int) -> int:
+    while idx < len(text):
+        if text[idx].isspace():
+            idx += 1
+        elif text.startswith("//", idx):
+            newline = text.find("\n", idx)
+            idx = len(text) if newline < 0 else newline + 1
+        elif text.startswith("/*", idx):
+            end = text.find("*/", idx + 2)
+            idx = len(text) if end < 0 else end + 2
+        else:
+            break
+    return idx
+
+
+def _statement_end(text: str, start: int) -> int:
+    depth = 0
+    quote = ""
+    i = start
+    while i < len(text):
+        ch = text[i]
+        if quote:
+            if ch == "\\":
+                i += 2
+                continue
+            if ch == quote:
+                quote = ""
+            i += 1
+            continue
+        if ch in "\"'`":
+            quote = ch
+            i += 1
+            continue
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            if depth == 0:
+                return i
+            depth -= 1
+        elif ch == ";" and depth == 0:
+            return i + 1
+        elif ch == "\n" and depth == 0:
+            return i
+        i += 1
+    return i
+
+
+def _branch_after(text: str, idx: int) -> tuple[str, int]:
+    idx = _skip_whitespace_and_comments(text, idx)
+    if idx < len(text) and text[idx] == "{":
+        end = _matching_delimiter(text, idx, "{", "}")
+        if end < 0:
+            return "", len(text)
+        return text[idx + 1 : end], end + 1
+    end = _statement_end(text, idx)
+    return text[idx:end], end
+
+
+def _mask_string_contents(text: str) -> str:
+    out = list(text)
+    quote = ""
+    i = 0
+    while i < len(text):
+        ch = text[i]
+        if quote:
+            if ch == "\\":
+                out[i] = " "
+                if i + 1 < len(text):
+                    out[i + 1] = " "
+                i += 2
+                continue
+            if ch == quote:
+                quote = ""
+            else:
+                out[i] = " "
+            i += 1
+            continue
+        if ch in "\"'`":
+            quote = ch
+        i += 1
+    return "".join(out)
+
+
+def _top_level_statements(body: str) -> list[str]:
+    statements: list[str] = []
+    i = 0
+    n = len(body)
+    while i < n:
+        while i < n and (body[i].isspace() or body[i] == ";"):
+            i += 1
+        if i >= n:
+            break
+        if body[i] == "}":
+            i += 1
+            continue
+        if body[i] == "{":
+            end = _matching_delimiter(body, i, "{", "}")
+            if end < 0:
+                break
+            statements.extend(_top_level_statements(body[i + 1 : end]))
+            i = end + 1
+            continue
+        start = i
+        depth = 0
+        quote = ""
+        split_plain_block = False
+        while i < n:
+            ch = body[i]
+            if quote:
+                if ch == "\\":
+                    i += 2
+                    continue
+                if ch == quote:
+                    quote = ""
+                i += 1
+                continue
+            if ch in "\"'`":
+                quote = ch
+                i += 1
+                continue
+            if ch in "([":
+                depth += 1
+                i += 1
+                continue
+            if ch in ")]":
+                depth = max(0, depth - 1)
+                i += 1
+                continue
+            if depth == 0 and ch == "{":
+                close = _matching_delimiter(body, i, "{", "}")
+                if close < 0:
+                    i = n
+                    break
+                prefix = body[start:i].strip()
+                if not prefix:
+                    statements.extend(_top_level_statements(body[i + 1 : close]))
+                    i = close + 1
+                    split_plain_block = True
+                    break
+                i = close + 1
+                continue
+            if depth == 0 and ch == ";":
+                i += 1
+                break
+            if depth == 0 and ch == "\n":
+                prefix = body[start:i].strip()
+                if prefix and prefix[-1] not in ",.;{(=+-*/&|?:[":
+                    i += 1
+                    break
+            i += 1
+        if not split_plain_block:
+            statement = body[start:i].strip().rstrip(";").strip()
+            if statement:
+                statements.append(statement)
+    return statements
+
+
+def _unconditional_removed_credentials(body: str) -> set[str]:
+    removed: set[str] = set()
+    for statement in _top_level_statements(body):
+        conditional = bool(
+            _CONDITIONAL_STATEMENT.match(statement)
+            or _CONDITIONAL_EXPRESSION.search(_mask_string_contents(statement))
+        )
+        events = _strip_action_credential_events(statement)
+        if conditional:
+            for _, action, kinds in events:
+                if action != "remove":
+                    removed -= kinds
+            continue
+        for _, action, kinds in events:
+            if action == "remove":
+                removed |= kinds
+            else:
+                removed -= kinds
+    return removed
+
+
+def _credential_removal_satisfies(removed: set[str], claimed: set[str]) -> bool:
+    if not removed:
+        return False
+    if not claimed:
+        return _CREDENTIAL_KIND_ALL <= removed
+    return claimed <= removed
+
+
+def _split_top_level_boolean(condition: str, operator: str) -> list[str]:
+    parts: list[str] = []
+    depth = 0
+    quote = ""
+    start = 0
+    i = 0
+    while i < len(condition):
+        ch = condition[i]
+        if quote:
+            if ch == "\\":
+                i += 2
+                continue
+            if ch == quote:
+                quote = ""
+            i += 1
+            continue
+        if ch in "\"'`":
+            quote = ch
+        elif ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth -= 1
+        elif depth == 0 and condition.startswith(operator, i):
+            parts.append(condition[start:i])
+            i += len(operator)
+            start = i
+            continue
+        i += 1
+    parts.append(condition[start:])
+    return parts
+
+
+def _strip_outer_parens(expr: str) -> str:
+    expr = expr.strip()
+    while expr.startswith("("):
+        close = _matching_delimiter(expr, 0, "(", ")")
+        if close != len(expr) - 1:
+            break
+        expr = expr[1:close].strip()
+    return expr
+
+
+def _split_negation(expr: str) -> tuple[str, bool]:
+    expr = _strip_outer_parens(expr)
+    negated = False
+    while expr.startswith("!") and not expr.startswith("!="):
+        negated = not negated
+        expr = _strip_outer_parens(expr[1:])
+    return expr, negated
+
+
+def _port_condition_truth(condition: str) -> bool | None:
+    inner, negated = _split_negation(condition)
+    truth = _port_condition_truth_positive(inner)
+    if truth is None:
+        return None
+    return not truth if negated else truth
+
+
+def _port_condition_truth_positive(condition: str) -> bool | None:
+    disjuncts = _split_top_level_boolean(condition, "||")
+    if len(disjuncts) > 1:
+        values = [_port_condition_truth(part) for part in disjuncts]
+        if any(value is True for value in values):
+            return True
+        if all(value is False for value in values):
+            return False
+        return None
+    conjuncts = _split_top_level_boolean(condition, "&&")
+    if len(conjuncts) > 1:
+        values = [_port_condition_truth(part) for part in conjuncts]
+        if any(value is False for value in values):
+            return False
+        if all(value is True for value in values):
+            return True
+        return None
+    for operator in ("!==", "!=", "===", "=="):
+        sides = _split_top_level_boolean(condition, operator)
+        if len(sides) != 2:
+            continue
+        left, right = sides[0].strip(), sides[1].strip()
+        if _PORT_AWARE_REF.search(left) and _PORT_AWARE_REF.search(right):
+            return operator in ("!==", "!=")
+        return None
+    return None
+
+
+def _condition_forces_removal_on_port_change(condition: str) -> bool:
+    return _port_condition_truth(condition) is True
+
+
+def _condition_clears_on_port_change(condition: str) -> bool:
+    return _port_condition_truth(condition) is False
+
+
+def _if_branch_spans(
+    evidence: str, close_paren: int
+) -> tuple[tuple[int, int], tuple[int, int] | None]:
+    _, after = _branch_after(evidence, close_paren + 1)
+    consequent = (close_paren + 1, after)
+    alternate = None
+    cursor = _skip_whitespace_and_comments(evidence, after)
+    else_match = re.match(r"else\b", evidence[cursor:])
+    if else_match:
+        alt_start = cursor + else_match.end()
+        _, alt_end = _branch_after(evidence, alt_start)
+        alternate = (alt_start, alt_end)
+    return consequent, alternate
+
+
+def _enclosing_conditions_satisfied(
+    evidence: str, mask: str, pos: int
+) -> bool:
+    for other in re.finditer(r"\bif\b", evidence):
+        if other.start() >= pos:
+            break
+        if other.start() >= len(mask) or mask[other.start()].isspace():
+            continue
+        open_paren = evidence.find("(", other.end())
+        if open_paren < 0 or evidence[other.end() : open_paren].strip():
+            continue
+        close_paren = _matching_delimiter(evidence, open_paren, "(", ")")
+        if close_paren < 0:
+            continue
+        condition = re.sub(r"\s+", " ", evidence[open_paren + 1 : close_paren])
+        consequent, alternate = _if_branch_spans(evidence, close_paren)
+        if consequent[0] <= pos < consequent[1]:
+            if not _condition_forces_removal_on_port_change(condition):
+                return False
+        elif alternate is not None and alternate[0] <= pos < alternate[1]:
+            if not _condition_clears_on_port_change(condition):
+                return False
+    return True
+
+
+def _enclosing_block_end(evidence: str, mask: str, pos: int) -> int:
+    stack: list[int] = []
+    for idx in range(min(pos, len(mask))):
+        if mask[idx].isspace():
+            continue
+        if evidence[idx] == "{":
+            stack.append(idx)
+        elif evidence[idx] == "}" and stack:
+            stack.pop()
+    if not stack:
+        return len(evidence)
+    depth = 0
+    for idx in range(stack[-1], len(evidence)):
+        if mask[idx].isspace():
+            continue
+        if evidence[idx] == "{":
+            depth += 1
+        elif evidence[idx] == "}":
+            depth -= 1
+            if depth == 0:
+                return idx
+    return len(evidence)
+
+
+def _credential_state_after_guard(
+    evidence: str,
+    mask: str,
+    start: int,
+    guard_pos: int,
+    removed: set[str],
+    claimed: set[str],
+) -> bool:
+    end = _enclosing_block_end(evidence, mask, guard_pos)
+    state = set(removed)
+    for statement in _top_level_statements(evidence[start:end]):
+        conditional = bool(
+            _CONDITIONAL_STATEMENT.match(statement)
+            or _CONDITIONAL_EXPRESSION.search(_mask_string_contents(statement))
+        )
+        for _, action, kinds in _strip_action_credential_events(statement):
+            if action == "remove":
+                if not conditional:
+                    state |= kinds
+            else:
+                state -= kinds
+    return _credential_removal_satisfies(state, claimed)
+
+
+def _port_aware_guard_evidence(evidence: str, claimed: set[str] | None = None) -> bool:
+    claimed = claimed or set()
+    mask = _executable_code_mask(evidence)
+    for match in re.finditer(r"\bif\b", evidence):
+        if match.start() >= len(mask) or mask[match.start()].isspace():
+            continue
+        open_paren = evidence.find("(", match.end())
+        if open_paren < 0 or evidence[match.end() : open_paren].strip():
+            continue
+        close_paren = _matching_delimiter(evidence, open_paren, "(", ")")
+        if close_paren < 0:
+            continue
+        condition = re.sub(r"\s+", " ", evidence[open_paren + 1 : close_paren])
+        if not (_PORT_AWARE_REF.search(condition) and _GUARD_COMPARISON.search(condition)):
+            continue
+        if not _enclosing_conditions_satisfied(evidence, mask, match.start()):
+            continue
+        consequent, after = _branch_after(evidence, close_paren + 1)
+        if _PORT_MISMATCH.search(condition):
+            if not _condition_forces_removal_on_port_change(condition):
+                continue
+            removed = _unconditional_removed_credentials(consequent)
+            if not _credential_removal_satisfies(removed, claimed):
+                continue
+            cursor = _skip_whitespace_and_comments(evidence, after)
+            else_match = re.match(r"else\b", evidence[cursor:])
+            if else_match:
+                _, after = _branch_after(evidence, cursor + else_match.end())
+            if _credential_state_after_guard(
+                evidence, mask, after, match.start(), removed, claimed
+            ):
+                return True
+            continue
+        if _PORT_EQUAL.search(condition):
+            if not _condition_clears_on_port_change(condition):
+                continue
+            after = _skip_whitespace_and_comments(evidence, after)
+            else_match = re.match(r"else\b", evidence[after:])
+            if not else_match:
+                continue
+            alternate, alt_end = _branch_after(evidence, after + else_match.end())
+            removed = _unconditional_removed_credentials(alternate)
+            if not _credential_removal_satisfies(removed, claimed):
+                continue
+            if _credential_state_after_guard(
+                evidence, mask, alt_end, match.start(), removed, claimed
+            ):
+                return True
+    return False
+
+
+def is_port_change_credential_fp(finding: Mapping[str, Any]) -> bool:
+    if not _port_change_claim(finding):
+        return False
+    title = str(finding.get("title") or "")
+    evidence = str(finding.get("evidence") or "")
+    claimed = _claimed_credential_kinds(title) or _claimed_credential_kinds(evidence)
+    return _port_aware_guard_evidence(evidence, claimed)
+
+
+def _absolute_url_host(url: str) -> str:
+    match = re.match(r"https?://([^/]+)", url, re.IGNORECASE)
+    return match.group(1) if match else ""
+
+
+def _url_path(url: str) -> str:
+    match = re.match(r"https?://[^/?#]+(/[^?#]*)?", url, re.IGNORECASE)
+    if not match:
+        return "/"
+    path = match.group(1) or "/"
+    return path or "/"
+
+
+def _path_matches(url_path: str, claim: str) -> bool:
+    rule = claim.rstrip("/") or "/"
+    candidate = url_path.rstrip("/") or "/"
+    if rule.endswith("/**"):
+        base = rule[:-3].rstrip("/") or "/"
+        return base == "/" or candidate == base or candidate.startswith(base + "/")
+    if rule.endswith("/*"):
+        base = rule[:-2].rstrip("/") or "/"
+        if base == "/":
+            return candidate != "/"
+        return candidate.startswith(base + "/")
+    return candidate == rule
+
+
+def _external_service_host(host: str) -> bool:
+    host = host.strip().lower()
+    if "@" in host:
+        host = host.rsplit("@", 1)[1]
+    if not host or host.startswith("["):
+        return False
+    host = re.sub(r":\d+$", "", host).rstrip(".")
+    if not host or "." not in host or _LOOPBACK_HOST.match(host):
+        return False
+    if any(
+        host == domain or host.endswith("." + domain)
+        for domain in ("vercel.app", "netlify.app")
+    ):
+        return False
+    if any(
+        host == domain or host.endswith("." + domain)
+        for domain in ("amazonaws.com", "amazonaws.com.cn")
+    ) and "execute-api" in host.split("."):
+        return False
+    return bool(_EXTERNAL_PROVIDER_HOST.search(host))
+
+
+def _lexical_scope_frames(scan: str, pos: int) -> tuple[int, ...]:
+    limit = min(pos, len(scan))
+    frames: list[int] = []
+    braces: list[int] = []
+    for idx in range(limit):
+        if scan[idx] == "{":
+            braces.append(idx)
+        elif scan[idx] == "}" and braces:
+            braces.pop()
+    frames.extend(braces)
+    offset = 0
+    lines = scan.split("\n")
+    for index, line in enumerate(lines):
+        if offset > limit:
+            break
+        stripped = line.lstrip()
+        if re.match(
+            r"(?:async\s+)?def\s+[A-Za-z_]\w*\s*\(|class\s+[A-Za-z_]\w*[^:]*:\s*$",
+            stripped,
+        ):
+            indent = len(line) - len(stripped)
+            end = len(scan)
+            cursor = offset + len(line) + 1
+            for next_line in lines[index + 1 :]:
+                if next_line.strip():
+                    next_indent = len(next_line) - len(next_line.lstrip())
+                    if next_indent <= indent:
+                        end = cursor
+                        break
+                cursor += len(next_line) + 1
+            if offset <= limit < end:
+                frames.append(offset)
+        offset += len(line) + 1
+    return tuple(frames)
+
+
+def _scope_visible(
+    frames: tuple[int, ...], call_frames: tuple[int, ...]
+) -> bool:
+    return len(frames) <= len(call_frames) and call_frames[: len(frames)] == frames
+
+
+def _brace_close(scan: str, open_brace: int) -> int:
+    depth = 0
+    for idx in range(open_brace, len(scan)):
+        if scan[idx] == "{":
+            depth += 1
+        elif scan[idx] == "}":
+            depth -= 1
+            if depth == 0:
+                return idx
+    return len(scan)
+
+
+def _split_params(params: str) -> list[str]:
+    parts: list[str] = []
+    depth = 0
+    quote = ""
+    start = 0
+    i = 0
+    while i < len(params):
+        ch = params[i]
+        if quote:
+            if ch == "\\":
+                i += 2
+                continue
+            if ch == quote:
+                quote = ""
+        elif ch in "\"'`":
+            quote = ch
+        elif ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth -= 1
+        elif ch == "," and depth == 0:
+            parts.append(params[start:i])
+            start = i + 1
+        i += 1
+    parts.append(params[start:])
+    return parts
+
+
+def _params_include(params: str, name: str) -> bool:
+    for part in _split_params(params):
+        part = part.strip()
+        if not part:
+            continue
+        match = re.match(r"(?:\.\.\.)?([A-Za-z_$][A-Za-z0-9_$]*)", part)
+        if match and match.group(1) == name:
+            return True
+    return False
+
+
+def _enclosing_param_scope(scan: str, pos: int, name: str) -> int | None:
+    best: tuple[int, int, int] | None = None
+
+    def consider(marker: int, start: int, end: int, params: str) -> None:
+        nonlocal best
+        if start < pos < end and _params_include(params, name):
+            if best is None or start >= best[1]:
+                best = (marker, start, end)
+
+    for pattern in (
+        re.compile(r"\bfunction\b[^(]*\(([^)]*)\)\s*\{"),
+        re.compile(r"\(([^()]*)\)\s*=>\s*\{"),
+    ):
+        for match in pattern.finditer(scan):
+            open_brace = match.end() - 1
+            close = _brace_close(scan, open_brace)
+            consider(open_brace, open_brace, close, match.group(1))
+    for match in re.finditer(r"\b([A-Za-z_$][A-Za-z0-9_$]*)\s*=>\s*\{", scan):
+        open_brace = match.end() - 1
+        close = _brace_close(scan, open_brace)
+        consider(open_brace, open_brace, close, match.group(1))
+    for match in re.finditer(
+        r"\(([^()]*)\)\s*=>|([A-Za-z_$][A-Za-z0-9_$]*)\s*=>", scan
+    ):
+        cursor = match.end()
+        while cursor < len(scan) and scan[cursor].isspace():
+            cursor += 1
+        if cursor >= len(scan) or scan[cursor] == "{":
+            continue
+        params = match.group(1) if match.group(1) is not None else match.group(2)
+        depth = 0
+        quote = ""
+        i = cursor
+        while i < len(scan):
+            ch = scan[i]
+            if quote:
+                if ch == "\\":
+                    i += 2
+                    continue
+                if ch == quote:
+                    quote = ""
+            elif ch in "\"'`":
+                quote = ch
+            elif ch in "([{":
+                depth += 1
+            elif ch in ")]}":
+                if depth == 0:
+                    break
+                depth -= 1
+            elif depth == 0 and ch in ";\n":
+                break
+            i += 1
+        consider(-1, cursor, i, params)
+    lines = scan.split("\n")
+    offset = 0
+    for index, line in enumerate(lines):
+        stripped = line.lstrip()
+        match = re.match(
+            r"(?:async\s+)?def\s+[A-Za-z_]\w*\s*\(([^)]*)\)", stripped
+        )
+        if match:
+            indent = len(line) - len(stripped)
+            end = len(scan)
+            cursor = offset + len(line) + 1
+            for next_line in lines[index + 1 :]:
+                if next_line.strip():
+                    next_indent = len(next_line) - len(next_line.lstrip())
+                    if next_indent <= indent:
+                        end = cursor
+                        break
+                cursor += len(next_line) + 1
+            consider(offset, offset, end, match.group(1))
+        offset += len(line) + 1
+    return best[0] if best else None
+
+
+def _find_url_assignment(
+    name: str, content: str, before: int | None = None
+) -> str:
+    limit = len(content) if before is None else min(before, len(content))
+    scope = content[:limit]
+    full_scan = _executable_code_mask(content)
+    scan = full_scan[:limit]
+    call_frames = _lexical_scope_frames(full_scan, limit)
+    ident = r"(?<![.\w$])" + re.escape(name) + r"\b"
+    write_pattern = re.compile(
+        ident + r"\s*(?::=|\+=|-=|\*=|/=|\|=|&&=|\|\|=|\?\?=|=)"
+    )
+    param_scope = _enclosing_param_scope(full_scan, limit, name)
+    writes: list[re.Match[str]] = []
+    for match in write_pattern.finditer(scan):
+        frames = _lexical_scope_frames(full_scan, match.start())
+        if not _scope_visible(frames, call_frames):
+            continue
+        if param_scope is not None and param_scope not in frames:
+            continue
+        writes.append(match)
+    if param_scope is not None and not writes:
+        return ""
+    if param_scope is None and call_frames:
+        for match in write_pattern.finditer(full_scan):
+            if match.start() <= limit:
+                continue
+            frames = _lexical_scope_frames(full_scan, match.start())
+            if len(frames) < len(call_frames) and call_frames[: len(frames)] == frames:
+                return ""
+    if not writes:
+        prop = next(
+            (
+                match
+                for match in re.finditer(ident + r"\s*:", scan, re.IGNORECASE)
+                if _scope_visible(
+                    _lexical_scope_frames(full_scan, match.start()), call_frames
+                )
+            ),
+            None,
+        )
+        if not prop:
+            return ""
+        value_start = prop.end()
+        while value_start < limit and scope[value_start].isspace():
+            value_start += 1
+        line_end = scope.find("\n", value_start)
+        rhs = scope[value_start : len(scope) if line_end < 0 else line_end].strip()
+        literal = re.match(r"['\"`](https?://[^'\"`\s]+)['\"`]", rhs, re.IGNORECASE)
+        return literal.group(1) if literal else ""
+    last = writes[-1]
+    value_start = last.end()
+    while value_start < limit and scope[value_start].isspace():
+        value_start += 1
+    line_end = scope.find("\n", value_start)
+    rhs = scope[value_start : len(scope) if line_end < 0 else line_end].strip()
+    literal = re.match(r"['\"`](https?://[^'\"`\s]+)['\"`]", rhs, re.IGNORECASE)
+    if not literal:
+        return ""
+    remainder = rhs[literal.end() :].strip()
+    if remainder and not re.match(r"(?:[;,)}]|//|/\*)", remainder):
+        return ""
+    return literal.group(1)
+
+
+def _call_arguments(text: str, open_paren: int, limit: int = 400) -> str:
+    depth = 0
+    end = min(len(text), open_paren + limit)
+    start = open_paren + 1
+    for idx in range(open_paren, end):
+        ch = text[idx]
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+            if depth == 0:
+                return text[start:idx]
+    return text[start:end]
+
+
+def _first_argument(args: str) -> str:
+    depth = 0
+    quote = ""
+    for idx, ch in enumerate(args):
+        if quote:
+            if ch == quote:
+                quote = ""
+            continue
+        if ch in "\"'`":
+            quote = ch
+        elif ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth -= 1
+        elif ch == "," and depth == 0:
+            return args[:idx]
+    return args
+
+
+def _complete_string_literal(arg: str) -> tuple[str, str] | None:
+    stripped = arg.strip()
+    if len(stripped) < 2 or stripped[0] not in "\"'`":
+        return None
+    quote = stripped[0]
+    i = 1
+    while i < len(stripped):
+        ch = stripped[i]
+        if ch == "\\":
+            i += 2
+            continue
+        if (
+            quote == "`"
+            and ch == "$"
+            and i + 1 < len(stripped)
+            and stripped[i + 1] == "{"
+        ):
+            end = _matching_delimiter(stripped, i + 1, "{", "}")
+            if end < 0:
+                return None
+            i = end + 1
+            continue
+        if ch == quote:
+            if i != len(stripped) - 1:
+                return None
+            return quote, stripped[1:i]
+        i += 1
+    return None
+
+
+def _resolve_http_target(
+    arg: str, content: str, call_pos: int | None = None
+) -> tuple[str, bool]:
+    literal = _complete_string_literal(arg)
+    if literal is None:
+        return "", False
+    _, body = literal
+    if re.match(r"https?://", body, re.IGNORECASE):
+        return body, True
+    if body.startswith("/"):
+        return "http://local" + body, True
+    ref = re.match(r"\$\{\s*([A-Za-z_$][A-Za-z0-9_$.]*)\s*\}", body)
+    if ref:
+        name = ref.group(1)
+        base = _find_url_assignment(name, content, call_pos)
+        if base:
+            tail = body[ref.end() :]
+            return base + tail, True
+    return "", False
+
+
+def _executable_code_mask(text: str) -> str:
+    masked = _mask_string_contents(text)
+    out = list(masked)
+    i = 0
+    while i < len(masked):
+        if masked.startswith("//", i) or masked[i] == "#":
+            newline = masked.find("\n", i)
+            end = len(masked) if newline < 0 else newline
+        elif masked.startswith("/*", i):
+            close = masked.find("*/", i + 2)
+            end = len(masked) if close < 0 else close + 2
+        else:
+            i += 1
+            continue
+        for j in range(i, end):
+            if out[j] != "\n":
+                out[j] = " "
+        i = end
+    return "".join(out)
+
+
+def _target_argument(call_text: str, args: str) -> str:
+    if call_text.lower() in {"requests.request", "http.newrequest"}:
+        depth = 0
+        quote = ""
+        escaped = False
+        for idx, ch in enumerate(args):
+            if quote:
+                if escaped:
+                    escaped = False
+                elif ch == "\\":
+                    escaped = True
+                elif ch == quote:
+                    quote = ""
+                continue
+            if ch in "\"'`":
+                quote = ch
+            elif ch in "([{":
+                depth += 1
+            elif ch in ")]}":
+                depth -= 1
+            elif ch == "," and depth == 0:
+                return _first_argument(args[idx + 1 :])
+        return ""
+    return _first_argument(args)
+
+
+def _path_called_via_http_client(needle: str, contents: Mapping[str, str]) -> bool:
+    claim = needle.rstrip("/") or "/"
+    external_match = False
+    for content in contents.values():
+        masked = _executable_code_mask(content)
+        for match in _HTTP_CLIENT_CALL.finditer(masked):
+            paren = masked.find("(", match.end())
+            if paren < 0 or masked[match.end() : paren].strip():
+                continue
+            arg = _target_argument(match.group(0), _call_arguments(content, paren))
+            url, resolved = _resolve_http_target(arg, content, match.start())
+            if not resolved:
+                continue
+            if not _path_matches(_url_path(url), claim):
+                continue
+            if _external_service_host(_absolute_url_host(url)):
+                external_match = True
+            else:
+                return False
+    return external_match
+
+
+def _text_has_local_target(needle: str, text: str) -> bool:
+    claim = needle.rstrip("/") or "/"
+    for url in _ABSOLUTE_URL.findall(text):
+        host = _absolute_url_host(url)
+        if host and _LOOPBACK_HOST.match(host) and _path_matches(
+            _url_path(url), claim
+        ):
+            return True
+    masked = _executable_code_mask(text)
+    for match in _HTTP_CLIENT_CALL.finditer(masked):
+        paren = masked.find("(", match.end())
+        if paren < 0 or masked[match.end() : paren].strip():
+            continue
+        arg = _target_argument(match.group(0), _call_arguments(text, paren))
+        url, resolved = _resolve_http_target(arg, text, match.start())
+        if resolved and _path_matches(
+            _url_path(url), claim
+        ) and not _external_service_host(_absolute_url_host(url)):
+            return True
+    return False
+
+
+def _local_target_evidence(
+    needle: str, finding_text: str, contents: Mapping[str, str]
+) -> bool:
+    if _text_has_local_target(needle, finding_text):
+        return True
+    return any(
+        _text_has_local_target(needle, content) for content in contents.values()
+    )
+
+
+def is_missing_external_route_fp(
+    finding: Mapping[str, Any], contents: Mapping[str, str]
+) -> bool:
+    text = str(finding.get("title") or "") + "\n" + str(finding.get("evidence") or "")
+    if not _ENDPOINT_MISSING_CLAIM.search(text):
+        return False
+    paths = {
+        match.group(0).rstrip(".,;:)")
+        for match in _ROUTE_PATH.finditer(text)
+        if match.group(0).rstrip(".,;:)") not in {"/", "//"}
+    }
+    if not paths:
+        return False
+    if any(_local_target_evidence(path, text, contents) for path in paths):
+        return False
+    explicit_local = bool(_LOCAL_ROUTE_CLAIM.search(text)) and not bool(
+        _EXTERNAL_ROUTE_CLAIM.search(text)
+    )
+    if explicit_local:
+        return False
+    uncommented = re.sub(r"/\*.*?\*/", "", text, flags=re.DOTALL)
+    uncommented = re.sub(r"(?<!:)//[^\n]*", "", uncommented)
+    for line in uncommented.splitlines():
+        for url in _ABSOLUTE_URL.findall(line):
+            if not _external_service_host(_absolute_url_host(url)):
+                continue
+            url_path = _url_path(url)
+            if any(_path_matches(url_path, path) for path in paths):
+                return True
+    anchored = _resolve_file(finding, contents)
+    if anchored is None or re.search(
+        r"\.(?:md|mdx|rst|txt|adoc)$", anchored, re.IGNORECASE
+    ):
+        return False
+    return any(
+        _path_called_via_http_client(path, {anchored: contents[anchored]})
+        for path in paths
+    )
+
+
+def filter_artifact_false_positives(
+    job: Mapping[str, Any], findings: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    originals = _contents_map(job.get("original_contents"))
+    if not originals:
+        originals = _contents_map(job.get("contents"))
+    kept: list[dict[str, Any]] = []
+    for raw in findings:
+        if not isinstance(raw, dict):
+            continue
+        if is_spurious_redacted_marker_finding(raw, originals):
+            continue
+        if is_port_change_credential_fp(raw):
+            continue
+        if is_missing_external_route_fp(raw, originals):
+            continue
+        kept.append(raw)
+    return kept
+
+
 def apply_bank_gate(
     job: Mapping[str, Any], findings: list[dict[str, Any]]
 ) -> list[dict[str, Any]]:
+    findings = filter_artifact_false_positives(job, findings)
     hints = job.get("bug_bank_hints")
     if not isinstance(hints, list) or not hints:
         return findings
     raw_contents = job.get("contents") or []
-    contents: dict[str, str] = {}
-    for item in raw_contents:
-        if isinstance(item, Mapping) and isinstance(item.get("path"), str) and isinstance(item.get("content"), str):
-            contents[item["path"]] = item["content"]
+    contents = _contents_map(raw_contents)
     kept: list[dict[str, Any]] = []
     seen: set[tuple[str, int, str]] = set()
     for raw in findings:

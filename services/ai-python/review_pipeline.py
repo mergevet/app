@@ -14,12 +14,21 @@ from auth_postfinder import merge_auth_findings
 from bank_gate import apply_bank_gate
 from caller_context import attach_caller_context
 from csv_postfinder import merge_csv_findings
+from extractor_postfinder import merge_extractor_findings
 from guard_postfinder import merge_guard_findings
 from markdown_postfinder import merge_markdown_findings
 from normalize_postfinder import merge_normalize_findings
 from path_postfinder import merge_path_findings
+from redirect_postfinder import merge_redirect_findings
 from secret_postfinder import merge_secret_findings
-from secret_redaction import env_reference_span, is_safe_assignment_value, redact_comprehensive
+from secret_redaction import (
+    env_reference_span,
+    is_placeholder_value,
+    is_safe_assignment_value,
+    is_safe_template_reference,
+    is_scheme_only_value,
+    redact_comprehensive,
+)
 
 # The review wait derived from the provider timeout is capped so a
 # misconfigured provider budget cannot hold a worker slot for an unbounded
@@ -97,11 +106,13 @@ _DIGEST_AUTHORIZATION = re.compile(
     r'''(Digest\b(?:\s+[A-Za-z][A-Za-z0-9_-]*\s*=\s*(?:"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|[^,\s;}]+)'''
     r'''(?:\s*,\s*[A-Za-z][A-Za-z0-9_-]*\s*=\s*(?:"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|[^,\s;}]+))*)?)'''
 )
-_AUTHORIZATION = re.compile('(?i)(["\\\']?\\bauthorization["\\\']?\\s*[:=]\\s*)("""(?:\\\\[\\s\\S]|(?!""")[^\\\\])*?"""|\'\'\'(?:\\\\[\\s\\S]|(?!\'\'\')[^\\\\])*?\'\'\'|"""[\\s\\S]*\\Z|\'\'\'[\\s\\S]*\\Z|"(?:\\\\[\\s\\S]|[^"\\\\])*"|\'(?:\\\\[\\s\\S]|[^\'\\\\])*\'|(?:(?:bearer|basic|token|negotiate|oauth)\\s+)?[^\\s,;}]+)')
+_AUTHORIZATION = re.compile('(?i)(["\\\']?\\bauthorization["\\\']?\\s*[:=]\\s*)("""(?:\\\\[\\s\\S]|(?!""")[^\\\\])*?"""|\'\'\'(?:\\\\[\\s\\S]|(?!\'\'\')[^\\\\])*?\'\'\'|"""[\\s\\S]*\\Z|\'\'\'[\\s\\S]*\\Z|"(?:\\\\[\\s\\S]|[^"\\\\])*"|\'(?:\\\\[\\s\\S]|[^\'\\\\])*\'|`(?:\\\\[\\s\\S]|[^`\\\\])*`|(?:(?:bearer|basic|token|negotiate|oauth)\\s+)?\\$\\{[^{}\\s]{1,128}\\}|(?:(?:bearer|basic|token|negotiate|oauth)\\s+)?[^\\s,;}]+)')
 # A bearer-like credential is one contiguous non-whitespace value. It may be
 # embedded in a diagnostic label (for example, ``api_bearer``), so no leading
 # word boundary is required; punctuation remains part of the opaque value.
-_BEARER = re.compile(r'''(?i)(bearer\s+)\S+''')
+# A template interpolation such as ``${token}`` is a code reference, not a
+# literal credential, and stays visible so the reviewer sees ordinary source.
+_BEARER = re.compile(r'''(?i)(bearer\s+)(\$\{[^{}\s]{1,128}\}(?=$|[\s"'`,;)\]}])|[^\s]+)''')
 
 _LINE_BREAK = re.compile(r"\r\n|[\n\r\v\f\x1c\x1d\x1e\x85\u2028\u2029]")
 
@@ -139,8 +150,27 @@ def redact_sensitive(value: Any) -> Any:
                 preserved = _preserved_breaks(inner)
                 tail = closing if closing else ("x" if preserved and not credential.endswith(tuple(_LINE_BREAK.findall(credential)[-1:]) or ("\n",)) else "")
                 return prefix + credential[:3] + "[REDACTED]" + preserved + tail
+            template = re.fullmatch(
+                r"(?i)(?:(?:bearer|basic|token|negotiate|oauth)\s+)?(\$\{[^{}\s]{1,128}\})",
+                credential,
+            )
+            if template:
+                if is_safe_template_reference(template.group(1)[2:-1]):
+                    return match.group(0)
+                return prefix + "[REDACTED]"
             preserved = _preserved_breaks(credential)
-            if credential[:1] in {chr(34), chr(39)} and credential[-1:] == credential[:1]:
+            if credential[:1] in {chr(34), chr(39), "`"} and credential[-1:] == credential[:1]:
+                if credential[:1] == "`":
+                    if is_safe_assignment_value(credential, allow_scheme=True):
+                        return match.group(0)
+                else:
+                    inner = credential[1:-1]
+                    if is_scheme_only_value(inner) or (
+                        is_placeholder_value(inner)
+                        and "${" not in inner
+                        and "{{" not in inner
+                    ):
+                        return match.group(0)
                 return prefix + credential[:1] + "[REDACTED]" + preserved + credential[:1]
             return prefix + "[REDACTED]" + preserved
 
@@ -149,7 +179,7 @@ def redact_sensitive(value: Any) -> Any:
             j = start
             while j < n:
                 ch = text[j]
-                if ch in ('"', "'"):
+                if ch in ('"', "'", "`"):
                     if j + 2 < n and text[j : j + 3] == ch * 3:
                         quote3 = ch * 3
                         j += 3
@@ -175,7 +205,7 @@ def redact_sensitive(value: Any) -> Any:
                     continue
                 if ch.isspace() or ch == ";":
                     break
-                if j > start and text[j - 1] in ('"', "'") and ch in ",)}]":
+                if j > start and text[j - 1] in ('"', "'", "`") and ch in ",)}]":
                     break
                 j += 1
             return j
@@ -216,6 +246,8 @@ def redact_sensitive(value: Any) -> Any:
                     closing = credential[-3:] if len(credential) >= 6 and credential[-3:] == credential[:3] else ""
                     tail = closing if closing else ("x" if newlines and not credential.endswith(("\n", "\r")) else "")
                     out.append(f"{credential[:3]}[REDACTED]{newlines}{tail}")
+                elif credential[:1] == "`" and credential[-1:] == "`":
+                    out.append(f"`[REDACTED]{newlines}`")
                 else:
                     out.append(f"[REDACTED]{newlines}")
                 pos = val_end
@@ -224,9 +256,21 @@ def redact_sensitive(value: Any) -> Any:
             out.append(text[pos:])
             return "".join(out)
 
+        def mask_bearer(match: re.Match[str]) -> str:
+            token = match.group(2)
+            if (
+                token.startswith("${")
+                and token.endswith("}")
+                and is_safe_template_reference(token[2:-1])
+            ):
+                return match.group(0)
+            if token in {chr(34), chr(39), "`"}:
+                return match.group(0)
+            return match.group(1) + "[REDACTED]"
+
         result = _DIGEST_AUTHORIZATION.sub(mask_authorization, value)
         result = _AUTHORIZATION.sub(mask_authorization, result)
-        result = _BEARER.sub(r"\1[REDACTED]", result)
+        result = _BEARER.sub(mask_bearer, result)
         # Known token formats, PEM blocks, URL passwords, and
         # secret-shaped plain literals carry no sensitive name, so they
         # need the comprehensive pass after assignment masking.
@@ -472,12 +516,17 @@ class ReviewPipeline:
                 else item
                 for item in (job.get("contents") or [])
             ]
-            findings = apply_bank_gate({**job, "contents": gate_contents}, findings)
+            findings = apply_bank_gate(
+                {**job, "contents": gate_contents, "original_contents": job.get("contents") or []},
+                findings,
+            )
             merged = merge_auth_findings(job, findings)
             merged = merge_markdown_findings(job, merged)
             merged = merge_csv_findings(job, merged)
             merged = merge_normalize_findings(job, merged)
             merged = merge_path_findings(job, merged)
+            merged = merge_redirect_findings(job, merged)
+            merged = merge_extractor_findings(job, merged)
             merged = merge_guard_findings(job, merge_secret_findings(job, merged))
             findings = _validate_candidates(merged)
         result: dict[str, Any] = {

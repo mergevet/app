@@ -2008,3 +2008,21 @@ class HunkWindowPromptTests(unittest.TestCase):
         job2 = dict(JOB, contents=[{"path": "src/clip.html", "content": clip_only}])
         user2 = _build_messages(job2, job2["contents"])[1]["content"]
         self.assertIn("Lines ending with an inline /* [TRUNCATED: line clipped at ...] */ marker", user2)
+
+
+class BugReportPromptGuidanceTests(unittest.TestCase):
+    def test_prompt_names_false_positive_and_missed_bug_guides(self):
+        from model_adapter import _SYSTEM_PROMPT
+
+        self.assertIn("[REDACTED] markers are pipeline masking, never source defects", _SYSTEM_PROMPT)
+        self.assertIn("URL host/origin include port (hostname does not)", _SYSTEM_PROMPT)
+        self.assertIn("307/308 retain bodies across HTTPS-to-HTTP downgrade", _SYSTEM_PROMPT)
+        self.assertIn(
+            "Only external-service targets are exempt; relative and "
+            "loopback HTTP targets need local routes",
+            _SYSTEM_PROMPT,
+        )
+        self.assertIn("Provenance must read committed content, not the worktree", _SYSTEM_PROMPT)
+        self.assertIn("CommonMark allows tilde and longer fences", _SYSTEM_PROMPT)
+        self.assertIn("Validate raw downstream values before trimming", _SYSTEM_PROMPT)
+        self.assertIn("document gates parse every validated field", _SYSTEM_PROMPT)

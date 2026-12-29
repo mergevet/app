@@ -59,6 +59,9 @@ type structureOptions struct {
 	externalLinks   bool
 	externalChecker *externalLinkChecker
 	ctx             context.Context
+	partialBundle   bool
+	filesReviewed   int
+	filesSubmitted  int
 }
 
 type structureExternalCandidate struct {
@@ -122,6 +125,13 @@ type structureChecker struct {
 	byLocation     map[string]int
 	warnings       []string
 	external       []structureExternalCandidate
+	clientTargets  map[string]structureClientTargets
+}
+
+type structureClientTargets struct {
+	local         bool
+	external      bool
+	externalHosts []string
 }
 
 // structureFindings runs the four structure checkers over a submission.
@@ -337,6 +347,10 @@ var (
 	structureClaimHrefRe   = regexp.MustCompile(`href\s*=\s*["'](/[A-Za-z0-9_/{}/.-]*)["']`)
 	structureVersionOnlyRe = regexp.MustCompile(`^/v\d+$`)
 	structureParamRe       = regexp.MustCompile(`\{[^}]+\}|:[A-Za-z_][A-Za-z0-9_]*|<[^>]+>|\[[^\]]+\]`)
+
+	structureAbsoluteURLRe    = regexp.MustCompile("(?i)https?://\\[[0-9a-f:.]+\\][^\\s\"'<>)\\]]*|https?://[^\\s\"'<>)\\]]+")
+	structureHTTPClientCallRe = regexp.MustCompile(`(?i)\b(?:fetch|axios(?:\.\w+)?|got|ky|superagent|http\.(?:Get|Post|Do|NewRequest)|requests\.(?:get|post|request)|urllib\.request|urlopen)\b`)
+	structureLoopbackHostRe   = regexp.MustCompile(`(?i)^(?:localhost|127(?:\.\d{1,3}){3}|0\.0\.0\.0|\[::1\])(?::\d+)?$`)
 )
 
 var structureFilesystemRoots = map[string]bool{
@@ -2576,18 +2590,727 @@ var structureExternalProviders = []string{
 	"sendgrid", "mailgun", "sentry", "datadog", "linear", "notion",
 	"airtable", "firebase", "auth0", "okta", "paypal", "coinbase",
 	"binance", "solana", "ethereum", "polygon", "stellar", "monad",
+	"hackerone", "bugcrowd",
+}
+
+var structureExternalProviderDomains = []string{
+	"github.com", "githubusercontent.com", "gitlab.com", "bitbucket.org",
+	"stripe.com", "openai.com", "anthropic.com", "slack.com", "discord.com",
+	"discord.gg", "telegram.org", "cloudflare.com", "amazonaws.com",
+	"amazon.com", "googleapis.com", "google.com", "microsoft.com",
+	"microsoftonline.com", "azure.com", "supabase.co", "vercel.com",
+	"netlify.com", "docker.com", "docker.io", "kubernetes.io", "osv.dev",
+	"npmjs.org", "npmjs.com", "pypi.org", "pythonhosted.org", "twilio.com",
+	"sendgrid.com", "sendgrid.net", "mailgun.org", "mailgun.net", "sentry.io",
+	"datadoghq.com", "datadog.com", "linear.app", "notion.so", "airtable.com",
+	"firebaseio.com", "firebaseapp.com", "auth0.com", "okta.com",
+	"paypal.com", "coinbase.com", "binance.com", "solana.com",
+	"ethereum.org", "polygon.technology", "stellar.org", "monad.xyz",
+	"hackerone.com", "bugcrowd.com",
+}
+
+var structureHostingPlatformDomains = []string{"vercel.app", "netlify.app"}
+
+var structureLocalClaimRe = regexp.MustCompile(`\blocal(?:ly)?\s+(?:proxy|route|endpoint|server|api)\b|\b(?:served|defined|proxied)\s+locally\b`)
+
+// structureExplicitLocalClaim reports whether a claim line says the path is
+// served by this project rather than by an upstream service.
+func structureExplicitLocalClaim(lowerLine string) bool {
+	return structureLocalClaimRe.MatchString(lowerLine)
 }
 
 // structureExternalAPIClaim reports whether a claim line names a
 // third-party provider, making the endpoint that provider's API
 // rather than a route this project must define.
 func structureExternalAPIClaim(lowerLine string) bool {
+	cleaned := lowerLine
+	for _, rawURL := range structureAbsoluteURLRe.FindAllString(lowerLine, -1) {
+		trimmed := strings.TrimRight(rawURL, ".,;:!?'\"`")
+		if structureExternalProviderHost(structureURLHost(trimmed)) {
+			return true
+		}
+		cleaned = strings.ReplaceAll(cleaned, strings.ToLower(rawURL), " ")
+	}
 	for _, provider := range structureExternalProviders {
-		if strings.Contains(lowerLine, provider) {
+		if strings.Contains(cleaned, provider) {
 			return true
 		}
 	}
 	return false
+}
+
+func structureExternalProviderHost(host string) bool {
+	host = strings.ToLower(strings.TrimSpace(host))
+	if host == "" {
+		return false
+	}
+	if i := strings.LastIndex(host, "@"); i >= 0 {
+		host = host[i+1:]
+	}
+	if strings.HasPrefix(host, "[") {
+		return false
+	}
+	if i := strings.LastIndex(host, ":"); i >= 0 {
+		host = host[:i]
+	}
+	host = strings.TrimSuffix(host, ".")
+	if host == "" {
+		return false
+	}
+	// Application hosting domains share a provider label but serve
+	// user deployments, not the provider's API.
+	for _, domain := range structureHostingPlatformDomains {
+		if host == domain || strings.HasSuffix(host, "."+domain) {
+			return false
+		}
+	}
+	if strings.HasSuffix(host, ".amazonaws.com") || strings.HasSuffix(host, ".amazonaws.com.cn") {
+		for _, label := range strings.Split(host, ".") {
+			if label == "execute-api" {
+				return false
+			}
+		}
+	}
+	for _, domain := range structureExternalProviderDomains {
+		if host == domain || strings.HasSuffix(host, "."+domain) {
+			return true
+		}
+	}
+	return false
+}
+
+// structureURLHost extracts the host[:port] portion of an absolute URL.
+func structureURLHost(rawURL string) string {
+	rest := rawURL
+	if i := strings.Index(rest, "://"); i >= 0 {
+		rest = rest[i+3:]
+	}
+	if i := strings.IndexAny(rest, "/?#"); i >= 0 {
+		rest = rest[:i]
+	}
+	return rest
+}
+
+// structureExternalOriginHostname normalizes host and returns it when it
+// belongs to a known third-party service; a public deployment URL of this
+// project does not establish that the documented path is an external endpoint.
+func structureExternalOriginHostname(host string) string {
+	host = strings.ToLower(strings.TrimSpace(host))
+	if host == "" {
+		return ""
+	}
+	if i := strings.LastIndex(host, "@"); i >= 0 {
+		host = host[i+1:]
+	}
+	if strings.HasPrefix(host, "[") {
+		return ""
+	}
+	if i := strings.LastIndex(host, ":"); i >= 0 {
+		host = host[:i]
+	}
+	host = strings.TrimSuffix(host, ".")
+	if host == "" || !strings.Contains(host, ".") || structureLoopbackHostRe.MatchString(host) {
+		return ""
+	}
+	if !structureExternalProviderHost(host) {
+		return ""
+	}
+	return host
+}
+
+// structureExternalOriginHost reports whether host belongs to a known
+// third-party service.
+func structureExternalOriginHost(host string) bool {
+	return structureExternalOriginHostname(host) != ""
+}
+
+var structureTemplateRefRe = regexp.MustCompile(`\$\{([A-Za-z_$][A-Za-z0-9_$.]*)\}|\{([A-Za-z_$][A-Za-z0-9_$.]*)\}`)
+var structureURLAssignmentRe = regexp.MustCompile(`(?i)\b([A-Za-z_$][A-Za-z0-9_$.]*)\b\s*(?::=|=|:)\s*['"\x60](https?://[^'"\x60\s]+)`)
+var structureURLBindingWriteRe = regexp.MustCompile(`(?i)(?:^|[^A-Za-z0-9_$.])([A-Za-z_$][A-Za-z0-9_$.]*)\s*(?::=|=(?:[^=>]|$)|:|\?\?=|&&=|\|\|=|\+=|-=|\*=|/=|%=|\*\*=|&=|\|=|\^=)`)
+
+func structureURLAssignmentTerminated(content string, end int) bool {
+	i := end
+	if i < len(content) && (content[i] == '\'' || content[i] == '"' || content[i] == '`') {
+		i++
+	}
+	for i < len(content) && (content[i] == ' ' || content[i] == '\t') {
+		i++
+	}
+	if i >= len(content) {
+		return true
+	}
+	switch content[i] {
+	case ';', ',', ')', '}', '\n', '\r':
+		return true
+	}
+	return strings.HasPrefix(content[i:], "//") || strings.HasPrefix(content[i:], "/*")
+}
+
+func structureNameShadowed(name, content string) bool {
+	ident := regexp.MustCompile(`\b` + regexp.QuoteMeta(name) + `\b`)
+	for _, m := range regexp.MustCompile(`\bfunction\b[^(]*\(([^)]*)\)`).FindAllStringSubmatch(content, -1) {
+		if ident.MatchString(m[1]) {
+			return true
+		}
+	}
+	if regexp.MustCompile(`(?:^|[^A-Za-z0-9_$.])` + regexp.QuoteMeta(name) + `\s*=>`).MatchString(content) {
+		return true
+	}
+	for _, m := range regexp.MustCompile(`\(([^)]*)\)\s*=>`).FindAllStringSubmatch(content, -1) {
+		if ident.MatchString(m[1]) {
+			return true
+		}
+	}
+	controlKeywords := map[string]bool{
+		"if": true, "for": true, "while": true, "switch": true, "catch": true, "with": true,
+	}
+	for _, m := range regexp.MustCompile(`\b([A-Za-z_$][A-Za-z0-9_$]*)\s*\(([^)]*)\)\s*\{`).FindAllStringSubmatch(content, -1) {
+		if controlKeywords[m[1]] {
+			continue
+		}
+		if ident.MatchString(m[2]) {
+			return true
+		}
+	}
+	if regexp.MustCompile(`\bcatch\s*\(\s*` + regexp.QuoteMeta(name) + `\b`).MatchString(content) {
+		return true
+	}
+	if len(regexp.MustCompile(`\b(?:const|let|var)\s+`+regexp.QuoteMeta(name)+`\b`).FindAllStringIndex(content, -1)) > 1 {
+		return true
+	}
+	if regexp.MustCompile(`\b(?:const|let|var)\s*[{[][^}\]]*\b` + regexp.QuoteMeta(name) + `\b`).MatchString(content) {
+		return true
+	}
+	return false
+}
+
+func structureBraceStackAt(content string, spans [][2]int, pos int) []int {
+	var stack []int
+	limit := pos
+	if limit > len(content) {
+		limit = len(content)
+	}
+	for i := 0; i < limit; i++ {
+		if structureInsideString(spans, i) {
+			continue
+		}
+		switch content[i] {
+		case '{':
+			stack = append(stack, i)
+		case '}':
+			if len(stack) > 0 {
+				stack = stack[:len(stack)-1]
+			}
+		}
+	}
+	return stack
+}
+
+func structureBindingVisible(content string, spans [][2]int, declPos, callPos int) bool {
+	if declPos >= callPos {
+		return false
+	}
+	declStack := structureBraceStackAt(content, spans, declPos)
+	callStack := structureBraceStackAt(content, spans, callPos)
+	if len(declStack) > len(callStack) {
+		return false
+	}
+	for i := range declStack {
+		if declStack[i] != callStack[i] {
+			return false
+		}
+	}
+	return true
+}
+
+func structureURLBaseFor(name, content, ext string, callPos int) string {
+	if structureNameShadowed(name, content) {
+		return ""
+	}
+	spans := structureStringSpans(ext, content)
+	value := ""
+	count := 0
+	for _, m := range structureURLAssignmentRe.FindAllStringSubmatchIndex(content, -1) {
+		if structureInsideString(spans, m[0]) {
+			continue
+		}
+		if content[m[2]:m[3]] != name {
+			continue
+		}
+		if !structureURLAssignmentTerminated(content, m[1]) {
+			continue
+		}
+		if !structureBindingVisible(content, spans, m[0], callPos) {
+			continue
+		}
+		value = content[m[4]:m[5]]
+		count++
+	}
+	if count != 1 {
+		return ""
+	}
+	writes := 0
+	for _, m := range structureURLBindingWriteRe.FindAllStringSubmatchIndex(content, -1) {
+		if structureInsideString(spans, m[0]) {
+			continue
+		}
+		if content[m[2]:m[3]] == name {
+			writes++
+		}
+	}
+	if writes != 1 {
+		return ""
+	}
+	return value
+}
+
+func structureURLPath(rawURL string) string {
+	rest := rawURL
+	if i := strings.Index(rest, "://"); i >= 0 {
+		rest = rest[i+3:]
+	}
+	i := strings.IndexAny(rest, "/?#")
+	if i < 0 || rest[i] != '/' {
+		return "/"
+	}
+	path := rest[i:]
+	if j := strings.IndexAny(path, "?#"); j >= 0 {
+		path = path[:j]
+	}
+	if path == "" {
+		return "/"
+	}
+	return path
+}
+
+func structureURLPathPart(raw string) string {
+	depth := 0
+	for i := 0; i < len(raw); i++ {
+		if raw[i] == '$' && i+1 < len(raw) && raw[i+1] == '{' {
+			depth++
+			i++
+			continue
+		}
+		if depth > 0 {
+			if raw[i] == '{' {
+				depth++
+			} else if raw[i] == '}' {
+				depth--
+			}
+			continue
+		}
+		if raw[i] == '?' || raw[i] == '#' {
+			return raw[:i]
+		}
+	}
+	return raw
+}
+
+func structurePathMatches(claim, urlPath string) bool {
+	rule := strings.TrimRight(claim, "/")
+	if rule == "" {
+		rule = "/"
+	}
+	candidate := strings.TrimRight(urlPath, "/")
+	if candidate == "" {
+		candidate = "/"
+	}
+	return candidate == rule
+}
+
+func structureCallArguments(content string, openParen, limit int) string {
+	if limit <= 0 {
+		limit = 400
+	}
+	depth := 0
+	var quote byte
+	end := openParen + limit
+	if end > len(content) {
+		end = len(content)
+	}
+	for i := openParen; i < end; i++ {
+		ch := content[i]
+		if quote != 0 {
+			if ch == '\\' && quote != '`' {
+				i++
+				continue
+			}
+			if ch == quote {
+				quote = 0
+			}
+			continue
+		}
+		switch ch {
+		case '"', '\'', '`':
+			quote = ch
+		case '(':
+			depth++
+		case ')':
+			depth--
+			if depth == 0 {
+				return content[openParen+1 : i]
+			}
+		}
+	}
+	return content[openParen+1 : end]
+}
+
+func structureFirstArgument(args string) string {
+	depth := 0
+	var quote byte
+	for i := 0; i < len(args); i++ {
+		ch := args[i]
+		if quote != 0 {
+			if ch == quote {
+				quote = 0
+			}
+			continue
+		}
+		switch ch {
+		case '"', '\'', '`':
+			quote = ch
+		case '(', '[', '{':
+			depth++
+		case ')', ']', '}':
+			depth--
+		case ',':
+			if depth == 0 {
+				return args[:i]
+			}
+		}
+	}
+	return args
+}
+
+func structureNthArgument(args string, index int) string {
+	depth := 0
+	var quote byte
+	start := 0
+	current := 0
+	for i := 0; i <= len(args); i++ {
+		var ch byte
+		if i < len(args) {
+			ch = args[i]
+		}
+		if quote != 0 {
+			if ch == '\\' && quote != '`' {
+				i++
+				continue
+			}
+			if ch == quote {
+				quote = 0
+			}
+			continue
+		}
+		if i < len(args) {
+			switch ch {
+			case '"', '\'', '`':
+				quote = ch
+				continue
+			case '(', '[', '{':
+				depth++
+				continue
+			case ')', ']', '}':
+				depth--
+				continue
+			}
+		}
+		if depth == 0 && (i == len(args) || ch == ',') {
+			if current == index {
+				return args[start:i]
+			}
+			current++
+			start = i + 1
+		}
+	}
+	return ""
+}
+
+func structureRawStringLiteralKind(arg string) (string, byte, bool) {
+	trimmed := strings.TrimSpace(arg)
+	if len(trimmed) < 2 {
+		return "", 0, false
+	}
+	quote := trimmed[0]
+	if quote != '"' && quote != '\'' && quote != '`' {
+		return "", 0, false
+	}
+	var raw strings.Builder
+	for i := 1; i < len(trimmed); i++ {
+		ch := trimmed[i]
+		if ch == '\\' && i+1 < len(trimmed) {
+			raw.WriteByte(ch)
+			raw.WriteByte(trimmed[i+1])
+			i++
+			continue
+		}
+		if ch == quote {
+			if strings.TrimSpace(trimmed[i+1:]) != "" {
+				return "", 0, false
+			}
+			return raw.String(), quote, true
+		}
+		raw.WriteByte(ch)
+	}
+	return "", 0, false
+}
+
+func structureStringLiteralKind(arg string) (string, byte, bool) {
+	raw, quote, ok := structureRawStringLiteralKind(arg)
+	if !ok {
+		return "", 0, false
+	}
+	return structureUnescape(raw), quote, true
+}
+
+func structureTemplateScan(raw string) string {
+	var b strings.Builder
+	for i := 0; i < len(raw); i++ {
+		if raw[i] == '\\' && i+1 < len(raw) {
+			if raw[i+1] == '$' {
+				b.WriteByte('\x00')
+				i++
+				continue
+			}
+			b.WriteByte(raw[i])
+			b.WriteByte(raw[i+1])
+			i++
+			continue
+		}
+		b.WriteByte(raw[i])
+	}
+	return structureUnescape(b.String())
+}
+
+func structureStringLiteral(arg string) (string, bool) {
+	value, _, ok := structureStringLiteralKind(arg)
+	return value, ok
+}
+
+func structureIsJavaScriptExt(ext string) bool {
+	switch strings.ToLower(ext) {
+	case ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".vue", ".svelte":
+		return true
+	}
+	return false
+}
+
+func structureResolveCallTarget(arg, content, ext string, callPos int) (string, string, bool, bool) {
+	raw, quote, ok := structureRawStringLiteralKind(arg)
+	if !ok {
+		return "", "", false, false
+	}
+	literal := structureUnescape(raw)
+	trimmed := strings.TrimSpace(literal)
+	lower := strings.ToLower(trimmed)
+	if strings.HasPrefix(lower, "http://") || strings.HasPrefix(lower, "https://") {
+		host := structureExternalOriginHostname(structureURLHost(trimmed))
+		return structureURLPath(trimmed), host, host != "", true
+	}
+	js := structureIsJavaScriptExt(ext)
+	template := js && quote == '`'
+	templateTrimmed := trimmed
+	if quote == '`' {
+		templateTrimmed = strings.TrimSpace(structureTemplateScan(raw))
+	}
+	if strings.HasPrefix(trimmed, "/") {
+		pathPart := structureURLPathPart(templateTrimmed)
+		if template && strings.Contains(pathPart, "${") {
+			return "", "", false, false
+		}
+		return structureURLPath("http://x" + strings.ReplaceAll(pathPart, "\x00", "$")), "", false, true
+	}
+	loc := structureTemplateRefRe.FindStringSubmatchIndex(templateTrimmed)
+	if loc == nil {
+		return "", "", false, false
+	}
+	if !template || loc[2] < 0 || loc[0] != 0 {
+		return "", "", false, false
+	}
+	name := templateTrimmed[loc[2]:loc[3]]
+	if name == "" {
+		return "", "", false, false
+	}
+	base := structureURLBaseFor(name, content, ext, callPos)
+	tail := strings.TrimSuffix(templateTrimmed[loc[1]:], "`")
+	if base == "" {
+		if strings.HasPrefix(tail, "/") && !strings.Contains(tail, "${") {
+			return structureURLPath("http://x" + strings.ReplaceAll(tail, "\x00", "$")), "", false, true
+		}
+		return "", "", false, false
+	}
+	resolved := strings.ReplaceAll(base+tail, "\x00", "$")
+	host := structureExternalOriginHostname(structureURLHost(resolved))
+	return structureURLPath(resolved), host, host != "", true
+}
+
+func structureCallTargetMatches(arg, content, claim, ext string, callPos int) (bool, bool) {
+	rule := strings.TrimRight(claim, "/")
+	if rule == "" || rule == "/" {
+		return false, false
+	}
+	targetPath, _, external, ok := structureResolveCallTarget(arg, content, ext, callPos)
+	if !ok || !structurePathMatches(rule, targetPath) {
+		return false, false
+	}
+	return true, external
+}
+
+// structureClaimInExternalURL reports whether the claim path matches the
+// path of an absolute http(s) URL whose host belongs to a third-party
+// service: that is an external API endpoint, not a route this project
+// must define.
+func structureClaimInExternalURL(line, claimPath string) bool {
+	needle := strings.TrimRight(normalizeStructurePath(claimPath), "/")
+	if needle == "" {
+		return false
+	}
+	for _, rawURL := range structureAbsoluteURLRe.FindAllString(line, -1) {
+		trimmed := strings.TrimRight(rawURL, ".,;:!?'\"`")
+		host := structureURLHost(trimmed)
+		if !structureExternalOriginHost(host) {
+			continue
+		}
+		if structurePathMatches(needle, structureURLPath(trimmed)) {
+			return true
+		}
+	}
+	return false
+}
+
+// structureLineHasExternalURL reports whether a line carries an
+// absolute http(s) URL whose host belongs to a third-party service.
+func structureLineHasExternalURL(line string) bool {
+	for _, rawURL := range structureAbsoluteURLRe.FindAllString(line, -1) {
+		host := structureURLHost(strings.TrimRight(rawURL, ".,;:!?'\"`"))
+		if structureExternalOriginHost(host) {
+			return true
+		}
+	}
+	return false
+}
+
+// claimHTTPClientTargets reports whether submitted code calls the
+// documented path through a fetch/HTTP client, split by whether the
+// resolved target is local (relative or same-origin) or a third-party
+// origin. Comments and text inside string literals are not calls.
+func (c *structureChecker) buildClientTargetIndex() map[string]structureClientTargets {
+	index := make(map[string]structureClientTargets)
+	all := make([]ReviewContentItem, 0, len(c.primary)+len(c.supporting))
+	all = append(all, c.primary...)
+	all = append(all, c.supporting...)
+	for _, item := range all {
+		if isStructureDocFile(item.Path) || isStructureTestFile(item.Path) {
+			continue
+		}
+		ext := path.Ext(item.Path)
+		content := structureMaskComments(ext, item.Content)
+		spans := structureStringSpans(ext, content)
+		for _, loc := range structureHTTPClientCallRe.FindAllStringIndex(content, -1) {
+			if structureInsideString(spans, loc[0]) {
+				continue
+			}
+			pos := loc[1]
+			for pos < len(content) && (content[pos] == ' ' || content[pos] == '\t' || content[pos] == '\n' || content[pos] == '\r') {
+				pos++
+			}
+			if pos >= len(content) || content[pos] != '(' {
+				continue
+			}
+			args := structureCallArguments(content, pos, 400)
+			call := strings.ToLower(content[loc[0]:loc[1]])
+			arg := structureNthArgument(args, 0)
+			if call == "requests.request" || call == "http.newrequest" {
+				arg = structureNthArgument(args, 1)
+			}
+			targetPath, host, external, ok := structureResolveCallTarget(arg, content, ext, loc[0])
+			if !ok {
+				continue
+			}
+			key := strings.TrimRight(targetPath, "/")
+			if key == "" {
+				key = "/"
+			}
+			entry := index[key]
+			if external {
+				entry.external = true
+				if host != "" {
+					found := false
+					for _, existing := range entry.externalHosts {
+						if existing == host {
+							found = true
+							break
+						}
+					}
+					if !found {
+						entry.externalHosts = append(entry.externalHosts, host)
+					}
+				}
+			} else {
+				entry.local = true
+			}
+			index[key] = entry
+		}
+	}
+	return index
+}
+
+func (c *structureChecker) claimHTTPClientTargets(claimPath string) (bool, bool) {
+	needle := strings.TrimRight(normalizeStructurePath(claimPath), "/")
+	if needle == "" || needle == "/" {
+		return false, false
+	}
+	if c.clientTargets == nil {
+		c.clientTargets = c.buildClientTargetIndex()
+	}
+	target := c.clientTargets[needle]
+	return target.local, target.external
+}
+
+func (c *structureChecker) externalTargetAssociatedWithDoc(
+	claimPath, docContent, line string,
+) bool {
+	needle := strings.TrimRight(normalizeStructurePath(claimPath), "/")
+	if needle == "" || needle == "/" {
+		return false
+	}
+	if c.clientTargets == nil {
+		c.clientTargets = c.buildClientTargetIndex()
+	}
+	target := c.clientTargets[needle]
+	if !target.external {
+		return false
+	}
+	lowerDoc := strings.ToLower(docContent)
+	lowerLine := strings.ToLower(line)
+	for _, rawHost := range target.externalHosts {
+		host := strings.ToLower(strings.TrimSpace(rawHost))
+		if host == "" {
+			continue
+		}
+		if strings.Contains(lowerDoc, host) || strings.Contains(lowerLine, host) {
+			return true
+		}
+		for _, provider := range structureExternalProviders {
+			if len(provider) < 3 {
+				continue
+			}
+			if strings.Contains(host, provider) &&
+				(strings.Contains(lowerDoc, provider) || strings.Contains(lowerLine, provider)) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// claimCalledByHTTPClient reports whether submitted code calls the
+// documented path through a fetch/HTTP client whose resolved target is a
+// third-party origin; relative and same-origin targets are routes this
+// project must still define.
+func (c *structureChecker) claimCalledByHTTPClient(claimPath string) bool {
+	hasLocal, hasExternal := c.claimHTTPClientTargets(claimPath)
+	return hasExternal && !hasLocal
 }
 
 // structureClaimInRouteNamespace reports whether the claim's first
@@ -2663,12 +3386,30 @@ func (c *structureChecker) checkDocsVsCode() {
 				if structureClaimSkippable(claimPath) {
 					continue
 				}
+				hasLocalTarget, hasExternalTarget := c.claimHTTPClientTargets(claimPath)
 				// A claim naming a third-party provider is that
 				// provider's API, not a route this project defines —
-				// unless the path sits inside this project's own
-				// route namespace (a local webhook receiver).
+				// unless submitted code calls the path locally or the
+				// path sits inside this project's own route namespace.
+				explicitlyLocal := structureExplicitLocalClaim(lowerLine)
 				if structureExternalAPIClaim(lowerLine) &&
+					!hasLocalTarget &&
+					!explicitlyLocal &&
 					!structureClaimInRouteNamespace(claimPath, routes) {
+					continue
+				}
+				// An absolute external URL whose path matches the claim
+				// is that provider's endpoint, not a route this project
+				// must define — unless submitted code also calls the
+				// path locally, which keeps it a local route.
+				if !hasLocalTarget &&
+					!explicitlyLocal &&
+					!structureClaimInRouteNamespace(claimPath, routes) &&
+					structureClaimInExternalURL(line, claimPath) {
+					continue
+				}
+				if hasExternalTarget && !hasLocalTarget && !explicitlyLocal &&
+					c.externalTargetAssociatedWithDoc(claimPath, doc.Content, line) {
 					continue
 				}
 				// Intentional negative example, not a claim:
@@ -2708,9 +3449,15 @@ func (c *structureChecker) checkDocsVsCode() {
 				if cl.method != "" {
 					label = cl.method + " " + claimPath
 				}
-				c.emit("medium", doc.Path, idx+1,
-					fmt.Sprintf("Documented endpoint %s does not exist in the submitted code (checked against %d routes from %d submitted files)", label, len(routes)-1, routeFiles),
-					line)
+				if c.options.partialBundle {
+					c.emit("low", doc.Path, idx+1,
+						fmt.Sprintf("Documented endpoint %s was not found in the submitted subset (%d of %d submitted files reviewed; checked against %d routes); it may exist outside the submitted files", label, c.options.filesReviewed, c.options.filesSubmitted, len(routes)-1),
+						line)
+				} else {
+					c.emit("medium", doc.Path, idx+1,
+						fmt.Sprintf("Documented endpoint %s does not exist in the submitted code (checked against %d routes from %d submitted files)", label, len(routes)-1, routeFiles),
+						line)
+				}
 			}
 		}
 	}

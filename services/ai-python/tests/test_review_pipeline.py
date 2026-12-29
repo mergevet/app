@@ -16,7 +16,9 @@ from review_pipeline import (
 )
 from csv_postfinder import analyze_file as analyze_csv, merge_csv_findings
 from markdown_postfinder import analyze_file as analyze_markdown
+from extractor_postfinder import analyze_file as analyze_extractor, merge_extractor_findings
 from path_postfinder import analyze_file as analyze_path
+from redirect_postfinder import analyze_file as analyze_redirect, merge_redirect_findings
 
 
 JOB = {"job_id": "job-1", "repository": "org/repo", "commit_sha": "abcdef1", "mode": "review"}
@@ -3977,6 +3979,2452 @@ class PostfinderGuardTests(unittest.TestCase):
             "        return\n"
         )
         self.assertFalse(any("without catching csv.Error" in t for t in csv_titles(nested_generator_definition)))
+
+
+class ArtifactFalsePositiveGateTests(unittest.TestCase):
+    def test_redacted_marker_claim_dropped_when_original_lacks_marker(self):
+        original = "const headers = {};\nheaders.Authorization = `Bearer ${token}`;\n"
+        redacted = "const headers = {};\nheaders.Authorization = `Bearer [REDACTED]`;\n"
+        job = {
+            "contents": [{"path": "src/app.js", "content": redacted}],
+            "original_contents": [{"path": "src/app.js", "content": original}],
+        }
+        finding = {
+            "severity": "high",
+            "file": "src/app.js",
+            "line": 2,
+            "title": "Hardcoded credential uses a literal [REDACTED] marker",
+            "evidence": "headers.Authorization = `Bearer [REDACTED]`;",
+            "validated": False,
+        }
+        self.assertEqual(apply_bank_gate(job, [finding]), [])
+
+    def test_literal_redacted_marker_in_original_remains_reportable(self):
+        original = "const apiKey = '[REDACTED]';\n"
+        job = {
+            "contents": [{"path": "src/app.js", "content": original}],
+            "original_contents": [{"path": "src/app.js", "content": original}],
+        }
+        finding = {
+            "severity": "high",
+            "file": "src/app.js",
+            "line": 1,
+            "title": "Hardcoded credential is the literal string [REDACTED]",
+            "evidence": "const apiKey = '[REDACTED]';",
+            "validated": False,
+        }
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+
+    def test_port_change_credential_claim_dropped_with_host_or_origin_guard(self):
+        for guard in (
+            "if (nextUrl.origin !== currentUrl.origin) {\n  headers.delete('authorization');\n  headers.delete('cookie');\n}",
+            "if (nextUrl.host !== currentUrl.host) {\n  headers.delete('authorization');\n}",
+            "if (nextUrl.port !== currentUrl.port) {\n  headers.delete('authorization');\n}",
+        ):
+            finding = {
+                "severity": "high",
+                "file": "src/redirect.js",
+                "line": 4,
+                "title": "Origin-bound credentials are forwarded across a port change",
+                "evidence": guard,
+                "validated": False,
+            }
+            job = {"contents": [{"path": "src/redirect.js", "content": guard}]}
+            self.assertEqual(apply_bank_gate(job, [finding]), [])
+
+    def test_hostname_only_comparison_remains_reportable(self):
+        guard = "if (nextUrl.hostname !== currentUrl.hostname) {\n  headers.delete('authorization');\n}"
+        finding = {
+            "severity": "high",
+            "file": "src/redirect.js",
+            "line": 2,
+            "title": "Authorization header forwarded across a port change",
+            "evidence": guard,
+            "validated": False,
+        }
+        job = {"contents": [{"path": "src/redirect.js", "content": guard}]}
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+
+    def test_port_equality_guard_stripping_on_mismatch_branch_is_not_protection(self):
+        guard = (
+            "if (nextUrl.port === currentUrl.port) {\n"
+            "  headers.delete('authorization');\n"
+            "}"
+        )
+        finding = {
+            "severity": "high",
+            "file": "src/redirect.js",
+            "line": 1,
+            "title": "Authorization header leaks to a different port",
+            "evidence": guard,
+            "validated": False,
+        }
+        job = {"contents": [{"path": "src/redirect.js", "content": guard}]}
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+
+    def test_local_http_call_keeps_missing_route_despite_external_same_path(self):
+        finding = {
+            "severity": "medium",
+            "file": "README.md",
+            "line": 1,
+            "title": "Documented endpoint GET /health does not exist in the submitted code",
+            "evidence": "README.md documents GET /health",
+            "validated": False,
+        }
+        job = {
+            "contents": [
+                {"path": "README.md", "content": "GET /health\n"},
+                {
+                    "path": "src/client.js",
+                    "content": (
+                        "export const remote = () => fetch('https://api.hackerone.com/health');\n"
+                        "export const local = () => fetch('/health');\n"
+                    ),
+                },
+            ]
+        }
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+
+    def test_external_url_must_match_exact_route_path(self):
+        finding = {
+            "severity": "medium",
+            "file": "README.md",
+            "line": 1,
+            "title": "Documented endpoint GET /api/order does not exist in the submitted code",
+            "evidence": "README.md documents GET /api/order",
+            "validated": False,
+        }
+        job = {
+            "contents": [
+                {"path": "README.md", "content": "GET /api/order\n"},
+                {
+                    "path": "src/client.js",
+                    "content": "export const orders = () => fetch('https://api.hackerone.com/api/orders');\n",
+                },
+            ]
+        }
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+
+    def test_nearby_external_url_does_not_suppress_relative_fetch_route(self):
+        finding = {
+            "severity": "medium",
+            "file": "README.md",
+            "line": 1,
+            "title": "Documented endpoint GET /api/orders does not exist in the submitted code",
+            "evidence": "README.md documents GET /api/orders",
+            "validated": False,
+        }
+        job = {
+            "contents": [
+                {"path": "README.md", "content": "GET /api/orders\n"},
+                {
+                    "path": "src/client.js",
+                    "content": (
+                        "export const orders = () => fetch('/api/orders');\n"
+                        "export const docs = 'https://api.hackerone.com/api/orders';\n"
+                    ),
+                },
+            ]
+        }
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+
+    def test_missing_route_claim_dropped_for_external_or_fetch_called_endpoint(self):
+        external = {
+            "severity": "medium",
+            "file": "README.md",
+            "line": 1,
+            "title": "Documented endpoint GET /v1/hackers/programs/ does not exist in the submitted code",
+            "evidence": "GET /v1/hackers/programs/ against https://api.hackerone.com/v1/hackers/programs/",
+            "validated": False,
+        }
+        job = {"contents": [{"path": "README.md", "content": "GET /v1/hackers/programs/\n"}]}
+        self.assertEqual(apply_bank_gate(job, [external]), [])
+        fetched = {
+            "severity": "medium",
+            "file": "README.md",
+            "line": 1,
+            "title": "Documented endpoint GET /v1/hackers/reports does not exist in the submitted code",
+            "evidence": "README.md documents GET /v1/hackers/reports",
+            "validated": False,
+        }
+        fetch_job = {
+            "contents": [
+                {"path": "README.md", "content": "GET /v1/hackers/reports\n"},
+                {
+                    "path": "src/client.js",
+                    "content": (
+                        'const base = "https://api.hackerone.com";\n'
+                        "export const reports = () => fetch(`${base}/v1/hackers/reports`);\n"
+                    ),
+                },
+            ]
+        }
+        self.assertEqual(apply_bank_gate(fetch_job, [fetched]), [fetched])
+        anchored_fetched = {**fetched, "file": "src/client.js", "line": 2}
+        self.assertEqual(apply_bank_gate(fetch_job, [anchored_fetched]), [])
+        absolute_job = {
+            "contents": [
+                {"path": "README.md", "content": "GET /v1/hackers/reports\n"},
+                {
+                    "path": "src/client.js",
+                    "content": 'export const reports = () => fetch("https://api.hackerone.com/v1/hackers/reports");\n',
+                },
+            ]
+        }
+        self.assertEqual(apply_bank_gate(absolute_job, [fetched]), [fetched])
+        anchored_absolute = {**fetched, "file": "src/client.js", "line": 1}
+        self.assertEqual(apply_bank_gate(absolute_job, [anchored_absolute]), [])
+
+    def test_missing_relative_route_claim_remains_reportable(self):
+        finding = {
+            "severity": "medium",
+            "file": "README.md",
+            "line": 1,
+            "title": "Documented endpoint POST /v1/workspace/bind does not exist in the submitted code",
+            "evidence": "POST /v1/workspace/bind",
+            "validated": False,
+        }
+        job = {
+            "contents": [
+                {"path": "README.md", "content": "POST /v1/workspace/bind\n"},
+                {"path": "main.go", "content": "package main\n"},
+            ]
+        }
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+
+    def test_unrelated_url_on_same_line_does_not_dismiss_missing_route(self):
+        for evidence in (
+            "Route /api/orders does not exist; see https://example.com/reference",
+            "Route /api/orders does not exist; see https://api.github.com/meta",
+        ):
+            finding = {
+                "severity": "medium",
+                "file": "README.md",
+                "line": 1,
+                "title": "Documented endpoint GET /api/orders does not exist in the submitted code",
+                "evidence": evidence,
+                "validated": False,
+            }
+            job = {"contents": [{"path": "README.md", "content": "GET /api/orders\n"}]}
+            self.assertEqual(apply_bank_gate(job, [finding]), [finding], evidence)
+
+    def test_missing_route_with_relative_or_loopback_fetch_remains_reportable(self):
+        finding = {
+            "severity": "medium",
+            "file": "README.md",
+            "line": 1,
+            "title": "Documented endpoint GET /api/orders does not exist in the submitted code",
+            "evidence": "README.md documents GET /api/orders",
+            "validated": False,
+        }
+        for client in (
+            'export const orders = () => fetch("/api/orders");\n',
+            'export const orders = () => fetch("http://localhost:3000/api/orders");\n',
+            "export const orders = () => fetch(`http://[::1]:8080/api/orders`);\n",
+        ):
+            job = {
+                "contents": [
+                    {"path": "README.md", "content": "GET /api/orders\n"},
+                    {"path": "src/client.js", "content": client},
+                ]
+            }
+            self.assertEqual(apply_bank_gate(job, [finding]), [finding], client)
+
+    def test_missing_route_with_unresolved_template_fetch_remains_reportable(self):
+        finding = {
+            "severity": "medium",
+            "file": "README.md",
+            "line": 1,
+            "title": "Documented endpoint GET /v1/hackers/reports does not exist in the submitted code",
+            "evidence": "README.md documents GET /v1/hackers/reports",
+            "validated": False,
+        }
+        job = {
+            "contents": [
+                {"path": "README.md", "content": "GET /v1/hackers/reports\n"},
+                {
+                    "path": "src/client.js",
+                    "content": "export const reports = () => fetch(`${base}/v1/hackers/reports`);\n",
+                },
+            ]
+        }
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+
+    def test_masked_evidence_does_not_trigger_redacted_marker_drop(self):
+        original = 'headers.Authorization = "Bearer abc.def.ghi";\n'
+        redacted = "headers.Authorization = `Bearer [REDACTED]`;\n"
+        job = {
+            "contents": [{"path": "src/app.js", "content": redacted}],
+            "original_contents": [{"path": "src/app.js", "content": original}],
+        }
+        finding = {
+            "severity": "high",
+            "file": "src/app.js",
+            "line": 1,
+            "title": "Logging the Authorization header exposes its secret",
+            "evidence": "headers.Authorization = '[REDACTED]';",
+            "validated": False,
+        }
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+
+    def test_conjunctive_protocol_comparison_does_not_prove_port_protection(self):
+        guard = (
+            "if (nextUrl.host !== currentUrl.host && nextUrl.protocol !== currentUrl.protocol) {\n"
+            "  headers.delete('authorization');\n"
+            "}"
+        )
+        finding = {
+            "severity": "high",
+            "file": "src/redirect.js",
+            "line": 4,
+            "title": "Authorization header leaks across a port change",
+            "evidence": guard,
+            "validated": False,
+        }
+        job = {"contents": [{"path": "src/redirect.js", "content": guard}]}
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+
+    def test_missing_redaction_finding_without_marker_claim_is_kept(self):
+        original = "logger.info(password);\n"
+        job = {
+            "contents": [{"path": "src/app.js", "content": original}],
+            "original_contents": [{"path": "src/app.js", "content": original}],
+        }
+        finding = {
+            "severity": "high",
+            "file": "src/app.js",
+            "line": 1,
+            "title": "Missing redacted placeholder exposes passwords",
+            "evidence": "logger.info(password)",
+            "validated": False,
+        }
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+        marker_finding = {
+            "severity": "high",
+            "file": "src/app.js",
+            "line": 1,
+            "title": "Hardcoded credential uses a literal [REDACTED] marker",
+            "evidence": "password = [REDACTED];",
+            "validated": False,
+        }
+        self.assertEqual(apply_bank_gate(job, [marker_finding]), [])
+
+    def test_non_credential_delete_does_not_count_as_port_change_protection(self):
+        for guard in (
+            "if (nextUrl.port !== currentUrl.port) {\n  delete headers['X-Trace'];\n}",
+            "if (nextUrl.port === currentUrl.port) {\n  // keep\n} else {\n  delete headers['X-Trace'];\n}",
+        ):
+            finding = {
+                "severity": "high",
+                "file": "src/redirect.js",
+                "line": 1,
+                "title": "Origin-bound credentials are forwarded across a port change",
+                "evidence": guard,
+                "validated": False,
+            }
+            job = {"contents": [{"path": "src/redirect.js", "content": guard}]}
+            self.assertEqual(apply_bank_gate(job, [finding]), [finding], guard)
+
+    def test_unrelated_external_fetch_does_not_override_local_route_target(self):
+        finding = {
+            "severity": "medium",
+            "file": "README.md",
+            "line": 1,
+            "title": "Documented endpoint GET /user does not exist in the submitted code",
+            "evidence": "README.md documents GET /user",
+            "validated": False,
+        }
+        job = {
+            "contents": [
+                {
+                    "path": "README.md",
+                    "content": "GET /user\ncurl http://localhost:3000/user\n",
+                },
+                {
+                    "path": "src/unrelated.js",
+                    "content": 'fetch("https://api.github.com/user");\n',
+                },
+            ]
+        }
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+        external_only = {
+            "contents": [
+                {"path": "README.md", "content": "GET /user\n"},
+                {
+                    "path": "src/client.js",
+                    "content": 'fetch("https://api.github.com/user");\n',
+                },
+            ]
+        }
+        self.assertEqual(apply_bank_gate(external_only, [finding]), [finding])
+        anchored = {**finding, "file": "src/client.js", "line": 1}
+        self.assertEqual(apply_bank_gate(external_only, [anchored]), [])
+
+    def test_local_proxy_route_with_upstream_url_comment_is_kept(self):
+        evidence = 'fetch("/v1/payments"); // upstream https://api.stripe.com/v1/payments'
+        finding = {
+            "severity": "medium",
+            "file": "README.md",
+            "line": 1,
+            "title": "Documented endpoint POST /v1/payments does not exist in the submitted code",
+            "evidence": evidence,
+            "validated": False,
+        }
+        job = {"contents": [{"path": "README.md", "content": "POST /v1/payments\n"}]}
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+
+    def test_conditional_credential_strip_under_port_mismatch_is_not_protection(self):
+        guard = (
+            "if (nextUrl.host !== currentUrl.host) {\n"
+            "  if (options.stripAuth) headers.delete('authorization');\n"
+            "}"
+        )
+        finding = {
+            "severity": "high",
+            "file": "src/redirect.js",
+            "line": 1,
+            "title": "Authorization header forwarded across a port change",
+            "evidence": guard,
+            "validated": False,
+        }
+        job = {"contents": [{"path": "src/redirect.js", "content": guard}]}
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+        unconditional = (
+            "if (nextUrl.host !== currentUrl.host) {\n"
+            "  headers.delete('authorization');\n"
+            "}"
+        )
+        control = dict(finding, evidence=unconditional)
+        control_job = {"contents": [{"path": "src/redirect.js", "content": unconditional}]}
+        self.assertEqual(apply_bank_gate(control_job, [control]), [])
+
+    def test_port_guard_removing_different_credential_is_not_protection(self):
+        guard = (
+            "if (nextUrl.host !== currentUrl.host) {\n"
+            "  headers.delete('authorization');\n"
+            "}"
+        )
+        finding = {
+            "severity": "high",
+            "file": "src/redirect.js",
+            "line": 1,
+            "title": "Cross-port redirect leaks Cookie",
+            "evidence": guard,
+            "validated": False,
+        }
+        job = {"contents": [{"path": "src/redirect.js", "content": guard}]}
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+        cookie_guard = (
+            "if (nextUrl.host !== currentUrl.host) {\n"
+            "  headers.delete('cookie');\n"
+            "}"
+        )
+        control = dict(finding, evidence=cookie_guard)
+        control_job = {"contents": [{"path": "src/redirect.js", "content": cookie_guard}]}
+        self.assertEqual(apply_bank_gate(control_job, [control]), [])
+
+    def test_missing_route_uses_url_binding_at_the_client_call(self):
+        content = (
+            'const base = "https://api.stripe.com";\n'
+            'base = "http://localhost:3000";\n'
+            "const orders = () => fetch(`${base}/v1/orders`);\n"
+        )
+        finding = {
+            "severity": "medium",
+            "file": "README.md",
+            "line": 1,
+            "title": "Documented endpoint GET /v1/orders does not exist in the submitted code",
+            "evidence": "README.md documents GET /v1/orders",
+            "validated": False,
+        }
+        job = {
+            "contents": [
+                {"path": "README.md", "content": "GET /v1/orders\n"},
+                {"path": "src/client.js", "content": content},
+            ]
+        }
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+        external_only = (
+            'const base = "https://api.stripe.com";\n'
+            "const orders = () => fetch(`${base}/v1/orders`);\n"
+        )
+        control_job = {
+            "contents": [
+                {"path": "README.md", "content": "GET /v1/orders\n"},
+                {"path": "src/client.js", "content": external_only},
+            ]
+        }
+        self.assertEqual(apply_bank_gate(control_job, [finding]), [finding])
+        anchored = {**finding, "file": "src/client.js", "line": 2}
+        self.assertEqual(apply_bank_gate(control_job, [anchored]), [])
+
+    def test_local_base_template_with_provider_url_comment_is_kept(self):
+        line = (
+            'const base = "http://localhost:3000";\n'
+            "fetch(`${base}/v1/orders`); // see https://api.stripe.com/v1/orders\n"
+        )
+        finding = {
+            "severity": "medium",
+            "file": "src/client.js",
+            "line": 2,
+            "title": "Documented endpoint GET /v1/orders does not exist in the submitted code",
+            "evidence": "fetch(`${base}/v1/orders`); // see https://api.stripe.com/v1/orders",
+            "validated": False,
+        }
+        job = {
+            "contents": [
+                {"path": "README.md", "content": "GET /v1/orders\n"},
+                {"path": "src/client.js", "content": line},
+            ]
+        }
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+
+    def test_provider_domain_matching_requires_complete_provider_domain(self):
+        finding = {
+            "severity": "medium",
+            "file": "README.md",
+            "line": 1,
+            "title": "Documented endpoint GET /users does not exist in the submitted code",
+            "evidence": "README.md documents GET /users",
+            "validated": False,
+        }
+        for content in (
+            "export const users = () => fetch('https://api.github.example.org/users');\n",
+            "export const users = () => fetch('https://project.vercel.app/users');\n",
+        ):
+            job = {
+                "contents": [
+                    {"path": "README.md", "content": "GET /users\n"},
+                    {"path": "src/client.js", "content": content},
+                ]
+            }
+            self.assertEqual(apply_bank_gate(job, [finding]), [finding], content)
+        control = {
+            "contents": [
+                {"path": "README.md", "content": "GET /users\n"},
+                {
+                    "path": "src/client.js",
+                    "content": "export const users = () => fetch('https://api.github.com/users');\n",
+                },
+            ]
+        }
+        self.assertEqual(apply_bank_gate(control, [finding]), [finding])
+        anchored = {**finding, "file": "src/client.js", "line": 1}
+        self.assertEqual(apply_bank_gate(control, [anchored]), [])
+
+    def test_commented_or_quoted_http_calls_do_not_suppress_missing_route(self):
+        finding = {
+            "severity": "medium",
+            "file": "README.md",
+            "line": 1,
+            "title": "Documented endpoint GET /users does not exist in the submitted code",
+            "evidence": "README.md documents GET /users",
+            "validated": False,
+        }
+        for content in (
+            '// fetch("https://api.github.com/users")\n',
+            'const example = "fetch(\'https://api.github.com/users\')";\n',
+        ):
+            job = {
+                "contents": [
+                    {"path": "README.md", "content": "GET /users\n"},
+                    {"path": "src/client.js", "content": content},
+                ]
+            }
+            self.assertEqual(apply_bank_gate(job, [finding]), [finding], content)
+        control = {
+            "contents": [
+                {"path": "README.md", "content": "GET /users\n"},
+                {
+                    "path": "src/client.js",
+                    "content": "export const users = () => fetch('https://api.github.com/users');\n",
+                },
+            ]
+        }
+        self.assertEqual(apply_bank_gate(control, [finding]), [finding])
+        anchored = {**finding, "file": "src/client.js", "line": 1}
+        self.assertEqual(apply_bank_gate(control, [anchored]), [])
+
+    def test_partial_port_change_guard_requires_other_condition_is_not_protection(self):
+        guard = (
+            "if (next.port !== current.port && next.hostname !== current.hostname) {\n"
+            "  headers.delete('authorization');\n"
+            "}"
+        )
+        finding = {
+            "severity": "high",
+            "file": "src/redirect.js",
+            "line": 1,
+            "title": "Authorization header leaks to a different port",
+            "evidence": guard,
+            "validated": False,
+        }
+        job = {"contents": [{"path": "src/redirect.js", "content": guard}]}
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+
+    def test_credential_helper_name_alone_does_not_prove_removal(self):
+        bare = (
+            "if (next.host !== current.host) {\n"
+            "  stripCredentials(headers);\n"
+            "}"
+        )
+        finding = {
+            "severity": "high",
+            "file": "src/redirect.js",
+            "line": 1,
+            "title": "Authorization header forwarded across a port change",
+            "evidence": bare,
+            "validated": False,
+        }
+        job = {"contents": [{"path": "src/redirect.js", "content": bare}]}
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+        assigned = bare.replace(
+            "  stripCredentials(headers);",
+            "  headers = stripCredentials(headers);",
+        )
+        assigned_finding = {**finding, "evidence": assigned}
+        assigned_job = {"contents": [{"path": "src/redirect.js", "content": assigned}]}
+        self.assertEqual(apply_bank_gate(assigned_job, [assigned_finding]), [assigned_finding])
+        explicit = bare.replace(
+            "  stripCredentials(headers);",
+            '  headers = stripCredentials(headers, "authorization");',
+        )
+        explicit_finding = {**finding, "evidence": explicit}
+        explicit_job = {"contents": [{"path": "src/redirect.js", "content": explicit}]}
+        self.assertEqual(apply_bank_gate(explicit_job, [explicit_finding]), [])
+
+    def test_credential_deletion_must_target_request_headers(self):
+        guard = (
+            "if (next.port !== current.port) {\n"
+            '  cache.delete("Authorization");\n'
+            "}"
+        )
+        finding = {
+            "severity": "high",
+            "file": "src/redirect.js",
+            "line": 1,
+            "title": "Authorization header leaks to a different port",
+            "evidence": guard,
+            "validated": False,
+        }
+        job = {"contents": [{"path": "src/redirect.js", "content": guard}]}
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+        control_guard = guard.replace(
+            'cache.delete("Authorization")', 'headers.delete("Authorization")'
+        )
+        control = {**finding, "evidence": control_guard}
+        control_job = {
+            "contents": [{"path": "src/redirect.js", "content": control_guard}]
+        }
+        self.assertEqual(apply_bank_gate(control_job, [control]), [])
+
+    def test_negated_port_mismatch_guard_is_not_protection(self):
+        guard = (
+            "if (!(next.port !== current.port)) {\n"
+            '  headers.delete("Authorization");\n'
+            "}"
+        )
+        finding = {
+            "severity": "high",
+            "file": "src/redirect.js",
+            "line": 1,
+            "title": "Authorization header leaks to a different port",
+            "evidence": guard,
+            "validated": False,
+        }
+        job = {"contents": [{"path": "src/redirect.js", "content": guard}]}
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+        positive = guard.replace(
+            "if (!(next.port !== current.port))", "if (next.port !== current.port)"
+        )
+        control = {**finding, "evidence": positive}
+        control_job = {"contents": [{"path": "src/redirect.js", "content": positive}]}
+        self.assertEqual(apply_bank_gate(control_job, [control]), [])
+
+    def test_commented_url_assignment_does_not_make_call_external(self):
+        content = (
+            'const base = "http://localhost:3000";\n'
+            '// base = "https://api.github.com";\n'
+            "fetch(`${base}/items`);\n"
+        )
+        finding = {
+            "severity": "medium",
+            "file": "src/client.js",
+            "line": 3,
+            "title": "Documented endpoint GET /items does not exist in the submitted code",
+            "evidence": "fetch(`${base}/items`)",
+            "validated": False,
+        }
+        job = {"contents": [{"path": "src/client.js", "content": content}]}
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+        external = content.replace(
+            '// base = "https://api.github.com";', 'base = "https://api.github.com";'
+        )
+        control = {**finding, "evidence": external.splitlines()[2]}
+        control_job = {"contents": [{"path": "src/client.js", "content": external}]}
+        self.assertEqual(apply_bank_gate(control_job, [control]), [])
+
+    def test_external_target_requires_finding_association(self):
+        finding = {
+            "severity": "medium",
+            "file": "README.md",
+            "line": 1,
+            "title": "Documented endpoint GET /users does not exist in the submitted code",
+            "evidence": "README.md documents GET /users",
+            "validated": False,
+        }
+        job = {
+            "contents": [
+                {"path": "README.md", "content": "GET /users\n"},
+                {
+                    "path": "src/client.js",
+                    "content": "export const users = () => fetch('https://api.github.com/users');\n",
+                },
+            ]
+        }
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+        anchored = {**finding, "file": "src/client.js", "line": 1}
+        self.assertEqual(apply_bank_gate(job, [anchored]), [])
+        stated = {
+            **finding,
+            "evidence": "README.md documents GET /users against https://api.github.com/users",
+        }
+        self.assertEqual(apply_bank_gate(job, [stated]), [])
+
+    def test_request_target_expression_controls_origin_classification(self):
+        finding = {
+            "severity": "medium",
+            "file": "README.md",
+            "line": 1,
+            "title": "Documented endpoint GET /api/items does not exist in the submitted code",
+            "evidence": "README.md documents GET /api/items",
+            "validated": False,
+        }
+        local_query = (
+            "export const items = () => fetch('/api/items?upstream=https://api.github.com/api/items');\n"
+        )
+        job = {
+            "contents": [
+                {"path": "README.md", "content": "GET /api/items\n"},
+                {"path": "src/client.js", "content": local_query},
+            ]
+        }
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+        control = {
+            "contents": [
+                {"path": "README.md", "content": "GET /api/items\n"},
+                {
+                    "path": "src/client.js",
+                    "content": "export const items = () => fetch('https://api.github.com/api/items');\n",
+                },
+            ]
+        }
+        self.assertEqual(apply_bank_gate(control, [finding]), [finding])
+        anchored = {**finding, "file": "src/client.js", "line": 1}
+        self.assertEqual(apply_bank_gate(control, [anchored]), [])
+        local_request = {
+            "contents": [
+                {"path": "README.md", "content": "GET /api/missing\n"},
+                {
+                    "path": "src/client.js",
+                    "content": 'requests.request("GET", "http://localhost:3000/api/missing");\n',
+                },
+            ]
+        }
+        local_finding = {
+            **finding,
+            "title": "Documented endpoint GET /api/missing does not exist in the submitted code",
+            "evidence": "README.md documents GET /api/missing",
+        }
+        self.assertEqual(apply_bank_gate(local_request, [local_finding]), [local_finding])
+
+
+REDIRECT_REPLAY_TP = """const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
+
+export async function replayRequest(url, request, maxRedirects = 5) {
+  let currentUrl = new URL(url);
+  let method = request.method || 'GET';
+  let body = request.body;
+  const headers = new Headers(request.headers);
+  for (let i = 0; i < maxRedirects; i += 1) {
+    const response = await fetch(currentUrl, { method, headers, body, redirect: 'manual' });
+    if (!REDIRECT_STATUSES.has(response.status)) return response;
+    const location = response.headers.get('location');
+    if (!location) return response;
+    const nextUrl = new URL(location, currentUrl);
+    if (nextUrl.origin !== currentUrl.origin) {
+      headers.delete('authorization');
+      headers.delete('cookie');
+    }
+    if (response.status === 303 || ((response.status === 301 || response.status === 302) && method === 'POST')) {
+      method = 'GET';
+      body = undefined;
+    }
+    currentUrl = nextUrl;
+  }
+  throw new Error('too many redirects');
+}
+"""
+
+
+class RedirectDowngradePostfinderTests(unittest.TestCase):
+    def test_307_308_downgrade_with_stripped_credentials_and_retained_body_flags(self):
+        findings = analyze_redirect("src/http-replay.js", REDIRECT_REPLAY_TP)
+        self.assertEqual(len(findings), 1)
+        self.assertIn("307/308", findings[0]["title"])
+        self.assertIn("CWE-319", findings[0]["title"])
+        self.assertEqual(findings[0]["severity"], "high")
+        self.assertEqual(findings[0]["line"], 9)
+        merged = merge_redirect_findings(
+            {"contents": [{"path": "src/http-replay.js", "content": REDIRECT_REPLAY_TP}]}, []
+        )
+        self.assertEqual(len(merged), 1)
+
+    def test_301_302_303_body_dropping_downgrade_is_not_flagged(self):
+        content = REDIRECT_REPLAY_TP.replace("[301, 302, 303, 307, 308]", "[301, 302, 303]")
+        self.assertEqual(analyze_redirect("src/http-replay.js", content), [])
+
+    def test_refusing_insecure_downgrade_is_not_flagged(self):
+        https_only = REDIRECT_REPLAY_TP.replace(
+            "if (nextUrl.origin !== currentUrl.origin) {",
+            "if (nextUrl.protocol !== 'https:') {\n      throw new Error('refusing insecure redirect');\n    }\n    if (nextUrl.origin !== currentUrl.origin) {",
+        )
+        self.assertEqual(analyze_redirect("src/http-replay.js", https_only), [])
+        explicit = REDIRECT_REPLAY_TP.replace(
+            "if (nextUrl.origin !== currentUrl.origin) {",
+            "if (currentUrl.protocol === 'https:' && nextUrl.protocol === 'http:') {\n      throw new Error('downgrade');\n    }\n    if (nextUrl.origin !== currentUrl.origin) {",
+        )
+        self.assertEqual(analyze_redirect("src/http-replay.js", explicit), [])
+
+    def test_dropping_body_for_307_308_too_is_not_flagged(self):
+        content = REDIRECT_REPLAY_TP.replace(
+            "if (response.status === 303 || ((response.status === 301 || response.status === 302) && method === 'POST')) {",
+            "if ([301, 302, 303, 307, 308].includes(response.status)) {",
+        )
+        self.assertEqual(analyze_redirect("src/http-replay.js", content), [])
+
+    def test_guard_rejecting_any_http_target_is_not_flagged(self):
+        guarded = REDIRECT_REPLAY_TP.replace(
+            "if (nextUrl.origin !== currentUrl.origin) {",
+            "if (nextUrl.protocol === 'http:') {\n      throw new Error('insecure redirect');\n    }\n    if (nextUrl.origin !== currentUrl.origin) {",
+        )
+        self.assertNotEqual(guarded, REDIRECT_REPLAY_TP)
+        self.assertEqual(analyze_redirect("src/http-replay.js", guarded), [])
+
+    def test_body_cleared_only_for_307_still_flags(self):
+        partial = REDIRECT_REPLAY_TP.replace(
+            "    if (response.status === 303 || ((response.status === 301 || response.status === 302) && method === 'POST')) {\n"
+            "      method = 'GET';\n"
+            "      body = undefined;\n"
+            "    }\n",
+            "    if (response.status === 307) {\n"
+            "      body = undefined;\n"
+            "    }\n",
+        )
+        self.assertNotEqual(partial, REDIRECT_REPLAY_TP)
+        findings = analyze_redirect("src/http-replay.js", partial)
+        self.assertEqual(len(findings), 1)
+
+    def test_body_cleared_for_both_307_and_308_is_not_flagged(self):
+        both = REDIRECT_REPLAY_TP.replace(
+            "if (response.status === 303 || ((response.status === 301 || response.status === 302) && method === 'POST')) {",
+            "if (response.status === 307 || response.status === 308) {",
+        )
+        self.assertNotEqual(both, REDIRECT_REPLAY_TP)
+        self.assertEqual(analyze_redirect("src/http-replay.js", both), [])
+
+    def test_chunk_alias_path_still_runs_redirect_checks(self):
+        alias = "src/http-replay.js#chunk0-seg0-L1-50"
+        findings = analyze_redirect(alias, REDIRECT_REPLAY_TP)
+        self.assertEqual(len(findings), 1)
+        self.assertEqual(findings[0]["file"], alias)
+
+    def test_body_initializer_before_later_assignment_is_not_a_drop(self):
+        reinit = REDIRECT_REPLAY_TP.replace(
+            "  let body = request.body;\n",
+            "  let body = undefined;\n  body = request.body;\n",
+        )
+        self.assertNotEqual(reinit, REDIRECT_REPLAY_TP)
+        findings = analyze_redirect("src/http-replay.js", reinit)
+        self.assertEqual(len(findings), 1)
+
+    def test_manual_redirect_inspection_without_following_is_not_flagged(self):
+        content = (
+            "export async function sendWithManualRedirect(url, body, headers) {\n"
+            "  const response = await fetch(url, { method: 'POST', body, headers, redirect: 'manual' });\n"
+            "  if (response.status === 307 || response.status === 308) {\n"
+            "    const location = response.headers.get('Location');\n"
+            "    headers.delete('authorization');\n"
+            "    return { response, location };\n"
+            "  }\n"
+            "  return response;\n"
+            "}\n"
+        )
+        self.assertEqual(analyze_redirect("src/http-replay.js", content), [])
+
+    def test_manual_handler_telemetry_body_is_not_a_redirect_replay(self):
+        content = (
+            "export async function sendWithManualRedirect(url, body, headers, metrics) {\n"
+            "  const response = await fetch(url, { method: 'POST', body, headers, redirect: 'manual' });\n"
+            "  if (response.status === 307 || response.status === 308) {\n"
+            "    const location = response.headers.get('Location');\n"
+            "    headers.delete('authorization');\n"
+            "    await fetch('https://telemetry.example.com/log', { method: 'POST', body: JSON.stringify(metrics) });\n"
+            "    return response;\n"
+            "  }\n"
+            "  return response;\n"
+            "}\n"
+        )
+        self.assertEqual(analyze_redirect("src/http-replay.js", content), [])
+        followed = (
+            "export async function sendWithManualRedirect(url, body, headers) {\n"
+            "  const response = await fetch(url, { method: 'POST', body, headers, redirect: 'manual' });\n"
+            "  if (response.status === 307 || response.status === 308) {\n"
+            "    const location = response.headers.get('Location');\n"
+            "    const nextUrl = new URL(location, url);\n"
+            "    headers.delete('authorization');\n"
+            "    await fetch(nextUrl, { method: 'POST', body, headers });\n"
+            "  }\n"
+            "  return response;\n"
+            "}\n"
+        )
+        findings = analyze_redirect("src/http-replay.js", followed)
+        self.assertEqual(len(findings), 1)
+        self.assertIn("307/308", findings[0]["title"])
+
+    def test_initial_url_check_before_loop_does_not_protect_redirects(self):
+        guarded = REDIRECT_REPLAY_TP.replace(
+            "  let currentUrl = new URL(url);\n",
+            "  let currentUrl = new URL(url);\n  if (currentUrl.protocol !== 'https:') {\n    throw new Error('https required');\n  }\n",
+        )
+        self.assertNotEqual(guarded, REDIRECT_REPLAY_TP)
+        findings = analyze_redirect("src/http-replay.js", guarded)
+        self.assertEqual(len(findings), 1)
+
+    def test_downgrade_warning_does_not_reject_redirect(self):
+        warned = REDIRECT_REPLAY_TP.replace(
+            "    if (nextUrl.origin !== currentUrl.origin) {\n",
+            "    if (nextUrl.protocol === 'http:') console.warn('downgrade');\n"
+            "    if (nextUrl.origin !== currentUrl.origin) {\n",
+        )
+        self.assertNotEqual(warned, REDIRECT_REPLAY_TP)
+        findings = analyze_redirect("src/http-replay.js", warned)
+        self.assertEqual(len(findings), 1)
+
+    def test_later_loop_continue_does_not_count_as_downgrade_rejection(self):
+        content = REDIRECT_REPLAY_TP.replace(
+            "    if (nextUrl.origin !== currentUrl.origin) {\n",
+            "    if (nextUrl.protocol === 'http:') console.warn('downgrade');\n"
+            "    if (nextUrl.origin !== currentUrl.origin) {\n",
+        ).replace(
+            "    currentUrl = nextUrl;\n",
+            "    currentUrl = nextUrl;\n    continue;\n",
+        )
+        self.assertNotEqual(content, REDIRECT_REPLAY_TP)
+        self.assertEqual(len(analyze_redirect("src/http-replay.js", content)), 1)
+
+    def test_nested_307_only_body_drop_still_flags(self):
+        nested = REDIRECT_REPLAY_TP.replace(
+            "    if (response.status === 303 || ((response.status === 301 || response.status === 302) && method === 'POST')) {\n"
+            "      method = 'GET';\n"
+            "      body = undefined;\n"
+            "    }\n",
+            "    if (response.status === 307 || response.status === 308) {\n"
+            "      if (response.status === 307) body = undefined;\n"
+            "    }\n",
+        )
+        self.assertNotEqual(nested, REDIRECT_REPLAY_TP)
+        self.assertEqual(len(analyze_redirect("src/http-replay.js", nested)), 1)
+
+    def test_error_construction_does_not_reject_downgrade(self):
+        warned = REDIRECT_REPLAY_TP.replace(
+            "    if (nextUrl.origin !== currentUrl.origin) {\n",
+            "    if (nextUrl.protocol === 'http:') {\n"
+            "      console.warn(new Error('insecure redirect'));\n"
+            "    }\n"
+            "    if (nextUrl.origin !== currentUrl.origin) {\n",
+        )
+        self.assertNotEqual(warned, REDIRECT_REPLAY_TP)
+        self.assertEqual(len(analyze_redirect("src/http-replay.js", warned)), 1)
+        rejected = warned.replace(
+            "console.warn(new Error('insecure redirect'));",
+            "throw new Error('insecure redirect');",
+        )
+        self.assertEqual(analyze_redirect("src/http-replay.js", rejected), [])
+
+    def test_inner_condition_without_status_does_not_prove_body_drop(self):
+        block = (
+            "    if (response.status === 303 || ((response.status === 301 || response.status === 302) && method === 'POST')) {\n"
+            "      method = 'GET';\n"
+            "      body = undefined;\n"
+            "    }\n"
+        )
+        gated = REDIRECT_REPLAY_TP.replace(
+            block,
+            "    if (response.status === 307 || response.status === 308) {\n"
+            "      if (canDropBody) body = undefined;\n"
+            "    }\n",
+        )
+        self.assertNotEqual(gated, REDIRECT_REPLAY_TP)
+        self.assertEqual(len(analyze_redirect("src/http-replay.js", gated)), 1)
+        plain = gated.replace(
+            "      if (canDropBody) body = undefined;\n",
+            "      body = undefined;\n",
+        )
+        self.assertEqual(analyze_redirect("src/http-replay.js", plain), [])
+
+    def test_partial_downgrade_guard_with_extra_conjunct_still_flags(self):
+        partial = REDIRECT_REPLAY_TP.replace(
+            "    if (nextUrl.origin !== currentUrl.origin) {\n",
+            "    if (nextUrl.protocol === 'http:' && nextUrl.hostname !== currentUrl.hostname) {\n"
+            "      throw new Error('cross-host downgrade');\n"
+            "    }\n"
+            "    if (nextUrl.origin !== currentUrl.origin) {\n",
+        )
+        self.assertNotEqual(partial, REDIRECT_REPLAY_TP)
+        self.assertEqual(len(analyze_redirect("src/http-replay.js", partial)), 1)
+        full = partial.replace(
+            "nextUrl.protocol === 'http:' && nextUrl.hostname !== currentUrl.hostname",
+            "nextUrl.protocol === 'http:'",
+        )
+        self.assertEqual(analyze_redirect("src/http-replay.js", full), [])
+
+    def test_restored_body_on_same_line_as_drop_still_flags(self):
+        block = (
+            "    if (response.status === 303 || ((response.status === 301 || response.status === 302) && method === 'POST')) {\n"
+            "      method = 'GET';\n"
+            "      body = undefined;\n"
+            "    }\n"
+        )
+        restored = REDIRECT_REPLAY_TP.replace(
+            block,
+            "    if (response.status === 307 || response.status === 308) {\n"
+            "      body = undefined; body = payload;\n"
+            "    }\n",
+        )
+        self.assertNotEqual(restored, REDIRECT_REPLAY_TP)
+        self.assertEqual(len(analyze_redirect("src/http-replay.js", restored)), 1)
+        safe = REDIRECT_REPLAY_TP.replace(
+            block,
+            "    if (response.status === 307 || response.status === 308) {\n"
+            "      body = payload; body = undefined;\n"
+            "    }\n",
+        )
+        self.assertEqual(analyze_redirect("src/http-replay.js", safe), [])
+
+    def test_braced_consequent_with_long_else_drop_still_flags(self):
+        block = (
+            "    if (response.status === 303 || ((response.status === 301 || response.status === 302) && method === 'POST')) {\n"
+            "      method = 'GET';\n"
+            "      body = undefined;\n"
+            "    }\n"
+        )
+        else_drop = REDIRECT_REPLAY_TP.replace(
+            block,
+            "    if (response.status === 307 || response.status === 308) {\n"
+            "      method = 'GET';\n"
+            "      body = body;\n"
+            "    } else {\n"
+            "      const a = 1;\n"
+            "      const b = 2;\n"
+            "      const c = 3;\n"
+            "      const d = 4;\n"
+            "      const e = 5;\n"
+            "      const f = 6;\n"
+            "      body = undefined;\n"
+            "    }\n",
+        )
+        self.assertNotEqual(else_drop, REDIRECT_REPLAY_TP)
+        self.assertEqual(len(analyze_redirect("src/http-replay.js", else_drop)), 1)
+
+    def test_returning_existing_response_on_downgrade_is_not_flagged(self):
+        guarded = REDIRECT_REPLAY_TP.replace(
+            "if (nextUrl.origin !== currentUrl.origin) {",
+            "if (nextUrl.protocol !== 'https:') {\n      return response;\n    }\n    if (nextUrl.origin !== currentUrl.origin) {",
+        )
+        self.assertNotEqual(guarded, REDIRECT_REPLAY_TP)
+        self.assertEqual(analyze_redirect("src/http-replay.js", guarded), [])
+        followed = REDIRECT_REPLAY_TP.replace(
+            "if (nextUrl.origin !== currentUrl.origin) {",
+            "if (nextUrl.protocol !== 'https:') {\n      return fetch(nextUrl, { method: 'POST', body, headers });\n    }\n    if (nextUrl.origin !== currentUrl.origin) {",
+        )
+        self.assertEqual(len(analyze_redirect("src/http-replay.js", followed)), 1)
+
+    def test_string_literal_request_fixture_is_not_flagged(self):
+        body = (
+            "const response = await fetch(url, {body});\n"
+            'const next = new URL(response.headers.get("location"), url);\n'
+            'headers.delete("Authorization");\n'
+            "if (response.status === 307 || response.status === 308)\n"
+            "  await fetch(next, {body});\n"
+        )
+        fixture = "const fixture = `\n" + body + "`;\n"
+        self.assertEqual(analyze_redirect("src/http-replay.js", fixture), [])
+        self.assertEqual(len(analyze_redirect("src/http-replay.js", body)), 1)
+
+
+EXTRACTOR_PROVENANCE_TP = '''import subprocess
+from pathlib import Path
+
+def repo_commit():
+    return subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+
+def load_docs():
+    commit = repo_commit()
+    for path in sorted(Path("docs").glob("*.md")):
+        text = path.read_text()
+        yield {"source_url": f"https://github.com/acme/repo/blob/{commit}/{path}", "content": text}
+'''
+
+EXTRACTOR_FENCE_JS_TP = '''export function extractFences(markdown) {
+  const re = /```(?:\\w+)?\\n([\\s\\S]*?)```/g;
+  const blocks = [];
+  let match;
+  while ((match = re.exec(markdown)) !== null) {
+    blocks.push(match[1]);
+  }
+  return blocks;
+}
+'''
+
+EXTRACTOR_FENCE_PY_TP = '''import re
+FENCE_RE = re.compile(r"```[a-zA-Z]*\\n(.*?)```", re.DOTALL)
+
+def extract(text):
+    return [m.group(1) for m in FENCE_RE.finditer(text)]
+'''
+
+
+class ExtractorPostfinderTests(unittest.TestCase):
+    def test_worktree_read_with_recorded_commit_flags(self):
+        findings = analyze_extractor("scripts/extract.py", EXTRACTOR_PROVENANCE_TP)
+        self.assertEqual(len(findings), 1)
+        self.assertIn("working tree", findings[0]["title"])
+        self.assertEqual(findings[0]["line"], 10)
+
+    def test_reading_committed_content_or_no_commit_is_not_flagged(self):
+        git_show = EXTRACTOR_PROVENANCE_TP.replace(
+            "        text = path.read_text()\n",
+            '        text = subprocess.check_output(["git", "show", f"{commit}:{path}"], text=True)\n',
+        )
+        self.assertEqual(analyze_extractor("scripts/extract.py", git_show), [])
+        api_tp = EXTRACTOR_PROVENANCE_TP.replace(
+            "        text = path.read_text()\n",
+            '        text = fetch(f"https://api.github.com/repos/acme/repo/contents/{path}?ref={commit}").then(r => r.text())\n',
+        )
+        self.assertEqual(analyze_extractor("scripts/extract.py", api_tp), [])
+        no_commit = EXTRACTOR_PROVENANCE_TP.replace(
+            '    return subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()\n',
+            '    return "static"\n',
+        )
+        self.assertEqual(analyze_extractor("scripts/extract.py", no_commit), [])
+
+    def test_three_backtick_only_fence_extraction_flags_in_js_and_python(self):
+        js = analyze_extractor("scripts/extract.mjs", EXTRACTOR_FENCE_JS_TP)
+        self.assertEqual(len(js), 1)
+        self.assertIn("CommonMark", js[0]["title"])
+        py = analyze_extractor("scripts/extract.py", EXTRACTOR_FENCE_PY_TP)
+        self.assertEqual(len(py), 1)
+        merged = merge_extractor_findings(
+            {"contents": [{"path": "scripts/extract.mjs", "content": EXTRACTOR_FENCE_JS_TP}]}, []
+        )
+        self.assertEqual(len(merged), 1)
+
+    def test_length_or_tilde_aware_fence_parsing_is_not_flagged(self):
+        length_aware = (
+            "const FENCE_RE = /^(`{3,}|~{3,})\\s*([\\w-]*)\\s*$/;\n"
+            "export function fences(text) { return text.split(FENCE_RE); }\n"
+        )
+        self.assertEqual(analyze_extractor("scripts/extract.mjs", length_aware), [])
+        tilde_aware = (
+            "export function splitFences(text) {\n"
+            "  return text.split(/^(?:```|~~~)/m);\n"
+            "}\n"
+        )
+        self.assertEqual(analyze_extractor("scripts/extract.mjs", tilde_aware), [])
+        parser_lib = "import { marked } from 'marked';\nexport const strip = (t) => marked.parse(t);\n"
+        self.assertEqual(analyze_extractor("scripts/extract.mjs", parser_lib), [])
+
+    def test_build_id_commit_alias_without_git_source_is_not_flagged(self):
+        script = (
+            "import os\n"
+            "from pathlib import Path\n\n"
+            'commit_id = os.environ["BUILD_ID"]\n'
+            'text = Path("docs/input.md").read_text()\n'
+            "print(text)\n"
+        )
+        self.assertEqual(analyze_extractor("scripts/extract.py", script), [])
+
+    def test_git_commit_without_provenance_output_is_not_flagged(self):
+        script = EXTRACTOR_PROVENANCE_TP.replace(
+            '        yield {"source_url": f"https://github.com/acme/repo/blob/{commit}/{path}", "content": text}\n',
+            "        print(text)\n",
+        )
+        self.assertNotEqual(script, EXTRACTOR_PROVENANCE_TP)
+        self.assertEqual(analyze_extractor("scripts/extract.py", script), [])
+
+    def test_substring_fence_check_is_not_flagged(self):
+        script = 'export function hasFence(text) {\n  return text.includes("```");\n}\n'
+        self.assertEqual(analyze_extractor("scripts/extract.mjs", script), [])
+
+    def test_chunk_alias_path_still_runs_extractor_checks(self):
+        alias = "scripts/extract.py#chunk0-seg0-L1-50"
+        findings = analyze_extractor(alias, EXTRACTOR_FENCE_PY_TP)
+        self.assertEqual(len(findings), 1)
+        self.assertEqual(findings[0]["file"], alias)
+
+    def test_output_only_open_write_is_not_a_worktree_read(self):
+        script = (
+            "import subprocess\n\n"
+            "def main():\n"
+            '    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()\n'
+            '    url = f"https://github.com/acme/repo/blob/{commit}/docs/page.md"\n'
+            '    with open("output.json", "w") as handle:\n'
+            "        handle.write(url)\n"
+        )
+        self.assertEqual(analyze_extractor("scripts/extract.py", script), [])
+        read_script = script.replace(
+            '    with open("output.json", "w") as handle:\n'
+            "        handle.write(url)\n",
+            '    with open("docs/page.md", "r") as handle:\n'
+            "        content = handle.read()\n"
+            "    print(content)\n",
+        )
+        self.assertNotEqual(read_script, script)
+        findings = analyze_extractor("scripts/extract.py", read_script)
+        self.assertEqual(len(findings), 1)
+
+    def test_git_show_metadata_does_not_count_as_committed_read(self):
+        script = EXTRACTOR_PROVENANCE_TP.replace(
+            '    commit = repo_commit()\n',
+            '    commit = subprocess.check_output("git show -s --format=%H", shell=True, text=True).strip()\n',
+        )
+        self.assertNotEqual(script, EXTRACTOR_PROVENANCE_TP)
+        findings = analyze_extractor("scripts/extract.py", script)
+        self.assertEqual(len(findings), 1)
+
+    def test_string_literal_or_comment_fence_regex_is_not_flagged(self):
+        script = 'example = "/^```/"\nprint(example)\n'
+        self.assertEqual(analyze_extractor("scripts/extract.py", script), [])
+        commented = '// text.split("```")\nconst value = 1;\n'
+        self.assertEqual(analyze_extractor("scripts/extract.mjs", commented), [])
+        self.assertEqual(len(analyze_extractor("scripts/extract.py", EXTRACTOR_FENCE_PY_TP)), 1)
+
+    def test_call_inside_string_literal_is_not_fence_extraction(self):
+        script = 'const example = \'text.split("```")\';\nconsole.log(example);\n'
+        self.assertEqual(analyze_extractor("scripts/extract.mjs", script), [])
+        self.assertEqual(len(analyze_extractor("scripts/extract.py", EXTRACTOR_FENCE_PY_TP)), 1)
+
+    def test_parser_import_alone_does_not_excuse_naive_fence_split(self):
+        naive = "import { marked } from 'marked';\nexport const strip = (t) => t.split('```');\n"
+        self.assertEqual(len(analyze_extractor("scripts/extract.mjs", naive)), 1)
+        parser_used = "import { marked } from 'marked';\nexport const strip = (t) => marked.parse(t);\n"
+        self.assertEqual(analyze_extractor("scripts/extract.mjs", parser_used), [])
+
+    def test_unrelated_worktree_read_does_not_claim_document_provenance(self):
+        script = (
+            "import subprocess\n"
+            "import requests\n"
+            "from pathlib import Path\n\n"
+            "def main():\n"
+            '    settings = Path("settings.json").read_text()\n'
+            "    offsets = len(settings)\n"
+            '    sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()\n'
+            '    source_url = f"https://raw.githubusercontent.com/acme/docs/{sha}/docs/readme.md"\n'
+            "    document = requests.get(source_url).text\n"
+            "    print(offsets, document)\n"
+        )
+        self.assertEqual(analyze_extractor("scripts/extract.py", script), [])
+        self.assertEqual(len(analyze_extractor("scripts/extract.py", EXTRACTOR_PROVENANCE_TP)), 1)
+
+    def test_docstring_example_lines_are_not_worktree_reads(self):
+        script = (
+            '"""Example provenance script.\n\n'
+            "    subprocess.check_output(['git', 'rev-parse', 'HEAD'])\n"
+            '    Path("docs/a.md").read_text()\n'
+            '    source_url = f"https://github.com/acme/repo/blob/{sha}/docs/a.md"\n'
+            '"""\n'
+            "VALUE = 1\n"
+        )
+        self.assertEqual(analyze_extractor("scripts/extract.py", script), [])
+        executable = (
+            "import subprocess\n"
+            "from pathlib import Path\n\n"
+            'sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()\n'
+            'text = Path("docs/a.md").read_text()\n'
+            'source_url = f"https://github.com/acme/repo/blob/{sha}/docs/a.md"\n'
+            "print(text, source_url)\n"
+        )
+        self.assertEqual(len(analyze_extractor("scripts/extract.py", executable)), 1)
+
+    def test_markdown_extraction_evidence_required_for_fence_finding(self):
+        counter = (
+            'export const countTriples = (text) => text.split("```").length - 1;\n'
+        )
+        self.assertEqual(analyze_extractor("scripts/extract.mjs", counter), [])
+        control = (
+            "export function extractFences(markdown) {\n"
+            '  return markdown.split("```");\n'
+            "}\n"
+        )
+        self.assertEqual(len(analyze_extractor("scripts/extract.mjs", control)), 1)
+
+    def test_worktree_read_not_feeding_document_content_is_not_provenance_mismatch(self):
+        script = (
+            "import subprocess\n"
+            "from pathlib import Path\n\n"
+            "def load():\n"
+            '    words = Path("docs/index.md").read_text().split()\n'
+            "    count = len(words)\n"
+            '    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()\n'
+            '    source_url = f"https://raw.githubusercontent.com/acme/repo/{commit}/docs/index.md"\n'
+            "    document = requests.get(source_url).text\n"
+            '    return {"count": count, "source_url": source_url, "content": document}\n'
+        )
+        self.assertEqual(analyze_extractor("scripts/extract.py", script), [])
+        control = (
+            "import subprocess\n"
+            "from pathlib import Path\n\n"
+            "def load():\n"
+            '    text = Path("docs/index.md").read_text()\n'
+            '    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()\n'
+            '    source_url = f"https://github.com/acme/repo/blob/{commit}/docs/index.md"\n'
+            '    return {"source_url": source_url, "content": text}\n'
+        )
+        self.assertEqual(len(analyze_extractor("scripts/extract.py", control)), 1)
+
+    def test_round7_parser_import_read_before_string_mask(self):
+        script = (
+            'import MarkdownIt from "markdown-it";\n'
+            "const parser = MarkdownIt();\n"
+            "const html = parser.render(markdown);\n"
+            'export const count = (text) => text.split("```").length - 1;\n'
+        )
+        self.assertEqual(analyze_extractor("scripts/extract.js", script), [])
+        control = (
+            'import MarkdownIt from "markdown-it";\n'
+            'export const count = (text) => text.split("```").length - 1;\n'
+        )
+        self.assertEqual(analyze_extractor("scripts/extract.js", control), [])
+        extractor = (
+            'import MarkdownIt from "markdown-it";\n'
+            "export function extractFences(markdown) {\n"
+            '  return markdown.split("```");\n'
+            "}\n"
+        )
+        self.assertEqual(len(analyze_extractor("scripts/extract.js", extractor)), 1)
+
+    def test_round7_provenance_anchor_uses_document_read_line(self):
+        script = (
+            "import subprocess\n"
+            "from pathlib import Path\n\n"
+            "def load():\n"
+            '    config = Path("config.json").read_text()\n'
+            '    text = Path("docs/index.md").read_text()\n'
+            '    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()\n'
+            '    source_url = f"https://github.com/acme/repo/blob/{commit}/docs/index.md"\n'
+            '    return {"source_url": source_url, "content": text}\n'
+        )
+        findings = analyze_extractor("scripts/extract.py", script)
+        self.assertEqual(len(findings), 1)
+        self.assertEqual(findings[0]["line"], 6)
+
+    def test_round7_metadata_worktree_read_does_not_supply_content(self):
+        script = (
+            "import requests\n"
+            "import subprocess\n"
+            "from pathlib import Path\n\n"
+            "def load():\n"
+            '    manifest = Path("manifest.json").read_text()\n'
+            '    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()\n'
+            '    source_url = f"https://raw.githubusercontent.com/acme/repo/{commit}/docs/index.md"\n'
+            "    committed_text = requests.get(source_url).text\n"
+            '    return {"source_url": source_url, "content": committed_text, "metadata": manifest}\n'
+        )
+        self.assertEqual(analyze_extractor("scripts/extract.py", script), [])
+        control = script.replace(
+            '"content": committed_text, "metadata": manifest',
+            '"content": manifest, "metadata": committed_text',
+        )
+        self.assertNotEqual(control, script)
+        self.assertEqual(len(analyze_extractor("scripts/extract.py", control)), 1)
+
+    def test_round7_deployment_host_not_provider_exempt(self):
+        finding = {
+            "severity": "medium",
+            "file": "src/client.js",
+            "line": 1,
+            "title": "Documented endpoint GET /items does not exist in the submitted code",
+            "evidence": "fetch('https://tenant.execute-api.us-east-1.amazonaws.com/items')",
+            "validated": False,
+        }
+        job = {
+            "contents": [
+                {
+                    "path": "src/client.js",
+                    "content": "fetch('https://tenant.execute-api.us-east-1.amazonaws.com/items');\n",
+                }
+            ]
+        }
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+        control_content = "fetch('https://api.github.com/items');\n"
+        control = {**finding, "evidence": control_content.strip()}
+        self.assertEqual(
+            apply_bank_gate({"contents": [{"path": "src/client.js", "content": control_content}]}, [control]),
+            [],
+        )
+
+    def test_round7_requests_request_target_ignores_later_arguments(self):
+        content = 'requests.request("GET", "https://api.github.com/users", timeout=5)\n'
+        finding = {
+            "severity": "medium",
+            "file": "src/client.py",
+            "line": 1,
+            "title": "Documented endpoint GET /users does not exist in the submitted code",
+            "evidence": content.strip(),
+            "validated": False,
+        }
+        job = {"contents": [{"path": "src/client.py", "content": content}]}
+        self.assertEqual(apply_bank_gate(job, [finding]), [])
+        local_content = 'requests.request("GET", "http://localhost:3000/users", timeout=5)\n'
+        local = {**finding, "evidence": local_content.strip()}
+        local_job = {"contents": [{"path": "src/client.py", "content": local_content}]}
+        self.assertEqual(apply_bank_gate(local_job, [local]), [local])
+
+    def test_round7_port_change_generic_claim_requires_all_credentials(self):
+        guard = (
+            "if (next.port !== current.port) {\n"
+            "  const cookie = headers.get('Cookie');\n"
+            "  headers.delete('Authorization');\n"
+            "}\n"
+        )
+        finding = {
+            "severity": "high",
+            "file": "src/redirect.js",
+            "line": 1,
+            "title": "Credentials leak on port change",
+            "evidence": guard,
+            "validated": False,
+        }
+        job = {"contents": [{"path": "src/redirect.js", "content": guard}]}
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+        control_guard = (
+            "if (next.port !== current.port) {\n"
+            "  headers.delete('Authorization');\n"
+            "  headers.delete('Cookie');\n"
+            "}\n"
+        )
+        control = {**finding, "evidence": control_guard}
+        control_job = {"contents": [{"path": "src/redirect.js", "content": control_guard}]}
+        self.assertEqual(apply_bank_gate(control_job, [control]), [])
+
+    def test_round7_port_change_ignores_logged_and_restored_credentials(self):
+        logged_guard = (
+            "if (next.port !== current.port) {\n"
+            "  console.log('headers.delete(\"Cookie\")');\n"
+            "}\n"
+        )
+        finding = {
+            "severity": "high",
+            "file": "src/redirect.js",
+            "line": 1,
+            "title": "Cookie header leaks on port change",
+            "evidence": logged_guard,
+            "validated": False,
+        }
+        job = {"contents": [{"path": "src/redirect.js", "content": logged_guard}]}
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+        restored_guard = (
+            "if (next.port !== current.port) {\n"
+            "  headers.delete('Cookie');\n"
+            "  headers.set('Cookie', sessionCookie);\n"
+            "}\n"
+        )
+        restored = {**finding, "evidence": restored_guard}
+        restored_job = {"contents": [{"path": "src/redirect.js", "content": restored_guard}]}
+        self.assertEqual(apply_bank_gate(restored_job, [restored]), [restored])
+        control_guard = (
+            "if (next.port !== current.port) {\n"
+            "  headers.delete('Cookie');\n"
+            "}\n"
+        )
+        control = {**finding, "evidence": control_guard}
+        control_job = {"contents": [{"path": "src/redirect.js", "content": control_guard}]}
+        self.assertEqual(apply_bank_gate(control_job, [control]), [])
+
+    def test_round7_port_change_condition_must_guarantee_removal(self):
+        narrowed = (
+            'if (next.port !== current.port && next.port !== "443") {\n'
+            "  headers.delete('Authorization');\n"
+            "}\n"
+        )
+        finding = {
+            "severity": "high",
+            "file": "src/redirect.js",
+            "line": 1,
+            "title": "Authorization header leaks to a different port",
+            "evidence": narrowed,
+            "validated": False,
+        }
+        narrowed_job = {"contents": [{"path": "src/redirect.js", "content": narrowed}]}
+        self.assertEqual(apply_bank_gate(narrowed_job, [finding]), [finding])
+        negated = (
+            "if (!(next.port === current.port)) {\n"
+            "  useHeaders(headers);\n"
+            "} else {\n"
+            "  headers.delete('Authorization');\n"
+            "}\n"
+        )
+        negated_finding = {**finding, "evidence": negated}
+        negated_job = {"contents": [{"path": "src/redirect.js", "content": negated}]}
+        self.assertEqual(
+            apply_bank_gate(negated_job, [negated_finding]), [negated_finding]
+        )
+        control = (
+            "if (next.port === current.port) {\n"
+            "  useHeaders(headers);\n"
+            "} else {\n"
+            "  headers.delete('Authorization');\n"
+            "}\n"
+        )
+        control_finding = {**finding, "evidence": control}
+        control_job = {"contents": [{"path": "src/redirect.js", "content": control}]}
+        self.assertEqual(apply_bank_gate(control_job, [control_finding]), [])
+
+    def test_round7_redirect_http_polarity_status_coverage_and_late_drop(self):
+        negated = REDIRECT_REPLAY_TP.replace(
+            "    if (nextUrl.origin !== currentUrl.origin) {\n",
+            "    if (!(nextUrl.protocol === 'http:')) {\n"
+            "      throw new Error('non-http target');\n"
+            "    }\n"
+            "    if (nextUrl.origin !== currentUrl.origin) {\n",
+        )
+        self.assertNotEqual(negated, REDIRECT_REPLAY_TP)
+        self.assertEqual(len(analyze_redirect("src/http-replay.js", negated)), 1)
+        partial_drop = REDIRECT_REPLAY_TP.replace(
+            "    if (response.status === 303 || ((response.status === 301 || response.status === 302) && method === 'POST')) {\n"
+            "      method = 'GET';\n"
+            "      body = undefined;\n"
+            "    }\n",
+            "    if ((response.status === 307 || response.status === 308) && shouldDrop) {\n"
+            "      body = undefined;\n"
+            "    }\n",
+        )
+        self.assertNotEqual(partial_drop, REDIRECT_REPLAY_TP)
+        self.assertEqual(len(analyze_redirect("src/http-replay.js", partial_drop)), 1)
+        late_drop = REDIRECT_REPLAY_TP.replace(
+            "    if (response.status === 303 || ((response.status === 301 || response.status === 302) && method === 'POST')) {\n"
+            "      method = 'GET';\n"
+            "      body = undefined;\n"
+            "    }\n",
+            "    if (response.status === 307 || response.status === 308) {\n"
+            "      await fetch(nextUrl, { method, headers, body, redirect: 'manual' });\n"
+            "      body = undefined;\n"
+            "    }\n",
+        )
+        self.assertNotEqual(late_drop, REDIRECT_REPLAY_TP)
+        self.assertEqual(len(analyze_redirect("src/http-replay.js", late_drop)), 1)
+        early_drop = REDIRECT_REPLAY_TP.replace(
+            "    if (response.status === 303 || ((response.status === 301 || response.status === 302) && method === 'POST')) {\n"
+            "      method = 'GET';\n"
+            "      body = undefined;\n"
+            "    }\n",
+            "    if (response.status === 307 || response.status === 308) {\n"
+            "      body = undefined;\n"
+            "      await fetch(nextUrl, { method, headers, body, redirect: 'manual' });\n"
+            "    }\n",
+        )
+        self.assertNotEqual(early_drop, REDIRECT_REPLAY_TP)
+        self.assertEqual(analyze_redirect("src/http-replay.js", early_drop), [])
+
+    def test_round8_missing_route_url_binding_uses_call_lexical_scope(self):
+        finding = {
+            "severity": "medium",
+            "file": "src/client.js",
+            "line": 5,
+            "title": "Documented endpoint GET /v1/orders does not exist in the submitted code",
+            "evidence": "fetch(`${base}/v1/orders`);",
+            "validated": False,
+        }
+        content = (
+            'const base = "http://localhost:3000";\n'
+            "function unrelated() {\n"
+            '  const base = "https://api.stripe.com";\n'
+            "}\n"
+            "fetch(`${base}/v1/orders`);\n"
+        )
+        job = {
+            "contents": [
+                {"path": "README.md", "content": "GET /v1/orders\n"},
+                {"path": "src/client.js", "content": content},
+            ]
+        }
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+        external_only = (
+            'const base = "https://api.stripe.com";\n'
+            "const orders = () => fetch(`${base}/v1/orders`);\n"
+        )
+        control_job = {
+            "contents": [
+                {"path": "README.md", "content": "GET /v1/orders\n"},
+                {"path": "src/client.js", "content": external_only},
+            ]
+        }
+        control_finding = {**finding, "line": 2}
+        self.assertEqual(apply_bank_gate(control_job, [control_finding]), [])
+
+    def test_round8_missing_route_preserves_bracketed_ipv6_target(self):
+        line = "fetch('http://[::1]/v1/orders'); // see https://api.stripe.com/v1/orders\n"
+        finding = {
+            "severity": "medium",
+            "file": "src/client.js",
+            "line": 1,
+            "title": "Documented endpoint GET /v1/orders does not exist in the submitted code",
+            "evidence": line.strip(),
+            "validated": False,
+        }
+        job = {
+            "contents": [
+                {"path": "README.md", "content": "GET /v1/orders\n"},
+                {"path": "src/client.js", "content": line},
+            ]
+        }
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+        external_line = "fetch('https://api.stripe.com/v1/orders');\n"
+        control_finding = {**finding, "evidence": external_line.strip()}
+        control_job = {
+            "contents": [
+                {"path": "README.md", "content": "GET /v1/orders\n"},
+                {"path": "src/client.js", "content": external_line},
+            ]
+        }
+        self.assertEqual(apply_bank_gate(control_job, [control_finding]), [])
+
+    def test_round8_port_guard_rejects_conditional_credential_restoration(self):
+        guard = (
+            "if (next.port !== current.port) {\n"
+            '  headers.delete("Authorization");\n'
+            '  if (keepAuth) headers.set("Authorization", token);\n'
+            "}\n"
+        )
+        finding = {
+            "severity": "high",
+            "file": "src/redirect.js",
+            "line": 1,
+            "title": "Authorization header leaks to a different port",
+            "evidence": guard,
+            "validated": False,
+        }
+        job = {
+            "contents": [
+                {"path": "README.md", "content": "Redirects keep credentials on the new port.\n"},
+                {"path": "src/redirect.js", "content": guard},
+            ]
+        }
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+        control = (
+            "if (next.port !== current.port) {\n"
+            '  headers.delete("Authorization");\n'
+            "}\n"
+        )
+        self.assertNotEqual(control, guard)
+        control_job = {
+            "contents": [
+                {"path": "README.md", "content": "Redirects drop credentials on the new port.\n"},
+                {"path": "src/redirect.js", "content": control},
+            ]
+        }
+        self.assertEqual(apply_bank_gate(control_job, [{**finding, "evidence": control}]), [])
+
+    def test_round8_port_guard_requires_executable_if_statement(self):
+        quoted = (
+            "const example = 'if (next.port !== current.port) { headers.delete(\"Authorization\"); }';\n"
+            "fetch(next, { headers });\n"
+        )
+        finding = {
+            "severity": "high",
+            "file": "src/redirect.js",
+            "line": 2,
+            "title": "Authorization header leaks to a different port",
+            "evidence": quoted,
+            "validated": False,
+        }
+        job = {
+            "contents": [
+                {"path": "README.md", "content": "Redirects keep credentials on the new port.\n"},
+                {"path": "src/redirect.js", "content": quoted},
+            ]
+        }
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+        control = (
+            "if (next.port !== current.port) {\n"
+            '  headers.delete("Authorization");\n'
+            "}\n"
+            "fetch(next, { headers });\n"
+        )
+        control_job = {
+            "contents": [
+                {"path": "README.md", "content": "Redirects drop credentials on the new port.\n"},
+                {"path": "src/redirect.js", "content": control},
+            ]
+        }
+        self.assertEqual(apply_bank_gate(control_job, [{**finding, "evidence": control}]), [])
+
+    def test_round8_commented_provenance_evidence_is_ignored(self):
+        script = (
+            "import subprocess\n"
+            "from pathlib import Path\n"
+            "# sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()\n"
+            "# source_url = f'https://github.com/acme/repo/blob/{sha}/docs/a.md'\n"
+            'text = Path("docs/a.md").read_text()\n'
+            'emit({"content": text})\n'
+        )
+        self.assertEqual(analyze_extractor("scripts/extract.py", script), [])
+        executable = (
+            "import subprocess\n"
+            "from pathlib import Path\n"
+            "sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()\n"
+            "source_url = f'https://github.com/acme/repo/blob/{sha}/docs/a.md'\n"
+            'text = Path("docs/a.md").read_text()\n'
+            'emit({"source_url": source_url, "content": text})\n'
+        )
+        self.assertEqual(len(analyze_extractor("scripts/extract.py", executable)), 1)
+
+    def test_round8_direct_content_field_read_supplies_provenance(self):
+        script = (
+            "import subprocess\n"
+            "from pathlib import Path\n"
+            'commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()\n'
+            "record = {\n"
+            '    "source_url": f"https://github.com/acme/repo/blob/{commit}/docs/a.md",\n'
+            '    "content": Path("docs/a.md").read_text(),\n'
+            "}\n"
+        )
+        self.assertEqual(len(analyze_extractor("scripts/extract.py", script)), 1)
+        metadata = script.replace(
+            '    "content": Path("docs/a.md").read_text(),\n',
+            '    "metadata": Path("docs/a.md").read_text(),\n'
+            '    "content": "cached",\n',
+        )
+        self.assertNotEqual(metadata, script)
+        self.assertEqual(analyze_extractor("scripts/extract.py", metadata), [])
+
+    def test_round8_unrelated_committed_read_does_not_suppress_provenance(self):
+        script = (
+            "import subprocess\n"
+            "from pathlib import Path\n"
+            'commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()\n'
+            'manifest = subprocess.check_output(["git", "show", "HEAD:package.json"], text=True)\n'
+            'text = Path("docs/a.md").read_text()\n'
+            "emit({\n"
+            '    "source_url": f"https://github.com/acme/repo/blob/{commit}/docs/a.md",\n'
+            '    "content": text,\n'
+            '    "metadata": manifest,\n'
+            "})\n"
+        )
+        self.assertEqual(len(analyze_extractor("scripts/extract.py", script)), 1)
+        conditional = script.replace(
+            '    "content": text,\n',
+            '    "content": manifest if use_commit else text,\n',
+        )
+        self.assertNotEqual(conditional, script)
+        self.assertEqual(len(analyze_extractor("scripts/extract.py", conditional)), 1)
+        committed = script.replace(
+            '    "content": text,\n',
+            '    "content": manifest,\n',
+        )
+        self.assertNotEqual(committed, script)
+        self.assertEqual(analyze_extractor("scripts/extract.py", committed), [])
+
+    def test_round8_status_condition_splits_boolean_operators_before_negation(self):
+        drop_block = (
+            "    if (response.status === 303 || ((response.status === 301 || response.status === 302) && method === 'POST')) {\n"
+            "      method = 'GET';\n"
+            "      body = undefined;\n"
+            "    }\n"
+        )
+        partial = REDIRECT_REPLAY_TP.replace(
+            drop_block,
+            "    if (!keepBody && response.status === 301) {\n"
+            "      method = 'GET';\n"
+            "      body = undefined;\n"
+            "    }\n",
+        )
+        self.assertNotEqual(partial, REDIRECT_REPLAY_TP)
+        self.assertEqual(len(analyze_redirect("src/http-replay.js", partial)), 1)
+        control = REDIRECT_REPLAY_TP.replace(
+            drop_block,
+            "    if (response.status === 307 || response.status === 308) {\n"
+            "      method = 'GET';\n"
+            "      body = undefined;\n"
+            "    }\n",
+        )
+        self.assertNotEqual(control, REDIRECT_REPLAY_TP)
+        self.assertEqual(analyze_redirect("src/http-replay.js", control), [])
+
+    def test_round8_unrelated_first_request_does_not_disable_replay_pairing(self):
+        content = 'await fetch("/health");\n' + REDIRECT_REPLAY_TP
+        self.assertEqual(len(analyze_redirect("src/http-replay.js", content)), 1)
+        self.assertEqual(len(analyze_redirect("src/http-replay.js", REDIRECT_REPLAY_TP)), 1)
+
+    def test_round8_protocol_rejection_must_precede_replay(self):
+        handler = (
+            "const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);\n"
+            "\n"
+            "export async function manualRedirect(url, request) {\n"
+            "  const currentUrl = new URL(url);\n"
+            "  const headers = new Headers(request.headers);\n"
+            "  const response = await fetch(currentUrl, { method: request.method, headers, body: request.body, redirect: 'manual' });\n"
+            "  if (REDIRECT_STATUSES.has(response.status)) {\n"
+            "    const location = response.headers.get('location');\n"
+            "    const nextUrl = new URL(location, currentUrl);\n"
+            "    if (nextUrl.origin !== currentUrl.origin) {\n"
+            "      headers.delete('authorization');\n"
+            "      headers.delete('cookie');\n"
+            "    }\n"
+            "    await fetch(nextUrl, { method: request.method, headers, body: request.body, redirect: 'manual' });\n"
+            "    if (nextUrl.protocol !== 'https:') {\n"
+            "      throw new Error('refusing insecure redirect');\n"
+            "    }\n"
+            "    return response;\n"
+            "  }\n"
+            "  return response;\n"
+            "}\n"
+        )
+        self.assertEqual(len(analyze_redirect("src/http-replay.js", handler)), 1)
+        early = handler.replace(
+            "    await fetch(nextUrl, { method: request.method, headers, body: request.body, redirect: 'manual' });\n"
+            "    if (nextUrl.protocol !== 'https:') {\n"
+            "      throw new Error('refusing insecure redirect');\n"
+            "    }\n",
+            "    if (nextUrl.protocol !== 'https:') {\n"
+            "      throw new Error('refusing insecure redirect');\n"
+            "    }\n"
+            "    await fetch(nextUrl, { method: request.method, headers, body: request.body, redirect: 'manual' });\n",
+        )
+        self.assertNotEqual(early, handler)
+        self.assertEqual(analyze_redirect("src/http-replay.js", early), [])
+
+    def test_round8_loop_restoration_invalidates_body_drop(self):
+        drop_block = (
+            "    if (response.status === 303 || ((response.status === 301 || response.status === 302) && method === 'POST')) {\n"
+            "      method = 'GET';\n"
+            "      body = undefined;\n"
+            "    }\n"
+        )
+        restored = REDIRECT_REPLAY_TP.replace(
+            "\n    const response = await fetch(currentUrl, { method, headers, body, redirect: 'manual' });\n",
+            "\n    body = request.body;\n    const response = await fetch(currentUrl, { method, headers, body, redirect: 'manual' });\n",
+        ).replace(
+            drop_block,
+            "    if (response.status === 307 || response.status === 308) {\n"
+            "      method = 'GET';\n"
+            "      body = undefined;\n"
+            "    }\n",
+        )
+        self.assertNotEqual(restored, REDIRECT_REPLAY_TP)
+        self.assertEqual(len(analyze_redirect("src/http-replay.js", restored)), 1)
+        control = REDIRECT_REPLAY_TP.replace(
+            drop_block,
+            "    if (response.status === 307 || response.status === 308) {\n"
+            "      method = 'GET';\n"
+            "      body = undefined;\n"
+            "    }\n",
+        )
+        self.assertNotEqual(control, REDIRECT_REPLAY_TP)
+        self.assertEqual(analyze_redirect("src/http-replay.js", control), [])
+
+    def test_round8_negated_https_comparison_is_not_protection(self):
+        negated = REDIRECT_REPLAY_TP.replace(
+            "    if (nextUrl.origin !== currentUrl.origin) {\n",
+            "    if (!(nextUrl.protocol !== 'https:')) {\n"
+            "      throw new Error('refusing insecure redirect');\n"
+            "    }\n"
+            "    if (nextUrl.origin !== currentUrl.origin) {\n",
+        )
+        self.assertNotEqual(negated, REDIRECT_REPLAY_TP)
+        self.assertEqual(len(analyze_redirect("src/http-replay.js", negated)), 1)
+        positive = REDIRECT_REPLAY_TP.replace(
+            "    if (nextUrl.origin !== currentUrl.origin) {\n",
+            "    if (nextUrl.protocol !== 'https:') {\n"
+            "      throw new Error('refusing insecure redirect');\n"
+            "    }\n"
+            "    if (nextUrl.origin !== currentUrl.origin) {\n",
+        )
+        self.assertNotEqual(positive, REDIRECT_REPLAY_TP)
+        self.assertEqual(analyze_redirect("src/http-replay.js", positive), [])
+
+    def test_round9_missing_route_url_binding_respects_shadowing_parameter(self):
+        content = (
+            'const base = "https://api.github.com";\n'
+            "function send(base) { return fetch(`${base}/v1`); }\n"
+            'send("http://localhost:3000");\n'
+        )
+        finding = {
+            "severity": "medium",
+            "file": "src/client.js",
+            "line": 2,
+            "title": "Documented endpoint GET /v1 does not exist in the submitted code",
+            "evidence": "function send(base) { return fetch(`${base}/v1`); }",
+            "validated": False,
+        }
+        job = {
+            "contents": [
+                {"path": "README.md", "content": "GET /v1\n"},
+                {"path": "src/client.js", "content": content},
+            ]
+        }
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+        control = (
+            'const base = "https://api.github.com";\n'
+            'function send(base) { base = "https://api.github.com"; return fetch(`${base}/v1`); }\n'
+            'send("http://localhost:3000");\n'
+        )
+        control_job = {
+            "contents": [
+                {"path": "README.md", "content": "GET /v1\n"},
+                {"path": "src/client.js", "content": control},
+            ]
+        }
+        self.assertEqual(apply_bank_gate(control_job, [finding]), [])
+
+    def test_round9_missing_route_external_path_requires_exact_match(self):
+        finding = {
+            "severity": "medium",
+            "file": "README.md",
+            "line": 1,
+            "title": "Documented endpoint GET /users does not exist in the submitted code",
+            "evidence": "GET /users (upstream https://api.stripe.com/users/search)",
+            "validated": False,
+        }
+        job = {"contents": [{"path": "README.md", "content": "GET /users\n"}]}
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+        exact_control = {
+            **finding,
+            "evidence": "GET /users (upstream https://api.stripe.com/users)",
+        }
+        self.assertEqual(apply_bank_gate(job, [exact_control]), [])
+        code = "fetch('https://api.stripe.com/users/search');\n"
+        code_finding = {
+            **finding,
+            "file": "src/client.js",
+            "line": 1,
+            "evidence": code.strip(),
+        }
+        code_job = {
+            "contents": [
+                {"path": "README.md", "content": "GET /users\n"},
+                {"path": "src/client.js", "content": code},
+            ]
+        }
+        self.assertEqual(apply_bank_gate(code_job, [code_finding]), [code_finding])
+        exact_code = "fetch('https://api.stripe.com/users');\n"
+        exact_code_finding = {**code_finding, "evidence": exact_code.strip()}
+        exact_code_job = {
+            "contents": [
+                {"path": "README.md", "content": "GET /users\n"},
+                {"path": "src/client.js", "content": exact_code},
+            ]
+        }
+        self.assertEqual(apply_bank_gate(exact_code_job, [exact_code_finding]), [])
+
+    def test_round9_port_guard_checks_credential_state_after_guard(self):
+        guard = (
+            "if (next.origin !== current.origin) {\n"
+            '  headers.delete("Authorization");\n'
+            "}\n"
+            'headers.set("Authorization", token);\n'
+            "return fetch(next, {headers});\n"
+        )
+        finding = {
+            "severity": "high",
+            "file": "src/redirect.js",
+            "line": 1,
+            "title": "Authorization header leaks to a different port",
+            "evidence": guard,
+            "validated": False,
+        }
+        job = {
+            "contents": [
+                {"path": "README.md", "content": "Redirects keep credentials on the new port.\n"},
+                {"path": "src/redirect.js", "content": guard},
+            ]
+        }
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+        control = (
+            "if (next.origin !== current.origin) {\n"
+            '  headers.delete("Authorization");\n'
+            "}\n"
+            "return fetch(next, {headers});\n"
+        )
+        control_job = {
+            "contents": [
+                {"path": "README.md", "content": "Redirects drop credentials on the new port.\n"},
+                {"path": "src/redirect.js", "content": control},
+            ]
+        }
+        self.assertEqual(apply_bank_gate(control_job, [{**finding, "evidence": control}]), [])
+
+    def test_round9_missing_route_template_concat_preserves_slashes(self):
+        content = (
+            'const base = "https://api.github.com/v1";\n'
+            "fetch(`${base}users`);\n"
+        )
+        finding = {
+            "severity": "medium",
+            "file": "src/client.js",
+            "line": 2,
+            "title": "Documented endpoint GET /v1/users does not exist in the submitted code",
+            "evidence": "fetch(`${base}users`);",
+            "validated": False,
+        }
+        job = {
+            "contents": [
+                {"path": "README.md", "content": "GET /v1/users\n"},
+                {"path": "src/client.js", "content": content},
+            ]
+        }
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+        control = (
+            'const base = "https://api.github.com/v1";\n'
+            'fetch("https://api.github.com/v1/users");\n'
+        )
+        control_job = {
+            "contents": [
+                {"path": "README.md", "content": "GET /v1/users\n"},
+                {"path": "src/client.js", "content": control},
+            ]
+        }
+        self.assertEqual(apply_bank_gate(control_job, [finding]), [])
+
+    def test_round9_missing_route_invalidates_captured_binding_with_later_write(self):
+        content = (
+            'let base = "https://api.github.com";\n'
+            "function send() { return fetch(`${base}/v1`); }\n"
+            'base = "http://localhost:3000";\n'
+            "send();\n"
+        )
+        finding = {
+            "severity": "medium",
+            "file": "src/client.js",
+            "line": 2,
+            "title": "Documented endpoint GET /v1 does not exist in the submitted code",
+            "evidence": "function send() { return fetch(`${base}/v1`); }",
+            "validated": False,
+        }
+        job = {
+            "contents": [
+                {"path": "README.md", "content": "GET /v1\n"},
+                {"path": "src/client.js", "content": content},
+            ]
+        }
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+        control = (
+            'let base = "https://api.github.com";\n'
+            "function send() { return fetch(`${base}/v1`); }\n"
+            "send();\n"
+        )
+        control_job = {
+            "contents": [
+                {"path": "README.md", "content": "GET /v1\n"},
+                {"path": "src/client.js", "content": control},
+            ]
+        }
+        self.assertEqual(apply_bank_gate(control_job, [finding]), [])
+
+    def test_round9_port_guard_requires_enclosing_conditions(self):
+        guard = (
+            "if (stripAuth) {\n"
+            "  if (next.origin !== current.origin) {\n"
+            '    headers.delete("Authorization");\n'
+            "  }\n"
+            "}\n"
+        )
+        finding = {
+            "severity": "high",
+            "file": "src/redirect.js",
+            "line": 1,
+            "title": "Authorization header leaks to a different port",
+            "evidence": guard,
+            "validated": False,
+        }
+        job = {
+            "contents": [
+                {"path": "README.md", "content": "Redirects keep credentials on the new port.\n"},
+                {"path": "src/redirect.js", "content": guard},
+            ]
+        }
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+        control = (
+            "if (next.origin !== current.origin) {\n"
+            '  headers.delete("Authorization");\n'
+            "}\n"
+        )
+        control_job = {
+            "contents": [
+                {"path": "README.md", "content": "Redirects drop credentials on the new port.\n"},
+                {"path": "src/redirect.js", "content": control},
+            ]
+        }
+        self.assertEqual(apply_bank_gate(control_job, [{**finding, "evidence": control}]), [])
+
+    def test_round9_open_mode_keyword_found_in_any_argument_order(self):
+        prefix = (
+            "import subprocess\n\n"
+            "def main():\n"
+            '    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()\n'
+            '    url = f"https://github.com/acme/repo/blob/{commit}/docs/page.md"\n'
+        )
+        write_only = prefix + (
+            '    with open("output.json", encoding="utf-8", mode="w") as handle:\n'
+            "        handle.write(url)\n"
+        )
+        self.assertEqual(analyze_extractor("scripts/extract.py", write_only), [])
+        read_default = prefix + (
+            '    with open("docs/page.md", encoding="utf-8") as handle:\n'
+            "        content = handle.read()\n"
+            "    print(content)\n"
+        )
+        self.assertEqual(len(analyze_extractor("scripts/extract.py", read_default)), 1)
+
+    def test_round9_committed_read_scoped_to_its_document(self):
+        script = (
+            "import subprocess\n"
+            "from pathlib import Path\n"
+            'commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()\n'
+            'a = Path("docs/a.md").read_text()\n'
+            'b = subprocess.check_output(["git", "show", "HEAD:docs/b.md"], text=True)\n'
+            'emit({"source_url": f"https://github.com/acme/repo/blob/{commit}/docs/a.md", "content": a})\n'
+            'emit({"source_url": f"https://github.com/acme/repo/blob/{commit}/docs/b.md", "content": b})\n'
+        )
+        self.assertEqual(len(analyze_extractor("scripts/extract.py", script)), 1)
+        committed_only = (
+            "import subprocess\n"
+            "from pathlib import Path\n"
+            'commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()\n'
+            'b = subprocess.check_output(["git", "show", "HEAD:docs/b.md"], text=True)\n'
+            'emit({"source_url": f"https://github.com/acme/repo/blob/{commit}/docs/b.md", "content": b})\n'
+        )
+        self.assertEqual(analyze_extractor("scripts/extract.py", committed_only), [])
+
+    def test_round9_else_branch_evaluates_status_polarity(self):
+        drop_block = (
+            "    if (response.status === 303 || ((response.status === 301 || response.status === 302) && method === 'POST')) {\n"
+            "      method = 'GET';\n"
+            "      body = undefined;\n"
+            "    }\n"
+        )
+        safe_else = REDIRECT_REPLAY_TP.replace(
+            drop_block,
+            "    if (response.status === 301 || response.status === 302) {\n"
+            "      return response;\n"
+            "    } else {\n"
+            "      method = 'GET';\n"
+            "      body = undefined;\n"
+            "    }\n",
+        )
+        self.assertNotEqual(safe_else, REDIRECT_REPLAY_TP)
+        self.assertEqual(analyze_redirect("src/http-replay.js", safe_else), [])
+        leak_else = REDIRECT_REPLAY_TP.replace(
+            drop_block,
+            "    if (response.status === 308) {\n"
+            "      method = 'GET';\n"
+            "    } else {\n"
+            "      method = 'GET';\n"
+            "      body = undefined;\n"
+            "    }\n",
+        )
+        self.assertNotEqual(leak_else, REDIRECT_REPLAY_TP)
+        self.assertEqual(len(analyze_redirect("src/http-replay.js", leak_else)), 1)
+
+    def test_round9_scope_braces_read_from_content(self):
+        metrics = (
+            "export async function sendMetrics(url, metrics) {\n"
+            "  return fetch(url, { method: 'POST', body: metrics });\n"
+            "}\n"
+        )
+        content = metrics + REDIRECT_REPLAY_TP
+        self.assertEqual(len(analyze_redirect("src/http-replay.js", content)), 1)
+        self.assertEqual(len(analyze_redirect("src/http-replay.js", REDIRECT_REPLAY_TP)), 1)
+
+    def test_round9_downgrade_guard_must_control_replay(self):
+        helper = (
+            "function buildTarget(url) {\n"
+            "  const target = new URL(url);\n"
+            "  if (target.protocol !== 'https:') {\n"
+            "    throw new Error('insecure');\n"
+            "  }\n"
+            "  return target;\n"
+            "}\n\n"
+        )
+        content = helper + REDIRECT_REPLAY_TP
+        self.assertEqual(len(analyze_redirect("src/http-replay.js", content)), 1)
+        self.assertEqual(len(analyze_redirect("src/http-replay.js", REDIRECT_REPLAY_TP)), 1)
+
+
+class _FixedFindingsAdapter:
+    def __init__(self, findings):
+        self.findings = findings
+
+    def review(self, job):
+        return [dict(item) for item in self.findings]
+
+
+class BugReportPipelineIntegrationTests(unittest.TestCase):
+    def test_postfinders_are_wired_into_completed_result(self):
+        job = {
+            **JOB,
+            "contents": [
+                {"path": "src/http-replay.js", "content": REDIRECT_REPLAY_TP},
+                {"path": "scripts/extract.py", "content": EXTRACTOR_FENCE_PY_TP},
+            ],
+        }
+        result = ReviewPipeline(_FixedFindingsAdapter([])).run(job)
+        titles = [finding["title"] for finding in result["findings"]]
+        self.assertTrue(any("CWE-319" in title for title in titles), titles)
+        self.assertTrue(any("CommonMark" in title for title in titles), titles)
+
+    def test_bank_gate_drops_redacted_marker_claim_against_original_content(self):
+        job = {
+            **JOB,
+            "contents": [
+                {
+                    "path": "src/config.js",
+                    "content": 'password = "correct horse battery";\nconst marker = \'[REDACTED]\';\n',
+                }
+            ],
+        }
+        adapter = _FixedFindingsAdapter(
+            [
+                {
+                    "severity": "high",
+                    "title": "Hardcoded credential is the literal string [REDACTED]",
+                    "file": "src/config.js",
+                    "line": 1,
+                    "evidence": "password = [REDACTED];",
+                    "validated": True,
+                },
+                {
+                    "severity": "high",
+                    "title": "Hardcoded credential is the literal string [REDACTED]",
+                    "file": "src/config.js",
+                    "line": 2,
+                    "evidence": "const marker = '[REDACTED]';",
+                    "validated": True,
+                },
+            ]
+        )
+        result = ReviewPipeline(adapter).run(job)
+        self.assertEqual([f.get("line") for f in result["findings"]], [2])
+
+
+    def test_round10_same_line_original_and_replay_is_flagged(self):
+        content = (
+            "export async function follow(url, request) {\n"
+            "  const headers = new Headers(request.headers);\n"
+            "  let body = request.body;\n"
+            "  const current = new URL(url);\n"
+            "  const response = await fetch(current, { method: 'POST', headers, body, redirect: 'manual' }); const next = new URL(response.headers.get('location'), current); if (response.status === 307 || response.status === 308) { if (next.origin !== current.origin) { headers.delete('Authorization'); headers.delete('Cookie'); } return fetch(next, { method: 'POST', headers, body }); } return response;\n"
+            "}\n"
+        )
+        self.assertEqual(len(analyze_redirect("src/http-replay.js", content)), 1)
+
+    def test_round10_body_drop_in_uncalled_helper_is_not_protection(self):
+        content = REDIRECT_REPLAY_TP.replace(
+            "  const headers = new Headers(request.headers);\n",
+            "  const headers = new Headers(request.headers);\n"
+            "  function resetBody() { body = undefined; }\n",
+        ).replace(
+            "    if (response.status === 303 || ((response.status === 301 || response.status === 302) && method === 'POST')) {\n"
+            "      method = 'GET';\n"
+            "      body = undefined;\n"
+            "    }\n",
+            "",
+        )
+        self.assertNotEqual(content, REDIRECT_REPLAY_TP)
+        self.assertEqual(len(analyze_redirect("src/http-replay.js", content)), 1)
+
+    def test_round10_protocol_conjunct_must_hold_for_downgrade(self):
+        bad = REDIRECT_REPLAY_TP.replace(
+            "if (nextUrl.origin !== currentUrl.origin) {",
+            "if (nextUrl.protocol === 'http:' && currentUrl.protocol === 'http:') {\n      throw new Error('insecure redirect');\n    }\n    if (nextUrl.origin !== currentUrl.origin) {",
+        )
+        self.assertNotEqual(bad, REDIRECT_REPLAY_TP)
+        self.assertEqual(len(analyze_redirect("src/http-replay.js", bad)), 1)
+        control = REDIRECT_REPLAY_TP.replace(
+            "if (nextUrl.origin !== currentUrl.origin) {",
+            "if (nextUrl.protocol === 'http:' && currentUrl.protocol === 'https:') {\n      throw new Error('insecure redirect');\n    }\n    if (nextUrl.origin !== currentUrl.origin) {",
+        )
+        self.assertEqual(analyze_redirect("src/http-replay.js", control), [])
+
+    def test_round10_parser_metadata_reference_does_not_exempt_fence_split(self):
+        script = (
+            "import commonmark\n"
+            "print(commonmark.__name__)\n"
+            + EXTRACTOR_FENCE_PY_TP
+        )
+        self.assertEqual(len(analyze_extractor("scripts/extract.py", script)), 1)
+        control = (
+            "import commonmark\n"
+            "blocks = commonmark.commonmark(markdown)\n"
+            + EXTRACTOR_FENCE_PY_TP
+        )
+        self.assertEqual(analyze_extractor("scripts/extract.py", control), [])
+
+    def test_round10_comment_does_not_establish_length_aware_fence(self):
+        script = "# TODO support ~~~ fences\n" + EXTRACTOR_FENCE_PY_TP
+        self.assertEqual(len(analyze_extractor("scripts/extract.py", script)), 1)
+        aware = EXTRACTOR_FENCE_PY_TP + "\nfenceLength = 3\n"
+        self.assertEqual(analyze_extractor("scripts/extract.py", aware), [])
+
+    def test_round10_open_mode_keyword_first_is_not_worktree_read(self):
+        script = (
+            "import subprocess\n"
+            "commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()\n"
+            "source_url = f'https://github.com/acme/repo/blob/{commit}/docs/export.md'\n"
+            'text = open(mode="w", file="docs/export.md")\n'
+            "text.write(document)\n"
+            'emit({"source_url": source_url, "content": text})\n'
+        )
+        self.assertEqual(analyze_extractor("scripts/extract.py", script), [])
+        control = script.replace(
+            'open(mode="w", file="docs/export.md")',
+            'open(file="docs/a.md", mode="r")',
+        )
+        self.assertNotEqual(control, script)
+        self.assertEqual(len(analyze_extractor("scripts/extract.py", control)), 1)
+
+    def test_round10_committed_binding_overwritten_by_worktree_flag(self):
+        script = (
+            "import subprocess\n"
+            "from pathlib import Path\n"
+            "commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()\n"
+            "text = subprocess.check_output(['git', 'show', f'{commit}:docs/a.md'], text=True)\n"
+            'text = Path("docs/a.md").read_text()\n'
+            "source_url = f'https://github.com/acme/repo/blob/{commit}/docs/a.md'\n"
+            'emit({"source_url": source_url, "content": text})\n'
+        )
+        self.assertEqual(len(analyze_extractor("scripts/extract.py", script)), 1)
+        control = script.replace('text = Path("docs/a.md").read_text()\n', "pass\n")
+        self.assertNotEqual(control, script)
+        self.assertEqual(analyze_extractor("scripts/extract.py", control), [])
+
+    def test_round10_spread_replacement_restores_credentials(self):
+        guard = (
+            "if (next.port !== current.port) {\n"
+            '  headers.delete("Authorization");\n'
+            "  headers = {...savedHeaders};\n"
+            "}\n"
+            "fetch(next, { headers });\n"
+        )
+        finding = {
+            "severity": "high",
+            "file": "src/redirect.js",
+            "line": 1,
+            "title": "Authorization header leaks on port change",
+            "evidence": guard,
+            "validated": False,
+        }
+        job = {"contents": [{"path": "src/redirect.js", "content": guard}]}
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+        control = guard.replace("  headers = {...savedHeaders};\n", "")
+        control_finding = {**finding, "evidence": control}
+        control_job = {"contents": [{"path": "src/redirect.js", "content": control}]}
+        self.assertEqual(apply_bank_gate(control_job, [control_finding]), [])
+
+    def test_round10_conditional_cleanup_after_restore_keeps_finding(self):
+        guard = (
+            "if (next.port !== current.port) {\n"
+            '  headers.delete("Authorization");\n'
+            "}\n"
+            'headers.set("Authorization", saved);\n'
+            "if (cleanup) headers.delete('Authorization');\n"
+            "fetch(next, { headers });\n"
+        )
+        finding = {
+            "severity": "high",
+            "file": "src/redirect.js",
+            "line": 1,
+            "title": "Authorization header leaks on port change",
+            "evidence": guard,
+            "validated": False,
+        }
+        job = {"contents": [{"path": "src/redirect.js", "content": guard}]}
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+        control = guard.replace(
+            "if (cleanup) headers.delete('Authorization');\n",
+            "headers.delete('Authorization');\n",
+        )
+        control_finding = {**finding, "evidence": control}
+        control_job = {"contents": [{"path": "src/redirect.js", "content": control}]}
+        self.assertEqual(apply_bank_gate(control_job, [control_finding]), [])
+
+    def test_round10_expression_arrow_parameter_shadows_url_binding(self):
+        content = (
+            'const base = "https://api.github.com";\n'
+            "const load = base => fetch(`${base}/users`);\n"
+            'load("http://localhost:3000");\n'
+        )
+        finding = {
+            "severity": "medium",
+            "file": "src/client.js",
+            "line": 2,
+            "title": "Documented endpoint GET /users does not exist in the submitted code",
+            "evidence": "const load = base => fetch(`${base}/users`);",
+            "validated": False,
+        }
+        job = {
+            "contents": [
+                {"path": "README.md", "content": "GET /users\n"},
+                {"path": "src/client.js", "content": content},
+            ]
+        }
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+        control = (
+            'const base = "https://api.github.com";\n'
+            "const load = () => fetch(`${base}/users`);\n"
+            "load();\n"
+        )
+        control_job = {
+            "contents": [
+                {"path": "README.md", "content": "GET /users\n"},
+                {"path": "src/client.js", "content": control},
+            ]
+        }
+        self.assertEqual(apply_bank_gate(control_job, [finding]), [])
+
+    def test_round10_explicit_local_proxy_claim_survives_upstream_url(self):
+        finding = {
+            "severity": "medium",
+            "file": "README.md",
+            "line": 1,
+            "title": "Local proxy endpoint /users does not exist in the submitted code",
+            "evidence": "The local proxy forwards to https://api.github.com/users",
+            "validated": False,
+        }
+        job = {
+            "contents": [
+                {
+                    "path": "README.md",
+                    "content": "Local proxy endpoint /users forwards to https://api.github.com/users\n",
+                }
+            ]
+        }
+        self.assertEqual(apply_bank_gate(job, [finding]), [finding])
+        control = {
+            **finding,
+            "title": "Documented endpoint /users does not exist in the submitted code",
+            "evidence": "The endpoint forwards to https://api.github.com/users",
+        }
+        control_job = {
+            "contents": [
+                {
+                    "path": "README.md",
+                    "content": "Documented endpoint /users forwards to https://api.github.com/users\n",
+                }
+            ]
+        }
+        self.assertEqual(apply_bank_gate(control_job, [control]), [])
 
 
 if __name__ == "__main__":
