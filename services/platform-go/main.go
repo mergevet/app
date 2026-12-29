@@ -1346,6 +1346,9 @@ func newHandlerWithOrchestratorUsersOutcomesAndRetriever(o *Orchestrator, author
 	githubApp := newGitHubAppServiceFromEnv(openReviews)
 	githubApp.setOutcomeBank(outcomeBank)
 	userAccounts.setGitHubApp(githubApp)
+	// Operator-only key issuance: loopback + admin token, never proxied by
+	// the dashboard nginx (see admin_issue_key.go).
+	mux.HandleFunc("POST /v1/internal/admin/api-keys", newAdminIssueKeyHandler(adminIssueKeyDeps{users: userAccounts}))
 	mux.HandleFunc("GET /v1/admin/overview", newAdminOverviewHandler(adminOverviewDeps{
 		orchestrator:  o,
 		users:         userAccounts,
@@ -1462,6 +1465,9 @@ func newHandler() http.Handler {
 	})
 }
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == "admin-issue-key" {
+		os.Exit(runAdminIssueKeyCLI(os.Args[2:]))
+	}
 	if status, handled := runEvalCLI(os.Args[1:]); handled {
 		os.Exit(status)
 	}

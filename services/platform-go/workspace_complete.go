@@ -606,7 +606,11 @@ func (s *userAccountStore) listAPIKeys(userID string) ([]ApiKeySummary, error) {
 func (s *userAccountStore) createAPIKey(userID, name string, scopes []string) (ApiKeySummary, string, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	return s.createAPIKeyLocked(userID, name, scopes)
+}
 
+// createAPIKeyLocked is createAPIKey for callers already holding s.mu.
+func (s *userAccountStore) createAPIKeyLocked(userID, name string, scopes []string) (ApiKeySummary, string, error) {
 	acct, ok := s.accountsByID[userID]
 	if !ok {
 		return ApiKeySummary{}, "", errUserNotFound
