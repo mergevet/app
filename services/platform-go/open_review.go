@@ -1834,6 +1834,9 @@ func (s *openReviewService) authenticatePersonalAPIKey(w http.ResponseWriter, r 
 		writeUserError(w, http.StatusForbidden, errAPIKeyMissingScope.Error())
 		return nil, false
 	}
+	if apiKeyHasScope(keyRec.Scopes, internalOperatorScope) {
+		user.InternalOperator = true
+	}
 	return user, true
 }
 
@@ -2809,7 +2812,10 @@ func (s *openReviewService) submitHandler() http.HandlerFunc {
 			return
 		}
 		quotaToken := uint64(0)
-		if authUser != nil {
+		if authUser != nil && authUser.InternalOperator {
+			log.Printf("veriforge platform: internal operator review quota bypass for user %s", sanitizeForLog(authUser.ID))
+		}
+		if authUser != nil && !authUser.InternalOperator {
 			if userSvc := s.getUserAccounts(); userSvc != nil && userSvc.store != nil {
 				key := authUser.ID + "|" + time.Now().UTC().Format("2006-01")
 				token, ok, plan, qerr := s.tryReserveQuotaToken(key, func() (int, int, string, error) {
