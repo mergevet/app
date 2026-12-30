@@ -40,6 +40,10 @@ services:
       VERIFORGE_PLATFORM_PORT: "8080"
       VERIFORGE_PLATFORM_AUTH_MODE: "enforced"
       VERIFORGE_PLATFORM_AUTH_IDENTITIES: "${VERIFORGE_PLATFORM_AUTH_IDENTITIES:?set VERIFORGE_PLATFORM_AUTH_IDENTITIES in the staging environment}"
+      # Sentry error monitoring (errors only, no tracing). Empty disables
+      # Sentry fail-open so the platform still starts and serves traffic.
+      SENTRY_DSN_PLATFORM: "${SENTRY_DSN_PLATFORM:-}"
+      SENTRY_ENVIRONMENT: "${SENTRY_ENVIRONMENT:-production}"
       VERIFORGE_AI_ANALYZE_URL: "${VERIFORGE_AI_ANALYZE_URL:-http://ai:8090/v1/analyze}"
       # The same provider budget the ai service runs with: an ASCII float
       # (surrounding whitespace trimmed) in (0, 3570]; the worker deadline
@@ -331,6 +335,10 @@ services:
       # Usage JSONL (tokens and cost only, mode 0600) on the shared metering
       # volume; the platform admin overview reads the aggregates.
       VERIFORGE_AI_METERING_LOG: "/var/lib/veriforge/metering/ai-usage.jsonl"
+      # Sentry error monitoring (errors only, no tracing). Empty disables
+      # Sentry fail-open without affecting request handling.
+      SENTRY_DSN_AI: "${SENTRY_DSN_AI:-}"
+      SENTRY_ENVIRONMENT: "${SENTRY_ENVIRONMENT:-production}"
     volumes:
       - metering:/var/lib/veriforge/metering
     expose: ["8090"]
@@ -419,7 +427,15 @@ services:
     build:
       args:
         VCS_REF: ${VCS_REF:-unknown}
+        # Static Vite SPA: the browser SDK DSN is compiled into the bundle at
+        # build time. Empty keeps Sentry disabled fail-open.
+        SENTRY_DSN_DASHBOARD: "${SENTRY_DSN_DASHBOARD:-}"
+        NEXT_PUBLIC_SENTRY_DSN_DASHBOARD: "${NEXT_PUBLIC_SENTRY_DSN_DASHBOARD:-}"
+        SENTRY_ENVIRONMENT: "${SENTRY_ENVIRONMENT:-production}"
       context: ./apps/dashboard
+    environment:
+      SENTRY_DSN_DASHBOARD: "${SENTRY_DSN_DASHBOARD:-}"
+      NEXT_PUBLIC_SENTRY_DSN_DASHBOARD: "${NEXT_PUBLIC_SENTRY_DSN_DASHBOARD:-}"
     depends_on:
       platform: {condition: service_healthy}
       ai: {condition: service_healthy}
