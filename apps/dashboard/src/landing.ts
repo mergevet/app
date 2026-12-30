@@ -25,6 +25,7 @@ import {
   type OpenReviewStatus,
   type OpenReviewTruncation,
 } from './open-review'
+import { createPricingComparisonChart } from './pricing-page'
 import { createPublicFooter, createPublicHeader, syncPublicNavActive } from './public-chrome'
 import { DODO_LIVE_CHECKOUT_URLS, EVIDENCE_REPO_URL, GITHUB_APP_INSTALL_URL, GITHUB_REPO_URL, INSTALL_COMMANDS, PRICING_FACTS, SIERA_LABS_URL } from './site-config'
 
@@ -2145,7 +2146,7 @@ function buildWorkflowSection(signal: AbortSignal, onNavigate?: (path: string) =
   return section
 }
 
-/* ---------- Section 5: Commercial 3-Tier Pricing + Roadmap Strip ---------- */
+/* ---------- Section 5: Pricing Comparison Chart + Roadmap Strip ---------- */
 function buildPricingSection(signal: AbortSignal, onNavigate?: (path: string) => void): HTMLElement {
   const section = el('section', undefined, 'vf-landing-section vf-pricing-section')
   section.id = 'pricing'
@@ -2163,57 +2164,8 @@ function buildPricingSection(signal: AbortSignal, onNavigate?: (path: string) =>
     ),
   )
 
-  const grid = el('div', undefined, 'vf-pricing-grid-3')
-  for (const tier of LANDING_PRICING_TIERS) {
-    const card = el('article', undefined, tier.featured ? 'vf-pricing-card is-featured' : 'vf-pricing-card')
-    card.dataset.reveal = ''
-
-    const top = el('div', undefined, 'vf-pricing-card-top')
-    top.append(
-      el('h3', tier.name, 'vf-pricing-tier-name'),
-      el('span', tier.badge, 'vf-pricing-badge'),
-    )
-
-    const priceRow = el('div', undefined, 'vf-pricing-price-row')
-    priceRow.append(
-      el('span', tier.price, 'vf-pricing-price'),
-      el('span', tier.unit, 'vf-pricing-unit'),
-    )
-
-    const summary = el('p', tier.summary, 'vf-pricing-summary')
-
-    const list = el('ul', undefined, 'vf-pricing-bullets')
-    for (const bullet of tier.bullets) {
-      list.append(el('li', bullet))
-    }
-
-    const ctaStack = el('div', undefined, 'vf-pricing-cta-stack')
-    const cta = el(
-      'a',
-      tier.ctaLabel,
-      tier.featured
-        ? 'vf-landing-btn vf-landing-btn-primary vf-landing-btn-pill'
-        : 'vf-landing-btn vf-landing-btn-secondary vf-landing-btn-pill',
-    )
-    if (tier.ctaExternal) {
-      bindExternalLink(cta, tier.ctaHref)
-    } else {
-      bindRouteLink(cta, tier.ctaHref, onNavigate, signal)
-    }
-    ctaStack.append(cta)
-
-    if (tier.footnotePrefix && tier.footnoteLinkLabel && tier.footnoteLinkHref) {
-      const note = el('p', undefined, 'vf-pricing-footnote')
-      note.append(document.createTextNode(tier.footnotePrefix))
-      const noteLink = el('a', tier.footnoteLinkLabel)
-      bindRouteLink(noteLink, tier.footnoteLinkHref, onNavigate, signal)
-      note.append(noteLink)
-      ctaStack.append(note)
-    }
-
-    card.append(top, priceRow, summary, list, ctaStack)
-    grid.append(card)
-  }
+  const chart = createPricingComparisonChart(signal, onNavigate)
+  chart.dataset.reveal = ''
 
   const subfooter = el('div', undefined, 'vf-pricing-subfooter')
   const fullPricingLink = el('a', 'View full pricing & backend limits →', 'vf-landing-inline-link')
@@ -2238,7 +2190,7 @@ function buildPricingSection(signal: AbortSignal, onNavigate?: (path: string) =>
     roadmapBar.append(pill)
   }
 
-  container.append(head, grid, subfooter, roadmapBar)
+  container.append(head, chart, subfooter, roadmapBar)
   section.append(container)
   return section
 }

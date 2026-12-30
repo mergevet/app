@@ -1119,11 +1119,13 @@ describe('true zero-code SaaS product homepage', () => {
       )
       expect(integrationCards).toHaveLength(5)
 
-      // 6. Verify 3 commercial pricing cards with Sign Up CTAs + 4 live dashboard feature pills
+      // 6. Verify pricing is the same comparison chart as /pricing, no checklist cards
       const pricingCards = findStubElements(root, (el) => el.tagName === 'ARTICLE' && el.className.includes('vf-pricing-card'))
-      expect(pricingCards).toHaveLength(3)
-      const featuredCards = findStubElements(root, (el) => el.className.includes('is-featured'))
-      expect(featuredCards).toHaveLength(1)
+      expect(pricingCards).toHaveLength(0)
+      const pricingTables = findStubElements(root, (el) => el.tagName === 'TABLE' && el.className.includes('vf-pricing-table'))
+      expect(pricingTables).toHaveLength(1)
+      expect(pricingTables[0]?.textContent).toContain('Merge Memory')
+      expect(pricingTables[0]?.textContent).toContain('120M tokens')
       const roadmapBars = findStubElements(root, (el) => el.className.includes('vf-roadmap-bar'))
       expect(roadmapBars).toHaveLength(1)
       expect(roadmapBars[0]?.getAttribute('aria-label')).toBe('Dashboard shortcuts')

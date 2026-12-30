@@ -228,65 +228,10 @@ export type MountPricingOptions = Readonly<{
   probeHealth?: boolean
 }>
 
-export function mountPricingPage(
-  root: HTMLElement,
-  options: MountPricingOptions = {},
-): () => void {
-  document.title = 'Pricing & Limits — MergeVet'
-
-  const controller = new AbortController()
-  const { signal } = controller
-
-  const wrapper = el('div', undefined, 'vf-landing-root vf-pricing-root')
-  const header = createPublicHeader({
-    activePath: '/pricing',
-    signal,
-    onNavigate: options.onNavigate,
-  })
-
-  const main = el('main', undefined, 'vf-landing-main vf-pricing-main')
-
-  // 1. Pricing Hero (Balanced 2-Column Desktop Grid)
-  const hero = el('section', undefined, 'vf-pricing-hero')
-  const heroContainer = el('div', undefined, 'vf-landing-container')
-  const heroGrid = el('div', undefined, 'vf-pricing-hero-grid')
-  const heroInner = el('div', undefined, 'vf-pricing-hero-inner')
-  heroInner.append(
-    el('p', 'PRICING & ACCESS', 'vf-landing-eyebrow'),
-    el('h1', 'Transparent access. Real limits.'),
-    el(
-      'p',
-      'Free ($0) includes 50 reviews/month. Pro ($15/mo + tax, 200 reviews/month) and Team ($30/seat/mo + tax, 500 reviews/seat pooled) are available through live Dodo Payments checkout.',
-      'vf-landing-lead',
-    ),
-  )
-
-  const billingBanner = el('div', undefined, 'vf-pricing-status-banner')
-  billingBanner.setAttribute('role', 'note')
-  billingBanner.append(
-    el('span', 'BILLING STATUS', 'vf-pricing-status-badge'),
-    el(
-      'p',
-      'Free is available now with a GitHub or email account and no credit card. Paid plans check out live through Dodo Payments; tax is added at checkout. ' +
-        PAID_PLAN_ACTIVATION_NOTE,
-    ),
-  )
-  heroInner.append(billingBanner)
-
-  heroGrid.append(heroInner)
-  heroContainer.append(heroGrid)
-  hero.append(heroContainer)
-
-  // 2. Approved comparison chart — one table, no checklist cards.
-  const chartSection = el('section', undefined, 'vf-pricing-section vf-pricing-chart-section')
-  const chartContainer = el('div', undefined, 'vf-landing-container')
-  const chartHead = el('div', undefined, 'vf-landing-section-head')
-  chartHead.dataset.reveal = ''
-  chartHead.append(
-    el('p', '01 / COMPARISON', 'vf-landing-eyebrow'),
-    el('h2', 'Compare plans'),
-  )
-
+export function createPricingComparisonChart(
+  signal: AbortSignal,
+  onNavigate?: (path: string) => void,
+): HTMLElement {
   const tableWrap = el('div', undefined, 'vf-pricing-table-wrap')
   tableWrap.dataset.pricingChart = 'true'
   const table = el('table', undefined, 'vf-pricing-table')
@@ -355,7 +300,7 @@ export function mountPricingPage(
       primary.target = '_blank'
       primary.rel = 'noopener noreferrer'
     } else {
-      attachInternalLink(primary, resolvedCta.href, options.onNavigate, signal)
+      attachInternalLink(primary, resolvedCta.href, onNavigate, signal)
     }
     const availabilityEl = el(
       'p',
@@ -369,6 +314,69 @@ export function mountPricingPage(
   tfoot.append(ctaRow)
   table.append(tfoot)
   tableWrap.append(table)
+  return tableWrap
+}
+
+export function mountPricingPage(
+  root: HTMLElement,
+  options: MountPricingOptions = {},
+): () => void {
+  document.title = 'Pricing & Limits — MergeVet'
+
+  const controller = new AbortController()
+  const { signal } = controller
+
+  const wrapper = el('div', undefined, 'vf-landing-root vf-pricing-root')
+  const header = createPublicHeader({
+    activePath: '/pricing',
+    signal,
+    onNavigate: options.onNavigate,
+  })
+
+  const main = el('main', undefined, 'vf-landing-main vf-pricing-main')
+
+  // 1. Pricing Hero (Balanced 2-Column Desktop Grid)
+  const hero = el('section', undefined, 'vf-pricing-hero')
+  const heroContainer = el('div', undefined, 'vf-landing-container')
+  const heroGrid = el('div', undefined, 'vf-pricing-hero-grid')
+  const heroInner = el('div', undefined, 'vf-pricing-hero-inner')
+  heroInner.append(
+    el('p', 'PRICING & ACCESS', 'vf-landing-eyebrow'),
+    el('h1', 'Transparent access. Real limits.'),
+    el(
+      'p',
+      'Free ($0) includes 50 reviews/month. Pro ($15/mo + tax, 200 reviews/month) and Team ($30/seat/mo + tax, 500 reviews/seat pooled) are available through live Dodo Payments checkout.',
+      'vf-landing-lead',
+    ),
+  )
+
+  const billingBanner = el('div', undefined, 'vf-pricing-status-banner')
+  billingBanner.setAttribute('role', 'note')
+  billingBanner.append(
+    el('span', 'BILLING STATUS', 'vf-pricing-status-badge'),
+    el(
+      'p',
+      'Free is available now with a GitHub or email account and no credit card. Paid plans check out live through Dodo Payments; tax is added at checkout. ' +
+        PAID_PLAN_ACTIVATION_NOTE,
+    ),
+  )
+  heroInner.append(billingBanner)
+
+  heroGrid.append(heroInner)
+  heroContainer.append(heroGrid)
+  hero.append(heroContainer)
+
+  // 2. Approved comparison chart — one table, no checklist cards.
+  const chartSection = el('section', undefined, 'vf-pricing-section vf-pricing-chart-section')
+  const chartContainer = el('div', undefined, 'vf-landing-container')
+  const chartHead = el('div', undefined, 'vf-landing-section-head')
+  chartHead.dataset.reveal = ''
+  chartHead.append(
+    el('p', '01 / COMPARISON', 'vf-landing-eyebrow'),
+    el('h2', 'Compare plans'),
+  )
+
+  const tableWrap = createPricingComparisonChart(signal, options.onNavigate)
   chartContainer.append(chartHead, tableWrap)
   chartSection.append(chartContainer)
 
