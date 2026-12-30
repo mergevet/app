@@ -13,7 +13,14 @@ const SECRET_VALUE =
 const MAX_STRING_LENGTH = 500
 
 export function scrubString(value: string): string {
-  return value.replace(SECRET_VALUE, '[REDACTED]').slice(0, MAX_STRING_LENGTH)
+  // Reset lastIndex: SECRET_VALUE is a shared global regex.
+  SECRET_VALUE.lastIndex = 0
+  const redacted = value.replace(SECRET_VALUE, '[REDACTED]')
+  // Redact before truncating, then drop any partial secret prefix the cut
+  // may have exposed at the tail.
+  return redacted
+    .slice(0, MAX_STRING_LENGTH)
+    .replace(/(vf_live_|phc_|gh[pousr]_|github_pat_|sk-|Bearer\s+)[A-Za-z0-9._-]*$/, '[REDACTED]')
 }
 
 function scrubUrl(value: string): string {
