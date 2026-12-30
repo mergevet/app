@@ -670,6 +670,237 @@ def first(items):
         )
         self.assertFalse(is_speculative_finding(item, source))
 
+    def test_call_result_bounds_guard_requires_trimmed_input(self):
+        source = """package scan
+func firstField(line string) string {
+    val := line
+    if val == "" {
+        return ""
+    }
+    return strings.Fields(val)[0]
+}
+"""
+        item = finding(
+            "low",
+            "Index out of range on empty value in firstField",
+            file="scan.go",
+            line=7,
+            evidence="return strings.Fields(val)[0]",
+        )
+        self.assertFalse(is_speculative_finding(item, source))
+
+    def test_augmented_assignment_invalidates_guard(self):
+        source = """def first(items):
+    if not items:
+        return None
+    items *= 0
+    return items[0]
+"""
+        item = finding(
+            "low",
+            "Index out of range on empty value in first",
+            file="a.py",
+            line=5,
+            evidence="return items[0]",
+        )
+        self.assertFalse(is_speculative_finding(item, source))
+
+    def test_exception_handler_does_not_catch_base_exceptions(self):
+        source = """import sys
+def run():
+    try:
+        sys.exit(1)
+    except Exception:
+        return None
+"""
+        item = finding(
+            "low",
+            "Library call raises SystemExit in run",
+            file="a.py",
+            line=4,
+            evidence="sys.exit(1)",
+        )
+        self.assertFalse(is_speculative_finding(item, source))
+        broad = source.replace("except Exception:", "except BaseException:")
+        self.assertTrue(is_speculative_finding(item, broad))
+
+    def test_alias_mutation_invalidates_guard(self):
+        source = """def first(items):
+    alias = items
+    if not items:
+        return None
+    alias.clear()
+    return items[0]
+"""
+        item = finding(
+            "low",
+            "Index out of range on empty value in first",
+            file="a.py",
+            line=6,
+            evidence="return items[0]",
+        )
+        self.assertFalse(is_speculative_finding(item, source))
+
+    def test_python_handler_chain_does_not_span_separate_try(self):
+        source = """def first(items):
+    try:
+        return items[0]
+    except ValueError:
+        return None
+
+    try:
+        return items[0]
+    except Exception:
+        return None
+"""
+        item = finding(
+            "low",
+            "Empty list access raises IndexError in first",
+            file="a.py",
+            line=3,
+            evidence="return items[0]",
+        )
+        self.assertFalse(is_speculative_finding(item, source))
+
+    def test_unknown_typed_catch_is_not_catch_all(self):
+        source = """function run() {
+  try {
+    work();
+  } catch (Retryable e) {
+    return null;
+  }
+}
+"""
+        item = finding(
+            "low",
+            "Library call raises Retryable in run",
+            file="a.js",
+            line=3,
+            evidence="work();",
+        )
+        self.assertFalse(is_speculative_finding(item, source))
+
+    def test_mixed_or_and_guard_condition_is_not_a_guard(self):
+        source = """def first(items, enabled, bypass):
+    if not items and enabled or bypass:
+        return None
+    return items[0]
+"""
+        item = finding(
+            "low",
+            "Index out of range on empty value in first",
+            file="a.py",
+            line=4,
+            evidence="return items[0]",
+        )
+        self.assertFalse(is_speculative_finding(item, source))
+
+    def test_content_resolution_normalizes_separators_and_rejects_ambiguous_basename(self):
+        guarded = """def f(items):
+    x = 0
+    if not items:
+        return None
+    return items[0]
+"""
+        mutated = """def f(items):
+    x = 0
+    if not items:
+        return None
+    items.clear(); return items[0]
+"""
+        job = {
+            "contents": [
+                {"path": "tests\\a.py", "content": guarded},
+                {"path": "src\\a.py", "content": mutated},
+            ]
+        }
+        item = finding(
+            "low",
+            "Index out of range on empty value in f",
+            file="src/a.py",
+            line=5,
+            evidence="items.clear(); return items[0]",
+        )
+        self.assertEqual(len(suppress_speculative_findings(job, [item])), 1)
+        ambiguous = {
+            "contents": [
+                {"path": "a/f.py", "content": guarded},
+                {"path": "b/f.py", "content": "def f(items):\n    x = 0\n    y = 0\n    z = 0\n    return items[0]\n"},
+            ]
+        }
+        item = finding(
+            "low",
+            "Index out of range on empty value in f",
+            file="f.py",
+            line=5,
+            evidence="return items[0]",
+        )
+        self.assertEqual(len(suppress_speculative_findings(ambiguous, [item])), 1)
+
+    def test_nil_short_circuit_does_not_prove_index_bounds(self):
+        source = """def first(items):
+    return items is not None and items[0]
+"""
+        item = finding(
+            "low",
+            "Index out of range on empty value in first",
+            file="a.py",
+            line=2,
+            evidence="return items is not None and items[0]",
+        )
+        self.assertFalse(is_speculative_finding(item, source))
+
+    def test_js_null_guard_does_not_guard_undefined(self):
+        source = """function read(obj) {
+  return obj === null || obj.value;
+}
+"""
+        item = finding(
+            "medium",
+            "Undefined pointer dereferenced on obj.value",
+            file="a.js",
+            line=2,
+            evidence="return obj === null || obj.value;",
+        )
+        self.assertFalse(is_speculative_finding(item, source))
+        safe = source.replace("=== null", "=== undefined")
+        self.assertTrue(is_speculative_finding(item, safe))
+
+    def test_short_circuit_guard_must_cover_all_accesses(self):
+        source = """function read(obj) {
+  return obj && obj.value || obj.fallback;
+}
+"""
+        item = finding(
+            "medium",
+            "Null pointer dereferenced on obj.value",
+            file="a.js",
+            line=2,
+            evidence="return obj && obj.value || obj.fallback;",
+        )
+        self.assertFalse(is_speculative_finding(item, source))
+
+    def test_csharp_exception_filter_keeps_finding(self):
+        source = """using System;
+class C {
+  string Read() {
+    try {
+      return Load();
+    } catch (InvalidOperationException e) when (recover) {
+      return null;
+    }
+  }
+}
+"""
+        item = finding(
+            "low",
+            "Load raises InvalidOperationException in Read",
+            file="a.cs",
+            line=5,
+            evidence="return Load();",
+        )
+        self.assertFalse(is_speculative_finding(item, source))
+
 
 if __name__ == "__main__":
     unittest.main()
