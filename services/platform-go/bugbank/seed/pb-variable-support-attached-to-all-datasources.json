@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-variable-support-attached-to-all-datasources",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "variable-support-attached-to-all-datasources",
+  "category": "api-contract",
+  "trigger": "CustomVariableSupport attached to every datasource instance including non-SQL ones",
+  "guard_missing": "attach variable support only for SQL datasource flavor",
+  "root_cause": "CustomVariableSupport attached to every datasource flavor including non-SQL instances",
+  "example": "Stored variable query {query: object} posts empty _plugins/_sql query and returns []",
+  "fix_example": "Attach variable support only for SQL datasource flavor",
+  "trap": "Registering new variable support for all flavors instead of only SQL",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "grafana/opensearch-datasource",
+    "pr_number": 1191,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by fabrizio-grafana (Apache-2.0); verbatim comment not stored. Source: https://github.com/grafana/opensearch-datasource/pull/1191#discussion_r4628659631 at src/opensearchDatasource.ts:169.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

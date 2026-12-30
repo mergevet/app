@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rel32-opcode-checked-at-wrong-offset",
+  "bank": "production",
+  "language": "Rust",
+  "class": "rel32-opcode-checked-at-wrong-offset",
+  "category": "data-integrity",
+  "trigger": "Render call scan checks byte one before tail for E8 opcode",
+  "guard_missing": "check offset minus five for opcode and verify call target",
+  "root_cause": "Render call scan checks the byte immediately before the tail for the E8 opcode instead of offset minus five",
+  "example": "A five-byte call rel32 precedes RENDER_CALL_TAIL so the E8 sits at offset - 5",
+  "fix_example": "Check offset minus five for the opcode and verify the call target",
+  "trap": "Assuming the opcode byte immediately precedes the matched tail",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aerosstube/phencord",
+    "pr_number": 79,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by aerosstube (MIT); verbatim comment not stored. Source: https://github.com/aerosstube/phencord/pull/79#discussion_r5084624829 at crates/phencord-sigscan/src/locate_plugins/sidebar_collapse.rs:90.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

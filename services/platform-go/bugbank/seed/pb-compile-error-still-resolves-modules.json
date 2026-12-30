@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-compile-error-still-resolves-modules",
+  "bank": "production",
+  "language": "Rust",
+  "class": "compile-error-still-resolves-modules",
+  "category": "api-contract",
+  "trigger": "Linux build resolves macOS-only module after compile_error on unsupported target",
+  "guard_missing": "gate module declarations on target_os macos alongside compile_error",
+  "root_cause": "Linux build resolves the macOS-only module after compile_error because module declarations lack the target_os gate",
+  "example": "Crate on Linux also reports unresolved security_framework imports besides the intended compile_error",
+  "fix_example": "Gate module declarations on target_os macos alongside compile_error",
+  "trap": "Relying on compile_error to prevent later unresolved import errors",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "craftsoldier/zorg",
+    "pr_number": 37,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/craftsoldier/zorg/pull/37#discussion_r4444086004 at src/lib.rs:2.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

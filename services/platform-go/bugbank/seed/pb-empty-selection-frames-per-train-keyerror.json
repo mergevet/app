@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-selection-frames-per-train-keyerror",
+  "bank": "production",
+  "language": "Python",
+  "class": "empty-selection-frames-per-train-keyerror",
+  "category": "error-handling",
+  "trigger": "frames per train lookup runs before empty selection check and raises KeyError",
+  "guard_missing": "return early when train selection is empty before computing frames per train",
+  "root_cause": "Frames per train lookup runs before empty selection check and raises KeyError",
+  "example": "Splitting an empty selection with frames_per_part raises KeyError",
+  "fix_example": "Return early when train selection is empty before computing frames per train",
+  "trap": "Computing derived property from first train before checking selection has trains",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "European-XFEL/EXtra-data",
+    "pr_number": 758,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tmichela (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/European-XFEL/EXtra-data/pull/758#discussion_r4317538650 at extra_data/components.py:501.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

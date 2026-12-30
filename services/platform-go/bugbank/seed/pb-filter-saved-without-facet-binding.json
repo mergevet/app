@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-filter-saved-without-facet-binding",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "filter-saved-without-facet-binding",
+  "category": "ui-state",
+  "trigger": "by value filter created before conditions saved without by facet",
+  "guard_missing": "set by facet when first condition is added or require by before save",
+  "root_cause": "By value filter created before conditions saved without by facet",
+  "example": "Saved filter shows value table but colours nothing after reload",
+  "fix_example": "Set by facet when first condition added or require by before save",
+  "trap": "Deriving saved facet binding from fallback display value only",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "IssueLab-Limited/ORCA-hackathon-2026",
+    "pr_number": 75,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dodzikojo (MIT); verbatim comment not stored. Source: https://github.com/IssueLab-Limited/ORCA-hackathon-2026/pull/75#discussion_r4431873389 at web/src/FiltersPanel.tsx:156.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

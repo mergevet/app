@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-keyring-init-leaves-store-unset",
+  "bank": "production",
+  "language": "Rust",
+  "class": "failed-keyring-init-leaves-store-unset",
+  "category": "error-handling",
+  "trigger": "iOS keyring init fails without calling set_default_store fallback",
+  "guard_missing": "explicitly fall back to a file store when keyring init fails",
+  "root_cause": "iOS keyring init failure only logs without installing a fallback default store",
+  "example": "Credential write on iOS after keyring failure panics or uses uninitialized backend",
+  "fix_example": "Explicitly fall back to file store when keyring init fails",
+  "trap": "Logging initialization failure and continuing with no default store",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "imaoreo/free-grind",
+    "pr_number": 35,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/imaoreo/free-grind/pull/35#discussion_r3208497660 at src-tauri/src/storage.rs:15.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-closure-env-size-assumes-pointer-fields",
+  "bank": "production",
+  "language": "Go",
+  "class": "closure-env-size-assumes-pointer-fields",
+  "category": "security",
+  "trigger": "Closure envBytes computed as pointerBytes times captureFields ignoring scalar field sizes",
+  "guard_missing": "Compute env allocation size from actual envType layout and alignment",
+  "root_cause": "Closure envBytes is computed as pointerBytes times captureFields, ignoring actual scalar field sizes and alignment",
+  "example": "32-bit target captures i64 fields so malloc envBytes under-allocates closure environment",
+  "fix_example": "Compute the env allocation size from the actual envType layout and alignment",
+  "trap": "All captured fields are pointers or pointerBytes covers widest scalar",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Ferret-Language/Ferret",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/Ferret-Language/Ferret/pull/49#discussion_r3106948269 at internal/backend/llvm/llvm.go:5122. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/Ferret-Language/Ferret/pull/50#discussion_r3107069519 at internal/backend/llvm/llvm.go:5125.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

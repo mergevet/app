@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-aud-claim-url-parse-rejects-cognito",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "aud-claim-url-parse-rejects-cognito",
+  "category": "api-contract",
+  "trigger": "Cognito id token has opaque aud value that does not match tenant URL",
+  "guard_missing": "treat unmatched aud as best effort and return undefined tenant",
+  "root_cause": "getTenantIdFromAudClaim assumes every aud claim follows the tenant URL schema, rejecting Cognito's opaque aud value",
+  "example": "Cognito token with aud 2qi5m0hlnp4s and custom tenantId hits UnauthorizedError in router",
+  "fix_example": "Treat an unmatched aud as best effort and return undefined tenant",
+  "trap": "Assuming every aud claim follows the tenant URL schema",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "awslabs/fhir-works-on-aws-routing",
+    "pr_number": 98,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by carvantes (Apache-2.0); verbatim comment not stored. Source: https://github.com/awslabs/fhir-works-on-aws-routing/pull/98#discussion_r662615868 at src/router/middlewares/setTenantId.ts:26.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-report-wakeup-bypasses-queue-first",
+  "bank": "production",
+  "language": "Python",
+  "class": "report-wakeup-bypasses-queue-first",
+  "category": "concurrency",
+  "trigger": "Report wakeup callback calls wake directly skipping queue-first decision for queued entries",
+  "guard_missing": "Route report wakeups through same queue-first gate as other wakeups",
+  "root_cause": "Report wakeup callback calls wake directly, skipping the queue-first decision applied to other wakeups",
+  "example": "Completed agent starts extra model request in old conversation before queued clear",
+  "fix_example": "Route report wakeups through the same queue-first gate as other wakeups",
+  "trap": "Callback only fires when queue empty or queue check inside wake helper",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Kerkov-Security/kerkov",
+    "pr_number": 782,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jianyihuang (Apache-2.0); verbatim comment not stored. Source: https://github.com/Kerkov-Security/kerkov/pull/782#discussion_r5079280410 at src/kerkov/tui/runtime/host.py:439.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

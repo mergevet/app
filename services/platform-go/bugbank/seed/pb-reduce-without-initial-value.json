@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-reduce-without-initial-value",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "reduce-without-initial-value",
+  "category": "error-handling",
+  "trigger": "countSyllables reduces mapped characters without an initial value",
+  "guard_missing": "pass 0 as the reducer initial value",
+  "root_cause": "countSyllables reduces mapped characters without an initial value",
+  "example": "Empty text yields empty array and reduce throws TypeError",
+  "fix_example": "Pass zero as the reducer initial value",
+  "trap": "Calling reduce on possibly empty array without initial value",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shabados/gurmukhi-utils",
+    "pr_number": 168,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by harjot1singh (MIT); verbatim comment not stored. Source: https://github.com/shabados/gurmukhi-utils/pull/168#discussion_r506299090 at lib/countSyllables.js:14.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

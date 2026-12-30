@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unwind-catch-masks-keyring-errors",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unwind-catch-masks-keyring-errors",
+  "category": "error-handling",
+  "trigger": "catch_unwind around init_keyring applies to every platform not just simulator",
+  "guard_missing": "gate unwind catch on the targeted platform only",
+  "root_cause": "catch_unwind around init_keyring applies on all platforms and masks real errors",
+  "example": "Desktop keyring failure silently ignored and app runs without secure store",
+  "fix_example": "Gate the unwind catch to the simulator platform only",
+  "trap": "Wrapping platform-wide init in catch_unwind for one platform",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "imaoreo/free-grind",
+    "pr_number": 35,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/imaoreo/free-grind/pull/35#discussion_r3208497696 at src-tauri/src/lib.rs:30.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

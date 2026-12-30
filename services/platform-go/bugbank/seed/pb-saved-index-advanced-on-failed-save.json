@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-saved-index-advanced-on-failed-save",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "saved-index-advanced-on-failed-save",
+  "category": "data-integrity",
+  "trigger": "setSavedRevisionIndex runs even when save result success is false",
+  "guard_missing": "Advance saved revision index only when save succeeds",
+  "root_cause": "Saved revision index advances even when save result reports success false, so autosave never retries",
+  "example": "Failed roadmap save still marks revision saved and autosave never retries",
+  "fix_example": "Advance saved revision index only when save succeeds",
+  "trap": "Failure path resets index or autosave detects failure independently",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "icssc/peterportal-client",
+    "pr_number": 1116,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/icssc/peterportal-client/pull/1116#discussion_r3329232945 at site/src/hooks/planner.ts:102.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

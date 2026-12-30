@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-error-message-renders-undefined",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "empty-error-message-renders-undefined",
+  "category": "error-handling",
+  "trigger": "PassageError factory interpolates undefined message producing undefined: Internal server error",
+  "guard_missing": "Default message when empty or undefined before formatting error text",
+  "root_cause": "PassageError factory interpolates an empty or undefined message, producing undefined-prefixed error text",
+  "example": "Factory called with empty or undefined message returns error text starting undefined: Internal server error",
+  "fix_example": "Default the message when empty or undefined before formatting the error text",
+  "trap": "Message always provided by callers or template handles missing values",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "passageidentity/passage-node",
+    "pr_number": 175,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ctran88 (MIT); verbatim comment not stored. Source: https://github.com/passageidentity/passage-node/pull/175#discussion_r1833349565 at src/classes/PassageError/PassageError.spec.ts:51.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

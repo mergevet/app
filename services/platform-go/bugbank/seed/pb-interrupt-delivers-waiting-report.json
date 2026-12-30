@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-interrupt-delivers-waiting-report",
+  "bank": "production",
+  "language": "Python",
+  "class": "interrupt-delivers-waiting-report",
+  "category": "concurrency",
+  "trigger": "Interrupting with waiting report delivers report during cancelled resume picker",
+  "guard_missing": "Hold waiting reports until worker completion on interrupt path too",
+  "root_cause": "Interrupt path delivers the waiting report during the cancelled resume picker instead of holding it until worker completion",
+  "example": "Ctrl+X R then Esc sends waiting report and starts another model request",
+  "fix_example": "Hold waiting reports until worker completion on the interrupt path too",
+  "trap": "Picker cancel restores interrupted flag or reports only delivered by worker",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Kerkov-Security/kerkov",
+    "pr_number": 773,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jianyihuang (Apache-2.0); verbatim comment not stored. Source: https://github.com/Kerkov-Security/kerkov/pull/773#discussion_r5078038882 at src/kerkov/tui/app.py:484.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-session-transcripts-included-in-archive",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "session-transcripts-included-in-archive",
+  "category": "data-integrity",
+  "trigger": "archive rebuild lists every top-level markdown including agent session transcripts",
+  "guard_missing": "exclude agent-prefixed transcript names from index filter",
+  "root_cause": "Archive rebuild lists every top-level markdown including agent session transcripts",
+  "example": "Agent transcript stored as finished session entry and later deleted",
+  "fix_example": "Exclude agent-prefixed transcript names from index filter",
+  "trap": "Globbing all markdown into session index without name filter",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ai-ecoverse/slicc",
+    "pr_number": 4152,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by trieloff (Apache-2.0); verbatim comment not stored. Source: https://github.com/ai-ecoverse/slicc/pull/4152#discussion_r4393360088 at packages/webapp/src/transcript/frozen-archive-writer.ts:405.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-sse-stream-drained-until-eof-hangs",
+  "bank": "production",
+  "language": "Rust",
+  "class": "sse-stream-drained-until-eof-hangs",
+  "category": "api-contract",
+  "trigger": "Reading an open-ended SSE response body to EOF before scanning data lines",
+  "guard_missing": "Incremental event parsing stopping at first complete JSON-RPC response event",
+  "root_cause": "SSE client reads whole response body until EOF instead of stopping at first complete JSON-RPC event",
+  "example": "MCP initialize over streamable HTTP keeps the event stream open, draining to EOF stalls each server lookup until timeout",
+  "fix_example": "Parse SSE events incrementally and return once the expected JSON-RPC response event arrives",
+  "trap": "SSE servers that close the stream right after sending the initialize response",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ttulttul/Ferrum",
+    "pr_number": 495,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ttulttul (NOASSERTION); verbatim comment not stored. Source: https://github.com/ttulttul/Ferrum/pull/495#discussion_r4849971256 at src/mcp_gateway.rs:3021.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust",
+      "protocol-spec"
+    ]
+  }
+}

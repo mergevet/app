@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-join-before-reading-pipe-deadlocks",
+  "bank": "production",
+  "language": "Python",
+  "class": "join-before-reading-pipe-deadlocks",
+  "category": "concurrency",
+  "trigger": "Parent waits for node-creation process before reading pipe while child writes large traceback",
+  "guard_missing": "Read result before joining child or bound the message size",
+  "root_cause": "Parent joins the node-creation process before reading its output pipe while the child writes a large traceback",
+  "example": "Node-creation exception traceback exceeds pipe buffer and run hangs instead of reporting failure",
+  "fix_example": "Drain the pipe before joining the child, or bound the child's message size",
+  "trap": "Child output is bounded or parent drains pipe while waiting",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tokamak-energy/gsfit",
+    "pr_number": 142,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/tokamak-energy/gsfit/pull/142#discussion_r4909964409 at python/gsfit/database_writers/rtgsfit_mdsplus/stage_1_prepare_database.py:23.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

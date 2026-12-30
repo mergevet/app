@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-prune-error-skips-keychain-cleanup",
+  "bank": "production",
+  "language": "Rust",
+  "class": "prune-error-skips-keychain-cleanup",
+  "category": "error-handling",
+  "trigger": "Pruning error after committed account deletion short-circuits Keychain cleanup",
+  "guard_missing": "run Keychain cleanup regardless of post-delete pruning failure",
+  "root_cause": "A pruning error after the account deletion commits short-circuits Keychain cleanup, leaving the recovery phrase",
+  "example": "SQLite contention returns error after account removed, recovery phrase stays in Keychain",
+  "fix_example": "Run Keychain cleanup regardless of post-delete pruning failure",
+  "trap": "Treating non-critical prune failure as reason to skip secret cleanup",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "craftsoldier/zorg",
+    "pr_number": 38,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/craftsoldier/zorg/pull/38#discussion_r4446221683 at src/account.rs:284.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-polycurve-hole-assumes-polyline",
+  "bank": "production",
+  "language": "Python",
+  "class": "polycurve-hole-assumes-polyline",
+  "category": "api-contract",
+  "trigger": "Hole loop assumes polyline segments but indexed inner curve yields point list entity",
+  "guard_missing": "Handle IfcIndexedPolyCurve inner curves separately reading CoordList points",
+  "root_cause": "Hole loop assumes polyline segments but an indexed inner curve yields a point list, raising AttributeError",
+  "example": "Hole drawn as IfcIndexedPolyCurve yields AttributeError on Coordinates crashing edge push",
+  "fix_example": "Handle IfcIndexedPolyCurve inner curves separately, reading CoordList points",
+  "trap": "Holes always polylines or outline parser handles both curve types",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "IssueLab-Limited/ORCA-hackathon-2026",
+    "pr_number": 92,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dodzikojo (MIT); verbatim comment not stored. Source: https://github.com/IssueLab-Limited/ORCA-hackathon-2026/pull/92#discussion_r4435147908 at server/sightline/edits.py:2008.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

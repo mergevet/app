@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-canonicalize-replaces-symlink-basename",
+  "bank": "production",
+  "language": "Rust",
+  "class": "canonicalize-replaces-symlink-basename",
+  "category": "data-integrity",
+  "trigger": "canonicalize before file_name replaces symlink basename with blob hash",
+  "guard_missing": "match file_name on original entry before canonicalizing",
+  "root_cause": "Canonicalize before file_name replaces symlink basename with blob hash",
+  "example": "HuggingFace snapshot symlink never matches model filename after canonicalize",
+  "fix_example": "Match file_name on original entry before canonicalizing",
+  "trap": "Reading basename after canonicalize on symlinked file",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ttulttul/Ferrum",
+    "pr_number": 492,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ttulttul (NOASSERTION); verbatim comment not stored. Source: https://github.com/ttulttul/Ferrum/pull/492#discussion_r4849850667 at src/voice/synthesis.rs:2305.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

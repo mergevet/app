@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-null-verdict-replace-crashes-render",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "null-verdict-replace-crashes-render",
+  "category": "ui-state",
+  "trigger": "Judge verdict null passed to string replace during render without guard",
+  "guard_missing": "Coerce verdict with String or guard null before calling replace",
+  "root_cause": "Judge verdict null is passed to string replace during render without a guard",
+  "example": "Judge reply lacking verdict yields null replace throwing and blank React page",
+  "fix_example": "Coerce verdict with String or guard null before calling replace",
+  "trap": "Verdict always string or render wrapped in error boundary",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "IssueLab-Limited/ORCA-hackathon-2026",
+    "pr_number": 58,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dodzikojo (MIT); verbatim comment not stored. Source: https://github.com/IssueLab-Limited/ORCA-hackathon-2026/pull/58#discussion_r4428123143 at web/src/workings.ts:590.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

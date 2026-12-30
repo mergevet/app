@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-aria-labelledby-not-forwarded-to-thumb",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "aria-labelledby-not-forwarded-to-thumb",
+  "category": "ui-state",
+  "trigger": "Slider thumb receives aria-label but drops aria-labelledby prop",
+  "guard_missing": "forward both aria-label and aria-labelledby to the thumb",
+  "root_cause": "Slider thumb receives aria-label but drops aria-labelledby prop",
+  "example": "Slider labelled only via aria-labelledby has no accessible name",
+  "fix_example": "Forward both aria-label and aria-labelledby to the thumb",
+  "trap": "Passing only aria-label down to the thumb element",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "objectstack-ai/objectui",
+    "pr_number": 1205,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/objectstack-ai/objectui/pull/1205#discussion_r3071543001 at packages/components/src/ui/slider.tsx:35.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

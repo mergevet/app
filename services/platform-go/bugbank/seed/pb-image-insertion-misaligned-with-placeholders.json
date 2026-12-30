@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-image-insertion-misaligned-with-placeholders",
+  "bank": "production",
+  "language": "Python",
+  "class": "image-insertion-misaligned-with-placeholders",
+  "category": "data-integrity",
+  "trigger": "build_msgs inserts image after every part while index less than image count",
+  "guard_missing": "Insert image segments only between text parts and append remaining images explicitly",
+  "root_cause": "build_msgs inserts an image segment for each part while the index is under the image count",
+  "example": "Prompt with fewer image placeholders than images drops trailing images or appends extra",
+  "fix_example": "Insert image segments only between text parts and append remaining images explicitly",
+  "trap": "Images always equal text parts or placeholders always match image count",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "EvolvingLMMs-Lab/VLMEvalKit",
+    "pr_number": 44,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/EvolvingLMMs-Lab/VLMEvalKit/pull/44#discussion_r2777313508 at vlmeval/dataset/muirbench.py:180.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

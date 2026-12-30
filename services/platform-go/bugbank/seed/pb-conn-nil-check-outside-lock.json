@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-conn-nil-check-outside-lock",
+  "bank": "production",
+  "language": "Go",
+  "class": "conn-nil-check-outside-lock",
+  "category": "concurrency",
+  "trigger": "Heartbeat checks c.conn under lock then unlocks before WriteJSON on shared field",
+  "guard_missing": "Hold connMutex until WriteJSON completes or copy connection under lock",
+  "root_cause": "Heartbeat checks c.conn under connMutex then unlocks before WriteJSON on the shared field",
+  "example": "Concurrent disconnect sets c.conn nil after RUnlock and heartbeat WriteJSON panics on nil connection",
+  "fix_example": "Hold connMutex until WriteJSON completes or copy the connection under lock",
+  "trap": "c.conn never cleared concurrently or write copies reference inside lock",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nannyagent/nannyagent",
+    "pr_number": 30,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/nannyagent/nannyagent/pull/30#discussion_r2627799502 at internal/websocket/websocket_client.go:970.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

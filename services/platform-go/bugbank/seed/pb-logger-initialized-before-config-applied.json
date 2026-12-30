@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-logger-initialized-before-config-applied",
+  "bank": "production",
+  "language": "Rust",
+  "class": "logger-initialized-before-config-applied",
+  "category": "resource-lifecycle",
+  "trigger": "logger initialized at start of init before log config parsed",
+  "guard_missing": "initialize logger after processing supplied log configuration",
+  "root_cause": "Logger initialized at start of init before log config is parsed",
+  "example": "Desktop logging broken because default logger set before configured levels",
+  "fix_example": "Initialize logger after processing supplied log configuration",
+  "trap": "Calling logger init at entry instead of after config load",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "evernym/sdk",
+    "pr_number": 352,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by glowkey (Apache-2.0); verbatim comment not stored. Source: https://github.com/evernym/sdk/pull/352#discussion_r199380234 at vcx/libvcx/src/api/vcx.rs:31.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

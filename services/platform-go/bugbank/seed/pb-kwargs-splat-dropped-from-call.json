@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-kwargs-splat-dropped-from-call",
+  "bank": "production",
+  "language": "Python",
+  "class": "kwargs-splat-dropped-from-call",
+  "category": "api-contract",
+  "trigger": "Keyword comprehension skips kw.arg None so Depends(**dict) evaluates as empty Depends()",
+  "guard_missing": "Reject keyword splat entries with kw.arg None or preserve them",
+  "root_cause": "Keyword comprehension skips kw.arg None, so Depends(**dict) is evaluated as empty Depends()",
+  "example": "Annotation Depends(**{'dependency': x}) silently evaluates as Depends() and resolves wrong dependency",
+  "fix_example": "Reject keyword splat entries with kw.arg None or preserve them in the call",
+  "trap": "String annotations never use **kwargs splat or evaluator rejects keywords",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "knitli/codeweaver",
+    "pr_number": 344,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/knitli/codeweaver/pull/344#discussion_r3183814586 at src/codeweaver/core/di/container.py:171.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

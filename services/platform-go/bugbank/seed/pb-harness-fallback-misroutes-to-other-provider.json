@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-harness-fallback-misroutes-to-other-provider",
+  "bank": "production",
+  "language": "Rust",
+  "class": "harness-fallback-misroutes-to-other-provider",
+  "category": "security",
+  "trigger": "Requested harness unlisted or unavailable, runner falls back to first available default",
+  "guard_missing": "Fail or restrict fallback to providers already used in that project",
+  "root_cause": "When requested harness is missing, runner silently falls back to the first available provider, ignoring project restrictions",
+  "example": "Single-harness Cursor project silently sends its chat to the Anthropic fallback runner",
+  "fix_example": "Return an error when requested harness unavailable; restrict fallback to providers allowed for the project",
+  "trap": "Projects whose harness list explicitly includes the fallback provider",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Atharva-Kanherkar/bridge-harness",
+    "pr_number": 1848,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Atharva-Kanherkar (MIT); verbatim comment not stored. Source: https://github.com/Atharva-Kanherkar/bridge-harness/pull/1848#discussion_r5055525739 at src-tauri/bridge-core/src/trails/place.rs:132.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

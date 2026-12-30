@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-absolute-path-in-artifact-identity",
+  "bank": "production",
+  "language": "Python",
+  "class": "absolute-path-in-artifact-identity",
+  "category": "data-integrity",
+  "trigger": "architecture_forecast model_config stores absolute path breaking re-verification",
+  "guard_missing": "store config sha256 or relative path in identity",
+  "root_cause": "architecture_forecast model_config stores absolute path breaking re-verification across checkouts",
+  "example": "Re-verifying same bakeoff from another checkout reports mismatched release",
+  "fix_example": "Store config sha256 or relative path in identity",
+  "trap": "Hashing absolute filesystem paths into artifact identity",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "supernovae/model-lab",
+    "pr_number": 951,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TarsBot-lab (MIT); verbatim comment not stored. Source: https://github.com/supernovae/model-lab/pull/951#discussion_r5078681204 at src/klab/corpus/tokenizer_bakeoff.py:612.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

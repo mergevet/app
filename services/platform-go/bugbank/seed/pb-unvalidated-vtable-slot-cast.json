@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unvalidated-vtable-slot-cast",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unvalidated-vtable-slot-cast",
+  "category": "security",
+  "trigger": "safe function casts arbitrary slot number into function pointer",
+  "guard_missing": "validate slot index or mark slots as typed indices not integers",
+  "root_cause": "Safe function casts arbitrary slot number into function pointer",
+  "example": "Wrong table number calls another method with mismatched signature",
+  "fix_example": "Validate slot index or mark slots as typed indices not integers",
+  "trap": "Casting caller-supplied slot integer to typed function pointer",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aerosstube/phencord",
+    "pr_number": 77,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by aerosstube (MIT); verbatim comment not stored. Source: https://github.com/aerosstube/phencord/pull/77#discussion_r5069784966 at crates/phencord-common/src/windows_shell/com.rs:249.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

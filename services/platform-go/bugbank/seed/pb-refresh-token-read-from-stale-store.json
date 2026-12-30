@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-refresh-token-read-from-stale-store",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "refresh-token-read-from-stale-store",
+  "category": "security",
+  "trigger": "401 path reads refresh token from SecureStore after memory rotated to newer token",
+  "guard_missing": "read refresh token from synchronously updated in-memory auth config",
+  "root_cause": "The 401 path reads the refresh token from SecureStore after memory rotated to a newer token",
+  "example": "Background refresh rotates R1 to R2, pending storage read joins with R1, revoked token logs owner out",
+  "fix_example": "Read the refresh token from the synchronously updated in-memory auth config",
+  "trap": "Single-flight keyed on token fetched from stale persistent storage",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "calcom/companion",
+    "pr_number": 207,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ThyMinimalDev (unknown); verbatim comment not stored. Source: https://github.com/calcom/companion/pull/207#discussion_r4492067133 at apps/mobile/contexts/AuthContext.tsx:887.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-committed-handover-note-treated-as-own",
+  "bank": "production",
+  "language": "Rust",
+  "class": "committed-handover-note-treated-as-own",
+  "category": "security",
+  "trigger": "committed handover note from author read as agent own note on adopted branch",
+  "guard_missing": "verify note file is untracked and written by agent before use",
+  "root_cause": "Committed handover note from author read as agent own note on adopted branch",
+  "example": "Author-committed handover instructions injected into fix prompt and deleted",
+  "fix_example": "Verify note file is untracked and written by agent before use",
+  "trap": "Trusting a workspace note without ownership or tracked check",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amaru-oss/amaru-light",
+    "pr_number": 729,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by orp-bot (Apache-2.0); verbatim comment not stored. Source: https://github.com/amaru-oss/amaru-light/pull/729#discussion_r5090516605 at src/lifecycle/escalate.rs:346.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

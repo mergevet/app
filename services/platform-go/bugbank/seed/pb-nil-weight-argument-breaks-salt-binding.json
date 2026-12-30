@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nil-weight-argument-breaks-salt-binding",
+  "bank": "production",
+  "language": "Go",
+  "class": "nil-weight-argument-breaks-salt-binding",
+  "category": "api-contract",
+  "trigger": "deriveSalt called with nil voteWeight at all five call sites so salt uses default 1",
+  "guard_missing": "Pass actual vote weight or reject weighted V2 elections until handler carries weight",
+  "root_cause": "deriveSalt is called with nil voteWeight at all five call sites, so the salt always uses the default weight",
+  "example": "V2 election with voteWeight 5 signed with weight 1 fails on-chain while CSP returns no error",
+  "fix_example": "Pass the actual vote weight, or reject weighted V2 elections until the handler carries weight",
+  "trap": "Handler API carries weight before V2 binding ships or V2 only runs unweighted",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "vocdoni/blind-csp",
+    "pr_number": 59,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lucasmenendez (unknown); verbatim comment not stored. Source: https://github.com/vocdoni/blind-csp/pull/59#discussion_r4013895563 at csp/helpers.go:143.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

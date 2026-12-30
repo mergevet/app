@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stop-channel-double-close-panic",
+  "bank": "production",
+  "language": "Go",
+  "class": "stop-channel-double-close-panic",
+  "category": "concurrency",
+  "trigger": "Stop called twice closes stopChan again and panics",
+  "guard_missing": "guard stopChan close with sync.Once or closed flag",
+  "root_cause": "Stop closes stopChan again when called twice and panics",
+  "example": "Shutdown path calls Stop after an earlier Stop and crashes the agent",
+  "fix_example": "Guard stopChan close with sync.Once or closed flag",
+  "trap": "Closing a channel without checking whether already closed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nannyagent/nannyagent",
+    "pr_number": 40,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/nannyagent/nannyagent/pull/40#discussion_r2651618496 at internal/proxmox/manager.go:56.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

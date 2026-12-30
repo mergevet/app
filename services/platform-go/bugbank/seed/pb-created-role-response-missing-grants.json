@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-created-role-response-missing-grants",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "created-role-response-missing-grants",
+  "category": "api-contract",
+  "trigger": "create role endpoint returns empty grants array instead of created grants",
+  "guard_missing": "include created grants and display name in response mapping",
+  "root_cause": "Create role endpoint returns empty grants array instead of created grants",
+  "example": "Client sees role with no grants immediately after creation",
+  "fix_example": "Include created grants and display name in response mapping",
+  "trap": "Returning entity without loading related grants",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "fictadvisor/fictadvisor-api",
+    "pr_number": 840,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by SharpDevOps10 (MIT); verbatim comment not stored. Source: https://github.com/fictadvisor/fictadvisor-api/pull/840#discussion_r1402282187 at src/v2/api/controllers/RoleController.ts:164.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-numeric-literal-accepts-multiple-dots",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "numeric-literal-accepts-multiple-dots",
+  "category": "error-handling",
+  "trigger": "number tokenizer consumes repeated dots and parseFloat silently truncates at second dot",
+  "guard_missing": "lex single decimal point and optional exponent then throw syntax error",
+  "root_cause": "Number tokenizer consumes repeated dots and parseFloat silently truncates at second dot",
+  "example": "Expression 1.2.3 evaluates as 1.2 instead of reporting syntax error",
+  "fix_example": "Lex single decimal point and optional exponent then throw syntax error",
+  "trap": "Scanning digits and dots greedily before parseFloat",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "objectstack-ai/objectui",
+    "pr_number": 1174,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/objectstack-ai/objectui/pull/1174#discussion_r3025947093 at packages/core/src/evaluator/SafeExpressionParser.ts:504.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ignored-unlink-error-strands-unindexed-account",
+  "bank": "production",
+  "language": "Rust",
+  "class": "ignored-unlink-error-strands-unindexed-account",
+  "category": "error-handling",
+  "trigger": "remove_wallet_files ignores unlink errors and returns success anyway",
+  "guard_missing": "propagate filesystem deletion errors before deleting Keychain phrase",
+  "root_cause": "remove_wallet_files ignores every unlink error and returns success before deleting the Keychain phrase",
+  "example": "Immutable file blocks deletion, Keychain phrase removed, account remains intact but unindexed",
+  "fix_example": "Propagate filesystem deletion errors before deleting the Keychain phrase",
+  "trap": "Treating best-effort file deletion as confirmation of removal",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "craftsoldier/zorg",
+    "pr_number": 38,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/craftsoldier/zorg/pull/38#discussion_r4446447157 at src/account.rs:394.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

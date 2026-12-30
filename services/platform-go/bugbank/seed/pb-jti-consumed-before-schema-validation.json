@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-jti-consumed-before-schema-validation",
+  "bank": "production",
+  "language": "Rust",
+  "class": "jti-consumed-before-schema-validation",
+  "category": "security",
+  "trigger": "consume_at runs before schema validation so invalid proof burns its JTI",
+  "guard_missing": "validate action payload shape before consuming the JTI",
+  "root_cause": "consume_at runs before schema validation so invalid proof burns its JTI",
+  "example": "Misrouted create proof fails schema and its JTI cannot be reused",
+  "fix_example": "Validate action payload shape before consuming the JTI",
+  "trap": "Consuming replay token before validating the request schema",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ttulttul/Ferrum",
+    "pr_number": 491,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ttulttul (NOASSERTION); verbatim comment not stored. Source: https://github.com/ttulttul/Ferrum/pull/491#discussion_r4849781655 at src/relay_service/host_requests.rs:491.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

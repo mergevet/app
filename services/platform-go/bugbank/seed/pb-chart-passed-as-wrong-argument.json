@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-chart-passed-as-wrong-argument",
+  "bank": "production",
+  "language": "Go",
+  "class": "chart-passed-as-wrong-argument",
+  "category": "api-contract",
+  "trigger": "storageClassChart passed into controlPlaneShootCRDsChart parameter",
+  "guard_missing": "pass nil then storageClassChart in the chart parameter order",
+  "root_cause": "storageClassChart passed into controlPlaneShootCRDsChart parameter due to swapped arguments",
+  "example": "NewChartRendererForShoot receives storage class chart where shoot CRDs chart belongs",
+  "fix_example": "Pass nil then storageClassChart in the correct chart parameter order",
+  "trap": "Swapped positional arguments between same-typed chart parameters",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gardener-attic/gardener-extension-provider-kubevirt",
+    "pr_number": 105,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ialidzhikov (NOASSERTION); verbatim comment not stored. Source: https://github.com/gardener-attic/gardener-extension-provider-kubevirt/pull/105#discussion_r604753241 at pkg/controller/controlplane/add.go:50.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

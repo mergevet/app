@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-advisory-lock-wait-unbounded-in-handler",
+  "bank": "production",
+  "language": "Go",
+  "class": "advisory-lock-wait-unbounded-in-handler",
+  "category": "concurrency",
+  "trigger": "Setup completion takes pg_advisory_xact_lock under request context with no deadline",
+  "guard_missing": "Bound the advisory lock wait with lock_timeout or statement timeout",
+  "root_cause": "Setup completion takes pg_advisory_xact_lock under a request context with no deadline, so waiting blocks indefinitely",
+  "example": "Stalled previous setup transaction leaves completion request hanging and holding connection",
+  "fix_example": "Bound the advisory lock wait with lock_timeout or statement timeout",
+  "trap": "Request context has a deadline or setup runs at most once",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dnviti/arsenale",
+    "pr_number": 639,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/dnviti/arsenale/pull/639#discussion_r3304171081 at backend/internal/setup/complete.go:259.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

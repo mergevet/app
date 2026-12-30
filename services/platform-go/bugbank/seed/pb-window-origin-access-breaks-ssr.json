@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-window-origin-access-breaks-ssr",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "window-origin-access-breaks-ssr",
+  "category": "error-handling",
+  "trigger": "fetchContexts unconditionally reads window.location.origin when called from Node server utility",
+  "guard_missing": "Use server-safe absolute base URL with typeof window branching",
+  "root_cause": "fetchContexts unconditionally reads window.location.origin, throwing ReferenceError when called from a Node server utility",
+  "example": "Server-side streamProcessing imports fetchContexts and throws ReferenceError window is not defined",
+  "fix_example": "Use a server-safe absolute base URL with typeof window branching",
+  "trap": "Utility only called in browser or window always defined in runtime",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Center-for-AI-Innovation/uiuc-chat-frontend",
+    "pr_number": 552,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Center-for-AI-Innovation/uiuc-chat-frontend/pull/552#discussion_r2801869167 at src/utils/fetchContexts.ts:12.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

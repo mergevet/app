@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-steering-filter-misses-alternate-agent-dir",
+  "bank": "production",
+  "language": "Rust",
+  "class": "steering-filter-misses-alternate-agent-dir",
+  "category": "security",
+  "trigger": "Filter lists .agents but tool also loads steering files from .agent",
+  "guard_missing": "Block both directory names the tool reads, verified against its discovery list",
+  "root_cause": "Directory filter blocks only .agents while the tool also reads steering files from .agent, bypassing the guard",
+  "example": "omp reads SYSTEM.md and rules from repo .agent directory, bypassing worktree steering guard",
+  "fix_example": "Block every directory name the tool reads for steering files, verified against its discovery list",
+  "trap": "Tool version reads only the single directory name present in the filter",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amaru-oss/amaru-light",
+    "pr_number": 705,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by orp-bot (Apache-2.0); verbatim comment not stored. Source: https://github.com/amaru-oss/amaru-light/pull/705#discussion_r5081771483 at src/worktree.rs:1012.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hardcoded-rva-deref-without-bounds-check",
+  "bank": "production",
+  "language": "Rust",
+  "class": "hardcoded-rva-deref-without-bounds-check",
+  "category": "security",
+  "trigger": "install adds hardcoded RVA offsets to module base and dereferences without image bounds",
+  "guard_missing": "Resolve targets via signature scan or validate RVA against image bounds",
+  "root_cause": "Hardcoded RVA offsets are added to module base and dereferenced without validating against the loaded image bounds",
+  "example": "Different Discord build shifts code so fixed RVA lands outside image and crashes scanning hook",
+  "fix_example": "Resolve hook targets by signature scan, or validate each RVA against the image size before dereferencing",
+  "trap": "Binary version pinned and RVAs verified against image size before use",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aerosstube/phencord",
+    "pr_number": 79,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by aerosstube (MIT); verbatim comment not stored. Source: https://github.com/aerosstube/phencord/pull/79#discussion_r5079025028 at crates/phencord-host/src/sidebar_collapse.rs:176.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

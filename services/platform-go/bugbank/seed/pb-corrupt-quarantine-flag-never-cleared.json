@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-corrupt-quarantine-flag-never-cleared",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "corrupt-quarantine-flag-never-cleared",
+  "category": "data-integrity",
+  "trigger": "Corrupt account quarantine flag survives removing all visible accounts",
+  "guard_missing": "clear the corrupt marker in removeAccount and saveAccountsAsync paths",
+  "root_cause": "Corrupt account quarantine flag survives deleting all visible accounts, cleared only by clearAllSettings",
+  "example": "Account quarantined, user deletes it through dashboard setItem, only clearAllSettings would clear corrupt column",
+  "fix_example": "Clear the corrupt marker in removeAccount and saveAccountsAsync paths",
+  "trap": "Assuming a single rarely called reset path covers flag cleanup",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ai-ecoverse/slicc",
+    "pr_number": 4149,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by trieloff (Apache-2.0); verbatim comment not stored. Source: https://github.com/ai-ecoverse/slicc/pull/4149#discussion_r4391534980 at packages/webapp/src/providers/account-store.ts:1706.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

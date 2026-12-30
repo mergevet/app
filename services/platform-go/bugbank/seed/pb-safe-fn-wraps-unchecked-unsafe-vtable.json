@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-safe-fn-wraps-unchecked-unsafe-vtable",
+  "bank": "production",
+  "language": "Rust",
+  "class": "safe-fn-wraps-unchecked-unsafe-vtable",
+  "category": "security",
+  "trigger": "public safe function passes arbitrary raw vtable pointer into unsafe code",
+  "guard_missing": "make vtable constructor unsafe or remove safe wrapper with no callers",
+  "root_cause": "Public safe function passes arbitrary raw vtable pointer into unsafe code",
+  "example": "Safe Rust caller passes forged vtable pointer causing undefined behavior",
+  "fix_example": "Make vtable constructor unsafe or remove safe wrapper with no callers",
+  "trap": "Keeping a safe public wrapper around unchecked vtable construction",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jayleaton/subframe",
+    "pr_number": 32,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jayleaton (NOASSERTION); verbatim comment not stored. Source: https://github.com/jayleaton/subframe/pull/32#discussion_r5065336902 at crates/rk-abi/src/loader.rs:124.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

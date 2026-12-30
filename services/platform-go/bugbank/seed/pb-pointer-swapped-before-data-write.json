@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pointer-swapped-before-data-write",
+  "bank": "production",
+  "language": "Python",
+  "class": "pointer-swapped-before-data-write",
+  "category": "data-integrity",
+  "trigger": "BEST pointer replaced at node creation before results are written",
+  "guard_missing": "defer replacing BEST pointer until results write succeeds",
+  "root_cause": "BEST pointer replaced at node creation before results are written",
+  "example": "Readers see empty run or BEST left pointing at failed run",
+  "fix_example": "Defer replacing BEST pointer until results write succeeds",
+  "trap": "Updating run pointer before the run data is written",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tokamak-energy/gsfit",
+    "pr_number": 142,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/tokamak-energy/gsfit/pull/142#discussion_r4911686497 at python/gsfit/database_writers/rtgsfit_mdsplus/stage_1_prepare_database.py:23.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

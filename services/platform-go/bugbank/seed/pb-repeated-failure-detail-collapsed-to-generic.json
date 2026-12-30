@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-repeated-failure-detail-collapsed-to-generic",
+  "bank": "production",
+  "language": "Rust",
+  "class": "repeated-failure-detail-collapsed-to-generic",
+  "category": "error-handling",
+  "trigger": "Non-network error replaced with generic failed retrying while logging disabled",
+  "guard_missing": "preserve the error cause in the status message",
+  "root_cause": "Non-network error detail is replaced with a generic failed retrying message while logging is disabled",
+  "example": "Explicit --lwd on wrong network becomes failed retrying leaving user unable to correct",
+  "fix_example": "Preserve the error cause in the status message",
+  "trap": "Suppressing error text in the only user-visible diagnostic",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "craftsoldier/zorg",
+    "pr_number": 59,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/craftsoldier/zorg/pull/59#discussion_r4456921067 at src/main.rs:578.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

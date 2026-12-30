@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-diff-baseline-ref-misses-async-load",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "diff-baseline-ref-misses-async-load",
+  "category": "data-integrity",
+  "trigger": "prevObjectsRef initialized from initially empty displayObjects and never resynced",
+  "guard_missing": "Sync previous-objects ref whenever metadata objects load or change",
+  "root_cause": "prevObjectsRef initialized once from initially empty displayObjects and never resynced when metadata objects load asynchronously",
+  "example": "First edit after async metadata load diffs against empty baseline and drops changes",
+  "fix_example": "Sync the previous-objects ref whenever metadata objects load or change",
+  "trap": "Initial render always has loaded objects or ref derives baseline per edit",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "objectstack-ai/objectui",
+    "pr_number": 1196,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/objectstack-ai/objectui/pull/1196#discussion_r3044118923 at apps/console/src/components/ObjectManagerListAdapter.tsx:43.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

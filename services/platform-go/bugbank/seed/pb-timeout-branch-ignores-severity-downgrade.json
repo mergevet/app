@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-timeout-branch-ignores-severity-downgrade",
+  "bank": "production",
+  "language": "Rust",
+  "class": "timeout-branch-ignores-severity-downgrade",
+  "category": "error-handling",
+  "trigger": "Reachability timeout always reports Warning even when needs_daemon is false",
+  "guard_missing": "Apply the unmanaged-backend Info downgrade to the timeout result too",
+  "root_cause": "Reachability timeout path always reports Warning, ignoring the unmanaged-backend Info downgrade applied when needs_daemon is false",
+  "example": "Unmanaged backend whose probe hangs shows spurious daemon warning instead of info",
+  "fix_example": "Apply the unmanaged-backend Info downgrade to the timeout result too",
+  "trap": "Timeout path routed through shared grading or only managed backends probed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eve0415/cella",
+    "pr_number": 245,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/eve0415/cella/pull/245#discussion_r4059714535 at crates/cella-doctor/src/checks/container.rs:452.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}
