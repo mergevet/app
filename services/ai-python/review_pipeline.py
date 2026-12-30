@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import dataclasses
+import logging
 import math
 import queue
 import re
@@ -38,6 +39,8 @@ MAX_TIMEOUT_SECONDS = 3600.0
 PIPELINE_HEADROOM_SECONDS = 30.0
 MAX_PROVIDER_TIMEOUT_SECONDS = MAX_TIMEOUT_SECONDS - PIPELINE_HEADROOM_SECONDS
 
+LOGGER = logging.getLogger("veriforge.ai.pipeline")
+
 
 class ReviewModelAdapter(Protocol):
     # Adapters that perform blocking network I/O expose the socket timeout
@@ -51,10 +54,38 @@ class ReviewModelAdapter(Protocol):
 class ModelAdapterError(RuntimeError):
     """An expected adapter failure which is safe to expose after redaction."""
 
-    def __init__(self, code: str, message: str, *, retryable: bool = True) -> None:
+    def __init__(
+        self,
+        code: str,
+        message: str,
+        *,
+        retryable: bool = True,
+        http_status: int | None = None,
+    ) -> None:
         super().__init__(message)
         self.code = code
         self.retryable = retryable
+        # Provider HTTP status when the failure came from an HTTP response;
+        # lets the pipeline decide whether a fallback model may run.
+        self.http_status = http_status
+
+
+def is_fallback_eligible_error(exc: BaseException) -> bool:
+    """Whether a primary failure may hand the request to the fallback model.
+
+    Eligible: provider timeouts (socket/queue/HTTP 408/504, already
+    classified as timeout codes) and retryable provider HTTP errors
+    (400, 429, 5xx) once primary attempts are exhausted. Auth/config
+    errors (401/403/404), invalid input, and invalid model output never
+    trigger the fallback: a second model cannot fix those, and silently
+    switching would hide a misconfiguration.
+    """
+    if not isinstance(exc, ModelAdapterError):
+        return False
+    if exc.code in ("model_timeout", "adapter_timeout"):
+        return True
+    status = exc.http_status
+    return status is not None and (status in (400, 429) or 500 <= status <= 599)
 
 
 class AttemptInFlightError(ModelAdapterError):
@@ -585,22 +616,23 @@ class ReviewPipeline:
                 if attempt + 1 >= attempts:
                     break
 
-        # The fallback model runs ONLY after primary timeout exhaustion
-        # ("model_timeout" from the adapter's transport classification,
-        # "adapter_timeout" from the pipeline queue wait): a timeout is the
-        # one failure a slower/second model can plausibly recover from. A
-        # timeout on an earlier attempt followed by a retry refused by the
-        # still-held marker (AttemptInFlightError) counts as exhausted too.
-        # Any other error class must go straight to the deterministic
-        # fallback: a timeout followed by model_error or invalid output
-        # still gets no fallback, because the final failure is no longer
-        # one a second model can plausibly recover from.
-        final_is_timeout = last_error is not None and last_error.code in {
-            "model_timeout",
-            "adapter_timeout",
-        }
+        # The fallback model runs after primary attempts are exhausted on
+        # a fallback-eligible failure: a timeout ("model_timeout" from the
+        # adapter's transport classification, "adapter_timeout" from the
+        # pipeline queue wait) or a retryable provider HTTP error
+        # (400/429/5xx, see is_fallback_eligible_error). A timeout on an
+        # earlier attempt followed by a retry refused by the still-held
+        # marker (AttemptInFlightError) counts as exhausted too. Any other
+        # final error class (auth/config, invalid input/output) goes
+        # straight to the deterministic fallback.
+        final_eligible = last_error is not None and is_fallback_eligible_error(last_error)
         inflight_after_timeout = saw_timeout and isinstance(last_error, AttemptInFlightError)
-        if self.model_fallback is not None and (final_is_timeout or inflight_after_timeout):
+        if self.model_fallback is not None and (final_eligible or inflight_after_timeout):
+            LOGGER.info(
+                "primary model failed (%s); trying fallback model %s",
+                last_error.code if last_error is not None else "timeout",
+                self._model_name(self.model_fallback) or "configured fallback",
+            )
             try:
                 findings = self._guarded_attempt(self.model_fallback, prepared_job, identity="model-fallback")
                 return self._result(
