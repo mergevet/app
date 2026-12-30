@@ -135,6 +135,37 @@ _METHOD_DECLARATION = re.compile(
     r"(?!if\b|for\b|while\b|switch\b|catch\b|with\b|return\b|function\b)"
     r"[A-Za-z_$][\w$]*\s*\([^()]*\)\s*(?::\s*[^{}]+)?\{\s*$"
 )
+_ARROW_DECLARATION = re.compile(
+    r"^(?:export\s+)?(?:const|let|var)\s+[A-Za-z_$][\w$]*\s*(?::[^=]+)?=\s*"
+    r"(?:async\s+)?(?:\([^()]*\)|[A-Za-z_$][\w$]*)\s*(?::\s*[^=]+?)?=>"
+    r"|^(?:(?:public|private|protected|static|readonly|override)\s+)*"
+    r"[A-Za-z_$][\w$]*\s*=\s*(?:async\s+)?(?:\([^()]*\)|[A-Za-z_$][\w$]*)\s*"
+    r"(?::\s*[^=]+?)?=>"
+)
+_MULTILINE_SIGNATURE_START = re.compile(
+    r"^(?:export\s+)?(?:async\s+)?(?:function\s+[A-Za-z_$][\w$]*"
+    r"|(?:(?:public|private|protected|static|async|readonly|override|get|set|synchronized)\s+)+[A-Za-z_$][\w$]*"
+    r"|(?:const|let|var)\s+[A-Za-z_$][\w$]*\s*(?::[^=]+)?=\s*(?:async\s+)?)"
+    r"\s*\([^()]*$"
+)
+_MULTILINE_SIGNATURE_CLOSE = re.compile(
+    r"^\)\s*(?::\s*[^{}]+?)?\s*(?:=>\s*)?\{\s*$"
+)
+_REBINDING_ASSIGNMENT = re.compile(
+    r"^(?:(?:if|while|for|switch|case)\b\s*(?:\(\s*)?)?"
+    r"(?:(?:const|let|var|final|val|auto)\s+)?"
+    r"(?:[A-Za-z_$][\w$]*\s*\.\s*)*"
+    r"([A-Za-z_$][\w$]*)\s*(?::\s*[^=]+?)?\s*"
+    r"(?::=|\*\*=|>>>=?|<<=|>>=|&&=|\|\|=|\?\?=|[-+*/%&|^]=|=(?!=))"
+)
+_EVIDENCE_IDENTIFIER = re.compile(r"[A-Za-z_$][\w$]*")
+
+
+def _rebinds_evidence_identifier(line: str, identifiers: set[str]) -> bool:
+    match = _REBINDING_ASSIGNMENT.match(line)
+    if match is None:
+        return False
+    return match.group(1) in identifiers
 
 
 def _reanchor_finding_line(finding: dict[str, Any], content: str) -> None:
@@ -161,16 +192,22 @@ def _reanchor_finding_line(finding: dict[str, Any], content: str) -> None:
     if _normalize(current) != needle:
         return
     indent = current[: len(current) - len(current.lstrip(" \t"))]
+    evidence_identifiers = set(_EVIDENCE_IDENTIFIER.findall(needle))
     earliest = line
     first = max(1, line - _REANCHOR_WINDOW)
     for candidate_line in range(line - 1, first - 1, -1):
         candidate = lines[candidate_line - 1]
         candidate_indent = candidate[: len(candidate) - len(candidate.lstrip(" \t"))]
         stripped_candidate = candidate.lstrip()
+        if _rebinds_evidence_identifier(stripped_candidate, evidence_identifiers):
+            break
         if len(candidate_indent) < len(indent) and (
             _SCOPE_DECLARATION.match(stripped_candidate)
             or _BRANCH_BOUNDARY.match(stripped_candidate)
             or _METHOD_DECLARATION.match(stripped_candidate)
+            or _ARROW_DECLARATION.match(stripped_candidate)
+            or _MULTILINE_SIGNATURE_START.match(stripped_candidate)
+            or _MULTILINE_SIGNATURE_CLOSE.match(stripped_candidate)
         ):
             break
         if candidate_indent != indent:
@@ -193,8 +230,7 @@ def _style_only_fp(finding: Mapping[str, Any]) -> bool:
 _BARE_CONTROL_EVIDENCE = frozenset({"break", "continue", "fallthrough", "return"})
 _RETENTION_CLAIM = re.compile(
     r"\b(?:leaves?|leaving|keeps?|keeping|retains?|retaining)\b[^\n]{0,80}"
-    r"\b(?:referenced|tracked|registered|indexed|cached|mapped|dangling|stale|orphaned|held)\b"
-    r"|\b(?:stale|dangling|orphaned)\s+(?:entry|entries|reference|record|item|pointer)\b",
+    r"\b(?:referenced|tracked|registered|indexed|cached|mapped|dangling|stale|orphaned|held)\b",
     re.IGNORECASE,
 )
 
@@ -779,6 +815,174 @@ _SNAPSHOT_NUL_NAMESPACE_CONTEXT = re.compile(
 _HASSUFFIX_CHECKED_VALUE = re.compile(
     r"HasSuffix\s*\(\s*([A-Za-z_][A-Za-z0-9_]*)\s*,"
 )
+_HASSUFFIX_CALL = re.compile(
+    r"(!)?\s*(?:strings\.)?HasSuffix\s*\(\s*([A-Za-z_][A-Za-z0-9_]*)\s*,\s*([^()]*)\)"
+)
+_NUL_GUARD_REJECT_BODY = re.compile(
+    r"\breturn\b[^\n;{}]*\b(?:false|fmt\.Errorf|errors\.New|err|Err|error|Error|panic)\b"
+    r"|\breturn\b[^\n;{}]*\bnil\s*,\s*[^\n;{}]*\b(?:err|Err|error|Error)\b"
+    r"|\breturn\b[^\n;{}]*\b[A-Za-z_]\w*(?:Err|Error)\b"
+    r"|\bpanic\b|\braise\b|\bthrow\b|\breject\b"
+)
+_EVIDENCE_LINE_PREFIX = re.compile(r"^\d+\s*(?::|\|)\s*")
+
+
+def _strip_evidence_line_prefix(evidence: str) -> str:
+    stripped = _EVIDENCE_LINE_PREFIX.sub("", evidence.strip())
+    return stripped or evidence
+
+
+def _executable_lines(content: str) -> list[str]:
+    def blank(match: re.Match[str]) -> str:
+        return re.sub(r"[^\n]", " ", match.group(0))
+
+    stripped = _EVIDENCE_STRING.sub(blank, content)
+    stripped = _EVIDENCE_COMMENT.sub(blank, stripped)
+    return stripped.splitlines()
+
+
+def _matching_paren(text: str, open_index: int) -> int:
+    depth = 0
+    for index in range(open_index, len(text)):
+        if text[index] == "(":
+            depth += 1
+        elif text[index] == ")":
+            depth -= 1
+            if depth == 0:
+                return index
+    return len(text)
+
+
+def _condition_negated_around(condition: str, low: int, high: int) -> bool:
+    for index, char in enumerate(condition):
+        if char != "!":
+            continue
+        if index + 1 < len(condition) and condition[index + 1] == "=":
+            continue
+        tail = condition[index + 1 :]
+        stripped = tail.lstrip()
+        if not stripped.startswith("("):
+            continue
+        open_index = index + 1 + len(tail) - len(stripped)
+        if open_index < low and _matching_paren(condition, open_index) + 1 >= high:
+            return True
+    for match in re.finditer(r"\bnot\b", condition):
+        tail = condition[match.end() :]
+        stripped = tail.lstrip()
+        if not stripped.startswith("("):
+            continue
+        open_index = match.end() + len(tail) - len(stripped)
+        if open_index < low and _matching_paren(condition, open_index) + 1 >= high:
+            return True
+    return False
+
+
+def _unwrap_evidence_condition(evidence: str) -> str:
+    text = _strip_evidence_line_prefix(evidence).strip()
+    text = re.sub(r"^(?:if|elif|while)\b", "", text).strip()
+    text = re.sub(r"\{\s*$", "", text).strip()
+    while text.startswith("("):
+        close = _matching_paren(text, 0)
+        if close != len(text) - 1:
+            break
+        text = text[1:-1].strip()
+    return text
+
+
+def _snapshot_nul_guard_ok(evidence: str) -> bool:
+    condition = _unwrap_evidence_condition(evidence)
+    for match in _HASSUFFIX_CALL.finditer(condition):
+        start, end = match.span()
+        if start > 0 and condition[start - 1] == "!":
+            continue
+        if match.group(1) != "!":
+            continue
+        ident = match.group(2)
+        argument = re.sub(r"\s+", "", match.group(3))
+        while argument.startswith("(") and argument.endswith(")"):
+            argument = argument[1:-1]
+        suffix_match = re.match(r"""^["'`]\\x00["'`]\+(.+)$""", argument)
+        if suffix_match is None:
+            continue
+        job_expr = suffix_match.group(1)
+        while job_expr.startswith("(") and job_expr.endswith(")"):
+            job_expr = job_expr[1:-1]
+        if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.]*", job_expr) is None:
+            continue
+        job = re.escape(job_expr)
+        ident_re = re.escape(ident)
+        mismatch = re.search(
+            rf"(?<![\w.]){job}\s*!=\s*{ident_re}\b|\b{ident_re}\s*!=\s*{job}(?![\w.])",
+            condition,
+        )
+        if mismatch is None:
+            continue
+        m_start, m_end = mismatch.span()
+        if condition[:m_start].rstrip().endswith("!"):
+            continue
+        if m_end <= start:
+            between = condition[m_end:start]
+        elif end <= m_start:
+            between = condition[end:m_start]
+        else:
+            continue
+        if re.fullmatch(r"\s*\)*\s*&&\s*\(*\s*", between) is None:
+            continue
+        if _condition_negated_around(condition, m_start, m_end):
+            continue
+        if _condition_negated_around(condition, start, end):
+            continue
+        return True
+    return False
+
+
+def _locate_evidence_line(evidence: str, lines: list[str], line_no: int) -> int:
+    needle = _normalize(_strip_evidence_line_prefix(evidence))
+    if 1 <= line_no <= len(lines) and _normalize(lines[line_no - 1]) == needle:
+        return line_no - 1
+    for index, line in enumerate(lines):
+        if _normalize(line) == needle:
+            return index
+    return -1
+
+
+def _nul_guard_body_verdict(evidence: str, content: str, line_no: int) -> str:
+    lines = content.splitlines()
+    check_index = _locate_evidence_line(evidence, lines, line_no)
+    if check_index < 0:
+        return "unknown"
+    exec_lines = _executable_lines(content)
+    if check_index >= len(exec_lines):
+        return "unknown"
+    open_pos = exec_lines[check_index].find("{")
+    if open_pos < 0:
+        return "unknown"
+    executable = "\n".join(exec_lines)
+    offset = sum(len(line) + 1 for line in exec_lines[:check_index]) + open_pos
+    end = _coverage_brace_end(executable, offset)
+    body = executable[offset + 1 : max(offset + 1, end - 1)]
+    if not body.strip():
+        return "unknown"
+    if _NUL_GUARD_REJECT_BODY.search(body):
+        return "reject"
+    return "accept"
+
+
+def _brace_stacks(lines: list[str]) -> tuple[list[tuple[int, ...]], list[tuple[int, ...]]]:
+    before: list[tuple[int, ...]] = []
+    after: list[tuple[int, ...]] = []
+    stack: list[int] = []
+    next_id = 0
+    for line in lines:
+        before.append(tuple(stack))
+        for char in line:
+            if char == "{":
+                next_id += 1
+                stack.append(next_id)
+            elif char == "}" and stack:
+                stack.pop()
+        after.append(tuple(stack))
+    return before, after
 
 
 def _enclosing_scope(lines: list[str], index: int) -> tuple[int, int]:
@@ -798,6 +1002,7 @@ def _enclosing_scope(lines: list[str], index: int) -> tuple[int, int]:
 def _nul_namespace_context_applies(
     evidence: str, content: str, line_no: int = 0
 ) -> bool:
+    evidence = _strip_evidence_line_prefix(evidence)
     suffix = _HASSUFFIX_CHECKED_VALUE.search(evidence)
     if suffix is None or _SNAPSHOT_NUL_NAMESPACE_CONTEXT.search(content) is None:
         return False
@@ -806,34 +1011,45 @@ def _nul_namespace_context_applies(
     if re.search(rf"(?:\b{ident_re}\b\s*!=\s*|!=\s*{ident_re}\b)", evidence) is None:
         return False
     lines = content.splitlines()
-    needle = _normalize(evidence)
-    check_index = line_no - 1 if 1 <= line_no <= len(lines) else -1
-    if check_index < 0 or _normalize(lines[check_index]) != needle:
-        check_index = -1
-        for index, line in enumerate(lines):
-            if _normalize(line) == needle:
-                check_index = index
-                break
-        if check_index < 0:
-            return False
-    scope_start, check_indent = _enclosing_scope(lines, check_index)
+    check_index = _locate_evidence_line(evidence, lines, line_no)
+    if check_index < 0:
+        return False
+    scope_start, _ = _enclosing_scope(lines, check_index)
+    exec_lines = _executable_lines(content)[: check_index + 1]
+    stacks_before, stacks_after = _brace_stacks(exec_lines)
+    check_stack = stacks_before[check_index]
     range_jobs = re.compile(
         rf"^\s*for\s+{ident_re}\s*(?:,\s*\w+\s*)?:?=\s*range\s+[\w.]+\.Jobs\b"
     )
-    scoped_assign = re.compile(rf"^\s*{ident_re}\s*:?=\s*scopedJobID\s*\(")
-    tenant_assign = re.compile(rf"^\s*{ident_re}\s*:?=\s*tenant\s*\+\s*[\"'`]\\x00[\"'`]")
-    other_assign = re.compile(rf"^\s*(?:[\w.]+\s*,\s*)*{ident_re}\s*:?=(?!=)")
+    scoped_assign = re.compile(rf"^\s*{ident_re}\s*(:=|=)\s*scopedJobID\s*\(")
+    tenant_assign = re.compile(rf"^\s*{ident_re}\s*(:=|=)\s*tenant\s*\+\s*[\"'`]\\x00[\"'`]")
+    ident_assign = re.compile(
+        rf"^\s*(?:[\w.]+\s*,\s*)*{ident_re}\s*(?:,\s*[\w.]+\s*)*"
+        r"(?P<op>:=|\*\*=|>>>=?|<<=|>>=|&&=|\|\|=|\?\?=|[-+*/%&|^]=|=(?!=)|\+\+|--)"
+    )
     state = None
     for index in range(scope_start, check_index):
         line = lines[index]
-        indent = len(line) - len(line.lstrip(" \t"))
-        if indent > check_indent:
-            continue
+        stack_before = stacks_before[index]
+        stack_after = stacks_after[index]
+        active_block = check_stack[: len(stack_before)] == stack_before
         if range_jobs.match(line):
-            state = "jobs"
-        elif scoped_assign.match(line) or tenant_assign.match(line):
-            state = "scoped"
-        elif other_assign.match(line):
+            if check_stack[: len(stack_after)] == stack_after:
+                state = "jobs"
+            else:
+                state = "other"
+            continue
+        binding = scoped_assign.match(line) or tenant_assign.match(line)
+        if binding:
+            if active_block:
+                state = "scoped"
+            else:
+                state = "other"
+            continue
+        assignment = ident_assign.match(line)
+        if assignment:
+            if assignment.group("op") == ":=" and not active_block:
+                continue
             state = "other"
     return state in ("scoped", "jobs")
 _DOCUMENTED_BEHAVIOR_FAMILIES: list[tuple[re.Pattern[str], re.Pattern[str] | None]] = [
@@ -1353,12 +1569,11 @@ def _speculative_fp_class(finding: Mapping[str, Any], content: str | None = None
             continue
         if title_re is _NO_TIMEOUT_CONTEXT_CLAIM and not _timeout_select_protects_receive(evidence):
             continue
-        if (
-            title_re is _SNAPSHOT_NUL_KEY_CLAIM
-            and (
-                content is None
-                or not _nul_namespace_context_applies(evidence, content, line_no)
-            )
+        if title_re is _SNAPSHOT_NUL_KEY_CLAIM and (
+            content is None
+            or not _snapshot_nul_guard_ok(evidence)
+            or not _nul_namespace_context_applies(evidence, content, line_no)
+            or _nul_guard_body_verdict(evidence, content, line_no) == "accept"
         ):
             continue
         return True
@@ -1413,6 +1628,10 @@ _DEDUPE_STOPWORDS = frozenset({
 })
 _DEDUPE_WORD = re.compile(r"[a-z0-9]+")
 _DEDUPE_OPERATOR = re.compile(r"<=|>=|==|!=|<|>")
+_DEDUPE_GENERIC_TOKENS = frozenset({
+    "call", "check", "code", "command", "error", "execute", "execution",
+    "fail", "failure", "function", "lack", "method", "miss",
+})
 
 
 def _title_mechanism_tokens(title: str) -> set[str]:
@@ -1447,8 +1666,8 @@ def _same_mechanism_duplicate(
         return True
     if _DEDUPE_OPERATOR.findall(title) != _DEDUPE_OPERATOR.findall(prior_title):
         return False
-    left = _title_mechanism_tokens(title)
-    right = _title_mechanism_tokens(prior_title)
+    left = _title_mechanism_tokens(title) - _DEDUPE_GENERIC_TOKENS
+    right = _title_mechanism_tokens(prior_title) - _DEDUPE_GENERIC_TOKENS
     if not left or not right:
         return False
     shared = len(left & right)
