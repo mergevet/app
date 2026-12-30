@@ -20,6 +20,14 @@ describe('posthog scrubbing', () => {
     expect(String(out.$current_url)).toContain('next=')
   })
 
+  it('scrubs repeated calls and tail-split secret prefixes', () => {
+    for (let i = 0; i < 3; i++) {
+      expect(scrubString('k vf_live_abc123')).not.toContain('vf_live_abc123')
+    }
+    const tail = scrubString('a'.repeat(495) + ' vf_live_abc123xyz')
+    expect(tail).not.toContain('vf_live_')
+  })
+
   it('caps long strings', () => {
     expect(scrubString('a'.repeat(2000)).length).toBeLessThanOrEqual(500)
   })
