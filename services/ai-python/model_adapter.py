@@ -416,7 +416,7 @@ _SYSTEM_PROMPT = (
     "of the claimed line are discarded. When the defect is a missing guard, "
     "name the line that should hold it, do not spread one defect over "
     "several lines. Titles name the mechanism in plain words: the exact "
-    "operator or check (e.g. '<symbol> operator'). "
+    "operator, no quotes or backticks (<symbol> operator). "
     "Do not report pure aesthetic style, naming or formatting; "
     "functional CSS cascade, contrast, responsive, and accessibility bugs in "
     "(k) ARE real defects. "

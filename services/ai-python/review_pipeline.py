@@ -15,6 +15,7 @@ from bank_gate import apply_bank_gate
 from caller_context import attach_caller_context
 from csv_postfinder import merge_csv_findings
 from extractor_postfinder import merge_extractor_findings
+from finding_quality import suppress_speculative_findings
 from guard_postfinder import merge_guard_findings
 from markdown_postfinder import merge_markdown_findings
 from normalize_postfinder import merge_normalize_findings
@@ -516,10 +517,9 @@ class ReviewPipeline:
                 else item
                 for item in (job.get("contents") or [])
             ]
-            findings = apply_bank_gate(
-                {**job, "contents": gate_contents, "original_contents": job.get("contents") or []},
-                findings,
-            )
+            gate_job = {**job, "contents": gate_contents, "original_contents": job.get("contents") or []}
+            findings = apply_bank_gate(gate_job, findings)
+            findings = suppress_speculative_findings(gate_job, findings)
             merged = merge_auth_findings(job, findings)
             merged = merge_markdown_findings(job, merged)
             merged = merge_csv_findings(job, merged)
