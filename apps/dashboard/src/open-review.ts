@@ -59,6 +59,62 @@ export type OpenReviewFinding = Readonly<{
   // 'changed' anchors on a line the PR diff added; 'audit' sits on
   // pre-existing code the PR did not introduce.
   scope?: 'changed' | 'hardening' | 'audit'
+  proof_gate?: OpenReviewProofGate
+}>
+export type OpenReviewProofGateNode = Readonly<{
+  id: string
+  kind: string
+  label: string
+  file?: string
+  line?: number
+  evidence_ref: string
+}>
+export type OpenReviewProofGateEdge = Readonly<{
+  from: string
+  to: string
+  kind: string
+}>
+export type OpenReviewProofGateStep = Readonly<{
+  step: number
+  kind: string
+  action: string
+  status: string
+  evidence_ref: string
+  detail?: string
+  duration_ms: number
+}>
+export type OpenReviewProofGate = Readonly<{
+  flag: string
+  status: string
+  verdict: string
+  action: string
+  confirmed: boolean
+  reason?: string
+  language?: string
+  duration_ms: number
+  confirmation?: Readonly<{
+    method?: string
+    verdict?: string
+    status?: string
+    reason?: string
+    evidence_ref?: string
+    duration_ms?: number
+  }>
+  asset_graph: Readonly<{
+    nodes: readonly OpenReviewProofGateNode[]
+    edges: readonly OpenReviewProofGateEdge[]
+  }>
+  exploration_graph: readonly OpenReviewProofGateStep[]
+  suggested_patch?: Readonly<{
+    kind?: string
+    status?: string
+    source?: string
+    summary?: string
+    proposal_url?: string
+    auto_merge?: boolean
+    note?: string
+    retest?: Readonly<{ status?: string; before_verdict?: string; after_verdict?: string; reason?: string; evidence_ref?: string; duration_ms?: number }>
+  }>
 }>
 export type OpenReviewCoverage = Readonly<{
   chunks_total: number
@@ -531,6 +587,7 @@ export function buildOpenReviewMarkdown(result: OpenReviewResult): string {
     if (finding.citation_verified) {
       lines.push('- Citation: verified')
     }
+    appendProofGateMarkdown(lines, finding)
     const evidence = finding.evidence?.trim()
     if (evidence) {
       const fence = markdownFenceFor(evidence)
@@ -559,6 +616,7 @@ function appendSeparateFindingsMarkdown(
     const title = escapeMarkdownInline(finding.title || 'Untitled finding')
     lines.push(`### ${index + 1}. [${severity}] ${title}`)
     lines.push(`- Location: ${markdownCodeSpan(formatFindingLocation(finding))}`)
+    appendProofGateMarkdown(lines, finding)
     const evidence = finding.evidence?.trim()
     if (evidence) {
       const fence = markdownFenceFor(evidence)
@@ -566,6 +624,15 @@ function appendSeparateFindingsMarkdown(
     }
     lines.push('')
   })
+}
+
+function appendProofGateMarkdown(lines: string[], finding: OpenReviewFinding): void {
+  const gate = finding.proof_gate
+  if (!gate) return
+  lines.push(`- Proof gate: ${proofGateSummary(gate)} (status: ${gate.status}, verdict: ${gate.verdict}, ${gate.duration_ms} ms)`)
+  if (gate.confirmation) {
+    lines.push(`- Re-exploit confirmation: ${gate.confirmation.verdict ?? 'unknown'} (${gate.confirmation.status ?? 'unknown'})`)
+  }
 }
 
 function parseOpenReviewFinding(raw: unknown): OpenReviewFinding | null {
@@ -591,7 +658,125 @@ function parseOpenReviewFinding(raw: unknown): OpenReviewFinding | null {
     ...(typeof entry.validated === 'boolean' ? { validated: entry.validated } : {}),
     ...(typeof entry.citation_verified === 'boolean' ? { citation_verified: entry.citation_verified } : {}),
     ...(entry.scope === 'changed' || entry.scope === 'hardening' || entry.scope === 'audit' ? { scope: entry.scope } : {}),
+    ...(parseOpenReviewProofGate(entry.proof_gate) ? { proof_gate: parseOpenReviewProofGate(entry.proof_gate) } : {}),
   }
+}
+
+function parseOpenReviewProofGate(raw: unknown): OpenReviewProofGate | undefined {
+  if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) return undefined
+  const rec = raw as Record<string, unknown>
+  if (typeof rec.status !== 'string' || typeof rec.verdict !== 'string' || typeof rec.action !== 'string') return undefined
+  const asset = rec.asset_graph !== null && typeof rec.asset_graph === 'object' ? (rec.asset_graph as Record<string, unknown>) : {}
+  const nodes = Array.isArray(asset.nodes)
+    ? asset.nodes.flatMap((item) => {
+        if (item === null || typeof item !== 'object' || Array.isArray(item)) return []
+        const n = item as Record<string, unknown>
+        if (typeof n.id !== 'string' || typeof n.kind !== 'string' || typeof n.label !== 'string') return []
+        return [
+          {
+            id: n.id,
+            kind: n.kind,
+            label: n.label,
+            evidence_ref: typeof n.evidence_ref === 'string' ? n.evidence_ref : '',
+            ...(typeof n.file === 'string' ? { file: n.file } : {}),
+            ...(typeof n.line === 'number' && Number.isInteger(n.line) && n.line > 0 ? { line: n.line } : {}),
+          },
+        ]
+      })
+    : []
+  const edges = Array.isArray(asset.edges)
+    ? asset.edges.flatMap((item) => {
+        if (item === null || typeof item !== 'object' || Array.isArray(item)) return []
+        const e = item as Record<string, unknown>
+        if (typeof e.from !== 'string' || typeof e.to !== 'string' || typeof e.kind !== 'string') return []
+        return [{ from: e.from, to: e.to, kind: e.kind }]
+      })
+    : []
+  const steps = Array.isArray(rec.exploration_graph)
+    ? rec.exploration_graph.flatMap((item) => {
+        if (item === null || typeof item !== 'object' || Array.isArray(item)) return []
+        const s = item as Record<string, unknown>
+        if (typeof s.kind !== 'string' || typeof s.action !== 'string' || typeof s.status !== 'string') return []
+        return [
+          {
+            step: typeof s.step === 'number' && Number.isInteger(s.step) && s.step >= 0 ? s.step : 0,
+            kind: s.kind,
+            action: s.action,
+            status: s.status,
+            evidence_ref: typeof s.evidence_ref === 'string' ? s.evidence_ref : '',
+            duration_ms: typeof s.duration_ms === 'number' && Number.isInteger(s.duration_ms) && s.duration_ms >= 0 ? s.duration_ms : 0,
+            ...(typeof s.detail === 'string' ? { detail: s.detail } : {}),
+          },
+        ]
+      })
+    : []
+  const confirmation =
+    rec.confirmation !== null && typeof rec.confirmation === 'object' && !Array.isArray(rec.confirmation)
+      ? (() => {
+          const c = rec.confirmation as Record<string, unknown>
+          return {
+            ...(typeof c.method === 'string' ? { method: c.method } : {}),
+            ...(typeof c.verdict === 'string' ? { verdict: c.verdict } : {}),
+            ...(typeof c.status === 'string' ? { status: c.status } : {}),
+            ...(typeof c.reason === 'string' ? { reason: c.reason } : {}),
+            ...(typeof c.evidence_ref === 'string' ? { evidence_ref: c.evidence_ref } : {}),
+            ...(typeof c.duration_ms === 'number' && Number.isInteger(c.duration_ms) && c.duration_ms >= 0 ? { duration_ms: c.duration_ms } : {}),
+          }
+        })()
+      : undefined
+  const patchRaw = rec.suggested_patch
+  const suggested_patch =
+    patchRaw !== null && typeof patchRaw === 'object' && !Array.isArray(patchRaw)
+      ? (() => {
+          const p = patchRaw as Record<string, unknown>
+          const retestRaw = p.retest
+          const retest =
+            retestRaw !== null && typeof retestRaw === 'object' && !Array.isArray(retestRaw)
+              ? (() => {
+                  const r = retestRaw as Record<string, unknown>
+                  return {
+                    ...(typeof r.status === 'string' ? { status: r.status } : {}),
+                    ...(typeof r.before_verdict === 'string' ? { before_verdict: r.before_verdict } : {}),
+                    ...(typeof r.after_verdict === 'string' ? { after_verdict: r.after_verdict } : {}),
+                    ...(typeof r.reason === 'string' ? { reason: r.reason } : {}),
+                    ...(typeof r.evidence_ref === 'string' ? { evidence_ref: r.evidence_ref } : {}),
+                    ...(typeof r.duration_ms === 'number' && Number.isInteger(r.duration_ms) && r.duration_ms >= 0 ? { duration_ms: r.duration_ms } : {}),
+                  }
+                })()
+              : undefined
+          return {
+            ...(typeof p.kind === 'string' ? { kind: p.kind } : {}),
+            ...(typeof p.status === 'string' ? { status: p.status } : {}),
+            ...(typeof p.source === 'string' ? { source: p.source } : {}),
+            ...(typeof p.summary === 'string' ? { summary: p.summary } : {}),
+            ...(typeof p.proposal_url === 'string' && isSafeHttpUrl(p.proposal_url) ? { proposal_url: p.proposal_url.trim() } : {}),
+            ...(typeof p.auto_merge === 'boolean' ? { auto_merge: p.auto_merge } : {}),
+            ...(typeof p.note === 'string' ? { note: p.note } : {}),
+            ...(retest ? { retest } : {}),
+          }
+        })()
+      : undefined
+  return {
+    flag: typeof rec.flag === 'string' ? rec.flag : 'MERGEVET_AUDIT_PROOF_GATE',
+    status: rec.status,
+    verdict: rec.verdict,
+    action: rec.action,
+    confirmed: rec.confirmed === true,
+    ...(typeof rec.reason === 'string' ? { reason: rec.reason } : {}),
+    ...(typeof rec.language === 'string' ? { language: rec.language } : {}),
+    duration_ms: typeof rec.duration_ms === 'number' && Number.isInteger(rec.duration_ms) && rec.duration_ms >= 0 ? rec.duration_ms : 0,
+    ...(confirmation ? { confirmation } : {}),
+    asset_graph: { nodes, edges },
+    exploration_graph: steps,
+    ...(suggested_patch ? { suggested_patch } : {}),
+  }
+}
+
+export function proofGateSummary(gate: OpenReviewProofGate): string {
+  if (gate.status === 'proven' && gate.confirmed) return 'proof verified · confirmed'
+  if (gate.action === 'downgraded_to_hardening') return 'proof failed · moved to hardening'
+  if (gate.status === 'unproven') return 'proof failed · not confirmed'
+  return `${gate.status} · kept (fail-open)`
 }
 
 function isNonNegativeInt(value: unknown): value is number {
@@ -824,8 +1009,15 @@ export function findingBadges(finding: OpenReviewFinding): string[] {
   if (finding.citation_verified) badges.push('citation verified')
   if (finding.scope === 'audit') badges.push('pre-existing (audit)')
   if (finding.scope === 'hardening') badges.push('hardening')
+  if (finding.proof_gate) badges.push(proofGateSummary(finding.proof_gate))
   return badges
 }
+
+const PROOF_GATE_BADGES = new Set([
+  'proof verified · confirmed',
+  'proof failed · moved to hardening',
+  'proof failed · not confirmed',
+])
 
 function copyTextToClipboard(
   text: string,
@@ -893,7 +1085,60 @@ async function submitDashboardFindingOutcome(
   return { ok: res.ok, status: res.status }
 }
 
-function findingCard(
+function proofGateDetails(gate: OpenReviewProofGate): HTMLElement {
+  const details = el('details', undefined, 'proof-gate-details')
+  details.append(el('summary', `Proof gate: ${proofGateSummary(gate)}`))
+  const meta = el('p', `Status: ${gate.status} · verdict: ${gate.verdict} · action: ${gate.action} · ${gate.duration_ms} ms`, 'proof-gate-meta')
+  details.append(meta)
+  if (gate.confirmation) {
+    const c = gate.confirmation
+    details.append(
+      el(
+        'p',
+        `Re-exploit confirmation: ${c.verdict ?? 'unknown'} (${c.status ?? 'unknown'}${c.method ? `, ${c.method}` : ''}${typeof c.duration_ms === 'number' ? `, ${c.duration_ms} ms` : ''})`,
+        'proof-gate-meta',
+      ),
+    )
+  }
+  if (gate.asset_graph.nodes.length) {
+    const section = el('div', undefined, 'proof-gate-section')
+    section.append(el('h4', 'Asset graph'))
+    const list = el('ul', undefined, 'proof-gate-list')
+    for (const node of gate.asset_graph.nodes) {
+      const where = node.file ? ` (${node.file}${node.line ? `:${node.line}` : ''})` : ''
+      list.append(el('li', `${node.kind}: ${node.label}${where} — evidence: ${node.evidence_ref || 'n/a'}`))
+    }
+    for (const edge of gate.asset_graph.edges) {
+      list.append(el('li', `edge: ${edge.from} → ${edge.to} (${edge.kind})`))
+    }
+    section.append(list)
+    details.append(section)
+  }
+  if (gate.exploration_graph.length) {
+    const section = el('div', undefined, 'proof-gate-section')
+    section.append(el('h4', 'Exploration graph'))
+    const list = el('ul', undefined, 'proof-gate-list')
+    for (const step of gate.exploration_graph) {
+      const detail = step.detail ? ` — ${step.detail}` : ''
+      list.append(
+        el('li', `${step.step}. [${step.kind}] ${step.action}: ${step.status}${detail} — evidence: ${step.evidence_ref || 'n/a'} (${step.duration_ms} ms)`),
+      )
+    }
+    section.append(list)
+    details.append(section)
+  }
+  if (gate.suggested_patch) {
+    const patch = gate.suggested_patch
+    const parts = [`status: ${patch.status ?? 'unknown'}`, 'never auto-merged']
+    if (patch.retest?.status) {
+      parts.push(`retest: ${patch.retest.status}${patch.retest.after_verdict ? ` (after: ${patch.retest.after_verdict})` : ''}`)
+    }
+    details.append(el('p', `Suggested patch: ${parts.join(' · ')}`, 'proof-gate-meta'))
+  }
+  return details
+}
+
+export function findingCard(
   finding: OpenReviewFinding,
   findingIndex: number,
   result: OpenReviewResult,
@@ -906,8 +1151,14 @@ function findingCard(
   findingBadges(finding).forEach((text) =>
     tags.append(
       badge(
-        text === 'citation verified' || text === 'pre-existing (audit)' ? text : formatSeverityLabel(text),
-        text === 'citation verified' ? 'citation-verified' : text === 'pre-existing (audit)' ? 'audit-scope' : `severity-${text}`,
+        text === 'citation verified' || text === 'pre-existing (audit)' || PROOF_GATE_BADGES.has(text) ? text : formatSeverityLabel(text),
+        text === 'citation verified'
+          ? 'citation-verified'
+          : text === 'pre-existing (audit)'
+            ? 'audit-scope'
+            : PROOF_GATE_BADGES.has(text)
+              ? 'proof-gate'
+              : `severity-${text}`,
       ),
     ),
   )
@@ -926,6 +1177,7 @@ function findingCard(
   article.append(subRow)
 
   if (finding.evidence) article.append(el('p', finding.evidence, 'evidence'))
+  if (finding.proof_gate) article.append(proofGateDetails(finding.proof_gate))
 
   // Audit findings have no outcome controls: their list index does not
   // address the stored PR findings, so an outcome would be recorded

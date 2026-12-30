@@ -1,0 +1,663 @@
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"net/http"
+	"net/http/httptest"
+	"regexp"
+	"strings"
+	"sync"
+	"sync/atomic"
+	"testing"
+	"time"
+)
+
+type stubProofRunner struct {
+	mu      sync.Mutex
+	calls   int
+	inputs  [][]ReviewContentItem
+	fn      func(ctx context.Context, call int, finding AuditFinding, files []ReviewContentItem, language string) (auditProofRunOutcome, error)
+	delay   time.Duration
+	onStart func(call int)
+}
+
+func (r *stubProofRunner) RunProof(ctx context.Context, finding AuditFinding, files []ReviewContentItem, language string) (auditProofRunOutcome, error) {
+	r.mu.Lock()
+	r.calls++
+	call := r.calls
+	inputCopy := append([]ReviewContentItem(nil), files...)
+	r.inputs = append(r.inputs, inputCopy)
+	fn := r.fn
+	delay := r.delay
+	onStart := r.onStart
+	r.mu.Unlock()
+	if onStart != nil {
+		onStart(call)
+	}
+	if delay > 0 {
+		select {
+		case <-time.After(delay):
+		case <-ctx.Done():
+			return auditProofRunOutcome{}, ctx.Err()
+		}
+	}
+	if fn != nil {
+		return fn(ctx, call, finding, files, language)
+	}
+	return auditProofRunOutcome{Verdict: PocVerdictProven, ProbeCompleted: true, Language: "python", EvidenceHash: "abc123", DurationMS: 5}, nil
+}
+
+func (r *stubProofRunner) callCount() int {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	return r.calls
+}
+
+func (r *stubProofRunner) runInputs() [][]ReviewContentItem {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	return append([][]ReviewContentItem(nil), r.inputs...)
+}
+
+func newTestAuditProofGate(runner auditProofRunner, timeout, runTimeout time.Duration, concurrency int) *auditProofGate {
+	return &auditProofGate{
+		runner:      runner,
+		confirmer:   &freshSandboxAuditProofConfirmer{runner: runner},
+		timeout:     timeout,
+		runTimeout:  runTimeout,
+		concurrency: concurrency,
+	}
+}
+
+func gateTestJob() ReviewJob {
+	return ReviewJob{
+		JobID: "job-1",
+		Contents: []ReviewContentItem{{
+			Path: "app.py",
+			Content: "import os\n" +
+				"def run(path):\n" +
+				"    token = os.environ.get('TOKEN')\n" +
+				"    return os.system(path)\n",
+		}},
+	}
+}
+
+func gateTestFinding(severity string) ReviewFinding {
+	return ReviewFinding{
+		Severity: severity,
+		File:     "app.py",
+		Line:     4,
+		Title:    "Command injection in run endpoint /api/run with token auth",
+		Evidence: "return os.system(path)",
+	}
+}
+
+func TestAuditProofGateFlagOffIsNoop(t *testing.T) {
+	t.Setenv("MERGEVET_AUDIT_PROOF_GATE", "")
+	gate := newAuditProofGateFromEnv()
+	if gate != nil {
+		t.Fatalf("flag unset must leave the gate disabled (nil), got %#v", gate)
+	}
+	runner := &stubProofRunner{}
+	gate = &auditProofGate{runner: runner}
+	// Explicitly disabled: nil gate apply is a byte-for-byte no-op.
+	findings := []ReviewFinding{gateTestFinding("medium")}
+	var nilGate *auditProofGate
+	got := nilGate.apply(context.Background(), gateTestJob(), findings)
+	if len(got) != 1 || got[0].ProofGate != nil || got[0].Scope != "" {
+		t.Fatalf("nil gate must not mutate findings: %#v", got)
+	}
+	if runner.callCount() != 0 {
+		t.Fatalf("runner calls = %d; want 0 when disabled", runner.callCount())
+	}
+
+	for _, raw := range []string{"0", "false", "off", "no"} {
+		t.Setenv("MERGEVET_AUDIT_PROOF_GATE", raw)
+		if newAuditProofGateFromEnv() != nil {
+			t.Fatalf("MERGEVET_AUDIT_PROOF_GATE=%q must disable the gate", raw)
+		}
+	}
+	t.Setenv("MERGEVET_AUDIT_PROOF_GATE", "1")
+	if newAuditProofGateFromEnv() == nil {
+		t.Fatal("MERGEVET_AUDIT_PROOF_GATE=1 must enable the gate")
+	}
+}
+
+func TestAuditProofGateLowAndIneligibleUntouched(t *testing.T) {
+	runner := &stubProofRunner{}
+	gate := newTestAuditProofGate(runner, time.Second, time.Second, 2)
+	low := gateTestFinding("low")
+	info := gateTestFinding("info")
+	alreadyHardening := gateTestFinding("medium")
+	alreadyHardening.Scope = findingScopeHardening
+	auditScoped := gateTestFinding("high")
+	auditScoped.Scope = findingScopeAudit
+	findings := []ReviewFinding{low, info, alreadyHardening, auditScoped}
+	got := gate.apply(context.Background(), gateTestJob(), findings)
+	if runner.callCount() != 0 {
+		t.Fatalf("runner calls = %d; want 0 for ineligible findings", runner.callCount())
+	}
+	for i, f := range got {
+		if f.ProofGate != nil {
+			t.Fatalf("finding %d must have no proof_gate: %#v", i, f.ProofGate)
+		}
+	}
+	if got[0].Scope != "" || got[1].Scope != "" || got[2].Scope != findingScopeHardening || got[3].Scope != findingScopeAudit {
+		t.Fatalf("ineligible scopes changed: %#v", got)
+	}
+}
+
+func TestAuditProofGateProvenRequiresFreshReexploitConfirmation(t *testing.T) {
+	runner := &stubProofRunner{}
+	gate := newTestAuditProofGate(runner, time.Second, time.Second, 2)
+	got := gate.apply(context.Background(), gateTestJob(), []ReviewFinding{gateTestFinding("medium")})
+	if len(got) != 1 {
+		t.Fatalf("findings len = %d", len(got))
+	}
+	f := got[0]
+	if runner.callCount() != 2 {
+		t.Fatalf("runner calls = %d; want 2 (primary + fresh re-exploit confirmation)", runner.callCount())
+	}
+	if f.Scope != "" {
+		t.Fatalf("proven finding scope = %q; want unchanged PR scope", f.Scope)
+	}
+	pg := f.ProofGate
+	if pg == nil {
+		t.Fatal("proven finding missing proof_gate")
+	}
+	if pg.Status != PocVerdictProven || pg.Verdict != PocVerdictProven || pg.Action != auditProofActionKept || !pg.Confirmed {
+		t.Fatalf("proof_gate = %#v; want proven/confirmed/kept", pg)
+	}
+	if pg.Confirmation == nil || pg.Confirmation.Method != auditProofConfirmMethodFreshSandbox || pg.Confirmation.Status != PocVerdictProven {
+		t.Fatalf("confirmation = %#v; want fresh_sandbox_reexploit proven", pg.Confirmation)
+	}
+	if len(pg.ExplorationGraph) != 2 {
+		t.Fatalf("exploration graph steps = %d; want 2", len(pg.ExplorationGraph))
+	}
+	if pg.ExplorationGraph[0].Kind != "proven" || pg.ExplorationGraph[0].Action != "sandbox_poc_primary" {
+		t.Fatalf("primary step = %#v", pg.ExplorationGraph[0])
+	}
+	if pg.ExplorationGraph[1].Kind != "proven" || pg.ExplorationGraph[1].Action != "sandbox_poc_confirm" {
+		t.Fatalf("confirm step = %#v", pg.ExplorationGraph[1])
+	}
+	for _, step := range pg.ExplorationGraph {
+		if !strings.HasPrefix(step.EvidenceRef, "sandbox://proof/poc-") {
+			t.Fatalf("step evidence_ref = %q; want sandbox://proof/...", step.EvidenceRef)
+		}
+	}
+	ids := map[string]bool{}
+	for _, n := range pg.AssetGraph.Nodes {
+		ids[n.ID] = true
+		if n.EvidenceRef == "" {
+			t.Fatalf("asset node %q missing evidence_ref", n.ID)
+		}
+	}
+	for _, want := range []string{"file:app.py", "function:run", "endpoint:/api/run", "auth_flow:token"} {
+		if !ids[want] {
+			t.Fatalf("asset graph missing node %q; nodes = %#v", want, ids)
+		}
+	}
+	if pg.SuggestedPatch == nil || pg.SuggestedPatch.AutoMerge || pg.SuggestedPatch.Status != "not_generated" {
+		t.Fatalf("suggested_patch = %#v; want not_generated, never auto-merge", pg.SuggestedPatch)
+	}
+
+	raw, err := json.Marshal(f)
+	if err != nil {
+		t.Fatalf("marshal finding: %v", err)
+	}
+	for _, key := range []string{`"proof_gate"`, `"asset_graph"`, `"exploration_graph"`, `"confirmation"`, `"suggested_patch"`} {
+		if !strings.Contains(string(raw), key) {
+			t.Fatalf("finding JSON missing %s: %s", key, raw)
+		}
+	}
+}
+
+func TestAuditProofGateUnprovenDowngradesToHardening(t *testing.T) {
+	runner := &stubProofRunner{fn: func(context.Context, int, AuditFinding, []ReviewContentItem, string) (auditProofRunOutcome, error) {
+		return auditProofRunOutcome{Verdict: PocVerdictUnproven, Reason: "blocked_by_guard", ProbeCompleted: true, Language: "python", EvidenceHash: "deadbeef", DurationMS: 3}, nil
+	}}
+	gate := newTestAuditProofGate(runner, time.Second, time.Second, 2)
+	got := gate.apply(context.Background(), gateTestJob(), []ReviewFinding{gateTestFinding("high")})
+	f := got[0]
+	if f.Scope != findingScopeHardening {
+		t.Fatalf("scope = %q; want %q", f.Scope, findingScopeHardening)
+	}
+	if runner.callCount() != 1 {
+		t.Fatalf("runner calls = %d; want 1 (unproven needs no confirmation)", runner.callCount())
+	}
+	pg := f.ProofGate
+	if pg == nil || pg.Status != PocVerdictUnproven || pg.Verdict != PocVerdictUnproven || pg.Action != auditProofActionDowngraded || pg.Confirmed {
+		t.Fatalf("proof_gate = %#v; want unproven/downgraded", pg)
+	}
+	if len(pg.ExplorationGraph) != 1 || pg.ExplorationGraph[0].Kind != "failed" {
+		t.Fatalf("exploration graph = %#v; want failed step", pg.ExplorationGraph)
+	}
+}
+
+func TestAuditProofGateInconclusiveAndErrorFailOpen(t *testing.T) {
+	cases := []struct {
+		name       string
+		outcome    auditProofRunOutcome
+		err        error
+		wantStatus string
+	}{
+		{
+			name:       "inconclusive",
+			outcome:    auditProofRunOutcome{Verdict: PocVerdictInconclusive, Reason: "module_import_error", ProbeCompleted: true, Language: "python"},
+			wantStatus: PocVerdictInconclusive,
+		},
+		{
+			name:       "sandbox_error",
+			err:        errors.New("sandbox broker returned 503"),
+			wantStatus: auditProofStatusError,
+		},
+		{
+			name:       "probe_not_completed",
+			outcome:    auditProofRunOutcome{Verdict: PocVerdictProven, ProbeCompleted: false},
+			wantStatus: PocVerdictInconclusive,
+		},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			runner := &stubProofRunner{fn: func(context.Context, int, AuditFinding, []ReviewContentItem, string) (auditProofRunOutcome, error) {
+				return tc.outcome, tc.err
+			}}
+			gate := newTestAuditProofGate(runner, time.Second, time.Second, 2)
+			got := gate.apply(context.Background(), gateTestJob(), []ReviewFinding{gateTestFinding("medium")})
+			f := got[0]
+			if f.Scope != "" {
+				t.Fatalf("fail-open must keep finding scope unchanged, got %q", f.Scope)
+			}
+			pg := f.ProofGate
+			if pg == nil {
+				t.Fatal("missing proof_gate on fail-open finding")
+			}
+			if pg.Status != tc.wantStatus || pg.Action != auditProofActionFailOpen || pg.Verdict != PocVerdictInconclusive {
+				t.Fatalf("proof_gate = %#v; want status=%s fail_open inconclusive", pg, tc.wantStatus)
+			}
+			if len(pg.ExplorationGraph) != 1 || pg.ExplorationGraph[0].Kind != "tried" {
+				t.Fatalf("exploration graph = %#v; want tried step", pg.ExplorationGraph)
+			}
+		})
+	}
+}
+
+func TestAuditProofGateRunTimeoutFailsOpen(t *testing.T) {
+	runner := &stubProofRunner{fn: func(ctx context.Context, _ int, _ AuditFinding, _ []ReviewContentItem, _ string) (auditProofRunOutcome, error) {
+		<-ctx.Done()
+		return auditProofRunOutcome{}, ctx.Err()
+	}}
+	gate := newTestAuditProofGate(runner, 500*time.Millisecond, 30*time.Millisecond, 2)
+	started := time.Now()
+	got := gate.apply(context.Background(), gateTestJob(), []ReviewFinding{gateTestFinding("medium")})
+	if elapsed := time.Since(started); elapsed > 400*time.Millisecond {
+		t.Fatalf("run timeout took %s; want bounded by per-run timeout", elapsed)
+	}
+	f := got[0]
+	if f.Scope != "" {
+		t.Fatalf("timeout must fail open (scope unchanged), got %q", f.Scope)
+	}
+	if f.ProofGate == nil || f.ProofGate.Status != auditProofStatusTimeout || f.ProofGate.Action != auditProofActionFailOpen {
+		t.Fatalf("proof_gate = %#v; want timeout fail_open", f.ProofGate)
+	}
+}
+
+func TestAuditProofGateHardDeadlineFailsOpenWithoutWaiting(t *testing.T) {
+	release := make(chan struct{})
+	t.Cleanup(func() { close(release) })
+	runner := &stubProofRunner{fn: func(context.Context, int, AuditFinding, []ReviewContentItem, string) (auditProofRunOutcome, error) {
+		<-release
+		return auditProofRunOutcome{Verdict: PocVerdictUnproven, ProbeCompleted: true}, nil
+	}}
+	gate := newTestAuditProofGate(runner, 50*time.Millisecond, 5*time.Second, 2)
+	started := time.Now()
+	got := gate.apply(context.Background(), gateTestJob(), []ReviewFinding{gateTestFinding("medium"), gateTestFinding("high")})
+	if elapsed := time.Since(started); elapsed > 500*time.Millisecond {
+		t.Fatalf("hard gate timeout took %s; must return near the 50ms deadline", elapsed)
+	}
+	for i, f := range got {
+		if f.Scope != "" {
+			t.Fatalf("finding %d must fail open (scope unchanged), got %q", i, f.Scope)
+		}
+		if f.ProofGate == nil || f.ProofGate.Status != auditProofStatusTimeout || f.ProofGate.Action != auditProofActionFailOpen {
+			t.Fatalf("finding %d proof_gate = %#v; want timeout fail_open", i, f.ProofGate)
+		}
+	}
+}
+
+func TestAuditProofGateConfirmationUnprovenDowngrades(t *testing.T) {
+	runner := &stubProofRunner{fn: func(_ context.Context, call int, _ AuditFinding, _ []ReviewContentItem, _ string) (auditProofRunOutcome, error) {
+		if call == 1 {
+			return auditProofRunOutcome{Verdict: PocVerdictProven, ProbeCompleted: true}, nil
+		}
+		return auditProofRunOutcome{Verdict: PocVerdictUnproven, Reason: "not_reproduced", ProbeCompleted: true}, nil
+	}}
+	gate := newTestAuditProofGate(runner, time.Second, time.Second, 2)
+	got := gate.apply(context.Background(), gateTestJob(), []ReviewFinding{gateTestFinding("high")})
+	f := got[0]
+	if f.Scope != findingScopeHardening {
+		t.Fatalf("scope = %q; want hardening when re-exploit confirmation is unproven", f.Scope)
+	}
+	if f.ProofGate == nil || f.ProofGate.Status != PocVerdictUnproven || f.ProofGate.Action != auditProofActionDowngraded || f.ProofGate.Confirmed {
+		t.Fatalf("proof_gate = %#v; want unproven downgraded, unconfirmed", f.ProofGate)
+	}
+	if len(f.ProofGate.ExplorationGraph) != 2 || f.ProofGate.ExplorationGraph[1].Kind != "failed" {
+		t.Fatalf("exploration graph = %#v; want failed confirm step", f.ProofGate.ExplorationGraph)
+	}
+}
+
+func TestAuditProofGateConfirmationErrorFailsOpen(t *testing.T) {
+	runner := &stubProofRunner{fn: func(_ context.Context, call int, _ AuditFinding, _ []ReviewContentItem, _ string) (auditProofRunOutcome, error) {
+		if call == 1 {
+			return auditProofRunOutcome{Verdict: PocVerdictProven, ProbeCompleted: true}, nil
+		}
+		return auditProofRunOutcome{}, errors.New("confirmation sandbox crash")
+	}}
+	gate := newTestAuditProofGate(runner, time.Second, time.Second, 2)
+	got := gate.apply(context.Background(), gateTestJob(), []ReviewFinding{gateTestFinding("high")})
+	f := got[0]
+	if f.Scope != "" {
+		t.Fatalf("scope = %q; want unchanged on confirmation error (fail-open)", f.Scope)
+	}
+	if f.ProofGate == nil || f.ProofGate.Status != auditProofStatusError || f.ProofGate.Action != auditProofActionFailOpen || f.ProofGate.Confirmed {
+		t.Fatalf("proof_gate = %#v; want error fail_open unconfirmed", f.ProofGate)
+	}
+	if f.ProofGate.Confirmation == nil || f.ProofGate.Confirmation.Status != auditProofStatusError {
+		t.Fatalf("confirmation = %#v; want error status recorded", f.ProofGate.Confirmation)
+	}
+}
+
+func TestAuditProofGateParallelSandboxRuns(t *testing.T) {
+	var inFlight atomic.Int32
+	var maxInFlight atomic.Int32
+	runner := &stubProofRunner{
+		onStart: func(call int) {
+			n := inFlight.Add(1)
+			for {
+				cur := maxInFlight.Load()
+				if n <= cur || maxInFlight.CompareAndSwap(cur, n) {
+					break
+				}
+			}
+		},
+		fn: func(ctx context.Context, call int, _ AuditFinding, _ []ReviewContentItem, _ string) (auditProofRunOutcome, error) {
+			select {
+			case <-time.After(25 * time.Millisecond):
+			case <-ctx.Done():
+				inFlight.Add(-1)
+				return auditProofRunOutcome{}, ctx.Err()
+			}
+			inFlight.Add(-1)
+			return auditProofRunOutcome{Verdict: PocVerdictProven, ProbeCompleted: true}, nil
+		},
+	}
+	gate := newTestAuditProofGate(runner, 2*time.Second, time.Second, 3)
+	findings := []ReviewFinding{gateTestFinding("medium"), gateTestFinding("medium"), gateTestFinding("medium")}
+	started := time.Now()
+	got := gate.apply(context.Background(), gateTestJob(), findings)
+	elapsed := time.Since(started)
+	if maxInFlight.Load() < 2 {
+		t.Fatalf("max in-flight sandbox runs = %d; want parallel execution (>=2)", maxInFlight.Load())
+	}
+	// 3 findings x (primary + confirm) x 25ms = 150ms sequential; parallel
+	// should be well under that.
+	if elapsed > 140*time.Millisecond {
+		t.Fatalf("parallel gate took %s; expected concurrent execution", elapsed)
+	}
+	for i, f := range got {
+		if f.ProofGate == nil || f.ProofGate.Status != PocVerdictProven {
+			t.Fatalf("finding %d not proven: %#v", i, f.ProofGate)
+		}
+	}
+}
+
+func TestAuditProofGateSuggestedPatchRetest(t *testing.T) {
+	const patchedContent = "import os\ndef run(path):\n    return 'safe'\n"
+	runner := &stubProofRunner{fn: func(_ context.Context, call int, _ AuditFinding, files []ReviewContentItem, _ string) (auditProofRunOutcome, error) {
+		for _, f := range files {
+			if f.Path == "app.py" && strings.Contains(f.Content, "'safe'") {
+				return auditProofRunOutcome{Verdict: PocVerdictUnproven, Reason: "patched_copy_blocks_exploit", ProbeCompleted: true}, nil
+			}
+		}
+		return auditProofRunOutcome{Verdict: PocVerdictProven, ProbeCompleted: true}, nil
+	}}
+	gate := newTestAuditProofGate(runner, time.Second, time.Second, 2)
+	gate.patchSuggester = stubPatchSuggester{files: []ReviewContentItem{{Path: "app.py", Content: patchedContent}}}
+	got := gate.apply(context.Background(), gateTestJob(), []ReviewFinding{gateTestFinding("high")})
+	pg := got[0].ProofGate
+	if pg == nil || pg.Status != PocVerdictProven || !pg.Confirmed {
+		t.Fatalf("proof_gate = %#v; want proven", pg)
+	}
+	if pg.SuggestedPatch == nil || pg.SuggestedPatch.Status != "retested_passed" || pg.SuggestedPatch.AutoMerge {
+		t.Fatalf("suggested_patch = %#v; want retested_passed and never auto-merge", pg.SuggestedPatch)
+	}
+	if pg.SuggestedPatch.Retest == nil || pg.SuggestedPatch.Retest.Status != auditProofStatusPassed || pg.SuggestedPatch.Retest.AfterVerdict != PocVerdictUnproven {
+		t.Fatalf("retest = %#v; want passed with after=unproven", pg.SuggestedPatch.Retest)
+	}
+	// primary + confirmation + patch retest = 3 runs
+	if runner.callCount() != 3 {
+		t.Fatalf("runner calls = %d; want 3", runner.callCount())
+	}
+	last := pg.ExplorationGraph[len(pg.ExplorationGraph)-1]
+	if last.Action != "patch_retest" || last.Kind != "proven" || last.Status != auditProofStatusPassed {
+		t.Fatalf("patch retest exploration step = %#v", last)
+	}
+	// patched content was applied to the sandbox input on the retest run
+	inputs := runner.runInputs()
+	patchedSeen := false
+	for _, item := range inputs[2] {
+		if item.Path == "app.py" && item.Content == patchedContent {
+			patchedSeen = true
+		}
+	}
+	if !patchedSeen {
+		t.Fatalf("patch retest did not apply patched file content: %#v", inputs[2])
+	}
+}
+
+type stubPatchSuggester struct {
+	files []ReviewContentItem
+}
+
+func (s stubPatchSuggester) SuggestPatch(context.Context, ReviewFinding, []ReviewContentItem) (auditPatchCandidate, bool, error) {
+	return auditPatchCandidate{Summary: "guard input", Source: "test", Files: s.files}, true, nil
+}
+
+func TestAuditProofGateSuggestedPatchStillVulnerableFailsRetest(t *testing.T) {
+	runner := &stubProofRunner{} // always proven
+	gate := newTestAuditProofGate(runner, time.Second, time.Second, 2)
+	gate.patchSuggester = stubPatchSuggester{files: []ReviewContentItem{{Path: "app.py", Content: "still vulnerable"}}}
+	got := gate.apply(context.Background(), gateTestJob(), []ReviewFinding{gateTestFinding("high")})
+	sp := got[0].ProofGate.SuggestedPatch
+	if sp == nil || sp.Status != "retested_failed" || sp.Retest == nil || sp.Retest.Status != auditProofStatusFailed {
+		t.Fatalf("suggested_patch = %#v; want retested_failed", sp)
+	}
+}
+
+func TestBuildAuditAssetGraphEvidenceAndEdges(t *testing.T) {
+	finding := ReviewFinding{
+		Severity: "high",
+		File:     "app.py",
+		Line:     4,
+		Title:    "Broken authorization on POST /api/items",
+		Evidence: "return os.system(path)",
+	}
+	files := []ReviewContentItem{{Path: "app.py", Content: "import os\n@app.post('/api/items')\ndef handle(path):\n    session = os.environ.get('SESSION')\n    return os.system(path)\n"}}
+	graph := buildAuditAssetGraph(finding, files)
+	byID := map[string]AuditGraphNode{}
+	for _, n := range graph.Nodes {
+		byID[n.ID] = n
+		if n.Kind == "" || n.Label == "" || n.EvidenceRef == "" {
+			t.Fatalf("asset node missing required fields: %#v", n)
+		}
+	}
+	for _, want := range []string{"file:app.py", "function:handle", "endpoint:POST /api/items", "auth_flow:authorization", "auth_flow:session"} {
+		if _, ok := byID[want]; !ok {
+			t.Fatalf("missing asset node %q; got %#v", want, byID)
+		}
+	}
+	for _, e := range graph.Edges {
+		if _, ok := byID[e.From]; !ok {
+			t.Fatalf("edge from unknown node: %#v", e)
+		}
+		if _, ok := byID[e.To]; !ok {
+			t.Fatalf("edge to unknown node: %#v", e)
+		}
+	}
+}
+
+func TestAuditProofGateEndToEndWithFakeSandbox(t *testing.T) {
+	var sandboxRuns atomic.Int32
+	canarySplitRe := regexp.MustCompile(`(?s)\\?"c_a\\?"\s*:\s*\\?"([^"\\]+)\\?"[^}]*?\\?"c_b\\?"\s*:\s*\\?"([^"\\]+)\\?"`)
+	sockPath := startMockSandboxUnixServer(t, func(w http.ResponseWriter, r *http.Request) {
+		sandboxRuns.Add(1)
+		var runReq codingRunRequest
+		if err := json.NewDecoder(r.Body).Decode(&runReq); err != nil {
+			http.Error(w, "bad json", http.StatusBadRequest)
+			return
+		}
+		var canary, target string
+		for _, f := range runReq.Files {
+			if f.Path == runReq.Entrypoint {
+				if sm := canarySplitRe.FindStringSubmatch(f.Content); sm != nil {
+					canary = sm[1] + sm[2]
+				}
+			}
+			if f.Path == "app.py" {
+				target = f.Content
+			}
+		}
+		zero, ten := 0, 10
+		if strings.Contains(target, "UNPROVEN_CASE") {
+			writeJSON(w, http.StatusOK, sandboxBrokerRunResponse{
+				ExitCode: &ten, Stdout: "VERIFORGE_POC_VERDICT:UNPROVEN:blocked_by_guard\n", DurationMs: 7,
+			})
+			return
+		}
+		writeJSON(w, http.StatusOK, sandboxBrokerRunResponse{
+			ExitCode: &zero, Stdout: "VERIFORGE_POC_VERDICT:PROVEN:" + canary + "\n", DurationMs: 7,
+		})
+	})
+	t.Setenv("MERGEVET_AUDIT_PROOF_GATE", "1")
+	t.Setenv("MERGEVET_AUDIT_PROOF_GATE_TIMEOUT", "5s")
+	t.Setenv("MERGEVET_AUDIT_PROOF_GATE_RUN_TIMEOUT", "3s")
+	t.Setenv("VERIFORGE_CODING_SANDBOX_SOCKET", sockPath)
+	t.Setenv("VERIFORGE_BUGBANK_ENABLED", "false")
+
+	runWorker := func(t *testing.T, content, title string) ReviewResult {
+		t.Helper()
+		ai := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			var job ReviewJob
+			_ = json.NewDecoder(r.Body).Decode(&job)
+			writeJSON(w, http.StatusOK, aiAnalysisResponse{
+				JobID:       job.JobID,
+				Status:      string(StateCompleted),
+				ModelStatus: "reviewed",
+				Model:       "test-model",
+				Findings: []aiFinding{{
+					Severity:  "medium",
+					File:      "app.py",
+					Line:      2,
+					Title:     title,
+					Evidence:  "return os.system(path)",
+					Validated: true,
+				}},
+			})
+		}))
+		defer ai.Close()
+		o := NewOrchestrator(RetryPolicy{MaxAttempts: 3})
+		job := ReviewJob{
+			JobID: "job-1", Repository: "org/repo", CommitSHA: "abcdef1", Mode: "review",
+			Contents: []ReviewContentItem{{Path: "app.py", Content: content}},
+		}
+		if _, _, err := o.Submit(job, ""); err != nil {
+			t.Fatal(err)
+		}
+		w := newReviewWorkerFromEnvWithTimeout(o, ai.URL+"/v1/analyze", time.Millisecond, 5*time.Second)
+		if w.auditGate == nil {
+			t.Fatal("flag ON must wire auditGate on the review worker")
+		}
+		ctx, cancel := context.WithCancel(context.Background())
+		defer cancel()
+		go w.run(ctx)
+		result := waitForStatus(t, o, "job-1", StateCompleted)
+		if len(result.Findings) != 1 {
+			t.Fatalf("findings = %#v; want 1", result.Findings)
+		}
+		return result
+	}
+
+	provenContent := "import os\ndef run(path):\n    return os.system(path)\n"
+	proven := runWorker(t, provenContent, "Command injection in run")
+	pf := proven.Findings[0]
+	if pf.ProofGate == nil || pf.ProofGate.Status != PocVerdictProven || !pf.ProofGate.Confirmed || pf.Scope != "" {
+		t.Fatalf("proven finding = %#v / %#v", pf, pf.ProofGate)
+	}
+	if sandboxRuns.Load() != 2 {
+		t.Fatalf("sandbox runs for proven finding = %d; want 2 (primary + confirm)", sandboxRuns.Load())
+	}
+
+	unprovenContent := "import os\ndef run(path):\n    # UNPROVEN_CASE\n    return os.system(path)\n"
+	unproven := runWorker(t, unprovenContent, "Command injection in run")
+	uf := unproven.Findings[0]
+	if uf.ProofGate == nil || uf.ProofGate.Status != PocVerdictUnproven || uf.ProofGate.Action != auditProofActionDowngraded {
+		t.Fatalf("unproven finding proof_gate = %#v", uf.ProofGate)
+	}
+	if uf.Scope != findingScopeHardening {
+		t.Fatalf("unproven finding scope = %q; want %q (downgraded to hardening)", uf.Scope, findingScopeHardening)
+	}
+	if sandboxRuns.Load() != 3 {
+		t.Fatalf("sandbox runs after unproven finding = %d; want 3 total", sandboxRuns.Load())
+	}
+}
+
+func TestAuditProofGateWorkerE2EFlagOffNoSandbox(t *testing.T) {
+	var sandboxRuns atomic.Int32
+	sockPath := startMockSandboxUnixServer(t, func(w http.ResponseWriter, r *http.Request) {
+		sandboxRuns.Add(1)
+		http.Error(w, "must not be called", http.StatusInternalServerError)
+	})
+	t.Setenv("MERGEVET_AUDIT_PROOF_GATE", "off")
+	t.Setenv("VERIFORGE_CODING_SANDBOX_SOCKET", sockPath)
+	t.Setenv("VERIFORGE_BUGBANK_ENABLED", "false")
+
+	ai := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var job ReviewJob
+		_ = json.NewDecoder(r.Body).Decode(&job)
+		writeJSON(w, http.StatusOK, aiAnalysisResponse{
+			JobID:       job.JobID,
+			Status:      string(StateCompleted),
+			ModelStatus: "reviewed",
+			Model:       "test-model",
+			Findings: []aiFinding{{
+				Severity: "medium", File: "app.py", Line: 3,
+				Title: "Command injection in run", Evidence: "return os.system(path)", Validated: true,
+			}},
+		})
+	}))
+	defer ai.Close()
+	o := NewOrchestrator(RetryPolicy{MaxAttempts: 3})
+	job := ReviewJob{
+		JobID: "job-1", Repository: "org/repo", CommitSHA: "abcdef1", Mode: "review",
+		Contents: []ReviewContentItem{{Path: "app.py", Content: "import os\ndef run(path):\n    return os.system(path)\n"}},
+	}
+	if _, _, err := o.Submit(job, ""); err != nil {
+		t.Fatal(err)
+	}
+	w := newReviewWorkerFromEnvWithTimeout(o, ai.URL+"/v1/analyze", time.Millisecond, 5*time.Second)
+	if w.auditGate != nil {
+		t.Fatal("flag OFF must leave auditGate nil")
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	go w.run(ctx)
+	result := waitForStatus(t, o, "job-1", StateCompleted)
+	if len(result.Findings) != 1 || result.Findings[0].ProofGate != nil || result.Findings[0].Scope != "" {
+		t.Fatalf("flag OFF changed findings: %#v", result.Findings)
+	}
+	if sandboxRuns.Load() != 0 {
+		t.Fatalf("sandbox runs = %d; want 0 when flag OFF", sandboxRuns.Load())
+	}
+}
