@@ -2,10 +2,13 @@
 
 Bug-bank hints may corroborate or strengthen a model finding; lacking a
 matching hint is never a reason to remove one.  Suppression is limited to
-four evidence-backed rules:
+five evidence-backed rules:
 
 * evidence-anchor failure: the finding cites a file that was not reviewed,
   a line outside the file, or quotes evidence that is not in the file;
+* weak control-flow evidence: the finding's entire quoted evidence is a
+  bare continue/break/return/fallthrough keyword while its title claims a
+  retained, stale or referenced state that the keyword line cannot show;
 * exact speculative FP classes: wording-only style or preference notes with
   no asserted failure, and the fixed families of speculative findings that
   blind adjudication classified as false positives (attacker-planted symlink
@@ -185,6 +188,24 @@ def _style_only_fp(finding: Mapping[str, Any]) -> bool:
     if not title or not _STYLE_ONLY.search(title):
         return False
     return _FAILURE_WORDS.search(title + " " + evidence) is None
+
+
+_BARE_CONTROL_EVIDENCE = frozenset({"break", "continue", "fallthrough", "return"})
+_RETENTION_CLAIM = re.compile(
+    r"\b(?:leaves?|leaving|keeps?|keeping|retains?|retaining)\b[^\n]{0,80}"
+    r"\b(?:referenced|tracked|registered|indexed|cached|mapped|dangling|stale|orphaned|held)\b"
+    r"|\b(?:stale|dangling|orphaned)\s+(?:entry|entries|reference|record|item|pointer)\b",
+    re.IGNORECASE,
+)
+
+
+def _weak_control_evidence_fp(finding: Mapping[str, Any]) -> bool:
+    evidence = _normalize(str(finding.get("evidence") or "")).lower()
+    evidence = re.sub(r"^\d+\s*(?::|\|)\s*", "", evidence).rstrip(";").strip()
+    if evidence not in _BARE_CONTROL_EVIDENCE:
+        return False
+    title = str(finding.get("title") or "")
+    return _RETENTION_CLAIM.search(title) is not None
 
 
 _SYMLINK_CLAIM = re.compile(
@@ -2817,6 +2838,8 @@ def apply_bank_gate(
             continue
         if resolved:
             _reanchor_finding_line(finding, contents[resolved])
+        if _weak_control_evidence_fp(finding):
+            continue
         if _style_only_fp(finding):
             continue
         if _speculative_fp_class(finding, contents.get(resolved) if resolved else None):
