@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zero-weight-default-rank-deficient",
+  "bank": "production",
+  "language": "Rust",
+  "class": "zero-weight-default-rank-deficient",
+  "category": "api-contract",
+  "trigger": "constructor defaults regularisation weight to zero disabling documented prior",
+  "guard_missing": "use nonzero default or reject zero weight when dof enabled",
+  "root_cause": "Constructor defaults regularisation weight to zero disabling the documented prior",
+  "example": "Direct caller enabling free pressure edge gets all-zero regularisation row",
+  "fix_example": "Use nonzero default or reject zero weight when dof enabled",
+  "trap": "Defaulting regularisation weight to zero while solver assumes prior",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tokamak-energy/gsfit",
+    "pr_number": 132,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/tokamak-energy/gsfit/pull/132#discussion_r4153681495 at rust/gsfit_rs/src/plasma.rs:90.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

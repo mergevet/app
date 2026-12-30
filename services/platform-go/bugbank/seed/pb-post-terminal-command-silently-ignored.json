@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-post-terminal-command-silently-ignored",
+  "bank": "production",
+  "language": "Rust",
+  "class": "post-terminal-command-silently-ignored",
+  "category": "error-handling",
+  "trigger": "Command other than PairingRequest arrives after state machine reached Success",
+  "guard_missing": "return InvalidState error for unexpected commands after terminal state",
+  "root_cause": "State machine returns success for unexpected commands received after terminal state",
+  "example": "Late command gets Ok silently instead of InvalidState error in security manager",
+  "fix_example": "Return InvalidState error when command arrives after Success or Error state",
+  "trap": "Returning success for commands the state machine did not handle",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "embassy-rs/trouble",
+    "pr_number": 597,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by alexmoon (Apache-2.0); verbatim comment not stored. Source: https://github.com/embassy-rs/trouble/pull/597#discussion_r3183379634 at host/src/security_manager/mod.rs:280.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

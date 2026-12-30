@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-positional-argument-order-mismatch",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "positional-argument-order-mismatch",
+  "category": "api-contract",
+  "trigger": "call passes doc_groups where signature expects numeric token_limit",
+  "guard_missing": "pass named options object or match parameter order",
+  "root_cause": "Call passes doc_groups where signature expects numeric token_limit",
+  "example": "Qdrant branch sends array as token limit in malformed request body",
+  "fix_example": "Pass named options object or match parameter order",
+  "trap": "Inserting a new parameter mid-signature without updating callers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Center-for-AI-Innovation/uiuc-chat-frontend",
+    "pr_number": 653,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Rashmil-1999 (unknown); verbatim comment not stored. Source: https://github.com/Center-for-AI-Innovation/uiuc-chat-frontend/pull/653#discussion_r3482873153 at src/pages/api/getContexts.ts:39.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

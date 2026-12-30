@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hostname-regex-misses-multilabel-names",
+  "bank": "production",
+  "language": "Python",
+  "class": "hostname-regex-misses-multilabel-names",
+  "category": "security",
+  "trigger": "Hostname scrub regex allows only one label so sub.devbox.local bypasses scrubbing",
+  "guard_missing": "Allow dotted labels in hostname pattern or anchor on private suffix",
+  "root_cause": "Hostname scrub regex allows only one label, so multi-label private hostnames like sub.devbox.local bypass scrubbing",
+  "example": "sub.devbox.local and host.corp.internal pass through scrubber unredacted",
+  "fix_example": "Allow dotted labels in the hostname pattern or anchor on the private suffix",
+  "trap": "Private hostnames are always single label or scrubber matches suffix independently",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jayleaton/subframe",
+    "pr_number": 33,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jayleaton (NOASSERTION); verbatim comment not stored. Source: https://github.com/jayleaton/subframe/pull/33#discussion_r5065365004 at testkit/src/recipe_testkit/scrub.py:37.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

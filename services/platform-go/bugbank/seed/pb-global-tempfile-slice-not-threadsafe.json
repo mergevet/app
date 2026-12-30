@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-global-tempfile-slice-not-threadsafe",
+  "bank": "production",
+  "language": "Go",
+  "class": "global-tempfile-slice-not-threadsafe",
+  "category": "concurrency",
+  "trigger": "CreateTempFile appends to package-level tempFiles slice without synchronization",
+  "guard_missing": "Protect registry with mutex or return per-file cleanup closure",
+  "root_cause": "CreateTempFile appends to a package-level tempFiles slice without synchronization, racing under concurrent calls",
+  "example": "Concurrent CreateTempFile calls race on global slice losing temp files from cleanup",
+  "fix_example": "Protect the registry with a mutex or return a per-file cleanup closure",
+  "trap": "Temp file creation always single-threaded or registry synchronized",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GoogleCloudPlatform/serverless-sample-tester",
+    "pr_number": 27,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kurtisvg (Apache-2.0); verbatim comment not stored. Source: https://github.com/GoogleCloudPlatform/serverless-sample-tester/pull/27#discussion_r472515081 at internal/util/tempfiles.go:28.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

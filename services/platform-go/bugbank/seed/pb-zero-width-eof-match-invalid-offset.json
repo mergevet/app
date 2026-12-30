@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zero-width-eof-match-invalid-offset",
+  "bank": "production",
+  "language": "Python",
+  "class": "zero-width-eof-match-invalid-offset",
+  "category": "api-contract",
+  "trigger": "Regex search reports zero-width match after trailing newline at offset read rejects",
+  "guard_missing": "Skip zero-width EOF match after final newline when reporting offsets",
+  "root_cause": "Regex search reports a zero-width match after the trailing newline at an offset that read rejects",
+  "example": "Searching caret dollar in ok newline reports offset three that read rejects",
+  "fix_example": "Skip zero-width EOF matches after the final newline when reporting offsets",
+  "trap": "Read accepts EOF offset or search excludes zero-width matches",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Kerkov-Security/kerkov",
+    "pr_number": 765,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jianyihuang (Apache-2.0); verbatim comment not stored. Source: https://github.com/Kerkov-Security/kerkov/pull/765#discussion_r5069412211 at src/kerkov/tools/search_files_tool.py:202.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

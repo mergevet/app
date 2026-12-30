@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sqlite-connection-not-closed-fd-leak",
+  "bank": "production",
+  "language": "Python",
+  "class": "sqlite-connection-not-closed-fd-leak",
+  "category": "resource-lifecycle",
+  "trigger": "sqlite connection context manager commits but never closes connection",
+  "guard_missing": "wrap connection in contextlib.closing or reuse a thread-local one",
+  "root_cause": "SQLite connection context manager commits but never closes the connection",
+  "example": "ThreadingHTTPServer request handlers leak sqlite file descriptors under load",
+  "fix_example": "Wrap connection in closing or reuse a thread-local connection",
+  "trap": "Assuming sqlite3 connection context manager closes the connection",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "supernovae/model-lab",
+    "pr_number": 928,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TarsBot-lab (MIT); verbatim comment not stored. Source: https://github.com/supernovae/model-lab/pull/928#discussion_r5047335603 at src/klab/ir/backends.py:519.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

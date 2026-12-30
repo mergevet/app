@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-arc-coverage-normalized-to-wrong-base",
+  "bank": "production",
+  "language": "Rust",
+  "class": "arc-coverage-normalized-to-wrong-base",
+  "category": "data-integrity",
+  "trigger": "Space covered accumulated relative to whole circle then treated as our arc",
+  "guard_missing": "clip found arcs to our arc and normalize coverage to its size",
+  "root_cause": "Space covered accumulated relative to whole circle then normalized as our arc fraction",
+  "example": "Our arc covers half the circle, coverage value scaled again produces wrong result",
+  "fix_example": "Clip found arcs to our arc and normalize coverage to its size",
+  "trap": "Normalizing to whole circle but scaling as arc fraction",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "holochain/lib3h",
+    "pr_number": 487,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lucksus (Apache-2.0); verbatim comment not stored. Source: https://github.com/holochain/lib3h/pull/487#discussion_r337026093 at crates/lib3h/src/rrdht_util/r_value.rs:98.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-chunked-decoder-accepts-truncated-stream",
+  "bank": "production",
+  "language": "Rust",
+  "class": "chunked-decoder-accepts-truncated-stream",
+  "category": "error-handling",
+  "trigger": "Decode chunked bytes missing terminating zero chunk and CRLF delimiters",
+  "guard_missing": "require terminating 0\r\n chunk and CRLF delimiters before success",
+  "root_cause": "Chunked decoder accepts bytes missing terminating zero chunk and CRLF delimiters",
+  "example": "Truncated HTTP chunked response decodes as complete success",
+  "fix_example": "Require terminating zero chunk and CRLF delimiters before succeeding",
+  "trap": "Ignoring missing delimiter with unwrap_or fallback",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jayleaton/subframe",
+    "pr_number": 33,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jayleaton (NOASSERTION); verbatim comment not stored. Source: https://github.com/jayleaton/subframe/pull/33#discussion_r5065365008 at crates/rk-cli/src/kl_eval.rs:187.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-settings-row-committed-after-table-ddl",
+  "bank": "production",
+  "language": "Rust",
+  "class": "settings-row-committed-after-table-ddl",
+  "category": "data-integrity",
+  "trigger": "Process stops after settings table commit before initial row insert",
+  "guard_missing": "create settings table and initial row in one transaction",
+  "root_cause": "Settings table and initial row are committed separately, so stopping between them leaves the table without a row",
+  "example": "Table exists without row, read_settings returns QueryReturnedNoRows and blocks repair path",
+  "fix_example": "Create the settings table and initial row in one transaction",
+  "trap": "Committing schema and seed row as two separate transactions",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "craftsoldier/zorg",
+    "pr_number": 63,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/craftsoldier/zorg/pull/63#discussion_r4458361981 at src/account.rs:287.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

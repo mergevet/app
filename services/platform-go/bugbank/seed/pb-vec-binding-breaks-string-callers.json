@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-vec-binding-breaks-string-callers",
+  "bank": "production",
+  "language": "Rust",
+  "class": "vec-binding-breaks-string-callers",
+  "category": "api-contract",
+  "trigger": "get_array1 parameter changed from &str to Vec<String> while examples pass string",
+  "guard_missing": "Accept both string and list or migrate every existing caller",
+  "root_cause": "get_array1 parameter changed from &str to Vec<String> while existing examples still pass a string",
+  "example": "example_07 calls get_array1('sigma1_array') and extraction fails or resolves last character",
+  "fix_example": "Accept both string and list, or migrate every existing caller",
+  "trap": "All callers migrated to list or binding accepts untagged string and Vec",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tokamak-energy/gsfit",
+    "pr_number": 122,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/tokamak-energy/gsfit/pull/122#discussion_r3908535414 at rust/gsfit_rs/src/source_functions/tensioned_cubic_b_spline.rs:93.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

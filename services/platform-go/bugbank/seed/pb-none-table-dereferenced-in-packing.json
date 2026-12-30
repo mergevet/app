@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-none-table-dereferenced-in-packing",
+  "bank": "production",
+  "language": "Python",
+  "class": "none-table-dereferenced-in-packing",
+  "category": "error-handling",
+  "trigger": "analyze_engram_packing reads weight from None self.table on tiered_nvme",
+  "guard_missing": "filter out None tables before accessing weights",
+  "root_cause": "analyze_engram_packing reads weight from None self.table on tiered_nvme",
+  "example": "evaluate_concordance_ir with engram_telemetry crashes discarding the whole run",
+  "fix_example": "Filter out None tables before accessing weights",
+  "trap": "Assuming self.table is always an nn module",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "supernovae/model-lab",
+    "pr_number": 919,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TarsBot-lab (MIT); verbatim comment not stored. Source: https://github.com/supernovae/model-lab/pull/919#discussion_r5029567547 at src/klab/grmc/engram_packing.py:122.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

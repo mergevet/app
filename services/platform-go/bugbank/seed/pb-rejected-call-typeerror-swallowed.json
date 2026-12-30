@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rejected-call-typeerror-swallowed",
+  "bank": "production",
+  "language": "Python",
+  "class": "rejected-call-typeerror-swallowed",
+  "category": "error-handling",
+  "trigger": "Unsafe call blocked by whitelist raises TypeError that _safe_eval_type swallows",
+  "guard_missing": "propagate rejection instead of returning None from safe eval",
+  "root_cause": "Whitelist rejection TypeError is caught by _safe_eval_type and becomes None",
+  "example": "Annotated[int, print()] resolves to None silently instead of surfacing rejection",
+  "fix_example": "Propagate rejection instead of returning None from safe eval",
+  "trap": "Catching TypeError broadly around the whitelist check",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "knitli/codeweaver",
+    "pr_number": 357,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/knitli/codeweaver/pull/357#discussion_r3290290430 at src/codeweaver/core/di/container.py:139.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

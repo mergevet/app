@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-find-map-drops-additional-memos",
+  "bank": "production",
+  "language": "Rust",
+  "class": "find-map-drops-additional-memos",
+  "category": "data-integrity",
+  "trigger": "Multiple shielded outputs carry memos but find_map keeps only first",
+  "guard_missing": "collect all nonempty memos instead of stopping at first match",
+  "root_cause": "find_map keeps only the first nonempty memo when shielded outputs carry multiple memos",
+  "example": "Incoming transaction with two memo outputs shows only the first message in full detail",
+  "fix_example": "Collect all nonempty memos instead of stopping at the first match",
+  "trap": "Using find_map where every matching element must be kept",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "craftsoldier/zorg",
+    "pr_number": 50,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/craftsoldier/zorg/pull/50#discussion_r4453228940 at src/main.rs:959.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

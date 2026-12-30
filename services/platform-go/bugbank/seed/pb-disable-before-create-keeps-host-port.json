@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-disable-before-create-keeps-host-port",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "disable-before-create-keeps-host-port",
+  "category": "ui-state",
+  "trigger": "Disable Before Create flips flag without restoring previous host and port",
+  "guard_missing": "remember and restore direct-routing host and port on disable",
+  "root_cause": "Disable toggle resets flag but never restores direct-routing host and port overwritten on enable",
+  "example": "User enables tunnel then disables before create, host stays 127.0.0.1 with runtime port",
+  "fix_example": "Store original host and port when enabling and restore them on disable",
+  "trap": "Overwriting form defaults without saving pre-toggle values",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dnviti/arsenale",
+    "pr_number": 638,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/dnviti/arsenale/pull/638#discussion_r3247449834 at client/src/components/gateway/GatewayDialog.tsx:255.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

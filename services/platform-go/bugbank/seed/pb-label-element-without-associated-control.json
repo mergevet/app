@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-label-element-without-associated-control",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "label-element-without-associated-control",
+  "category": "ui-state",
+  "trigger": "Read-only label/value rows use label elements with no form control",
+  "guard_missing": "use definition list or divs for read-only label value pairs",
+  "root_cause": "Read-only label/value rows use label elements without associated form controls",
+  "example": "Screen reader announces label for a control that does not exist",
+  "fix_example": "Use definition list or divs for read-only label value pairs",
+  "trap": "Using label elements for static display text without htmlFor",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "objectstack-ai/objectui",
+    "pr_number": 1200,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/objectstack-ai/objectui/pull/1200#discussion_r3056471467 at apps/console/src/components/schema/objectDetailWidgets.tsx:91.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

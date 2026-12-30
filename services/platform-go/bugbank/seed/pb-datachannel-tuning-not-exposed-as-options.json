@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-datachannel-tuning-not-exposed-as-options",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "datachannel-tuning-not-exposed-as-options",
+  "category": "api-contract",
+  "trigger": "DataChannel size and timeout constants are hardcoded and not user configurable",
+  "guard_missing": "accept tuning fields in WebRTCTransportInit and pass them to stream state",
+  "root_cause": "DataChannel size and timeout constants hardcoded with no init options path",
+  "example": "User cannot raise max message size above 16 KiB when creating webRTC transport",
+  "fix_example": "Accept tuning fields in WebRTCTransportInit and pass to stream state",
+  "trap": "Hardcoding tunables as module constants without a config path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "libp2p/js-libp2p-webrtc",
+    "pr_number": 147,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by achingbrain (NOASSERTION); verbatim comment not stored. Source: https://github.com/libp2p/js-libp2p-webrtc/pull/147#discussion_r1193707047 at src/stream.ts:173.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

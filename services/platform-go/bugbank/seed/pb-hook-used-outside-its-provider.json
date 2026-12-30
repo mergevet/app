@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hook-used-outside-its-provider",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "hook-used-outside-its-provider",
+  "category": "ui-state",
+  "trigger": "ConsoleLayout calls useDiscovery above SchemaRendererProvider so dataSource is undefined",
+  "guard_missing": "place provider above ConsoleLayout or read discovery inside the provider",
+  "root_cause": "ConsoleLayout calls useDiscovery above SchemaRendererProvider so dataSource is undefined",
+  "example": "isAiEnabled stays false and chatbot never appears in console",
+  "fix_example": "Place provider above ConsoleLayout or read discovery inside provider",
+  "trap": "Calling a context hook from a component wrapping its provider",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "objectstack-ai/objectui",
+    "pr_number": 1173,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/objectstack-ai/objectui/pull/1173#discussion_r3025725398 at apps/console/src/components/ConsoleLayout.tsx:101.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

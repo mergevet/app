@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-output-filename-collision-overwrites-run",
+  "bank": "production",
+  "language": "Python",
+  "class": "output-filename-collision-overwrites-run",
+  "category": "data-integrity",
+  "trigger": "generated filename holds only shot and time so different run names collide",
+  "guard_missing": "include run name in filename or refuse overwrite",
+  "root_cause": "Generated filename holds only shot and time so different run names collide",
+  "example": "Second reconstruction silently overwrites first run output file",
+  "fix_example": "Include run name in filename or refuse overwrite",
+  "trap": "Naming outputs without the run discriminator",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tokamak-energy/gsfit",
+    "pr_number": 142,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/tokamak-energy/gsfit/pull/142#discussion_r4911409135 at python/gsfit/database_writers/geqdsk/stage_3_write_to_database.py:18.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

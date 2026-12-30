@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cache-hit-skips-audit-log",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "cache-hit-skips-audit-log",
+  "category": "security",
+  "trigger": "Cache hit returns before client call skipping personal-data access audit logging",
+  "guard_missing": "Emit audit log entry on cache hit path too",
+  "root_cause": "Cache hit returns before the client call, skipping the personal-data access audit logging done there",
+  "example": "Repeated MEP list request served from cache records no GDPR access log entry",
+  "fix_example": "Emit the audit log entry on the cache-hit path too",
+  "trap": "Audit logging happens in tool layer outside client or cache skipped",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Hack23/European-Parliament-MCP-Server",
+    "pr_number": 589,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/Hack23/European-Parliament-MCP-Server/pull/589#discussion_r3563884653 at src/tools/getMEPs.ts:25.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-session-agent-misread-as-lower-level",
+  "bank": "production",
+  "language": "Rust",
+  "class": "session-agent-misread-as-lower-level",
+  "category": "data-integrity",
+  "trigger": "any non-level session agent treated as lower level agent for same-level retry",
+  "guard_missing": "stay at level only when session agent equals lower level agent",
+  "root_cause": "Any non-level session agent treated as lower level agent for same-level retry",
+  "example": "Workflow-named weaker agent finishes rounds then weaker agent runs again",
+  "fix_example": "Stay at level only when session agent equals lower level agent",
+  "trap": "Inferring lower level from session agent unequal to current",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amaru-oss/amaru-light",
+    "pr_number": 729,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by orp-bot (Apache-2.0); verbatim comment not stored. Source: https://github.com/amaru-oss/amaru-light/pull/729#discussion_r5082844349 at src/lifecycle/escalate.rs:191.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

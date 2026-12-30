@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-marketing-handlers-accept-general-service-token",
+  "bank": "production",
+  "language": "Rust",
+  "class": "marketing-handlers-accept-general-service-token",
+  "category": "security",
+  "trigger": "Email marketing handlers authorize with broad authorize_service_token helper",
+  "guard_missing": "use a marketing-specific constant-time configured token credential",
+  "root_cause": "Email marketing handlers authorize with the broad authorize_service_token helper instead of a marketing-specific credential",
+  "example": "KEYCAST_SERVICE_TOKEN alone accepted by marketing handler instead of dedicated token",
+  "fix_example": "Use a marketing-specific constant-time configured token credential",
+  "trap": "Sharing the general service token across narrower privileged handlers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "divinevideo/keycast",
+    "pr_number": 404,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by NotThatKindOfDrLiz (MIT); verbatim comment not stored. Source: https://github.com/divinevideo/keycast/pull/404#discussion_r3983879187 at api/src/api/http/email_marketing.rs:12.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

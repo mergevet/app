@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-spill-noop-move-causes-infinite-loop",
+  "bank": "production",
+  "language": "Rust",
+  "class": "spill-noop-move-causes-infinite-loop",
+  "category": "resource-lifecycle",
+  "trigger": "Spill store selects entry's current tier so move is no-op and usage never drops",
+  "guard_missing": "Reject current tier and return false so eviction falls back",
+  "root_cause": "Spill store may return the entry's current tier, making the move a no-op so usage never drops and eviction loops",
+  "example": "Custom spill store returns Device for Device-tier victim, budget loop repeats spill forever",
+  "fix_example": "Reject a spill result equal to the victim's current tier and return false so eviction chooses another",
+  "trap": "Spill stores that only select a tier different from the victim's current tier",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jayleaton/subframe",
+    "pr_number": 41,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jayleaton (NOASSERTION); verbatim comment not stored. Source: https://github.com/jayleaton/subframe/pull/41#discussion_r5073063287 at crates/rk-kv/src/prefix_cache_tier.rs:138.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

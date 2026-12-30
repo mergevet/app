@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-string-record-return-erases-field-types",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "string-record-return-erases-field-types",
+  "category": "api-contract",
+  "trigger": "pickOptionalStringFields returns Record string string incompatible with typed contact interface",
+  "guard_missing": "Make helper generic over provided keys preserving specific field types",
+  "root_cause": "pickOptionalStringFields returns Record<string, string>, erasing field types and breaking assignment to the typed contact interface",
+  "example": "Assigning returned string record to MEPContactPoint with boolean hasTelephone fails strict compile",
+  "fix_example": "Make the helper generic over provided keys, preserving each field's specific type",
+  "trap": "Caller casts result or interface only has string fields",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Hack23/European-Parliament-MCP-Server",
+    "pr_number": 584,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/Hack23/European-Parliament-MCP-Server/pull/584#discussion_r3558675360 at src/clients/ep/transformers.ts:87.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

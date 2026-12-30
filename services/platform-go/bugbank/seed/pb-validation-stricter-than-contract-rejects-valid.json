@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-validation-stricter-than-contract-rejects-valid",
+  "bank": "production",
+  "language": "Rust",
+  "class": "validation-stricter-than-contract-rejects-valid",
+  "category": "api-contract",
+  "trigger": "server name validated with stricter regex than contract schema allows",
+  "guard_missing": "validate server against contract trimmed non-blank limit instead",
+  "root_cause": "Server name validated with stricter regex than contract schema allows",
+  "example": "Schema-valid server name rejected with Die defect instead of typed error",
+  "fix_example": "Validate server against contract trimmed non-blank limit instead",
+  "trap": "Applying narrower validator than the published input schema",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ttulttul/Ferrum",
+    "pr_number": 495,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ttulttul (NOASSERTION); verbatim comment not stored. Source: https://github.com/ttulttul/Ferrum/pull/495#discussion_r4849971218 at src/dispatch.rs:226.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

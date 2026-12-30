@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unread-counters-cleared-before-render-succeeds",
+  "bank": "production",
+  "language": "Python",
+  "class": "unread-counters-cleared-before-render-succeeds",
+  "category": "ui-state",
+  "trigger": "Scrollback unread counters reset before rendering completes, render throws on wide-char overwrite",
+  "guard_missing": "Defer clearing unread counters until after the rendered output succeeds",
+  "root_cause": "Scrollback unread counters reset before rendering completes; render failure loses state and retry duplicates rows",
+  "example": "Pyte partial wide-character overwrite raises IndexError, retry after fix returns duplicate rows and drops first line",
+  "fix_example": "Clear unread counters only after the rendered output succeeds",
+  "trap": "Consumers idempotently re-render the same scrollback range after a failure",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Kerkov-Security/kerkov",
+    "pr_number": 785,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jianyihuang (Apache-2.0); verbatim comment not stored. Source: https://github.com/Kerkov-Security/kerkov/pull/785#discussion_r5092802005 at src/kerkov/core/process/screen_renderer.py:138.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

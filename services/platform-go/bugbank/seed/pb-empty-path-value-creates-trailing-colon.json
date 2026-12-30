@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-path-value-creates-trailing-colon",
+  "bank": "production",
+  "language": "Rust",
+  "class": "empty-path-value-creates-trailing-colon",
+  "category": "security",
+  "trigger": "PATH set to empty string, prepending prefix/bin leaves trailing colon",
+  "guard_missing": "treat empty PATH as absent instead of appending a separator",
+  "root_cause": "Prepending prefix/bin to an empty PATH value leaves trailing colon",
+  "example": "Empty PATH becomes prefix/bin: so shells resolve from current directory",
+  "fix_example": "Treat empty PATH as absent instead of appending a separator",
+  "trap": "Prepending to an empty colon-separated path value",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eve0415/cella",
+    "pr_number": 235,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/eve0415/cella/pull/235#discussion_r3796405062 at crates/cella-tool-install/src/lib.rs:1971.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

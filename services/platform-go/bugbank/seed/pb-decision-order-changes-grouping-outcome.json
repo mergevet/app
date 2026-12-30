@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-decision-order-changes-grouping-outcome",
+  "bank": "production",
+  "language": "Rust",
+  "class": "decision-order-changes-grouping-outcome",
+  "category": "data-integrity",
+  "trigger": "decisions processed in prompt order form duplicate trail and drop later proposal",
+  "guard_missing": "settle trail target decisions before chat formations",
+  "root_cause": "Decisions processed in prompt order form duplicate trail and drop later proposal",
+  "example": "First pairing with n2 then n2 pairing with t1 silently dropped",
+  "fix_example": "Settle trail target decisions before chat formations",
+  "trap": "Applying queued union decisions in arbitrary input order",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Atharva-Kanherkar/bridge-harness",
+    "pr_number": 1848,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Atharva-Kanherkar (MIT); verbatim comment not stored. Source: https://github.com/Atharva-Kanherkar/bridge-harness/pull/1848#discussion_r5055525751 at src-tauri/bridge-core/src/trails/place.rs:424.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

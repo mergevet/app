@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-active-machine-causes-reload-loop",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "missing-active-machine-causes-reload-loop",
+  "category": "ui-state",
+  "trigger": "Backend active id is absent from machines list, show(null) reloads on every load",
+  "guard_missing": "Compare actual shown machine id before reloading and reconcile unknown active",
+  "root_cause": "Backend active machine id absent from the machines list makes show(null) reload on every load, looping forever",
+  "example": "machines_connect and machines_remove race leaves active id missing, app reloads forever",
+  "fix_example": "Compare the actually shown machine id before reloading and reconcile or clear an unknown active id",
+  "trap": "Reload path runs once or backend clears invalid active id on read",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Atharva-Kanherkar/bridge-harness",
+    "pr_number": 1759,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Atharva-Kanherkar (MIT); verbatim comment not stored. Source: https://github.com/Atharva-Kanherkar/bridge-harness/pull/1759#discussion_r5049048066 at src/machines.ts:56.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

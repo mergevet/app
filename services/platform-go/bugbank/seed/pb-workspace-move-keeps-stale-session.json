@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-workspace-move-keeps-stale-session",
+  "bank": "production",
+  "language": "Rust",
+  "class": "workspace-move-keeps-stale-session",
+  "category": "resource-lifecycle",
+  "trigger": "Workspace move detaches with all historical run IDs and fresh false instead of detach_session",
+  "guard_missing": "Call detach_session helper to unload old session and clear derived fields",
+  "root_cause": "Workspace move detaches using all historical run ids with fresh false instead of calling detach_session",
+  "example": "Moving thread to another directory leaves old session attached in old cwd and next turn resumes old session",
+  "fix_example": "Call the detach_session helper to unload the old session and clear derived fields",
+  "trap": "Move always tears down session or runs list only contains active session",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ttulttul/Ferrum",
+    "pr_number": 494,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ttulttul (NOASSERTION); verbatim comment not stored. Source: https://github.com/ttulttul/Ferrum/pull/494#discussion_r4849977564 at src/orchestration/handoff.rs:432.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

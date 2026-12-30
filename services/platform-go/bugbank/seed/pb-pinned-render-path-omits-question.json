@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pinned-render-path-omits-question",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "pinned-render-path-omits-question",
+  "category": "ui-state",
+  "trigger": "Pinned chat rows render without Question wrapper hiding open trail suggestion",
+  "guard_missing": "Render pending question component in pinned rows path too",
+  "root_cause": "Pinned chat rows render only split.rest without the Question wrapper, hiding open trail suggestions",
+  "example": "Pinning loose chat with open TrailSuggestion silently hides the question until unpinned",
+  "fix_example": "Render the pending question component in the pinned rows path too",
+  "trap": "Pinned rows delegate to shared renderer that includes Question",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Atharva-Kanherkar/bridge-harness",
+    "pr_number": 1848,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Atharva-Kanherkar (MIT); verbatim comment not stored. Source: https://github.com/Atharva-Kanherkar/bridge-harness/pull/1848#discussion_r5055525771 at src/components/BridgeSidebar.tsx:1665.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-create-tenant-skips-switch-cleanup",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "create-tenant-skips-switch-cleanup",
+  "category": "data-integrity",
+  "trigger": "createTenant switches active tenant without clearing tabs or resetting connections",
+  "guard_missing": "Route createTenant through same resets and refetches as switchTenant",
+  "root_cause": "createTenant switches active tenant without clearing tabs or resetting connections like switchTenant",
+  "example": "Creating a second organization leaves previous organization tabs and connections in store",
+  "fix_example": "Route createTenant through the same resets and refetches as switchTenant",
+  "trap": "Creating a tenant never changes active org or store reloads on tenant change",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dnviti/arsenale",
+    "pr_number": 622,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/dnviti/arsenale/pull/622#discussion_r3240559015 at client/src/store/tenantStore.ts:88. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/dnviti/arsenale/pull/623#discussion_r3240627506 at client/src/store/tenantStore.ts:92.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

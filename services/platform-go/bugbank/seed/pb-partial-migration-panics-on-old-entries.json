@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-partial-migration-panics-on-old-entries",
+  "bank": "production",
+  "language": "Rust",
+  "class": "partial-migration-panics-on-old-entries",
+  "category": "data-integrity",
+  "trigger": "Migration converts only hardcoded V2ToV3 keys and remaining v2 signers panic on read",
+  "guard_missing": "Enumerate stored signers during migration or handle v2 layout in from_val",
+  "root_cause": "Migration converts only hardcoded V2ToV3 keys, so remaining v2 signers panic in from_val when read",
+  "example": "Policy signer left off key list panics on update and cannot be revoked",
+  "fix_example": "Enumerate stored signers during migration or handle the v2 layout in from_val",
+  "trap": "Contract can list signers or migration covers every stored entry",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Crossmint/stellar-smart-account",
+    "pr_number": 154,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by maxsch-xmint (NOASSERTION); verbatim comment not stored. Source: https://github.com/Crossmint/stellar-smart-account/pull/154#discussion_r4891930204 at contracts/smart-account/src/stored_signer.rs:26.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

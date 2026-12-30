@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-checkbox-state-menu-leaves-body-locked",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "checkbox-state-menu-leaves-body-locked",
+  "category": "ui-state",
+  "trigger": "closing nav menu leaves body overflow hidden because checkbox checked false not applied",
+  "guard_missing": "clear body overflow lock when menu closes or track state in React",
+  "root_cause": "Closing nav menu leaves body overflow hidden because checkbox state not applied",
+  "example": "Page remains unscrollable after closing mobile menu",
+  "fix_example": "Clear body overflow lock when menu closes or track state",
+  "trap": "Deriving menu state from checkbox DOM property not React state",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "veganhacktivists/veganhacktivists",
+    "pr_number": 308,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by MatsThieme (GPL-3.0); verbatim comment not stored. Source: https://github.com/veganhacktivists/veganhacktivists/pull/308#discussion_r1790747688 at src/components/layout/header.tsx:1.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}
