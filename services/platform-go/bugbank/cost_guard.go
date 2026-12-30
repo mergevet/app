@@ -67,6 +67,8 @@ func EmbeddingListPricePer1M(model string) float64 {
 		return ListPriceEmbedQwen06BPer1M
 	case "voyage-code-4", "voyage-4-large":
 		return ListPriceVoyageEmbedCode4Per1M
+	case "voyage-code-3", "voyage-3-large":
+		return ListPriceVoyageEmbedCode3Per1M
 	case "voyage-4":
 		return 0.06
 	case "voyage-4-lite":

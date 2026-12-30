@@ -88,21 +88,7 @@ func runBuildEmbedIndex(args []string) int {
 	var voyageCfg bugbank.VoyageEmbedConfig
 	if providerName == "voyage" {
 		voyageCfg = bugbank.VoyageEmbedConfigFromEnv(mergevetGetenv)
-		if !explicit["model"] {
-			*model = voyageCfg.Model
-		}
-		if !explicit["base-url"] {
-			*baseURL = voyageCfg.BaseURL
-		}
-		if !explicit["api-key-file"] {
-			*apiKeyFile = voyageCfg.APIKeyFile
-		}
-		if !explicit["batch-size"] {
-			*batchSize = voyageCfg.BatchSize
-		}
-		if !explicit["timeout-ms"] {
-			*timeoutMs = int(voyageCfg.Timeout / time.Millisecond)
-		}
+		applyVoyageBuildEmbedDefaults(voyageCfg, explicit, model, baseURL, apiKeyFile, outputPath, batchSize, timeoutMs)
 	}
 	resolvedModel := strings.TrimSpace(*model)
 	if resolvedModel == "" {
@@ -132,8 +118,8 @@ func runBuildEmbedIndex(args []string) int {
 		fmt.Fprintln(os.Stderr, "build-embed-index: --batch-size must be between 1 and 256")
 		return 2
 	}
-	if *timeoutMs < 1000 || *timeoutMs > 180000 {
-		fmt.Fprintln(os.Stderr, "build-embed-index: --timeout-ms must be between 1000 and 180000")
+	if err := validateBuildEmbedTimeoutMs(providerName, explicit["timeout-ms"], *timeoutMs); err != nil {
+		fmt.Fprintf(os.Stderr, "build-embed-index: %v\n", err)
 		return 2
 	}
 
@@ -257,4 +243,36 @@ func runBuildEmbedIndex(args []string) int {
 	fmt.Printf("build-embed-index: model=%s dim=%d total=%d reused=%d embedded=%d tokens=%d list_cost=$%.6f elapsed=%dms output=%s\n",
 		summary.Model, summary.Dim, summary.TotalEntries, summary.Reused, summary.Embedded, summary.Tokens, summary.ListCostUSD, summary.ElapsedMs, summary.OutputPath)
 	return 0
+}
+
+func applyVoyageBuildEmbedDefaults(voyageCfg bugbank.VoyageEmbedConfig, explicit map[string]bool, model, baseURL, apiKeyFile, outputPath *string, batchSize, timeoutMs *int) {
+	if !explicit["model"] {
+		*model = voyageCfg.Model
+	}
+	if !explicit["base-url"] {
+		*baseURL = voyageCfg.BaseURL
+	}
+	if !explicit["api-key-file"] {
+		*apiKeyFile = voyageCfg.APIKeyFile
+	}
+	if !explicit["batch-size"] {
+		*batchSize = voyageCfg.BatchSize
+	}
+	if !explicit["timeout-ms"] {
+		*timeoutMs = int(voyageCfg.Timeout / time.Millisecond)
+	}
+	if !explicit["output"] {
+		*outputPath = voyageCfg.IndexPath
+	}
+}
+
+func validateBuildEmbedTimeoutMs(providerName string, explicitTimeout bool, timeoutMs int) error {
+	minMs, maxMs := 1000, 180000
+	if providerName == "voyage" && !explicitTimeout {
+		minMs, maxMs = int(bugbank.MinVoyageEmbedTimeout/time.Millisecond), int(bugbank.MaxVoyageEmbedTimeout/time.Millisecond)
+	}
+	if timeoutMs < minMs || timeoutMs > maxMs {
+		return fmt.Errorf("--timeout-ms must be between %d and %d", minMs, maxMs)
+	}
+	return nil
 }

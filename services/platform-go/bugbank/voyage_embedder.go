@@ -23,6 +23,8 @@ const (
 	DefaultVoyageEmbedModel         = "voyage-code-4"
 	DefaultVoyageRerankModel        = "rerank-3-lite"
 	DefaultVoyageEmbedTimeoutMs     = 6000
+	MinVoyageEmbedTimeout           = 200 * time.Millisecond
+	MaxVoyageEmbedTimeout           = 120 * time.Second
 	DefaultVoyageRerankTimeoutMs    = 15000
 	DefaultVoyageEmbedMinSim        = 0.45
 	DefaultVoyageEmbedTopK          = 50
@@ -33,6 +35,7 @@ const (
 	maxVoyageRerankResponseBytes    = 4 * 1024 * 1024
 	maxVoyageRerankInstructionRunes = 500
 	ListPriceVoyageEmbedCode4Per1M  = 0.12
+	ListPriceVoyageEmbedCode3Per1M  = 0.18
 	ListPriceVoyageRerankLitePer1M  = 0.02
 	SourceVoyageEmbed               = "voyage-embed"
 	SourceVoyageEmbedHybrid         = "voyage-embed+hybrid"
@@ -103,7 +106,7 @@ func VoyageEmbedConfigFromEnv(getenv func(string) string) VoyageEmbedConfig {
 		cfg.RerankModel = DefaultVoyageRerankModel
 	}
 	if raw := strings.TrimSpace(getenv("VERIFORGE_BUGBANK_VOYAGE_EMBED_TIMEOUT_MS")); raw != "" {
-		if ms, err := strconv.Atoi(raw); err == nil && ms >= 200 && ms <= 120000 {
+		if ms, err := strconv.Atoi(raw); err == nil && ms >= int(MinVoyageEmbedTimeout/time.Millisecond) && ms <= int(MaxVoyageEmbedTimeout/time.Millisecond) {
 			cfg.Timeout = time.Duration(ms) * time.Millisecond
 		}
 	}
@@ -217,15 +220,20 @@ func ResolveVoyageAPIKeyFromFile(path string) (string, error) {
 }
 
 // VoyageEmbedListPricePer1M returns the verified list price (USD per 1M tokens)
-// for a Voyage embedding model, defaulting conservatively to the code-4 tier.
+// for a Voyage embedding model, defaulting to the highest published tier so an
+// unknown model is never charged below list price.
 func VoyageEmbedListPricePer1M(model string) float64 {
 	switch strings.ToLower(strings.TrimSpace(model)) {
 	case "voyage-4-lite":
 		return 0.02
 	case "voyage-4":
 		return 0.06
-	default:
+	case "voyage-code-4", "voyage-4-large":
 		return ListPriceVoyageEmbedCode4Per1M
+	case "voyage-code-3", "voyage-3-large":
+		return ListPriceVoyageEmbedCode3Per1M
+	default:
+		return ListPriceVoyageEmbedCode3Per1M
 	}
 }
 
