@@ -116,13 +116,12 @@ func buildCorpusIDF(entries []indexedEntry) map[string]float64 {
 	return idf
 }
 
-// hybridRerankCandidates reorders neural embedding recall candidates by fusing
-// their semantic cosine rank with an IDF-weighted code-symbol overlap rank via
-// Reciprocal Rank Fusion (RRF). It preserves each candidate's original cosine
-// Similarity value so telemetry and min-similarity diagnostics remain accurate.
-func (r *Retriever) hybridRerankCandidates(items []QueryItem, candidates []RetrievedEntry) []RetrievedEntry {
+// hybridRerankScores computes the local hybrid RRF score for each candidate
+// (position-aligned with candidates, embed order = base rank). It returns nil
+// when no candidate has a lexical code-symbol overlap with the query.
+func (r *Retriever) hybridRerankScores(items []QueryItem, candidates []RetrievedEntry) []float64 {
 	if r == nil || len(candidates) <= 1 || len(items) == 0 {
-		return candidates
+		return nil
 	}
 	// Extract query code-symbol tokens across submitted paths and contents.
 	diffTokens := make(map[string]struct{}, 64)
@@ -135,7 +134,7 @@ func (r *Retriever) hybridRerankCandidates(items []QueryItem, candidates []Retri
 		}
 	}
 	if len(diffTokens) == 0 {
-		return candidates
+		return nil
 	}
 
 	lexScores := make([]float64, len(candidates))
@@ -164,7 +163,7 @@ func (r *Retriever) hybridRerankCandidates(items []QueryItem, candidates []Retri
 		}
 	}
 	if !hasAnyLexMatch {
-		return candidates
+		return nil
 	}
 
 	lexOrder := make([]int, len(candidates))
@@ -182,12 +181,7 @@ func (r *Retriever) hybridRerankCandidates(items []QueryItem, candidates []Retri
 		lexRank[idx] = rank
 	}
 
-	type scoredCandidate struct {
-		entry RetrievedEntry
-		rrf   float64
-		orig  int
-	}
-	scored := make([]scoredCandidate, len(candidates))
+	scores := make([]float64, len(candidates))
 	for embedRank, cand := range candidates {
 		rrfEmbed := 1.0 / (hybridRRFEmbedK + float64(embedRank))
 		rrfLex := 0.0
@@ -204,9 +198,31 @@ func (r *Retriever) hybridRerankCandidates(items []QueryItem, candidates []Retri
 		if r.OutcomeWeightsEnabled() {
 			score *= r.outcomeWeightFor(cand.ID)
 		}
+		scores[embedRank] = score
+	}
+	return scores
+}
+
+// hybridRerankCandidates reorders neural embedding recall candidates by fusing
+// their semantic cosine rank with an IDF-weighted code-symbol overlap rank via
+// Reciprocal Rank Fusion (RRF). It preserves each candidate's original cosine
+// Similarity value so telemetry and min-similarity diagnostics remain accurate.
+func (r *Retriever) hybridRerankCandidates(items []QueryItem, candidates []RetrievedEntry) []RetrievedEntry {
+	scores := r.hybridRerankScores(items, candidates)
+	if scores == nil {
+		return candidates
+	}
+
+	type scoredCandidate struct {
+		entry RetrievedEntry
+		rrf   float64
+		orig  int
+	}
+	scored := make([]scoredCandidate, len(candidates))
+	for embedRank, cand := range candidates {
 		scored[embedRank] = scoredCandidate{
 			entry: cand,
-			rrf:   score,
+			rrf:   scores[embedRank],
 			orig:  embedRank,
 		}
 	}

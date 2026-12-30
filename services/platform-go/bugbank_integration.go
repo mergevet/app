@@ -306,7 +306,11 @@ func configureRetrievalExtensionsWithClient(retriever *bugbank.Retriever, getenv
 	var loadedIndexSig string
 	var loadedIndexSigKnown bool
 	zeroGCfg := bugbank.ZeroGEmbedConfigFromEnv(getenv)
-	if zeroGCfg.Enabled {
+	voyageCfg := bugbank.VoyageEmbedConfigFromEnv(getenv)
+	if zeroGCfg.Enabled && voyageCfg.Enabled {
+		log.Printf("veriforge platform: both 0G and Voyage embedding retrieval are enabled; using Voyage and skipping 0G")
+	}
+	if zeroGCfg.Enabled && !voyageCfg.Enabled {
 		datasetDir := eval.DatasetDirFromEnv(getenv)
 		indexPath := bugbank.ResolveZeroGIndexPath(zeroGCfg, datasetDir)
 		if indexPath == "" {
@@ -337,8 +341,69 @@ func configureRetrievalExtensionsWithClient(retriever *bugbank.Retriever, getenv
 		}
 	}
 
+	if voyageCfg.Enabled {
+		datasetDir := eval.DatasetDirFromEnv(getenv)
+		indexPath := bugbank.ResolveVoyageIndexPath(voyageCfg, datasetDir)
+		if indexPath == "" {
+			log.Printf("veriforge platform: Voyage embedding enabled but index path is empty; failing open to local retrieval")
+		} else if index, _, err := bugbank.LoadEmbeddingIndexWithStat(indexPath); err != nil {
+			log.Printf("veriforge platform: Voyage embedding index load failed (%s), failing open to local retrieval: %s",
+				sanitizeForLog(indexPath), sanitizeForLog(err.Error()))
+		} else {
+			if costGuard == nil {
+				costGuard = newRetrievalCostGuardFromEnv(getenv)
+			}
+			if client, err := bugbank.NewVoyageEmbeddingClient(voyageCfg, costGuard, httpClient); err != nil {
+				log.Printf("veriforge platform: Voyage embedding client init failed, failing open to local retrieval: %s",
+					sanitizeForLog(err.Error()))
+			} else if retriever.SetVoyageEmbedding(client, index, voyageCfg.MinSimilarity, voyageCfg.TopK) {
+				hybridEnabled := bugbank.HybridRerankEnabledFromEnv(getenv)
+				retriever.SetHybridRerankEnabled(hybridEnabled)
+				covered, total := retriever.ZeroGCoverage()
+				log.Printf("veriforge platform: Voyage embedding retrieval enabled (model=%s, dim=%d, indexed=%d, coverage=%d/%d, top_k=%d, min_similarity=%.2f, timeout=%s, hybrid_rerank=%t, monthly_cap=$%.2f)",
+					sanitizeForLog(index.Model()), index.Dim(), index.Count(), covered, total, voyageCfg.TopK, voyageCfg.MinSimilarity, voyageCfg.Timeout, hybridEnabled, costGuard.BudgetUSD())
+			}
+		}
+	}
+
+	if voyageCfg.Enabled && voyageCfg.RerankEnabled {
+		if costGuard == nil {
+			costGuard = newRetrievalCostGuardFromEnv(getenv)
+		}
+		reranker, err := bugbank.NewVoyageReranker(voyageCfg, costGuard, httpClient)
+		if err != nil {
+			log.Printf("veriforge platform: Voyage reranker init failed, failing open to recall order: %s",
+				sanitizeForLog(err.Error()))
+		} else {
+			retriever.SetReranker(reranker, voyageCfg.RerankMaxCandidates, voyageCfg.RerankMinScore)
+			retriever.SetRerankDocFormat(voyageCfg.RerankDocFormat)
+			retriever.SetRerankHybridWeight(voyageCfg.RerankHybridWeight)
+			log.Printf("veriforge platform: Voyage cross-encoder reranker enabled (model=%s, max_candidates=%d, min_score=%.2f, timeout=%s, instruction=%t, doc_format=%s, hybrid_weight=%.2f)",
+				sanitizeForLog(reranker.Name()), voyageCfg.RerankMaxCandidates, voyageCfg.RerankMinScore, voyageCfg.RerankTimeout, voyageCfg.RerankInstruction != "", voyageCfg.RerankDocFormat, voyageCfg.RerankHybridWeight)
+			if voyageCfg.LocalGuardTopN > 0 {
+				if !zeroGCfg.Enabled {
+					log.Printf("veriforge platform: Voyage local guard requested but 0G embedding is disabled; guard off")
+				} else if guardPath := bugbank.ResolveZeroGIndexPath(zeroGCfg, eval.DatasetDirFromEnv(getenv)); guardPath == "" {
+					log.Printf("veriforge platform: Voyage local guard index path is empty; guard off")
+				} else if guardIndex, _, err := bugbank.LoadEmbeddingIndexWithStat(guardPath); err != nil {
+					log.Printf("veriforge platform: Voyage local guard index load failed (%s); guard off: %s",
+						sanitizeForLog(guardPath), sanitizeForLog(err.Error()))
+				} else if guardClient, err := bugbank.NewZeroGEmbeddingClient(zeroGCfg, costGuard, httpClient); err != nil {
+					log.Printf("veriforge platform: Voyage local guard client init failed; guard off: %s", sanitizeForLog(err.Error()))
+				} else if guardClient.Model() != guardIndex.Model() {
+					log.Printf("veriforge platform: Voyage local guard model %s does not match index model %s; guard off",
+						sanitizeForLog(guardClient.Model()), sanitizeForLog(guardIndex.Model()))
+				} else {
+					retriever.SetVoyageLocalGuard(guardClient, guardIndex, voyageCfg.LocalGuardTopN)
+					log.Printf("veriforge platform: Voyage local guard enabled (model=%s, top_n=%d)",
+						sanitizeForLog(guardClient.Model()), voyageCfg.LocalGuardTopN)
+				}
+			}
+		}
+	}
+
 	rerankCfg := bugbank.RerankConfigFromEnv(getenv)
-	if rerankCfg.Enabled {
+	if rerankCfg.Enabled && !(voyageCfg.Enabled && voyageCfg.RerankEnabled) {
 		reranker, err := bugbank.NewHTTPReranker(rerankCfg, nil)
 		if err != nil {
 			log.Printf("veriforge platform: local reranker init failed, failing open to recall order: %s",
