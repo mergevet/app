@@ -1052,3 +1052,34 @@
   background: var(--status-warn-bg);
   color: var(--status-warn);
 }
+
+.badge.proof-gate {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.proof-gate-details {
+  margin-top: 8px;
+  font-size: 0.85rem;
+}
+
+.proof-gate-details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.proof-gate-meta {
+  margin: 4px 0;
+  opacity: 0.85;
+}
+
+.proof-gate-section h4 {
+  margin: 8px 0 4px;
+  font-size: 0.85rem;
+}
+
+.proof-gate-list {
+  margin: 0;
+  padding-left: 18px;
+}

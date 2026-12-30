@@ -170,6 +170,11 @@ type ReviewFinding struct {
 	// on its absence meaning the finding was not verified: only findings
 	// whose citation matched the source are stored with it set.
 	CitationVerified bool `json:"citation_verified"`
+	// ProofGate carries the MERGEVET_AUDIT_PROOF_GATE result (sandbox PoC
+	// verdict, re-exploit confirmation, dual-graph metadata and optional
+	// AutoFix patch retest) for gated medium+ findings. Nil when the gate
+	// is disabled or the finding was not eligible.
+	ProofGate *AuditProofGate `json:"proof_gate,omitempty"`
 	// lineUnmappable marks a finding whose model line could not be
 	// converted to a Git line (see gitNumberedFindings). It is set only
 	// on converted in-memory copies and never serialized; matchers use

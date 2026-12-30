@@ -113,6 +113,9 @@ type reviewWorker struct {
 	autoIndexDoneCh      chan struct{}
 	outcomeStore         *outcomebank.Store
 	outcomeWeightCfg     outcomebank.WeightConfig
+	// auditGate is the optional MERGEVET_AUDIT_PROOF_GATE sandbox PoC proof
+	// gate. Nil when the flag is OFF (no-op).
+	auditGate *auditProofGate
 }
 
 // pendingFinish is a finished outcome (completed findings or a failure
@@ -335,6 +338,7 @@ const aiMaxProviderSeconds = 3570.0
 func newReviewWorkerFromEnvWithTimeout(o *Orchestrator, analyzeURL string, pollInterval, timeout time.Duration) *reviewWorker {
 	w := newReviewWorkerWithTimeout(o, analyzeURL, pollInterval, timeout)
 	w.initBugBankFromEnv()
+	w.auditGate = newAuditProofGateFromEnv()
 	return w
 }
 
@@ -471,6 +475,12 @@ func (w *reviewWorker) runClaimed(ctx context.Context, claimed claimedJob) {
 	// them: only changed-line findings count as PR review findings;
 	// pre-existing-line findings are labelled audit (finding_scope.go).
 	outcome.findings = classifyFindingScope(claimed.job.changedLines, outcome.findings)
+	// Sandbox PoC proof gate (MERGEVET_AUDIT_PROOF_GATE, default OFF): when
+	// enabled it upgrades medium+ PR findings to proven/sandbox-verified or
+	// downgrades unproven ones to hardening, failing open on timeout/error.
+	if w.auditGate != nil {
+		outcome.findings = w.auditGate.apply(ctx, claimed.job, outcome.findings)
+	}
 	citations := outcome.citations
 	if err := w.orchestrator.finishClaimed(claimed, StateCompleted, outcome.findings, outcome.modelStatus, outcome.model, outcome.coverage, &citations, outcome.bugBank); err != nil {
 		log.Printf("veriforge platform: could not complete job %s: %s", sanitizeJobIDForLog(claimed.job.JobID), sanitizeForLog(err.Error()))

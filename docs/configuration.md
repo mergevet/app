@@ -207,6 +207,25 @@ cover the derived worst case (provider attempts, the token-cap retry when enable
 raise it to cover the provider budget — for a 1200-second provider timeout
 the derived deadline is 2490 seconds.
 
+## Review proof gate (platform worker)
+
+The sandbox PoC proof gate is optional and **off by default**. When enabled, it
+evaluates medium, high and critical PR review findings (`scope: changed`) in the
+coding sandbox before they are shown as bug findings. Positive proof requires a
+fresh second sandbox re-exploit confirmation. Unproven PoCs are moved to
+`hardening`; inconclusive runs, sandbox errors, timeouts and an exhausted gate
+deadline fail open (the finding is kept unchanged and the gate status is
+recorded in `proof_gate`). Low and info findings, and findings outside
+`changed` scope, are never evaluated. Proof needs the full file contents in the
+job (`contents`); diff-only jobs usually end up inconclusive and fail open.
+
+| Variable | Required | Default | Purpose |
+| --- | --- | --- | --- |
+| `MERGEVET_AUDIT_PROOF_GATE` | No | `off` | Enable the sandbox PoC proof gate (`1`, `true`, `yes`, `on` turn it on; anything else is off) |
+| `MERGEVET_AUDIT_PROOF_GATE_TIMEOUT` | No | `20s` | Hard total deadline for evaluating all eligible findings in one review job; unfinished findings fail open with status `timeout` |
+| `MERGEVET_AUDIT_PROOF_GATE_RUN_TIMEOUT` | No | `8s` | Per-sandbox-run timeout (primary PoC, re-exploit confirmation and patch retest each get this budget) |
+| `MERGEVET_AUDIT_PROOF_GATE_CONCURRENCY` | No | `4` | Maximum sandbox runs in parallel for one review job (clamped to 1–16) |
+
 ## Security gateway (`services/security-rust`)
 
 | Variable | Required | Default | Purpose |
