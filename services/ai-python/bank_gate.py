@@ -834,9 +834,14 @@ def _strip_evidence_line_prefix(evidence: str) -> str:
     return stripped or evidence
 
 
+_LINE_BREAK_CHARS = frozenset("\n\r\v\f\x1c\x1d\x1e\x85\u2028\u2029")
+
+
 def _executable_lines(content: str) -> list[str]:
     def blank(match: re.Match[str]) -> str:
-        return re.sub(r"[^\n]", " ", match.group(0))
+        return "".join(
+            char if char in _LINE_BREAK_CHARS else " " for char in match.group(0)
+        )
 
     stripped = _EVIDENCE_STRING.sub(blank, content)
     stripped = _EVIDENCE_COMMENT.sub(blank, stripped)
@@ -1017,14 +1022,17 @@ def _nul_namespace_context_applies(
     if check_index < 0:
         return False
     scope_start, _ = _enclosing_scope(lines, check_index)
-    exec_lines = _executable_lines(content)[: check_index + 1]
-    stacks_before, stacks_after = _brace_stacks(exec_lines)
+    masked_lines = _executable_lines(content)
+    if len(masked_lines) != len(lines):
+        return False
+    stacks_before, stacks_after = _brace_stacks(masked_lines[: check_index + 1])
     check_stack = stacks_before[check_index]
     range_jobs = re.compile(
         rf"^\s*for\s+{ident_re}\s*(?:,\s*\w+\s*)?:?=\s*range\s+[\w.]+\.Jobs\b"
     )
     scoped_assign = re.compile(rf"^\s*{ident_re}\s*(:=|=)\s*scopedJobID\s*\(")
     tenant_assign = re.compile(rf"^\s*{ident_re}\s*(:=|=)\s*tenant\s*\+\s*[\"'`]\\x00[\"'`]")
+    tenant_prefix = re.compile(rf"^\s*{ident_re}\s*(:=|=)\s*tenant\s*\+")
     ident_assign = re.compile(
         rf"^\s*(?:[\w.]+\s*,\s*)*{ident_re}\s*(?:,\s*[\w.]+\s*)*"
         r"(?P<op>:=|\*\*=|>>>=?|<<=|>>=|&&=|\|\|=|\?\?=|[-+*/%&|^]=|=(?!=)|\+\+|--)"
@@ -1032,23 +1040,26 @@ def _nul_namespace_context_applies(
     state = None
     for index in range(scope_start, check_index):
         line = lines[index]
+        masked = masked_lines[index]
         stack_before = stacks_before[index]
         stack_after = stacks_after[index]
         active_block = check_stack[: len(stack_before)] == stack_before
-        if range_jobs.match(line):
+        if range_jobs.match(line) and range_jobs.match(masked):
             if check_stack[: len(stack_after)] == stack_after:
                 state = "jobs"
             else:
                 state = "other"
             continue
-        binding = scoped_assign.match(line) or tenant_assign.match(line)
+        binding = (scoped_assign.match(line) and scoped_assign.match(masked)) or (
+            tenant_assign.match(line) and tenant_prefix.match(masked)
+        )
         if binding:
             if active_block:
                 state = "scoped"
             else:
                 state = "other"
             continue
-        assignment = ident_assign.match(line)
+        assignment = ident_assign.match(line) and ident_assign.match(masked)
         if assignment:
             if assignment.group("op") == ":=" and not active_block:
                 continue
