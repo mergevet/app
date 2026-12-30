@@ -957,7 +957,7 @@
    spring-green logo keeps full contrast at normal logo size. */
 .vf-landing-section.vf-startup-program {
   border-top: 0;
-  padding: 36px 0 40px;
+  padding: 28px 0 32px;
 }
 
 .vf-startup-head {
@@ -984,28 +984,28 @@
 }
 
 .vf-startup-strip {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 220px));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 16px 40px;
   max-width: 880px;
   margin: 0 auto;
 }
 
 .vf-startup-card {
-  padding: 18px 16px 16px;
-  border-radius: 16px;
-  background: #001e2b;
-  border: 1px solid rgba(0, 237, 100, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
   text-align: center;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
 }
 
 .vf-startup-logo {
   display: block;
-  width: 144px;
-  max-width: 100%;
-  height: 44px;
+  width: auto;
+  max-width: 120px;
+  height: 32px;
   object-fit: contain;
   margin: 0 auto;
 }
@@ -1016,25 +1016,9 @@
   margin: 0 auto;
 }
 
-.vf-startup-card-title {
-  margin: 12px 0 4px;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  color: #ffffff;
-}
-
-.vf-startup-card-status {
-  margin: 0;
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: #b6c4ca;
-}
-
 @media (max-width: 760px) {
   .vf-landing-section.vf-startup-program {
-    padding: 28px 0 32px;
+    padding: 24px 0 28px;
   }
 
   .vf-startup-head {
@@ -1048,26 +1032,16 @@
   }
 
   .vf-startup-strip {
-    grid-template-columns: repeat(auto-fit, minmax(160px, 200px));
-    gap: 12px;
-  }
-
-  .vf-startup-card {
-    padding: 16px 14px 14px;
-    border-radius: 14px;
+    gap: 12px 28px;
   }
 
   .vf-startup-logo {
-    width: 136px;
+    max-width: 104px;
+    height: 28px;
   }
 
-  .vf-startup-card-title {
-    margin-top: 10px;
-    font-size: 0.9rem;
-  }
-
-  .vf-startup-card-status {
-    font-size: 0.8rem;
+  .vf-startup-card {
+    height: 28px;
   }
 }
 
