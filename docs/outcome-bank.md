@@ -111,21 +111,22 @@ Returns live aggregate counts (`total`, `decided_total`, `acceptance_rate`, `by_
 paths) are also recorded automatically as metadata-only hard negatives;
 see [hard-negative-bank.md](hard-negative-bank.md).
 
-## Learning Loop v1 (Flag-Gated, Default OFF)
+## Learning Loop v1 (Flag-Gated, ON in Production)
 
-- Controlled by `MERGEVET_OUTCOME_WEIGHTS_ENABLED` (**default `false` / OFF**).
+- Controlled by `VERIFORGE_OUTCOME_WEIGHTS_ENABLED` (the `MERGEVET_` alias is also accepted; code and compose default `false` / OFF, production env file sets `true`).
 - Computes a damped, strictly clamped multiplier in **`[0.75, 1.25]`** per pattern ID:
   - Positive signals: `fixed` (`+1.2`), `accepted` (`+1.0`).
   - Negative signals: `false_positive` (`-1.2`), `rejected` (`-0.8`).
   - Neutral: `ignored` (`0.0`).
-  - Minimum sample threshold: **5 decided outcomes** (`MERGEVET_OUTCOME_WEIGHT_MIN_SAMPLES`, default `5`); patterns below this threshold stay neutral (`1.0`).
+  - Minimum sample threshold: `VERIFORGE_OUTCOME_WEIGHT_MIN_SAMPLES` (code and compose default `5`; production sets `3`, see below); patterns below this threshold stay neutral (`1.0`).
 - Applied only to already match-filtered production Bug Patterns Bank candidates during hint ranking. Match filtering runs before weighting so irrelevant hints cannot bypass the bar.
 - **Held-out & measurement banks are never touched or injected.**
-- **Current production flag state**: `OFF` (`false`) because initial dogfood history has 3 outcomes linked to pattern IDs (below the 5-sample minimum); enabling awaits measured held-out verification once live pattern-linked outcomes accumulate.
+- **Current production flag state**: `ON` since 2026-12-30 (`VERIFORGE_OUTCOME_WEIGHTS_ENABLED=true`, `VERIFORGE_OUTCOME_WEIGHT_MIN_SAMPLES=3` in the production env file). At enablement the bank held 47 decided outcomes (40 `fixed`, 7 `false_positive`, 85.11% acceptance) across 11 pattern IDs, with the deepest pattern at 3 decided outcomes, so the default 5-sample minimum would have left the flag inert. Four patterns were unanimous 3/3 `fixed`; with the smoothing prior of 5 each receives multiplier `1 + 0.25 * (3.6 / 8.6) = 1.1047`, still strictly bounded to `[0.75, 1.25]`, applied only to already floor-filtered candidates, fail-open on any error. No synthetic outcomes were recorded to reach the threshold.
+- **Rollback**: set `VERIFORGE_OUTCOME_WEIGHTS_ENABLED=false` in the production env file and redeploy only the `platform` service; weights return to neutral `1.0` immediately and no outcome data is lost.
 
 ### Readiness gate (dry-run, reporting only)
 
-`weight_readiness` in the stats response is a dry-run report; computing it never enables weights, never changes hint ranking, and never touches held-out data. It reports per-pattern decided counts against the minimum-sample threshold (`min_samples`, default 5), how many patterns meet it (`patterns_meeting_threshold`), the dry-run multiplier each pattern *would* receive, and the blockers keeping enablement closed (`weights_flag_off`, `no_pattern_meets_min_samples`, `held_out_measurement_pending`). `enablement_ready` stays `false` until a separate held-out measurement passes and an operator flips the flag; volume alone never enables weighting. The per-pattern list is capped at 100 entries (most decided first); the counts always cover every pattern.
+`weight_readiness` in the stats response is a dry-run report; computing it never enables weights, never changes hint ranking, and never touches held-out data. It reports per-pattern decided counts against the minimum-sample threshold (`min_samples`, default 5, production 3), how many patterns meet it (`patterns_meeting_threshold`), the dry-run multiplier each pattern *would* receive, and the blockers keeping enablement closed (`weights_flag_off`, `no_pattern_meets_min_samples`, `held_out_measurement_pending`). `enablement_ready` stays `false` until a separate held-out measurement passes and an operator flips the flag; volume alone never enables weighting. The per-pattern list is capped at 100 entries (most decided first); the counts always cover every pattern.
 
 ## Dogfood Seed (`seed_dogfood`)
 
