@@ -67,6 +67,17 @@ func TestInternalOperatorKeyBypassesMonthlyQuota(t *testing.T) {
 		t.Fatalf("customer submit status=%d body=%s, want 429 monthly_quota_exceeded", code, body)
 	}
 
+	// Persisted key keeps the internal scope across a store reopen.
+	reopened, err := newUserAccountStore(dir)
+	if err != nil {
+		t.Fatalf("reopen store: %v", err)
+	}
+	defer reopened.wal.Close()
+	_, keyRec, err := reopened.AuthenticateAPIKey(operatorSecret)
+	if err != nil || keyRec == nil || !apiKeyHasScope(keyRec.Scopes, internalOperatorScope) {
+		t.Fatalf("reopened operator key scopes = %v err=%v, want internal preserved", keyRec, err)
+	}
+
 	// Internal operator key reviews past quota, repeatedly.
 	for _, marker := range []string{"One", "Two", "Three"} {
 		code, body = submit(operatorSecret, marker)
