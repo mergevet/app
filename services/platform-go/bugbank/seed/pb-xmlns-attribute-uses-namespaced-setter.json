@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-xmlns-attribute-uses-namespaced-setter",
+  "bank": "production",
+  "language": "Rust",
+  "class": "xmlns-attribute-uses-namespaced-setter",
+  "category": "ui-state",
+  "trigger": "Applying setAttributeNS to every attribute on a namespaced element throws for xmlns.",
+  "guard_missing": "Special-case xmlns attributes to use the non-namespaced setter.",
+  "root_cause": "Namespaced element applies setAttributeNS to xmlns attributes, causing a runtime exception on SVG.",
+  "example": "An SVG element with an xmlns attribute receives a runtime exception from setAttributeNS.",
+  "fix_example": "Special-case xmlns attributes to use the non-namespaced setAttribute setter.",
+  "trap": "Not a bug when setAttributeNS passes the XMLNS namespace http://www.w3.org/2000/xmlns/ for xmlns.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "fitzgen/dodrio",
+    "pr_number": 41,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rylev (MPL-2.0); verbatim comment not stored. Source: https://github.com/fitzgen/dodrio/pull/41#discussion_r266200683 at src/vdom.rs:511.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

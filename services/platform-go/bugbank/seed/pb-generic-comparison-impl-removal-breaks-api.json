@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-generic-comparison-impl-removal-breaks-api",
+  "bank": "production",
+  "language": "Rust",
+  "class": "generic-comparison-impl-removal-breaks-api",
+  "category": "api-contract",
+  "trigger": "Generic cross-type PartialEq implementation is removed from object wrapper.",
+  "guard_missing": "Retain generic comparison impl or provide compatible cross-type comparison.",
+  "root_cause": "Removing generic cross-type PartialEq implementation breaks comparisons between different object wrapper types.",
+  "example": "Widget and Window values no longer compare because only same-type PartialEq remains.",
+  "fix_example": "Retain generic comparison impl or provide compatible cross-type comparison.",
+  "trap": "When semver major release intentionally removes cross-type comparison",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gtk-rs/glib",
+    "pr_number": 713,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sdroege (MIT); verbatim comment not stored. Source: https://github.com/gtk-rs/glib/pull/713#discussion_r511494658 at src/object.rs:1038.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

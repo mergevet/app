@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-web-entrypoint-omits-exported-api",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "web-entrypoint-omits-exported-api",
+  "category": "api-contract",
+  "trigger": "Web extension activate returns void while desktop exports extension manager",
+  "guard_missing": "Return same exported service object from web activation",
+  "root_cause": "Web activate returns void, so extension exports are undefined for satellite extensions expecting the API.",
+  "example": "Satellite extension reads getExtension(...).exports in web host and receives undefined",
+  "fix_example": "Return the same extension manager service object from web activation as desktop.",
+  "trap": "Web build intentionally exposes no extension API to satellites",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/vscode-fabric",
+    "pr_number": 79,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/vscode-fabric/pull/79#discussion_r2744051002 at extension/src/web/extension.ts:94.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

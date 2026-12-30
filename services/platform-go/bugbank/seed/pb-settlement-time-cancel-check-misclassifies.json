@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-settlement-time-cancel-check-misclassifies",
+  "bank": "production",
+  "language": "Go",
+  "class": "settlement-time-cancel-check-misclassifies",
+  "category": "concurrency",
+  "trigger": "Queued transport result settles after caller deadline despite earlier transport timeout",
+  "guard_missing": "Capture caller cancellation state when transport completes, not at settlement",
+  "root_cause": "Settlement checks caller cancellation after deadline passes instead of capturing cancellation state when transport completes.",
+  "example": "Transport times out first; caller deadline passes before queued result records",
+  "fix_example": "Capture caller cancellation state when transport completes and carry it with queued result to settlement.",
+  "trap": "Not a bug when caller cancellation caused the transport failure",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "getlantern/kindling",
+    "pr_number": 63,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/getlantern/kindling/pull/63#discussion_r4380559388 at observer.go:130.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-coalescing-skips-newer-noncoalescible-job",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "coalescing-skips-newer-noncoalescible-job",
+  "category": "data-integrity",
+  "trigger": "Backward scan coalesces into older job past newer noncoalescible job.",
+  "guard_missing": "Stop coalescing at first newer job for same document.",
+  "root_cause": "Backward coalescing scan merges into older job past a newer noncoalescible job, reordering append deltas.",
+  "example": "Append deltas A1 and A3 merge ahead of failed A2, reordering document history.",
+  "fix_example": "Stop coalescing at the first newer job for the same document.",
+  "trap": "Not a bug when all intervening jobs are coalescible or absent.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "luxus/pi-hindsight",
+    "pr_number": 541,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/luxus/pi-hindsight/pull/541#discussion_r3649906091 at extensions/queue/queue.ts:114.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

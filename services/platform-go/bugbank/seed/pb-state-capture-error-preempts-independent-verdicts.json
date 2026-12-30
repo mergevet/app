@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-state-capture-error-preempts-independent-verdicts",
+  "bank": "production",
+  "language": "Python",
+  "class": "state-capture-error-preempts-independent-verdicts",
+  "category": "error-handling",
+  "trigger": "Final state capture fails before grader evaluates outcomes that need no state.",
+  "guard_missing": "Run state-independent outcome checks before refusing grading on capture failure.",
+  "root_cause": "State capture failure refuses grading before state-independent outcomes like trial loss or timeout are classified.",
+  "example": "A lost trial or timeout becomes ungradeable instead of harness error or measured auto-fail.",
+  "fix_example": "Pass capture error into grader and raise only where final state is actually read.",
+  "trap": "When every possible outcome genuinely requires reading final state.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Toloka/tolokaforge",
+    "pr_number": 1832,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by azorej (NOASSERTION); verbatim comment not stored. Source: https://github.com/Toloka/tolokaforge/pull/1832#discussion_r4247930637 at tolokaforge/core/conductor.py:556.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

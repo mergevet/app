@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-timeout-error-ignored-grades-stale-state",
+  "bank": "production",
+  "language": "Python",
+  "class": "timeout-error-ignored-grades-stale-state",
+  "category": "error-handling",
+  "trigger": "MCP state read times out while grading database-backed trial",
+  "guard_missing": "Convert TimeoutError to SubstrateUnreachableError before grading",
+  "root_cause": "MCP state read TimeoutError escapes conversion to SubstrateUnreachableError so grading proceeds on unread state.",
+  "example": "Hung MCP child lets judge submit verdict without reading state",
+  "fix_example": "Catch TimeoutError from state read, cancel future, raise SubstrateUnreachableError when trial provisions database.",
+  "trap": "Not a bug when trial provisions no database",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Toloka/tolokaforge",
+    "pr_number": 1832,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by azorej (NOASSERTION); verbatim comment not stored. Source: https://github.com/Toloka/tolokaforge/pull/1832#discussion_r4250149265 at tolokaforge/runner/service.py:1925.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

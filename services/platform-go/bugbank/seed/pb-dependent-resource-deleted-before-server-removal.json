@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dependent-resource-deleted-before-server-removal",
+  "bank": "production",
+  "language": "Python",
+  "class": "dependent-resource-deleted-before-server-removal",
+  "category": "resource-lifecycle",
+  "trigger": "Cleanup deletes server asynchronously then deletes attached security group",
+  "guard_missing": "Wait for server deletion before removing dependent resources",
+  "root_cause": "Cleanup deletes server without waiting, then tries removing attached security group before server removal completes.",
+  "example": "OpenStack cleanup calls delete_server wait=False then deletes still-attached security group",
+  "fix_example": "Wait for server deletion to complete before deleting dependent resources such as security groups.",
+  "trap": "Not a bug when dependent resources are independent or deletion retried",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "canonical/github-runner-operator",
+    "pr_number": 808,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/canonical/github-runner-operator/pull/808#discussion_r3596173890 at github-runner-manager/tests/integration/orphan_cleanup.py:53. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/canonical/github-runner-operator/pull/808#discussion_r3596173857 at tests/integration/helpers/orphan_cleanup.py:76.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

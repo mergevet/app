@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-api-key-sent-twice",
+  "bank": "production",
+  "language": "Python",
+  "class": "api-key-sent-twice",
+  "category": "security",
+  "trigger": "Request helper authenticates with API key while body also includes api_key.",
+  "guard_missing": "Send credential only once, preferably through Authorization header.",
+  "root_cause": "Route helper sends API key in both request authentication and JSON body.",
+  "example": "API key appears in both request header and JSON body, increasing log exposure.",
+  "fix_example": "Send the API key only once, ideally through the Authorization header.",
+  "trap": "Not a bug when body field is a public identifier rather than the secret.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "vast-ai/vast-sdk",
+    "pr_number": 38,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by robertfernandez-vast (MIT); verbatim comment not stored. Source: https://github.com/vast-ai/vast-sdk/pull/38#discussion_r2636269820 at vastai/serverless/client/endpoint.py:89.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

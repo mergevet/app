@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-valid-cached-token-skips-auth-header",
+  "bank": "production",
+  "language": "Python",
+  "class": "valid-cached-token-skips-auth-header",
+  "category": "security",
+  "trigger": "Cached credentials are valid but Authorization header set only in expired branch",
+  "guard_missing": "Set Authorization header for all non-expired cached credentials",
+  "root_cause": "Authorization header assignment sits inside expired branch, so valid cached credentials send no bearer token.",
+  "example": "OAuth token exists and is unexpired; request omits bearer header because refresh branch skipped",
+  "fix_example": "Unindent header assignment so it runs whenever cached credentials are valid.",
+  "trap": "Not a bug when login flow always refreshes or header set elsewhere",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "turlockmike/murl",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/turlockmike/murl/pull/49#discussion_r2834955158 at murl/cli.py:424.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}
