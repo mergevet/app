@@ -118,6 +118,66 @@ def _evidence_anchor_ok(finding: Mapping[str, Any], contents: Mapping[str, str])
     return True, path
 
 
+_REANCHOR_MIN_EVIDENCE = 16
+_REANCHOR_WINDOW = 24
+_SCOPE_DECLARATION = re.compile(
+    r"^(?:export\s+|pub\s+)?(?:async\s+)?(?:func|function|class|def|type|interface|struct)\b"
+)
+_BRANCH_BOUNDARY = re.compile(
+    r"^(?:}\s*)?(?:else\b|elif\b|elsif\b|catch\b|except\b|case\b|default\s*:)"
+)
+_METHOD_DECLARATION = re.compile(
+    r"^(?:(?:public|private|protected|static|async|readonly|override|get|set|synchronized)\s+)*"
+    r"(?!if\b|for\b|while\b|switch\b|catch\b|with\b|return\b|function\b)"
+    r"[A-Za-z_$][\w$]*\s*\([^()]*\)\s*(?::\s*[^{}]+)?\{\s*$"
+)
+
+
+def _reanchor_finding_line(finding: dict[str, Any], content: str) -> None:
+    """Anchor duplicate evidence at its earliest nearby primary occurrence."""
+    line = finding.get("line")
+    evidence = finding.get("evidence")
+    if (
+        not isinstance(line, int)
+        or isinstance(line, bool)
+        or line < 1
+        or not isinstance(evidence, str)
+    ):
+        return
+    needle = _normalize(evidence)
+    stripped = re.sub(r"^\d+\s*(?::|\|)\s*", "", needle)
+    if stripped:
+        needle = stripped
+    if len(needle) < _REANCHOR_MIN_EVIDENCE:
+        return
+    lines = content.splitlines()
+    if line > len(lines):
+        return
+    current = lines[line - 1]
+    if _normalize(current) != needle:
+        return
+    indent = current[: len(current) - len(current.lstrip(" \t"))]
+    earliest = line
+    first = max(1, line - _REANCHOR_WINDOW)
+    for candidate_line in range(line - 1, first - 1, -1):
+        candidate = lines[candidate_line - 1]
+        candidate_indent = candidate[: len(candidate) - len(candidate.lstrip(" \t"))]
+        stripped_candidate = candidate.lstrip()
+        if len(candidate_indent) < len(indent) and (
+            _SCOPE_DECLARATION.match(stripped_candidate)
+            or _BRANCH_BOUNDARY.match(stripped_candidate)
+            or _METHOD_DECLARATION.match(stripped_candidate)
+        ):
+            break
+        if candidate_indent != indent:
+            continue
+        if _normalize(candidate) != needle:
+            continue
+        earliest = candidate_line
+    if earliest != line:
+        finding["line"] = earliest
+
+
 def _style_only_fp(finding: Mapping[str, Any]) -> bool:
     title = str(finding.get("title") or "").strip()
     evidence = str(finding.get("evidence") or "")
@@ -474,7 +534,7 @@ _NO_TIMEOUT_CONTEXT_EVIDENCE = re.compile(
     r"(?=[\s\S]*\bcontext\.With(?:Timeout|Deadline)\s*\()(?=[\s\S]*\.Done\(\))",
 )
 _DRAIN_QUEUE_LAST_RESULT_CLAIM = re.compile(
-    r"\bdrainQueue\b.{0,60}\breturns?\b.{0,50}\b(?:the\s+)?last\s+(?:[\w'’-]+\s+){0,2}(?:result|element|value)\b",
+    r"\bdrainQueue\b.{0,60}\breturns?\b.{0,50}\b(?:the\s+)?last[\s-]+(?:[\w'’-]+[\s-]+){0,2}(?:result|element|value)\b",
     re.IGNORECASE,
 )
 _DRAIN_QUEUE_LAST_RESULT_EVIDENCE = re.compile(
@@ -676,6 +736,83 @@ _FINGERPRINT_NOCONTENTS_CLAIM = re.compile(
 _FINGERPRINT_NOCONTENTS_EVIDENCE = re.compile(
     r"\bjob\.Contents\s*=\s*nil\b", re.IGNORECASE
 )
+_SNAPSHOT_NUL_KEY_CLAIM = re.compile(
+    r"\b(?:snapshot|storage\s+(?:id|key)s?|job\s+id)\b[^\n]{0,120}(?:\bNUL\b|\\x00)"
+    r"|(?:\bNUL\b|\\x00)[^\n]{0,120}\b(?:snapshot|storage\s+(?:id|key)s?|job\s+id)\b",
+    re.IGNORECASE,
+)
+_SNAPSHOT_NUL_KEY_EVIDENCE = re.compile(
+    r"!=\s*[^\n|&]{0,60}&&\s*\(?\s*!\s*(?:strings\.)?HasSuffix\s*\([^\n]*\\x00[^\n]*\)"
+    r"|!\s*(?:strings\.)?HasSuffix\s*\([^\n]*\\x00[^\n]*\)\s*\)?\s*&&[^\n]*!=",
+    re.IGNORECASE,
+)
+_SNAPSHOT_NUL_NAMESPACE_CONTEXT = re.compile(
+    r"""\bscopedJobID\s*\("""
+    r"""|\btenant\s*\+\s*["'`]\\x00["'`]"""
+    r"""|["'`]\\x00["'`]\s*\+\s*tenant\b"""
+    r"""|\b(?:storage[- ]scoped\s+key|tenant\s+separators?|namespace\s+separator)\b""",
+    re.IGNORECASE,
+)
+_HASSUFFIX_CHECKED_VALUE = re.compile(
+    r"HasSuffix\s*\(\s*([A-Za-z_][A-Za-z0-9_]*)\s*,"
+)
+
+
+def _enclosing_scope(lines: list[str], index: int) -> tuple[int, int]:
+    check_line = lines[index]
+    check_indent = len(check_line) - len(check_line.lstrip(" \t"))
+    for candidate_index in range(index - 1, -1, -1):
+        candidate = lines[candidate_index]
+        indent = len(candidate) - len(candidate.lstrip(" \t"))
+        if indent >= check_indent:
+            continue
+        stripped = candidate.lstrip()
+        if _SCOPE_DECLARATION.match(stripped) or _METHOD_DECLARATION.match(stripped):
+            return candidate_index, check_indent
+    return 0, check_indent
+
+
+def _nul_namespace_context_applies(
+    evidence: str, content: str, line_no: int = 0
+) -> bool:
+    suffix = _HASSUFFIX_CHECKED_VALUE.search(evidence)
+    if suffix is None or _SNAPSHOT_NUL_NAMESPACE_CONTEXT.search(content) is None:
+        return False
+    ident = suffix.group(1)
+    ident_re = re.escape(ident)
+    if re.search(rf"(?:\b{ident_re}\b\s*!=\s*|!=\s*{ident_re}\b)", evidence) is None:
+        return False
+    lines = content.splitlines()
+    needle = _normalize(evidence)
+    check_index = line_no - 1 if 1 <= line_no <= len(lines) else -1
+    if check_index < 0 or _normalize(lines[check_index]) != needle:
+        check_index = -1
+        for index, line in enumerate(lines):
+            if _normalize(line) == needle:
+                check_index = index
+                break
+        if check_index < 0:
+            return False
+    scope_start, check_indent = _enclosing_scope(lines, check_index)
+    range_jobs = re.compile(
+        rf"^\s*for\s+{ident_re}\s*(?:,\s*\w+\s*)?:?=\s*range\s+[\w.]+\.Jobs\b"
+    )
+    scoped_assign = re.compile(rf"^\s*{ident_re}\s*:?=\s*scopedJobID\s*\(")
+    tenant_assign = re.compile(rf"^\s*{ident_re}\s*:?=\s*tenant\s*\+\s*[\"'`]\\x00[\"'`]")
+    other_assign = re.compile(rf"^\s*(?:[\w.]+\s*,\s*)*{ident_re}\s*:?=(?!=)")
+    state = None
+    for index in range(scope_start, check_index):
+        line = lines[index]
+        indent = len(line) - len(line.lstrip(" \t"))
+        if indent > check_indent:
+            continue
+        if range_jobs.match(line):
+            state = "jobs"
+        elif scoped_assign.match(line) or tenant_assign.match(line):
+            state = "scoped"
+        elif other_assign.match(line):
+            state = "other"
+    return state in ("scoped", "jobs")
 _DOCUMENTED_BEHAVIOR_FAMILIES: list[tuple[re.Pattern[str], re.Pattern[str] | None]] = [
     (_GAP_SEPARATOR_CLAIM, _GAP_SEPARATOR_EVIDENCE),
     (_SLUG_COLLISION_CLAIM, _SLUG_COLLISION_EVIDENCE),
@@ -707,6 +844,7 @@ _DOCUMENTED_BEHAVIOR_FAMILIES: list[tuple[re.Pattern[str], re.Pattern[str] | Non
     (_METERING_LINE_SKIP_CLAIM, _METERING_LINE_SKIP_EVIDENCE),
     (_METERING_TRUNCATION_RACE_CLAIM, _METERING_TRUNCATION_RACE_EVIDENCE),
     (_FINGERPRINT_NOCONTENTS_CLAIM, _FINGERPRINT_NOCONTENTS_EVIDENCE),
+    (_SNAPSHOT_NUL_KEY_CLAIM, _SNAPSHOT_NUL_KEY_EVIDENCE),
 ]
 
 
@@ -1191,6 +1329,14 @@ def _speculative_fp_class(finding: Mapping[str, Any], content: str | None = None
         if title_re is _CONFIGURED_HTTP_SCHEME_CLAIM and hardcoded_http:
             continue
         if title_re is _NO_TIMEOUT_CONTEXT_CLAIM and not _timeout_select_protects_receive(evidence):
+            continue
+        if (
+            title_re is _SNAPSHOT_NUL_KEY_CLAIM
+            and (
+                content is None
+                or not _nul_namespace_context_applies(evidence, content, line_no)
+            )
+        ):
             continue
         return True
     return False
@@ -2620,6 +2766,8 @@ def apply_bank_gate(
         anchor_ok, resolved = _evidence_anchor_ok(finding, contents)
         if not anchor_ok:
             continue
+        if resolved:
+            _reanchor_finding_line(finding, contents[resolved])
         if _style_only_fp(finding):
             continue
         if _speculative_fp_class(finding, contents.get(resolved) if resolved else None):
