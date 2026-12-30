@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-exact-version-string-rejects-patch-release",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "exact-version-string-rejects-patch-release",
+  "category": "api-contract",
+  "trigger": "Python version check compares exact 3.8 string against 3.8.2",
+  "guard_missing": "match major.minor version by pattern or parsed comparison",
+  "root_cause": "Python version check compares the exact 3.8 string against 3.8.2, rejecting valid patch releases",
+  "example": "User with Python 3.8.2 fails the environment check for 3.8",
+  "fix_example": "Match major.minor version by pattern or parsed comparison",
+  "trap": "Comparing version strings for equality instead of prefix",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "crowdbotics-archive/modules",
+    "pr_number": 1096,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by alaisgomes (NOASSERTION); verbatim comment not stored. Source: https://github.com/crowdbotics-archive/modules/pull/1096#discussion_r1486515927 at scripts/utils/environment.js:46.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

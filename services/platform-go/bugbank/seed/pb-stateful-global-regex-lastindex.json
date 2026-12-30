@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stateful-global-regex-lastindex",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "stateful-global-regex-lastindex",
+  "category": "data-integrity",
+  "trigger": "module-level global regex exec advances lastIndex between calls",
+  "guard_missing": "reset lastIndex or avoid global flag for single match",
+  "root_cause": "Module-level global regex exec advances lastIndex between calls",
+  "example": "Second getFingerprintFromSdp call returns empty string despite valid fingerprint",
+  "fix_example": "Reset lastIndex or avoid global flag for single match",
+  "trap": "Reusing global regex literal with exec across invocations",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "libp2p/js-libp2p-webrtc",
+    "pr_number": 109,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by SgtPooki (NOASSERTION); verbatim comment not stored. Source: https://github.com/libp2p/js-libp2p-webrtc/pull/109#discussion_r1166625686 at src/sdp.ts:53.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

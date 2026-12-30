@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-blocking-send-on-engine-thread-hangs",
+  "bank": "production",
+  "language": "Rust",
+  "class": "blocking-send-on-engine-thread-hangs",
+  "category": "concurrency",
+  "trigger": "Engine thread calls blocking send on bounded SyncSender that a slow SSE client fills",
+  "guard_missing": "Use try_send with overflow policy or decouple sends from engine thread",
+  "root_cause": "Engine thread calls blocking send on a bounded SyncSender that a slow SSE client can fill",
+  "example": "Stalled SSE client with max_tokens over 1088 fills channel and freezes all concurrent requests",
+  "fix_example": "Use try_send with an overflow policy or move sends to a dedicated thread",
+  "trap": "Channel capacity always exceeds max_tokens or sends run on dedicated thread",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jayleaton/subframe",
+    "pr_number": 34,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jayleaton (NOASSERTION); verbatim comment not stored. Source: https://github.com/jayleaton/subframe/pull/34#discussion_r5065403496 at crates/rk-scheduler/src/slot.rs:53.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

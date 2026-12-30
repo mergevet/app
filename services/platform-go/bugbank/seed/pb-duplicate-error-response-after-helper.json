@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-duplicate-error-response-after-helper",
+  "bank": "production",
+  "language": "Go",
+  "class": "duplicate-error-response-after-helper",
+  "category": "error-handling",
+  "trigger": "Handler calls sendError again though createNewClient already writes failure response",
+  "guard_missing": "Return after helper failure without writing a second error response",
+  "root_cause": "Handler calls sendError after createNewClient already wrote the failure response, sending two HTTP error responses",
+  "example": "Failed client creation writes two HTTP error responses causing superfluous WriteHeader error",
+  "fix_example": "Return after helper failure without writing a second error response",
+  "trap": "Helper only returns error or caller checks response written state",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "IBM-Labs/openkommander",
+    "pr_number": 131,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/IBM-Labs/openkommander/pull/131#discussion_r2469097838 at pkg/rest/server.go:808.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

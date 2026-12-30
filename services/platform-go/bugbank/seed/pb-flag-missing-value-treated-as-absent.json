@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-flag-missing-value-treated-as-absent",
+  "bank": "production",
+  "language": "Rust",
+  "class": "flag-missing-value-treated-as-absent",
+  "category": "api-contract",
+  "trigger": "--account present without value returns None like an absent flag",
+  "guard_missing": "distinguish missing option value from absent option and reject",
+  "root_cause": "flag_str returns None both when --account is absent and when it is present without a value",
+  "example": "zorg balance --account silently selects the only account instead of error",
+  "fix_example": "Distinguish a missing option value from an absent option and reject it",
+  "trap": "Collapsing an empty option value into the absent flag case",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "craftsoldier/zorg",
+    "pr_number": 18,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/craftsoldier/zorg/pull/18#discussion_r4219142953 at src/main.rs:446.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

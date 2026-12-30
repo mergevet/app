@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-walrus-binding-leaks-out-of-comprehension",
+  "bank": "production",
+  "language": "Python",
+  "class": "walrus-binding-leaks-out-of-comprehension",
+  "category": "data-integrity",
+  "trigger": "Assignment expression inside comprehension binds stripped in enclosing function",
+  "guard_missing": "use a regular for loop or helper to keep binding local",
+  "root_cause": "Assignment expression target inside comprehension leaks into enclosing function scope",
+  "example": "Later code reads stripped after loop and gets last comprehension value",
+  "fix_example": "Use a regular loop or helper to keep binding local",
+  "trap": "Assuming walrus target is scoped to the comprehension",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "knitli/codeweaver",
+    "pr_number": 333,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/knitli/codeweaver/pull/333#discussion_r3069478110 at src/codeweaver/engine/chunker/semantic.py:512.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

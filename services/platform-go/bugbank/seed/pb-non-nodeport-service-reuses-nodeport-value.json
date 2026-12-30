@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-non-nodeport-service-reuses-nodeport-value",
+  "bank": "production",
+  "language": "Go",
+  "class": "non-nodeport-service-reuses-nodeport-value",
+  "category": "api-contract",
+  "trigger": "Existing service that is not NodePort type still reuses stored node port",
+  "guard_missing": "check isNodePortType before reusing the existing node port value",
+  "root_cause": "Existing service reuse checks only svc nil not NodePort type",
+  "example": "Migration 2.14 to 2.15 keeps stale node port instead of drawing from available ports",
+  "fix_example": "Check isNodePortType before reusing stored node port value",
+  "trap": "Checking only svc nil instead of checking service type",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kyma-incubator/reconciler",
+    "pr_number": 1359,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kwiatekus (Apache-2.0); verbatim comment not stored. Source: https://github.com/kyma-incubator/reconciler/pull/1359#discussion_r1230769784 at pkg/reconciler/instances/serverless/nodeport.go:44.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

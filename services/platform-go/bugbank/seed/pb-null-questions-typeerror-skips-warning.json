@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-null-questions-typeerror-skips-warning",
+  "bank": "production",
+  "language": "Python",
+  "class": "null-questions-typeerror-skips-warning",
+  "category": "error-handling",
+  "trigger": "mcq-set with questions null raises TypeError instead of ValueError",
+  "guard_missing": "treat null questions as empty list before validating type",
+  "root_cause": "Null questions value raises TypeError instead of ValueError and skips raw response logging",
+  "example": "questions null crashes the loop and skips logging raw model response",
+  "fix_example": "Treat null questions as empty list before validating type",
+  "trap": "Iterating value.get questions without checking for None",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ls1intum/edutelligence",
+    "pr_number": 1420,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bassner (MIT); verbatim comment not stored. Source: https://github.com/ls1intum/edutelligence/pull/1420#discussion_r4602460100 at iris/src/iris/pipeline/shared/mcq_generation_pipeline.py:419.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-entity-semicolon-append-changes-meaning",
+  "bank": "production",
+  "language": "Python",
+  "class": "entity-semicolon-append-changes-meaning",
+  "category": "data-integrity",
+  "trigger": "Appending semicolon changes legacy entity like &copyinstructions meaning",
+  "guard_missing": "only terminate entity names that match a known entity table",
+  "root_cause": "Appending semicolon changes legacy entity like &copyinstructions meaning",
+  "example": "Entity scanner rewrites legacy &copyinstructions as copyright sign text",
+  "fix_example": "Only terminate entity names that match a known entity table",
+  "trap": "Appending semicolon before matching legacy named entities",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "supernovae/model-lab",
+    "pr_number": 960,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TarsBot-lab (MIT); verbatim comment not stored. Source: https://github.com/supernovae/model-lab/pull/960#discussion_r5080765783 at src/klab/ir/waypath.py:565.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-settle-timeout-false-ignored",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "settle-timeout-false-ignored",
+  "category": "error-handling",
+  "trigger": "settle timeout resolves false but caller reports wheel delivered and restores emulation",
+  "guard_missing": "Check settle result and report wheel failed when page never settled",
+  "root_cause": "Settle timeout resolves false but the caller ignores it, reports the wheel delivered and restores emulation",
+  "example": "Hidden tab never answers mouseWheel check, 500ms timer wins and wheel reported delivered",
+  "fix_example": "Check the settle result and report wheel failure when the page never settled",
+  "trap": "Settle timeout only fires after page confirmed drawing or result consumed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ai-ecoverse/slicc",
+    "pr_number": 4165,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by trieloff (Apache-2.0); verbatim comment not stored. Source: https://github.com/ai-ecoverse/slicc/pull/4165#discussion_r4403105066 at packages/webapp/src/cdp/hidden-page-input.ts:74.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

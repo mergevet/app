@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mitm-only-bundle-overrides-system-ca",
+  "bank": "production",
+  "language": "Rust",
+  "class": "mitm-only-bundle-overrides-system-ca",
+  "category": "security",
+  "trigger": "Host CA bundle absent so combined bundle contains only the MITM CA",
+  "guard_missing": "do not override CA env vars with a MITM-only bundle",
+  "root_cause": "MITM CA injection always overwrites CA env vars even when host bundle is absent",
+  "example": "SSL_CERT_FILE points to MITM-only file and normal HTTPS validation breaks",
+  "fix_example": "Do not override CA environment variables with a MITM-only bundle",
+  "trap": "Replacing system CA paths with bundle lacking public roots",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eve0415/cella",
+    "pr_number": 223,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/eve0415/cella/pull/223#discussion_r3509818448 at crates/cella-env/src/lib.rs:333.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

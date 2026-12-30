@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-small-regular-balance-blocks-shield",
+  "bank": "production",
+  "language": "Rust",
+  "class": "small-regular-balance-blocks-shield",
+  "category": "data-integrity",
+  "trigger": "Positive regular balance sits below SHIELDING_THRESHOLD while ephemeral funds are eligible",
+  "guard_missing": "select regular batch only when its combined value meets SHIELDING_THRESHOLD",
+  "root_cause": "Any positive regular balance takes precedence even when below SHIELDING_THRESHOLD while ephemeral funds are eligible",
+  "example": "90,000 zatoshis external plus 1 ZEC ephemeral selects only regular batch and propose_shielding fails",
+  "fix_example": "Select the regular batch only when its combined value meets SHIELDING_THRESHOLD",
+  "trap": "Preferring any positive regular balance regardless of shielding threshold",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "craftsoldier/zorg",
+    "pr_number": 81,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/craftsoldier/zorg/pull/81#discussion_r4466569495 at src/sync/send.rs:523.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

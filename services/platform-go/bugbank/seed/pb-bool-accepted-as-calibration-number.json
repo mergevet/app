@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-bool-accepted-as-calibration-number",
+  "bank": "production",
+  "language": "Python",
+  "class": "bool-accepted-as-calibration-number",
+  "category": "api-contract",
+  "trigger": "WaymarkCalibration accepts bool True as finite temperature value",
+  "guard_missing": "reject bool values in __post_init__ and from_dict",
+  "root_cause": "WaymarkCalibration accepts bool True as finite temperature because bool subclasses int",
+  "example": "JSON calibration with true serialized number passes float validation",
+  "fix_example": "Reject bool values in __post_init__ and from_dict",
+  "trap": "Relying on math.isfinite which accepts bool in Python",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "supernovae/model-lab",
+    "pr_number": 925,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TarsBot-lab (MIT); verbatim comment not stored. Source: https://github.com/supernovae/model-lab/pull/925#discussion_r5038961778 at src/klab/ir/fabric_cli.py:99.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

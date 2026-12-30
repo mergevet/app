@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-exchange-code-consumed-before-key-validation",
+  "bank": "production",
+  "language": "Rust",
+  "class": "exchange-code-consumed-before-key-validation",
+  "category": "data-integrity",
+  "trigger": "Exchange code deleted before BYOK key material is validated and stored",
+  "guard_missing": "validate and store BYOK keys before consuming the exchange code",
+  "root_cause": "Verified-registration exchange code is consumed before BYOK key material is validated and stored",
+  "example": "BYOK finalize creates verified user without personal_keys, code deleted, registration stuck pending",
+  "fix_example": "Validate and store BYOK keys before consuming the exchange code",
+  "trap": "Consuming a single-use token before the work it authorizes succeeds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "divinevideo/keycast",
+    "pr_number": 268,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by NotThatKindOfDrLiz (MIT); verbatim comment not stored. Source: https://github.com/divinevideo/keycast/pull/268#discussion_r3608915570 at api/src/api/http/oauth.rs:3118.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

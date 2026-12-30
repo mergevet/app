@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unsupported-platform-hook-marked-failed",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unsupported-platform-hook-marked-failed",
+  "category": "error-handling",
+  "trigger": "unsupported platform hook install error recorded as failed hook state",
+  "guard_missing": "skip hook install or mark unavailable on unsupported platforms",
+  "root_cause": "Unsupported platform hook install error recorded as failed hook state",
+  "example": "Every macOS install shows degraded updater warning citing sidebar_collapse",
+  "fix_example": "Skip hook install or mark unavailable on unsupported platforms",
+  "trap": "Reporting unsupported platform as hook failure",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aerosstube/phencord",
+    "pr_number": 79,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by aerosstube (MIT); verbatim comment not stored. Source: https://github.com/aerosstube/phencord/pull/79#discussion_r5079025036 at crates/phencord-host/src/bootstrap.rs:389.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

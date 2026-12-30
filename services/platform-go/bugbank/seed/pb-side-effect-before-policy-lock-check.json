@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-side-effect-before-policy-lock-check",
+  "bank": "production",
+  "language": "Rust",
+  "class": "side-effect-before-policy-lock-check",
+  "category": "data-integrity",
+  "trigger": "save_server signs out OAuth before managed-policy lock check rejects the settings update",
+  "guard_missing": "Check settings policy lock before running beforeServerSaved side effects",
+  "root_cause": "Save performs OAuth sign-out side effects before checking the managed-policy lock, which then rejects the update",
+  "example": "Policy-locked MCP server save fails yet existing OAuth credentials were already destroyed",
+  "fix_example": "Verify settings policy lock before running beforeServerSaved side effects, or make effects reversible",
+  "trap": "Policy check runs before apply hooks or side effects are reversible",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ttulttul/Ferrum",
+    "pr_number": 495,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ttulttul (NOASSERTION); verbatim comment not stored. Source: https://github.com/ttulttul/Ferrum/pull/495#discussion_r4849971270 at src/mcp_gateway.rs:3497.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

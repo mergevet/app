@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-interval-seconds-multiplied-by-minute",
+  "bank": "production",
+  "language": "Go",
+  "class": "interval-seconds-multiplied-by-minute",
+  "category": "data-integrity",
+  "trigger": "Proxmox interval config in seconds multiplied by time.Minute",
+  "guard_missing": "use time.Second or rename field to minutes consistently",
+  "root_cause": "Seconds-valued interval config multiplied by time.Minute in ticker calculation",
+  "example": "Default interval 300 ticks every 5 hours instead of 5 minutes",
+  "fix_example": "Use time.Second or rename field to minutes consistently",
+  "trap": "Multiplying a seconds-valued config by time.Minute",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nannyagent/nannyagent",
+    "pr_number": 40,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/nannyagent/nannyagent/pull/40#discussion_r2651271648 at internal/proxmox/manager.go:50.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

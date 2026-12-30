@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-single-bad-execution-blocks-startup",
+  "bank": "production",
+  "language": "Rust",
+  "class": "single-bad-execution-blocks-startup",
+  "category": "error-handling",
+  "trigger": "end_lost returns first error instead of count and caller aborts startup",
+  "guard_missing": "log per-execution problems and continue starting runtime",
+  "root_cause": "end_lost returns first error instead of count and caller aborts startup",
+  "example": "Unparseable execution graph prevents API from ever coming up",
+  "fix_example": "Log per-execution problems and continue starting runtime",
+  "trap": "Propagating per-item failures out of startup loop",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amaru-oss/amaru-light",
+    "pr_number": 769,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by orp-bot (Apache-2.0); verbatim comment not stored. Source: https://github.com/amaru-oss/amaru-light/pull/769#discussion_r5082975086 at runtime/src/compose.rs:94.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

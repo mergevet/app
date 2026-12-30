@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-string-column-treated-as-value",
+  "bank": "production",
+  "language": "Python",
+  "class": "empty-string-column-treated-as-value",
+  "category": "data-integrity",
+  "trigger": "Untyped SQLite column returns empty string so stale state unit stored",
+  "guard_missing": "check output unit value is truthy instead of not None",
+  "root_cause": "Untyped SQLite column returns empty string so stale state unit stored",
+  "example": "session.state_units keeps stale entry with empty string output value",
+  "fix_example": "Check output unit value is truthy instead of not None",
+  "trap": "Testing is not None for columns that emit empty strings",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "supernovae/model-lab",
+    "pr_number": 921,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TarsBot-lab (MIT); verbatim comment not stored. Source: https://github.com/supernovae/model-lab/pull/921#discussion_r5037764234 at src/klab/ir/fabric_cli.py:751.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

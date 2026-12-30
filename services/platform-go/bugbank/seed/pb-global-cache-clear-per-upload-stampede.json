@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-global-cache-clear-per-upload-stampede",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "global-cache-clear-per-upload-stampede",
+  "category": "resource-lifecycle",
+  "trigger": "every file upload clears entire cache forcing all entries to recompute",
+  "guard_missing": "invalidate only the affected cache keys or add request coalescing",
+  "root_cause": "Every file upload clears entire cache forcing all entries to recompute",
+  "example": "Single upload triggers mass recompute and a full production outage",
+  "fix_example": "Invalidate only the affected cache keys or add request coalescing",
+  "trap": "Calling global cache flush on every write operation",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "news.lavx.hu",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (news.lavx.hu); verbatim page text not stored. Source: https://news.lavx.hu/article/the-cache-library-that-nearly-took-down-production-a-distributed-systems-post-mortem.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "typescript"
+    ]
+  }
+}

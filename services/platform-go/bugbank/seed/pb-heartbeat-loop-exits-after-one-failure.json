@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-heartbeat-loop-exits-after-one-failure",
+  "bank": "production",
+  "language": "Go",
+  "class": "heartbeat-loop-exits-after-one-failure",
+  "category": "concurrency",
+  "trigger": "Heartbeat send failure calls attemptReconnection then returns from heartbeat goroutine",
+  "guard_missing": "Restart heartbeat loop after reconnection or continue retrying heartbeat sends",
+  "root_cause": "Heartbeat send failure calls attemptReconnection and then returns from the heartbeat goroutine",
+  "example": "Single failed ping exits heartbeat goroutine and reconnected socket times out from missing heartbeats",
+  "fix_example": "Restart the heartbeat loop after reconnection or continue retrying heartbeat sends",
+  "trap": "Reconnection restarts heartbeat goroutine or server keeps connection alive without heartbeats",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nannyagent/nannyagent",
+    "pr_number": 30,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/nannyagent/nannyagent/pull/30#discussion_r2626570037 at internal/websocket/websocket_client.go:976.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

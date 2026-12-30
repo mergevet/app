@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-burst-tokens-truncated-when-packed",
+  "bank": "production",
+  "language": "Rust",
+  "class": "burst-tokens-truncated-when-packed",
+  "category": "data-integrity",
+  "trigger": "Burst above about 65535 overflows the 32-bit packed token field",
+  "guard_missing": "clamp or validate burst before packing into 32 bits",
+  "root_cause": "Burst above 65535 silently truncates when packed into fixed-width token field",
+  "example": "Burst 100000 silently truncates in pack_bucket and rate limit becomes wrong",
+  "fix_example": "Clamp or validate burst before packing into 32 bits",
+  "trap": "Packing an unvalidated token count into a fixed-width field",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "false-systems/rauta",
+    "pr_number": 58,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/false-systems/rauta/pull/58#discussion_r2968272154 at control/src/proxy/rate_limiter.rs:185.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

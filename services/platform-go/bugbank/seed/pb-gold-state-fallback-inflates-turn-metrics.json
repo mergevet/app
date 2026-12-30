@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-gold-state-fallback-inflates-turn-metrics",
+  "bank": "production",
+  "language": "Python",
+  "class": "gold-state-fallback-inflates-turn-metrics",
+  "category": "data-integrity",
+  "trigger": "Turns after failure use gold_state yet still count in turn metrics",
+  "guard_missing": "separate or label turns that fell back to gold state",
+  "root_cause": "Turns after failure fall back to gold_state yet still count in turn metrics",
+  "example": "Turn metrics report 0.857 while cascaded accuracy is 0.714",
+  "fix_example": "Separate or label turns that fell back to gold state",
+  "trap": "Counting teacher-forced recovery turns as model accuracy",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "supernovae/model-lab",
+    "pr_number": 918,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TarsBot-lab (MIT); verbatim comment not stored. Source: https://github.com/supernovae/model-lab/pull/918#discussion_r5026776835 at src/klab/probes/episodes.py:583.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

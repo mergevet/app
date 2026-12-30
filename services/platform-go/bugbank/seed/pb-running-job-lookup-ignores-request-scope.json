@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-running-job-lookup-ignores-request-scope",
+  "bank": "production",
+  "language": "Python",
+  "class": "running-job-lookup-ignores-request-scope",
+  "category": "api-contract",
+  "trigger": "Triage endpoint returns any running scene job regardless of list scope or rerun",
+  "guard_missing": "Match running job lookup against requested list scope and rerun flags",
+  "root_cause": "Triage endpoint returns any running scene job regardless of the requested list scope or rerun flags",
+  "example": "Old job over 464 clash list returned for new filtered triage reading nothing",
+  "fix_example": "Match the running job lookup against the requested list scope and rerun flags",
+  "trap": "Only one job per scene or job lookup already filters by params",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "IssueLab-Limited/ORCA-hackathon-2026",
+    "pr_number": 87,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dodzikojo (MIT); verbatim comment not stored. Source: https://github.com/IssueLab-Limited/ORCA-hackathon-2026/pull/87#discussion_r4433079063 at server/sightline/app.py:1452.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

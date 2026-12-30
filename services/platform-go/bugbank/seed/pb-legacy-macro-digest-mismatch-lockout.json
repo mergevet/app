@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-legacy-macro-digest-mismatch-lockout",
+  "bank": "production",
+  "language": "Python",
+  "class": "legacy-macro-digest-mismatch-lockout",
+  "category": "data-integrity",
+  "trigger": "Legacy MacroStore entry with ast_exact_digest None fails macro_id check",
+  "guard_missing": "preserve legacy macro_id verification when ast_exact_digest is None",
+  "root_cause": "Legacy MacroStore entry with ast_exact_digest None fails recomputed macro_id check",
+  "example": "Opening pre-change MacroStore JSON raises ValueError on recomputed macro_id",
+  "fix_example": "Preserve legacy macro_id verification when ast_exact_digest is None",
+  "trap": "Folding new digest into macro_id for legacy records",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "supernovae/model-lab",
+    "pr_number": 925,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TarsBot-lab (MIT); verbatim comment not stored. Source: https://github.com/supernovae/model-lab/pull/925#discussion_r5038961765 at src/klab/ir/crystallize.py:536.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

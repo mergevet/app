@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dict-get-default-misses-null-value",
+  "bank": "production",
+  "language": "Python",
+  "class": "dict-get-default-misses-null-value",
+  "category": "data-integrity",
+  "trigger": "checking event uses dict get default which passes None or empty kind",
+  "guard_missing": "Normalize kind with or move on both candidate and checking paths",
+  "root_cause": "Checking event uses dict get default, which passes a None or empty kind through instead of normalizing",
+  "example": "Reply with null kind yields checking kind null while candidates kind is move",
+  "fix_example": "Normalize kind with or on both the candidate and checking paths",
+  "trap": "Kind always present non-empty or both paths share normalizer",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "IssueLab-Limited/ORCA-hackathon-2026",
+    "pr_number": 58,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dodzikojo (MIT); verbatim comment not stored. Source: https://github.com/IssueLab-Limited/ORCA-hackathon-2026/pull/58#discussion_r4428123980 at server/sightline/agent.py:476.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

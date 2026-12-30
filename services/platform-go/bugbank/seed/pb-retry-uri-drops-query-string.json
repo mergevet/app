@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-uri-drops-query-string",
+  "bank": "production",
+  "language": "Rust",
+  "class": "retry-uri-drops-query-string",
+  "category": "api-contract",
+  "trigger": "Retry request URI rebuilt from req.uri().path() dropping query string",
+  "guard_missing": "Preserve original query string when reconstructing the retry URI",
+  "root_cause": "Retry path rebuilds the request URI from req.uri().path(), dropping the original query string",
+  "example": "Retry of GET with ?query=... sends bare path and changes upstream semantics",
+  "fix_example": "Preserve the original query string when reconstructing the retry URI",
+  "trap": "Retried requests carry no query parameters or URI cloned whole",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "false-systems/rauta",
+    "pr_number": 59,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/false-systems/rauta/pull/59#discussion_r2968544824 at control/src/proxy/request_handler.rs:663.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

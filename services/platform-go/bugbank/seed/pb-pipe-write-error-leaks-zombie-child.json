@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pipe-write-error-leaks-zombie-child",
+  "bank": "production",
+  "language": "Rust",
+  "class": "pipe-write-error-leaks-zombie-child",
+  "category": "resource-lifecycle",
+  "trigger": "write_all to pbcopy fails broken pipe and returns before child wait",
+  "guard_missing": "always call wait on child even when writing input fails",
+  "root_cause": "write_all to pbcopy fails with broken pipe and returns before waiting on the child process",
+  "example": "Repeated failed copy actions leave zombie pbcopy processes in long-lived app",
+  "fix_example": "Always call wait on the child even when writing input fails",
+  "trap": "Returning early on pipe error while owning an unwaited child",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "craftsoldier/zorg",
+    "pr_number": 58,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/craftsoldier/zorg/pull/58#discussion_r4455829170 at src/terminal.rs:334.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

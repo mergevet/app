@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-parser-relaxation-breaks-nonterminal-errors",
+  "bank": "production",
+  "language": "Rust",
+  "class": "parser-relaxation-breaks-nonterminal-errors",
+  "category": "api-contract",
+  "trigger": "Incomplete send arguments allowed by parser in non-interactive invocations too",
+  "guard_missing": "keep the two-argument parser requirement outside interactive mode",
+  "root_cause": "Incomplete send arguments are allowed by the parser in non-interactive invocations, hiding the usage error",
+  "example": "Piped zorg send reports No accounts found instead of the original usage error",
+  "fix_example": "Keep the two-argument parser requirement outside interactive mode",
+  "trap": "Relaxing argument validation globally to support an interactive prompt",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "craftsoldier/zorg",
+    "pr_number": 40,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/craftsoldier/zorg/pull/40#discussion_r4447492497 at src/main.rs:108.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-abort-signal-not-forwarded-to-command",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "abort-signal-not-forwarded-to-command",
+  "category": "concurrency",
+  "trigger": "abortController passed to fetchRest which never forwards the signal",
+  "guard_missing": "forward AbortSignal through fetchRest to the underlying request command",
+  "root_cause": "fetchRest accepts abortController but never forwards signal to underlying request command",
+  "example": "New search starts while prior request keeps running because abort is ignored",
+  "fix_example": "Forward AbortSignal through fetchRest to the underlying request command",
+  "trap": "Accepting an abort controller the transport layer ignores",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "imaoreo/free-grind",
+    "pr_number": 64,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/imaoreo/free-grind/pull/64#discussion_r3319154037 at src/pages/app/BrowseLocationPage.tsx:138.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mep-id-normalizer-mishandles-uri",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "mep-id-normalizer-mishandles-uri",
+  "category": "api-contract",
+  "trigger": "normalizeMEPId keeps any slash-containing input so JSON-LD URIs bypass person prefix",
+  "guard_missing": "Extract final person id segment and rebuild canonical person prefix",
+  "root_cause": "normalizeMEPId keeps any slash-containing input, so JSON-LD URIs bypass the person-prefix normalization",
+  "example": "URI input returns slash path then substring seven yields garbage meps id call",
+  "fix_example": "Extract the final person id segment and rebuild the canonical person prefix",
+  "trap": "Inputs always canonical person ids or callers strip URI prefix first",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Hack23/European-Parliament-MCP-Server",
+    "pr_number": 579,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/Hack23/European-Parliament-MCP-Server/pull/579#discussion_r3550550398 at src/clients/ep/committeeClient.ts:56.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

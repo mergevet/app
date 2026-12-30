@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-context-used-before-initialization",
+  "bank": "production",
+  "language": "Go",
+  "class": "context-used-before-initialization",
+  "category": "error-handling",
+  "trigger": "Command handler runs context before ctx assignment on later line causing panic",
+  "guard_missing": "Initialize context before first use in handler flow",
+  "root_cause": "Command handler uses ctx before its assignment appears later in the flow",
+  "example": "Agent command panics when ctx still nil because assignment happens lines later",
+  "fix_example": "Initialize the context before its first use in the handler flow",
+  "trap": "ctx always set by caller or paths never reach line",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Metrika-Inc/agent",
+    "pr_number": 138,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by iogakos (Apache-2.0); verbatim comment not stored. Source: https://github.com/Metrika-Inc/agent/pull/138#discussion_r1222015511 at cmd/agent/main.go:340.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

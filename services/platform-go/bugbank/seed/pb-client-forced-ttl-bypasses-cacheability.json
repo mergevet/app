@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-client-forced-ttl-bypasses-cacheability",
+  "bank": "production",
+  "language": "Go",
+  "class": "client-forced-ttl-bypasses-cacheability",
+  "category": "security",
+  "trigger": "calculateCacheTTL honors request-forced TTL without checking response no-store or private",
+  "guard_missing": "Check isResponseCacheable before accepting client-forced TTL too",
+  "root_cause": "calculateCacheTTL honors the request-forced TTL without checking response no-store or private cacheability",
+  "example": "Client sends cache TTL header on a private no-store response and proxy stores it in shared cache",
+  "fix_example": "Check isResponseCacheable before accepting a client-forced TTL too",
+  "trap": "Client-forced TTL disabled or responses never share a cache",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sofatutor/llm-proxy",
+    "pr_number": 275,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sofatutor/llm-proxy/pull/275#discussion_r3003368518 at internal/proxy/proxy.go:414.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

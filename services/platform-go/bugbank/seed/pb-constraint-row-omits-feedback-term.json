@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-constraint-row-omits-feedback-term",
+  "bank": "production",
+  "language": "Python",
+  "class": "constraint-row-omits-feedback-term",
+  "category": "data-integrity",
+  "trigger": "solver row zeroes vertical-feedback coefficient while flux includes delta_z term",
+  "guard_missing": "include plasma Green derivative term in fitting row",
+  "root_cause": "Solver row zeroes vertical-feedback coefficient while flux still includes delta_z term",
+  "example": "Nonzero feedback changes flux difference without matching constraint row",
+  "fix_example": "Include plasma Green derivative term in the fitting row",
+  "trap": "Zeroing coefficient in solver row while flux still includes term",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tokamak-energy/gsfit",
+    "pr_number": 135,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/tokamak-energy/gsfit/pull/135#discussion_r4401806490 at python/gsfit/database_readers/st40_mdsplus_with_digital_filter/setup_isoflux_sensors.py:234.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

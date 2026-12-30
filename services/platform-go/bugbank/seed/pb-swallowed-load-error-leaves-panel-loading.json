@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-swallowed-load-error-leaves-panel-loading",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "swallowed-load-error-leaves-panel-loading",
+  "category": "error-handling",
+  "trigger": "/facets fetch rejects, catch swallows error and facetIndex stays unset",
+  "guard_missing": "Set an error state and stop showing loading when fetch rejects",
+  "root_cause": "Facets fetch rejection is swallowed in catch, leaving facetIndex unset and the panel's loading state forever",
+  "example": "One bad object during facets build makes FiltersPanel show Reading what the models say forever",
+  "fix_example": "Set an error state and clear loading when the facets fetch rejects",
+  "trap": "Loading flag derives from request settled state and failures reset the flag",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "IssueLab-Limited/ORCA-hackathon-2026",
+    "pr_number": 75,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dodzikojo (MIT); verbatim comment not stored. Source: https://github.com/IssueLab-Limited/ORCA-hackathon-2026/pull/75#discussion_r4431873911 at web/src/App.tsx:543.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

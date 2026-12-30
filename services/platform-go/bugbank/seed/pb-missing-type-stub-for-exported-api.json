@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-type-stub-for-exported-api",
+  "bank": "production",
+  "language": "Rust",
+  "class": "missing-type-stub-for-exported-api",
+  "category": "api-contract",
+  "trigger": "peek_topic_type exported but missing from _horus.pyi type stubs",
+  "guard_missing": "declare peek_topic_type in the .pyi stub file",
+  "root_cause": "peek_topic_type exported at runtime but missing from _horus.pyi type stubs",
+  "example": "Type checkers cannot see peek_topic_type and stub tooling breaks",
+  "fix_example": "Declare peek_topic_type in the .pyi stub file",
+  "trap": "Adding runtime export without updating type stubs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "softmata/horus",
+    "pr_number": 189,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/softmata/horus/pull/189#discussion_r3943571852 at horus_py/src/lib.rs:123.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

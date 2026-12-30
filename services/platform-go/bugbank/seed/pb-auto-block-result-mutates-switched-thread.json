@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-auto-block-result-mutates-switched-thread",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "auto-block-result-mutates-switched-thread",
+  "category": "concurrency",
+  "trigger": "Auto-block lookup resolves after switching conversations and mutates wrong thread state",
+  "guard_missing": "Check selected conversation still matches before applying async state changes",
+  "root_cause": "Auto-block lookup resolves after switching conversations and mutates the new thread's state and navigation",
+  "example": "Rapid conversation switch lets old getProfileDetail result clear and navigate away from new thread",
+  "fix_example": "Check the selected conversation still matches before applying async state changes",
+  "trap": "Thread updates keyed by conversation id or request cancelled on switch",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "imaoreo/free-grind",
+    "pr_number": 60,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/imaoreo/free-grind/pull/60#discussion_r3293429571 at src/pages/app/ChatPage.tsx:1014.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}
