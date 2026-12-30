@@ -38,6 +38,7 @@ import {
   type RouteNavigateOptions,
 } from './route-gate'
 import { showToast } from './toast'
+import { identifyUser, initPostHog } from './posthog'
 
 const rootElement = document.querySelector<HTMLDivElement>('#app')
 if (!rootElement) throw new Error('Dashboard root is missing')
@@ -47,7 +48,10 @@ const routeLoader = createAsyncRouteLoader()
 // Only verdict metadata survives SPA navigation, never files, API keys or output.
 let proofOwner = getCachedAuthUser()?.id
 let proofs: ProofSummary[] = []
+initPostHog()
+identifyUser(getCachedAuthUser()?.id)
 subscribeAuthState((user) => {
+  identifyUser(user?.id)
   if (proofOwner !== user?.id) {
     proofOwner = user?.id
     proofs = []

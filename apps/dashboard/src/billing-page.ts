@@ -7,6 +7,7 @@ import {
   setCachedAuthUser,
 } from './auth-client'
 import { DODO_LIVE_CHECKOUT_URLS, PAID_PLAN_ACTIVATION_NOTE } from './site-config'
+import { captureEvent } from './posthog'
 
 export type BillingPlan = 'free' | 'pro' | 'team'
 export type BillingTabId = 'plans' | 'usage' | 'spend-alerts' | 'api-keys' | 'invoices'
@@ -2616,6 +2617,7 @@ export function mountBillingPage(
     try {
       const session = await createDodoCheckoutSession(targetPlan, { fetchImpl, signal })
       if (signal.aborted) return
+      captureEvent('checkout_started', { plan: targetPlan })
       navigateExternal(session.checkout_url)
       redirectingPlan = null
       renderPage()
