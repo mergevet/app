@@ -33,6 +33,7 @@ from review_pipeline import (
     PipelineConfig,
     ReviewPipeline,
 )
+from sentry_monitor import capture_exception, flush_sentry, init_sentry
 
 MAX_BODY_BYTES = 8_388_608
 # Per-file and aggregate excerpt limits for contents. The aggregate
@@ -320,27 +321,47 @@ class Handler(BaseHTTPRequestHandler):
         return json.loads(raw_body.decode("utf-8"))
 
     def do_GET(self) -> None:  # noqa: N802
-        if self.path == "/healthz":
-            self.send_json(HTTPStatus.OK, {"service": "ai-python", "status": "ok"})
-            return
-        self.send_json(HTTPStatus.NOT_FOUND, {"error": "not found"})
+        try:
+            if self.path == "/healthz":
+                self.send_json(HTTPStatus.OK, {"service": "ai-python", "status": "ok"})
+                return
+            self.send_json(HTTPStatus.NOT_FOUND, {"error": "not found"})
+        except Exception as exc:
+            self._handle_unhandled_exception(exc)
 
     def do_POST(self) -> None:  # noqa: N802
-        if self.path == "/v1/code":
-            self._handle_code()
-            return
-        if self.path != "/v1/analyze":
-            self.send_json(HTTPStatus.NOT_FOUND, {"error": "not found"})
-            return
         try:
-            decoded = self._read_json_body(MAX_BODY_BYTES)
-            if decoded is _REQUEST_TOO_LARGE:
+            if self.path == "/v1/code":
+                self._handle_code()
                 return
-            job = validate_review_job(decoded)
-        except (UnicodeDecodeError, json.JSONDecodeError, InvalidReviewJob, ValueError):
-            self.send_json(HTTPStatus.BAD_REQUEST, {"error": "invalid review job"})
-            return
-        self.send_json(HTTPStatus.OK, result_for(job))
+            if self.path != "/v1/analyze":
+                self.send_json(HTTPStatus.NOT_FOUND, {"error": "not found"})
+                return
+            try:
+                decoded = self._read_json_body(MAX_BODY_BYTES)
+                if decoded is _REQUEST_TOO_LARGE:
+                    return
+                job = validate_review_job(decoded)
+            except (UnicodeDecodeError, json.JSONDecodeError, InvalidReviewJob, ValueError):
+                self.send_json(HTTPStatus.BAD_REQUEST, {"error": "invalid review job"})
+                return
+            self.send_json(HTTPStatus.OK, result_for(job))
+        except Exception as exc:
+            self._handle_unhandled_exception(exc)
+
+    def _handle_unhandled_exception(self, exc: BaseException) -> None:
+        capture_exception(exc, tags=self._sentry_request_tags())
+        LOGGER.exception("unhandled exception in request handler")
+        try:
+            self.send_json(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "internal_error"})
+        except (BrokenPipeError, ConnectionResetError, OSError):
+            pass
+
+    def _sentry_request_tags(self) -> dict[str, str]:
+        method = self.command if self.command in ("GET", "POST") else "OTHER"
+        path = (self.path or "").split("?", 1)[0]
+        route = path if path in ("/healthz", "/v1/analyze", "/v1/code") else "unmatched"
+        return {"http.method": method, "http.route": route}
 
     def _handle_code(self) -> None:
         try:
@@ -745,6 +766,7 @@ class RequestTimeoutHTTPServer(ThreadingHTTPServer):
 
 def main() -> None:
     logging.basicConfig(level=_mergevet_env(os.environ, "MERGEVET_LOG_LEVEL", "INFO"))
+    init_sentry()
     host = _mergevet_env(os.environ, "MERGEVET_AI_HOST", "")
     try:
         port = int(_mergevet_env(os.environ, "MERGEVET_AI_PORT", "8090"))
@@ -760,6 +782,7 @@ def main() -> None:
         LOGGER.info("shutting down")
     finally:
         server.server_close()
+        flush_sentry()
 
 
 if __name__ == "__main__":

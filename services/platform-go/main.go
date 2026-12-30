@@ -3,6 +3,7 @@ package main
 import (
 	"bufio"
 	"bytes"
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -12,10 +13,12 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"os/signal"
 	"path/filepath"
 	"strconv"
 	"strings"
 	"sync"
+	"syscall"
 	"time"
 	"unicode/utf8"
 
@@ -1358,6 +1361,9 @@ func newHandlerWithOrchestratorUsersOutcomesAndRetriever(o *Orchestrator, author
 	// never proxied by the dashboard nginx; see dodo_activation.go).
 	mux.HandleFunc("GET /v1/internal/admin/dodo-pending", newAdminDodoPendingHandler(adminDodoPendingDeps{users: userAccounts}, false))
 	mux.HandleFunc("POST /v1/internal/admin/dodo-pending/apply", newAdminDodoPendingHandler(adminDodoPendingDeps{users: userAccounts}, true))
+	// Operator-only Sentry delivery check (loopback + admin token, never
+	// proxied by the dashboard nginx; see sentry.go).
+	mux.HandleFunc("POST /v1/internal/sentry-test", newSentryTestHandler(sentryTestDeps{}))
 	mux.HandleFunc("GET /v1/admin/overview", newAdminOverviewHandler(adminOverviewDeps{
 		orchestrator:  o,
 		users:         userAccounts,
@@ -1401,7 +1407,7 @@ func newHandlerWithOrchestratorUsersOutcomesAndRetriever(o *Orchestrator, author
 	mux.HandleFunc("POST /v1/webhooks/github", githubWebhookHandlerWithAuthorizer(o, authorizer, webhookConfig))
 	mux.HandleFunc("POST /v1/webhooks/github-app", githubApp.webhookHandler())
 	userAccounts.registerRoutes(mux)
-	return observeMiddleware(platformMetrics, mux)
+	return observeMiddleware(platformMetrics, sentryMiddleware(mux))
 }
 
 func orchestratorFromEnv() (*Orchestrator, error) {
@@ -1480,6 +1486,8 @@ func main() {
 	if status, handled := runEvalCLI(os.Args[1:]); handled {
 		os.Exit(status)
 	}
+	initSentry(nil)
+	defer flushSentry(2 * time.Second)
 	port := 8080
 	if configuredPort := mergevetGetenv("VERIFORGE_PLATFORM_PORT"); configuredPort != "" {
 		parsedPort, err := strconv.Atoi(configuredPort)
@@ -1506,5 +1514,22 @@ func main() {
 	worker.start()
 	server := &http.Server{Addr: ":" + strconv.Itoa(port), Handler: newHandlerWithOrchestratorUsersOutcomesAndRetriever(orchestrator, authorizer, userAccounts, outcomeStore, worker.currentBugBankRetriever), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 30 * time.Second}
 	log.Printf("veriforge platform listening on %s", server.Addr)
-	log.Fatal(server.ListenAndServe())
+	errCh := make(chan error, 1)
+	go func() {
+		errCh <- server.ListenAndServe()
+	}()
+	sigCh := make(chan os.Signal, 1)
+	signal.Notify(sigCh, syscall.SIGINT, syscall.SIGTERM)
+	select {
+	case err := <-errCh:
+		if err != nil && !errors.Is(err, http.ErrServerClosed) {
+			log.Fatal(err)
+		}
+	case sig := <-sigCh:
+		log.Printf("veriforge platform shutting down on signal %s", sig)
+		ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+		defer cancel()
+		_ = server.Shutdown(ctx)
+		flushSentry(2 * time.Second)
+	}
 }
