@@ -1603,6 +1603,99 @@ class BankGateTests(unittest.TestCase):
         result = apply_bank_gate({**GATE_JOB, "bug_bank_hints": [HINT]}, [style, style_claiming_failure])
         self.assertEqual([f["title"] for f in result], ["Style-only refactor hides missing error check"])
 
+    def test_same_line_and_evidence_merge_across_title_wording(self):
+        evidence = "with open(path, encoding='utf-8') as f:"
+        first = gate_finding(
+            title="Truncated return path never cancels the upstream reader",
+            evidence=evidence,
+        )
+        duplicate = gate_finding(
+            title="Oversized chunk return path skips reader cancel",
+            evidence=evidence,
+            severity="high",
+        )
+        other_line = gate_finding(
+            title="Unclosed file handle on early error",
+            evidence="return list(csv.reader(f))",
+            line=3,
+        )
+        same_line_other_evidence = gate_finding(
+            title="Reader opened without context exit",
+            evidence="list(csv.reader(f))",
+            line=3,
+        )
+        result = apply_bank_gate(
+            {**GATE_JOB, "bug_bank_hints": [HINT]},
+            [first, duplicate, other_line, same_line_other_evidence],
+        )
+        self.assertEqual(
+            [f["title"] for f in result],
+            [
+                first["title"],
+                "Unclosed file handle on early error",
+                "Reader opened without context exit",
+            ],
+        )
+
+    def test_reversed_comparison_titles_are_not_merged(self):
+        line = "if size > minimum or size < maximum:"
+        lower = gate_finding(
+            title="Minimum size comparison uses > instead of <",
+            evidence=line,
+        )
+        upper = gate_finding(
+            title="Maximum size comparison uses < instead of >",
+            evidence=line,
+        )
+        result = self._gate_with(line, lower, upper)
+        self.assertEqual([f["title"] for f in result], [lower["title"], upper["title"]])
+
+    def test_identical_short_title_duplicates_still_merge(self):
+        line = "if lock != nil { unlock(lock) }"
+        first = gate_finding(title="Deadlock", evidence=line)
+        duplicate = gate_finding(title="Deadlock", evidence=line, severity="high")
+        result = self._gate_with(line, first, duplicate)
+        self.assertEqual([f["title"] for f in result], ["Deadlock"])
+
+    def test_bare_control_flow_keyword_evidence_is_suppressed(self):
+        cases = (
+            ("break", "break", "break"),
+            ("continue", "continue", "continue"),
+            ("fallthrough", "fallthrough", "fallthrough"),
+            ("return", "return", "return"),
+            ("2: continue", "continue", "2: continue"),
+            ("2 | return", "return", "2 | return"),
+        )
+        for line, evidence, label in cases:
+            finding = gate_finding(
+                title="Dropped record leaves its entry referenced in the cache",
+                evidence=evidence,
+            )
+            self.assertEqual(self._gate_with(line, finding), [], label)
+
+    def test_same_claim_with_mechanism_evidence_is_kept(self):
+        evidence = "cache[ref] = true"
+        finding = gate_finding(
+            title="Dropped record leaves its entry referenced in the cache",
+            evidence=evidence,
+        )
+        self.assertEqual(len(self._gate_with(evidence, finding)), 1)
+
+    def test_return_with_value_evidence_is_not_weak(self):
+        evidence = "return nil"
+        finding = gate_finding(
+            title="Returns nil on read failure",
+            evidence=evidence,
+        )
+        self.assertEqual(len(self._gate_with(evidence, finding)), 1)
+
+    def test_bare_control_keyword_with_loop_effect_claim_is_kept(self):
+        finding = gate_finding(
+            title="Malformed entry aborts remaining batch entries",
+            evidence="break",
+        )
+        self.assertEqual(len(self._gate_with("break", finding)), 1)
+
     def test_duplicates_are_dropped_but_distinct_findings_kept(self):
         first = gate_finding()
         duplicate = gate_finding(severity="high")
@@ -3314,6 +3407,610 @@ class BankGateDocumentedBehaviorFamilyTests(unittest.TestCase):
         self.assertEqual(len(self._gate(created + "\n", gate_finding(title=title, evidence=created, line=1))), 1)
         self.assertEqual(self._gate(observed + "\n", gate_finding(title=title, evidence=observed, line=1)), [])
         self.assertEqual(len(self._gate(observed + "\n" + passed, gate_finding(title=title, evidence=passed, line=8))), 1)
+
+    def test_snapshot_nul_separator_findings_suppressed_with_namespace_context(self):
+        scoped = "storageID := scopedJobID(jobID, tenant)"
+        check = 'if dto == nil || (dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID)) {'
+        content = "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n" + scoped + "\n" + check + "\n}\n"
+        rejected = gate_finding(
+            title="Snapshot load rejects valid storage IDs containing NUL separator",
+            evidence=check,
+            line=3,
+            file="persistence.go",
+        )
+        accepted = gate_finding(
+            title="Snapshot load accepts mismatched job ID when storage key has NUL suffix",
+            evidence=check,
+            line=3,
+            file="persistence.go",
+        )
+        self.assertEqual(self._gate(content, rejected), [])
+        self.assertEqual(self._gate(content, accepted), [])
+
+    def test_snapshot_nul_separator_plural_tenant_scoped_title_suppressed(self):
+        scoped = "storageID := scopedJobID(jobID, tenant)"
+        check = 'if dto == nil || (dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID)) {'
+        content = "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n" + scoped + "\n" + check + "\n}\n"
+        rejected = gate_finding(
+            title="Tenant-scoped job IDs with NUL separator are rejected on load",
+            evidence=check,
+            line=3,
+            file="persistence.go",
+        )
+        accepted = gate_finding(
+            title="Tenant-scoped job IDs with NUL separator are accepted on load",
+            evidence=check,
+            line=3,
+            file="persistence.go",
+        )
+        self.assertEqual(self._gate(content, rejected), [])
+        self.assertEqual(self._gate(content, accepted), [])
+
+    def test_tenant_scoped_nul_title_kept_without_namespace_context(self):
+        check = 'if dto == nil || (dto.Job.JobID != id && !strings.HasSuffix(id, "\\x00"+dto.Job.JobID)) {'
+        content = "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n" + check + "\n}\n"
+        finding = gate_finding(
+            title="Tenant-scoped job IDs with NUL separator are rejected on load",
+            evidence=check,
+            line=2,
+            file="persistence.go",
+        )
+        self.assertEqual(len(self._gate(content, finding)), 1)
+
+    def test_snapshot_nul_separator_finding_kept_without_namespace_context(self):
+        check = 'if dto == nil || (dto.Job.JobID != id && !strings.HasSuffix(id, "\\x00"+dto.Job.JobID)) {'
+        content = "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n" + check + "\n}\n"
+        finding = gate_finding(
+            title="Snapshot load accepts mismatched job ID when storage key has NUL suffix",
+            evidence=check,
+            line=2,
+            file="persistence.go",
+        )
+        result = self._gate(content, finding)
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["line"], 2)
+
+    def test_snapshot_nul_separator_finding_kept_when_namespace_call_is_unrelated(self):
+        check = 'if dto == nil || (dto.Job.JobID != id && !strings.HasSuffix(id, "\\x00"+dto.Job.JobID)) {'
+        content = (
+            "func helper(jobID, tenant string) string {\n"
+            "  return scopedJobID(jobID, tenant)\n"
+            "}\n"
+            "func (s *fileLifecycleStore) load() error {\n"
+            "  " + check + "\n"
+            "}\n"
+        )
+        finding = gate_finding(
+            title="Snapshot load accepts mismatched job ID when storage key has NUL suffix",
+            evidence=check,
+            line=5,
+            file="persistence.go",
+        )
+        result = self._gate(content, finding)
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["line"], 5)
+
+    def test_reanchor_finding_line_picks_earliest_matching_evidence(self):
+        evidence = "return { data: Buffer.concat(parts), truncated: true };"
+        content = (
+            "export async function readCapped(reader: ByteReader, maxBytes: number): Promise<CappedRead> {\n"
+            "  const parts: Buffer[] = [];\n"
+            "  for (;;) {\n"
+            "    const remaining = maxBytes - total;\n"
+            "    if (remaining <= 0) {\n"
+            "      " + evidence + "\n"
+            "    }\n"
+            "    if (chunk.done) {\n"
+            "      " + evidence + "\n"
+            "    }\n"
+            "  }\n"
+            "}\n"
+        )
+        finding = gate_finding(
+            title="Truncated read returns without cancelling upstream reader",
+            evidence=evidence,
+            line=9,
+            file="reader.ts",
+        )
+        result = self._gate(content, finding)
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["line"], 6)
+
+    def test_reanchor_does_not_cross_else_branch_boundary(self):
+        content = (
+            "def persist(flag):\n"
+            "    if flag:\n"
+            "        persist_record(payload)\n"
+            "    else:\n"
+            "        persist_record(payload)\n"
+        )
+        finding = gate_finding(
+            title="Persist call in fallback branch drops payload fields",
+            evidence="persist_record(payload)",
+            line=5,
+            file="persist.py",
+        )
+        result = self._gate(content, finding)
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["line"], 5)
+
+    def test_reanchor_does_not_move_short_generic_evidence(self):
+        content = (
+            "export function run(items: number[]): void {\n"
+            "  for (const item of items) {\n"
+            "    if (item < 0) {\n"
+            "      break;\n"
+            "    }\n"
+            "  }\n"
+            "  for (const item of items) {\n"
+            "    if (item > 10) {\n"
+            "      break;\n"
+            "    }\n"
+            "  }\n"
+            "}\n"
+        )
+        finding = gate_finding(
+            title="Malformed entry aborts remaining batch entries",
+            evidence="break;",
+            line=9,
+            file="batch-index.ts",
+        )
+        result = self._gate(content, finding)
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["line"], 9)
+
+    def test_reanchor_does_not_cross_method_boundary(self):
+        content = (
+            "class Store {\n"
+            "  savePrimary(payload) {\n"
+            "    persist_record(payload)\n"
+            "  }\n"
+            "  saveFallback(payload) {\n"
+            "    persist_record(payload)\n"
+            "  }\n"
+            "}\n"
+        )
+        finding = gate_finding(
+            title="Fallback save drops payload fields before persisting",
+            evidence="persist_record(payload)",
+            line=6,
+            file="store.js",
+        )
+        result = self._gate(content, finding)
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["line"], 6)
+
+    def test_snapshot_nul_separator_finding_kept_for_reversed_suffix_guard(self):
+        check = 'if dto.Job.JobID != storageID && strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID) {'
+        content = (
+            "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n"
+            "  storageID := scopedJobID(jobID, tenant)\n"
+            "  " + check + "\n"
+            "}\n"
+        )
+        finding = gate_finding(
+            title="Snapshot load accepts mismatched job ID when storage key has NUL suffix",
+            evidence=check,
+            line=3,
+            file="persistence.go",
+        )
+        result = self._gate(content, finding)
+        self.assertEqual(len(result), 1)
+
+    def test_snapshot_nul_separator_finding_kept_when_scoped_identifier_is_in_another_scope(self):
+        check = 'if dto == nil || (dto.Job.JobID != id && !strings.HasSuffix(id, "\\x00"+dto.Job.JobID)) {'
+        content = (
+            "func helper(jobID, tenant string) string {\n"
+            "  id := scopedJobID(jobID, tenant)\n"
+            "  return id\n"
+            "}\n"
+            "func (s *fileLifecycleStore) load(id string, dto *record) error {\n"
+            "  " + check + "\n"
+            "}\n"
+        )
+        finding = gate_finding(
+            title="Snapshot load accepts mismatched job ID when storage key has NUL suffix",
+            evidence=check,
+            line=6,
+            file="persistence.go",
+        )
+        result = self._gate(content, finding)
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["line"], 6)
+
+    def test_snapshot_nul_separator_finding_kept_when_identifier_overwritten_before_check(self):
+        check = 'if dto == nil || (dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID)) {'
+        content = (
+            "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n"
+            "  storageID := scopedJobID(jobID, tenant)\n"
+            "  storageID = rawID\n"
+            "  " + check + "\n"
+            "}\n"
+        )
+        finding = gate_finding(
+            title="Snapshot load accepts mismatched job ID when storage key has NUL suffix",
+            evidence=check,
+            line=4,
+            file="persistence.go",
+        )
+        result = self._gate(content, finding)
+        self.assertEqual(len(result), 1)
+
+    def test_drain_queue_last_settled_result_claim_suppressed(self):
+        drain_last = "return results[results.length - 1] ?? 0;"
+        finding = gate_finding(
+            severity="low",
+            title="drainQueue returns last-settled result, not the final counter value",
+            evidence=drain_last,
+            line=1,
+            file="counter-service.ts",
+        )
+        self.assertEqual(self._gate(drain_last + "\n", finding), [])
+        buggy = gate_finding(
+            title="drainQueue returns first result instead of final counter value",
+            evidence="return results[0] ?? 0;",
+            line=2,
+            file="counter-service.ts",
+        )
+        content = drain_last + "\n" + "return results[0] ?? 0;\n"
+        self.assertEqual(len(self._gate(content, buggy)), 1)
+
+    def test_reanchor_does_not_cross_arrow_function_boundary(self):
+        content = (
+            "const savePrimary = (payload: Payload) => {\n"
+            "  persist_record(payload);\n"
+            "};\n"
+            "const saveFallback = (payload: Payload) => {\n"
+            "  persist_record(payload);\n"
+            "};\n"
+        )
+        first = gate_finding(
+            title="Persist drops payload",
+            evidence="persist_record(payload);",
+            line=2,
+            file="web/storage.ts",
+        )
+        second = gate_finding(
+            title="Persist drops payload",
+            evidence="persist_record(payload);",
+            line=5,
+            file="web/storage.ts",
+        )
+        job = {
+            "contents": [{"path": "web/storage.ts", "content": content}],
+            "bug_bank_hints": [HINT],
+        }
+        result = apply_bank_gate(job, [first, second])
+        self.assertEqual([f["line"] for f in result], [2, 5])
+
+    def test_reanchor_does_not_cross_multiline_method_boundary(self):
+        content = (
+            "class Store {\n"
+            "  savePrimary(payload) {\n"
+            "    persist_record(payload);\n"
+            "  }\n"
+            "  async saveFallback(\n"
+            "    payload,\n"
+            "  ): Promise<void> {\n"
+            "    persist_record(payload);\n"
+            "  }\n"
+            "}\n"
+        )
+        finding = gate_finding(
+            title="Persist drops payload",
+            evidence="persist_record(payload);",
+            line=8,
+            file="web/storage.ts",
+        )
+        result = self._gate(content, finding)
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["line"], 8)
+
+    def test_reanchor_preserves_reported_line_after_input_rebinding(self):
+        content = (
+            "def run():\n"
+            "    payload = build_full_payload()\n"
+            "    persist_record(payload)\n"
+            "    payload = build_incomplete_payload()\n"
+            "    persist_record(payload)\n"
+        )
+        finding = gate_finding(
+            title="Persists incomplete payload after rebinding",
+            evidence="persist_record(payload)",
+            line=5,
+            file="py-tool/tool.py",
+        )
+        result = self._gate(content, finding)
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["line"], 5)
+
+    def test_snapshot_nul_guard_requires_expected_suffix_expression(self):
+        scoped = "storageID := scopedJobID(jobID, tenant)"
+        reordered = 'if dto.Job.JobID != storageID && !strings.HasSuffix(storageID, dto.Job.JobID+"\\x00") {'
+        other_job = 'if dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+otherJobID) {'
+        title = "Snapshot load rejects valid storage IDs containing NUL separator"
+        for check in (reordered, other_job):
+            content = "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n" + scoped + "\n" + check + "\n}\n"
+            finding = gate_finding(title=title, evidence=check, line=3, file="persistence.go")
+            self.assertEqual(len(self._gate(content, finding)), 1)
+
+    def test_snapshot_nul_guard_keeps_enclosing_negation(self):
+        scoped = "storageID := scopedJobID(jobID, tenant)"
+        check = 'if !(dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID)) {'
+        content = "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n" + scoped + "\n" + check + "\n}\n"
+        finding = gate_finding(
+            title="Snapshot load rejects valid storage IDs containing NUL separator",
+            evidence=check,
+            line=3,
+            file="persistence.go",
+        )
+        self.assertEqual(len(self._gate(content, finding)), 1)
+
+    def test_snapshot_nul_prefixed_evidence_suppressed_like_plain(self):
+        scoped = "storageID := scopedJobID(jobID, tenant)"
+        check = 'if dto == nil || (dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID)) {'
+        content = "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n" + scoped + "\n" + check + "\n}\n"
+        title = "Snapshot load rejects valid storage IDs containing NUL separator"
+        for evidence in ("3: " + check, "3 | " + check):
+            finding = gate_finding(title=title, evidence=evidence, line=3, file="persistence.go")
+            self.assertEqual(self._gate(content, finding), [])
+
+    def test_snapshot_nul_guard_invalidated_by_nested_branch_overwrite(self):
+        scoped = "storageID := scopedJobID(jobID, tenant)"
+        check = 'if dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID) {'
+        content = (
+            "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n"
+            "    " + scoped + "\n"
+            "    if useRaw {\n"
+            "        storageID = rawID\n"
+            "    }\n"
+            "    " + check + "\n"
+            "}\n"
+        )
+        finding = gate_finding(
+            title="Snapshot load rejects valid storage IDs containing NUL separator",
+            evidence=check,
+            line=6,
+            file="persistence.go",
+        )
+        self.assertEqual(len(self._gate(content, finding)), 1)
+
+    def test_snapshot_nul_guard_ignores_expired_scoped_declaration(self):
+        check = 'if dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID) {'
+        content = (
+            "func (s *fileLifecycleStore) load(storageID string, dto *record) error {\n"
+            "    if ready {\n"
+            "        storageID := scopedJobID(jobID, tenant)\n"
+            "    }\n"
+            "    " + check + "\n"
+            "}\n"
+        )
+        finding = gate_finding(
+            title="Tenant-scoped job IDs with NUL separator are rejected on load",
+            evidence=check,
+            line=5,
+            file="persistence.go",
+        )
+        self.assertEqual(len(self._gate(content, finding)), 1)
+
+    def test_snapshot_nul_guard_body_decides_rejection_claim(self):
+        scoped = "storageID := scopedJobID(jobID, tenant)"
+        check = 'if dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID) {'
+        title = "Tenant-scoped job IDs with NUL separator are rejected on load"
+        accepting = (
+            "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n"
+            + scoped + "\n" + check + "\n"
+            "return nil\n"
+            "}\n"
+            "return err\n"
+            "}\n"
+        )
+        rejecting = (
+            "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n"
+            + scoped + "\n" + check + "\n"
+            'return fmt.Errorf("invalid record")\n'
+            "}\n"
+            "return nil\n"
+            "}\n"
+        )
+        finding = gate_finding(title=title, evidence=check, line=3, file="persistence.go")
+        self.assertEqual(len(self._gate(accepting, finding)), 1)
+        self.assertEqual(self._gate(rejecting, finding), [])
+
+    def test_independent_command_execution_defects_on_same_evidence_are_kept(self):
+        evidence = "subprocess.run(command, capture_output=True)"
+        timeout = gate_finding(
+            title="Command execution lacks timeout",
+            evidence=evidence,
+            line=1,
+            file="py-tool/tool.py",
+        )
+        output_limit = gate_finding(
+            title="Command execution lacks output limit",
+            evidence=evidence,
+            line=1,
+            severity="high",
+            file="py-tool/tool.py",
+        )
+        job = {
+            "contents": [{"path": "py-tool/tool.py", "content": evidence + "\n"}],
+            "bug_bank_hints": [HINT],
+        }
+        result = apply_bank_gate(job, [timeout, output_limit])
+        self.assertEqual(
+            [f["title"] for f in result],
+            ["Command execution lacks timeout", "Command execution lacks output limit"],
+        )
+
+    def test_stale_entry_loop_effect_claim_keeps_bare_break_evidence(self):
+        finding = gate_finding(
+            title="Stale entry aborts processing of all subsequent records",
+            evidence="break",
+            line=2,
+            file="py-tool/tool.py",
+        )
+        result = self._gate("package main\nbreak\n", finding)
+        self.assertEqual(len(result), 1)
+
+    def test_snapshot_nul_suffix_check_phrasing_suppressed_with_namespace_context(self):
+        scoped = "storageID := scopedJobID(jobID, tenant)"
+        check = 'if dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID) {'
+        content = "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n" + scoped + "\n" + check + "\n}\n"
+        for title in (
+            "JobID suffix check accepts any id ending in NUL+JobID",
+            "HasSuffix check accepts NUL-terminated job IDs",
+        ):
+            finding = gate_finding(title=title, evidence=check, line=3, file="persistence.go")
+            self.assertEqual(self._gate(content, finding), [])
+
+    def test_snapshot_nul_suffix_check_phrasing_kept_without_namespace_context(self):
+        check = 'if dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID) {'
+        content = "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n" + check + "\n}\n"
+        finding = gate_finding(
+            title="JobID suffix check accepts any id ending in NUL+JobID",
+            evidence=check,
+            line=2,
+            file="persistence.go",
+        )
+        result = self._gate(content, finding)
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["line"], 2)
+
+    def test_snapshot_nul_suffix_check_phrasing_kept_for_reversed_suffix_guard(self):
+        check = 'if dto.Job.JobID != storageID && strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID) {'
+        content = (
+            "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n"
+            "  storageID := scopedJobID(jobID, tenant)\n"
+            "  " + check + "\n"
+            "}\n"
+        )
+        finding = gate_finding(
+            title="JobID suffix check accepts any id ending in NUL+JobID",
+            evidence=check,
+            line=3,
+            file="persistence.go",
+        )
+        result = self._gate(content, finding)
+        self.assertEqual(len(result), 1)
+
+    def test_snapshot_nul_guard_handles_unicode_line_separators_in_strings(self):
+        separators = "\u2028" * 10
+        content = (
+            "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n"
+            "    storageID := scopedJobID(jobID, tenant)\n"
+            "    marker := `a" + separators + "b`\n"
+            '    if dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID) {\n'
+            "    }\n"
+            "}\n"
+        )
+        check = 'if dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID) {'
+        guard_line = next(
+            index
+            for index, line in enumerate(content.splitlines(), 1)
+            if line.strip() == check
+        )
+        finding = gate_finding(
+            title="Snapshot load rejects valid storage IDs containing NUL separator",
+            evidence=check,
+            line=guard_line,
+            file="persistence.go",
+        )
+        self.assertEqual(self._gate(content, finding), [])
+
+    def test_snapshot_nul_commented_or_quoted_binding_does_not_suppress(self):
+        check = 'if dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID) {'
+        title = "Snapshot load accepts mismatched job ID when storage key has NUL suffix"
+        commented = (
+            "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n"
+            "    /*\n"
+            "    storageID := scopedJobID(jobID, tenant)\n"
+            "    */\n"
+            "    " + check + "\n"
+            "}\n"
+        )
+        quoted = (
+            "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n"
+            "    doc := `\n"
+            "    storageID := scopedJobID(jobID, tenant)\n"
+            "    `\n"
+            "    " + check + "\n"
+            "}\n"
+        )
+        for content in (commented, quoted):
+            finding = gate_finding(title=title, evidence=check, line=5, file="persistence.go")
+            result = self._gate(content, finding)
+            self.assertEqual(len(result), 1)
+
+    def test_snapshot_nul_tenant_concatenation_binding_still_suppresses(self):
+        content = (
+            "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n"
+            '    storageID := tenant + "\\x00" + jobID\n'
+            '    if dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID) {\n'
+            "    }\n"
+            "}\n"
+        )
+        check = 'if dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID) {'
+        finding = gate_finding(
+            title="Snapshot load rejects valid storage IDs containing NUL separator",
+            evidence=check,
+            line=3,
+            file="persistence.go",
+        )
+        self.assertEqual(self._gate(content, finding), [])
+
+    def test_snapshot_nul_map_key_phrasing_suppressed_with_namespace_context(self):
+        scoped = "storageID := scopedJobID(jobID, tenant)"
+        check = 'if dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID) {'
+        content = "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n" + scoped + "\n" + check + "\n}\n"
+        for title in (
+            "load rejects snapshot records whose map key is not the job ID",
+            "Map key not equal to job ID is rejected when loading snapshot",
+            "Snapshot record whose map key does not equal job ID passes load",
+        ):
+            finding = gate_finding(title=title, evidence=check, line=3, file="persistence.go")
+            self.assertEqual(self._gate(content, finding), [])
+
+    def test_snapshot_nul_map_key_phrasing_kept_without_namespace_context(self):
+        check = 'if dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID) {'
+        content = "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n" + check + "\n}\n"
+        finding = gate_finding(
+            title="load rejects snapshot records whose map key is not the job ID",
+            evidence=check,
+            line=2,
+            file="persistence.go",
+        )
+        result = self._gate(content, finding)
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["line"], 2)
+
+    def test_snapshot_nul_map_key_phrasing_kept_for_reversed_suffix_guard(self):
+        check = 'if dto.Job.JobID != storageID && strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID) {'
+        content = (
+            "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n"
+            "    storageID := scopedJobID(jobID, tenant)\n"
+            "    " + check + "\n"
+            "}\n"
+        )
+        finding = gate_finding(
+            title="load rejects snapshot records whose map key is not the job ID",
+            evidence=check,
+            line=3,
+            file="persistence.go",
+        )
+        result = self._gate(content, finding)
+        self.assertEqual(len(result), 1)
+
+    def test_snapshot_nul_unrelated_eviction_archive_title_kept(self):
+        scoped = "storageID := scopedJobID(jobID, tenant)"
+        check = 'if dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID) {'
+        content = "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n" + scoped + "\n" + check + "\n}\n"
+        for title in (
+            "Eviction archives stale snapshot records whose map key check fails",
+            "Dropped terminal record leaves its excerpt entry referenced in contentsWritten",
+        ):
+            finding = gate_finding(title=title, evidence=check, line=3, file="persistence.go")
+            result = self._gate(content, finding)
+            self.assertEqual(len(result), 1)
 
 
 class PostfinderGuardTests(unittest.TestCase):
