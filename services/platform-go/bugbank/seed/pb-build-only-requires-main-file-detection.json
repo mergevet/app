@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-build-only-requires-main-file-detection",
+  "bank": "production",
+  "language": "Rust",
+  "class": "build-only-requires-main-file-detection",
+  "category": "api-contract",
+  "trigger": "horus build on lib-only project fails in auto_detect_main_file",
+  "guard_missing": "skip main file detection for library or src/bin layouts",
+  "root_cause": "horus build on lib-only project fails inside auto_detect_main_file",
+  "example": "horus new --lib project cannot build despite [lib] in Cargo.toml",
+  "fix_example": "Skip main file detection for library or src/bin layouts",
+  "trap": "Calling main file detection before checking build type",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "softmata/horus",
+    "pr_number": 220,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/softmata/horus/pull/220#discussion_r4058125019 at horus_manager/src/cargo_gen.rs:1047.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

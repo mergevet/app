@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-resume-fallback-counts-distinct-files",
+  "bank": "production",
+  "language": "Python",
+  "class": "resume-fallback-counts-distinct-files",
+  "category": "data-integrity",
+  "trigger": "Resume fallback counts distinct file paths per result without grouping by call",
+  "guard_missing": "Group restored results by tool call before counting distinct files",
+  "root_cause": "Resume fallback counts distinct file paths per result without grouping by tool call",
+  "example": "Two read pages of same file report Read 2 files while replay counts one",
+  "fix_example": "Group restored results by tool call before counting distinct files",
+  "trap": "Replay blocks always present or one result per call",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Kerkov-Security/kerkov",
+    "pr_number": 784,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jianyihuang (Apache-2.0); verbatim comment not stored. Source: https://github.com/Kerkov-Security/kerkov/pull/784#discussion_r5092817618 at src/kerkov/core/tool_call_display.py:108.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nan-veto-not-counted-in-counter",
+  "bank": "production",
+  "language": "Python",
+  "class": "nan-veto-not-counted-in-counter",
+  "category": "data-integrity",
+  "trigger": "NaN p_structural fails closed but is not counted as candidate veto",
+  "guard_missing": "count vetoes with not value >= threshold so NaN included",
+  "root_cause": "NaN p_structural fails closed but is not counted as candidate veto",
+  "example": "Candidate with NaN p_structural rejected silently missing from veto counts",
+  "fix_example": "Count vetoes with not value >= threshold so NaN included",
+  "trap": "Using less-than for veto detection where NaN compares false",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "supernovae/model-lab",
+    "pr_number": 922,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TarsBot-lab (MIT); verbatim comment not stored. Source: https://github.com/supernovae/model-lab/pull/922#discussion_r5037994792 at src/klab/probes/concordance.py:1210.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

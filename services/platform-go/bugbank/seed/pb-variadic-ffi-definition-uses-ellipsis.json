@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-variadic-ffi-definition-uses-ellipsis",
+  "bank": "production",
+  "language": "Rust",
+  "class": "variadic-ffi-definition-uses-ellipsis",
+  "category": "api-contract",
+  "trigger": "syslog defined with bare variadic ellipsis crashes when called from printf wrappers",
+  "guard_missing": "declare the variadic argument as core::ffi::VaListImpl",
+  "root_cause": "C variadic function declared with bare ellipsis instead of VaListImpl crashes when called",
+  "example": "coexist_printf forwards args to syslog and crashes with the ellipsis signature",
+  "fix_example": "Declare variadic argument as core::ffi::VaListImpl in extern block",
+  "trap": "Defining C variadic function with ellipsis instead of VaListImpl",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "esp-rs/esp-wifi-sys",
+    "pr_number": 477,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bjoernQ (Apache-2.0); verbatim comment not stored. Source: https://github.com/esp-rs/esp-wifi-sys/pull/477#discussion_r1766750899 at esp-wifi-sys/src/lib.rs:46.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

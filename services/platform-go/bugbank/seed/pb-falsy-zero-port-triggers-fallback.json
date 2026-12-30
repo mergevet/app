@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-falsy-zero-port-triggers-fallback",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "falsy-zero-port-triggers-fallback",
+  "category": "api-contract",
+  "trigger": "tunnelLocalPort value 0 is falsy so || falls back to gateway.port",
+  "guard_missing": "use nullish checks so zero port is preserved",
+  "root_cause": "Logical OR fallback treats valid zero local port as missing and uses gateway port",
+  "example": "Valid zero sentinel replaced by gateway.port, tunnel forwards to wrong local service",
+  "fix_example": "Use nullish coalescing so numeric zero local port is preserved",
+  "trap": "Using logical OR fallback on numeric fields where zero is valid",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dnviti/arsenale",
+    "pr_number": 624,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/dnviti/arsenale/pull/624#discussion_r3241198683 at client/src/components/gateway/gatewayTunnelInstall.ts:36.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

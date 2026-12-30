@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-const-cache-applies-to-mutable-binding",
+  "bank": "production",
+  "language": "Go",
+  "class": "const-cache-applies-to-mutable-binding",
+  "category": "api-contract",
+  "trigger": "constExprIn returns cached const value for symbols bound from mutable let bindings",
+  "guard_missing": "Skip const cache for mutable bindings or invalidate cache on assignment",
+  "root_cause": "constExprIn returns a cached const value for symbols bound from mutable let bindings",
+  "example": "let mut x assigned 2 then const y equals x still evaluates as 1",
+  "fix_example": "Skip the const cache for mutable bindings or invalidate the cache on assignment",
+  "trap": "Let bindings never cached or mutable assignments update cache",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Ferret-Language/Ferret",
+    "pr_number": 33,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/Ferret-Language/Ferret/pull/33#discussion_r3002651125 at internal/analysis/semantics/typechecker/const_eval.go:176.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

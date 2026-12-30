@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-restore-reports-wheel-delivered",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "failed-restore-reports-wheel-delivered",
+  "category": "error-handling",
+  "trigger": "Failed turnOffOwed leaves session owed while probe reads visible and wheel reported delivered",
+  "guard_missing": "Report wheel failure when turn-off did not stick or apply before restore",
+  "root_cause": "Failed turnOffOwed leaves the session owed while the probe reads visible and the wheel is reported delivered",
+  "example": "Restore send fails then wheel is dispatched and enabled false arrives before the frame applies",
+  "fix_example": "Report wheel failure when turn-off did not stick, or apply restore before probing",
+  "trap": "Emulation state tracks owed restores or restore waits for frame",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ai-ecoverse/slicc",
+    "pr_number": 4165,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by trieloff (Apache-2.0); verbatim comment not stored. Source: https://github.com/ai-ecoverse/slicc/pull/4165#discussion_r4404015818 at packages/webapp/src/cdp/hidden-page-input.ts:262.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

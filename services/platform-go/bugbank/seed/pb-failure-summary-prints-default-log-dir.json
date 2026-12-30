@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failure-summary-prints-default-log-dir",
+  "bank": "production",
+  "language": "Go",
+  "class": "failure-summary-prints-default-log-dir",
+  "category": "error-handling",
+  "trigger": "RenderFailureSummary always prints default LogDir though summary written elsewhere",
+  "guard_missing": "pass the actual summary directory into RenderFailureSummary",
+  "root_cause": "RenderFailureSummary always prints default LogDir though summary was written elsewhere",
+  "example": "Operator follows printed path in summary written to custom directory and finds nothing",
+  "fix_example": "Pass actual summary directory into RenderFailureSummary",
+  "trap": "Hardcoding the default log path in user-facing output",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kairos-io/immucore",
+    "pr_number": 582,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kairos-io/immucore/pull/582#discussion_r3465692105 at internal/utils/common.go:294.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

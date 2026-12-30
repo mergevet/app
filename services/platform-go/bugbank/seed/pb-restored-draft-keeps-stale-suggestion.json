@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-restored-draft-keeps-stale-suggestion",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "restored-draft-keeps-stale-suggestion",
+  "category": "ui-state",
+  "trigger": "Restoring failed submission draft leaves stale command suggestion active in composer",
+  "guard_missing": "Dismiss command suggestion popup when restoring draft after rejection",
+  "root_cause": "Restoring a failed submission draft leaves a stale command suggestion active, so Enter wipes the draft",
+  "example": "Queue-full restore keeps clear suggestion so Enter wipes entire restored draft",
+  "fix_example": "Dismiss the command suggestion popup when restoring a draft after rejection",
+  "trap": "Suggestion closed on draft change or Enter only completes slash token",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Kerkov-Security/kerkov",
+    "pr_number": 783,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jianyihuang (Apache-2.0); verbatim comment not stored. Source: https://github.com/Kerkov-Security/kerkov/pull/783#discussion_r5080515583 at src/kerkov/web/console/static/console/dashboard.js:1162.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

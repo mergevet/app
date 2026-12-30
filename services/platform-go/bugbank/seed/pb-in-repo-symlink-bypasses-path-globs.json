@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-in-repo-symlink-bypasses-path-globs",
+  "bank": "production",
+  "language": "Python",
+  "class": "in-repo-symlink-bypasses-path-globs",
+  "category": "security",
+  "trigger": "Path glob checks inspect candidate path without resolving tracked symlinks",
+  "guard_missing": "Resolve symlink targets and check realpath against allowlists and readonly globs",
+  "root_cause": "Path glob checks inspect the candidate path without resolving tracked symlinks, so a symlink to .env passes the allowlist",
+  "example": "Tracked settings.py symlink to .env passes glob check and apply overwrites .env",
+  "fix_example": "Resolve symlink targets and check the realpath against allowlists and readonly globs",
+  "trap": "Guard runs on resolved canonical paths or repo cannot contain symlinks",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "supernovae/model-lab",
+    "pr_number": 966,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TarsBot-lab (MIT); verbatim comment not stored. Source: https://github.com/supernovae/model-lab/pull/966#discussion_r5087007322 at src/klab/ir/code_airlock.py:191.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

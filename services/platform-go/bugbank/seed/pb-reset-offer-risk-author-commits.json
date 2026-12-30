@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-reset-offer-risk-author-commits",
+  "bank": "production",
+  "language": "Rust",
+  "class": "reset-offer-risk-author-commits",
+  "category": "data-integrity",
+  "trigger": "handover note offers branch reset on adopted pull request with author commits",
+  "guard_missing": "omit reset offer when branch contains contributor commits",
+  "root_cause": "Handover note offers branch reset on adopted pull request with author commits",
+  "example": "Stronger agent force-pushes branch erasing author commits from PR",
+  "fix_example": "Omit reset offer when branch contains contributor commits",
+  "trap": "Offering reset when remote_seen already points at contributor head",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amaru-oss/amaru-light",
+    "pr_number": 729,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by orp-bot (Apache-2.0); verbatim comment not stored. Source: https://github.com/amaru-oss/amaru-light/pull/729#discussion_r5080622556 at src/lifecycle/escalate.rs:179.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

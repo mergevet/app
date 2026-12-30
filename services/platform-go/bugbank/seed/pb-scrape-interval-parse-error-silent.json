@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-scrape-interval-parse-error-silent",
+  "bank": "production",
+  "language": "Go",
+  "class": "scrape-interval-parse-error-silent",
+  "category": "error-handling",
+  "trigger": "Malformed SCRAPE_INTERVAL parse error ignored and default used silently",
+  "guard_missing": "log the parse error or fail when SCRAPE_INTERVAL invalid",
+  "root_cause": "Malformed SCRAPE_INTERVAL parse error ignored and default value used silently",
+  "example": "User sets invalid scrape interval and config silently falls back to default",
+  "fix_example": "Log parse error or fail when SCRAPE_INTERVAL is invalid",
+  "trap": "Swallowing config parse errors into a default value",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "keptn-contrib/prometheus-service",
+    "pr_number": 286,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Raffy23 (Apache-2.0); verbatim comment not stored. Source: https://github.com/keptn-contrib/prometheus-service/pull/286#discussion_r830938432 at eventhandling/configureEvent.go:378.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

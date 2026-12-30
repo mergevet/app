@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-connect-rejection-clobbers-new-attempt",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "stale-connect-rejection-clobbers-new-attempt",
+  "category": "concurrency",
+  "trigger": "Cancel rejection from previous connection attempt overwrites state of a newer attempt",
+  "guard_missing": "Match attempt counter or machine id before applying a connect rejection",
+  "root_cause": "Cancel rejection from an earlier connect attempt is applied after a newer attempt started, overwriting its state",
+  "example": "Cancel machine A then click B, A's delayed cancel rejection replaces B's connecting dialog",
+  "fix_example": "Tag each connect attempt with an id or counter and ignore stale rejection events",
+  "trap": "Connect flows that ignore rejections once the dialog is closed or target changed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Atharva-Kanherkar/bridge-harness",
+    "pr_number": 1759,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Atharva-Kanherkar (MIT); verbatim comment not stored. Source: https://github.com/Atharva-Kanherkar/bridge-harness/pull/1759#discussion_r5049048089 at src/components/MachineMenu.tsx:70.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

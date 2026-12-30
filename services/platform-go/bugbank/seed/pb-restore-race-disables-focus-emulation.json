@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-restore-race-disables-focus-emulation",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "restore-race-disables-focus-emulation",
+  "category": "concurrency",
+  "trigger": "Caller enables focus emulation while an earlier restore is still in flight",
+  "guard_missing": "wait for pending explicit enable before sending restore disable command",
+  "root_cause": "Caller enables focus emulation while an earlier restore is still in flight, and the restore sends false last",
+  "example": "Caller true completes, in-flight restore sends false last leaving explicit set and next run hangs",
+  "fix_example": "Wait for the pending explicit enable before sending the restore disable command",
+  "trap": "Explicit enable noted only after facade send resolves or inner restore unsynchronized",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ai-ecoverse/slicc",
+    "pr_number": 4165,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by trieloff (Apache-2.0); verbatim comment not stored. Source: https://github.com/ai-ecoverse/slicc/pull/4165#discussion_r4403105038 at packages/webapp/src/cdp/hidden-page-input.ts:149.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

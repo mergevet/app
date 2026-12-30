@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-classification-treated-as-committee",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "empty-classification-treated-as-committee",
+  "category": "data-integrity",
+  "trigger": "Membership with empty membershipClassification classified as committee by default",
+  "guard_missing": "Require explicit committee classification and exclude empty classification",
+  "root_cause": "isCommitteeMembership treats an empty membershipClassification as committee by default, including non-committee memberships",
+  "example": "Non-committee membership with empty classification appears in derived committees list",
+  "fix_example": "Require explicit committee classification and exclude empty classification",
+  "trap": "Classification always populated or empty only occurs for committees",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Hack23/European-Parliament-MCP-Server",
+    "pr_number": 584,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/Hack23/European-Parliament-MCP-Server/pull/584#discussion_r3558675402 at src/clients/ep/transformers.ts:204.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

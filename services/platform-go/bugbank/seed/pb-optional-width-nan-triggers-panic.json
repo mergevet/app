@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-optional-width-nan-triggers-panic",
+  "bank": "production",
+  "language": "Rust",
+  "class": "optional-width-nan-triggers-panic",
+  "category": "error-handling",
+  "trigger": "Derivative wrappers turn omitted optional widths into NaN hitting constructor assert",
+  "guard_missing": "Translate omitted optional widths to zero-width defaults or ValueError",
+  "root_cause": "Derivative wrappers turn omitted optional widths into NaN, hitting the Rust constructor assert on expect",
+  "example": "greens_d2_psi_d_z2 called without widths panics on expect despite None default advertised",
+  "fix_example": "Translate omitted optional widths to zero-width defaults or raise ValueError",
+  "trap": "Callers always pass explicit widths or wrappers validate before constructor",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tokamak-energy/gsfit",
+    "pr_number": 134,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/tokamak-energy/gsfit/pull/134#discussion_r4258385239 at rust/gsfit_rs/src/greens/greens.rs:150.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

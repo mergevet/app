@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-context-cancel-reported-as-timeout",
+  "bank": "production",
+  "language": "Go",
+  "class": "context-cancel-reported-as-timeout",
+  "category": "error-handling",
+  "trigger": "ctx done branch always reports timed out and TimeOutError for any cancellation",
+  "guard_missing": "branch on ctx Err deadline exceeded versus cancelled",
+  "root_cause": "ctx done branch always reports Timed out error for any cancellation",
+  "example": "User-cancelled build reports Timed out! instead of context canceled",
+  "fix_example": "Branch on ctx Err deadline exceeded versus cancelled",
+  "trap": "Assuming ctx done means deadline exceeded",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cirruslabs/cirrus-ci-agent",
+    "pr_number": 363,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by edigaryev (MPL-2.0); verbatim comment not stored. Source: https://github.com/cirruslabs/cirrus-ci-agent/pull/363#discussion_r1579660928 at internal/executor/shell.go:64.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

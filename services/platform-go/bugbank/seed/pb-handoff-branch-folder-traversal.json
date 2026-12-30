@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-handoff-branch-folder-traversal",
+  "bank": "production",
+  "language": "Rust",
+  "class": "handoff-branch-folder-traversal",
+  "category": "security",
+  "trigger": "Branch folder_name allows dot-dot and handoffId path characters escape worktree root",
+  "guard_missing": "Reject dot-dot branch and path-unsafe handoffId and assert worktree inside root",
+  "root_cause": "Branch folder_name allows dot-dot and handoffId path characters that escape the worktree root",
+  "example": "Bundle branch double-dot joins worktrees_root with repo_name and escapes into sibling directory",
+  "fix_example": "Reject dot-dot branch and path-unsafe handoffId and assert worktree inside root",
+  "trap": "Branch names and handoff IDs guaranteed safe or path canonicalized after join",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ttulttul/Ferrum",
+    "pr_number": 494,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ttulttul (NOASSERTION); verbatim comment not stored. Source: https://github.com/ttulttul/Ferrum/pull/494#discussion_r4849977523 at src/thread_handoff.rs:2385.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

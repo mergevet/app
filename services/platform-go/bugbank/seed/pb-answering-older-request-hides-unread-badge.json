@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-answering-older-request-hides-unread-badge",
+  "bank": "production",
+  "language": "Rust",
+  "class": "answering-older-request-hides-unread-badge",
+  "category": "ui-state",
+  "trigger": "Answering older of two seen requests early returns leaving newer request seen",
+  "guard_missing": "Recompute unread summary from remaining unanswered requests after answering",
+  "root_cause": "Answering the older of two seen requests returns early, leaving the newer request marked seen so the unread badge hides",
+  "example": "Two requests seen, answer older one, newer stays read and badge hides unanswered request",
+  "fix_example": "Recompute the unread summary from remaining unanswered requests after answering",
+  "trap": "Only one request pending at a time or badge reads any unanswered flag",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Atharva-Kanherkar/bridge-harness",
+    "pr_number": 1902,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Atharva-Kanherkar (MIT); verbatim comment not stored. Source: https://github.com/Atharva-Kanherkar/bridge-harness/pull/1902#discussion_r5075095591 at src-tauri/bridge-core/src/attention.rs:591.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

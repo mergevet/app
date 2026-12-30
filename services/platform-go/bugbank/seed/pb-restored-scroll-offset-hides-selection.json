@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-restored-scroll-offset-hides-selection",
+  "bank": "production",
+  "language": "Python",
+  "class": "restored-scroll-offset-hides-selection",
+  "category": "ui-state",
+  "trigger": "Unconditional scroll offset restore after re-sort hides previously visible selected row",
+  "guard_missing": "Keep selected row in view when restoring scroll after list reorder",
+  "root_cause": "Scroll offset is restored unconditionally after a list re-sort, hiding the previously visible selected row",
+  "example": "Adding note moves selected host to row 60 while viewport stays top",
+  "fix_example": "Keep the selected row in view when restoring scroll after a list reorder",
+  "trap": "List order stable or selection reset on updates",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Kerkov-Security/kerkov",
+    "pr_number": 776,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jianyihuang (Apache-2.0); verbatim comment not stored. Source: https://github.com/Kerkov-Security/kerkov/pull/776#discussion_r5078063026 at src/kerkov/tui/widgets/panels.py:104.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

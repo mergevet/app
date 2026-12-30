@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-account-id-maps-to-unassign",
+  "bank": "production",
+  "language": "Rust",
+  "class": "missing-account-id-maps-to-unassign",
+  "category": "data-integrity",
+  "trigger": "Jira user match lacking string accountId returns Ok(None) mapping assignee to null",
+  "guard_missing": "Return invalid-response error when matched user lacks string accountId",
+  "root_cause": "Jira user match lacking a string accountId returns Ok(None), mapping the assignee to null and unassigning the issue",
+  "example": "User matched by displayName without accountId and issues.update silently unassigns the issue",
+  "fix_example": "Return an invalid-response error when a matched user lacks a string accountId",
+  "trap": "Jira always returns accountId for matched users or update rejects null assignee",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ttulttul/Ferrum",
+    "pr_number": 493,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ttulttul (NOASSERTION); verbatim comment not stored. Source: https://github.com/ttulttul/Ferrum/pull/493#discussion_r4849838422 at src/issues/jira.rs:426.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

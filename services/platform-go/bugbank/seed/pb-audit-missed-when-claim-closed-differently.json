@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-audit-missed-when-claim-closed-differently",
+  "bank": "production",
+  "language": "Rust",
+  "class": "audit-missed-when-claim-closed-differently",
+  "category": "data-integrity",
+  "trigger": "Audit sent check recognizes only cancelled status so declined claim leaves no record",
+  "guard_missing": "Derive sent flag from call path not stored terminal status",
+  "root_cause": "Audit sent check recognizes only the cancelled terminal status, so a declined claim leaves no audit record",
+  "example": "Access change mid-grant settles claim declined so policy grant missing from audit list",
+  "fix_example": "Derive the sent flag from the call path, not the stored terminal status",
+  "trap": "All closers settle claim cancelled or audit derives from call path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Atharva-Kanherkar/bridge-harness",
+    "pr_number": 1902,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Atharva-Kanherkar (MIT); verbatim comment not stored. Source: https://github.com/Atharva-Kanherkar/bridge-harness/pull/1902#discussion_r5075874939 at src-tauri/bridge-core/src/live_turn.rs:8660.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

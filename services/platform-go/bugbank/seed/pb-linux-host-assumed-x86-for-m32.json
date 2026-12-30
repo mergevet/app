@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-linux-host-assumed-x86-for-m32",
+  "bank": "production",
+  "language": "Go",
+  "class": "linux-host-assumed-x86-for-m32",
+  "category": "api-contract",
+  "trigger": "supportsBundled32BitTarget true for every Linux host even arm64 without -m32",
+  "guard_missing": "Gate 32-bit bundling on runtime.GOARCH or probe toolchain support",
+  "root_cause": "supportsBundled32BitTarget returns true for every Linux host even arm64 hosts without -m32 support",
+  "example": "arm64 Linux tries clang -m32 runtime compile and bundling fails",
+  "fix_example": "Gate 32-bit bundling on runtime.GOARCH or probe toolchain support",
+  "trap": "Build only runs on x86_64 or clang supports -m32 everywhere",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Ferret-Language/Ferret",
+    "pr_number": 37,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/Ferret-Language/Ferret/pull/37#discussion_r3037303245 at bundler/main.go:717.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

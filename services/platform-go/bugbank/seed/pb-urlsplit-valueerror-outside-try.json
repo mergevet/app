@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-urlsplit-valueerror-outside-try",
+  "bank": "production",
+  "language": "Python",
+  "class": "urlsplit-valueerror-outside-try",
+  "category": "error-handling",
+  "trigger": "Malformed bracketed host makes urlsplit raise before the port handler",
+  "guard_missing": "wrap urlsplit in try to catch ValueError and return None",
+  "root_cause": "Malformed bracketed host makes urlsplit raise before the port handler runs",
+  "example": "artemisBaseUrl https://[ returns 500 instead of 403",
+  "fix_example": "Wrap urlsplit in try to catch ValueError and return None",
+  "trap": "Handling only ValueError from parts.port property access",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ls1intum/edutelligence",
+    "pr_number": 1425,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Claudia-Anthropica (MIT); verbatim comment not stored. Source: https://github.com/ls1intum/edutelligence/pull/1425#discussion_r4602235568 at iris/src/iris/common/base_url.py:25.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

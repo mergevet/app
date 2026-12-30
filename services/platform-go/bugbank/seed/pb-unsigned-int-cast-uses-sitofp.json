@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unsigned-int-cast-uses-sitofp",
+  "bank": "production",
+  "language": "Python",
+  "class": "unsigned-int-cast-uses-sitofp",
+  "category": "api-contract",
+  "trigger": "Integer to float cast always emits sitofp regardless of signedness",
+  "guard_missing": "emit uitofp for unsigned operands when casting to float",
+  "root_cause": "Integer to float cast always emits sitofp regardless of the operand's signedness",
+  "example": "Unsigned operand widened then cast with sitofp becomes negative float before udiv",
+  "fix_example": "Emit uitofp for unsigned operands when casting to float",
+  "trap": "Casting unsigned ints with signed sitofp instruction",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "arxlang/irx",
+    "pr_number": 237,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/arxlang/irx/pull/237#discussion_r2947637099 at src/irx/builders/llvmliteir.py:955.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-final-phase-end-uses-run-start",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "final-phase-end-uses-run-start",
+  "category": "ui-state",
+  "trigger": "Last phase has no next phase so end time falls back to run start",
+  "guard_missing": "Use first event after phase start or current time for last phase",
+  "root_cause": "Last phase has no next phase, so its end time falls back to the run start time",
+  "example": "Building geometry phase shows completed in 0.0 s while still running",
+  "fix_example": "Use the first event after phase start or the current time for the last phase",
+  "trap": "Every phase always followed by another or explicit end event",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "IssueLab-Limited/ORCA-hackathon-2026",
+    "pr_number": 58,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dodzikojo (MIT); verbatim comment not stored. Source: https://github.com/IssueLab-Limited/ORCA-hackathon-2026/pull/58#discussion_r4428122387 at web/src/workings.ts:650.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

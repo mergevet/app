@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cold-check-flags-template-prefix-overlap",
+  "bank": "production",
+  "language": "Python",
+  "class": "cold-check-flags-template-prefix-overlap",
+  "category": "error-handling",
+  "trigger": "Cold request reuses server that cached system prompt prefix tokens",
+  "guard_missing": "allow small template header overlap on already-running servers",
+  "root_cause": "Cold check requires zero cached tokens even on reused server with template prefix overlap",
+  "example": "gate --mock fails cold_warm because cached_tokens=1 from prior gate",
+  "fix_example": "Allow small template header overlap on already-running servers",
+  "trap": "Requiring zero cached tokens on a reused server",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jayleaton/subframe",
+    "pr_number": 37,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jayleaton (NOASSERTION); verbatim comment not stored. Source: https://github.com/jayleaton/subframe/pull/37#discussion_r5069642414 at testkit/src/recipe_testkit/cold_warm_check.py:109.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

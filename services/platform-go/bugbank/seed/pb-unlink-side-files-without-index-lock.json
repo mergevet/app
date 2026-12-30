@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unlink-side-files-without-index-lock",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unlink-side-files-without-index-lock",
+  "category": "concurrency",
+  "trigger": "Index side files unlinked while concurrent sync holds wallet open without lock",
+  "guard_missing": "hold the index lock across side file removal and main database delete",
+  "root_cause": "Index side files are unlinked while a concurrent sync holds the wallet open without the index lock",
+  "example": "Checkpointed WAL removed while wallet open, main delete fails and rollback leaves unreadable account",
+  "fix_example": "Hold the index lock across side file removal and main database delete",
+  "trap": "Deleting SQLite companion files without coordinating concurrent readers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "craftsoldier/zorg",
+    "pr_number": 38,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/craftsoldier/zorg/pull/38#discussion_r4446599489 at src/account.rs:400.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-layout-effect-removes-transition-class",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "layout-effect-removes-transition-class",
+  "category": "ui-state",
+  "trigger": "Clock re-render runs apply false removing glide class mid transition every tick",
+  "guard_missing": "Avoid clearing glide class when animation already running or unchanged",
+  "root_cause": "Clock re-render runs apply false, removing the glide class mid-transition on every tick",
+  "example": "Follow glide cancelled about 100 ms after start on every live run",
+  "fix_example": "Avoid clearing the glide class when an animation is running or unchanged",
+  "trap": "Effect only runs on state change or transition class not re-removed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "IssueLab-Limited/ORCA-hackathon-2026",
+    "pr_number": 58,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dodzikojo (MIT); verbatim comment not stored. Source: https://github.com/IssueLab-Limited/ORCA-hackathon-2026/pull/58#discussion_r4428122550 at web/src/Workings.tsx:193.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

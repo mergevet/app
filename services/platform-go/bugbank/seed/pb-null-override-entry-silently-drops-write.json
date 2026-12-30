@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-null-override-entry-silently-drops-write",
+  "bank": "production",
+  "language": "Rust",
+  "class": "null-override-entry-silently-drops-write",
+  "category": "error-handling",
+  "trigger": "projectSettingsOverrides JSON null makes helper return Ok without changing file",
+  "guard_missing": "Replace non-object entry with object or return error instead of Ok",
+  "root_cause": "Non-object projectSettingsOverrides entry makes helper return Ok without applying requested update",
+  "example": "settings.json has projectSettingsOverrides null and update reports success while file unchanged",
+  "fix_example": "Replace non-object override entry with an object or return explicit error",
+  "trap": "Overrides always validated as objects before update path runs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ttulttul/Ferrum",
+    "pr_number": 495,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ttulttul (NOASSERTION); verbatim comment not stored. Source: https://github.com/ttulttul/Ferrum/pull/495#discussion_r4849971274 at src/settings/service.rs:773.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

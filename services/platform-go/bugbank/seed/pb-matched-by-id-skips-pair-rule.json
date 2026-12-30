@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-matched-by-id-skips-pair-rule",
+  "bank": "production",
+  "language": "Python",
+  "class": "matched-by-id-skips-pair-rule",
+  "category": "data-integrity",
+  "trigger": "job results mapped onto new list by clash id alone ignoring pair and depth rule",
+  "guard_missing": "require pair match and depth tolerance before carrying verdict",
+  "root_cause": "Job results mapped by clash id alone ignoring pair and depth rule",
+  "example": "Reading follows a clash onto a different pair or deeper change",
+  "fix_example": "Require pair match and depth tolerance before carrying verdict",
+  "trap": "Matching persisted results by id without validating pair identity",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "IssueLab-Limited/ORCA-hackathon-2026",
+    "pr_number": 87,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dodzikojo (MIT); verbatim comment not stored. Source: https://github.com/IssueLab-Limited/ORCA-hackathon-2026/pull/87#discussion_r4433078385 at server/sightline/app.py:1356.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

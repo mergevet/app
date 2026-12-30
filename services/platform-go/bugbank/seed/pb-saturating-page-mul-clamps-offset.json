@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-saturating-page-mul-clamps-offset",
+  "bank": "production",
+  "language": "Rust",
+  "class": "saturating-page-mul-clamps-offset",
+  "category": "api-contract",
+  "trigger": "search_page multiplies page by per_page with saturating_mul, overflow clamps to u32::MAX",
+  "guard_missing": "Use checked_mul and propagate SearchError on offset overflow",
+  "root_cause": "search_page multiplies page by per_page with saturating_mul, so overflow clamps to u32::MAX instead of erroring",
+  "example": "Huge page and per_page return last offset page instead of error, breaking documented page times per_page equivalence",
+  "fix_example": "Use checked_mul and propagate SearchError when offset computation overflows",
+  "trap": "Pagination parameters bounded so page times per_page cannot overflow",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "0x0c/unfydqry",
+    "pr_number": 20,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/0x0c/unfydqry/pull/20#discussion_r3407601355 at core/src/engine.rs:574. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/0x0c/unfydqry/pull/30#discussion_r3408537868 at core/src/engine.rs:842.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

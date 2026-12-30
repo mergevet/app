@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hardcoded-tld-appended-to-vendor-host",
+  "bank": "production",
+  "language": "Python",
+  "class": "hardcoded-tld-appended-to-vendor-host",
+  "category": "api-contract",
+  "trigger": "SSH clone URL built as git@vendor.com for any vendor name",
+  "guard_missing": "derive SSH host from configured repository URL instead of appending .com",
+  "root_cause": "SSH clone URL is built by appending .com to the vendor name for every vendor host",
+  "example": "Vendor using a non-.com domain clones from git@vendor.com and fails to resolve",
+  "fix_example": "Derive the SSH host from the configured repository URL instead of appending .com",
+  "trap": "Appending a fixed top-level domain to a derived host name",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "appgate/sdp-operator",
+    "pr_number": 187,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by thomascellerier (MIT); verbatim comment not stored. Source: https://github.com/appgate/sdp-operator/pull/187#discussion_r1101068456 at appgate/syncer/git.py:213.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}
