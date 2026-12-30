@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-upgrade-patch-runs-every-reconcile",
+  "bank": "production",
+  "language": "Go",
+  "class": "upgrade-patch-runs-every-reconcile",
+  "category": "data-integrity",
+  "trigger": "PatchConfigMap called on every reconcile instead of only 2.4.4 to 2.9.2 upgrade",
+  "guard_missing": "guard PatchConfigMap behind previousVersion 2.4.4 and installedVersion 2.9.2",
+  "root_cause": "PatchConfigMap called on every reconcile instead of only during 2.4.4-to-2.9.2 upgrade",
+  "example": "Every reconciliation patches connectivity-proxy configmap after upgrade completes",
+  "fix_example": "Guard PatchConfigMap behind previous and installed version check",
+  "trap": "Placing a one-time upgrade patch in the unconditional reconcile path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kyma-incubator/reconciler",
+    "pr_number": 1364,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by koala7659 (Apache-2.0); verbatim comment not stored. Source: https://github.com/kyma-incubator/reconciler/pull/1364#discussion_r1239707845 at pkg/reconciler/instances/connectivityproxy/action.go:145.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

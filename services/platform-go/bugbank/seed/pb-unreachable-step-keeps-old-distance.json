@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unreachable-step-keeps-old-distance",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unreachable-step-keeps-old-distance",
+  "category": "data-integrity",
+  "trigger": "nearest step distance retains earlier step even when path no longer reachable",
+  "guard_missing": "count earlier step only when ready step remains reachable",
+  "root_cause": "Nearest step distance retains earlier step even when path no longer reachable",
+  "example": "Adapt after failed cherry-pick ties with review round and wins by age",
+  "fix_example": "Count earlier step only when ready step remains reachable",
+  "trap": "Computing distance to any earlier step ignoring reachability",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amaru-oss/amaru-light",
+    "pr_number": 777,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by orp-bot (Apache-2.0); verbatim comment not stored. Source: https://github.com/amaru-oss/amaru-light/pull/777#discussion_r5085754718 at runtime/src/scheduler/queue.rs:207.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

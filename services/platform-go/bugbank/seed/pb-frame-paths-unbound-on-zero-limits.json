@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-frame-paths-unbound-on-zero-limits",
+  "bank": "production",
+  "language": "Python",
+  "class": "frame-paths-unbound-on-zero-limits",
+  "category": "error-handling",
+  "trigger": "save_video_frames assigns frame_paths only when nframe or fps is positive",
+  "guard_missing": "Raise error or return early when both nframe and fps are non-positive",
+  "root_cause": "save_video_frames assigns frame_paths only when nframe or fps is positive, leaving it undefined and raising NameError",
+  "example": "Both nframe and fps zero leaves frame_paths undefined and line 504 raises NameError",
+  "fix_example": "Raise an error or return early when both nframe and fps are non-positive",
+  "trap": "At least one of nframe or fps validated positive before the call",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "EvolvingLMMs-Lab/VLMEvalKit",
+    "pr_number": 33,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/EvolvingLMMs-Lab/VLMEvalKit/pull/33#discussion_r2633927822 at vlmeval/dataset/vsibench.py:516.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

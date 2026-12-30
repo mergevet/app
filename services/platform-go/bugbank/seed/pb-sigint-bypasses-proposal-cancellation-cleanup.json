@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sigint-bypasses-proposal-cancellation-cleanup",
+  "bank": "production",
+  "language": "Rust",
+  "class": "sigint-bypasses-proposal-cancellation-cleanup",
+  "category": "resource-lifecycle",
+  "trigger": "Ctrl-C at confirmation prompt terminates process before loader returns error",
+  "guard_missing": "make prompt interrupt-aware and return cancellation through the loader",
+  "root_cause": "Ctrl-C at the confirmation prompt terminates the process before the loader returns cancellation",
+  "example": "Cancelled confirmation leaves proposal inputs locked until next sync recovers",
+  "fix_example": "Make the prompt interrupt-aware and return cancellation through the loader",
+  "trap": "Letting default signal exit bypass cleanup of locked proposal state",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "craftsoldier/zorg",
+    "pr_number": 39,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/craftsoldier/zorg/pull/39#discussion_r4446679820 at src/main.rs:613.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

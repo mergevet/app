@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-update-mutates-before-missing-row-error",
+  "bank": "production",
+  "language": "Python",
+  "class": "update-mutates-before-missing-row-error",
+  "category": "data-integrity",
+  "trigger": "apply_checked_update commits update then raises MISSING_ROW on refetch",
+  "guard_missing": "verify rowcount one and key_col before committing update",
+  "root_cause": "apply_checked_update commits update then raises MISSING_ROW on refetch",
+  "example": "Non-unique key column overwrites several rows before error leaves DB mutated",
+  "fix_example": "Verify rowcount one and key_col before committing update",
+  "trap": "Checking fetchone then committing an unconstrained UPDATE",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "supernovae/model-lab",
+    "pr_number": 917,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TarsBot-lab (MIT); verbatim comment not stored. Source: https://github.com/supernovae/model-lab/pull/917#discussion_r5024511676 at src/klab/ir/world.py:295.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-status-fails-before-offline-render",
+  "bank": "production",
+  "language": "Rust",
+  "class": "status-fails-before-offline-render",
+  "category": "error-handling",
+  "trigger": "Unreachable lightwalletd endpoint makes status fail before printing local progress",
+  "guard_missing": "Fall back to offline rendering of local database and sync status",
+  "root_cause": "Unreachable lightwalletd endpoint makes status fail before printing local progress",
+  "example": "Lightwalletd outage leaves users unable to see last scanned height from status",
+  "fix_example": "Fall back to offline rendering of the local database and sync status",
+  "trap": "Status always requires endpoint or offline renderer removed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "craftsoldier/zorg",
+    "pr_number": 34,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/craftsoldier/zorg/pull/34#discussion_r4442469839 at src/main.rs:367.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

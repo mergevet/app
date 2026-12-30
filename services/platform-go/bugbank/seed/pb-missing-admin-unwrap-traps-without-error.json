@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-admin-unwrap-traps-without-error",
+  "bank": "production",
+  "language": "Rust",
+  "class": "missing-admin-unwrap-traps-without-error",
+  "category": "error-handling",
+  "trigger": "set_title unwraps admin from storage when contract not initialized",
+  "guard_missing": "return Unauthorized or NotInitialized error when admin absent",
+  "root_cause": "set_title unwraps admin from storage when contract is not initialized",
+  "example": "Calling set_title before init traps with host error instead of typed error",
+  "fix_example": "Return Unauthorized or NotInitialized error when admin absent",
+  "trap": "Reading required storage key with unwrap instead of error",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "paltalabs/create-soroban-dapp",
+    "pr_number": 46,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by esteblock (Apache-2.0); verbatim comment not stored. Source: https://github.com/paltalabs/create-soroban-dapp/pull/46#discussion_r1727343140 at soroban-react-dapp/contracts/greeting/src/lib.rs:32.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

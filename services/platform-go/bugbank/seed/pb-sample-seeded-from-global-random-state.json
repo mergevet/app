@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sample-seeded-from-global-random-state",
+  "bank": "production",
+  "language": "Python",
+  "class": "sample-seeded-from-global-random-state",
+  "category": "security",
+  "trigger": "DataFrame sample shuffle follows global random seed set by user",
+  "guard_missing": "seed sample from CSPRNG fill_bytes instead of global random state",
+  "root_cause": "DataFrame sample shuffle follows global random seed set by the user",
+  "example": "Calling random.seed before collect makes shuffled sample predictable",
+  "fix_example": "Seed sample from CSPRNG fill_bytes instead of global random state",
+  "trap": "Using library default randomness tied to global PRNG state",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "opendp/opendp",
+    "pr_number": 3139,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by eddiestudies (MIT); verbatim comment not stored. Source: https://github.com/opendp/opendp/pull/3139#discussion_r4589360595 at python/src/opendp/extras/polars/__init__.py:660.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

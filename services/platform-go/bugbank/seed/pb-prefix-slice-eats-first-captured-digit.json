@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-prefix-slice-eats-first-captured-digit",
+  "bank": "production",
+  "language": "Python",
+  "class": "prefix-slice-eats-first-captured-digit",
+  "category": "api-contract",
+  "trigger": "Run number parsed with slice though capture group already excludes R prefix",
+  "guard_missing": "Parse captured digit group directly without slicing assumed prefix",
+  "root_cause": "Run number is parsed with a slice even though the capture group already excludes the R prefix",
+  "example": "Filename run 1200 parsed as 200 because slice drops first digit of captured number",
+  "fix_example": "Parse the captured digit group directly without slicing an assumed prefix",
+  "trap": "Capture group includes R prefix or run numbers never exceed three digits",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "European-XFEL/EXtra-data",
+    "pr_number": 652,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by takluyver (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/European-XFEL/EXtra-data/pull/652#discussion_r2495159712 at extra_data/file_access.py:226.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cli-flag-silently-ignored-without-mode",
+  "bank": "production",
+  "language": "Python",
+  "class": "cli-flag-silently-ignored-without-mode",
+  "category": "api-contract",
+  "trigger": "--memory-ablation non-full value ignored without --concordance-ir",
+  "guard_missing": "reject memory-ablation other than full without concordance-ir",
+  "root_cause": "--memory-ablation non-full value ignored without --concordance-ir and run proceeds",
+  "example": "User passes --memory-ablation aggressive and run proceeds as if unset",
+  "fix_example": "Reject memory-ablation other than full without concordance-ir",
+  "trap": "Accepting a flag whose effect depends on another option",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "supernovae/model-lab",
+    "pr_number": 913,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TarsBot-lab (MIT); verbatim comment not stored. Source: https://github.com/supernovae/model-lab/pull/913#discussion_r5018138825 at src/klab/cli/main.py:3807.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-forward-hook-misses-cached-memory-path",
+  "bank": "production",
+  "language": "Python",
+  "class": "forward-hook-misses-cached-memory-path",
+  "category": "api-contract",
+  "trigger": "register_forward_hook never fires because cached path calls forward_last directly",
+  "guard_missing": "apply intervention on the forward_last path or wrap memory call",
+  "root_cause": "Forward hook never fires because cached generation path calls forward_last directly",
+  "example": "memory_intervention silently has no effect during KV-cached generation",
+  "fix_example": "Apply intervention on forward_last path or wrap memory call",
+  "trap": "Hooking module forward when generation bypasses forward",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "supernovae/model-lab",
+    "pr_number": 913,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TarsBot-lab (MIT); verbatim comment not stored. Source: https://github.com/supernovae/model-lab/pull/913#discussion_r5018138808 at src/klab/probes/concordance.py:662.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

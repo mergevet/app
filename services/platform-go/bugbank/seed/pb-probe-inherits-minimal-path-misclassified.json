@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-probe-inherits-minimal-path-misclassified",
+  "bank": "production",
+  "language": "Rust",
+  "class": "probe-inherits-minimal-path-misclassified",
+  "category": "error-handling",
+  "trigger": "Probe runs with probed PATH verbatim that omits system directories",
+  "guard_missing": "run usability probe with a complete known system PATH",
+  "root_cause": "Usability probe runs with feature-modified PATH missing system directories and fails with exit 127",
+  "example": "Minimal PATH probe fails exit 127 and bubblewrap is misclassified unusable",
+  "fix_example": "Run probe with complete known system PATH instead of incoming tool env",
+  "trap": "Forwarding a feature-modified PATH into an environment probe",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eve0415/cella",
+    "pr_number": 238,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/eve0415/cella/pull/238#discussion_r3988487896 at crates/cella-tool-install/src/lib.rs:753.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

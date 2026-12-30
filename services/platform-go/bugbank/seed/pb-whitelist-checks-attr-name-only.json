@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-whitelist-checks-attr-name-only",
+  "bank": "production",
+  "language": "Python",
+  "class": "whitelist-checks-attr-name-only",
+  "category": "security",
+  "trigger": "ast.Call allowlist matches node.func.attr string only ignoring object",
+  "guard_missing": "verify the called object identity in globalns not just attribute name",
+  "root_cause": "AST call allowlist matches node.func.attr only and ignores the owning object",
+  "example": "Module defines evil.Parameter bound in globalns and whitelist allows the call",
+  "fix_example": "Verify the called object identity in globalns not just attribute name",
+  "trap": "Whitelisting attribute names without checking owning object",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "knitli/codeweaver",
+    "pr_number": 381,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/knitli/codeweaver/pull/381#discussion_r3367949316 at src/codeweaver/core/di/container.py:149.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

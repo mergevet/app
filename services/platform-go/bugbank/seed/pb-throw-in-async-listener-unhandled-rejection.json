@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-throw-in-async-listener-unhandled-rejection",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "throw-in-async-listener-unhandled-rejection",
+  "category": "error-handling",
+  "trigger": "async event listener emits error then rethrows creating unhandled rejection",
+  "guard_missing": "return after emitting error instead of throwing in async callback",
+  "root_cause": "Async event listener emits error then rethrows creating unhandled rejection",
+  "example": "Failed token fetch logs GET_TOKEN_ERROR and still triggers unhandled rejection",
+  "fix_example": "Return after emitting error instead of throwing in async callback",
+  "trap": "Rethrowing inside async event listener after reporting error",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sberdevices/assistant-client",
+    "pr_number": 168,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Turanchoks (NOASSERTION); verbatim comment not stored. Source: https://github.com/sberdevices/assistant-client/pull/168#discussion_r685825663 at src/assistant/client/protocol.ts:186.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

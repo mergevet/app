@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pending-request-overwrite-hangs-prior-caller",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "pending-request-overwrite-hangs-prior-caller",
+  "category": "concurrency",
+  "trigger": "New path prompt request replaces pending promise without resolving prior caller",
+  "guard_missing": "Resolve previous pending request with null before replacing or unmounting",
+  "root_cause": "New picker request replaces pending promise without resolving the previous caller, leaving it awaiting forever",
+  "example": "Two overlapping pickPath calls, second overwrites request state and first awaits forever",
+  "fix_example": "Resolve any existing pending request with null before replacing it or when the picker unmounts",
+  "trap": "Picker serialized so only one request is pending at a time",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Atharva-Kanherkar/bridge-harness",
+    "pr_number": 1759,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Atharva-Kanherkar (MIT); verbatim comment not stored. Source: https://github.com/Atharva-Kanherkar/bridge-harness/pull/1759#discussion_r5049048096 at src/components/PathPrompt.tsx:12.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

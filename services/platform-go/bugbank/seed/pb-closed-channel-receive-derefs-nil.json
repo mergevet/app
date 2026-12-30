@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-closed-channel-receive-derefs-nil",
+  "bank": "production",
+  "language": "Go",
+  "class": "closed-channel-receive-derefs-nil",
+  "category": "concurrency",
+  "trigger": "Closed Kafka messages channel yields nil message and code reads msg.Value",
+  "guard_missing": "Use comma-ok receive and return when channel is closed",
+  "root_cause": "Closed Kafka messages channel yields a nil message and the code reads msg.Value without a comma-ok check",
+  "example": "Broker shuts down topic, Messages channel closes, Subscribe goroutine panics on nil message",
+  "fix_example": "Use a comma-ok receive and return when the channel is closed",
+  "trap": "Channel never closed while consumer runs or nil checked before field access",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bsm/bps",
+    "pr_number": 25,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dim (NOASSERTION); verbatim comment not stored. Source: https://github.com/bsm/bps/pull/25#discussion_r489247416 at kafka/kafka.go:267.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-state-update-unwrap-panics",
+  "bank": "production",
+  "language": "Rust",
+  "class": "missing-state-update-unwrap-panics",
+  "category": "error-handling",
+  "trigger": "Mock prover unwraps get_state_update result so missing row panics",
+  "guard_missing": "Handle missing state update with error instead of unwrap",
+  "root_cause": "Mock prover unwraps the get_state_update result, so a missing state update row panics the process",
+  "example": "Prover asks for block without stored state update and process panics",
+  "fix_example": "Handle a missing state update with an error instead of unwrapping",
+  "trap": "State update guaranteed present before prover runs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dojoengine/saya",
+    "pr_number": 40,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/dojoengine/saya/pull/40#discussion_r2763136425 at saya/core/src/prover/mock/layout_bridge.rs:51.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

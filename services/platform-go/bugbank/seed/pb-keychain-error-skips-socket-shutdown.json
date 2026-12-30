@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-keychain-error-skips-socket-shutdown",
+  "bank": "production",
+  "language": "Rust",
+  "class": "keychain-error-skips-socket-shutdown",
+  "category": "error-handling",
+  "trigger": "disable_user_interaction fails before socket clone, error discarded and write half never closed",
+  "guard_missing": "Clone socket first, send error reply and shutdown write half on failure",
+  "root_cause": "disable_user_interaction fails before socket clone; error is discarded and the write half is never closed",
+  "example": "Keychain disable fails in staged process, old Discord waits full 15 second patience instead of failing",
+  "fix_example": "Clone socket first, send an error reply, and shut down the write half on failure",
+  "trap": "Failure path still replies and shuts down write half before exiting",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aerosstube/phencord",
+    "pr_number": 78,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by aerosstube (MIT); verbatim comment not stored. Source: https://github.com/aerosstube/phencord/pull/78#discussion_r5076473899 at crates/phencord-host/src/self_update/sign_in.rs:292.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-payload-unmarshal-fails-command",
+  "bank": "production",
+  "language": "Go",
+  "class": "empty-payload-unmarshal-fails-command",
+  "category": "error-handling",
+  "trigger": "message handler unmarshals payload for get commands that carry empty payload",
+  "guard_missing": "skip json unmarshal when payload is empty or command is get",
+  "root_cause": "Message handler unmarshals payload for get commands that carry empty payload",
+  "example": "Get command fails with unexpected end of json input",
+  "fix_example": "Skip json unmarshal when payload is empty or command is get",
+  "trap": "Always unmarshalling MQTT payload regardless of command",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "intel-retail/automated-vending",
+    "pr_number": 147,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lenny-goodell (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/intel-retail/automated-vending/pull/147#discussion_r1336101236 at ds-cv-inference/mqtt/mqtt.go:63.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

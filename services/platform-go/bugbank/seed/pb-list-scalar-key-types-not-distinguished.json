@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-list-scalar-key-types-not-distinguished",
+  "bank": "production",
+  "language": "Python",
+  "class": "list-scalar-key-types-not-distinguished",
+  "category": "api-contract",
+  "trigger": "Scalar value for list key or list for scalar key slips through as empty",
+  "guard_missing": "split allowed keys into list keys and scalar keys",
+  "root_cause": "Scalar value for list key or list for scalar key slips through as empty",
+  "example": "PROBE(terms=foo, dims=[W]) silently yields empty args instead of error",
+  "fix_example": "Split allowed keys into list keys and scalar keys",
+  "trap": "Validating both arg kinds against one flat key set",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "supernovae/model-lab",
+    "pr_number": 939,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TarsBot-lab (MIT); verbatim comment not stored. Source: https://github.com/supernovae/model-lab/pull/939#discussion_r5058918415 at src/klab/ir/foraging.py:309.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

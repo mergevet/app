@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-bind-mounts-emitted-as-named-volumes",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "bind-mounts-emitted-as-named-volumes",
+  "category": "api-contract",
+  "trigger": "Bind mount paths in runtime.volumes emitted under compose top-level volumes",
+  "guard_missing": "emit top-level volume entries only for named volumes not bind mounts",
+  "root_cause": "Compose builder declares every runtime volume as a top-level named volume, including bind mount paths",
+  "example": "GUACD compose declares ./certs/guacd-server.crt as a named volume",
+  "fix_example": "Emit top-level volume entries only for named volumes, not bind-mount paths",
+  "trap": "Treating every runtime volume entry as a named volume",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dnviti/arsenale",
+    "pr_number": 627,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/dnviti/arsenale/pull/627#discussion_r3241454943 at client/src/components/gateway/gatewayTunnelInstall.ts:122.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

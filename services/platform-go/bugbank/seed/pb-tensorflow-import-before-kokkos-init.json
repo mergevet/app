@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tensorflow-import-before-kokkos-init",
+  "bank": "production",
+  "language": "Python",
+  "class": "tensorflow-import-before-kokkos-init",
+  "category": "resource-lifecycle",
+  "trigger": "tensorflow imported before kokkos GPU initialization crashes run",
+  "guard_missing": "defer fv3fit import until after kokkos initialization",
+  "root_cause": "TensorFlow imported before kokkos GPU initialization crashes the run",
+  "example": "Run aborts during GPU initialization when tensorflow loaded first",
+  "fix_example": "Defer fv3fit import until after kokkos initialization",
+  "trap": "Importing tensorflow at module top before native GPU runtime",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ai2cm/fv3net",
+    "pr_number": 2396,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by frodre (MIT); verbatim comment not stored. Source: https://github.com/ai2cm/fv3net/pull/2396#discussion_r1661511883 at workflows/prognostic_scream_run/scream_run/steppers/machine_learning.py:89.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

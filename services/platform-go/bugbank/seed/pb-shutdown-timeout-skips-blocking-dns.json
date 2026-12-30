@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shutdown-timeout-skips-blocking-dns",
+  "bank": "production",
+  "language": "Rust",
+  "class": "shutdown-timeout-skips-blocking-dns",
+  "category": "concurrency",
+  "trigger": "Postgres configured by hostname when DNS goes silent during shutdown",
+  "guard_missing": "bound whole process exit including blocking DNS lookup on runtime drop",
+  "root_cause": "Shutdown close timeout cannot bound the blocking getaddrinfo resolver thread during tokio runtime drop",
+  "example": "close timeout fires, tokio runtime drop waits for spawn_blocking resolver lookup beyond limit",
+  "fix_example": "Bound the whole process exit, including blocking DNS lookups on runtime drop",
+  "trap": "Cancelling the future does not stop the blocking getaddrinfo thread",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amaru-oss/amaru-light",
+    "pr_number": 776,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by orp-bot (Apache-2.0); verbatim comment not stored. Source: https://github.com/amaru-oss/amaru-light/pull/776#discussion_r5085512996 at runtime/src/compose.rs:76.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

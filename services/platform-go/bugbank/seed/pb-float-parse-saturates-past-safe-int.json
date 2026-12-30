@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-float-parse-saturates-past-safe-int",
+  "bank": "production",
+  "language": "Rust",
+  "class": "float-parse-saturates-past-safe-int",
+  "category": "api-contract",
+  "trigger": "parse_non_negative_int accepts f64 at 2^64 saturating to usize::MAX beyond MAX_SAFE_INTEGER",
+  "guard_missing": "Cap both u64 and f64 branches at 2^53 minus one safe integer",
+  "root_cause": "parse_non_negative_int accepts floats up to 2^64 that saturate to usize::MAX, beyond the JS safe integer range",
+  "example": "Input 18446744073709551616.0 passes usize::MAX check and saturates to usize::MAX instead of error",
+  "fix_example": "Cap both u64 and f64 branches at 2^53 minus one safe integer",
+  "trap": "Inputs always constrained to JS safe integers or parsed as integer strings",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ttulttul/Ferrum",
+    "pr_number": 492,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ttulttul (NOASSERTION); verbatim comment not stored. Source: https://github.com/ttulttul/Ferrum/pull/492#discussion_r4849850683 at src/voice/synthesis.rs:165.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rebind-leaves-builtin-key-active",
+  "bank": "production",
+  "language": "Python",
+  "class": "rebind-leaves-builtin-key-active",
+  "category": "security",
+  "trigger": "Rebinding prompt.paste leaves Textual Ctrl+V widget binding active bypassing rule",
+  "guard_missing": "Suppress widget fallback binding when shortcut is rebound",
+  "root_cause": "Rebinding prompt.paste leaves Textual's built-in Ctrl+V widget binding active, bypassing the paste policy",
+  "example": "Password dialog Ctrl+V pastes multiline clipboard bypassing first-line restriction",
+  "fix_example": "Suppress the widget fallback binding when the shortcut is rebound",
+  "trap": "Widget binding overridden or paste policy applied in action itself",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Kerkov-Security/kerkov",
+    "pr_number": 772,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jianyihuang (Apache-2.0); verbatim comment not stored. Source: https://github.com/Kerkov-Security/kerkov/pull/772#discussion_r5078037635 at src/kerkov/tui/keymap.py:323.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

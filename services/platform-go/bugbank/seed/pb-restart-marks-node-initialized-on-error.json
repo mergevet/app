@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-restart-marks-node-initialized-on-error",
+  "bank": "production",
+  "language": "Rust",
+  "class": "restart-marks-node-initialized-on-error",
+  "category": "error-handling",
+  "trigger": "Restart path ignores Node::init error and marks node initialized",
+  "guard_missing": "preserve init Result and set initialized only on Ok",
+  "root_cause": "Restart path discards Node::init error and marks node initialized anyway",
+  "example": "Node whose re-init returns Err keeps ticking with failed hardware",
+  "fix_example": "Preserve init Result and set initialized only on Ok",
+  "trap": "Discarding Result from init and treating non-panic as success",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "softmata/horus",
+    "pr_number": 216,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/softmata/horus/pull/216#discussion_r4055630352 at horus_core/src/scheduling/primitives.rs:191.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

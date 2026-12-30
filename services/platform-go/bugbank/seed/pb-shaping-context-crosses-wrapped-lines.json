@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shaping-context-crosses-wrapped-lines",
+  "bank": "production",
+  "language": "Go",
+  "class": "shaping-context-crosses-wrapped-lines",
+  "category": "ui-state",
+  "trigger": "Paragraph shaped as one run including wrapped line breaks without newline",
+  "guard_missing": "shape each visual line separately rather than the whole paragraph",
+  "root_cause": "Paragraph shaped as one run so wrapped lines shape with context from previous line",
+  "example": "Character at start of wrapped line shaped using context from end of previous line",
+  "fix_example": "Shape each visual line separately instead of whole paragraph",
+  "trap": "Shaping paragraph run while ignoring soft line wraps",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "go-text/shaping",
+    "pr_number": 4,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by stuartmscott (NOASSERTION); verbatim comment not stored. Source: https://github.com/go-text/shaping/pull/4#discussion_r706388074 at input.go:15.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

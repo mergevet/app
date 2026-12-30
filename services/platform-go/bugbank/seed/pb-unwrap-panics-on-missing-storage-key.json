@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unwrap-panics-on-missing-storage-key",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unwrap-panics-on-missing-storage-key",
+  "category": "error-handling",
+  "trigger": "get_cv unwraps storage get and panics for unknown owner",
+  "guard_missing": "use unwrap_or to return an empty CV when key missing",
+  "root_cause": "get_cv unwraps storage get and panics when owner key is missing",
+  "example": "Querying get_cv for a never-initialized owner traps the contract",
+  "fix_example": "Use unwrap_or to return an empty CV when key missing",
+  "trap": "Calling unwrap on optional contract storage lookups",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "paltalabs/create-soroban-dapp",
+    "pr_number": 57,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by yripper (Apache-2.0); verbatim comment not stored. Source: https://github.com/paltalabs/create-soroban-dapp/pull/57#discussion_r1731960565 at soroban-react-dapp/contracts/cv/src/lib.rs:62.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

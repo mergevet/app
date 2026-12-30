@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-eprintln-notices-corrupt-fullscreen-menu",
+  "bank": "production",
+  "language": "Rust",
+  "class": "eprintln-notices-corrupt-fullscreen-menu",
+  "category": "ui-state",
+  "trigger": "Background endpoint poll calls resolve_default_lwd_url writing unreachable notices with eprintln",
+  "guard_missing": "route default endpoint notices through the disabled-aware logger or TUI channel",
+  "root_cause": "Background endpoint poll calls resolve_default_lwd_url which writes notices with eprintln over the full-screen menu",
+  "example": "Unavailable default endpoint prints failover notice over the menu while log is off",
+  "fix_example": "Route default endpoint notices through the disabled-aware logger or TUI channel",
+  "trap": "Printing diagnostics directly to stderr inside a full-screen terminal UI",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "craftsoldier/zorg",
+    "pr_number": 59,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/craftsoldier/zorg/pull/59#discussion_r4456688302 at src/main.rs:562.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-const-field-type-misses-named-struct",
+  "bank": "production",
+  "language": "Go",
+  "class": "const-field-type-misses-named-struct",
+  "category": "api-contract",
+  "trigger": "constObjectFieldType handles only StructType returning UnknownType for named struct fields",
+  "guard_missing": "Unwrap named struct types before deriving const object field types",
+  "root_cause": "constObjectFieldType derives field types only for *StructType, returning UnknownType for named struct fields",
+  "example": "Cached ConstObject of named struct yields integer literals lacking i32 type during lowering",
+  "fix_example": "Unwrap named struct types before deriving const object field types",
+  "trap": "Named structs always resolved to StructType or literals typed elsewhere",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Ferret-Language/Ferret",
+    "pr_number": 35,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/Ferret-Language/Ferret/pull/35#discussion_r3016815919 at internal/ir/hir/generate.go:628.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

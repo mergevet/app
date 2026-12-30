@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-replacement-insert-drops-suspension-fields",
+  "bank": "production",
+  "language": "Rust",
+  "class": "replacement-insert-drops-suspension-fields",
+  "category": "security",
+  "trigger": "Replacement user row omits status suspended_reason and suspended_at columns",
+  "guard_missing": "carry suspension fields from old user into replacement insert",
+  "root_cause": "Replacement user insert omits status, suspended_reason and suspended_at, giving a suspended actor a fresh active row",
+  "example": "Suspended actor gets fresh active row and passes ensure_active during sign-in",
+  "fix_example": "Carry suspension fields from the old user into the replacement insert",
+  "trap": "Inserting a fresh row with column defaults instead of copying account state",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "divinevideo/keycast",
+    "pr_number": 247,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dcadenas (MIT); verbatim comment not stored. Source: https://github.com/divinevideo/keycast/pull/247#discussion_r3634647088 at core/src/repositories/user.rs:1419.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

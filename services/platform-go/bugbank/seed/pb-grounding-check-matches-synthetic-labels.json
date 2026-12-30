@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-grounding-check-matches-synthetic-labels",
+  "bank": "production",
+  "language": "Rust",
+  "class": "grounding-check-matches-synthetic-labels",
+  "category": "security",
+  "trigger": "Quote verification matches synthetic prompt field labels and three-character substrings",
+  "guard_missing": "Build searchable text from values only and require word-bounded minimum quote",
+  "root_cause": "Quote verification searches synthetic prompt field labels and three-character substrings, letting a quoted label pass grounding",
+  "example": "Model returns quoted title label as evidence and passes grounding check",
+  "fix_example": "Build searchable text from values only and require a word-bounded minimum quote",
+  "trap": "Grounding text excludes labels and quotes require word boundaries",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Atharva-Kanherkar/bridge-harness",
+    "pr_number": 1848,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Atharva-Kanherkar (MIT); verbatim comment not stored. Source: https://github.com/Atharva-Kanherkar/bridge-harness/pull/1848#discussion_r5055525747 at src-tauri/bridge-core/src/trails/place.rs:297.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

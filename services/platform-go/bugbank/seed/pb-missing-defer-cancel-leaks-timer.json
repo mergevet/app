@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-defer-cancel-leaks-timer",
+  "bank": "production",
+  "language": "Go",
+  "class": "missing-defer-cancel-leaks-timer",
+  "category": "resource-lifecycle",
+  "trigger": "Advertise derives timeout context but never defers cancel, timer stays until ttl",
+  "guard_missing": "Defer the context cancel function right after derivation",
+  "root_cause": "Advertise derives a timeout context but never calls cancel, leaving its timer and goroutine alive until expiry",
+  "example": "Every gossip Advertise call leaves its five minute timer and goroutine alive until expiry",
+  "fix_example": "Defer the context cancel function immediately after deriving the timeout context",
+  "trap": "Context derived from a short-lived parent or cancel called on every path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wetware/casm",
+    "pr_number": 38,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lthibault (NOASSERTION); verbatim comment not stored. Source: https://github.com/wetware/casm/pull/38#discussion_r866939480 at pkg/pex/pex.go:171.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

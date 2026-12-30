@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cancelled-request-claimed-by-stale-answer",
+  "bank": "production",
+  "language": "Rust",
+  "class": "cancelled-request-claimed-by-stale-answer",
+  "category": "data-integrity",
+  "trigger": "Teardown leaves interaction_resolutions empty so stale answer claims cancelled request",
+  "guard_missing": "Write cancellation resolution into same dedup table claim_interaction checks",
+  "root_cause": "Teardown leaves interaction_resolutions empty so guard lets response claim cancelled request",
+  "example": "After Stop, stale card response claims interaction since only subagent_ended resolutions rejected",
+  "fix_example": "Write cancellation resolution into dedup table claim_interaction checks before clearing",
+  "trap": "Cancellation marks resolution reason checked by payload guard",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Atharva-Kanherkar/bridge-harness",
+    "pr_number": 1902,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Atharva-Kanherkar (MIT); verbatim comment not stored. Source: https://github.com/Atharva-Kanherkar/bridge-harness/pull/1902#discussion_r5075095571 at src-tauri/bridge-core/src/pending_requests.rs:137.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

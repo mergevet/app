@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pii-logged-to-console-in-production",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "pii-logged-to-console-in-production",
+  "category": "security",
+  "trigger": "Auto-block action logged with console.log including user display names",
+  "guard_missing": "use appLog or guard behind DEV and drop display names",
+  "root_cause": "Auto-block action logged to console.log with user display names in production",
+  "example": "Production console records display names of auto-blocked users",
+  "fix_example": "Use appLog or guard behind DEV and drop display names",
+  "trap": "Logging user identifiers with raw console in production",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "imaoreo/free-grind",
+    "pr_number": 60,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/imaoreo/free-grind/pull/60#discussion_r3293429546 at src/services/api/profileMethods.ts:232.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

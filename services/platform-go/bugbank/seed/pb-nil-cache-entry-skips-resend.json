@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nil-cache-entry-skips-resend",
+  "bank": "production",
+  "language": "Go",
+  "class": "nil-cache-entry-skips-resend",
+  "category": "data-integrity",
+  "trigger": "Cache entry with nil value found but no resend logic runs",
+  "guard_missing": "handle nil-value entries so delayed transactions are resent",
+  "root_cause": "Cache entry with nil value found but no resend logic runs",
+  "example": "Transaction marked nil after send never resends when delay passes",
+  "fix_example": "Handle nil-value entries so delayed transactions are resent",
+  "trap": "Adding nil placeholder without handling it on lookup",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shutter-network/encrypting-rpc-server",
+    "pr_number": 64,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ylembachar (unknown); verbatim comment not stored. Source: https://github.com/shutter-network/encrypting-rpc-server/pull/64#discussion_r1789680900 at src/cache/cache.go:99.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

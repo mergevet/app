@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unknown-marketplace-silently-fails",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unknown-marketplace-silently-fails",
+  "category": "error-handling",
+  "trigger": "Constructor accepts marketplace lacking advertising config without throwing clear error",
+  "guard_missing": "Throw explicit error when provided marketplace has no advertising endpoint",
+  "root_cause": "Constructor accepts a marketplace lacking advertising config without throwing a clear error",
+  "example": "User picks marketplace without advertising and client silently fails instead of clear error",
+  "fix_example": "Throw an explicit error when the provided marketplace has no advertising endpoint",
+  "trap": "All marketplaces have advertising or caller validates beforehand",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ScaleLeap/amazon-advertising-api-sdk",
+    "pr_number": 287,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by moltar (MIT); verbatim comment not stored. Source: https://github.com/ScaleLeap/amazon-advertising-api-sdk/pull/287#discussion_r397033006 at src/o-auth-client.ts:48.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

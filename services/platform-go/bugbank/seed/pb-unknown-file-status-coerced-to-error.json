@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unknown-file-status-coerced-to-error",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unknown-file-status-coerced-to-error",
+  "category": "error-handling",
+  "trigger": "Ingest status mapping marks all files not in progress or completed as error",
+  "guard_missing": "Return file unchanged for statuses other than in-progress or completed",
+  "root_cause": "Ingest status mapping marks every file not in progress or completed as error, including queued files",
+  "example": "Queued file not yet started gets status error and shows failed in upload list",
+  "fix_example": "Return the file unchanged for statuses other than in-progress or completed",
+  "trap": "Only progress and completed states exist or error is explicit server status",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Center-for-AI-Innovation/uiuc-chat-frontend",
+    "pr_number": 522,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Center-for-AI-Innovation/uiuc-chat-frontend/pull/522#discussion_r2692727747 at src/components/UIUC-Components/GitHubIngestForm.tsx:243.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

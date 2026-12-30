@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-site-list-skips-ablation-guard",
+  "bank": "production",
+  "language": "Python",
+  "class": "empty-site-list-skips-ablation-guard",
+  "category": "data-integrity",
+  "trigger": "configured_sites is empty tuple for embedding memory injection so membership guard is skipped",
+  "guard_missing": "Raise when configured_sites is empty instead of skipping the target-site check",
+  "root_cause": "configured_sites is empty for embedding memory injection, so the membership guard is skipped and unablated runs record success",
+  "example": "zero_engram_site runs unablated with max_abs_diff 0 while recording success",
+  "fix_example": "Raise an error when configured_sites is empty instead of skipping the target-site check",
+  "trap": "Configured sites always non-empty for every injection mode",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "supernovae/model-lab",
+    "pr_number": 919,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TarsBot-lab (MIT); verbatim comment not stored. Source: https://github.com/supernovae/model-lab/pull/919#discussion_r5029567559 at src/klab/grmc/compartmentalization.py:197.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

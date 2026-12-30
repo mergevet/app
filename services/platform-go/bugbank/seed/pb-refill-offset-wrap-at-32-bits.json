@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-refill-offset-wrap-at-32-bits",
+  "bank": "production",
+  "language": "Rust",
+  "class": "refill-offset-wrap-at-32-bits",
+  "category": "data-integrity",
+  "trigger": "now_ms exceeds 32-bit packed offset after 49.7 days uptime",
+  "guard_missing": "store full-width timestamps or compute elapsed from u128 arithmetic",
+  "root_cause": "Token bucket packs unbounded monotonic timestamp into 32-bit field that wraps after 49.7 days",
+  "example": "Uptime past 49.7 days makes elapsed enormous and bucket refills to capacity every call",
+  "fix_example": "Store full-width timestamps or compute elapsed from u128 arithmetic",
+  "trap": "Packing an unbounded monotonic timestamp into 32 bits",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "false-systems/rauta",
+    "pr_number": 58,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/false-systems/rauta/pull/58#discussion_r2968272196 at control/src/proxy/rate_limiter.rs:229.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

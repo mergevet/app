@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stuck-return-drops-queued-followup",
+  "bank": "production",
+  "language": "Python",
+  "class": "stuck-return-drops-queued-followup",
+  "category": "data-integrity",
+  "trigger": "Empty or output-limit reply returns stuck with queued follow-up still pending",
+  "guard_missing": "Deliver queued messages before returning from unusable reply path",
+  "root_cause": "Empty or output-limit reply returns stuck with a queued follow-up still pending",
+  "example": "First reply empty with queued follow-up leaves queue ready and follow-up never sent",
+  "fix_example": "Deliver queued messages before returning from the unusable reply path",
+  "trap": "Scheduler drains queue outside run_loop or stuck state retries",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Kerkov-Security/kerkov",
+    "pr_number": 781,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jianyihuang (Apache-2.0); verbatim comment not stored. Source: https://github.com/Kerkov-Security/kerkov/pull/781#discussion_r5079282916 at src/kerkov/core/conversation_engine.py:974.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

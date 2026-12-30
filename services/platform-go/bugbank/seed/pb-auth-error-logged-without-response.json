@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-auth-error-logged-without-response",
+  "bank": "production",
+  "language": "Go",
+  "class": "auth-error-logged-without-response",
+  "category": "error-handling",
+  "trigger": "Admin token error path logs only and never writes JSON error response",
+  "guard_missing": "write JSONErrorResponse before returning on token error",
+  "root_cause": "Admin token error path logs only and never writes the JSON error response, leaving the client waiting",
+  "example": "Invalid admin token leaves karavictl waiting with no error body from proxy",
+  "fix_example": "Write JSONErrorResponse before returning on token error",
+  "trap": "Logging an auth failure without sending the client a response",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dell/karavi-authorization",
+    "pr_number": 223,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by atye (Apache-2.0); verbatim comment not stored. Source: https://github.com/dell/karavi-authorization/pull/223#discussion_r1156249641 at internal/web/middleware.go:138.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

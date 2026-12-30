@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-result-not-checked-against-lease",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stale-result-not-checked-against-lease",
+  "category": "data-integrity",
+  "trigger": "late accepts result whenever attempt exists without checking fencing number ever issued",
+  "guard_missing": "Verify claim.host held a lease with that fencing number before storing",
+  "root_cause": "late accepts a result whenever the attempt exists without verifying the host held a lease with that fencing number",
+  "example": "Host sends made-up fencing number and result stored for a lease that never existed",
+  "fix_example": "Verify the claim host held a lease with that fencing number before storing the result",
+  "trap": "Fencing numbers trusted from Host or only issued values accepted elsewhere",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amaru-oss/amaru-light",
+    "pr_number": 769,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by orp-bot (Apache-2.0); verbatim comment not stored. Source: https://github.com/amaru-oss/amaru-light/pull/769#discussion_r5082975094 at runtime/src/store/executions/leases.rs:150.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

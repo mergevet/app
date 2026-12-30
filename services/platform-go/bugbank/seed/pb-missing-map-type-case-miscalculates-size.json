@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-map-type-case-miscalculates-size",
+  "bank": "production",
+  "language": "Go",
+  "class": "missing-map-type-case-miscalculates-size",
+  "category": "api-contract",
+  "trigger": "sharedScalarSizeAlign lists pointer, ref, rawptr, func but omits MapType",
+  "guard_missing": "Include MapType among pointer-sized cases or reject maps consistently",
+  "root_cause": "sharedScalarSizeAlign lists pointer, ref, rawptr and func but omits MapType, so maps hit the fallback size calculation",
+  "example": "Aggregate with map element type hits fallback and computes wrong size or error",
+  "fix_example": "Include MapType among pointer-sized cases or reject maps consistently",
+  "trap": "MapType never reaches sharedScalarSizeAlign or handled by default",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Ferret-Language/Ferret",
+    "pr_number": 41,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/Ferret-Language/Ferret/pull/41#discussion_r3068281524 at internal/backend/aggregate_layout.go:178.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

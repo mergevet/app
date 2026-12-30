@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unreadable-snapshot-drops-live-marker",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unreadable-snapshot-drops-live-marker",
+  "category": "data-integrity",
+  "trigger": "Unreadable live snapshot leaves text empty so parsed.live is false",
+  "guard_missing": "no resume or quarantine when live snapshot read fails",
+  "root_cause": "Unreadable live snapshot leaves text empty so parsed.live is false and compaction skips the live file",
+  "example": "Read throws, findLiveSnapshotEntry matches only live true, compaction skips the file and writes a new archive",
+  "fix_example": "Do not resume or quarantine when reading the live snapshot fails",
+  "trap": "Treating an unreadable live file as a non-live ordinary archive",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ai-ecoverse/slicc",
+    "pr_number": 4152,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by trieloff (Apache-2.0); verbatim comment not stored. Source: https://github.com/ai-ecoverse/slicc/pull/4152#discussion_r4393360103 at packages/webapp/src/transcript/frozen-archive-writer.ts:458.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

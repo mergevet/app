@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-box-from-raw-drops-borrowed-pointer",
+  "bank": "production",
+  "language": "Rust",
+  "class": "box-from-raw-drops-borrowed-pointer",
+  "category": "resource-lifecycle",
+  "trigger": "temporary Box::from_raw drops owned function pointer when callback panics",
+  "guard_missing": "reborrow raw pointer as reference without taking ownership",
+  "root_cause": "Temporary Box::from_raw drops owned function pointer when callback panics",
+  "example": "Panic inside boxed callback frees function still owned by caller",
+  "fix_example": "Reborrow raw pointer as reference without taking ownership",
+  "trap": "Wrapping borrowed raw pointer in Box for a single call",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "zpp-2022-rust-seastar/seastar-rs",
+    "pr_number": 40,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by piodul (unknown); verbatim comment not stored. Source: https://github.com/zpp-2022-rust-seastar/seastar-rs/pull/40#discussion_r1158745370 at seastar/src/ffi_utils.rs:24.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

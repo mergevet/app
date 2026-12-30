@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-initial-metadata-never-hydrated",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "empty-initial-metadata-never-hydrated",
+  "category": "ui-state",
+  "trigger": "Form initializes metadata to empty object instead of cached query data",
+  "guard_missing": "Hydrate initial metadata from query cache or fetched course metadata",
+  "root_cause": "Form initializes metadata to an empty object instead of the cached query data, so the branding form renders blank",
+  "example": "Branding form always shows blank intro message because initialMetadata is empty object",
+  "fix_example": "Hydrate initial metadata from the query cache or fetched course metadata",
+  "trap": "Metadata loaded later through effect or empty object filled before render",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Center-for-AI-Innovation/uiuc-chat-frontend",
+    "pr_number": 522,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Center-for-AI-Innovation/uiuc-chat-frontend/pull/522#discussion_r2692727805 at src/components/UIUC-Components/BrandingForm.tsx:37.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}
