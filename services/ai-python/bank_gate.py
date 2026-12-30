@@ -26,7 +26,8 @@ four evidence-backed rules:
   first-token/short-literal edges, and zero-length chunk progress claims).
   Each family matches both the claim wording and the cited evidence, so
   the same words describing a real defect survive;
-* duplicates: a later finding repeating the same mechanism and citation;
+* duplicates: a later finding citing the same file, line and quoted
+  evidence, whatever its title wording;
 * guard-present twins: the finding claims a guard is missing while the
   cited evidence line itself contains that guard.
 
@@ -737,8 +738,9 @@ _FINGERPRINT_NOCONTENTS_EVIDENCE = re.compile(
     r"\bjob\.Contents\s*=\s*nil\b", re.IGNORECASE
 )
 _SNAPSHOT_NUL_KEY_CLAIM = re.compile(
-    r"\b(?:snapshot|storage\s+(?:id|key)s?|job\s+id)\b[^\n]{0,120}(?:\bNUL\b|\\x00)"
-    r"|(?:\bNUL\b|\\x00)[^\n]{0,120}\b(?:snapshot|storage\s+(?:id|key)s?|job\s+id)\b",
+    r"\b(?:snapshot|storage\s+(?:ids?|keys?)|tenant[- ]scoped\s+(?:job\s+)?(?:ids?|keys?)|job\s+ids?)\b"
+    r"[^\n]{0,120}(?:\bNUL\b|\\x00)"
+    r"|(?:\bNUL\b|\\x00)[^\n]{0,120}\b(?:snapshot|storage\s+(?:ids?|keys?)|tenant[- ]scoped\s+(?:job\s+)?(?:ids?|keys?)|job\s+ids?)\b",
     re.IGNORECASE,
 )
 _SNAPSHOT_NUL_KEY_EVIDENCE = re.compile(
@@ -1376,13 +1378,60 @@ def _guard_present_twin(finding: Mapping[str, Any]) -> bool:
     return False
 
 
-def _dedupe_key(finding: Mapping[str, Any], resolved: str | None) -> tuple[str, int, str]:
+def _dedupe_key(finding: Mapping[str, Any], resolved: str | None) -> tuple[str, int]:
     name = resolved or str(finding.get("file") or "").strip()
     line = finding.get("line")
     line_num = line if isinstance(line, int) and not isinstance(line, bool) else 0
-    title = _normalize(str(finding.get("title") or "")).lower()
+    return (name, line_num)
+
+
+_DEDUPE_STOPWORDS = frozenset({
+    "a", "also", "an", "and", "are", "as", "at", "be", "by", "for", "from",
+    "in", "into", "is", "it", "its", "of", "on", "or", "that", "the", "this",
+    "to", "when", "while", "with", "without",
+})
+_DEDUPE_WORD = re.compile(r"[a-z0-9]+")
+_DEDUPE_OPERATOR = re.compile(r"<=|>=|==|!=|<|>")
+
+
+def _title_mechanism_tokens(title: str) -> set[str]:
+    tokens: set[str] = set()
+    for word in _DEDUPE_WORD.findall(_split_identifiers(title).lower()):
+        if word in _DEDUPE_STOPWORDS:
+            continue
+        if word.endswith("ies") and len(word) > 4:
+            word = word[:-3] + "y"
+        elif word.endswith("ing") and len(word) > 5:
+            word = word[:-3]
+        elif word.endswith("ed") and len(word) > 4:
+            word = word[:-2]
+        elif word.endswith("s") and len(word) > 3 and not word.endswith("ss"):
+            word = word[:-1]
+        tokens.add(word)
+    return tokens
+
+
+def _same_mechanism_duplicate(
+    finding: Mapping[str, Any], prior: Mapping[str, Any]
+) -> bool:
     evidence = _normalize(str(finding.get("evidence") or "")).lower()
-    return (name, line_num, title + "|" + evidence[:120])
+    prior_evidence = _normalize(str(prior.get("evidence") or "")).lower()
+    if not evidence or not prior_evidence:
+        return False
+    if evidence not in prior_evidence and prior_evidence not in evidence:
+        return False
+    title = _normalize(str(finding.get("title") or "")).lower()
+    prior_title = _normalize(str(prior.get("title") or "")).lower()
+    if title and title == prior_title:
+        return True
+    if _DEDUPE_OPERATOR.findall(title) != _DEDUPE_OPERATOR.findall(prior_title):
+        return False
+    left = _title_mechanism_tokens(title)
+    right = _title_mechanism_tokens(prior_title)
+    if not left or not right:
+        return False
+    shared = len(left & right)
+    return shared >= 2 and shared / len(left | right) >= 0.35
 
 
 def _corroborated(finding: Mapping[str, Any], hints: list[Any]) -> bool:
@@ -2758,7 +2807,7 @@ def apply_bank_gate(
     raw_contents = job.get("contents") or []
     contents = _contents_map(raw_contents)
     kept: list[dict[str, Any]] = []
-    seen: set[tuple[str, int, str]] = set()
+    by_citation: dict[tuple[str, int], list[dict[str, Any]]] = {}
     for raw in findings:
         if not isinstance(raw, dict):
             continue
@@ -2774,10 +2823,11 @@ def apply_bank_gate(
             continue
         if _guard_present_twin(finding):
             continue
-        key = _dedupe_key(finding, resolved)
-        if key in seen:
+        citation = _dedupe_key(finding, resolved)
+        peers = by_citation.setdefault(citation, [])
+        if any(_same_mechanism_duplicate(finding, prior) for prior in peers):
             continue
-        seen.add(key)
+        peers.append(finding)
         if _corroborated(finding, hints):
             finding["validated"] = True
         kept.append(finding)

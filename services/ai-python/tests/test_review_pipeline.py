@@ -1603,6 +1603,60 @@ class BankGateTests(unittest.TestCase):
         result = apply_bank_gate({**GATE_JOB, "bug_bank_hints": [HINT]}, [style, style_claiming_failure])
         self.assertEqual([f["title"] for f in result], ["Style-only refactor hides missing error check"])
 
+    def test_same_line_and_evidence_merge_across_title_wording(self):
+        evidence = "with open(path, encoding='utf-8') as f:"
+        first = gate_finding(
+            title="Truncated return path never cancels the upstream reader",
+            evidence=evidence,
+        )
+        duplicate = gate_finding(
+            title="Oversized chunk return path skips reader cancel",
+            evidence=evidence,
+            severity="high",
+        )
+        other_line = gate_finding(
+            title="Unclosed file handle on early error",
+            evidence="return list(csv.reader(f))",
+            line=3,
+        )
+        same_line_other_evidence = gate_finding(
+            title="Reader opened without context exit",
+            evidence="list(csv.reader(f))",
+            line=3,
+        )
+        result = apply_bank_gate(
+            {**GATE_JOB, "bug_bank_hints": [HINT]},
+            [first, duplicate, other_line, same_line_other_evidence],
+        )
+        self.assertEqual(
+            [f["title"] for f in result],
+            [
+                first["title"],
+                "Unclosed file handle on early error",
+                "Reader opened without context exit",
+            ],
+        )
+
+    def test_reversed_comparison_titles_are_not_merged(self):
+        line = "if size > minimum or size < maximum:"
+        lower = gate_finding(
+            title="Minimum size comparison uses > instead of <",
+            evidence=line,
+        )
+        upper = gate_finding(
+            title="Maximum size comparison uses < instead of >",
+            evidence=line,
+        )
+        result = self._gate_with(line, lower, upper)
+        self.assertEqual([f["title"] for f in result], [lower["title"], upper["title"]])
+
+    def test_identical_short_title_duplicates_still_merge(self):
+        line = "if lock != nil { unlock(lock) }"
+        first = gate_finding(title="Deadlock", evidence=line)
+        duplicate = gate_finding(title="Deadlock", evidence=line, severity="high")
+        result = self._gate_with(line, first, duplicate)
+        self.assertEqual([f["title"] for f in result], ["Deadlock"])
+
     def test_duplicates_are_dropped_but_distinct_findings_kept(self):
         first = gate_finding()
         duplicate = gate_finding(severity="high")
@@ -3333,6 +3387,36 @@ class BankGateDocumentedBehaviorFamilyTests(unittest.TestCase):
         )
         self.assertEqual(self._gate(content, rejected), [])
         self.assertEqual(self._gate(content, accepted), [])
+
+    def test_snapshot_nul_separator_plural_tenant_scoped_title_suppressed(self):
+        scoped = "storageID := scopedJobID(jobID, tenant)"
+        check = 'if dto == nil || (dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID)) {'
+        content = "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n" + scoped + "\n" + check + "\n}\n"
+        rejected = gate_finding(
+            title="Tenant-scoped job IDs with NUL separator are rejected on load",
+            evidence=check,
+            line=3,
+            file="persistence.go",
+        )
+        accepted = gate_finding(
+            title="Tenant-scoped job IDs with NUL separator are accepted on load",
+            evidence=check,
+            line=3,
+            file="persistence.go",
+        )
+        self.assertEqual(self._gate(content, rejected), [])
+        self.assertEqual(self._gate(content, accepted), [])
+
+    def test_tenant_scoped_nul_title_kept_without_namespace_context(self):
+        check = 'if dto == nil || (dto.Job.JobID != id && !strings.HasSuffix(id, "\\x00"+dto.Job.JobID)) {'
+        content = "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n" + check + "\n}\n"
+        finding = gate_finding(
+            title="Tenant-scoped job IDs with NUL separator are rejected on load",
+            evidence=check,
+            line=2,
+            file="persistence.go",
+        )
+        self.assertEqual(len(self._gate(content, finding)), 1)
 
     def test_snapshot_nul_separator_finding_kept_without_namespace_context(self):
         check = 'if dto == nil || (dto.Job.JobID != id && !strings.HasSuffix(id, "\\x00"+dto.Job.JobID)) {'
