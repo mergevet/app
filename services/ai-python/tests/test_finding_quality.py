@@ -366,6 +366,172 @@ class FindingQualityTests(unittest.TestCase):
         self.assertIn("OAuth scope constant requests repo write access beyond identity", titles)
         self.assertIn("Secret screening bypass on continuation lines", titles)
 
+    def test_guard_is_invalidated_by_collection_mutation(self):
+        source = """function first(items) {
+  if (!items || items.length === 0) {
+    return null;
+  }
+  items.clear();
+  return items[0];
+}
+"""
+        item = finding(
+            "low",
+            "Index out of range on empty value in first",
+            file="a.js",
+            line=6,
+            evidence="return items[0];",
+        )
+        self.assertFalse(is_speculative_finding(item, source))
+
+    def test_unfamiliar_impact_wording_is_kept(self):
+        item = finding(
+            "low",
+            ">= operator rejects the supported maximum size",
+            file="a.ts",
+            line=1,
+            evidence="if (size >= MAX_SIZE) return false;",
+        )
+        self.assertFalse(
+            is_speculative_finding(item, "if (size >= MAX_SIZE) return false;\n")
+        )
+
+    def test_deferred_callback_throw_is_not_treated_as_handled(self):
+        source = """function run(cb) {
+  try {
+    setTimeout(() => {
+      cb();
+      throw new Error("boom");
+    }, 0);
+  } catch (err) {
+    return null;
+  }
+}
+"""
+        nested = finding(
+            "low",
+            "Function throws Error inside callback",
+            file="a.js",
+            line=4,
+            evidence='throw new Error("boom");',
+        )
+        inline = finding(
+            "low",
+            "Function throws Error inside callback",
+            file="a.js",
+            line=3,
+            evidence='setTimeout(() => { throw new Error("boom"); }, 0);',
+        )
+        self.assertFalse(is_speculative_finding(nested, source))
+        self.assertFalse(is_speculative_finding(inline, source))
+
+    def test_guard_must_match_first_element_access(self):
+        source = """def first(items):
+    if not items:
+        return None
+    return items[1]
+"""
+        item = finding(
+            "low",
+            "Index out of range on empty value in first",
+            file="a.py",
+            line=4,
+            evidence="return items[1]",
+        )
+        self.assertFalse(is_speculative_finding(item, source))
+
+    def test_guard_must_reach_the_cited_branch(self):
+        source = """def first(items, enabled):
+    if enabled:
+        if not items:
+            return None
+    else:
+        return items[0]
+"""
+        item = finding(
+            "low",
+            "Index out of range on empty value in first",
+            file="a.py",
+            line=6,
+            evidence="return items[0]",
+        )
+        self.assertFalse(is_speculative_finding(item, source))
+
+    def test_guard_block_must_exit_unconditionally(self):
+        source = """def first(items, enabled):
+    if not items:
+        if enabled:
+            return None
+    return items[0]
+"""
+        item = finding(
+            "low",
+            "Index out of range on empty value in first",
+            file="a.py",
+            line=5,
+            evidence="return items[0]",
+        )
+        self.assertFalse(is_speculative_finding(item, source))
+
+    def test_non_idempotent_cleanup_repeat_is_kept(self):
+        source = """def cleanup(pending, task):
+    pending.remove(task)
+    pending.remove(task)
+"""
+        item = finding(
+            "low",
+            "pending.remove called a second time",
+            file="a.py",
+            line=3,
+            evidence="pending.remove(task)",
+        )
+        self.assertFalse(is_speculative_finding(item, source))
+
+    def test_specific_except_clause_must_match_exception_type(self):
+        source = """def divide(a, b):
+    try:
+        return a / b
+    except ValueError:
+        return 0
+"""
+        item = finding(
+            "low",
+            "Division by zero raises ZeroDivisionError",
+            file="a.py",
+            line=3,
+            evidence="return a / b",
+        )
+        self.assertFalse(is_speculative_finding(item, source))
+        broad = source.replace("except ValueError:", "except Exception:")
+        self.assertTrue(is_speculative_finding(item, broad))
+
+    def test_negated_handled_claim_is_kept(self):
+        source = """def parse(blob, schema):
+    return loads(blob)
+"""
+        item = finding(
+            "low",
+            "No parse errors are caught for malformed input",
+            file="a.py",
+            line=2,
+            evidence="return loads(blob)",
+        )
+        self.assertFalse(is_speculative_finding(item, source))
+
+    def test_short_circuit_nil_guard_suppresses_medium_not_high(self):
+        source = """def check(dto, id):
+    if dto is None or dto.Job.JobID != id:
+        return 1
+    return 0
+"""
+        evidence = "if dto is None or dto.Job.JobID != id:"
+        low = finding("low", "Nil pointer dereferenced in validation", file="a.go", line=2, evidence=evidence)
+        medium = finding("medium", "Nil job pointer dereferenced in validation", file="a.go", line=2, evidence=evidence)
+        high = finding("high", "Nil job pointer dereferenced in validation", file="a.go", line=2, evidence=evidence)
+        self.assertTrue(is_speculative_finding(low, source))
+        self.assertTrue(is_speculative_finding(medium, source))
+        self.assertFalse(is_speculative_finding(high, source))
+
 
 if __name__ == "__main__":
     unittest.main()
