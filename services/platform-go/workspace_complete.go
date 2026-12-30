@@ -620,12 +620,29 @@ func (s *userAccountStore) createAPIKeyLocked(userID, name string, scopes []stri
 		return ApiKeySummary{}, "", err
 	}
 	planSpec := planSpecFor(acct.Plan)
-	keyLimit := planSpec.APIKeysLimit
-	if keyLimit <= 0 || keyLimit > maxUserAPIKeys {
-		keyLimit = maxUserAPIKeys
+	// Admin-issued internal operator keys are not plan keys: they do
+	// not count toward the plan key limit in either direction, so
+	// operator rotation works at the limit and an internal key never
+	// blocks customer key replacement. Public creation rejects the
+	// internal scope, so customers cannot mint one. The absolute cap
+	// still bounds total keys per account.
+	if len(rec.APIKeys) >= maxUserAPIKeys {
+		return ApiKeySummary{}, "", fmt.Errorf("%w (%d allowed on %s plan)", errAPIKeyLimit, maxUserAPIKeys, planSpec.Label)
 	}
-	if len(rec.APIKeys) >= keyLimit {
-		return ApiKeySummary{}, "", fmt.Errorf("%w (%d allowed on %s plan)", errAPIKeyLimit, keyLimit, planSpec.Label)
+	if !apiKeyHasScope(scopes, internalOperatorScope) {
+		keyLimit := planSpec.APIKeysLimit
+		if keyLimit <= 0 || keyLimit > maxUserAPIKeys {
+			keyLimit = maxUserAPIKeys
+		}
+		customerKeys := 0
+		for _, existing := range rec.APIKeys {
+			if !apiKeyHasScope(existing.Scopes, internalOperatorScope) {
+				customerKeys++
+			}
+		}
+		if customerKeys >= keyLimit {
+			return ApiKeySummary{}, "", fmt.Errorf("%w (%d allowed on %s plan)", errAPIKeyLimit, keyLimit, planSpec.Label)
+		}
 	}
 
 	used := make(map[string]struct{}, len(rec.APIKeys))
