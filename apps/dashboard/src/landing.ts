@@ -1602,8 +1602,8 @@ function buildStartupProgramSection(): HTMLElement {
   const head = el('div', undefined, 'vf-landing-section-head vf-section-head-center vf-startup-head')
   head.dataset.reveal = ''
   head.append(
-    el('p', 'STARTUP PROGRAM', 'vf-landing-eyebrow vf-startup-eyebrow'),
-    el('h2', "Programs supporting MergeVet's next stage", 'vf-startup-subtitle'),
+    el('p', 'STARTUP PROGRAMS', 'vf-landing-eyebrow vf-startup-eyebrow'),
+    el('h2', "Supporting MergeVet as we build what's next.", 'vf-startup-subtitle'),
   )
 
   // Compact logo strip: one small cell per program, so later programs slot

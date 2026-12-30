@@ -1668,8 +1668,8 @@ describe('startup program section', () => {
 
       const section = sections[startupIndex]!
       expect(section.className).toContain('vf-startup-program')
-      expect(section.textContent).toContain('STARTUP PROGRAM')
-      expect(section.textContent).toContain("Programs supporting MergeVet's next stage")
+      expect(section.textContent).toContain('STARTUP PROGRAMS')
+      expect(section.textContent).toContain("Supporting MergeVet as we build what's next.")
       expect(section.textContent).not.toContain('MongoDB for Startups')
       expect(section.textContent).not.toContain('PostHog for Startups')
       expect(section.textContent).not.toContain('Accepted into the program')
