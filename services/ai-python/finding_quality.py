@@ -267,13 +267,24 @@ def _resolve_content(name: str, contents: Mapping[str, str]) -> str | None:
     normalized = name.strip().replace("\\", "/")
     if not normalized:
         return None
-    if normalized in contents:
-        return contents[normalized]
-    base = os.path.basename(normalized)
-    for path, content in contents.items():
-        clean = path.replace("\\", "/")
-        if clean == normalized or clean.endswith("/" + normalized) or os.path.basename(clean) == base:
-            return content
+    lookup = {
+        str(path).strip().replace("\\", "/"): content
+        for path, content in contents.items()
+    }
+    if normalized in lookup:
+        return lookup[normalized]
+    suffix = normalized.lstrip("/")
+    suffix_matches = [
+        content for path, content in lookup.items() if path.endswith("/" + suffix)
+    ]
+    if len(suffix_matches) == 1:
+        return suffix_matches[0]
+    base = os.path.basename(suffix)
+    base_matches = [
+        content for path, content in lookup.items() if os.path.basename(path) == base
+    ]
+    if len(base_matches) == 1:
+        return base_matches[0]
     return None
 
 
@@ -335,13 +346,20 @@ def _catch_param_matches(param: str, named: set[str]) -> bool:
     param = param.strip()
     if not param or ":" in param:
         return True
-    tokens = re.findall(r"[A-Za-z_$][\w$]*", param)
+    tokens = [
+        token
+        for token in re.findall(r"[A-Za-z_$][\w$]*", param)
+        if token not in ("final", "const")
+    ]
     types = [
         token for token in tokens
         if re.match(r"[A-Z]", token) and re.search(r"(?:Error|Exception|Throwable|Fault|Failure)$", token)
     ]
     if not types:
-        return True
+        if len(tokens) >= 2 or (tokens and tokens[0][:1].isupper()):
+            types = [tokens[0]]
+        else:
+            return True
     return any(kind.lower() in named for kind in types)
 
 
@@ -420,6 +438,12 @@ def _brace_try_handles(
                 if not _catch_param_matches(masked[paren + 1:close_paren], named):
                     continue
                 brace = masked.find("{", close_paren)
+                if brace >= 0:
+                    qualifier = masked[close_paren + 1:brace].strip()
+                    if qualifier and not re.fullmatch(
+                        r"when\s*\(\s*true\s*\)", qualifier, re.IGNORECASE
+                    ):
+                        continue
         if brace < 0:
             continue
         handler_close = _matching_brace(masked, brace)
@@ -442,8 +466,11 @@ def _python_except_handles(clause: str, named: set[str]) -> bool:
     kinds = [kind.strip() for kind in rest.split(",") if kind.strip()]
     if not kinds:
         return True
+    base_exceptions = {"systemexit", "keyboardinterrupt", "generatorexit"}
     for kind in kinds:
         last = kind.split(".")[-1].lower()
+        if last == "exception" and named & base_exceptions:
+            continue
         if last in _BROAD_HANDLERS or last in named:
             return True
     return False
@@ -508,9 +535,7 @@ def _python_handled_try(lines: list[str], index: int, named: set[str]) -> bool:
                     return False
                 j += 1
             continue
-        if re.match(r"finally\s*:", stripped):
-            break
-        j += 1
+        break
     return has_except
 
 
@@ -548,12 +573,52 @@ def _candidate_identifiers(evidence: str, cited: str) -> list[str]:
     return identifiers
 
 
+_TRIM_RHS = re.compile(r"(?:\bTrim\w*|\b(?:strip|lstrip|rstrip|trim)\w*)\s*\(")
+
+
+def _trimmed_before(lines: list[str], index: int, ident: str) -> bool:
+    start = _function_start(lines, index)
+    q = re.escape(ident)
+    pattern = re.compile(rf"(?<![=\w$]){q}\s*:?=(?!=)\s*(.+)$")
+    for j in range(index, start - 1, -1):
+        match = pattern.search(lines[j])
+        if match:
+            return bool(_TRIM_RHS.search(match.group(1)))
+    return False
+
+
+def _call_result_bounds_safe(text: str, ident: str, lines: list[str], index: int) -> bool:
+    for match in re.finditer(
+        r"(?<![\w$])(?:[A-Za-z_$][\w$]*\s*\.\s*)*([A-Za-z_$][\w$]*)\s*\(([^()]*)\)\s*\[", text
+    ):
+        args = re.findall(r"[A-Za-z_$][\w$]*", match.group(2))
+        if ident not in args:
+            continue
+        if match.group(1) not in ("Fields", "fields"):
+            return False
+        if not _trimmed_before(lines, index, ident):
+            return False
+    q = re.escape(ident)
+    for match in re.finditer(
+        rf"(?<![\w$]){q}\s*\.\s*([A-Za-z_$][\w$]*)\s*\(([^()]*)\)\s*\[", text
+    ):
+        method = match.group(1)
+        if method == "split":
+            if not match.group(2).strip() and not _trimmed_before(lines, index, ident):
+                return False
+        else:
+            return False
+    return True
+
+
 def _guard_patterns(ident: str) -> list[tuple[re.Pattern[str], str, str]]:
     q = re.escape(ident)
-    nil = r"(?:nil|null|undefined|None)"
+    nil_literal = r"(?:nil|None)"
     return [
         (re.compile(rf"(?<![\w$]){q}\s*===?\s*(?:\"\"|''|``)(?![\w$])"), "bail", "empty"),
-        (re.compile(rf"(?<![\w$]){q}\s*===?\s*{nil}(?![\w$])"), "bail", "nil"),
+        (re.compile(rf"(?<![\w$]){q}\s*===?\s*{nil_literal}(?![\w$])"), "bail", "nil"),
+        (re.compile(rf"(?<![\w$]){q}\s*===?\s*null(?![\w$])"), "bail", "null"),
+        (re.compile(rf"(?<![\w$]){q}\s*===?\s*undefined(?![\w$])"), "bail", "undefined"),
         (re.compile(rf"\blen\s*\(\s*{q}\s*\)\s*(?:===?\s*0|<=?\s*0|<\s*1)(?![\w$])"), "bail", "empty"),
         (re.compile(rf"(?<![\w$]){q}\s*\.\s*(?:length|size|Length)\s*(?:===?\s*0|<=?\s*0|<\s*1)(?![\w$])"), "bail", "empty"),
         (re.compile(rf"!\s*{q}\s*\.\s*(?:length|size)\b"), "bail", "empty"),
@@ -563,20 +628,28 @@ def _guard_patterns(ident: str) -> list[tuple[re.Pattern[str], str, str]]:
         (re.compile(rf"(?<![\w$]){q}\s*\.\s*isempty\s*\("), "bail", "empty"),
         (re.compile(rf"\bis_?empty\s*\(\s*{q}\s*\)", re.IGNORECASE), "bail", "empty"),
         (re.compile(rf"(?<![\w$]){q}\s*!==?\s*(?:\"\"|'')(?![\w$])"), "wrap", "empty"),
-        (re.compile(rf"(?<![\w$]){q}\s*!==?\s*{nil}(?![\w$])"), "wrap", "nil"),
+        (re.compile(rf"(?<![\w$]){q}\s*!==?\s*{nil_literal}(?![\w$])"), "wrap", "nil"),
+        (re.compile(rf"(?<![\w$]){q}\s*!==?\s*null(?![\w$])"), "wrap", "null"),
+        (re.compile(rf"(?<![\w$]){q}\s*!==?\s*undefined(?![\w$])"), "wrap", "undefined"),
         (re.compile(rf"(?<![\w$]){q}\s+is\s+not\s+(?:None|nil)\b"), "wrap", "nil"),
         (re.compile(rf"\blen\s*\(\s*{q}\s*\)\s*(?:>\s*0|>=\s*1)(?![\w$])"), "wrap", "empty"),
         (re.compile(rf"(?<![\w$]){q}\s*\.\s*(?:length|size|Length)\s*(?:>\s*0|>=\s*1)(?![\w$])"), "wrap", "empty"),
     ]
 
 
-def _guard_fits(guard_class: str, index_claim: bool, nil_claim: bool) -> bool:
+def _guard_fits(
+    guard_class: str, index_claim: bool, nil_claim: bool, nil_kind: str = ""
+) -> bool:
     if guard_class == "any":
         return True
     if index_claim and not nil_claim:
         return guard_class == "empty"
     if nil_claim and not index_claim:
-        return guard_class == "nil"
+        if nil_kind == "undefined":
+            return guard_class == "undefined"
+        if nil_kind == "null":
+            return guard_class in ("null", "nil")
+        return guard_class in ("nil", "null", "undefined")
     return True
 
 
@@ -679,11 +752,16 @@ def _guard_match(
     return None, None
 
 
+def _has_boolean_operator(term: str) -> bool:
+    return bool(re.search(r"(?:&&|\|\||\b(?:and|or)\b)", term))
+
+
 def _classify_guard(
     condition: str,
     patterns: list[tuple[re.Pattern[str], str, str]],
     index_claim: bool,
     nil_claim: bool,
+    nil_kind: str = "",
 ) -> tuple[str | None, str | None]:
     """Classify a complete guard condition; the needed state must be implied.
 
@@ -693,6 +771,8 @@ def _classify_guard(
     """
     or_terms = _split_top(condition, ("||", "or"))
     if len(or_terms) > 1:
+        if any(_has_boolean_operator(term) for term in or_terms):
+            return None, None
         classes: list[str] = []
         for term in or_terms:
             kind, guard_class = _guard_match(term, patterns)
@@ -700,23 +780,33 @@ def _classify_guard(
                 return None, None
             if kind == "bail" and guard_class is not None:
                 classes.append(guard_class)
-        if not classes or not any(_guard_fits(c, index_claim, nil_claim) for c in classes):
+        if not classes or not any(
+            _guard_fits(c, index_claim, nil_claim, nil_kind) for c in classes
+        ):
             return None, None
         return "bail", classes[0]
     and_terms = _split_top(condition, ("&&", "and"))
     if len(and_terms) > 1:
         classes = []
         for term in and_terms:
+            if _has_boolean_operator(term):
+                return None, None
             kind, guard_class = _guard_match(term, patterns)
             if kind == "bail":
                 return None, None
             if kind == "wrap" and guard_class is not None:
                 classes.append(guard_class)
-        if not classes or not any(_guard_fits(c, index_claim, nil_claim) for c in classes):
+        if not classes or not any(
+            _guard_fits(c, index_claim, nil_claim, nil_kind) for c in classes
+        ):
             return None, None
         return "wrap", classes[0]
+    if _has_boolean_operator(condition):
+        return None, None
     kind, guard_class = _guard_match(condition, patterns)
-    if kind is None or guard_class is None or not _guard_fits(guard_class, index_claim, nil_claim):
+    if kind is None or guard_class is None or not _guard_fits(
+        guard_class, index_claim, nil_claim, nil_kind
+    ):
         return None, None
     return kind, guard_class
 
@@ -740,7 +830,10 @@ _MUTATING_METHODS = (
 
 def _line_mutates(code: str, ident: str) -> bool:
     q = re.escape(ident)
-    reassigned = re.compile(rf"(?<![\w$]){q}\s*(?:,\s*[A-Za-z_$][\w$]*\s*)*:?=(?!=)")
+    reassigned = re.compile(
+        rf"(?<![\w$]){q}\s*(?:,\s*[A-Za-z_$][\w$]*\s*)*"
+        rf"(?:[+\-*/%&|^]|<<|>>|\?\?)?:?=(?!=)"
+    )
     mutated = re.compile(rf"(?<![\w$]){q}\s*\.\s*(?:{_MUTATING_METHODS})\s*\(")
     indexed_write = re.compile(rf"(?<![\w$]){q}\s*\[[^\]]*\]\s*(?:=(?!=)|\+=|-=|\*=|/=)")
     property_write = re.compile(rf"(?<![\w$]){q}\s*\.\s*[\w$]+\s*=(?!=)")
@@ -754,8 +847,27 @@ def _line_mutates(code: str, ident: str) -> bool:
     )
 
 
-def _invalidated_between(lines: list[str], start: int, stop: int, ident: str) -> bool:
-    return any(_line_mutates(_mask(lines[j]), ident) for j in range(start + 1, stop))
+def _alias_names(lines: list[str], scope_start: int, stop: int, ident: str) -> list[str]:
+    q = re.escape(ident)
+    pattern = re.compile(rf"(?<![.\w$])([A-Za-z_$][\w$]*)\s*:?=\s*{q}\s*(?=[;,\)]|$)")
+    aliases: list[str] = []
+    for j in range(scope_start, stop):
+        for match in pattern.finditer(_mask(lines[j])):
+            name = match.group(1)
+            if name != ident and name not in aliases:
+                aliases.append(name)
+    return aliases
+
+
+def _invalidated_between(
+    lines: list[str], start: int, stop: int, ident: str, aliases: tuple[str, ...] = ()
+) -> bool:
+    names = (ident, *aliases)
+    return any(
+        _line_mutates(_mask(lines[j]), name)
+        for j in range(start + 1, stop)
+        for name in names
+    )
 
 
 def _guard_scope_reaches(lines: list[str], guard_index: int, cited_index: int) -> bool:
@@ -856,22 +968,53 @@ def _short_circuit_prefix(rest: str, cut_or: bool) -> str:
     return rest
 
 
-def _short_circuit_guarded(text: str, ident: str) -> bool:
+def _nil_claim_kind(title: str) -> str:
+    if re.search(r"\bundefined\b", title):
+        return "undefined"
+    if re.search(r"\bnull\b", title):
+        return "null"
+    if re.search(r"\bnil\b", title):
+        return "nil"
+    return ""
+
+
+def _short_circuit_guarded(
+    text: str,
+    ident: str,
+    index_claim: bool = False,
+    nil_claim: bool = False,
+    nil_kind: str = "",
+) -> bool:
     q = re.escape(ident)
-    nil = r"(?:nil|null|undefined|None)"
+    nil = r"(?:nil|None)"
     guards = [
-        (re.compile(rf"(?<![\w$]){q}\s*(?:===?|is)\s*{nil}\s*(?:\|\||\bor\b)"), False),
-        (re.compile(rf"(?<![\w$]){q}\s*(?:!==?|is\s+not)\s*{nil}\s*(?:&&|\band\b)"), True),
-        (re.compile(rf"!\s*{q}(?![\w$])\s*(?:\|\||\bor\b)"), False),
-        (re.compile(rf"(?<![\w$]){q}\s*(?:&&|\band\b)"), True),
+        (re.compile(rf"(?<![\w$]){q}\s*(?:===?|is)\s*{nil}\s*(?:\|\||\bor\b)"), False, "nil"),
+        (re.compile(rf"(?<![\w$]){q}\s*(?:===?|is)\s*null\s*(?:\|\||\bor\b)"), False, "null"),
+        (re.compile(rf"(?<![\w$]){q}\s*(?:===?|is)\s*undefined\s*(?:\|\||\bor\b)"), False, "undefined"),
+        (re.compile(rf"(?<![\w$]){q}\s*(?:!==?|is\s+not)\s*{nil}\s*(?:&&|\band\b)"), True, "nil"),
+        (re.compile(rf"(?<![\w$]){q}\s*(?:!==?|is\s+not)\s*null\s*(?:&&|\band\b)"), True, "null"),
+        (re.compile(rf"(?<![\w$]){q}\s*(?:!==?|is\s+not)\s*undefined\s*(?:&&|\band\b)"), True, "undefined"),
+        (re.compile(rf"!\s*{q}(?![\w$])\s*(?:\|\||\bor\b)"), False, "any"),
+        (re.compile(rf"(?<![\w$]){q}\s*(?:&&|\band\b)"), True, "any"),
     ]
     access = re.compile(rf"(?<![\w$]){q}\s*(?:\?\.|\.|\[)")
-    for pattern, cut_or in guards:
+    ranges: list[tuple[int, int]] = []
+    for pattern, cut_or, guard_class in guards:
+        if not _guard_fits(guard_class, index_claim, nil_claim, nil_kind):
+            continue
         for match in pattern.finditer(text):
             prefix = _short_circuit_prefix(text[match.end():], cut_or)
-            if access.search(prefix):
-                return True
-    return False
+            if prefix:
+                ranges.append((match.end(), match.end() + len(prefix)))
+    if not ranges:
+        return False
+    accesses = list(access.finditer(text))
+    if not accesses:
+        return False
+    return all(
+        any(start <= item.start() < end for start, end in ranges)
+        for item in accesses
+    )
 
 
 def _first_element_access(text: str) -> bool:
@@ -962,8 +1105,17 @@ def _guarded_bounds_claim(
     candidates = _candidate_identifiers(evidence, cited)
     if not candidates:
         return False
-    if index_claim and not _first_element_access(f"{evidence}\n{cited}"):
+    claim_text = f"{evidence}\n{cited}"
+    candidates = [
+        ident
+        for ident in candidates
+        if _call_result_bounds_safe(claim_text, ident, lines, index)
+    ]
+    if not candidates:
         return False
+    if index_claim and not _first_element_access(claim_text):
+        return False
+    nil_kind = _nil_claim_kind(title)
     masked_cited = _mask(cited)
     masked_evidence = _mask(evidence)
     if nil_claim and not index_claim:
@@ -981,7 +1133,11 @@ def _guarded_bounds_claim(
         if not candidates:
             return False
     for ident in candidates:
-        if _short_circuit_guarded(masked_cited, ident) or _short_circuit_guarded(masked_evidence, ident):
+        if _short_circuit_guarded(
+            masked_cited, ident, index_claim, nil_claim, nil_kind
+        ) or _short_circuit_guarded(
+            masked_evidence, ident, index_claim, nil_claim, nil_kind
+        ):
             return True
     if line_local_only:
         return False
@@ -989,6 +1145,7 @@ def _guarded_bounds_claim(
     start = _function_start(lines, index)
     for ident in candidates:
         patterns = _guard_patterns(ident)
+        aliases = tuple(_alias_names(lines, start, index, ident))
         if _line_mutates(masked_cited, ident):
             continue
         for j in range(index - 1, start - 1, -1):
@@ -1001,10 +1158,12 @@ def _guarded_bounds_claim(
             condition = _if_condition(line)
             if not condition:
                 continue
-            kind, guard_class = _classify_guard(condition, patterns, index_claim, nil_claim)
+            kind, guard_class = _classify_guard(
+                condition, patterns, index_claim, nil_claim, nil_kind
+            )
             if kind is None:
                 continue
-            if _invalidated_between(lines, j, index, ident):
+            if _invalidated_between(lines, j, index, ident, aliases):
                 continue
             if not _guard_scope_reaches(lines, j, index):
                 continue
