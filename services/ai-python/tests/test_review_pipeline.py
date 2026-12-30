@@ -560,7 +560,7 @@ class NamedFailureAdapter(NamedSuccessAdapter):
 
 
 class ModelFallbackTests(unittest.TestCase):
-    """The model fallback runs ONLY after primary timeout exhaustion."""
+    """The model fallback runs after primary timeout / 400 / 429 / 5xx exhaustion."""
 
     def _pipeline(self, primary, model_fallback, **config):
         return ReviewPipeline(primary, model_fallback=model_fallback, config=PipelineConfig(max_retries=0, **config))
@@ -586,6 +586,32 @@ class ModelFallbackTests(unittest.TestCase):
         self.assertEqual(fallback.calls, 1)
         self.assertEqual(result["model_status"], "reviewed")
         self.assertEqual(result["model"], "muse-spark-contributor")
+
+    def test_fallback_runs_on_retryable_provider_http_errors(self):
+        for status in (400, 429, 500, 502, 503):
+            with self.subTest(status=status):
+                primary = NamedFailureAdapter(
+                    "primary-model",
+                    ModelAdapterError("model_error", "provider error", http_status=status),
+                )
+                fallback = NamedSuccessAdapter("fallback-model")
+                result = self._pipeline(primary, fallback).run(JOB)
+                self.assertEqual(fallback.calls, 1)
+                self.assertEqual(result["model_status"], "reviewed")
+                self.assertEqual(result["model"], "fallback-model")
+
+    def test_fallback_never_runs_on_auth_or_config_http_errors(self):
+        for status in (401, 403, 404, 422):
+            with self.subTest(status=status):
+                primary = NamedFailureAdapter(
+                    "primary-model",
+                    ModelAdapterError("model_error", "provider error", http_status=status),
+                )
+                fallback = NamedSuccessAdapter("fallback-model")
+                result = self._pipeline(primary, fallback).run(JOB)
+                self.assertEqual(fallback.calls, 0)
+                self.assertEqual(result["model_status"], "failed")
+                self.assertNotIn("model", result)
 
     def test_fallback_never_runs_on_model_error(self):
         for code in ("model_error", "adapter_invalid_output", "adapter_config_error"):

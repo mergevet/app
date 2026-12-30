@@ -744,9 +744,11 @@ docker-compose.public.yml  Optional Coolify/Traefik public HTTPS overlay
   without excerpts in the job), the AI service returns `completed` with
   empty findings via the deterministic fallback. Empty findings therefore
   do not prove a change is defect-free. An optional fallback model
-  (`MERGEVET_AI_FALLBACK_MODEL_NAME` + key) runs only after the primary model
-  times out; it is inert unless both are configured and is never the default
-  review path.
+  (`MERGEVET_AI_MODEL_FALLBACK_NAME`, optionally pinned to a 0G router
+  provider via `MERGEVET_AI_MODEL_FALLBACK_PROVIDER_ADDRESS` /
+  `_PROVIDER_IDENTITY`) runs once after primary attempts are exhausted on
+  a timeout or a retryable provider HTTP error (400/429/5xx); it is inert
+  unless configured and is never the default review path.
 - **Dashboard live mode needs a `dashboard-adapter/v1` backend.** In this
   repository only the dashboard defines that contract; the Go platform
   returns the `review-result` contract instead. Compose sets no `VITE_*`
