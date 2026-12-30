@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-event-count-correlation-misses-early",
+  "bank": "production",
+  "language": "Python",
+  "class": "event-count-correlation-misses-early",
+  "category": "data-integrity",
+  "trigger": "Rollback index counts ON reports received after wait installs slot",
+  "guard_missing": "Collect confirmations from sequence start and correlate by originating press",
+  "root_cause": "Rollback index counts ON reports received after wait installs slot",
+  "example": "First ON report arrives before slot exists; timeout rejects final press and motor runs untracked",
+  "fix_example": "Collect confirmations from sequence start and correlate by originating press",
+  "trap": "All reports arrive after slot install and none are lost",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Sese-Schneider/ha-cover-time-based",
+    "pr_number": 343,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Sese-Schneider/ha-cover-time-based/pull/343#discussion_r4992779294 at custom_components/cover_time_based/cover_single_button_mode.py:182.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

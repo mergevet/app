@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-loop-never-exits-on-success",
+  "bank": "production",
+  "language": "Python",
+  "class": "retry-loop-never-exits-on-success",
+  "category": "api-contract",
+  "trigger": "Retry loop neither breaks on success nor uses its condition for control flow",
+  "guard_missing": "Exit the loop on success and only continue when the retry condition holds",
+  "root_cause": "Retry loop neither breaks on success nor uses its condition for control flow",
+  "example": "Successful store call still runs the next retry iteration because nothing breaks",
+  "fix_example": "Exit the loop on success and only continue when the retry condition holds",
+  "trap": "The wrapped client call raises on success to stop the loop",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amazon-archives/oss-datastore",
+    "pr_number": 2,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jpeddicord (Apache-2.0); verbatim comment not stored. Source: https://github.com/amazon-archives/oss-datastore/pull/2#discussion_r313952232 at GitHub_V3/__init__.py:70.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

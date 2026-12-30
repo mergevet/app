@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-preflight-skips-required-role-capability",
+  "bank": "production",
+  "language": "Rust",
+  "class": "preflight-skips-required-role-capability",
+  "category": "security",
+  "trigger": "Preflight proves role names free but not creator privilege",
+  "guard_missing": "Check current role can create roles before committing schema reset",
+  "root_cause": "Preflight proves role names free but not creator privilege",
+  "example": "Database owner lacks CREATEROLE; reset commits, create role fails leaving schema without requested floor",
+  "fix_example": "Check current role can create roles before committing schema reset",
+  "trap": "Migration role always superuser or role creation owned by separate privileged step",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jordan-dimov/morpholog",
+    "pr_number": 503,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/jordan-dimov/morpholog/pull/503#discussion_r4212243024 at crates/morpholog-postgres/src/provision.rs:585.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-message-error-drops-revert-result",
+  "bank": "production",
+  "language": "Go",
+  "class": "failed-message-error-drops-revert-result",
+  "category": "resource-lifecycle",
+  "trigger": "Transaction processor returns early when ApplyMessage returns an error",
+  "guard_missing": "Revert snapshot and record failed message result using execution result fields",
+  "root_cause": "Transaction processor returns early when ApplyMessage returns an error",
+  "example": "Failing ethereum test transaction returns error path; revert data and gas used lost from message result",
+  "fix_example": "Revert snapshot and record failed message result using execution result fields",
+  "trap": "ApplyMessage only errors outside execution or caller ignores revert details",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Fantom-foundation/Aida",
+    "pr_number": 1203,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by cabrador (LGPL-3.0); verbatim comment not stored. Source: https://github.com/Fantom-foundation/Aida/pull/1203#discussion_r1799019944 at executor/transaction_processor.go:352.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

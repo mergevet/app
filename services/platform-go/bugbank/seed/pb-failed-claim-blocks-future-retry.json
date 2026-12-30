@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-claim-blocks-future-retry",
+  "bank": "production",
+  "language": "Rust",
+  "class": "failed-claim-blocks-future-retry",
+  "category": "concurrency",
+  "trigger": "Claim row inserted before harness check and marked failed blocks re-claim",
+  "guard_missing": "Check harness before claiming or delete claim when preflight fails",
+  "root_cause": "Claim row inserted before harness check and marked failed blocks re-claim",
+  "example": "Missing harness binary marks every key failed and later retries silently skip work",
+  "fix_example": "Check harness before claiming or delete claim when preflight fails",
+  "trap": "Failed claims are released deleted and retried on next poll",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NicholaiVogel/pr-reviewer",
+    "pr_number": 15,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by PR-Reviewer-Ant (MIT); verbatim comment not stored. Source: https://github.com/NicholaiVogel/pr-reviewer/pull/15#discussion_r3076441537 at src/review/engine.rs:244.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

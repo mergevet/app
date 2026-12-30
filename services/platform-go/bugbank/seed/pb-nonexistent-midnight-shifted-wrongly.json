@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nonexistent-midnight-shifted-wrongly",
+  "bank": "production",
+  "language": "Rust",
+  "class": "nonexistent-midnight-shifted-wrongly",
+  "category": "error-handling",
+  "trigger": "Nonexistent midnight shifted forward assigns earlier half hour to the wrong day",
+  "guard_missing": "Resolve the actual start of the day before extracting the timestamp",
+  "root_cause": "Nonexistent midnight shifted forward assigns earlier half hour to the wrong day",
+  "example": "Zone transition from 23:30 to 00:30 shifts midnight to 01:00 misassigning the day bounds",
+  "fix_example": "Resolve the actual start of the day before extracting the timestamp",
+  "trap": "Time zones only skip midnight entirely without partial offsets",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jordan-dimov/morpholog",
+    "pr_number": 649,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/jordan-dimov/morpholog/pull/649#discussion_r4437613587 at crates/morpholog-cli/src/commands/generate_days.rs:45.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

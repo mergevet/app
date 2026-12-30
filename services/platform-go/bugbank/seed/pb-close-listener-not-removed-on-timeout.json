@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-close-listener-not-removed-on-timeout",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "close-listener-not-removed-on-timeout",
+  "category": "resource-lifecycle",
+  "trigger": "Close event listener stays subscribed after the timeout path resolves",
+  "guard_missing": "Unsubscribe the close listener when the timeout fires first",
+  "root_cause": "Close event listener stays subscribed after the timeout path resolves",
+  "example": "Repeated spawn timeouts accumulate close listeners on the same target process",
+  "fix_example": "Unsubscribe the close listener when the timeout fires first",
+  "trap": "Target process closes exactly once before any timeout occurs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/vscode-tye",
+    "pr_number": 62,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by philliphoff (NOASSERTION); verbatim comment not stored. Source: https://github.com/microsoft/vscode-tye/pull/62#discussion_r629701996 at src/util/process.ts:128.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

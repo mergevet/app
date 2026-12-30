@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-non-atomic-default-compare-and-swap",
+  "bank": "production",
+  "language": "Rust",
+  "class": "non-atomic-default-compare-and-swap",
+  "category": "concurrency",
+  "trigger": "Trait default compare-and-swap reads expected value then sets without synchronization",
+  "guard_missing": "Require atomic compare-and-swap implementation or synchronize the default path",
+  "root_cause": "Trait default compare-and-swap reads expected value then sets without synchronization",
+  "example": "Two callers both read matching value, both succeed, and later write overwrites the first update",
+  "fix_example": "Require atomic compare-and-swap implementation or synchronize the default path",
+  "trap": "Store is single-threaded or every implementation overrides the method atomically",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kushaldas/gamlastan",
+    "pr_number": 43,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-2-Clause); verbatim comment not stored. Source: https://github.com/kushaldas/gamlastan/pull/43#discussion_r4062479228 at crates/gamlastan/src/idp/ident.rs:71.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

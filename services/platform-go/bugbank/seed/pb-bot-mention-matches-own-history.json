@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-bot-mention-matches-own-history",
+  "bank": "production",
+  "language": "Rust",
+  "class": "bot-mention-matches-own-history",
+  "category": "api-contract",
+  "trigger": "Broadened bot mention guard matches the bot name inside its own comment history",
+  "guard_missing": "Exclude the bot own comments or require a real mention context in the guard",
+  "root_cause": "Broadened bot mention guard matches the bot name inside its own comment history",
+  "example": "Bot comment saying as @pr-reviewer noted previously blocks the next auto reply",
+  "fix_example": "Exclude the bot own comments or require a real mention context in the guard",
+  "trap": "Bot comments never contain the bot mention name",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NicholaiVogel/pr-reviewer",
+    "pr_number": 14,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by BusyBee3333 (MIT); verbatim comment not stored. Source: https://github.com/NicholaiVogel/pr-reviewer/pull/14#discussion_r3013514366 at src/review/engine.rs:1860.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

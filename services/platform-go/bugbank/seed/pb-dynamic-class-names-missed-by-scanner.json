@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dynamic-class-names-missed-by-scanner",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "dynamic-class-names-missed-by-scanner",
+  "category": "resource-lifecycle",
+  "trigger": "Template literal splits class names so scanner cannot detect them",
+  "guard_missing": "Write complete class names statically for scanner to find",
+  "root_cause": "Template literal splits class names so scanner cannot detect them",
+  "example": "Conditional max height classes missing from built stylesheet leaving panel unanimated",
+  "fix_example": "Write complete class names statically for scanner to find",
+  "trap": "Safelist configured listing every dynamic class ahead of time",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cesium/lazuli",
+    "pr_number": 581,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tiago-bacelar (MIT); verbatim comment not stored. Source: https://github.com/cesium/lazuli/pull/581#discussion_r1404652095 at layout/Speakers/components/Schedule/Table/Block/index.jsx:96.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

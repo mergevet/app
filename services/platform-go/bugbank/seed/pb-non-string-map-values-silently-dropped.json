@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-non-string-map-values-silently-dropped",
+  "bank": "production",
+  "language": "Go",
+  "class": "non-string-map-values-silently-dropped",
+  "category": "resource-lifecycle",
+  "trigger": "Non-string environment values ignored during conversion without warning",
+  "guard_missing": "Emit diagnostic warning or error for non-string map entries",
+  "root_cause": "Non-string environment values ignored during conversion without warning",
+  "example": "Api returns numeric env value and payload loses entry silently",
+  "fix_example": "Emit diagnostic warning or error for non-string map entries",
+  "trap": "Api contract guarantees environment map values are strings",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hookdeck/terraform-provider-hookdeck",
+    "pr_number": 172,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/hookdeck/terraform-provider-hookdeck/pull/172#discussion_r2359413564 at internal/provider/transformation/sdk.go:71.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

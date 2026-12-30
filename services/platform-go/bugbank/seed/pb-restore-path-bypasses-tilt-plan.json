@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-restore-path-bypasses-tilt-plan",
+  "bank": "production",
+  "language": "Python",
+  "class": "restore-path-bypasses-tilt-plan",
+  "category": "data-integrity",
+  "trigger": "Favorite restore queues arbitrary tilt directly bypassing normal tilt planning constraints",
+  "guard_missing": "Route restore through planner rejecting incompatible position and tilt pairs",
+  "root_cause": "Favorite restore queues arbitrary tilt directly bypassing normal tilt planning constraints",
+  "example": "Dual-motor favorite at position eighty tilt thirty; restore drives tilt beyond configured max thirty",
+  "fix_example": "Route restore through planner rejecting incompatible position and tilt pairs",
+  "trap": "Favorites are constrained at save time or tilt travel has no maximum",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Sese-Schneider/ha-cover-time-based",
+    "pr_number": 330,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Sese-Schneider/ha-cover-time-based/pull/330#discussion_r4719467702 at custom_components/cover_time_based/cover_favourite.py:318.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

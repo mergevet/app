@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-newline-token-merges-parts",
+  "bank": "production",
+  "language": "Rust",
+  "class": "missing-newline-token-merges-parts",
+  "category": "ui-state",
+  "trigger": "Layout pass emits no newline tokens so an unindented token continues previous part",
+  "guard_missing": "Require a declaration-start token at the beginning of each part",
+  "root_cause": "Layout pass emits no newline tokens so an unindented token continues previous part",
+  "example": "A new part starting unique by (item) is consumed as the previous part predicate discipline",
+  "fix_example": "Require a declaration-start token at the beginning of each part",
+  "trap": "Every part begins with an indented declaration line",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jordan-dimov/morpholog",
+    "pr_number": 793,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jordan-dimov (Apache-2.0); verbatim comment not stored. Source: https://github.com/jordan-dimov/morpholog/pull/793#discussion_r4575069652 at crates/morpholog-surface/src/source_text.rs:215.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

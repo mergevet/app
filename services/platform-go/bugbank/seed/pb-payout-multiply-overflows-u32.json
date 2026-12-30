@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-payout-multiply-overflows-u32",
+  "bank": "production",
+  "language": "Rust",
+  "class": "payout-multiply-overflows-u32",
+  "category": "api-contract",
+  "trigger": "Payout multiplier computes bet times two in u32 without overflow check",
+  "guard_missing": "Use checked or saturating multiplication and cap accepted bet",
+  "root_cause": "Payout multiplier computes bet times two in u32 without overflow check",
+  "example": "Bet above two billion wins blackjack; multiply overflows, panic in debug and wrong payout in release",
+  "fix_example": "Use checked or saturating multiplication and cap accepted bet",
+  "trap": "Bets are bounded far below half the u32 maximum",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "skharchikov/blackjack",
+    "pr_number": 47,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/skharchikov/blackjack/pull/47#discussion_r3409028529 at core/src/domain/engine/event/outcome.rs:30.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unused-attempts-counter-allows-endless-retries",
+  "bank": "production",
+  "language": "Python",
+  "class": "unused-attempts-counter-allows-endless-retries",
+  "category": "resource-lifecycle",
+  "trigger": "Persisted attempts counter is never read so the retry cap is never enforced",
+  "guard_missing": "Enforce attempts as the retry cap before another retry pass starts",
+  "root_cause": "Persisted attempts counter is never read so the retry cap is never enforced",
+  "example": "Failing pass rewrites and fsyncs attempts forever because nothing stops repeated retries",
+  "fix_example": "Enforce attempts as the retry cap before another retry pass starts",
+  "trap": "Retries are bounded elsewhere by a different counter or limit",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mpfaffenberger/code_puppy_core_plugins",
+    "pr_number": 116,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by AndrewTilson (MIT); verbatim comment not stored. Source: https://github.com/mpfaffenberger/code_puppy_core_plugins/pull/116#discussion_r4434784909 at code_puppy_core_plugins/acp/feedback.py:266.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

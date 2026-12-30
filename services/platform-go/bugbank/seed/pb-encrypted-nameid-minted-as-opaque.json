@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-encrypted-nameid-minted-as-opaque",
+  "bank": "production",
+  "language": "Rust",
+  "class": "encrypted-nameid-minted-as-opaque",
+  "category": "security",
+  "trigger": "Encrypted NameID format is allowed and minted as a plaintext NameId",
+  "guard_missing": "Refuse encrypted NameID format unless the encrypted shape can be produced",
+  "root_cause": "Encrypted NameID format is allowed and minted as a plaintext NameId",
+  "example": "No allow-list configured yields plaintext NameId labeled nameid-format encrypted",
+  "fix_example": "Refuse encrypted NameID format unless the encrypted shape can be produced",
+  "trap": "Encrypted NameID format is never requested by configured service providers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kushaldas/gamlastan",
+    "pr_number": 43,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-2-Clause); verbatim comment not stored. Source: https://github.com/kushaldas/gamlastan/pull/43#discussion_r4156535578 at crates/gamlastan/src/idp/policy.rs:499.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-printer-id-dotdot-escapes-captures-root",
+  "bank": "production",
+  "language": "Rust",
+  "class": "printer-id-dotdot-escapes-captures-root",
+  "category": "security",
+  "trigger": "Leading hyphen trim turns printer id -.. into dotdot escaping the captures root",
+  "guard_missing": "Reject dot and dotdot results in printer id sanitization",
+  "root_cause": "Leading hyphen trim turns printer id -.. into dotdot escaping the captures root",
+  "example": "printer_id -.. joins captures/.. and writes files outside the printer namespace",
+  "fix_example": "Reject dot and dotdot results in printer id sanitization",
+  "trap": "Printer ids are validated elsewhere to never contain dots",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sksat/bambu-rs",
+    "pr_number": 14,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sksat/bambu-rs/pull/14#discussion_r3741038587 at src/server/api.rs:311.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

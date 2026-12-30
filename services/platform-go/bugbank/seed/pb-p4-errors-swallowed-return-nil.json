@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-p4-errors-swallowed-return-nil",
+  "bank": "production",
+  "language": "Go",
+  "class": "p4-errors-swallowed-return-nil",
+  "category": "data-integrity",
+  "trigger": "P4 apply errors return nil so failures are swallowed downstream",
+  "guard_missing": "Return error from every apply call like the first",
+  "root_cause": "P4 apply errors return nil so failures are swallowed downstream",
+  "example": "Failing later apply call reports success and reconciliation continues silently",
+  "fix_example": "Return error from every apply call like the first",
+  "trap": "Later apply calls cannot fail once the first succeeds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ipdk-io/k8s-infra-offload-old",
+    "pr_number": 59,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dhruvpt (Apache-2.0); verbatim comment not stored. Source: https://github.com/ipdk-io/k8s-infra-offload-old/pull/59#discussion_r1062971855 at pkg/inframanager/p4/service.go:656.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

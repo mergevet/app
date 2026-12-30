@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-removed-command-message-mismatch",
+  "bank": "production",
+  "language": "Python",
+  "class": "removed-command-message-mismatch",
+  "category": "resource-lifecycle",
+  "trigger": "Removed command placeholder prints is obsolete while tests assert has been removed",
+  "guard_missing": "Align the removed command placeholder message with the tested wording",
+  "root_cause": "Removed command placeholder prints is obsolete while tests assert has been removed",
+  "example": "All three parametrized output checks fail for every removed command",
+  "fix_example": "Align the removed command placeholder message with the tested wording",
+  "trap": "Placeholder wording is intentionally different from the test expectation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nRFCloud/utils",
+    "pr_number": 105,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/nRFCloud/utils/pull/105#discussion_r4613307548 at src/nrfcloud_utils/removed.py:49.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

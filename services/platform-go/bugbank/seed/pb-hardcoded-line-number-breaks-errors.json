@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hardcoded-line-number-breaks-errors",
+  "bank": "production",
+  "language": "Rust",
+  "class": "hardcoded-line-number-breaks-errors",
+  "category": "api-contract",
+  "trigger": "Parser passes constant one as line number ignoring reader position",
+  "guard_missing": "Use reader current line number when reporting property errors",
+  "root_cause": "Parser passes constant one as line number ignoring reader position",
+  "example": "Input with leading blank lines reports wrong line in parse error message",
+  "fix_example": "Use reader current line number when reporting property errors",
+  "trap": "Leading blank lines skipped before parser tracks numbers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hrniels/Eventix",
+    "pr_number": 43,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/hrniels/Eventix/pull/43#discussion_r3213240011 at libs/ical/src/objects/alarm.rs:318.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

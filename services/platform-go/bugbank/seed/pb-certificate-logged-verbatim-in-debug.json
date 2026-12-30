@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-certificate-logged-verbatim-in-debug",
+  "bank": "production",
+  "language": "Go",
+  "class": "certificate-logged-verbatim-in-debug",
+  "category": "ui-state",
+  "trigger": "Debug log prints certificate variable verbatim when key is PEM string",
+  "guard_missing": "Route both certificate and key through pemSource before logging",
+  "root_cause": "Debug log prints certificate variable verbatim when key is PEM string",
+  "example": "Inline certificate PEM logged in debug output exposing private material",
+  "fix_example": "Route both certificate and key through pemSource before logging",
+  "trap": "Debug logging enabled only in trusted local runs with no real certificates",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "elastic/elastic-agent-libs",
+    "pr_number": 431,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/elastic/elastic-agent-libs/pull/431#discussion_r3521597669 at transport/tlscommon/tls.go:79.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

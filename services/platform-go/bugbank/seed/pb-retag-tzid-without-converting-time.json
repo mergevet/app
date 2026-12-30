@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retag-tzid-without-converting-time",
+  "bank": "production",
+  "language": "Rust",
+  "class": "retag-tzid-without-converting-time",
+  "category": "concurrency",
+  "trigger": "Normalization swaps timezone identifier without converting wall clock fields",
+  "guard_missing": "Convert instants between timezones instead of retagging naive fields",
+  "root_cause": "Normalization swaps timezone identifier without converting wall clock fields",
+  "example": "Local occurrence moved to stored timezone keeps wrong wall clock hour",
+  "fix_example": "Convert instants between timezones instead of retagging naive fields",
+  "trap": "Source and target timezone always identical in this flow",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hrniels/Eventix",
+    "pr_number": 44,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/hrniels/Eventix/pull/44#discussion_r3214895061 at bin/eventix/src/api/items/resize.rs:127.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

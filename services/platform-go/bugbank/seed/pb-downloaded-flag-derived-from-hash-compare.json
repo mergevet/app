@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-downloaded-flag-derived-from-hash-compare",
+  "bank": "production",
+  "language": "Go",
+  "class": "downloaded-flag-derived-from-hash-compare",
+  "category": "api-contract",
+  "trigger": "Update marks binary downloaded only when before and after hash compare succeeds",
+  "guard_missing": "Treat successful EnsureBinary with previously missing binary as downloaded",
+  "root_cause": "Update marks binary downloaded only when before and after hash compare succeeds",
+  "example": "User deletes binary; update downloads it fresh, beforeHash empty and post-update hook never runs",
+  "fix_example": "Treat successful EnsureBinary with previously missing binary as downloaded",
+  "trap": "Post-update hook optional or binary always exists before update",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "fentas/b",
+    "pr_number": 153,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/fentas/b/pull/153#discussion_r3207282609 at pkg/cli/update.go:939.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

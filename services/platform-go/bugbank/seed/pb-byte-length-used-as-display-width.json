@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-byte-length-used-as-display-width",
+  "bank": "production",
+  "language": "Rust",
+  "class": "byte-length-used-as-display-width",
+  "category": "ui-state",
+  "trigger": "Terminal input line measures bytes with value.len instead of display cell width",
+  "guard_missing": "Compute pad and mask widths from unicode display width and chars",
+  "root_cause": "Terminal input line measures bytes with value.len instead of display cell width",
+  "example": "Input contains cursor glyph or accented text; underline padding misaligned and mask stars off by bytes",
+  "fix_example": "Compute pad and mask widths from unicode display width and chars",
+  "trap": "Input is guaranteed ASCII single-column characters only",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "skharchikov/blackjack",
+    "pr_number": 38,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/skharchikov/blackjack/pull/38#discussion_r2856200811 at cli/src/ui/login.rs:181.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

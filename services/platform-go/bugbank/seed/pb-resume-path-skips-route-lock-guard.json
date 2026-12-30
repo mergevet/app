@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-resume-path-skips-route-lock-guard",
+  "bank": "production",
+  "language": "Python",
+  "class": "resume-path-skips-route-lock-guard",
+  "category": "concurrency",
+  "trigger": "Session resume replays history without taking route lock or checking closing",
+  "guard_missing": "Share route-lock and closing guard between load and resume paths",
+  "root_cause": "Session resume replays history without taking route lock or checking closing",
+  "example": "Concurrent resume and close race replays history into a closing session",
+  "fix_example": "Share route-lock and closing guard between load and resume paths",
+  "trap": "Resume acquires the same lock and closing check as load",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mpfaffenberger/code_puppy_core_plugins",
+    "pr_number": 84,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by AndrewTilson (MIT); verbatim comment not stored. Source: https://github.com/mpfaffenberger/code_puppy_core_plugins/pull/84#discussion_r4315523884 at code_puppy_core_plugins/acp/agent.py:229.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

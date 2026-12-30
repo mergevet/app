@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-budget-roundtrip-rejected-unknown-keys",
+  "bank": "production",
+  "language": "Rust",
+  "class": "budget-roundtrip-rejected-unknown-keys",
+  "category": "api-contract",
+  "trigger": "Budget parser rejects the exhausted and summary keys its own serializer emits",
+  "guard_missing": "Accept and ignore derived budget fields or require callers to filter them",
+  "root_cause": "Budget parser rejects the exhausted and summary keys its own serializer emits",
+  "example": "Passing returned budget object into the next call fails with bad request",
+  "fix_example": "Accept and ignore derived budget fields or require callers to filter them",
+  "trap": "Callers never feed the serialized budget back as input",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lwm-luminx/garage-rag",
+    "pr_number": 283,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/lwm-luminx/garage-rag/pull/283#discussion_r4450314931 at rust/garage-ingest-ffi/src/lib.rs:177.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

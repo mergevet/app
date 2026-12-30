@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-player-index-defaults-zero",
+  "bank": "production",
+  "language": "Rust",
+  "class": "missing-player-index-defaults-zero",
+  "category": "api-contract",
+  "trigger": "Missing player lookup defaults to index zero before slicing next players",
+  "guard_missing": "Return explicit error or dealer turn when current player absent",
+  "root_cause": "Missing player lookup defaults to index zero before slicing next players",
+  "example": "Stale phase with empty player table panics on slice past index zero",
+  "fix_example": "Return explicit error or dealer turn when current player absent",
+  "trap": "Zero is verified current index in a non-empty player list",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "skharchikov/blackjack",
+    "pr_number": 46,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/skharchikov/blackjack/pull/46#discussion_r3254500716 at core/src/domain/engine/game_state.rs:154.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

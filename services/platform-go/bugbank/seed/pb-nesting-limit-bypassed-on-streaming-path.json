@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nesting-limit-bypassed-on-streaming-path",
+  "bank": "production",
+  "language": "Rust",
+  "class": "nesting-limit-bypassed-on-streaming-path",
+  "category": "ui-state",
+  "trigger": "Streaming verification skips the 128-element nesting limit checked by parse_secure_metadata",
+  "guard_missing": "Apply the same nesting depth cap during streaming verification before canonicalization",
+  "root_cause": "Streaming verification skips the 128-element nesting limit checked by parse_secure_metadata",
+  "example": "Deeply nested input reaches uncapped tag stack consuming unbounded memory before authentication",
+  "fix_example": "Apply the same nesting depth cap during streaming verification before canonicalization",
+  "trap": "Streaming parser enforces its own equivalent depth limit",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kushaldas/gamlastan",
+    "pr_number": 101,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-2-Clause); verbatim comment not stored. Source: https://github.com/kushaldas/gamlastan/pull/101#discussion_r4943220137 at crates/gamlastan/src/crypto/verifier.rs:962.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

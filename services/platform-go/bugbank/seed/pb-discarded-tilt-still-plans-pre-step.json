@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-discarded-tilt-still-plans-pre-step",
+  "bank": "production",
+  "language": "Python",
+  "class": "discarded-tilt-still-plans-pre-step",
+  "category": "error-handling",
+  "trigger": "Discarding tilt target still plans tilt pre-step on dual-motor cover",
+  "guard_missing": "Bypass dedicated-motor tilt pre-step when tilt target discarded",
+  "root_cause": "Discarding tilt target still plans tilt pre-step on dual-motor cover",
+  "example": "Tracked favourite reports imaginary tilt move and starts tracking travel late",
+  "fix_example": "Bypass dedicated-motor tilt pre-step when tilt target discarded",
+  "trap": "Dual-motor cover never plans pre-step for discarded targets",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Sese-Schneider/ha-cover-time-based",
+    "pr_number": 330,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Sese-Schneider/ha-cover-time-based/pull/330#discussion_r4719467604 at custom_components/cover_time_based/cover_favourite.py:284.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

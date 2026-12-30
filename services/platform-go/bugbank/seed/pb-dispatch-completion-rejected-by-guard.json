@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dispatch-completion-rejected-by-guard",
+  "bank": "production",
+  "language": "Python",
+  "class": "dispatch-completion-rejected-by-guard",
+  "category": "error-handling",
+  "trigger": "Completion guard accepts only workflow_run while workflow invokes it by dispatch",
+  "guard_missing": "Accept protected workflow_dispatch with bound completion_run_id like workflow_run",
+  "root_cause": "Completion guard accepts only workflow_run while workflow invokes it by dispatch",
+  "example": "Approved fork run dispatched to completion is rejected and never publishes proof",
+  "fix_example": "Accept protected workflow_dispatch with bound completion_run_id like workflow_run",
+  "trap": "Completion is always invoked through the workflow_run fallback path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/rust-mqtt-client",
+    "pr_number": 249,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/rust-mqtt-client/pull/249#discussion_r4780671979 at .github/scripts/fork_validation.py:515.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

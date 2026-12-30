@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unparsed-timestamp-string-concatenated",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unparsed-timestamp-string-concatenated",
+  "category": "api-contract",
+  "trigger": "Alias expiration adds to msg timestamp without parsing it to a number",
+  "guard_missing": "Parse the timestamp with parseInt before adding the expiry offset",
+  "root_cause": "Alias expiration adds to msg timestamp without parsing it to a number",
+  "example": "String timestamp concatenates the offset producing an invalid stored expiration value",
+  "fix_example": "Parse the timestamp with parseInt before adding the expiry offset",
+  "trap": "Ingestion always delivers timestamps as numbers to every writer",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "snapshot-labs-archived/snapshot-sequencer",
+    "pr_number": 631,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/snapshot-labs-archived/snapshot-sequencer/pull/631#discussion_r2939999235 at src/writer/alias.ts:42.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

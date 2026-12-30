@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shared-trigger-misrouted-between-workers",
+  "bank": "production",
+  "language": "Go",
+  "class": "shared-trigger-misrouted-between-workers",
+  "category": "concurrency",
+  "trigger": "Single trigger channel shared across workers with different wait reasons",
+  "guard_missing": "Deliver each kick to the specific worker that requested it",
+  "root_cause": "Single trigger channel shared across workers with different wait reasons",
+  "example": "Variation kick consumed by edit goroutine so wrong worker starts run",
+  "fix_example": "Deliver each kick to the specific worker that requested",
+  "trap": "Only one worker waits on trigger channel at any time",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gptscript-ai/clicky-chats",
+    "pr_number": 82,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by njhale (Apache-2.0); verbatim comment not stored. Source: https://github.com/gptscript-ai/clicky-chats/pull/82#discussion_r1540451143 at pkg/agents/image/image.go:100.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

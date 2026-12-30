@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-multi-connection-wallet-duplicated",
+  "bank": "production",
+  "language": "Rust",
+  "class": "multi-connection-wallet-duplicated",
+  "category": "ui-state",
+  "trigger": "Same player opens multiple sockets across tables each loading a full wallet copy",
+  "guard_missing": "Bind one active session per player or share one wallet store across tables",
+  "root_cause": "Same player opens multiple sockets across tables each loading a full wallet copy",
+  "example": "Two connections join different tables and both bet the same balance independently",
+  "fix_example": "Bind one active session per player or share one wallet store across tables",
+  "trap": "Login issues a fresh PlayerId and token for each new connection",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "skharchikov/blackjack",
+    "pr_number": 46,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/skharchikov/blackjack/pull/46#discussion_r3254582743 at server/src/session/in_memory.rs:31.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-non-exhaustive-switch-returns-undefined",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "non-exhaustive-switch-returns-undefined",
+  "category": "api-contract",
+  "trigger": "Switch over stream status lacks default branch despite declared return type",
+  "guard_missing": "Add exhaustive default that throws on unexpected status value",
+  "root_cause": "Switch over stream status lacks default branch despite declared return type",
+  "example": "New provider status reaches mapper and undefined terminal event is emitted downstream",
+  "fix_example": "Add exhaustive default that throws on unexpected status value",
+  "trap": "Status union closed and every member handled in switch",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Ahoo-Wang/GodeX",
+    "pr_number": 83,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/Ahoo-Wang/GodeX/pull/83#discussion_r3314740077 at src/adapter/mapper/chat/stream-response-state.ts:843. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/Ahoo-Wang/GodeX/pull/83#discussion_r3314740035 at src/adapter/mapper/chat/stream-response-state.ts:827.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

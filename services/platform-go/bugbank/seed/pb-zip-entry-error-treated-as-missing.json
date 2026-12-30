@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zip-entry-error-treated-as-missing",
+  "bank": "production",
+  "language": "Rust",
+  "class": "zip-entry-error-treated-as-missing",
+  "category": "error-handling",
+  "trigger": "Archive entry lookup treats every error as entry simply absent",
+  "guard_missing": "Distinguish FileNotFound from corrupt archive and surface other errors",
+  "root_cause": "Archive entry lookup treats every error as entry simply absent",
+  "example": "Corrupt zip header reported as empty model allowing slicing of unreadable file",
+  "fix_example": "Distinguish FileNotFound from corrupt archive and surface other errors",
+  "trap": "Only NotFound mapped to empty and other archive errors surfaced",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sksat/bambu-rs",
+    "pr_number": 27,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sksat/bambu-rs/pull/27#discussion_r3743033692 at src/core/project.rs:233.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}
