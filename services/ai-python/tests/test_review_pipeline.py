@@ -3893,6 +3893,71 @@ class BankGateDocumentedBehaviorFamilyTests(unittest.TestCase):
         result = self._gate(content, finding)
         self.assertEqual(len(result), 1)
 
+    def test_snapshot_nul_guard_handles_unicode_line_separators_in_strings(self):
+        separators = "\u2028" * 10
+        content = (
+            "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n"
+            "    storageID := scopedJobID(jobID, tenant)\n"
+            "    marker := `a" + separators + "b`\n"
+            '    if dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID) {\n'
+            "    }\n"
+            "}\n"
+        )
+        check = 'if dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID) {'
+        guard_line = next(
+            index
+            for index, line in enumerate(content.splitlines(), 1)
+            if line.strip() == check
+        )
+        finding = gate_finding(
+            title="Snapshot load rejects valid storage IDs containing NUL separator",
+            evidence=check,
+            line=guard_line,
+            file="persistence.go",
+        )
+        self.assertEqual(self._gate(content, finding), [])
+
+    def test_snapshot_nul_commented_or_quoted_binding_does_not_suppress(self):
+        check = 'if dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID) {'
+        title = "Snapshot load accepts mismatched job ID when storage key has NUL suffix"
+        commented = (
+            "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n"
+            "    /*\n"
+            "    storageID := scopedJobID(jobID, tenant)\n"
+            "    */\n"
+            "    " + check + "\n"
+            "}\n"
+        )
+        quoted = (
+            "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n"
+            "    doc := `\n"
+            "    storageID := scopedJobID(jobID, tenant)\n"
+            "    `\n"
+            "    " + check + "\n"
+            "}\n"
+        )
+        for content in (commented, quoted):
+            finding = gate_finding(title=title, evidence=check, line=5, file="persistence.go")
+            result = self._gate(content, finding)
+            self.assertEqual(len(result), 1)
+
+    def test_snapshot_nul_tenant_concatenation_binding_still_suppresses(self):
+        content = (
+            "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n"
+            '    storageID := tenant + "\\x00" + jobID\n'
+            '    if dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID) {\n'
+            "    }\n"
+            "}\n"
+        )
+        check = 'if dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID) {'
+        finding = gate_finding(
+            title="Snapshot load rejects valid storage IDs containing NUL separator",
+            evidence=check,
+            line=3,
+            file="persistence.go",
+        )
+        self.assertEqual(self._gate(content, finding), [])
+
 
 class PostfinderGuardTests(unittest.TestCase):
     def test_csv_registered_strict_dialect_does_not_emit_strict_finding(self):
