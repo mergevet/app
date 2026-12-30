@@ -1657,6 +1657,45 @@ class BankGateTests(unittest.TestCase):
         result = self._gate_with(line, first, duplicate)
         self.assertEqual([f["title"] for f in result], ["Deadlock"])
 
+    def test_bare_control_flow_keyword_evidence_is_suppressed(self):
+        cases = (
+            ("break", "break", "break"),
+            ("continue", "continue", "continue"),
+            ("fallthrough", "fallthrough", "fallthrough"),
+            ("return", "return", "return"),
+            ("2: continue", "continue", "2: continue"),
+            ("2 | return", "return", "2 | return"),
+        )
+        for line, evidence, label in cases:
+            finding = gate_finding(
+                title="Dropped record leaves its entry referenced in the cache",
+                evidence=evidence,
+            )
+            self.assertEqual(self._gate_with(line, finding), [], label)
+
+    def test_same_claim_with_mechanism_evidence_is_kept(self):
+        evidence = "cache[ref] = true"
+        finding = gate_finding(
+            title="Dropped record leaves its entry referenced in the cache",
+            evidence=evidence,
+        )
+        self.assertEqual(len(self._gate_with(evidence, finding)), 1)
+
+    def test_return_with_value_evidence_is_not_weak(self):
+        evidence = "return nil"
+        finding = gate_finding(
+            title="Returns nil on read failure",
+            evidence=evidence,
+        )
+        self.assertEqual(len(self._gate_with(evidence, finding)), 1)
+
+    def test_bare_control_keyword_with_loop_effect_claim_is_kept(self):
+        finding = gate_finding(
+            title="Malformed entry aborts remaining batch entries",
+            evidence="break",
+        )
+        self.assertEqual(len(self._gate_with("break", finding)), 1)
+
     def test_duplicates_are_dropped_but_distinct_findings_kept(self):
         first = gate_finding()
         duplicate = gate_finding(severity="high")
