@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-monotonic-clock-error-becomes-timestamp-zero",
+  "bank": "production",
+  "language": "Rust",
+  "class": "monotonic-clock-error-becomes-timestamp-zero",
+  "category": "error-handling",
+  "trigger": "System time failure silently yields timestamp zero for local event",
+  "guard_missing": "Propagate timestamp error instead of emitting zero timestamp",
+  "root_cause": "System time failure silently yields timestamp zero for local event",
+  "example": "Clock failure emits zero timestamp event accepted as fresh by replay check",
+  "fix_example": "Propagate timestamp error instead of emitting zero timestamp",
+  "trap": "Not a bug when zero timestamp is explicitly rejected by subscribers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "WithAutonomi/saorsa-core",
+    "pr_number": 125,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/WithAutonomi/saorsa-core/pull/125#discussion_r3322539089 at src/transport_handle.rs:2132.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

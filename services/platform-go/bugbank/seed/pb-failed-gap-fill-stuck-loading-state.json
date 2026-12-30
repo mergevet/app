@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-gap-fill-stuck-loading-state",
+  "bank": "production",
+  "language": "Rust",
+  "class": "failed-gap-fill-stuck-loading-state",
+  "category": "concurrency",
+  "trigger": "Backend call gap fill errors and returns early",
+  "guard_missing": "Reset fill_dispatched flag on error so retry works",
+  "root_cause": "Backend call gap fill errors and returns early",
+  "example": "gap stays loading forever and Enter never dispatches again",
+  "fix_example": "Reset fill_dispatched flag on error so retry works",
+  "trap": "Fill succeeds and clears in-flight flag normally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amanusk/starktop",
+    "pr_number": 86,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/amanusk/starktop/pull/86#discussion_r3489540536 at src/ui/views/address_info.rs:815.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

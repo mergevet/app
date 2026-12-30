@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-timeout-checked-before-sleep-overshoots-deadline",
+  "bank": "production",
+  "language": "Rust",
+  "class": "timeout-checked-before-sleep-overshoots-deadline",
+  "category": "api-contract",
+  "trigger": "Deadline check runs before sleep so sleep exceeds deadline",
+  "guard_missing": "Cap sleep duration by remaining time until deadline",
+  "root_cause": "Deadline check runs before sleep so sleep exceeds deadline",
+  "example": "now just below deadline still sleeps full poll interval past it",
+  "fix_example": "Cap sleep duration by remaining time until deadline",
+  "trap": "Sleep capped separately or deadline far beyond poll intervals",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amanusk/starktop",
+    "pr_number": 64,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/amanusk/starktop/pull/64#discussion_r3385444540 at src/network/dune.rs:638.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

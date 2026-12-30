@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cache-reset-keeps-forwarding-state",
+  "bank": "production",
+  "language": "Go",
+  "class": "cache-reset-keeps-forwarding-state",
+  "category": "data-integrity",
+  "trigger": "Cache Reset called between tests or cores",
+  "guard_missing": "Clear recentStoreValid flag when cache is reset",
+  "root_cause": "Cache Reset called between tests or cores",
+  "example": "stale store-forwarding state survives reset giving wrong reads",
+  "fix_example": "Clear recentStoreValid flag when cache is reset",
+  "trap": "Reset followed by full store before any load observes state",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sarchlab/m2sim",
+    "pr_number": 429,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/sarchlab/m2sim/pull/429#discussion_r2791206529 at timing/cache/cache.go:123.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

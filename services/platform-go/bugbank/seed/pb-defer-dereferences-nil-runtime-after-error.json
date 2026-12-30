@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-defer-dereferences-nil-runtime-after-error",
+  "bank": "production",
+  "language": "Go",
+  "class": "defer-dereferences-nil-runtime-after-error",
+  "category": "error-handling",
+  "trigger": "Deferred log dereferences runtime pointer never set after error",
+  "guard_missing": "Guard runtime nil in defer or set before registration",
+  "root_cause": "Deferred log dereferences runtime pointer never set after error",
+  "example": "Survey canceled; deferred title call panics on nil runtime pointer",
+  "fix_example": "Guard runtime nil in defer or set before registration",
+  "trap": "Not a bug when defer only runs after successful assignment",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "platformsh/platformify",
+    "pr_number": 260,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/platformsh/platformify/pull/260#discussion_r2974965284 at internal/question/type.go:48.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

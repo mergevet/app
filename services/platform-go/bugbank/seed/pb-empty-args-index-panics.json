@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-args-index-panics",
+  "bank": "production",
+  "language": "Go",
+  "class": "empty-args-index-panics",
+  "category": "data-integrity",
+  "trigger": "runCommand called with empty args slice",
+  "guard_missing": "Validate args non-empty before indexing first element",
+  "root_cause": "runCommand called with empty args slice",
+  "example": "empty args slice causes index out of range panic",
+  "fix_example": "Validate args non-empty before indexing first element",
+  "trap": "Every caller passes at least one argument to runCommand",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "buildkite/zstash",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/buildkite/zstash/pull/49#discussion_r2220589702 at internal/store/nsc.go:184.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

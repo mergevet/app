@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-truthy-handler-not-checked-callable",
+  "bank": "production",
+  "language": "Python",
+  "class": "truthy-handler-not-checked-callable",
+  "category": "api-contract",
+  "trigger": "Generated handler module exports truthy non-callable handler",
+  "guard_missing": "Verify handler attribute is callable before selecting",
+  "root_cause": "Generated handler module exports truthy non-callable handler",
+  "example": "dict exported as handler passes truthiness then fails on call",
+  "fix_example": "Verify handler attribute is callable before selecting",
+  "trap": "Generated module exports callable handler function normally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "runpod-workers/flash",
+    "pr_number": 68,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/runpod-workers/flash/pull/68#discussion_r2840816999 at src/handler.py:119.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-silence-reprimed-mid-utterance",
+  "bank": "production",
+  "language": "Go",
+  "class": "silence-reprimed-mid-utterance",
+  "category": "security",
+  "trigger": "Sample queue empties mid-utterance after dropped blocks",
+  "guard_missing": "Do not re-prime delay silence when utterance still playing",
+  "root_cause": "Sample queue empties mid-utterance after dropped blocks",
+  "example": "next push injects full delay silence during continuing speech",
+  "fix_example": "Do not re-prime delay silence when utterance still playing",
+  "trap": "Queue empties between utterances where priming is correct",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lancekrogers/samantha",
+    "pr_number": 175,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by obey-agent (Apache-2.0); verbatim comment not stored. Source: https://github.com/lancekrogers/samantha/pull/175#discussion_r3653596384 at internal/audio/voice_frontend.go:294.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

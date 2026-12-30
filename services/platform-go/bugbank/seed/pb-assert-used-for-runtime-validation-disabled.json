@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-assert-used-for-runtime-validation-disabled",
+  "bank": "production",
+  "language": "Python",
+  "class": "assert-used-for-runtime-validation-disabled",
+  "category": "api-contract",
+  "trigger": "Response status checked with assert statement in production code",
+  "guard_missing": "Replace assert with explicit if check raising proper exception",
+  "root_cause": "Response status checked with assert statement in production code",
+  "example": "python -O strips assert so failed status silently continues",
+  "fix_example": "Replace assert with explicit if check raising proper exception",
+  "trap": "Assert used only for internal invariants in tests, not input validation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "adimian/kirby",
+    "pr_number": 30,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ericgazoni (MIT); verbatim comment not stored. Source: https://github.com/adimian/kirby/pull/30#discussion_r288057535 at kirby/api/__init__.py:20.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sound-function-missing-unsafe-marker",
+  "bank": "production",
+  "language": "Rust",
+  "class": "sound-function-missing-unsafe-marker",
+  "category": "api-contract",
+  "trigger": "Function unsound as written should be unsafe fn",
+  "guard_missing": "Mark function unsafe or enforce preconditions internally",
+  "root_cause": "Function unsound as written should be unsafe fn",
+  "example": "safe caller violates FFI preconditions causing UB",
+  "fix_example": "Mark function unsafe or enforce preconditions internally",
+  "trap": "Function performs no unchecked pointer operations",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CinqGarcons/Lake",
+    "pr_number": 299,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by MFactor1 (GPL-3.0); verbatim comment not stored. Source: https://github.com/CinqGarcons/Lake/pull/299#discussion_r4732544719 at runtime/crates/ggml_rs/src/lib.rs:128.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

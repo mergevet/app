@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unreadable-app-vanishes-from-unknown",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unreadable-app-vanishes-from-unknown",
+  "category": "security",
+  "trigger": "Running app cannot be read during cleanup scan",
+  "guard_missing": "Fall back to ad hoc signature detection or keep visible",
+  "root_cause": "Running app cannot be read during cleanup scan",
+  "example": "unreadable app disappears from Unknown list",
+  "fix_example": "Fall back to ad hoc signature detection or keep visible",
+  "trap": "csops still reports ad hoc flag on older macOS",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "alberba/monirust",
+    "pr_number": 121,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by alberba (MIT); verbatim comment not stored. Source: https://github.com/alberba/monirust/pull/121#discussion_r5048928803 at src/cleanup.rs:297.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-json-array-asserted-as-string-slice",
+  "bank": "production",
+  "language": "Go",
+  "class": "json-array-asserted-as-string-slice",
+  "category": "data-integrity",
+  "trigger": "Unmarshaled any slice asserted to string slice always fails",
+  "guard_missing": "Convert []any elements or use typed struct during unmarshal",
+  "root_cause": "Unmarshaled any slice asserted to string slice always fails",
+  "example": "composer.json keywords never detected so Shopware runtime not found",
+  "fix_example": "Convert []any elements or use typed struct during unmarshal",
+  "trap": "Not a bug when JSON decoder configured to produce typed slices",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "platformsh/platformify",
+    "pr_number": 261,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/platformsh/platformify/pull/261#discussion_r2976153671 at internal/question/stack.go:154.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

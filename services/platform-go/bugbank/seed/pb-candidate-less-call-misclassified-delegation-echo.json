@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-candidate-less-call-misclassified-delegation-echo",
+  "bank": "production",
+  "language": "Rust",
+  "class": "candidate-less-call-misclassified-delegation-echo",
+  "category": "api-contract",
+  "trigger": "Suppression matches candidate-less call to any candidate-backed same method",
+  "guard_missing": "Require explicit echo marker not just matching method and path",
+  "root_cause": "Suppression matches candidate-less call to any candidate-backed same method",
+  "example": "LLM join failure hides genuine call as wrapper echo",
+  "fix_example": "Require explicit echo marker not just matching method and path",
+  "trap": "Not a bug when candidate-less calls are never genuine invocations",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "carrick-tools/carrick",
+    "pr_number": 490,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/carrick-tools/carrick/pull/490#discussion_r3699763932 at src/agents/file_orchestrator.rs:4296.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

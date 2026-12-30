@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-scan-type-filter-disables-project-miss",
+  "bank": "production",
+  "language": "Rust",
+  "class": "scan-type-filter-disables-project-miss",
+  "category": "api-contract",
+  "trigger": "Adding scan-type guard disables unresolved-project miss for filtered queries",
+  "guard_missing": "Keep unresolved-project miss independent of scan type filter",
+  "root_cause": "Adding scan-type guard disables unresolved-project miss for filtered queries",
+  "example": "Filtered empty list reports success though project lookup never resolved",
+  "fix_example": "Keep unresolved-project miss independent of scan type filter",
+  "trap": "Not a bug when scan-type filter only applies after project resolution",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Corgea/cli",
+    "pr_number": 237,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by corgea-security (LGPL-2.1); verbatim comment not stored. Source: https://github.com/Corgea/cli/pull/237#discussion_r4927326468 at src/list.rs:375.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

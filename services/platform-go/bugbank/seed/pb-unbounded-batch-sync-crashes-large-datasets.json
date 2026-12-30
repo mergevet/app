@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unbounded-batch-sync-crashes-large-datasets",
+  "bank": "production",
+  "language": "Go",
+  "class": "unbounded-batch-sync-crashes-large-datasets",
+  "category": "error-handling",
+  "trigger": "Sync loads entire device dataset in one query exceeding limits",
+  "guard_missing": "Page records in batches of about five thousand",
+  "root_cause": "Sync loads entire device dataset in one query exceeding limits",
+  "example": "Tenant with over 65537 device records crashes sync job",
+  "fix_example": "Page records in batches of about five thousand",
+  "trap": "Not a bug when dataset is guaranteed below database limits",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "DIMO-Network/devices-api",
+    "pr_number": 366,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by JamesReate (NOASSERTION); verbatim comment not stored. Source: https://github.com/DIMO-Network/devices-api/pull/366#discussion_r1672875769 at cmd/devices-api/sync_user_device_definition.go:54.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

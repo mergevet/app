@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-burn-below-minimum-retries-forever",
+  "bank": "production",
+  "language": "Rust",
+  "class": "burn-below-minimum-retries-forever",
+  "category": "api-contract",
+  "trigger": "Configured target below ledger burn minimum",
+  "guard_missing": "Check burn amount against ledger minimum before recording intent",
+  "root_cause": "Configured target below ledger burn minimum",
+  "example": "Burn returns BadBurn every minute, adds 2880 events daily without progress",
+  "fix_example": "Check burn amount against ledger minimum before recording intent",
+  "trap": "Default settings exceed minimum so test passes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dfinity/cksol",
+    "pr_number": 302,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/dfinity/cksol/pull/302#discussion_r4710705636 at minter/src/operating_balance/mod.rs:95.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

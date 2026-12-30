@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-xcrun-failure-not-checked",
+  "bank": "production",
+  "language": "Python",
+  "class": "xcrun-failure-not-checked",
+  "category": "api-contract",
+  "trigger": "xcrun show-sdk-path command fails or returns empty",
+  "guard_missing": "Check command exit status and non-empty SDK path",
+  "root_cause": "xcrun show-sdk-path command fails or returns empty",
+  "example": "missing SDK path treated valid producing broken compile flags",
+  "fix_example": "Check command exit status and non-empty SDK path",
+  "trap": "xcrun succeeds returning installed SDK path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sarchlab/m2sim",
+    "pr_number": 414,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/sarchlab/m2sim/pull/414#discussion_r2789230730 at benchmarks/native/linear_calibration.py:500.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

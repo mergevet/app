@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-median-fc-mixes-sign-conventions",
+  "bank": "production",
+  "language": "Python",
+  "class": "median-fc-mixes-sign-conventions",
+  "category": "api-contract",
+  "trigger": "ROTS included in consensus method set",
+  "guard_missing": "Normalize log2FC sign convention before taking median",
+  "root_cause": "ROTS included in consensus method set",
+  "example": "sign-flipped ROTS drags median toward zero, gate misclassifies protein",
+  "fix_example": "Normalize log2FC sign convention before taking median",
+  "trap": "Methods without ROTS share same sign convention",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bigbio/mokume",
+    "pr_number": 23,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ypriverol (MIT); verbatim comment not stored. Source: https://github.com/bigbio/mokume/pull/23#discussion_r3508393431 at python/mokume/analysis/ensemble.py:149.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

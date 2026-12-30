@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-migration-downgrade-fails-with-existing-rows",
+  "bank": "production",
+  "language": "Python",
+  "class": "migration-downgrade-fails-with-existing-rows",
+  "category": "data-integrity",
+  "trigger": "Downgrade sets rule name null while package rules rows exist",
+  "guard_missing": "Delete or backfill package rules before dropping column",
+  "root_cause": "Downgrade sets rule name null while package rules rows exist",
+  "example": "After inserting package rule, downgrade fails with NotNullViolation error",
+  "fix_example": "Delete or backfill package rules before dropping column",
+  "trap": "Not a bug when downgrade only runs on empty tables",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "vipyrsec/dragonfly-mainframe",
+    "pr_number": 401,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by import-pandas-as-numpy (MIT); verbatim comment not stored. Source: https://github.com/vipyrsec/dragonfly-mainframe/pull/401#discussion_r3661018228 at alembic/versions/2745a5bf4c97_store_commit_hash_in_scan.py:63.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

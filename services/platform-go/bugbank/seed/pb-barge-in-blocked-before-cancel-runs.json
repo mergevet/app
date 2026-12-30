@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-barge-in-blocked-before-cancel-runs",
+  "bank": "production",
+  "language": "Go",
+  "class": "barge-in-blocked-before-cancel-runs",
+  "category": "concurrency",
+  "trigger": "Barge-in soft-cancel runs before cancel releases sessionMu",
+  "guard_missing": "Call cancel before waiting on session lock in soft cancel",
+  "root_cause": "Barge-in soft-cancel runs before cancel releases sessionMu",
+  "example": "native synthesis holds lock so barge-in blocks entire utterance",
+  "fix_example": "Call cancel before waiting on session lock in soft cancel",
+  "trap": "No native synthesis active when barge-in arrives",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lancekrogers/samantha",
+    "pr_number": 183,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by obey-agent (Apache-2.0); verbatim comment not stored. Source: https://github.com/lancekrogers/samantha/pull/183#discussion_r3677365346 at internal/pipeline/pipeline.go:770.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

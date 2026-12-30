@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-npm-exe-prefix-bypasses-command-gate",
+  "bank": "production",
+  "language": "Rust",
+  "class": "npm-exe-prefix-bypasses-command-gate",
+  "category": "resource-lifecycle",
+  "trigger": "Unique prefix alias exe for exec not matched by gate",
+  "guard_missing": "Match exe and x aliases in exec subcommand detection",
+  "root_cause": "Unique prefix alias exe for exec not matched by gate",
+  "example": "npm exe malicious-package runs without gate even fail-closed mode",
+  "fix_example": "Match exe and x aliases in exec subcommand detection",
+  "trap": "Not a bug when npm rejects exe abbreviation in pinned version",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Corgea/cli",
+    "pr_number": 229,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by leenk7991 (LGPL-2.1); verbatim comment not stored. Source: https://github.com/Corgea/cli/pull/229#discussion_r4816702071 at src/precheck/mod.rs:505.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

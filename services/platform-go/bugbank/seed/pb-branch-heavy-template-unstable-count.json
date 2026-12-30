@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-branch-heavy-template-unstable-count",
+  "bank": "production",
+  "language": "Python",
+  "class": "branch-heavy-template-unstable-count",
+  "category": "api-contract",
+  "trigger": "Branch-heavy benchmark template count varies per iteration",
+  "guard_missing": "Use branchless template with deterministic instruction count",
+  "root_cause": "Branch-heavy benchmark template count varies per iteration",
+  "example": "conditional branches change instructions per iteration breaking calibration",
+  "fix_example": "Use branchless template with deterministic instruction count",
+  "trap": "Templates with fixed unrolled straight line instruction sequence",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sarchlab/m2sim",
+    "pr_number": 414,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/sarchlab/m2sim/pull/414#discussion_r2789230668 at benchmarks/native/linear_calibration.py:427.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dropped-route-plan-write-loses-durability",
+  "bank": "production",
+  "language": "Go",
+  "class": "dropped-route-plan-write-loses-durability",
+  "category": "concurrency",
+  "trigger": "Route plan write error discarded leaving nothing for crash retry",
+  "guard_missing": "Log write failure warning without blocking recording",
+  "root_cause": "Route plan write error discarded leaving nothing for crash retry",
+  "example": "Plan write fails, crash before routed leaves no retry record",
+  "fix_example": "Log write failure warning without blocking recording",
+  "trap": "Not a bug when route plan is intentionally ephemeral process state",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lancekrogers/samantha",
+    "pr_number": 227,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by obey-agent (Apache-2.0); verbatim comment not stored. Source: https://github.com/lancekrogers/samantha/pull/227#discussion_r3780513011 at internal/tui/tui.go:394.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

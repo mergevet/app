@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-float-cast-saturates-instead-of-erroring",
+  "bank": "production",
+  "language": "Rust",
+  "class": "float-cast-saturates-instead-of-erroring",
+  "category": "security",
+  "trigger": "Out-of-range or NaN float deserialized into i32 field",
+  "guard_missing": "Reject non-finite and out-of-range values before cast",
+  "root_cause": "Out-of-range or NaN float deserialized into i32 field",
+  "example": "value silently saturates or becomes zero instead of error",
+  "fix_example": "Reject non-finite and out-of-range values before cast",
+  "trap": "Rust casts do not panic on overflow",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ducflair/duc",
+    "pr_number": 223,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/ducflair/duc/pull/223#discussion_r2927253167 at packages/ducrs/src/serde_utils.rs:46.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

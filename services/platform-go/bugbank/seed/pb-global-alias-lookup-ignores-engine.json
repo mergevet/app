@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-global-alias-lookup-ignores-engine",
+  "bank": "production",
+  "language": "Go",
+  "class": "global-alias-lookup-ignores-engine",
+  "category": "api-contract",
+  "trigger": "Alias shared across multiple engines resolved by first match",
+  "guard_missing": "Resolve alias within selected engine context, not globally",
+  "root_cause": "Alias shared across multiple engines resolved by first match",
+  "example": "alias lookup returns model from wrong engine sharing same alias",
+  "fix_example": "Resolve alias within selected engine context, not globally",
+  "trap": "Alias unique to one engine so global lookup is unambiguous",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "canonical/inference-snaps-cli",
+    "pr_number": 456,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/canonical/inference-snaps-cli/pull/456#discussion_r4330853103 at cmd/modelctl/common/model.go:51.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

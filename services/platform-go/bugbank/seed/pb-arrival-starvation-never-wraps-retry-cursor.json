@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-arrival-starvation-never-wraps-retry-cursor",
+  "bank": "production",
+  "language": "Rust",
+  "class": "arrival-starvation-never-wraps-retry-cursor",
+  "category": "error-handling",
+  "trigger": "Continuous higher-ID arrivals keep range after cursor full during outage",
+  "guard_missing": "Capture fixed upper bound so cursor wraps past older items",
+  "root_cause": "Continuous higher-ID arrivals keep range after cursor full during outage",
+  "example": "Ledger outage with steady new mints leaves old failed mints unretried forever",
+  "fix_example": "Capture fixed upper bound so cursor wraps past older items",
+  "trap": "Not a bug when cursor bounds arrivals or drains older entries",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dfinity/cksol",
+    "pr_number": 299,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/dfinity/cksol/pull/299#discussion_r4710659683 at minter/src/queue_cursor/mod.rs:31.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

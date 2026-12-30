@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-non-null-assertion-crashes-empty-carousel",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "non-null-assertion-crashes-empty-carousel",
+  "category": "ui-state",
+  "trigger": "Carousel renders with no content child element",
+  "guard_missing": "Use optional chaining and null check instead of assertion",
+  "root_cause": "Carousel renders with no content child element",
+  "example": "non-null assertion dereferences null and throws render error",
+  "fix_example": "Use optional chaining and null check instead of assertion",
+  "trap": "Carousel always has content child in normal usage",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ollionorg/flow-core",
+    "pr_number": 54,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by vikas-cldcvr (MIT); verbatim comment not stored. Source: https://github.com/ollionorg/flow-core/pull/54#discussion_r1151475916 at packages/flow-core/src/components/f-carousel/f-carousel.ts:39.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

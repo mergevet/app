@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-signoff-gate-body-only-upload-bypass",
+  "bank": "production",
+  "language": "Rust",
+  "class": "signoff-gate-body-only-upload-bypass",
+  "category": "api-contract",
+  "trigger": "Content gate checks message body but ignores uploaded artifacts",
+  "guard_missing": "Apply sign-off inspection to uploaded blobs and filenames",
+  "root_cause": "Content gate checks message body but ignores uploaded artifacts",
+  "example": "Malformed SIGN-OFF line inside uploaded text artifact bypasses gate",
+  "fix_example": "Apply sign-off inspection to uploaded blobs and filenames",
+  "trap": "Not a bug when uploads never reach same egress destination",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "chengcli/fridica",
+    "pr_number": 77,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/chengcli/fridica/pull/77#discussion_r4158082516 at src/threads/dispatcher.rs:123.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

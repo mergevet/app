@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-worker-name-unwrap-panics-on-none",
+  "bank": "production",
+  "language": "Rust",
+  "class": "worker-name-unwrap-panics-on-none",
+  "category": "api-contract",
+  "trigger": "Worker options name field is None at startup",
+  "guard_missing": "Return error or default instead of unwrapping None name",
+  "root_cause": "Worker options name field is None at startup",
+  "example": "unwrap on opts.name panics when config omits worker name",
+  "fix_example": "Return error or default instead of unwrapping None name",
+  "trap": "Name always set by validation before worker construction",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bandprotocol/bothan",
+    "pr_number": 139,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/bandprotocol/bothan/pull/139#discussion_r2493793813 at bothan-band/src/worker.rs:84.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

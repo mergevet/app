@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-frontmatter-html-unescaped-injection",
+  "bank": "production",
+  "language": "Python",
+  "class": "frontmatter-html-unescaped-injection",
+  "category": "security",
+  "trigger": "Frontmatter stage name and topic inserted into HTML without escaping",
+  "guard_missing": "Escape frontmatter values before rendering into HTML",
+  "root_cause": "Frontmatter stage name and topic inserted into HTML without escaping",
+  "example": "Malicious frontmatter topic containing script tag renders in generated page",
+  "fix_example": "Escape frontmatter values before rendering into HTML",
+  "trap": "Not a bug when frontmatter is escaped at render boundary",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Zuehlke/archetypes",
+    "pr_number": 55,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/Zuehlke/archetypes/pull/55#discussion_r2527156232 at archetype_macros.py:61.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

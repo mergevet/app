@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-payload-typed-object-treated-as-dict",
+  "bank": "production",
+  "language": "Python",
+  "class": "payload-typed-object-treated-as-dict",
+  "category": "data-integrity",
+  "trigger": "TokenPayload passed where dict access expected",
+  "guard_missing": "Convert payload to dict or use attribute access consistently",
+  "root_cause": "TokenPayload passed where dict access expected",
+  "example": "structured payload indexed by key raises error at runtime",
+  "fix_example": "Convert payload to dict or use attribute access consistently",
+  "trap": "Caller converts payload to dict before passing",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nokia-wroclaw/innovativeproject-pm-generator",
+    "pr_number": 40,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/nokia-wroclaw/innovativeproject-pm-generator/pull/40#discussion_r3398702881 at apps/backend/app/services/s3/visualization.py:41.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

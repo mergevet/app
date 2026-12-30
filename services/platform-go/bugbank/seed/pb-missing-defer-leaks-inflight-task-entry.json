@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-defer-leaks-inflight-task-entry",
+  "bank": "production",
+  "language": "Go",
+  "class": "missing-defer-leaks-inflight-task-entry",
+  "category": "concurrency",
+  "trigger": "Task retained in inflight map after cleanup defer was removed",
+  "guard_missing": "Restore defer deleting task from inflight map on completion",
+  "root_cause": "Task retained in inflight map after cleanup defer was removed",
+  "example": "Each executed task stays in inflight map forever, leaking memory",
+  "fix_example": "Restore defer deleting task from inflight map on completion",
+  "trap": "Not a bug when completion path removes entry elsewhere",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Layr-Labs/hourglass-monorepo",
+    "pr_number": 184,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Layr-Labs/hourglass-monorepo/pull/184#discussion_r2337990786 at ponos/pkg/executor/handlers.go:321.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

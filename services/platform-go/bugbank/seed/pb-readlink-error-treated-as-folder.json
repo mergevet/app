@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-readlink-error-treated-as-folder",
+  "bank": "production",
+  "language": "Rust",
+  "class": "readlink-error-treated-as-folder",
+  "category": "security",
+  "trigger": "read_link returns permission error or long path error",
+  "guard_missing": "Distinguish unreadable link from non-link error",
+  "root_cause": "read_link returns permission error or long path error",
+  "example": "find_written follows unreadable link into Documents",
+  "fix_example": "Distinguish unreadable link from non-link error",
+  "trap": "Test links are always readable by owner",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "alberba/monirust",
+    "pr_number": 112,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by alberba (MIT); verbatim comment not stored. Source: https://github.com/alberba/monirust/pull/112#discussion_r5048808650 at src/project.rs:294.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

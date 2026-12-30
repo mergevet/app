@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-dial-publishes-obsolete-origin-socket",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stale-dial-publishes-obsolete-origin-socket",
+  "category": "data-integrity",
+  "trigger": "Slow dial completes after epoch advance and is published anyway",
+  "guard_missing": "Validate transport epoch before publishing dialed socket",
+  "root_cause": "Slow dial completes after epoch advance and is published anyway",
+  "example": "Scale-out dial finishes after rotate; cache serves obsolete origin socket",
+  "fix_example": "Validate transport epoch before publishing dialed socket",
+  "trap": "Not a bug when epoch advance also bumps cache generation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AuthScaffold/tacacs-rs",
+    "pr_number": 344,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/AuthScaffold/tacacs-rs/pull/344#discussion_r4898995859 at libraries/tacacsrs_networking/src/single_connect/cache.rs:477.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

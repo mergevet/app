@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-label-used-instead-of-custom-id",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "label-used-instead-of-custom-id",
+  "category": "api-contract",
+  "trigger": "Element lookup uses localized label instead of custom id",
+  "guard_missing": "Use custom ID value rather than localized label",
+  "root_cause": "Element lookup uses localized label instead of custom id",
+  "example": "wrong identifier resolved when label is localized",
+  "fix_example": "Use custom ID value rather than localized label",
+  "trap": "English test labels match custom ids",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Hypixel-Translators/hypixel-translators-bot",
+    "pr_number": 682,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ImRodry (MIT); verbatim comment not stored. Source: https://github.com/Hypixel-Translators/hypixel-translators-bot/pull/682#discussion_r835303869 at src/lib/util.ts:317.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

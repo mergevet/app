@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tts-ensure-uses-old-pin-path",
+  "bank": "production",
+  "language": "Go",
+  "class": "tts-ensure-uses-old-pin-path",
+  "category": "error-handling",
+  "trigger": "Ensure Qwen TTS runs ensureQwenTTSAssets with old digest resolution",
+  "guard_missing": "Stack new asset fix so TTS ensure uses worker env path",
+  "root_cause": "Ensure Qwen TTS runs ensureQwenTTSAssets with old digest resolution",
+  "example": "models ensure tts for 1.7b fails same as settings row",
+  "fix_example": "Stack new asset fix so TTS ensure uses worker env path",
+  "trap": "Asset path already updated where digest resolution succeeds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lancekrogers/samantha",
+    "pr_number": 235,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by obey-agent (Apache-2.0); verbatim comment not stored. Source: https://github.com/lancekrogers/samantha/pull/235#discussion_r3792606779 at pkg/voiceagent/config/models.go:222.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

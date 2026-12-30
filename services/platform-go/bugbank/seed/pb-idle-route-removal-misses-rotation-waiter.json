@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-idle-route-removal-misses-rotation-waiter",
+  "bank": "production",
+  "language": "Rust",
+  "class": "idle-route-removal-misses-rotation-waiter",
+  "category": "concurrency",
+  "trigger": "Removing idle route wakes scheduler tickets not orphan rotation waiter",
+  "guard_missing": "Notify orphan rotation waiters when idle route is removed",
+  "root_cause": "Removing idle route wakes scheduler tickets not orphan rotation waiter",
+  "example": "Last GETPASS completes but graceful rotation sleeps until timeout",
+  "fix_example": "Notify orphan rotation waiters when idle route is removed",
+  "trap": "Not a bug when rotation waiter also listens for ticket wakeups",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AuthScaffold/tacacs-rs",
+    "pr_number": 344,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/AuthScaffold/tacacs-rs/pull/344#discussion_r4899788983 at libraries/tacacsrs_networking/src/session/manager.rs:1280.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

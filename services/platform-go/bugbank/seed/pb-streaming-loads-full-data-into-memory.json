@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-streaming-loads-full-data-into-memory",
+  "bank": "production",
+  "language": "Python",
+  "class": "streaming-loads-full-data-into-memory",
+  "category": "resource-lifecycle",
+  "trigger": "Large file streamed but implementation buffers entire data set",
+  "guard_missing": "Process and emit data in reused chunks instead of loading all",
+  "root_cause": "Large file streamed but implementation buffers entire data set",
+  "example": "file larger than free memory exhausts RAM and crashes process",
+  "fix_example": "Process and emit data in reused chunks instead of loading all",
+  "trap": "Small files where full in-memory buffering is acceptable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jataware/dojo-deprecated",
+    "pr_number": 183,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mattprintz (MIT); verbatim comment not stored. Source: https://github.com/jataware/dojo-deprecated/pull/183#discussion_r918181032 at api/src/indicators.py:163.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

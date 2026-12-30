@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-removed-mutex-deadlocks-stop",
+  "bank": "production",
+  "language": "Go",
+  "class": "removed-mutex-deadlocks-stop",
+  "category": "concurrency",
+  "trigger": "close holds mutex then calls stop without lock",
+  "guard_missing": "Keep mutex protection or avoid reentrant locking in stop",
+  "root_cause": "close holds mutex then calls stop without lock",
+  "example": "stop called during close deadlocks on held mutex",
+  "fix_example": "Keep mutex protection or avoid reentrant locking in stop",
+  "trap": "Deadlock only appears when close invokes stop",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "viam-modules/rplidar",
+    "pr_number": 50,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jeremyrhyde (Apache-2.0); verbatim comment not stored. Source: https://github.com/viam-modules/rplidar/pull/50#discussion_r1235944117 at rplidar.go:128.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

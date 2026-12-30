@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-undefined-variable-in-function-body",
+  "bank": "production",
+  "language": "Python",
+  "class": "undefined-variable-in-function-body",
+  "category": "security",
+  "trigger": "Data loader function references variable never defined",
+  "guard_missing": "Use future_frames parameter name matching function signature",
+  "root_cause": "Data loader function references variable never defined",
+  "example": "calling loader raises NameError because variable does not exist",
+  "fix_example": "Use future_frames parameter name matching function signature",
+  "trap": "Variable defined in module scope reachable as global",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sign-language-processing/signwriting-animation",
+    "pr_number": 6,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by AmitMY (MIT); verbatim comment not stored. Source: https://github.com/sign-language-processing/signwriting-animation/pull/6#discussion_r2099348688 at signwriting_animation/data/data_loader.py:31.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

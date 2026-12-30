@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-root-thread-null-for-legacy-rows",
+  "bank": "production",
+  "language": "Python",
+  "class": "root-thread-null-for-legacy-rows",
+  "category": "concurrency",
+  "trigger": "Continuation tasks stored by older version lack root_thread",
+  "guard_missing": "Backfill root_thread for existing continuation task rows",
+  "root_cause": "Continuation tasks stored by older version lack root_thread",
+  "example": "legacy row resolves through wrong root because column stays NULL",
+  "fix_example": "Backfill root_thread for existing continuation task rows",
+  "trap": "Fresh database where every continuation row written with root_thread",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "chengcli/fridica",
+    "pr_number": 15,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/chengcli/fridica/pull/15#discussion_r4073706791 at src/fridica/store.py:105.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

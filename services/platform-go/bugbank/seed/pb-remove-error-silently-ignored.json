@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-remove-error-silently-ignored",
+  "bank": "production",
+  "language": "Go",
+  "class": "remove-error-silently-ignored",
+  "category": "resource-lifecycle",
+  "trigger": "os.Remove fails in cleanup path with error discarded",
+  "guard_missing": "Handle remove error consistently with Upload function pattern",
+  "root_cause": "os.Remove fails in cleanup path with error discarded",
+  "example": "failed cleanup leaves stale file and error silently ignored",
+  "fix_example": "Handle remove error consistently with Upload function pattern",
+  "trap": "Remove path where file may not exist and not-exist ignored",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "buildkite/zstash",
+    "pr_number": 83,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/buildkite/zstash/pull/83#discussion_r2457519681 at store/file.go:337.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

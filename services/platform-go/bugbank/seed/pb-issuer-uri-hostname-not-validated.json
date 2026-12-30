@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-issuer-uri-hostname-not-validated",
+  "bank": "production",
+  "language": "Go",
+  "class": "issuer-uri-hostname-not-validated",
+  "category": "ui-state",
+  "trigger": "Issuer URL parses without hostname component",
+  "guard_missing": "Check Hostname non-empty after ParseRequestURI validation",
+  "root_cause": "Issuer URL parses without hostname component",
+  "example": "issuer string without host accepted and used for validation",
+  "fix_example": "Check Hostname non-empty after ParseRequestURI validation",
+  "trap": "Issuer URI includes proper scheme and hostname",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "neicnordic/sda-pipeline",
+    "pr_number": 540,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jbygdell (AGPL-3.0); verbatim comment not stored. Source: https://github.com/neicnordic/sda-pipeline/pull/540#discussion_r1118859167 at cmd/api/api.go:205.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

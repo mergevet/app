@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shared-permit-deadlock-across-auth-pools",
+  "bank": "production",
+  "language": "Rust",
+  "class": "shared-permit-deadlock-across-auth-pools",
+  "category": "concurrency",
+  "trigger": "Parked session holds shared destination permit across incompatible pools",
+  "guard_missing": "Scope permit per pool or release parked session permit",
+  "root_cause": "Parked session holds shared destination permit across incompatible pools",
+  "example": "Two auth pools share cap one; new START waits forever on B permit",
+  "fix_example": "Scope permit per pool or release parked session permit",
+  "trap": "Not a bug when each pool owns independent destination permits",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AuthScaffold/tacacs-rs",
+    "pr_number": 344,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/AuthScaffold/tacacs-rs/pull/344#discussion_r4997834847 at libraries/tacacsrs_networking/src/scheduler/socket_budget.rs:431.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

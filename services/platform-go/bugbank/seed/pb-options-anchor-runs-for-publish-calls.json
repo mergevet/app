@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-options-anchor-runs-for-publish-calls",
+  "bank": "production",
+  "language": "Rust",
+  "class": "options-anchor-runs-for-publish-calls",
+  "category": "api-contract",
+  "trigger": "publish call with options object reaches options anchor path",
+  "guard_missing": "Restrict options-object anchor path to subscribe calls only",
+  "root_cause": "publish call with options object reaches options anchor path",
+  "example": "publish options object misclassified because role set for either call",
+  "fix_example": "Restrict options-object anchor path to subscribe calls only",
+  "trap": "subscribe call where options anchor handling is intended",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "carrick-tools/carrick",
+    "pr_number": 409,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/carrick-tools/carrick/pull/409#discussion_r3611065707 at src/swc_scanner.rs:1693.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

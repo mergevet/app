@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-recovery-error-message-blames-wrong-cause",
+  "bank": "production",
+  "language": "Python",
+  "class": "recovery-error-message-blames-wrong-cause",
+  "category": "data-integrity",
+  "trigger": "Recovery error claims wrong Python version though other failures land same branch",
+  "guard_missing": "Report actual import error and distinguish install failures",
+  "root_cause": "Recovery error claims wrong Python version though other failures land same branch",
+  "example": "Successful install then failing import still reports wrong-version guidance",
+  "fix_example": "Report actual import error and distinguish install failures",
+  "trap": "Not a bug when branch truly only triggers on version mismatch",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "runpod-workers/flash",
+    "pr_number": 77,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/runpod-workers/flash/pull/77#discussion_r2908994612 at src/handler.py:94.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

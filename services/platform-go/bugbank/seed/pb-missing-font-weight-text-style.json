@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-font-weight-text-style",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "missing-font-weight-text-style",
+  "category": "ui-state",
+  "trigger": "Text style foundation omits fontWeight definition",
+  "guard_missing": "Set fontWeight 700 as Figma specifies",
+  "root_cause": "Text style foundation omits fontWeight definition",
+  "example": "style falls back to 400 instead of bold 700",
+  "fix_example": "Set fontWeight 700 as Figma specifies",
+  "trap": "Figma inspector bug showed 400 initially",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ethereum/geth-website",
+    "pr_number": 145,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nloureiro (unknown); verbatim comment not stored. Source: https://github.com/ethereum/geth-website/pull/145#discussion_r1046430361 at src/theme/foundations/textStyles.ts:28.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

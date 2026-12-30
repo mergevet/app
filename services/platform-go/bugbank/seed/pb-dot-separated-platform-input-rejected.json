@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dot-separated-platform-input-rejected",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "dot-separated-platform-input-rejected",
+  "category": "ui-state",
+  "trigger": "User supplies sensor.awesome as integration input",
+  "guard_missing": "Accept entity_component.domain inputs by splitting on dot",
+  "root_cause": "User supplies sensor.awesome as integration input",
+  "example": "dot-separated platform rejected by regex validation",
+  "fix_example": "Accept entity_component.domain inputs by splitting on dot",
+  "trap": "Tests only use docs URLs or single tokens",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "home-assistant/service-hub",
+    "pr_number": 349,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/home-assistant/service-hub/pull/349#discussion_r2980667539 at services/bots/src/github-webhook/handlers/issue_comment_commands/commands/set-integration.ts:30.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

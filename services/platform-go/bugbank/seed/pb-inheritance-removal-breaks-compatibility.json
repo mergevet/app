@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-inheritance-removal-breaks-compatibility",
+  "bank": "production",
+  "language": "Python",
+  "class": "inheritance-removal-breaks-compatibility",
+  "category": "api-contract",
+  "trigger": "VoyageMultiModalEmbedding stops inheriting dense embedding class",
+  "guard_missing": "Preserve parent class or expose shared interface",
+  "root_cause": "VoyageMultiModalEmbedding stops inheriting dense embedding class",
+  "example": "code expecting dense embedding methods fails on multimodal class",
+  "fix_example": "Preserve parent class or expose shared interface",
+  "trap": "Callers only use multimodal specific methods",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tensorchord/vechord",
+    "pr_number": 56,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/tensorchord/vechord/pull/56#discussion_r2228398578 at vechord/embedding.py:247.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unzeroed-record-padding-leaks-stale-bytes",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unzeroed-record-padding-leaks-stale-bytes",
+  "category": "resource-lifecycle",
+  "trigger": "Insert no longer zeroes record header padding bytes on existing page",
+  "guard_missing": "Zero padding bytes before persisting record to page",
+  "root_cause": "Insert no longer zeroes record header padding bytes on existing page",
+  "example": "Freed record bytes reappear in padding of new record written to WAL",
+  "fix_example": "Zero padding bytes before persisting record to page",
+  "trap": "Not a bug when padding bytes are excluded from checksum and format",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "BlocSoc-iitr/FluxDB",
+    "pr_number": 106,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/BlocSoc-iitr/FluxDB/pull/106#discussion_r3502911355 at crates/storage/src/page/leaf.rs:506.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-value-panics-overflow-chain-writer",
+  "bank": "production",
+  "language": "Rust",
+  "class": "empty-value-panics-overflow-chain-writer",
+  "category": "security",
+  "trigger": "Empty value allocates no pages then indexes first guard",
+  "guard_missing": "Handle empty value before allocating guards or reject input",
+  "root_cause": "Empty value allocates no pages then indexes first guard",
+  "example": "Calling public overflow writer with empty slice panics on guards index",
+  "fix_example": "Handle empty value before allocating guards or reject input",
+  "trap": "Not a bug when callers guarantee non-empty values by contract",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "BlocSoc-iitr/FluxDB",
+    "pr_number": 106,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/BlocSoc-iitr/FluxDB/pull/106#discussion_r3502911379 at crates/storage/src/page/overflow.rs:217.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

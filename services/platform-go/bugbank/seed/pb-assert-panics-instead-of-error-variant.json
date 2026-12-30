@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-assert-panics-instead-of-error-variant",
+  "bank": "production",
+  "language": "Rust",
+  "class": "assert-panics-instead-of-error-variant",
+  "category": "security",
+  "trigger": "Assertion reached inside overflow page code",
+  "guard_missing": "Return new error variant instead of asserting",
+  "root_cause": "Assertion reached inside overflow page code",
+  "example": "assert panics and kills process in library code",
+  "fix_example": "Return new error variant instead of asserting",
+  "trap": "Assertion only in debug test code",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "BlocSoc-iitr/FluxDB",
+    "pr_number": 106,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by agrawalx (unknown); verbatim comment not stored. Source: https://github.com/BlocSoc-iitr/FluxDB/pull/106#discussion_r3511416085 at crates/storage/src/page/overflow.rs:118.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-allowlist-load-error-missing-file-context",
+  "bank": "production",
+  "language": "Rust",
+  "class": "allowlist-load-error-missing-file-context",
+  "category": "security",
+  "trigger": "Allowlist read and regex compile failures omit affected file path",
+  "guard_missing": "Add context naming allowlist file to load error",
+  "root_cause": "Allowlist read and regex compile failures omit affected file path",
+  "example": "Invalid regex in allowlist file reports generic parse error without path",
+  "fix_example": "Add context naming allowlist file to load error",
+  "trap": "Not a bug when caller wraps error with path already",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Automaat/zsh-clean-history",
+    "pr_number": 61,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Automaat/zsh-clean-history/pull/61#discussion_r3210251607 at src/allowlist.rs:22.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust",
+      "url-allowlist"
+    ]
+  }
+}
