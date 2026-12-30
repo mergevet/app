@@ -26,7 +26,21 @@ export default defineConfig(({ mode }) => {
       env.VITE_VERIFORGE_OPEN_REVIEW_PROXY_TARGET ??
       'http://127.0.0.1:8080',
   )
+  const firstNonEmpty = (...values: Array<string | undefined>): string =>
+    values.map((value) => (value ?? '').trim()).find((value) => value.length > 0) ?? ''
+  const sentryDsn = firstNonEmpty(
+    process.env.NEXT_PUBLIC_SENTRY_DSN_DASHBOARD,
+    env.NEXT_PUBLIC_SENTRY_DSN_DASHBOARD,
+    process.env.SENTRY_DSN_DASHBOARD,
+    env.SENTRY_DSN_DASHBOARD,
+  )
+  const sentryEnvironment =
+    firstNonEmpty(process.env.SENTRY_ENVIRONMENT, env.SENTRY_ENVIRONMENT) || 'production'
   return {
+    define: {
+      __SENTRY_DSN_DASHBOARD__: JSON.stringify(sentryDsn),
+      __SENTRY_ENVIRONMENT__: JSON.stringify(sentryEnvironment),
+    },
     server: {
       proxy: {
         '/v1/auth': {
