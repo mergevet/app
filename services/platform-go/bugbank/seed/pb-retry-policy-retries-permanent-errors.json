@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-policy-retries-permanent-errors",
+  "bank": "production",
+  "language": "Go",
+  "class": "retry-policy-retries-permanent-errors",
+  "category": "error-handling",
+  "trigger": "Retry branch catches all transport errors including permanent verification failures",
+  "guard_missing": "Exclude permanent errors like untrusted certificate from retry predicate",
+  "root_cause": "Retry branch catches all transport errors including permanent verification failures",
+  "example": "Untrusted TLS certificate retries five times waiting seventy-five seconds before failing",
+  "fix_example": "Exclude permanent errors like untrusted certificate from retry predicate",
+  "trap": "All transport errors are transient by design and expected to recover",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "MaineK00n/vuls-data-update",
+    "pr_number": 1156,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/MaineK00n/vuls-data-update/pull/1156#discussion_r4908809933 at pkg/dotgit/registry/util/oras/oras.go:102.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

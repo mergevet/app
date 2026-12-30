@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-error-includes-absolute-paths",
+  "bank": "production",
+  "language": "Rust",
+  "class": "error-includes-absolute-paths",
+  "category": "security",
+  "trigger": "Spawn failure message includes resolved program and working directory paths",
+  "guard_missing": "Redact resolved paths or return only program name and error kind",
+  "root_cause": "Spawn failure message includes resolved program and working directory paths",
+  "example": "Plugin process spawn fails; user interface shows full home directory path from error string",
+  "fix_example": "Redact resolved paths or return only program name and error kind",
+  "trap": "Plugin output stays local or paths are not considered sensitive",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "feed-mob/peekoo-ai",
+    "pr_number": 233,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/feed-mob/peekoo-ai/pull/233#discussion_r3050605781 at crates/peekoo-plugin-host/src/host_functions.rs:956.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-first-sp-descriptor-assumed-saml20",
+  "bank": "production",
+  "language": "Rust",
+  "class": "first-sp-descriptor-assumed-saml20",
+  "category": "resource-lifecycle",
+  "trigger": "First SPSSODescriptor in an entity is assumed to be the SAML 2.0 role",
+  "guard_missing": "Select the SPSSODescriptor by SAML 2.0 protocol before validating requests",
+  "root_cause": "First SPSSODescriptor in an entity is assumed to be the SAML 2.0 role",
+  "example": "Mixed-protocol metadata lists another role first and a valid SAML request fails validation",
+  "fix_example": "Select the SPSSODescriptor by SAML 2.0 protocol before validating requests",
+  "trap": "Entity metadata contains only one SPSSODescriptor with SAML 2.0 protocol",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kushaldas/gamlastan",
+    "pr_number": 43,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-2-Clause); verbatim comment not stored. Source: https://github.com/kushaldas/gamlastan/pull/43#discussion_r4061623679 at crates/gamlastan-actix/src/idp.rs:513.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

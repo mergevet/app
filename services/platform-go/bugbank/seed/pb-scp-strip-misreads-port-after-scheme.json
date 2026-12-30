@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-scp-strip-misreads-port-after-scheme",
+  "bank": "production",
+  "language": "Go",
+  "class": "scp-strip-misreads-port-after-scheme",
+  "category": "ui-state",
+  "trigger": "Scp style host stripping runs after explicit scheme removal misreading port",
+  "guard_missing": "Skip scp handling when url parsed with explicit scheme",
+  "root_cause": "Scp style host stripping runs after explicit scheme removal misreading port",
+  "example": "Ssh url with port loses host leaving wrong repo tail and short handle",
+  "fix_example": "Skip scp handling when url parsed with explicit scheme",
+  "trap": "Explicit scheme urls never contain ports in this repo",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "fentas/b",
+    "pr_number": 167,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/fentas/b/pull/167#discussion_r3467361564 at pkg/gitcache/gitcache.go:397.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

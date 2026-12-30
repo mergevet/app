@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-legacy-no-matches-preferred-over-new",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "legacy-no-matches-preferred-over-new",
+  "category": "security",
+  "trigger": "No-match remover reads the legacy noMatches field before the new noMatch prompts",
+  "guard_missing": "Prefer node.noMatch.prompts and fall back to the legacy noMatches field",
+  "root_cause": "No-match remover reads the legacy noMatches field before the new noMatch prompts",
+  "example": "Node with stale legacy noMatches and fresh noMatch prompts keeps old prompts and ignores new audio",
+  "fix_example": "Prefer node.noMatch.prompts and fall back to the legacy noMatches field",
+  "trap": "Both fields are always populated with the same prompt values",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "voiceflow/alexa-runtime",
+    "pr_number": 241,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by z4o4z (unknown); verbatim comment not stored. Source: https://github.com/voiceflow/alexa-runtime/pull/241#discussion_r755241140 at lib/services/runtime/handlers/noMatch.ts:18.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

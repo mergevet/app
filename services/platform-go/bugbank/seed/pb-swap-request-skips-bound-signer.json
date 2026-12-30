@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-swap-request-skips-bound-signer",
+  "bank": "production",
+  "language": "Rust",
+  "class": "swap-request-skips-bound-signer",
+  "category": "data-integrity",
+  "trigger": "Swap request builder signs with operating account ignoring bound signer",
+  "guard_missing": "Require bound signer for swap requests or sign with configured signer",
+  "root_cause": "Swap request builder signs with operating account ignoring bound signer",
+  "example": "Signerless client with account set builds signed swap block violating documented contract",
+  "fix_example": "Require bound signer for swap requests or sign with configured signer",
+  "trap": "Swap requests intentionally signed by account even when separate signer exists",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "KeetaNetwork/node-rs",
+    "pr_number": 13,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/KeetaNetwork/node-rs/pull/13#discussion_r3433975969 at keetanetwork-client/src/user.rs:577.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-guest-identity-bypasses-cap",
+  "bank": "production",
+  "language": "Rust",
+  "class": "missing-guest-identity-bypasses-cap",
+  "category": "ui-state",
+  "trigger": "Relay input without guest identity checks blank usage against the default cap",
+  "guard_missing": "Fail closed when guest is absent instead of treating usage as zero",
+  "root_cause": "Relay input without guest identity checks blank usage against the default cap",
+  "example": "Legacy relay omitting guest field lets any volume of input through the cap",
+  "fix_example": "Fail closed when guest is absent instead of treating usage as zero",
+  "trap": "Default cap is intended for anonymous legacy relay traffic",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "penso/duet",
+    "pr_number": 25,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by penso (MIT); verbatim comment not stored. Source: https://github.com/penso/duet/pull/25#discussion_r4729824674 at crates/cli/src/usage/mod.rs:298.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

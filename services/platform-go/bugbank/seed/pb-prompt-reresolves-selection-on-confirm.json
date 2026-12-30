@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-prompt-reresolves-selection-on-confirm",
+  "bank": "production",
+  "language": "Rust",
+  "class": "prompt-reresolves-selection-on-confirm",
+  "category": "security",
+  "trigger": "Prompt resolves its selection again on Enter instead of using the original target",
+  "guard_missing": "Retain and act on the item selected when the prompt was opened",
+  "root_cause": "Prompt resolves its selection again on Enter instead of using the original target",
+  "example": "Filesystem refresh removes chosen file and Enter opens the first remaining file instead",
+  "fix_example": "Retain and act on the item selected when the prompt was opened",
+  "trap": "File list cannot change while a prompt is open",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "td72/vig",
+    "pr_number": 205,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/td72/vig/pull/205#discussion_r4358705102 at src/git/state.rs:496.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-windows-tilde-expansion-ignores-userprofile",
+  "bank": "production",
+  "language": "Rust",
+  "class": "windows-tilde-expansion-ignores-userprofile",
+  "category": "error-handling",
+  "trigger": "Windows tilde expansion only checks HOME while account_home returns none",
+  "guard_missing": "Consult USERPROFILE on Windows before the generic HOME fallback",
+  "root_cause": "Windows tilde expansion only checks HOME while account_home returns none",
+  "example": "Tilde root on Windows stays literal and walks the wrong directory",
+  "fix_example": "Consult USERPROFILE on Windows before the generic HOME fallback",
+  "trap": "Windows environments always define a HOME variable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lwm-luminx/garage-rag",
+    "pr_number": 281,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/lwm-luminx/garage-rag/pull/281#discussion_r4449851427 at rust/garage-ingest/src/walk.rs:217.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

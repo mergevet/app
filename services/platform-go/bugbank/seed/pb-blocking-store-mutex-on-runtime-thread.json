@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-blocking-store-mutex-on-runtime-thread",
+  "bank": "production",
+  "language": "Rust",
+  "class": "blocking-store-mutex-on-runtime-thread",
+  "category": "concurrency",
+  "trigger": "Store mutex is taken directly on the async runtime thread for blocking SQLite I/O",
+  "guard_missing": "Move the cancel update into the blocking store helper",
+  "root_cause": "Store mutex is taken directly on the async runtime thread for blocking SQLite I/O",
+  "example": "Concurrent cancel requests stall Tokio executor workers during SQLite writes",
+  "fix_example": "Move the cancel update into the blocking store helper",
+  "trap": "Store mutex acquisition is always cheap and non-blocking",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Resolvr-io/deadcat",
+    "pr_number": 57,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Resolvr-io/deadcat/pull/57#discussion_r2971111292 at src-tauri/crates/deadcat-sdk/src/node.rs:685.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

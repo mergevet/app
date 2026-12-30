@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ssdp-location-uri-not-validated",
+  "bank": "production",
+  "language": "Rust",
+  "class": "ssdp-location-uri-not-validated",
+  "category": "api-contract",
+  "trigger": "SSDP Location header is accepted as any nonempty string",
+  "guard_missing": "Parse and validate the Location as an http URL before accepting the announcement",
+  "root_cause": "SSDP Location header is accepted as any nonempty string",
+  "example": "Malformed Location persists via update profile leaving connection with unusable target",
+  "fix_example": "Parse and validate the Location as an http URL before accepting the announcement",
+  "trap": "SSDP announcements always carry well formed location URLs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sksat/bambu-rs",
+    "pr_number": 46,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sksat/bambu-rs/pull/46#discussion_r4838468799 at src/core/ssdp.rs:66.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

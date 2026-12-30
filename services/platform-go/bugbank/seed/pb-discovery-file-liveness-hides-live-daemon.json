@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-discovery-file-liveness-hides-live-daemon",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "discovery-file-liveness-hides-live-daemon",
+  "category": "error-handling",
+  "trigger": "Daemon serves on its socket after writing the discovery file failed",
+  "guard_missing": "Probe the socket or health endpoint when the discovery file is missing",
+  "root_cause": "Daemon serves on its socket after writing the discovery file failed",
+  "example": "Full disk prevents daemon.json write; clients think daemon dead and spawn a throwaway process per call",
+  "fix_example": "Probe the socket or health endpoint when the discovery file is missing",
+  "trap": "Discovery file is always written atomically before the socket accepts connections",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "latekvo/Diplomat",
+    "pr_number": 190,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by latekvo (unknown); verbatim comment not stored. Source: https://github.com/latekvo/Diplomat/pull/190#discussion_r4379872262 at packages/device-allocator/src/daemon.js:683.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

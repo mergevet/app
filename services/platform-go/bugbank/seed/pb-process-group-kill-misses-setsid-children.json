@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-process-group-kill-misses-setsid-children",
+  "bank": "production",
+  "language": "Rust",
+  "class": "process-group-kill-misses-setsid-children",
+  "category": "error-handling",
+  "trigger": "Killing a spawned process group with killpg while a child called setsid",
+  "guard_missing": "Fallback reaping by subreaper or cgroup covers children that left the group",
+  "root_cause": "Killing a spawned process group with killpg while a child called setsid",
+  "example": "Child calls setsid during tool run; killpg signals old group and the detached process survives shutdown",
+  "fix_example": "Fallback reaping by subreaper or cgroup covers children that left the group",
+  "trap": "Children never detach from the group and stay reachable by the group signal",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "penso/duet",
+    "pr_number": 20,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by penso (MIT); verbatim comment not stored. Source: https://github.com/penso/duet/pull/20#discussion_r4730047917 at crates/cli/src/specialist/reach.rs:221.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

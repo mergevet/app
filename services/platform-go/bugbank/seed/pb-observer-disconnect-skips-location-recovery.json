@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-observer-disconnect-skips-location-recovery",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "observer-disconnect-skips-location-recovery",
+  "category": "error-handling",
+  "trigger": "Resize observer disconnects before scheduled reportLocation work establishes location",
+  "guard_missing": "Keep observing until reportLocation establishes a location or reschedule recovery",
+  "root_cause": "Resize observer disconnects before scheduled reportLocation work establishes location",
+  "example": "Early return with empty current location disconnects and blocks any later recovery",
+  "fix_example": "Keep observing until reportLocation establishes a location or reschedule recovery",
+  "trap": "reportLocation always sets location synchronously before returning",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "likecoin/epub.ts",
+    "pr_number": 27,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/likecoin/epub.ts/pull/27#discussion_r3524577054 at src/rendition.ts:681.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

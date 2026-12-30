@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mutable-download-missing-no-store",
+  "bank": "production",
+  "language": "Rust",
+  "class": "mutable-download-missing-no-store",
+  "category": "ui-state",
+  "trigger": "Repeated download URL serves mutable uploaded geometry without Cache-Control no-store",
+  "guard_missing": "Set Cache-Control no-store on sensitive mutable download responses",
+  "root_cause": "Repeated download URL serves mutable uploaded geometry without Cache-Control no-store",
+  "example": "Job slot changes; private browser cache serves previous job geometry file to new download request",
+  "fix_example": "Set Cache-Control no-store on sensitive mutable download responses",
+  "trap": "Download URLs are content-addressed and immutable or already no-store",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sksat/bambu-rs",
+    "pr_number": 18,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sksat/bambu-rs/pull/18#discussion_r3741375985 at src/server/api.rs:3308.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-git-clean-deletes-user-managed-tree",
+  "bank": "production",
+  "language": "Rust",
+  "class": "git-clean-deletes-user-managed-tree",
+  "category": "api-contract",
+  "trigger": "Fetch resets and runs git clean on configured local repository paths",
+  "guard_missing": "Restrict destructive clean to managed clones never local paths",
+  "root_cause": "Fetch resets and runs git clean on configured local repository paths",
+  "example": "Local path repository loses untracked notes and env files after fetch latest",
+  "fix_example": "Restrict destructive clean to managed clones never local paths",
+  "trap": "Clean only runs on managed clone directory not user-provided path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NicholaiVogel/pr-reviewer",
+    "pr_number": 17,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by PR-Reviewer-Ant (MIT); verbatim comment not stored. Source: https://github.com/NicholaiVogel/pr-reviewer/pull/17#discussion_r3164688705 at src/repo_manager.rs:147.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

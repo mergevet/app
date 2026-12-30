@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-expired-insertion-triggers-full-map-scan",
+  "bank": "production",
+  "language": "Rust",
+  "class": "expired-insertion-triggers-full-map-scan",
+  "category": "data-integrity",
+  "trigger": "Inserting an already-expired replay entry leaves next expiry due immediately",
+  "guard_missing": "Avoid retaining entries whose new expiry is already due after duplicate check",
+  "root_cause": "Inserting an already-expired replay entry leaves next expiry due immediately",
+  "example": "Repeatedly submitting one captured expired assertion triggers full retain scan on every request",
+  "fix_example": "Avoid retaining entries whose new expiry is already due after duplicate check",
+  "trap": "check_replay is only called after expiry validation rejects the assertion",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kushaldas/gamlastan",
+    "pr_number": 40,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-2-Clause); verbatim comment not stored. Source: https://github.com/kushaldas/gamlastan/pull/40#discussion_r3924913118 at crates/gamlastan/src/security/replay.rs:102.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

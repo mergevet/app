@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-parse-error-skips-usability-check",
+  "bank": "production",
+  "language": "Go",
+  "class": "parse-error-skips-usability-check",
+  "category": "api-contract",
+  "trigger": "Guard adds conversionErr nil so malformed FixedBuild bypasses missing build check",
+  "guard_missing": "Require at least one usable criterion regardless of conversion error",
+  "root_cause": "Guard adds conversionErr nil so malformed FixedBuild bypasses missing build check",
+  "example": "Edge vendor fix has no KB and malformed FixedBuild; extraction succeeds with only unconverted criterion",
+  "fix_example": "Require at least one usable criterion regardless of conversion error",
+  "trap": "Conversion error guarantees some other usable criterion exists",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "MaineK00n/vuls-data-update",
+    "pr_number": 1153,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shino (Apache-2.0); verbatim comment not stored. Source: https://github.com/MaineK00n/vuls-data-update/pull/1153#discussion_r4907946564 at pkg/extract/microsoft/cvrf/cvrf.go:818.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

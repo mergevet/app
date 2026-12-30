@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-self-healing-loop-lacks-try-catch",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "self-healing-loop-lacks-try-catch",
+  "category": "api-contract",
+  "trigger": "Infinite worker loop has no error handling around awaited body",
+  "guard_missing": "Wrap loop body in try catch with backoff before continuing",
+  "root_cause": "Infinite worker loop has no error handling around awaited body",
+  "example": "Transient database timeout once kills deletion worker and pending votes accumulate",
+  "fix_example": "Wrap loop body in try catch with backoff before continuing",
+  "trap": "Loop supervisor restarts worker task after any unhandled rejection",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "snapshot-labs-archived/snapshot-sequencer",
+    "pr_number": 571,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/snapshot-labs-archived/snapshot-sequencer/pull/571#discussion_r2963864246 at src/helpers/deleteProposalVotes.ts:76.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

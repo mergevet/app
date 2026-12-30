@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-success-break-continues-retry-loop",
+  "bank": "production",
+  "language": "Go",
+  "class": "success-break-continues-retry-loop",
+  "category": "error-handling",
+  "trigger": "Break inside inner loop leaves outer retry loop running",
+  "guard_missing": "Return immediately once majority response is reached",
+  "root_cause": "Break inside inner loop leaves outer retry loop running",
+  "example": "Successful fetch repeats every retry round needlessly",
+  "fix_example": "Return immediately once majority response is reached",
+  "trap": "Outer loop checks a success flag before retrying again",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "xline-kv/go-xline",
+    "pr_number": 23,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bsbds (Apache-2.0); verbatim comment not stored. Source: https://github.com/xline-kv/go-xline/pull/23#discussion_r1407433906 at client/protocol.go:442.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

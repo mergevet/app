@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-timeout-abandoned-echo-count",
+  "bank": "production",
+  "language": "Python",
+  "class": "timeout-abandoned-echo-count",
+  "category": "data-integrity",
+  "trigger": "Switch calibration timeout cancels feedback task without clearing drive echo count",
+  "guard_missing": "Clear abandoned drive echo bookkeeping when ending the wait",
+  "root_cause": "Switch calibration timeout cancels feedback task without clearing drive echo count",
+  "example": "Lost ON plus safety OFF leaves two expected reports; next wall press swallowed untracked",
+  "fix_example": "Clear abandoned drive echo bookkeeping when ending the wait",
+  "trap": "Echo count is derived only from live feedback task state",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Sese-Schneider/ha-cover-time-based",
+    "pr_number": 343,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Sese-Schneider/ha-cover-time-based/pull/343#discussion_r4993811235 at custom_components/cover_time_based/cover_calibration.py:511.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-push-skips-branch-recheck-after-commit",
+  "bank": "production",
+  "language": "Rust",
+  "class": "push-skips-branch-recheck-after-commit",
+  "category": "data-integrity",
+  "trigger": "Push uses branch stored before commit without rechecking refuse_if_moved state",
+  "guard_missing": "Re-run refuse_if_moved with the branch current after commit before pushing",
+  "root_cause": "Push uses branch stored before commit without rechecking refuse_if_moved state",
+  "example": "Slow pre-commit hook changes checked out branch and push lands on wrong target",
+  "fix_example": "Re-run refuse_if_moved with the branch current after commit before pushing",
+  "trap": "No hook or concurrent operation can change the branch during the commit",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hhoangg/zptah",
+    "pr_number": 347,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by hhoangg (MIT); verbatim comment not stored. Source: https://github.com/hhoangg/zptah/pull/347#discussion_r5051895170 at crates/zptah-shell/src/mobile/project.rs:605.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

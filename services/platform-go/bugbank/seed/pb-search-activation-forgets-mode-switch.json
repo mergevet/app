@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-search-activation-forgets-mode-switch",
+  "bank": "production",
+  "language": "Rust",
+  "class": "search-activation-forgets-mode-switch",
+  "category": "ui-state",
+  "trigger": "Opening search input leaves pane mode Normal so early return routes keys elsewhere",
+  "guard_missing": "Switch pane to search mode on activation or prioritize active search first",
+  "root_cause": "Opening search input leaves pane mode Normal so early return routes keys elsewhere",
+  "example": "Press i then slash; search box opens but typed characters and Enter go to cursor commands",
+  "fix_example": "Switch pane to search mode on activation or prioritize active search first",
+  "trap": "Search mode is always entered before input or handled before cursor dispatch",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "td72/vig",
+    "pr_number": 202,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/td72/vig/pull/202#discussion_r4358456462 at src/diff_window/state.rs:345.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

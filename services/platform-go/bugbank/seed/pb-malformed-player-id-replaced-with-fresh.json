@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-malformed-player-id-replaced-with-fresh",
+  "bank": "production",
+  "language": "Rust",
+  "class": "malformed-player-id-replaced-with-fresh",
+  "category": "security",
+  "trigger": "Auth parse failure silently replaced with newly generated player identifier",
+  "guard_missing": "Reject malformed credentials and verify identity against stored records",
+  "root_cause": "Auth parse failure silently replaced with newly generated player identifier",
+  "example": "Client sends garbage player id and is authenticated as a fresh identity",
+  "fix_example": "Reject malformed credentials and verify identity against stored records",
+  "trap": "Anonymous login intentionally issues a new player identifier",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "skharchikov/blackjack",
+    "pr_number": 46,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/skharchikov/blackjack/pull/46#discussion_r3254500734 at server/src/auth/mod.rs:31.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

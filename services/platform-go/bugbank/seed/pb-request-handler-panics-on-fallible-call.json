@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-request-handler-panics-on-fallible-call",
+  "bank": "production",
+  "language": "Rust",
+  "class": "request-handler-panics-on-fallible-call",
+  "category": "resource-lifecycle",
+  "trigger": "Occurrence template render in request handler unwrapped on failure",
+  "guard_missing": "Propagate render errors to response instead of unwrapping in handler",
+  "root_cause": "Occurrence template render in request handler unwrapped on failure",
+  "example": "Template width computation fails for a sidebar occurrence; request panics and whole server exits",
+  "fix_example": "Propagate render errors to response instead of unwrapping in handler",
+  "trap": "Render only fails during startup or handler recovers panics",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hrniels/Eventix",
+    "pr_number": 37,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/hrniels/Eventix/pull/37#discussion_r3163072241 at bin/eventix/src/pages/events.rs:76.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-build-rewrite-silent-noop",
+  "bank": "production",
+  "language": "Rust",
+  "class": "build-rewrite-silent-noop",
+  "category": "api-contract",
+  "trigger": "Build script string replacement does not verify the target snippet was found",
+  "guard_missing": "Fail the build when the generated source lacks the expected header marker",
+  "root_cause": "Build script string replacement does not verify the target snippet was found",
+  "example": "Codegen renames api-version header; build script still succeeds and wasm hits CORS at runtime",
+  "fix_example": "Fail the build when the generated source lacks the expected header marker",
+  "trap": "Replacement target is generated from same constant so it can never drift",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "KeetaNetwork/node-rs",
+    "pr_number": 15,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/KeetaNetwork/node-rs/pull/15#discussion_r3440484344 at keetanetwork-client/build.rs:65.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

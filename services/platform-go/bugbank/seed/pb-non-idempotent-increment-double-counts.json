@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-non-idempotent-increment-double-counts",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "non-idempotent-increment-double-counts",
+  "category": "data-integrity",
+  "trigger": "Leaderboard increments value with relative SQL update and retried batch",
+  "guard_missing": "Claim selected vote rows atomically before adding their leaderboard values",
+  "root_cause": "Leaderboard increments value with relative SQL update and retried batch",
+  "example": "Retry after crash applies same vote value to leaderboard twice permanently overcounting",
+  "fix_example": "Claim selected vote rows atomically before adding their leaderboard values",
+  "trap": "Each vote processed exactly once by a single serialized worker",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "snapshot-labs-archived/snapshot-sequencer",
+    "pr_number": 571,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/snapshot-labs-archived/snapshot-sequencer/pull/571#discussion_r2870859087 at src/helpers/votesVpValue.ts:171.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-relay-refusal-unescaped-markdown",
+  "bank": "production",
+  "language": "Rust",
+  "class": "relay-refusal-unescaped-markdown",
+  "category": "security",
+  "trigger": "Relay error message is embedded unescaped in an agent message as live Markdown",
+  "guard_missing": "Escape Markdown in relay supplied error text before showing it to the client",
+  "root_cause": "Relay error message is embedded unescaped in an agent message as live Markdown",
+  "example": "Malicious relay refusal contains a link or image that renders live in chat",
+  "fix_example": "Escape Markdown in relay supplied error text before showing it to the client",
+  "trap": "Relay error messages come from trusted infrastructure only",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "penso/duet",
+    "pr_number": 27,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by penso (MIT); verbatim comment not stored. Source: https://github.com/penso/duet/pull/27#discussion_r4729821751 at crates/cli/src/acp/command.rs:75.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

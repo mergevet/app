@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-partial-thread-marked-processed",
+  "bank": "production",
+  "language": "Python",
+  "class": "partial-thread-marked-processed",
+  "category": "concurrency",
+  "trigger": "Thread interrupted by rate limit marked processed leaving remaining posts unsent",
+  "guard_missing": "Resume remaining thread posts or defer processing until posted",
+  "root_cause": "Thread interrupted by rate limit marked processed leaving remaining posts unsent",
+  "example": "Limit hits after two of five posts and message never retried leaving thread incomplete",
+  "fix_example": "Resume remaining thread posts or defer processing until posted",
+  "trap": "Threads posted atomically or resumed from cursor on next run",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aibtcdev/aibtcdev-backend",
+    "pr_number": 618,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/aibtcdev/aibtcdev-backend/pull/618#discussion_r2608562236 at app/services/infrastructure/job_management/tasks/tweet_task.py:646.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pr-reuse-match-missing-head-repo",
+  "bank": "production",
+  "language": "Rust",
+  "class": "pr-reuse-match-missing-head-repo",
+  "category": "api-contract",
+  "trigger": "Existing auto-fix PR lookup compares branch names but not head repository",
+  "guard_missing": "Require head repository identity to match upstream repository",
+  "root_cause": "Existing auto-fix PR lookup compares branch names but not head repository",
+  "example": "Fork PR uses same branch and base names; lookup reuses unrelated fork PR and skips creating correct one",
+  "fix_example": "Require head repository identity to match upstream repository",
+  "trap": "Forks disabled or head branch names globally unique per repository",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NicholaiVogel/pr-reviewer",
+    "pr_number": 17,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by PR-Reviewer-Ant (MIT); verbatim comment not stored. Source: https://github.com/NicholaiVogel/pr-reviewer/pull/17#discussion_r3164672870 at src/auto_fix.rs:183. Merged near-duplicate pattern: Generalized pattern from public PR review comment by PR-Reviewer-Ant (MIT); verbatim comment not stored. Source: https://github.com/NicholaiVogel/pr-reviewer/pull/18#discussion_r3167068160 at src/daemon.rs:1016.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

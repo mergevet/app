@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-multiline-prompt-charged-as-one-submit",
+  "bank": "production",
+  "language": "Rust",
+  "class": "multiline-prompt-charged-as-one-submit",
+  "category": "security",
+  "trigger": "Prompt containing embedded newlines submits several prompts but is charged once",
+  "guard_missing": "Charge prompt cost by the submits its raw text produces on the sink",
+  "root_cause": "Prompt containing embedded newlines submits several prompts but is charged once",
+  "example": "Guest packs many Enter separated prompts in one paid prompt and drains the budget slower",
+  "fix_example": "Charge prompt cost by the submits its raw text produces on the sink",
+  "trap": "Prompts never contain newline characters after sanitization",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "penso/duet",
+    "pr_number": 23,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by penso (MIT); verbatim comment not stored. Source: https://github.com/penso/duet/pull/23#discussion_r4729822316 at crates/cli/src/rights/budget.rs:135.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

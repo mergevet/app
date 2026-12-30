@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-connect-call-missing-timeout",
+  "bank": "production",
+  "language": "Rust",
+  "class": "connect-call-missing-timeout",
+  "category": "error-handling",
+  "trigger": "Client connect awaited unconditionally after removal of connect timeout",
+  "guard_missing": "Restore explicit timeout around connection attempt",
+  "root_cause": "Client connect awaited unconditionally after removal of connect timeout",
+  "example": "Degraded relay blocks initialization indefinitely instead of timing out",
+  "fix_example": "Restore explicit timeout around connection attempt",
+  "trap": "Underlying client connect enforces bounded timeout internally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Resolvr-io/deadcat",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Resolvr-io/deadcat/pull/49#discussion_r2873930902 at src-tauri/crates/deadcat-sdk/src/discovery/mod.rs:262.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

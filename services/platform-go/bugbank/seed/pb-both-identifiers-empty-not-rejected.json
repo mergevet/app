@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-both-identifiers-empty-not-rejected",
+  "bank": "production",
+  "language": "Go",
+  "class": "both-identifiers-empty-not-rejected",
+  "category": "api-contract",
+  "trigger": "Transfer arguments allow both identifier fields empty at once",
+  "guard_missing": "Require at least one identifier before building transfer insert",
+  "root_cause": "Transfer arguments allow both identifier fields empty at once",
+  "example": "Empty transaction id inserted into uuid column and query fails at database",
+  "fix_example": "Require at least one identifier before building transfer insert",
+  "trap": "Ledger generates both identifiers when request omits them",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "interledger/interledger-app",
+    "pr_number": 701,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/interledger/interledger-app/pull/701#discussion_r3572562796 at go/pacioli/types.go:72.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

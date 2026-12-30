@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-silence-timer-not-cancelled-on-exit",
+  "bank": "production",
+  "language": "Rust",
+  "class": "silence-timer-not-cancelled-on-exit",
+  "category": "data-integrity",
+  "trigger": "Silence timer keeps the account busy after the session ends at the farewell",
+  "guard_missing": "Cancel the silence busy timer when the session ends or watch stops owning",
+  "root_cause": "Silence timer keeps the account busy after the session ends at the farewell",
+  "example": "Player leaves after a replay and remains shown busy for the remaining silence window",
+  "fix_example": "Cancel the silence busy timer when the session ends or watch stops owning",
+  "trap": "Session farewell always arrives after the silence timer expires",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "srp-survarium/skhid-srp",
+    "pr_number": 1537,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sushi-shi (GPL-3.0); verbatim comment not stored. Source: https://github.com/srp-survarium/skhid-srp/pull/1537#discussion_r4512154020 at srp-026g/servers/match-server/src/v026g/game/spectate.rs:72.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

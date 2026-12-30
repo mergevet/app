@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nullable-body-dereferenced-without-guard",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "nullable-body-dereferenced-without-guard",
+  "category": "error-handling",
+  "trigger": "Document body and ownerDocument nullable yet prepare called unguarded",
+  "guard_missing": "Check documentElement ownerDocument and body before preparing measurer",
+  "root_cause": "Document body and ownerDocument nullable yet prepare called unguarded",
+  "example": "XML or imageless document lacks body so prepare dereferences null and throws",
+  "fix_example": "Check documentElement ownerDocument and body before preparing measurer",
+  "trap": "Caller guarantees a parsed HTML document with body element",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "likecoin/epub.ts",
+    "pr_number": 9,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/likecoin/epub.ts/pull/9#discussion_r3012788440 at src/mapping.ts:318.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

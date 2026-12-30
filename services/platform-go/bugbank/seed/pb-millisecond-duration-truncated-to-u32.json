@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-millisecond-duration-truncated-to-u32",
+  "bank": "production",
+  "language": "Rust",
+  "class": "millisecond-duration-truncated-to-u32",
+  "category": "api-contract",
+  "trigger": "Duration milliseconds cast to u32 wraps for sleeps beyond 49 days",
+  "guard_missing": "Clamp or saturate duration before narrowing to u32 timeout",
+  "root_cause": "Duration milliseconds cast to u32 wraps for sleeps beyond 49 days",
+  "example": "Long sleep request wraps to small timeout and wakes task almost immediately",
+  "fix_example": "Clamp or saturate duration before narrowing to u32 timeout",
+  "trap": "Timeout bounded by configuration far below truncation threshold",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "KeetaNetwork/node-rs",
+    "pr_number": 15,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/KeetaNetwork/node-rs/pull/15#discussion_r3444550530 at keetanetwork-client/src/runtime.rs:127.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-buffer-events-replayed-new-session",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "stale-buffer-events-replayed-new-session",
+  "category": "ui-state",
+  "trigger": "Core SDK listener keeps pushing into event buffer after DOM checkout",
+  "guard_missing": "Clear event buffer on session change and skip adding while idle",
+  "root_cause": "Core SDK listener keeps pushing into event buffer after DOM checkout",
+  "example": "Session goes idle with listeners active; new checkout replays stale events from prior session",
+  "fix_example": "Clear event buffer on session change and skip adding while idle",
+  "trap": "Listeners removed at checkout or buffer cleared before every new session",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "getsentry/sentry-replay",
+    "pr_number": 261,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by billyvg (MIT); verbatim comment not stored. Source: https://github.com/getsentry/sentry-replay/pull/261#discussion_r1008458340 at src/index.ts:801.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

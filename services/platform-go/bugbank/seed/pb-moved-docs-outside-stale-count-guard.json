@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-moved-docs-outside-stale-count-guard",
+  "bank": "production",
+  "language": "Python",
+  "class": "moved-docs-outside-stale-count-guard",
+  "category": "data-integrity",
+  "trigger": "Removing README from checked loop leaves moved count claims unguarded",
+  "guard_missing": "Apply the stale-count check to cli-reference and usage pages too",
+  "root_cause": "Removing README from checked loop leaves moved count claims unguarded",
+  "example": "Outdated CompatProfile total in cli-reference passes release consistency validation",
+  "fix_example": "Apply the stale-count check to cli-reference and usage pages too",
+  "trap": "Those pages derive counts dynamically and can never go stale",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "palakpsheth/VarDictRust",
+    "pr_number": 216,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/palakpsheth/VarDictRust/pull/216#discussion_r4900469092 at .agents/skills/vardictrust-release/scripts/check_release_consistency.py:514.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

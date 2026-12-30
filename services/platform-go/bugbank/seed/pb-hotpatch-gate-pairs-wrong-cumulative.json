@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hotpatch-gate-pairs-wrong-cumulative",
+  "bank": "production",
+  "language": "Go",
+  "class": "hotpatch-gate-pairs-wrong-cumulative",
+  "category": "error-handling",
+  "trigger": "Hotpatch gate trusts CVRF pairing older quarter hotpatch with later cumulative update",
+  "guard_missing": "Require the paired hotpatch and cumulative update to share the same month",
+  "root_cause": "Hotpatch gate trusts CVRF pairing older quarter hotpatch with later cumulative update",
+  "example": "Host one month behind that never took a hotpatch is cleared although still below the fix",
+  "fix_example": "Require the paired hotpatch and cumulative update to share the same month",
+  "trap": "CVRF always pairs each hotpatch with the cumulative update of its own month",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "MaineK00n/vuls-data-update",
+    "pr_number": 1117,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shino (Apache-2.0); verbatim comment not stored. Source: https://github.com/MaineK00n/vuls-data-update/pull/1117#discussion_r4869755415 at pkg/extract/microsoft/cvrf/overrides.go:2188.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

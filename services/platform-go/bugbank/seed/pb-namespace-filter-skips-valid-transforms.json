@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-namespace-filter-skips-valid-transforms",
+  "bank": "production",
+  "language": "Rust",
+  "class": "namespace-filter-skips-valid-transforms",
+  "category": "api-contract",
+  "trigger": "Namespace filter skips unqualified or foreign Transform children selected by local name",
+  "guard_missing": "Match Transform selection by local name like upstream verifier",
+  "root_cause": "Namespace filter skips unqualified or foreign Transform children selected by local name",
+  "example": "Valid template with unqualified Transform is rejected because the filter drops it",
+  "fix_example": "Match Transform selection by local name as the upstream verifier",
+  "trap": "All Transform children are always namespace-qualified in valid templates",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kushaldas/gamlastan",
+    "pr_number": 90,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-2-Clause); verbatim comment not stored. Source: https://github.com/kushaldas/gamlastan/pull/90#discussion_r4667282677 at crates/gamlastan/src/crypto/verifier.rs:198.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

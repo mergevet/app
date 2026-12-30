@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-command-prefix-matches-without-boundary",
+  "bank": "production",
+  "language": "Rust",
+  "class": "command-prefix-matches-without-boundary",
+  "category": "api-contract",
+  "trigger": "Mention scanner finds handle anywhere and accepts suffix starting with verb",
+  "guard_missing": "Require whole command token with delimiter or end of line",
+  "root_cause": "Mention scanner finds handle anywhere and accepts suffix starting with verb",
+  "example": "Comment mentions fixture or retrying near handle; parser enqueues fix or retry action",
+  "fix_example": "Require whole command token with delimiter or end of line",
+  "trap": "Mention only parsed from structured bot-command events not free text",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NicholaiVogel/pr-reviewer",
+    "pr_number": 18,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by PR-Reviewer-Ant (MIT); verbatim comment not stored. Source: https://github.com/NicholaiVogel/pr-reviewer/pull/18#discussion_r3167016534 at src/daemon.rs:1063.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

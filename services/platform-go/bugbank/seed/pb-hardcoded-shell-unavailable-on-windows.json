@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hardcoded-shell-unavailable-on-windows",
+  "bank": "production",
+  "language": "Go",
+  "class": "hardcoded-shell-unavailable-on-windows",
+  "category": "ui-state",
+  "trigger": "Hook runner invokes sh shell regardless of host operating system",
+  "guard_missing": "Select command shell by platform or document unsupported windows hooks",
+  "root_cause": "Hook runner invokes sh shell regardless of host operating system",
+  "example": "Hook execution fails on Windows where sh command is not installed",
+  "fix_example": "Select command shell by platform or document unsupported windows hooks",
+  "trap": "Hooks documented for unix only and Windows build excludes feature",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "fentas/b",
+    "pr_number": 153,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/fentas/b/pull/153#discussion_r3204680845 at pkg/binary/hook.go:31.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

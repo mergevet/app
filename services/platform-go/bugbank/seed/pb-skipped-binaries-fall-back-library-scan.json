@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-skipped-binaries-fall-back-library-scan",
+  "bank": "production",
+  "language": "Go",
+  "class": "skipped-binaries-fall-back-library-scan",
+  "category": "api-contract",
+  "trigger": "Scanner with all discovered binaries skipped hits empty mains fallback branch",
+  "guard_missing": "Distinguish skipped binaries from no main binaries before library scan",
+  "root_cause": "Scanner with all discovered binaries skipped hits empty mains fallback branch",
+  "example": "Tests skip every discovered binary; scanner falls back to scanning whole library and reports unrelated violations",
+  "fix_example": "Distinguish skipped binaries from no main binaries before library scan",
+  "trap": "Skip list never covers all binaries in practice",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "elastic/elastic-agent-libs",
+    "pr_number": 438,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by belimawr (Apache-2.0); verbatim comment not stored. Source: https://github.com/elastic/elastic-agent-libs/pull/438#discussion_r3686186812 at testing/fipsscan/fipsscan.go:142.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

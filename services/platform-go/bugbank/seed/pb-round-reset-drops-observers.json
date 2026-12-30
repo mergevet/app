@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-round-reset-drops-observers",
+  "bank": "production",
+  "language": "Rust",
+  "class": "round-reset-drops-observers",
+  "category": "resource-lifecycle",
+  "trigger": "Round reset rebuilds GameState only from seated players",
+  "guard_missing": "Carry observers and waitlisted players into the rebuilt state",
+  "root_cause": "Round reset rebuilds GameState only from seated players",
+  "example": "Observers remain connected but vanish from snapshots and can no longer leave or sit",
+  "fix_example": "Carry observers and waitlisted players into the rebuilt state",
+  "trap": "Observers and waitlisted players re-join through commands after each round",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "skharchikov/blackjack",
+    "pr_number": 46,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/skharchikov/blackjack/pull/46#discussion_r3254917405 at server/src/session/table_actor.rs:210.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

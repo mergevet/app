@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-snapshot-guard-never-rearms-after-reconnect",
+  "bank": "production",
+  "language": "Rust",
+  "class": "snapshot-guard-never-rearms-after-reconnect",
+  "category": "data-integrity",
+  "trigger": "Report state full flag never resets so the snapshot guard only waits once across reconnects",
+  "guard_missing": "Reset the full flag on reconnect so the guard waits for a fresh snapshot",
+  "root_cause": "Report state full flag never resets so the snapshot guard only waits once across reconnects",
+  "example": "Reconnect while paused with error plus resume skips the wait and reports stale state",
+  "fix_example": "Reset the full flag on reconnect so the guard waits for a fresh snapshot",
+  "trap": "Watch is created fresh for each reconnect",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sksat/bambu-rs",
+    "pr_number": 48,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sksat/bambu-rs/pull/48#discussion_r4840174153 at src/cli.rs:2128.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

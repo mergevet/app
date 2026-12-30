@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-calibration-exits-leaving-motor-running",
+  "bank": "production",
+  "language": "Python",
+  "class": "calibration-exits-leaving-motor-running",
+  "category": "api-contract",
+  "trigger": "Calibration returns early while motor still running and travel times unset",
+  "guard_missing": "Stop motor before ending calibration or track it for later cancel",
+  "root_cause": "Calibration returns early while motor still running and travel times unset",
+  "example": "Partly reported reversal ends first calibration leaving motor running and cancel rejected",
+  "fix_example": "Stop motor before ending calibration or track it for later cancel",
+  "trap": "Reversal during first calibration always completes before returning",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Sese-Schneider/ha-cover-time-based",
+    "pr_number": 343,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Sese-Schneider/ha-cover-time-based/pull/343#discussion_r4994085933 at custom_components/cover_time_based/cover_echo_filter.py:380.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

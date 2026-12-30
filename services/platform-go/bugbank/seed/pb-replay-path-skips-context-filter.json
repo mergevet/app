@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-replay-path-skips-context-filter",
+  "bank": "production",
+  "language": "Rust",
+  "class": "replay-path-skips-context-filter",
+  "category": "data-integrity",
+  "trigger": "Session load replay appends user message chunks without the live-path context filter",
+  "guard_missing": "Apply the same hidden-block filter when replaying stored user chunks",
+  "root_cause": "Session load replay appends user message chunks without the live-path context filter",
+  "example": "Loaded session replays tagged sheprd note as person text and every guest sees hidden instructions",
+  "fix_example": "Apply the same hidden-block filter when replaying stored user chunks",
+  "trap": "Replays contain only already filtered chunks or session never shared",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "penso/duet",
+    "pr_number": 27,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by penso (MIT); verbatim comment not stored. Source: https://github.com/penso/duet/pull/27#discussion_r4729821702 at crates/cli/src/acp/state.rs:254.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

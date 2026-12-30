@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-agent-can-lift-guest-cap-unasked",
+  "bank": "production",
+  "language": "Rust",
+  "class": "agent-can-lift-guest-cap-unasked",
+  "category": "api-contract",
+  "trigger": "set_cap applies any host agent cap request at once without asking the person",
+  "guard_missing": "Require person approval before an agent raises or removes a guest cap",
+  "root_cause": "set_cap applies any host agent cap request at once without asking the person",
+  "example": "Guest prompt tells host agent to lift its cap and the agent removes the limit unasked",
+  "fix_example": "Require person approval before an agent raises or removes a guest cap",
+  "trap": "Host agent is trusted to act on behalf of the person for cap changes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "penso/duet",
+    "pr_number": 25,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by penso (MIT); verbatim comment not stored. Source: https://github.com/penso/duet/pull/25#discussion_r4730320691 at crates/cli/src/mcp_server.rs:541.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

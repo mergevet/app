@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-apex-result-type-cast-breaks-contract",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "apex-result-type-cast-breaks-contract",
+  "category": "api-contract",
+  "trigger": "ApexTestResult is overloaded and force cast to satisfy the declared type",
+  "guard_missing": "Model the missing fields properly instead of asserting ApexTestResult",
+  "root_cause": "ApexTestResult is overloaded and force cast to satisfy the declared type",
+  "example": "Other consumers reading ApexTestResult hit a shape that violates the shared contract",
+  "fix_example": "Model the missing fields properly instead of asserting ApexTestResult",
+  "trap": "All consumers only read the fields the cast populates",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "forcedotcom/salesforcedx-apex",
+    "pr_number": 494,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by peternhale (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/forcedotcom/salesforcedx-apex/pull/494#discussion_r2008012132 at src/tests/asyncTests.ts:385.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

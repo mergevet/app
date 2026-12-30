@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-via-serve-requires-local-mqtt-fields",
+  "bank": "production",
+  "language": "Rust",
+  "class": "via-serve-requires-local-mqtt-fields",
+  "category": "api-contract",
+  "trigger": "Watch identity requires a complete MQTT target before the via-serve branch runs",
+  "guard_missing": "Resolve identity from the serve API before requiring local connection fields",
+  "root_cause": "Watch identity requires a complete MQTT target before the via-serve branch runs",
+  "example": "bambu via-serve job watch without a local profile exits 3 for missing fields",
+  "fix_example": "Resolve identity from the serve API before requiring local connection fields",
+  "trap": "A local printer profile is always configured before using via-serve",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sksat/bambu-rs",
+    "pr_number": 48,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sksat/bambu-rs/pull/48#discussion_r4839877694 at src/cli.rs:1940.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

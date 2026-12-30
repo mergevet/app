@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-non-utf8-line-aborts-pump-loop",
+  "bank": "production",
+  "language": "Rust",
+  "class": "non-utf8-line-aborts-pump-loop",
+  "category": "api-contract",
+  "trigger": "Line reader returns an error on a non-UTF-8 byte and the pump loop exits",
+  "guard_missing": "Read raw bytes and pass or skip invalid lines, ending only when both pumps finish",
+  "root_cause": "Line reader returns an error on a non-UTF-8 byte and the pump loop exits",
+  "example": "Agent prints one Latin-1 byte; proxy stops forwarding all later output to the client",
+  "fix_example": "Read raw bytes and pass or skip invalid lines, ending only when both pumps finish",
+  "trap": "Stream is guaranteed UTF-8 or invalid lines are skipped by the reader",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "penso/duet",
+    "pr_number": 27,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by penso (MIT); verbatim comment not stored. Source: https://github.com/penso/duet/pull/27#discussion_r4729821885 at crates/cli/src/acp/proxy.rs:178.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

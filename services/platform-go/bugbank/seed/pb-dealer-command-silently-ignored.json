@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dealer-command-silently-ignored",
+  "bank": "production",
+  "language": "Rust",
+  "class": "dealer-command-silently-ignored",
+  "category": "api-contract",
+  "trigger": "Dealer command messages are accepted by protocol but silently ignored with no reply",
+  "guard_missing": "Reject unsupported dealer commands with a CommandError response",
+  "root_cause": "Dealer command messages are accepted by protocol but silently ignored with no reply",
+  "example": "Client sending a dealer command waits indefinitely for a request_id that never arrives",
+  "fix_example": "Reject unsupported dealer commands with a CommandError response",
+  "trap": "Dealer commands never expect an acknowledgement",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "skharchikov/blackjack",
+    "pr_number": 46,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/skharchikov/blackjack/pull/46#discussion_r3254500770 at server/src/routes/ws.rs:322.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

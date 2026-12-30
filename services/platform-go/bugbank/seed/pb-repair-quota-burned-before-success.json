@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-repair-quota-burned-before-success",
+  "bank": "production",
+  "language": "Rust",
+  "class": "repair-quota-burned-before-success",
+  "category": "data-integrity",
+  "trigger": "Repair counter increments before clone checkout or harness succeeds",
+  "guard_missing": "Charge repair attempt only after successful verified repair run",
+  "root_cause": "Repair counter increments before clone checkout or harness succeeds",
+  "example": "Transient checkout failure uses single allowed repair and blocks later real attempts",
+  "fix_example": "Charge repair attempt only after successful verified repair run",
+  "trap": "Every attempt counts by policy even when checkout fails early",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NicholaiVogel/pr-reviewer",
+    "pr_number": 18,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by PR-Reviewer-Ant (MIT); verbatim comment not stored. Source: https://github.com/NicholaiVogel/pr-reviewer/pull/18#discussion_r3167068155 at src/auto_fix.rs:224.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

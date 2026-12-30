@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-resends-already-added-projects",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "retry-resends-already-added-projects",
+  "category": "resource-lifecycle",
+  "trigger": "Retry after partial failure resubmits projects already added on first attempt",
+  "guard_missing": "Track applied projects across retry and dedupe update paths",
+  "root_cause": "Retry after partial failure resubmits projects already added on first attempt",
+  "example": "Retry creates duplicate project entries and unticked project remains attached",
+  "fix_example": "Track applied projects across retry and dedupe update paths",
+  "trap": "Backend add project operation is idempotent by project identity",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hhoangg/zptah",
+    "pr_number": 309,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by hhoangg (MIT); verbatim comment not stored. Source: https://github.com/hhoangg/zptah/pull/309#discussion_r4926696756 at web/app/src/features/monos/CreateMonoDialog.tsx:73.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

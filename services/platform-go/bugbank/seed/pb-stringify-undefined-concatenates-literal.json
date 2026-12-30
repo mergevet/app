@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stringify-undefined-concatenates-literal",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "stringify-undefined-concatenates-literal",
+  "category": "api-contract",
+  "trigger": "String concatenation with JSON stringify of undefined yields literal text",
+  "guard_missing": "Guard undefined before string concatenation or default to empty",
+  "root_cause": "String concatenation with JSON stringify of undefined yields literal text",
+  "example": "Prefix concatenated with undefined produces Fooundefined header sent to server",
+  "fix_example": "Guard undefined before string concatenation or default to empty",
+  "trap": "Value passed to stringify is always serializable object",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "getsentry/sentry-replay",
+    "pr_number": 284,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ryan953 (MIT); verbatim comment not stored. Source: https://github.com/getsentry/sentry-replay/pull/284#discussion_r1017210999 at worker/src/Compressor.ts:38.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

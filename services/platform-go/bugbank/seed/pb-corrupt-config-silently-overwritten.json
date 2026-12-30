@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-corrupt-config-silently-overwritten",
+  "bank": "production",
+  "language": "Go",
+  "class": "corrupt-config-silently-overwritten",
+  "category": "data-integrity",
+  "trigger": "Config Load fails and code builds fresh config then saves it back",
+  "guard_missing": "Skip Save when load returned an error and preserve original file",
+  "root_cause": "Config Load fails and code builds fresh config then saves it back",
+  "example": "Corrupted JSON config plus permission hiccup; loader creates new DeviceID and overwrites original file",
+  "fix_example": "Skip Save when load returned an error and preserve original file",
+  "trap": "Load never fails on existing files or saves go to new path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "castai/kimchi-cli",
+    "pr_number": 14,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by castabar (unknown); verbatim comment not stored. Source: https://github.com/castai/kimchi-cli/pull/14#discussion_r3026784471 at cmd/root.go:52.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

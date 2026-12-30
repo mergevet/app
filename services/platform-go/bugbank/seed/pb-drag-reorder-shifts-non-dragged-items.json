@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-drag-reorder-shifts-non-dragged-items",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "drag-reorder-shifts-non-dragged-items",
+  "category": "resource-lifecycle",
+  "trigger": "Drop reorder places non-dragged items in wrong positions",
+  "guard_missing": "Reorder only moves dragged item preserving others order",
+  "root_cause": "Drop reorder places non-dragged items in wrong positions",
+  "example": "Dropping item moves unrelated entries leaving displayed order incorrect",
+  "fix_example": "Reorder only moves dragged item preserving others order",
+  "trap": "List reorder algorithm tested against expected final order",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "consolelabs/mochi-ui",
+    "pr_number": 511,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by zlatanpham (MIT); verbatim comment not stored. Source: https://github.com/consolelabs/mochi-ui/pull/511#discussion_r1436980454 at apps/mochi-web/components/base/dnd/DndWrapper.tsx:20.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

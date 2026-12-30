@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-lower-bound-check-then-truncating-cast",
+  "bank": "production",
+  "language": "Rust",
+  "class": "lower-bound-check-then-truncating-cast",
+  "category": "api-contract",
+  "trigger": "Parser checks signed value is non-negative then casts to narrower unsigned",
+  "guard_missing": "Also reject values above the target unsigned type maximum",
+  "root_cause": "Parser checks signed value is non-negative then casts to narrower unsigned",
+  "example": "SEQUENCE set to five billion parses positive, wraps when cast to u32, wrong value stored",
+  "fix_example": "Also reject values above the target unsigned type maximum",
+  "trap": "Input range already bounded by parser or cast is widening",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hrniels/Eventix",
+    "pr_number": 35,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/hrniels/Eventix/pull/35#discussion_r3154843768 at libs/ical/src/objects/component.rs:132.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

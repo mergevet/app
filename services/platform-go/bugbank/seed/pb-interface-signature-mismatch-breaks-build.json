@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-interface-signature-mismatch-breaks-build",
+  "bank": "production",
+  "language": "Go",
+  "class": "interface-signature-mismatch-breaks-build",
+  "category": "security",
+  "trigger": "Implementation signature lacks error return required by updated interface",
+  "guard_missing": "Update function signature and returns to match interface definition",
+  "root_cause": "Implementation signature lacks error return required by updated interface",
+  "example": "Package build fails because sha3 helper returns only bytes not error",
+  "fix_example": "Update function signature and returns to match interface definition",
+  "trap": "Interface changed behind build tags so mismatch unreachable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eth-classic/go-ethereum",
+    "pr_number": 43,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by austinabell (LGPL-3.0); verbatim comment not stored. Source: https://github.com/eth-classic/go-ethereum/pull/43#discussion_r290290270 at core/vm/instructions.go:277.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

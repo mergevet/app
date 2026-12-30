@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-code-reads-skip-request-budget",
+  "bank": "production",
+  "language": "Rust",
+  "class": "code-reads-skip-request-budget",
+  "category": "api-contract",
+  "trigger": "Code reads bypass the guest requests-per-minute budget charged for other requests",
+  "guard_missing": "Charge the per-guest request budget for code question reads as well",
+  "root_cause": "Code reads bypass the guest requests-per-minute budget charged for other requests",
+  "example": "Rate limited guest keeps sending code questions to the person after budget is spent",
+  "fix_example": "Charge the per-guest request budget for code question reads as well",
+  "trap": "Code reads never reach the person so they need no budget charge",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "penso/duet",
+    "pr_number": 18,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by penso (MIT); verbatim comment not stored. Source: https://github.com/penso/duet/pull/18#discussion_r4730340054 at crates/cli/src/host.rs:728.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

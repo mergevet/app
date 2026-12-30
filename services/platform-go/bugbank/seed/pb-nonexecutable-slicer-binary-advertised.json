@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nonexecutable-slicer-binary-advertised",
+  "bank": "production",
+  "language": "Rust",
+  "class": "nonexecutable-slicer-binary-advertised",
+  "category": "security",
+  "trigger": "Explicit regular file slicer binary is accepted without checking executable permission",
+  "guard_missing": "Validate explicit binaries with the is_executable helper like PATH detection",
+  "root_cause": "Explicit regular file slicer binary is accepted without checking executable permission",
+  "example": "Slice endpoint advertises available then every job fails at spawn with permission denied",
+  "fix_example": "Validate explicit binaries with the is_executable helper like PATH detection",
+  "trap": "OS refuses spawn only for missing files not permission bits",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sksat/bambu-rs",
+    "pr_number": 18,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sksat/bambu-rs/pull/18#discussion_r3741375870 at src/server/slice.rs:180.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}
