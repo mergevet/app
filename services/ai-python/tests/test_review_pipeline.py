@@ -3958,6 +3958,60 @@ class BankGateDocumentedBehaviorFamilyTests(unittest.TestCase):
         )
         self.assertEqual(self._gate(content, finding), [])
 
+    def test_snapshot_nul_map_key_phrasing_suppressed_with_namespace_context(self):
+        scoped = "storageID := scopedJobID(jobID, tenant)"
+        check = 'if dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID) {'
+        content = "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n" + scoped + "\n" + check + "\n}\n"
+        for title in (
+            "load rejects snapshot records whose map key is not the job ID",
+            "Map key not equal to job ID is rejected when loading snapshot",
+            "Snapshot record whose map key does not equal job ID passes load",
+        ):
+            finding = gate_finding(title=title, evidence=check, line=3, file="persistence.go")
+            self.assertEqual(self._gate(content, finding), [])
+
+    def test_snapshot_nul_map_key_phrasing_kept_without_namespace_context(self):
+        check = 'if dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID) {'
+        content = "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n" + check + "\n}\n"
+        finding = gate_finding(
+            title="load rejects snapshot records whose map key is not the job ID",
+            evidence=check,
+            line=2,
+            file="persistence.go",
+        )
+        result = self._gate(content, finding)
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["line"], 2)
+
+    def test_snapshot_nul_map_key_phrasing_kept_for_reversed_suffix_guard(self):
+        check = 'if dto.Job.JobID != storageID && strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID) {'
+        content = (
+            "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n"
+            "    storageID := scopedJobID(jobID, tenant)\n"
+            "    " + check + "\n"
+            "}\n"
+        )
+        finding = gate_finding(
+            title="load rejects snapshot records whose map key is not the job ID",
+            evidence=check,
+            line=3,
+            file="persistence.go",
+        )
+        result = self._gate(content, finding)
+        self.assertEqual(len(result), 1)
+
+    def test_snapshot_nul_unrelated_eviction_archive_title_kept(self):
+        scoped = "storageID := scopedJobID(jobID, tenant)"
+        check = 'if dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID) {'
+        content = "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n" + scoped + "\n" + check + "\n}\n"
+        for title in (
+            "Eviction archives stale snapshot records whose map key check fails",
+            "Dropped terminal record leaves its excerpt entry referenced in contentsWritten",
+        ):
+            finding = gate_finding(title=title, evidence=check, line=3, file="persistence.go")
+            result = self._gate(content, finding)
+            self.assertEqual(len(result), 1)
+
 
 class PostfinderGuardTests(unittest.TestCase):
     def test_csv_registered_strict_dialect_does_not_emit_strict_finding(self):

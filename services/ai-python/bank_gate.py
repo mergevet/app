@@ -795,11 +795,19 @@ _FINGERPRINT_NOCONTENTS_EVIDENCE = re.compile(
     r"\bjob\.Contents\s*=\s*nil\b", re.IGNORECASE
 )
 _SNAPSHOT_NUL_KEY_CLAIM = re.compile(
-    r"\b(?:snapshot|storage\s+(?:ids?|keys?)|tenant[- ]scoped\s+(?:job\s+)?(?:ids?|keys?)|job[\s_-]*ids?)\b"
-    r"[^\n]{0,120}(?:\bNUL\b|\\x00)"
-    r"|(?:\bNUL\b|\\x00)[^\n]{0,120}\b(?:snapshot|storage\s+(?:ids?|keys?)|tenant[- ]scoped\s+(?:job\s+)?(?:ids?|keys?)|job[\s_-]*ids?)\b"
-    r"|\b(?:suffix(?:es)?|HasSuffix)\b[^\n]{0,100}(?:\bNUL\b|\\x00)"
-    r"|\baccept(?:s|ing)?\b[^\n]{0,100}(?:\bNUL\b|\\x00)",
+    r"^(?!.*\b(?:evict\w*|archiv\w*)\b)"
+    r"(?=.*(?:\\x00|\b(?:snapshot|load\w*|records?|map[\s_-]*keys?|"
+    r"storage[\s_-]*(?:ids?|keys?)|job[\s_-]*ids?|tenant[- ]scoped|"
+    r"suffix(?:es)?|HasSuffix|NUL|identifiers?)\b))"
+    r"(?=.*(?:\\x00|\b(?:keys?|ids?|identifiers?|job[\s_-]*ids?|"
+    r"map[\s_-]*keys?|storage[\s_-]*(?:ids?|keys?)|suffix(?:es)?|"
+    r"HasSuffix|snapshot|tenant[- ]scoped|NUL)\b))"
+    r".*(?:\b(?:reject\w*|accept\w*|mismatch\w*|not[- ]equal|not\s+equal|"
+    r"not\s+the\s+job[\s_-]*ids?|"
+    r"(?:is|are|does|do|should|must)(?:n't|\s+not)\s+(?:equal|match|the\s+job[\s_-]*ids?)|"
+    r"fails?\s+to\s+(?:match|equal|verify)|differs?(?:\s+from)?|"
+    r"check\w*|compar\w*|validat\w*|verif\w*|ensur\w*|"
+    r"ending|ends?\s+(?:in|with)|instead\s+of)\b)",
     re.IGNORECASE,
 )
 _SNAPSHOT_NUL_KEY_EVIDENCE = re.compile(
