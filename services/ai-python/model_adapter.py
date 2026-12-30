@@ -676,6 +676,12 @@ class ModelConfig:
     max_tokens: int = MAX_TOKENS
     retry_max_tokens: int = 0
     retry_attempts: int = 1
+    # Optional 0G router provider pinning (X-0G-Provider-Address /
+    # X-0G-Provider-Identity request headers). The address alone can be a
+    # shared synthetic address serving several upstreams, so the identity
+    # selects the exact upstream (e.g. "bytedance"). Empty = router picks.
+    provider_address: str = ""
+    provider_identity: str = ""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "max_tokens", _clamp_token_cap(self.max_tokens, MAX_TOKENS, 1))
@@ -684,6 +690,18 @@ class ModelConfig:
         if isinstance(attempts, bool) or not isinstance(attempts, int):
             attempts = 1
         object.__setattr__(self, "retry_attempts", max(0, min(MAX_RETRY_ATTEMPTS, attempts)))
+        address = (self.provider_address or "").strip().lower()
+        if address and not re.fullmatch(r"0x[0-9a-f]{40}", address):
+            raise ModelAdapterError(
+                "invalid_input", "invalid provider address", retryable=False
+            )
+        object.__setattr__(self, "provider_address", address)
+        identity = (self.provider_identity or "").strip()
+        if identity and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}", identity):
+            raise ModelAdapterError(
+                "invalid_input", "invalid provider identity", retryable=False
+            )
+        object.__setattr__(self, "provider_identity", identity)
 
     @classmethod
     def from_env(cls, environ: Mapping[str, str] | None = None) -> "ModelConfig":
@@ -1566,13 +1584,18 @@ class EmberModelAdapter:
         # configured base_url host.
         self._base_origin = _validate_base_url(self.config.base_url)
         _validate_request_url(request_url, self._base_origin)
+        headers = {
+            "Authorization": "Bearer " + self.config.api_key,
+            "Content-Type": "application/json",
+        }
+        if self.config.provider_address:
+            headers["X-0G-Provider-Address"] = self.config.provider_address
+        if self.config.provider_identity:
+            headers["X-0G-Provider-Identity"] = self.config.provider_identity
         request = urllib.request.Request(
             request_url,
             data=body,
-            headers={
-                "Authorization": "Bearer " + self.config.api_key,
-                "Content-Type": "application/json",
-            },
+            headers=headers,
             method="POST",
         )
         try:
@@ -1583,7 +1606,7 @@ class EmberModelAdapter:
             # socket is not held open until garbage collection, without
             # changing the status classification below.
             exc.close()
-            LOGGER.info("%s failed: http %s", log_label, exc.code)
+            LOGGER.info("%s failed: model=%s http %s", log_label, self.config.model, exc.code)
             if (
                 exc.code == 400
                 and allow_optional_fallback
@@ -1612,9 +1635,15 @@ class EmberModelAdapter:
             # fallback. Other HTTP statuses keep the existing behaviour.
             if exc.code in (408, 504):
                 raise ModelAdapterError(
-                    "model_timeout", f"model request timed out with HTTP {exc.code}"
+                    "model_timeout",
+                    f"model request timed out with HTTP {exc.code}",
+                    http_status=exc.code,
                 ) from exc
-            raise ModelAdapterError("model_error", f"model request failed with HTTP {exc.code}") from exc
+            raise ModelAdapterError(
+                "model_error",
+                f"model request failed with HTTP {exc.code}",
+                http_status=exc.code,
+            ) from exc
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
             LOGGER.info("%s failed: %s", log_label, type(exc).__name__)
             if _is_timeout_failure(exc):
@@ -1628,6 +1657,26 @@ class EmberModelAdapter:
             raise ModelAdapterError("adapter_invalid_output", "model response is not JSON", retryable=False) from exc
         if not isinstance(envelope, dict):
             raise ModelAdapterError("adapter_invalid_output", "model response is not JSON", retryable=False)
+        trace = envelope.get("x_0g_trace")
+        # Provider-supplied trace values are logged only when they match
+        # the address/identity grammar, so a hostile or broken upstream
+        # cannot inject log lines through them.
+        trace_provider = trace.get("provider") if isinstance(trace, dict) else None
+        if not (isinstance(trace_provider, str) and re.fullmatch(r"0x[0-9a-fA-F]{40}", trace_provider)):
+            trace_provider = None
+        trace_identity = trace.get("provider_identity") if isinstance(trace, dict) else None
+        if not (
+            isinstance(trace_identity, str)
+            and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}", trace_identity)
+        ):
+            trace_identity = None
+        LOGGER.info(
+            "%s completed: model=%s provider=%s provider_identity=%s",
+            log_label,
+            self.config.model,
+            trace_provider or self.config.provider_address or "router-selected",
+            trace_identity or self.config.provider_identity or "router-selected",
+        )
         _log_usage(
             envelope,
             effort=payload.get("reasoning_effort"),
@@ -1992,41 +2041,70 @@ def build_adapter_from_env(environ: Mapping[str, str] | None = None) -> EmberMod
 
 
 def build_fallback_adapter_from_env(environ: Mapping[str, str] | None = None) -> EmberModelAdapter | None:
-    """Build the fallback model adapter (intended for Muse Spark Contributor).
+    """Build the fallback model adapter.
 
-    The fallback is inert unless BOTH MERGEVET_AI_FALLBACK_MODEL_NAME and
-    MERGEVET_AI_FALLBACK_MODEL_API_KEY are set: there is no hardcoded
-    fallback model name, and it must never become the default or primary.
-    The base URL defaults to the primary base URL and the timeout to the
-    primary timeout, so configuring only name + key reuses the approved
-    endpoint and budget. The same URL/credential validation and the same
-    containment as build_adapter_from_env apply: an invalid fallback
-    configuration is logged (without the URL or key) and the fallback
-    stays disabled rather than breaking the primary path.
+    The fallback is inert unless a fallback model name is set
+    (MERGEVET_AI_MODEL_FALLBACK_NAME, or the legacy
+    MERGEVET_AI_FALLBACK_MODEL_NAME; VERIFORGE_* spellings accepted for
+    both): there is no hardcoded fallback model name, and it must never
+    become the default or primary. The API key and base URL default to
+    the primary's, so a same-router fallback (e.g. a second model on the
+    0G router) needs only the name; a separate provider can still set
+    MERGEVET_AI_FALLBACK_MODEL_API_KEY / _BASE_URL explicitly. Optional
+    0G provider pinning comes from
+    MERGEVET_AI_MODEL_FALLBACK_PROVIDER_ADDRESS /
+    MERGEVET_AI_MODEL_FALLBACK_PROVIDER_IDENTITY (legacy
+    MERGEVET_AI_FALLBACK_MODEL_PROVIDER_* spellings also accepted) and is
+    sent as X-0G-Provider-Address / X-0G-Provider-Identity headers; the
+    identity matters when the address is shared by several upstreams.
+    The timeout defaults to the primary timeout and the token caps are
+    inherited, but the fallback itself runs a single attempt
+    (retry_attempts=0): it is already the retry. The same
+    URL/credential validation and containment as build_adapter_from_env
+    apply: an invalid fallback configuration is logged (without the URL
+    or key) and the fallback stays disabled rather than breaking the
+    primary path.
     """
     env = os.environ if environ is None else environ
-    name = _mergevet_env(env, "MERGEVET_AI_FALLBACK_MODEL_NAME", "").strip()
-    api_key = _mergevet_env(env, "MERGEVET_AI_FALLBACK_MODEL_API_KEY", "").strip()
-    if not name or not api_key:
-        LOGGER.info("model fallback disabled: fallback model name and API key are not both set")
+    name = (
+        _mergevet_env(env, "MERGEVET_AI_MODEL_FALLBACK_NAME", "").strip()
+        or _mergevet_env(env, "MERGEVET_AI_FALLBACK_MODEL_NAME", "").strip()
+    )
+    if not name:
+        LOGGER.info("model fallback disabled: fallback model name is not set")
         return None
     primary = ModelConfig.from_env(environ)
-    # Timeout-only inheritance from the primary: an unset fallback timeout
-    # follows the primary budget so both attempts fit the pipeline deadline.
+    api_key = _mergevet_env(env, "MERGEVET_AI_FALLBACK_MODEL_API_KEY", "").strip() or primary.api_key
+    if not api_key:
+        LOGGER.info("model fallback disabled: no fallback or primary API key is set")
+        return None
     fallback_timeout = _parse_timeout(
         _mergevet_env(env, "MERGEVET_AI_FALLBACK_MODEL_TIMEOUT_SECONDS"), primary.timeout_seconds
     )
-    config = ModelConfig(
-        base_url=_mergevet_env(env, "MERGEVET_AI_FALLBACK_MODEL_BASE_URL", "").strip() or primary.base_url,
-        model=name,
-        api_key=api_key,
-        timeout_seconds=fallback_timeout,
-        reasoning_effort_light=primary.reasoning_effort_light,
-        reasoning_effort_heavy=primary.reasoning_effort_heavy,
-        structured_output=primary.structured_output,
-        routing_prefilter=primary.routing_prefilter,
+    provider_address = (
+        _mergevet_env(env, "MERGEVET_AI_MODEL_FALLBACK_PROVIDER_ADDRESS", "").strip()
+        or _mergevet_env(env, "MERGEVET_AI_FALLBACK_MODEL_PROVIDER_ADDRESS", "").strip()
+    )
+    provider_identity = (
+        _mergevet_env(env, "MERGEVET_AI_MODEL_FALLBACK_PROVIDER_IDENTITY", "").strip()
+        or _mergevet_env(env, "MERGEVET_AI_FALLBACK_MODEL_PROVIDER_IDENTITY", "").strip()
     )
     try:
+        config = ModelConfig(
+            base_url=_mergevet_env(env, "MERGEVET_AI_FALLBACK_MODEL_BASE_URL", "").strip() or primary.base_url,
+            model=name,
+            api_key=api_key,
+            timeout_seconds=fallback_timeout,
+            reasoning_effort_light=primary.reasoning_effort_light,
+            reasoning_effort_heavy=primary.reasoning_effort_heavy,
+            structured_output=primary.structured_output,
+            routing_prefilter=primary.routing_prefilter,
+            max_tokens=primary.max_tokens,
+            retry_max_tokens=primary.retry_max_tokens,
+            retry_attempts=0,
+            provider_address=provider_address,
+            provider_identity=provider_identity,
+        )
         return EmberModelAdapter(config)
     except ModelAdapterError:
         LOGGER.error("model fallback disabled: invalid fallback model configuration")

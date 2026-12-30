@@ -54,6 +54,7 @@ services:
       # derived analyze deadline, so it does not give up before the AI
       # service has spent the fallback attempt.
       VERIFORGE_AI_FALLBACK_MODEL_NAME: "${VERIFORGE_AI_FALLBACK_MODEL_NAME:-}"
+      VERIFORGE_AI_MODEL_FALLBACK_NAME: "${VERIFORGE_AI_MODEL_FALLBACK_NAME:-}"
       VERIFORGE_AI_FALLBACK_MODEL_TIMEOUT_SECONDS: "${VERIFORGE_AI_FALLBACK_MODEL_TIMEOUT_SECONDS:-}"
       # Timeout coordination only (never the key): the worker derives its
       # analyze deadline using the same token caps as the ai service. When
@@ -313,6 +314,9 @@ services:
       # the default. The base URL defaults to the primary base URL and the
       # timeout to the primary timeout.
       VERIFORGE_AI_FALLBACK_MODEL_NAME: "${VERIFORGE_AI_FALLBACK_MODEL_NAME:-}"
+      VERIFORGE_AI_MODEL_FALLBACK_NAME: "${VERIFORGE_AI_MODEL_FALLBACK_NAME:-}"
+      VERIFORGE_AI_MODEL_FALLBACK_PROVIDER_ADDRESS: "${VERIFORGE_AI_MODEL_FALLBACK_PROVIDER_ADDRESS:-}"
+      VERIFORGE_AI_MODEL_FALLBACK_PROVIDER_IDENTITY: "${VERIFORGE_AI_MODEL_FALLBACK_PROVIDER_IDENTITY:-}"
       VERIFORGE_AI_FALLBACK_MODEL_BASE_URL: "${VERIFORGE_AI_FALLBACK_MODEL_BASE_URL:-}"
       VERIFORGE_AI_FALLBACK_MODEL_API_KEY: "${VERIFORGE_AI_FALLBACK_MODEL_API_KEY:-}"
       VERIFORGE_AI_FALLBACK_MODEL_TIMEOUT_SECONDS: "${VERIFORGE_AI_FALLBACK_MODEL_TIMEOUT_SECONDS:-}"

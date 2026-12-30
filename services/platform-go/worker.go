@@ -223,7 +223,7 @@ func derivedWorkerHTTPTimeout() time.Duration {
 		provider = seconds
 	}
 	attempts := 2
-	if strings.TrimSpace(mergevetGetenv("VERIFORGE_AI_FALLBACK_MODEL_NAME")) != "" {
+	if strings.TrimSpace(mergevetGetenv("VERIFORGE_AI_FALLBACK_MODEL_NAME")) != "" || strings.TrimSpace(mergevetGetenv("VERIFORGE_AI_MODEL_FALLBACK_NAME")) != "" {
 		attempts = 3
 		if seconds := providerTimeoutFromEnv("VERIFORGE_AI_FALLBACK_MODEL_TIMEOUT_SECONDS"); seconds > provider {
 			// The shared pipeline wait follows the larger provider
