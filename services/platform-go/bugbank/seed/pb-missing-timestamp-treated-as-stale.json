@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-timestamp-treated-as-stale",
+  "bank": "production",
+  "language": "Python",
+  "class": "missing-timestamp-treated-as-stale",
+  "category": "resource-lifecycle",
+  "trigger": "Cleanup treats missing or unparsable creation timestamp as stale",
+  "guard_missing": "Skip deletion when resource age cannot be determined",
+  "root_cause": "Cleanup treats missing or unparsable created_at as stale, deleting fresh keypairs lacking timestamps.",
+  "example": "Orphan cleanup deletes fresh keypair lacking created_at during concurrent run",
+  "fix_example": "Skip deletion when resource age cannot be determined instead of treating it as stale.",
+  "trap": "When missing timestamp guarantees resource is old or disposable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "canonical/github-runner-operator",
+    "pr_number": 808,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/canonical/github-runner-operator/pull/808#discussion_r3596105365 at github-runner-manager/tests/integration/orphan_cleanup.py:95. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/canonical/github-runner-operator/pull/808#discussion_r3596105274 at tests/integration/helpers/orphan_cleanup.py:116.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-write-only-field-overwritten-by-response",
+  "bank": "production",
+  "language": "Go",
+  "class": "write-only-field-overwritten-by-response",
+  "category": "data-integrity",
+  "trigger": "API response omits write-only client key and conversion writes null into state.",
+  "guard_missing": "Preserve configured or previous write-only value when response omits field.",
+  "root_cause": "Conversion writes null for omitted write-only client key, so saved state loses configured value.",
+  "example": "Create sends client key, response omits it, state becomes null and next read loses key.",
+  "fix_example": "Preserve configured or previous write-only key when the API response omits it.",
+  "trap": "Not a bug when API returns write-only field or field is not persisted.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Juniper/terraform-provider-mist",
+    "pr_number": 249,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/Juniper/terraform-provider-mist/pull/249#discussion_r4817418835 at internal/resource_device_ap/sdk_to_terraform_vostio.go:49.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-alias-serialization-leaks-legacy-key",
+  "bank": "production",
+  "language": "Python",
+  "class": "alias-serialization-leaks-legacy-key",
+  "category": "api-contract",
+  "trigger": "Serialization removes a legacy alias key only when the primary field is absent.",
+  "guard_missing": "Always drop the legacy key when serializing the primary alias field.",
+  "root_cause": "Serializer removes legacy input_schema key only when schema is unset, emitting both keys.",
+  "example": "Setting both schema and input_schema emits both keys in the API payload.",
+  "fix_example": "Always drop legacy key and map input_schema to schema when the primary field is missing.",
+  "trap": "When the API accepts both keys or the legacy key is intentionally preserved.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Runware/sdk-python",
+    "pr_number": 287,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/Runware/sdk-python/pull/287#discussion_r3189215006 at runware/types.py:851.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

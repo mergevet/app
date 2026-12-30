@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-user-bank-inherits-shared-opt-in",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "user-bank-inherits-shared-opt-in",
+  "category": "api-contract",
+  "trigger": "Shared-observation opt-in applied when recalling or reflecting against user bank.",
+  "guard_missing": "Gate shared-observation opt-in to resolved project bank only.",
+  "root_cause": "Shared-observation opt-in applied when reflecting against user bank, surfacing untagged out-of-scope memories.",
+  "example": "User-bank recall ORs empty tag group and surfaces untagged memories.",
+  "fix_example": "Gate shared-observation opt-in to the resolved project bank only.",
+  "trap": "Not a bug when target bank is the project bank.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "luxus/pi-hindsight",
+    "pr_number": 503,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/luxus/pi-hindsight/pull/503#discussion_r3558866687 at extensions/operations/memory-recall-operations.ts:120. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/luxus/pi-hindsight/pull/503#discussion_r3558866650 at extensions/operations/memory-recall-operations.ts:67.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

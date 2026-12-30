@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-write-only-attribute-persisted-in-state",
+  "bank": "production",
+  "language": "Go",
+  "class": "write-only-attribute-persisted-in-state",
+  "category": "data-integrity",
+  "trigger": "Provider persists write-only attribute value into Terraform state after create.",
+  "guard_missing": "Reset write-only field to null before saving state.",
+  "root_cause": "Write-only use_free_trial value is read into model and persisted in Terraform state after create.",
+  "example": "A use_free_trial flag is read from config and stored in resource state.",
+  "fix_example": "Reset write-only field to null before saving state after create.",
+  "trap": "Not a bug when attribute is intentionally persisted and schema marks it writable.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mittwald/terraform-provider-mittwald",
+    "pr_number": 415,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/mittwald/terraform-provider-mittwald/pull/415#discussion_r3450706959 at internal/provider/resource/serverresource/resource.go:176. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/mittwald/terraform-provider-mittwald/pull/415#discussion_r3450706904 at internal/provider/resource/airesource/resource.go:126.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-canceled-context-returns-last-attempt-error",
+  "bank": "production",
+  "language": "Go",
+  "class": "canceled-context-returns-last-attempt-error",
+  "category": "error-handling",
+  "trigger": "Retry loop selects context cancellation after a failed attempt",
+  "guard_missing": "Return context error instead of the last attempt error",
+  "root_cause": "Retry loop returns last service-account creation error when command context is cancelled during retry wait.",
+  "example": "Shutdown during service-account retry reports creation failure",
+  "fix_example": "Return context cancellation error on done branch, optionally logging the last attempt separately.",
+  "trap": "Not a bug when last attempt error is intentionally wrapped",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "siderolabs/talemu",
+    "pr_number": 58,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/siderolabs/talemu/pull/58#discussion_r3226689273 at cmd/talemu-infra-provider/main.go:85.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

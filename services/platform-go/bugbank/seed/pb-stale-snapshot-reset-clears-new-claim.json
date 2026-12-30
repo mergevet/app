@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-snapshot-reset-clears-new-claim",
+  "bank": "production",
+  "language": "Go",
+  "class": "stale-snapshot-reset-clears-new-claim",
+  "category": "concurrency",
+  "trigger": "Reset clears offer IDs from an older snapshot after a concurrent claim.",
+  "guard_missing": "Re-check overlap atomically in one statement before clearing offers.",
+  "root_cause": "Reset clears offer ids from an older snapshot, deleting claims made concurrently and causing duplicate offers.",
+  "example": "Queue command claims new offer between snapshot and reset, reset deletes it, next pass sends duplicate.",
+  "fix_example": "Re-check overlap atomically in one statement before clearing the offer ids.",
+  "trap": "Not a bug when reset and claim are serialized by one transaction.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Marahin/letter-bot",
+    "pr_number": 61,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Marahin (MIT); verbatim comment not stored. Source: https://github.com/Marahin/letter-bot/pull/61#discussion_r4305223770 at internal/core/queue/queue.go:186.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

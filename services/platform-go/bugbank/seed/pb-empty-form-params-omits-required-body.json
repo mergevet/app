@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-form-params-omits-required-body",
+  "bank": "production",
+  "language": "Go",
+  "class": "empty-form-params-omits-required-body",
+  "category": "api-contract",
+  "trigger": "multipart request built from empty form parameter map",
+  "guard_missing": "always emit closed multipart body even with zero fields",
+  "root_cause": "Generated client omits multipart body when form parameter map is empty, so required body missing.",
+  "example": "CLI replay command omits --input and generated client sends no request body",
+  "fix_example": "Call replay helper that always writes a closed multipart body, even with zero fields.",
+  "trap": "server accepts absent body or endpoint does not require multipart body",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kestra-io/kestractl",
+    "pr_number": 253,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by fdelbrayelle (unknown); verbatim comment not stored. Source: https://github.com/kestra-io/kestractl/pull/253#discussion_r4859788139 at src/cli/executions.go:1791.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-diagnostic-description-claims-unemitted-condition",
+  "bank": "production",
+  "language": "Go",
+  "class": "diagnostic-description-claims-unemitted-condition",
+  "category": "api-contract",
+  "trigger": "A diagnostic registry describes a condition that the parser routes to another code.",
+  "guard_missing": "No check keeps the exported diagnostic description aligned with emitted classifications.",
+  "root_cause": "call-unreadable description promises not-text targets, but parser reports callee-failed for binary files.",
+  "example": "Binary call targets fail during parsing and report callee-failed instead of call-unreadable.",
+  "fix_example": "Detect non-text targets before parsing or remove not text from the description.",
+  "trap": "When the registry intentionally documents a future or deprecated diagnostic condition.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "picatz/flowstate",
+    "pr_number": 2711,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/picatz/flowstate/pull/2711#discussion_r4252766745 at pkg/flowstate/v1/diagnosticcodes.go:278.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

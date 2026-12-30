@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-budget-error-blocks-saved-session",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "budget-error-blocks-saved-session",
+  "category": "error-handling",
+  "trigger": "Signature validation exhausts RPC budget for saved session",
+  "guard_missing": "Treat budget exhaustion as nonfatal validation result",
+  "root_cause": "Budget exhaustion throws invalid-signature error, making loadSession fail with exit 3 and block commands.",
+  "example": "Saved session validation hits RPC budget and blocks commands until logout",
+  "fix_example": "Resolve a nonfatal validation result on budget exhaustion instead of throwing invalid-signature error.",
+  "trap": "Not a bug when budget exhaustion truly means invalid signature.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "decentraland/js-sdk-toolchain",
+    "pr_number": 1663,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by decentraland-bot (Apache-2.0); verbatim comment not stored. Source: https://github.com/decentraland/js-sdk-toolchain/pull/1663#discussion_r4445453174 at packages/@dcl/sdk-commands/src/commands/scene-insights/signature-validation.ts:76.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

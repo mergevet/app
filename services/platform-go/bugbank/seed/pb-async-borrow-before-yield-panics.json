@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-async-borrow-before-yield-panics",
+  "bank": "production",
+  "language": "Rust",
+  "class": "async-borrow-before-yield-panics",
+  "category": "concurrency",
+  "trigger": "Async component replacement borrows RefCell before yielding microtask",
+  "guard_missing": "Yield to microtask queue before mutable RefCell borrow",
+  "root_cause": "Mutable RefCell borrow taken before yielding to microtask queue, panicking on reentrant set_component.",
+  "example": "set_component called during render panics on exclusive RefCell borrow",
+  "fix_example": "Yield to the microtask queue first, then take the exclusive borrow and replace component.",
+  "trap": "Not a bug when no reentrant borrow can occur before yielding.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "fitzgen/dodrio",
+    "pr_number": 113,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by fitzgen (MPL-2.0); verbatim comment not stored. Source: https://github.com/fitzgen/dodrio/pull/113#discussion_r352768165 at src/vdom.rs:387.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

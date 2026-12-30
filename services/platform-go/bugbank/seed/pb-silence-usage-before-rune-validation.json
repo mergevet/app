@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-silence-usage-before-rune-validation",
+  "bank": "production",
+  "language": "Go",
+  "class": "silence-usage-before-rune-validation",
+  "category": "error-handling",
+  "trigger": "Persistent pre-run sets SilenceUsage before RunE performs flag validation.",
+  "guard_missing": "Defer silencing usage until after RunE flag validation succeeds.",
+  "root_cause": "SilenceUsage set in PersistentPreRunE before RunE flag validation, hiding usage text for validation errors.",
+  "example": "A command missing a required flag prints only the error and omits usage text.",
+  "fix_example": "Validate flags before setting SilenceUsage, or set SilenceUsage only after validation succeeds.",
+  "trap": "Not a bug when SilenceUsage is set only after flag validation succeeds.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kestra-io/kestractl",
+    "pr_number": 247,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jymaire (unknown); verbatim comment not stored. Source: https://github.com/kestra-io/kestractl/pull/247#discussion_r4838581543 at src/cli/root.go:88.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

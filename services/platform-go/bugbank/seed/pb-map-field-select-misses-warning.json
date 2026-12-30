@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-map-field-select-misses-warning",
+  "bank": "production",
+  "language": "Go",
+  "class": "map-field-select-misses-warning",
+  "category": "api-contract",
+  "trigger": "Dotted map lookup compiles without unguarded-key warning",
+  "guard_missing": "Treat field selection on map type as lookup",
+  "root_cause": "CEL warning visitor treats only index calls as map lookups, missing dotted field selects that fail at runtime.",
+  "example": "Rule reads subject.labels.owner and fails at runtime when label absent",
+  "fix_example": "Treat non-test-only field selects on map types as literal-key map lookups.",
+  "trap": "Not a bug when map field access is statically guaranteed present.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "compliance-framework/api",
+    "pr_number": 605,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gusfcarvalho (AGPL-3.0); verbatim comment not stored. Source: https://github.com/compliance-framework/api/pull/605#discussion_r4770680833 at internal/service/rules/cel.go:350.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

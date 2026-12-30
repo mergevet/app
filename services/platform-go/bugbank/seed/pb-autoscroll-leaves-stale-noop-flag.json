@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-autoscroll-leaves-stale-noop-flag",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "autoscroll-leaves-stale-noop-flag",
+  "category": "ui-state",
+  "trigger": "Autoscroll advances drop placeholder without updating original-position flag",
+  "guard_missing": "Recompute no-op decision from current drop position",
+  "root_cause": "Autoscroll advances placeholder and drop index without recomputing original-position flag, so release cancels reorder.",
+  "example": "Dragging tab onto scroll control autoscrolls, but release cancels reorder due stale flag",
+  "fix_example": "Recompute no-op decision from current header drop position after autoscroll updates.",
+  "trap": "Not a bug when autoscroll cannot change drop index",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "deephaven/web-client-ui",
+    "pr_number": 2889,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/deephaven/web-client-ui/pull/2889#discussion_r5006808512 at packages/golden-layout/src/controls/DragProxy.ts:285.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}
