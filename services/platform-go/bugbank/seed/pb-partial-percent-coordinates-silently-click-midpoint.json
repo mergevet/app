@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-partial-percent-coordinates-silently-click-midpoint",
+  "bank": "production",
+  "language": "Rust",
+  "class": "partial-percent-coordinates-silently-click-midpoint",
+  "category": "error-handling",
+  "trigger": "Only one percent coordinate present yields None and midpoint fallback",
+  "guard_missing": "Reject malformed trace instead of defaulting to midpoint click",
+  "root_cause": "Only one percent coordinate present yields None and midpoint fallback",
+  "example": "Malformed trace missing y_pct clicks center instead of reporting error",
+  "fix_example": "Reject malformed trace instead of defaulting to midpoint click",
+  "trap": "Not a bug when midpoint is documented fallback for absent coordinates",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "automators-com/flowproof",
+    "pr_number": 352,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/automators-com/flowproof/pull/352#discussion_r3696197909 at crates/flowproof-replay/src/lib.rs:1787.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

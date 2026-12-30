@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-required-header-may-be-null",
+  "bank": "production",
+  "language": "Python",
+  "class": "required-header-may-be-null",
+  "category": "api-contract",
+  "trigger": "Request arrives from updater before client startup, token header null",
+  "guard_missing": "Declare anticheat token header as optional string or none",
+  "root_cause": "Request arrives from updater before client startup, token header null",
+  "example": "None header value fails validation against required str type",
+  "fix_example": "Declare anticheat token header as optional string or none",
+  "trap": "Header always sent after client startup completes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "osuAkatsuki/interns-backend",
+    "pr_number": 66,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by cmyui (unknown); verbatim comment not stored. Source: https://github.com/osuAkatsuki/interns-backend/pull/66#discussion_r1193137933 at app/api/osu/web.py:302.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

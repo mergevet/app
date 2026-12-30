@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-corrupt-overflow-free-record-panics-recovery",
+  "bank": "production",
+  "language": "Rust",
+  "class": "corrupt-overflow-free-record-panics-recovery",
+  "category": "security",
+  "trigger": "Recovery expects main data length multiple of eight without validation",
+  "guard_missing": "Validate record length and return corrupted log error",
+  "root_cause": "Recovery expects main data length multiple of eight without validation",
+  "example": "Malformed overflow free record panics entire recovery process",
+  "fix_example": "Validate record length and return corrupted log error",
+  "trap": "Not a bug when wal checksums guarantee valid record lengths",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "BlocSoc-iitr/FluxDB",
+    "pr_number": 106,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/BlocSoc-iitr/FluxDB/pull/106#discussion_r3502911406 at crates/storage/src/recovery/mod.rs:119.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

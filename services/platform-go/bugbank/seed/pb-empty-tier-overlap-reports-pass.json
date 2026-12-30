@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-tier-overlap-reports-pass",
+  "bank": "production",
+  "language": "Python",
+  "class": "empty-tier-overlap-reports-pass",
+  "category": "error-handling",
+  "trigger": "Baseline exists but shares no tier with results",
+  "guard_missing": "Treat all tiers skipped as regression or error",
+  "root_cause": "Baseline exists but shares no tier with results",
+  "example": "has_regression stays False, prints no regression detected",
+  "fix_example": "Treat all tiers skipped as regression or error",
+  "trap": "Baseline with at least one shared tier",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kalonji-tools/oxitest",
+    "pr_number": 2193,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by snregales (MIT); verbatim comment not stored. Source: https://github.com/kalonji-tools/oxitest/pull/2193#discussion_r3792590693 at benchmarks/compare.py:331.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

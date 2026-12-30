@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-queue-empty-check-then-get-race",
+  "bank": "production",
+  "language": "Python",
+  "class": "queue-empty-check-then-get-race",
+  "category": "concurrency",
+  "trigger": "Empty check precedes get allowing concurrent consumer to drain queue",
+  "guard_missing": "Catch queue empty exception around get instead of checking",
+  "root_cause": "Empty check precedes get allowing concurrent consumer to drain queue",
+  "example": "Two workers both pass not empty check; second get raises",
+  "fix_example": "Catch queue empty exception around get instead of checking",
+  "trap": "Not a bug when queue accessed by single consumer only",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "vipyrsec/dragonfly-mainframe",
+    "pr_number": 213,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jonathan-d-zhang (MIT); verbatim comment not stored. Source: https://github.com/vipyrsec/dragonfly-mainframe/pull/213#discussion_r1520159466 at src/mainframe/job_cache.py:100.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

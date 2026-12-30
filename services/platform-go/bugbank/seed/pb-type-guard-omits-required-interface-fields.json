@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-type-guard-omits-required-interface-fields",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "type-guard-omits-required-interface-fields",
+  "category": "api-contract",
+  "trigger": "Type guard validates only two fields of confidentiality detail interface",
+  "guard_missing": "Check all required fields of ConfidentialityDetail in guard",
+  "root_cause": "Type guard validates only two fields of confidentiality detail interface",
+  "example": "Object missing description and protectionMethod passes guard then crashes consumer",
+  "fix_example": "Check all required fields of ConfidentialityDetail in guard",
+  "trap": "Not a bug when those fields are optional in the interface",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Hack23/cia-compliance-manager",
+    "pr_number": 1153,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/Hack23/cia-compliance-manager/pull/1153#discussion_r3159716757 at src/utils/typeGuards.ts:99.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

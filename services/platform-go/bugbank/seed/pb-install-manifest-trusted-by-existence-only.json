@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-install-manifest-trusted-by-existence-only",
+  "bank": "production",
+  "language": "Go",
+  "class": "install-manifest-trusted-by-existence-only",
+  "category": "data-integrity",
+  "trigger": "Manifest decode and checksum failures ignored so existence skips repair",
+  "guard_missing": "Validate manifest schema paths and digests before trusting install",
+  "root_cause": "Manifest decode and checksum failures ignored so existence skips repair",
+  "example": "Corrupt or tampered manifest leaves binary unrepaired without checksum check",
+  "fix_example": "Validate manifest schema paths and digests before trusting install",
+  "trap": "Not a bug when manifest validation happens in another guaranteed path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lancekrogers/samantha",
+    "pr_number": 183,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by obey-agent (Apache-2.0); verbatim comment not stored. Source: https://github.com/lancekrogers/samantha/pull/183#discussion_r3677365359 at internal/qwen/native.go:133.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

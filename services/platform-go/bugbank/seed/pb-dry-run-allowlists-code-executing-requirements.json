@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-dry-run-allowlists-code-executing-requirements",
+  "bank": "production",
+  "language": "Rust",
+  "class": "dry-run-allowlists-code-executing-requirements",
+  "category": "security",
+  "trigger": "Scanner treats editable or local requirement lines as proven safe",
+  "guard_missing": "Reject editable and local requirements during dry-run safety scan",
+  "root_cause": "Scanner treats editable or local requirement lines as proven safe",
+  "example": "Requirements file with editable package executes setup code under dry run",
+  "fix_example": "Reject editable and local requirements during dry-run safety scan",
+  "trap": "Not a bug when dry-run never invokes package metadata preparation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Corgea/cli",
+    "pr_number": 240,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by corgea-security (LGPL-2.1); verbatim comment not stored. Source: https://github.com/Corgea/cli/pull/240#discussion_r4946917677 at src/precheck/parse.rs:414.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust",
+      "url-allowlist"
+    ]
+  }
+}

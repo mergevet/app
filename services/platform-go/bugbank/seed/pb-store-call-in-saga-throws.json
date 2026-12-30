@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-store-call-in-saga-throws",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "store-call-in-saga-throws",
+  "category": "concurrency",
+  "trigger": "Saga calls store.getState directly instead of effects",
+  "guard_missing": "Use put effect to dispatch message action",
+  "root_cause": "Saga calls store.getState directly instead of effects",
+  "example": "store usage inside saga throws exception at runtime",
+  "fix_example": "Use put effect to dispatch message action",
+  "trap": "Sagas tested with mocked store hide restriction",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "decentraland/kernel",
+    "pr_number": 779,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by menduz (Apache-2.0); verbatim comment not stored. Source: https://github.com/decentraland/kernel/pull/779#discussion_r1052531114 at packages/shared/friends/sagas.ts:1265.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

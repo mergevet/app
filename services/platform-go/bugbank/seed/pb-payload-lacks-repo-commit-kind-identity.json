@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-payload-lacks-repo-commit-kind-identity",
+  "bank": "production",
+  "language": "Rust",
+  "class": "payload-lacks-repo-commit-kind-identity",
+  "category": "data-integrity",
+  "trigger": "Work payload exposes no repository commit and kind identity fields",
+  "guard_missing": "Include repository, commit and kind in the work payload",
+  "root_cause": "Work payload exposes no repository commit and kind identity fields",
+  "example": "Two reviews of different commits share brief and are deduplicated wrongly",
+  "fix_example": "Include repository, commit and kind in the work payload",
+  "trap": "Not a bug when identity is carried separately outside payload",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "chengcli/fridica",
+    "pr_number": 71,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/chengcli/fridica/pull/71#discussion_r4156888746 at src/store/work.rs:82.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

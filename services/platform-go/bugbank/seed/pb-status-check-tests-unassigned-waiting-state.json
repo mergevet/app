@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-status-check-tests-unassigned-waiting-state",
+  "bank": "production",
+  "language": "Python",
+  "class": "status-check-tests-unassigned-waiting-state",
+  "category": "concurrency",
+  "trigger": "Controller checks WAITING status that initializer never assigns",
+  "guard_missing": "Compare against FAILED state as assigned on exception",
+  "root_cause": "Controller checks WAITING status that initializer never assigns",
+  "example": "Thread init failure keeps WAITING check false and error handling skipped",
+  "fix_example": "Compare against FAILED state as assigned on exception",
+  "trap": "Not a bug when WAITING is assigned by another path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Seagate/cortx-monitor",
+    "pr_number": 511,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sumedhak27 (AGPL-3.0); verbatim comment not stored. Source: https://github.com/Seagate/cortx-monitor/pull/511#discussion_r702814139 at low-level/framework/messaging/thread_controller.py:320.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

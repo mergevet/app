@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-docs-struct-nesting-mismatches-json",
+  "bank": "production",
+  "language": "Go",
+  "class": "docs-struct-nesting-mismatches-json",
+  "category": "ui-state",
+  "trigger": "Registry JSON nests locations under docs web section",
+  "guard_missing": "Mirror docs web locations nesting in struct layout",
+  "root_cause": "Registry JSON nests locations under docs web section",
+  "example": "locations field never populated because struct level wrong",
+  "fix_example": "Mirror docs web locations nesting in struct layout",
+  "trap": "JSON layout flat where struct nesting matches",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "platformsh/platformify",
+    "pr_number": 260,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/platformsh/platformify/pull/260#discussion_r2974965357 at internal/question/models/runtime.go:20.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

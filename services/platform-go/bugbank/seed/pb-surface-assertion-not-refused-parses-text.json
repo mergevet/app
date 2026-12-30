@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-surface-assertion-not-refused-parses-text",
+  "bank": "production",
+  "language": "Rust",
+  "class": "surface-assertion-not-refused-parses-text",
+  "category": "api-contract",
+  "trigger": "Surface-scoped assertion with unusual capitalization parses as text",
+  "guard_missing": "Refuse non-page-shows surface assertions before resolving as text",
+  "root_cause": "Surface-scoped assertion with unusual capitalization parses as text",
+  "example": "Page shows Done condition silently drives repeat loop to bound",
+  "fix_example": "Refuse non-page-shows surface assertions before resolving as text",
+  "trap": "Assertion text matches page shows prefix so refusal path triggers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "automators-com/flowproof",
+    "pr_number": 366,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/automators-com/flowproof/pull/366#discussion_r3697213690 at crates/flowproof-agent/src/recorder.rs:1735.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

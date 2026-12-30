@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unused-function-fails-lint-ci",
+  "bank": "production",
+  "language": "Go",
+  "class": "unused-function-fails-lint-ci",
+  "category": "api-contract",
+  "trigger": "withNativeLibPath has no callers after switch",
+  "guard_missing": "Remove unused function or wire it to new call path",
+  "root_cause": "withNativeLibPath has no callers after switch",
+  "example": "unused lint check fails CI build with dead function error",
+  "fix_example": "Remove unused function or wire it to new call path",
+  "trap": "Function referenced by build tag or test file",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lancekrogers/samantha",
+    "pr_number": 222,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by obey-agent (Apache-2.0); verbatim comment not stored. Source: https://github.com/lancekrogers/samantha/pull/222#discussion_r3762407111 at internal/tts/qwen_native_session.go:184.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

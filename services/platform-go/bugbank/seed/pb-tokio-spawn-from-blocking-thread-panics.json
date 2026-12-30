@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tokio-spawn-from-blocking-thread-panics",
+  "bank": "production",
+  "language": "Rust",
+  "class": "tokio-spawn-from-blocking-thread-panics",
+  "category": "security",
+  "trigger": "Credential watcher spawns onto runtime from blocking thread context",
+  "guard_missing": "Capture runtime handle before entering blocking context",
+  "root_cause": "Credential watcher spawns onto runtime from blocking thread context",
+  "example": "SONiC credential provider subscribes and panics without entered runtime",
+  "fix_example": "Capture runtime handle before entering blocking context",
+  "trap": "Not a bug when blocking closure runs inside runtime context",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AuthScaffold/tacacs-rs",
+    "pr_number": 348,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/AuthScaffold/tacacs-rs/pull/348#discussion_r4995893770 at libraries/tacacsrs_sonic/src/store.rs:79.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

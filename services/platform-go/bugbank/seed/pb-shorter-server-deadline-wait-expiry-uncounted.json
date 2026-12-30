@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shorter-server-deadline-wait-expiry-uncounted",
+  "bank": "production",
+  "language": "Rust",
+  "class": "shorter-server-deadline-wait-expiry-uncounted",
+  "category": "api-contract",
+  "trigger": "Wait expiry metric counts caller deadline not shorter server deadline",
+  "guard_missing": "Increment wait expiries using effective deadline for wait",
+  "root_cause": "Wait expiry metric counts caller deadline not shorter server deadline",
+  "example": "Queued request expires at 5s server deadline; metric says caller timeout",
+  "fix_example": "Increment wait expiries using effective deadline for wait",
+  "trap": "Not a bug when wait expiry definition excludes server deadline",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AuthScaffold/tacacs-rs",
+    "pr_number": 344,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/AuthScaffold/tacacs-rs/pull/344#discussion_r4898995824 at libraries/tacacsrs_networking/src/admission.rs:887.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

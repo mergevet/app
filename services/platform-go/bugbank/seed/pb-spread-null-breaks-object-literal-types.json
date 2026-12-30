@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-spread-null-breaks-object-literal-types",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "spread-null-breaks-object-literal-types",
+  "category": "resource-lifecycle",
+  "trigger": "Conditional object spread whose fallback branch evaluates to null",
+  "guard_missing": "Use empty object fallback instead of null in object spread",
+  "root_cause": "Conditional object spread whose fallback branch evaluates to null",
+  "example": "spread of descriptor ternary null branch causes TypeScript type error",
+  "fix_example": "Use empty object fallback instead of null in object spread",
+  "trap": "Spread of nullable value already guarded by logical short-circuit check",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Iktahana/illusions",
+    "pr_number": 1588,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/Iktahana/illusions/pull/1588#discussion_r3389353482 at lib/tab-manager/save-executor.ts:230.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

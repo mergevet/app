@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-status-code-inconsistent-with-jsdoc",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "status-code-inconsistent-with-jsdoc",
+  "category": "api-contract",
+  "trigger": "ExceptionsError handled with status contradicting jsdoc",
+  "guard_missing": "Return 500 for ExceptionsError and 400 otherwise",
+  "root_cause": "ExceptionsError handled with status contradicting jsdoc",
+  "example": "client receives status code different from documented behavior",
+  "fix_example": "Return 500 for ExceptionsError and 400 otherwise",
+  "trap": "Tests accept any 4xx or 5xx status",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "w3c/specberus",
+    "pr_number": 2106,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by deniak (MIT); verbatim comment not stored. Source: https://github.com/w3c/specberus/pull/2106#discussion_r3310341423 at lib/api.ts:39.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

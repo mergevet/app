@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-select-postcondition-counts-not-values",
+  "bank": "production",
+  "language": "Rust",
+  "class": "select-postcondition-counts-not-values",
+  "category": "api-contract",
+  "trigger": "Selection post-condition compares only selected option count",
+  "guard_missing": "Verify selected values equal requested set, not just length",
+  "root_cause": "Selection post-condition compares only selected option count",
+  "example": "same length different selection passes post-condition falsely",
+  "fix_example": "Verify selected values equal requested set, not just length",
+  "trap": "Requested values guaranteed unique and selection cannot swap",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "automators-com/flowproof",
+    "pr_number": 335,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/automators-com/flowproof/pull/335#discussion_r3695436866 at crates/flowproof-adapters/src/web.rs:2409.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-deletable-flag-ignores-inherited-orphaned-state",
+  "bank": "production",
+  "language": "Rust",
+  "class": "deletable-flag-ignores-inherited-orphaned-state",
+  "category": "concurrency",
+  "trigger": "Deletable check inspects only own placement not ancestor orphaned state",
+  "guard_missing": "Propagate orphaned state when computing section deletable flag",
+  "root_cause": "Deletable check inspects only own placement not ancestor orphaned state",
+  "example": "Subsection under orphaned root shown deletable then rejected by API",
+  "fix_example": "Propagate orphaned state when computing section deletable flag",
+  "trap": "Not a bug when subtree deletion only allowed at root node",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Verfassungsblog/PublishGoods",
+    "pr_number": 122,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by anghenfil (AGPL-3.0); verbatim comment not stored. Source: https://github.com/Verfassungsblog/PublishGoods/pull/122#discussion_r4988389595 at src/projects/api/views.rs:476.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

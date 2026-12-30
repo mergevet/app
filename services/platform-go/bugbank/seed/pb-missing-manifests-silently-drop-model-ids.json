@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-manifests-silently-drop-model-ids",
+  "bank": "production",
+  "language": "Go",
+  "class": "missing-manifests-silently-drop-model-ids",
+  "category": "api-contract",
+  "trigger": "Engine references model id whose manifest file is missing",
+  "guard_missing": "Return explicit error instead of silently dropping missing model",
+  "root_cause": "Engine references model id whose manifest file is missing",
+  "example": "engine configured with empty model after disk space error ignored",
+  "fix_example": "Return explicit error instead of silently dropping missing model",
+  "trap": "Every referenced model manifest exists and loads fine",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "canonical/inference-snaps-cli",
+    "pr_number": 456,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/canonical/inference-snaps-cli/pull/456#discussion_r4197036591 at cmd/modelctl/common/model.go:328.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

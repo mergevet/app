@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-and-condition-mismatch-message",
+  "bank": "production",
+  "language": "Python",
+  "class": "and-condition-mismatch-message",
+  "category": "api-contract",
+  "trigger": "Only one of first_name or last_name is empty",
+  "guard_missing": "Use or condition matching the exception message",
+  "root_cause": "Only one of first_name or last_name is empty",
+  "example": "validation passes when one name empty, message contradicts logic",
+  "fix_example": "Use or condition matching the exception message",
+  "trap": "Tests only cover both names empty",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aws-solutions/unified-profile-for-travellers-and-guests-on-aws",
+    "pr_number": 67,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by owen-brady (Apache-2.0); verbatim comment not stored. Source: https://github.com/aws-solutions/unified-profile-for-travellers-and-guests-on-aws/pull/67#discussion_r1154583731 at source/ucp-etls/tah_lib/guest_profileTransform.py:38.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

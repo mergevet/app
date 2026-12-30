@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-screen-width-used-instead-of-window",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "screen-width-used-instead-of-window",
+  "category": "security",
+  "trigger": "Markdown image width computed from screen dimensions",
+  "guard_missing": "Use window dimensions to compute available width",
+  "root_cause": "Markdown image width computed from screen dimensions",
+  "example": "split screen renders oversized image overflowing half width",
+  "fix_example": "Use window dimensions to compute available width",
+  "trap": "Full screen mobile where screen and window width equal",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pagopa-archive/io-app-design-system",
+    "pr_number": 550,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/pagopa-archive/io-app-design-system/pull/550#discussion_r2938768380 at src/components/markdown/ImageRenderer.tsx:25.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-webp-detected-but-unsupported",
+  "bank": "production",
+  "language": "Rust",
+  "class": "webp-detected-but-unsupported",
+  "category": "api-contract",
+  "trigger": "WebP image resource passes through ResourceStreamer",
+  "guard_missing": "Add WebP support or stop classifying webp as supported",
+  "root_cause": "WebP image resource passes through ResourceStreamer",
+  "example": "create_image_xobject returns error for WebP, resource fails processing",
+  "fix_example": "Add WebP support or stop classifying webp as supported",
+  "trap": "Detection added before embedding path supports format",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ducflair/duc",
+    "pr_number": 224,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/ducflair/duc/pull/224#discussion_r2927253229 at packages/ducpdf/src/duc2pdf/src/streaming/stream_resources.rs:129.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

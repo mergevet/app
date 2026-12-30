@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sort-column-direction-sql-injection",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "sort-column-direction-sql-injection",
+  "category": "security",
+  "trigger": "Sort column and direction from request interpolated into SQL",
+  "guard_missing": "Whitelist sort columns and directions before building SQL ordering clause",
+  "root_cause": "Sort column and direction from request interpolated into SQL",
+  "example": "sortDir crafted value appends injected SQL clause to query",
+  "fix_example": "Whitelist sort columns and directions before building SQL ordering clause",
+  "trap": "Not a bug when sort inputs mapped to fixed allowlist first",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "514-labs/area-code",
+    "pr_number": 170,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/514-labs/area-code/pull/170#discussion_r2337556978 at ufa-lite/services/transactional-supabase-foobar/src/foo/get-foo-cube-aggregations.ts:96.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

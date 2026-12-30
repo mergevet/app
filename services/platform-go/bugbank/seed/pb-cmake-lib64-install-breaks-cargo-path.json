@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cmake-lib64-install-breaks-cargo-path",
+  "bank": "production",
+  "language": "Rust",
+  "class": "cmake-lib64-install-breaks-cargo-path",
+  "category": "error-handling",
+  "trigger": "CMake installs to lib64 on Fedora while Cargo links from lib",
+  "guard_missing": "Set CMAKE_INSTALL_LIBDIR to lib during cmake config",
+  "root_cause": "CMake installs to lib64 on Fedora while Cargo links from lib",
+  "example": "Building ggml_rs on Fedora fails linking missing library in lib path",
+  "fix_example": "Set CMAKE_INSTALL_LIBDIR to lib during cmake config",
+  "trap": "Not a bug when build script searches both lib and lib64",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CinqGarcons/Lake",
+    "pr_number": 299,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by MFactor1 (GPL-3.0); verbatim comment not stored. Source: https://github.com/CinqGarcons/Lake/pull/299#discussion_r4732250985 at runtime/crates/ggml_rs/build.rs:18.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

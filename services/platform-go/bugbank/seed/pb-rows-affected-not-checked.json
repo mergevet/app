@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rows-affected-not-checked",
+  "bank": "production",
+  "language": "Go",
+  "class": "rows-affected-not-checked",
+  "category": "api-contract",
+  "trigger": "Update affects zero rows because employee missing",
+  "guard_missing": "Check rowsAffected and return employee not found error",
+  "root_cause": "Update affects zero rows because employee missing",
+  "example": "missing employee update reports success instead of not found",
+  "fix_example": "Check rowsAffected and return employee not found error",
+  "trap": "Tests always update existing employee rows",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "vinigracindo/mercado-fresco-stranger-strings",
+    "pr_number": 78,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by katiellyfeitosa (unknown); verbatim comment not stored. Source: https://github.com/vinigracindo/mercado-fresco-stranger-strings/pull/78#discussion_r912176961 at internal/employees/repository/EmployeeRepository.go:81.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

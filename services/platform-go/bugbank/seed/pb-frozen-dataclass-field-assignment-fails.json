@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-frozen-dataclass-field-assignment-fails",
+  "bank": "production",
+  "language": "Python",
+  "class": "frozen-dataclass-field-assignment-fails",
+  "category": "data-integrity",
+  "trigger": "Code assigns chunk text on frozen SearchResponse",
+  "guard_missing": "Use object setattr or unfreeze model for mutation",
+  "root_cause": "Code assigns chunk text on frozen SearchResponse",
+  "example": "setting text attribute raises FrozenInstanceError at runtime",
+  "fix_example": "Use object setattr or unfreeze model for mutation",
+  "trap": "Model created mutable without frozen true configuration",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tensorchord/vechord",
+    "pr_number": 61,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/tensorchord/vechord/pull/61#discussion_r2251163736 at vechord/model/web.py:88.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

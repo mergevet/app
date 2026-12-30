@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-colon-regex-matches-spoken-hms-times",
+  "bank": "production",
+  "language": "Go",
+  "class": "colon-regex-matches-spoken-hms-times",
+  "category": "api-contract",
+  "trigger": "Regex matching two or more colon digit groups flags spoken times",
+  "guard_missing": "Exclude clock-time pattern or require four or more groups",
+  "root_cause": "Regex matching two or more colon digit groups flags spoken times",
+  "example": "Transcript sentence finished at 1:23:45 triggers false secret detection",
+  "fix_example": "Exclude clock-time pattern or require four or more groups",
+  "trap": "Not a bug when spoken time strings are intentionally filtered",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lancekrogers/samantha",
+    "pr_number": 207,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by obey-agent (Apache-2.0); verbatim comment not stored. Source: https://github.com/lancekrogers/samantha/pull/207#discussion_r3732089322 at internal/pipeline/voicegate.go:37.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

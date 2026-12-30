@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pin-digest-attached-to-custom-url",
+  "bank": "production",
+  "language": "Go",
+  "class": "pin-digest-attached-to-custom-url",
+  "category": "data-integrity",
+  "trigger": "Custom multi-tier URL still resolved with default pin sha256",
+  "guard_missing": "Skip pin digest for custom URL or require matching checksum",
+  "root_cause": "Custom multi-tier URL still resolved with default pin sha256",
+  "example": "Darwin arm64 custom tier download fails checksum against v0.1.0 digest",
+  "fix_example": "Skip pin digest for custom URL or require matching checksum",
+  "trap": "Not a bug when custom URLs must pin same digest",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lancekrogers/samantha",
+    "pr_number": 232,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by obey-agent (Apache-2.0); verbatim comment not stored. Source: https://github.com/lancekrogers/samantha/pull/232#discussion_r3792400643 at pkg/voiceagent/qwen/native.go:573.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

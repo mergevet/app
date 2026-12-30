@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-relative-template-path-breaks-elsewhere",
+  "bank": "production",
+  "language": "Go",
+  "class": "relative-template-path-breaks-elsewhere",
+  "category": "api-contract",
+  "trigger": "Binary executed from working directory other than expected",
+  "guard_missing": "Resolve template path relative to executable or embed it",
+  "root_cause": "Binary executed from working directory other than expected",
+  "example": "relative ../templates/template.json missing when command runs from elsewhere",
+  "fix_example": "Resolve template path relative to executable or embed it",
+  "trap": "Binary always invoked from directory matching relative path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "buildkite/zstash",
+    "pr_number": 56,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/buildkite/zstash/pull/56#discussion_r2255898916 at internal/commands/cache.go:12.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-deserializer-bypasses-jsonschema-constraints",
+  "bank": "production",
+  "language": "Rust",
+  "class": "deserializer-bypasses-jsonschema-constraints",
+  "category": "data-integrity",
+  "trigger": "Custom deserializer parses string fields without constraint checks",
+  "guard_missing": "Enforce JSON schema constraints in custom deserializer",
+  "root_cause": "Custom deserializer parses string fields without constraint checks",
+  "example": "schema advertises patterns but deserializer accepts invalid strings",
+  "fix_example": "Enforce JSON schema constraints in custom deserializer",
+  "trap": "Schema constraints separately enforced after deserialization",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "danielealbano/mcp-for-azure-devops-boards",
+    "pr_number": 12,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/danielealbano/mcp-for-azure-devops-boards/pull/12#discussion_r2565149189 at src/mcp/server.rs:18.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

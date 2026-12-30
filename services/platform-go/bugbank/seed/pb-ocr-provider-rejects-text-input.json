@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ocr-provider-rejects-text-input",
+  "bank": "production",
+  "language": "Python",
+  "class": "ocr-provider-rejects-text-input",
+  "category": "api-contract",
+  "trigger": "Input type text arrives while OCR provider configured",
+  "guard_missing": "Pass text input through to normal text handling",
+  "root_cause": "Input type text arrives while OCR provider configured",
+  "example": "plain text chunk raises error instead of being embedded",
+  "fix_example": "Pass text input through to normal text handling",
+  "trap": "OCR provider only configured for image input pipelines",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tensorchord/vechord",
+    "pr_number": 44,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/tensorchord/vechord/pull/44#discussion_r2191418281 at vechord/pipeline.py:132.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

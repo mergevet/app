@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-reconnect-disconnects-freshly-established-channel",
+  "bank": "production",
+  "language": "Rust",
+  "class": "reconnect-disconnects-freshly-established-channel",
+  "category": "concurrency",
+  "trigger": "Reconnect branch disconnects existing channels by socket-address id after lock wait",
+  "guard_missing": "Only tear down stale channels not a freshly reconnected one",
+  "root_cause": "Reconnect branch disconnects existing channels by socket-address id after lock wait",
+  "example": "Another task reconnects while waiter holds lock; branch tears down new connection",
+  "fix_example": "Only tear down stale channels not a freshly reconnected one",
+  "trap": "Not a bug when per-peer lock prevents concurrent reconnect to same address",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "WithAutonomi/saorsa-core",
+    "pr_number": 144,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/WithAutonomi/saorsa-core/pull/144#discussion_r3502188974 at src/network.rs:1156.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

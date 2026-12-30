@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-partial-result-dropped-when-quote-missing",
+  "bank": "production",
+  "language": "Go",
+  "class": "partial-result-dropped-when-quote-missing",
+  "category": "api-contract",
+  "trigger": "Single-symbol error path returns partial data only if quote exists",
+  "guard_missing": "Return available TA and dashboard output despite quote failure",
+  "root_cause": "Single-symbol error path returns partial data only if quote exists",
+  "example": "Quote fetch fails; analyze discards successful technical analysis output",
+  "fix_example": "Return available TA and dashboard output despite quote failure",
+  "trap": "Not a bug when quote is mandatory for partial analysis output",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "major/schwab-agent",
+    "pr_number": 151,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/major/schwab-agent/pull/151#discussion_r3213209945 at internal/commands/analyze.go:87.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

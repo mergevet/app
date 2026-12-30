@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-default-language-not-applied-becomes-undefined",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "default-language-not-applied-becomes-undefined",
+  "category": "error-handling",
+  "trigger": "Code block without language uses configured default python",
+  "guard_missing": "Apply default language to state instead of undefined",
+  "root_cause": "Code block without language uses configured default python",
+  "example": "default python config yields undefined language for editor",
+  "fix_example": "Apply default language to state instead of undefined",
+  "trap": "Block with explicit language set to python",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "csesoc/website",
+    "pr_number": 352,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lauraw0 (unknown); verbatim comment not stored. Source: https://github.com/csesoc/website/pull/352#discussion_r1215461748 at frontend/src/packages/editor/components/CodeBlock.tsx:134.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

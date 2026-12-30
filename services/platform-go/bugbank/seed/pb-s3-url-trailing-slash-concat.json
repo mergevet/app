@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-s3-url-trailing-slash-concat",
+  "bank": "production",
+  "language": "Python",
+  "class": "s3-url-trailing-slash-concat",
+  "category": "api-contract",
+  "trigger": "s3_url lacks trailing slash before key concatenation",
+  "guard_missing": "Normalize s3_url trailing slash before joining paths",
+  "root_cause": "s3_url lacks trailing slash before key concatenation",
+  "example": "concatenated S3 path missing separator between bucket and key",
+  "fix_example": "Normalize s3_url trailing slash before joining paths",
+  "trap": "Configured s3_url includes trailing slash",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "autogluon/autogluon-dashboard",
+    "pr_number": 6,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by yinweisu (Apache-2.0); verbatim comment not stored. Source: https://github.com/autogluon/autogluon-dashboard/pull/6#discussion_r1244197556 at src/autogluon_dashboard/dashboard.py:38.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

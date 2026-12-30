@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-training-not-blocked-by-data-setup",
+  "bank": "production",
+  "language": "Python",
+  "class": "training-not-blocked-by-data-setup",
+  "category": "api-contract",
+  "trigger": "Training job starts before data_setup job completes",
+  "guard_missing": "Block training job on data_setup completion",
+  "root_cause": "Training job starts before data_setup job completes",
+  "example": "experiment trains on wrong data because setup not finished",
+  "fix_example": "Block training job on data_setup completion",
+  "trap": "Pipeline tests run jobs sequentially in order",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "MoBagel/decanter-ai-core-sdk",
+    "pr_number": 18,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by NoctisHong (NOASSERTION); verbatim comment not stored. Source: https://github.com/MoBagel/decanter-ai-core-sdk/pull/18#discussion_r490029421 at src/decanter/core/jobs/data_setup.py:52.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-csv-join-without-escaping-commas",
+  "bank": "production",
+  "language": "Rust",
+  "class": "csv-join-without-escaping-commas",
+  "category": "resource-lifecycle",
+  "trigger": "Iteration path containing comma joined into CSV line",
+  "guard_missing": "Escape or quote values before joining with comma delimiter",
+  "root_cause": "Iteration path containing comma joined into CSV line",
+  "example": "path with comma splits into extra columns in CSV output",
+  "fix_example": "Escape or quote values before joining with comma delimiter",
+  "trap": "Values guaranteed free of commas and quotes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "danielealbano/mcp-for-azure-devops-boards",
+    "pr_number": 35,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/danielealbano/mcp-for-azure-devops-boards/pull/35#discussion_r2582918742 at src/mcp/tools/classification_nodes/list_iteration_paths.rs:103.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

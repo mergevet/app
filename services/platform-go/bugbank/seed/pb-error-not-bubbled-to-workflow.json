@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-error-not-bubbled-to-workflow",
+  "bank": "production",
+  "language": "Go",
+  "class": "error-not-bubbled-to-workflow",
+  "category": "api-contract",
+  "trigger": "Simple workflow helper returns error to caller",
+  "guard_missing": "Return error up to Workflow class for unified handling",
+  "root_cause": "Simple workflow helper returns error to caller",
+  "example": "error swallowed at helper level, workflow unaware of failure",
+  "fix_example": "Return error up to Workflow class for unified handling",
+  "trap": "Error intentionally handled locally by simple workflow",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/BladeMonRT",
+    "pr_number": 16,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by MichaelBehm (MIT); verbatim comment not stored. Source: https://github.com/microsoft/BladeMonRT/pull/16#discussion_r691509019 at workflows/simple_workflow.go:32.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

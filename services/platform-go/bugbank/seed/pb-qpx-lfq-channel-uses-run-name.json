@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-qpx-lfq-channel-uses-run-name",
+  "bank": "production",
+  "language": "Python",
+  "class": "qpx-lfq-channel-uses-run-name",
+  "category": "concurrency",
+  "trigger": "New-QPX LFQ file where label is run filename",
+  "guard_missing": "Set channel to label value instead of per-intensity filename",
+  "root_cause": "New-QPX LFQ file where label is run filename",
+  "example": "LFQ channel becomes run filename, downstream grouping treats runs distinct",
+  "fix_example": "Set channel to label value instead of per-intensity filename",
+  "trap": "Labeled TMT file where channel label is intentional",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bigbio/mokume",
+    "pr_number": 62,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/bigbio/mokume/pull/62#discussion_r3671702882 at python/mokume/io/feature.py:406.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

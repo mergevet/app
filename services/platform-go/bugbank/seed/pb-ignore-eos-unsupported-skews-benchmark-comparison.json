@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ignore-eos-unsupported-skews-benchmark-comparison",
+  "bank": "production",
+  "language": "Rust",
+  "class": "ignore-eos-unsupported-skews-benchmark-comparison",
+  "category": "data-integrity",
+  "trigger": "Benchmark sets ignore EOS assuming engine honors it though it stops",
+  "guard_missing": "Detect unsupported flag or align generation settings before comparing",
+  "root_cause": "Benchmark sets ignore EOS assuming engine honors it though it stops",
+  "example": "Granite cell truncates 5480 of 6144; comparison treats as capability gap",
+  "fix_example": "Detect unsupported flag or align generation settings before comparing",
+  "trap": "Not a bug when engine does honor ignore EOS flag in version used",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AI-native-Systems-Research/scratchy",
+    "pr_number": 684,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by starpit (Apache-2.0); verbatim comment not stored. Source: https://github.com/AI-native-Systems-Research/scratchy/pull/684#discussion_r4348436246 at site/src/metal/numbers.rs:105.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

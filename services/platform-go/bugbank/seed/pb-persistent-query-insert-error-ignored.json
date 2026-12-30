@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-persistent-query-insert-error-ignored",
+  "bank": "production",
+  "language": "Rust",
+  "class": "persistent-query-insert-error-ignored",
+  "category": "security",
+  "trigger": "SQLite insert of newly created query id fails",
+  "guard_missing": "Check db execute result and handle persistence failure",
+  "root_cause": "SQLite insert of newly created query id fails",
+  "example": "insert error discarded, query id never persisted and recreated repeatedly",
+  "fix_example": "Check db execute result and handle persistence failure",
+  "trap": "Insert succeeds and query id persisted normally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amanusk/starktop",
+    "pr_number": 75,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/amanusk/starktop/pull/75#discussion_r3420350832 at src/network/dune.rs:340.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

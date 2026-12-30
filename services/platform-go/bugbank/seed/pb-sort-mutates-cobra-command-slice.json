@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sort-mutates-cobra-command-slice",
+  "bank": "production",
+  "language": "Go",
+  "class": "sort-mutates-cobra-command-slice",
+  "category": "data-integrity",
+  "trigger": "visibleCommands sorts slice returned by cmd.Commands",
+  "guard_missing": "Copy command slice before sorting in place",
+  "root_cause": "visibleCommands sorts slice returned by cmd.Commands",
+  "example": "help output order mutated globally after docs generation runs",
+  "fix_example": "Copy command slice before sorting in place",
+  "trap": "Command tree built fresh and never reused after sort",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "major/schwab-agent",
+    "pr_number": 107,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/major/schwab-agent/pull/107#discussion_r3191890443 at cmd/generate-docs/main.go:129.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

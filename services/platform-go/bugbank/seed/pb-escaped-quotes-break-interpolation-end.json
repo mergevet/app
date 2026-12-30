@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-escaped-quotes-break-interpolation-end",
+  "bank": "production",
+  "language": "Rust",
+  "class": "escaped-quotes-break-interpolation-end",
+  "category": "api-contract",
+  "trigger": "Template fallback expression contains backslash escaped quote",
+  "guard_missing": "Skip escaped quote characters when tracking quote state",
+  "root_cause": "Template fallback expression contains backslash escaped quote",
+  "example": "interpolation_end stops early at escaped quote, wrong spans extracted",
+  "fix_example": "Skip escaped quote characters when tracking quote state",
+  "trap": "Fallback expressions without escaped quotes inside",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "carrick-tools/carrick",
+    "pr_number": 401,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/carrick-tools/carrick/pull/401#discussion_r3610153927 at src/analyzer/mod.rs:644.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

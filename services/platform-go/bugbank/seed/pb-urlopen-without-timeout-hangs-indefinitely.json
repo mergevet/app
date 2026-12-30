@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-urlopen-without-timeout-hangs-indefinitely",
+  "bank": "production",
+  "language": "Python",
+  "class": "urlopen-without-timeout-hangs-indefinitely",
+  "category": "api-contract",
+  "trigger": "HTTP request to GitHub API invoked without socket timeout",
+  "guard_missing": "Pass explicit timeout to every urlopen call",
+  "root_cause": "HTTP request to GitHub API invoked without socket timeout",
+  "example": "Stalled API connection blocks formula update workflow indefinitely",
+  "fix_example": "Pass explicit timeout to every urlopen call",
+  "trap": "Not a bug when default global socket timeout is explicitly configured",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "docdyhr/batless",
+    "pr_number": 186,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/docdyhr/batless/pull/186#discussion_r3611608055 at .github/scripts/update_homebrew_formula.py:91.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

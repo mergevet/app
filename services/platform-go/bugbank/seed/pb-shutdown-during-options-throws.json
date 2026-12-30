@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shutdown-during-options-throws",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "shutdown-during-options-throws",
+  "category": "concurrency",
+  "trigger": "shutdown called while resolveOptions runs listen and close cycle",
+  "guard_missing": "Guard server field before stop, await options resolution",
+  "root_cause": "shutdown called while resolveOptions runs listen and close cycle",
+  "example": "this.server undefined during getFreePort, shutdown throws TypeError",
+  "fix_example": "Guard server field before stop, await options resolution",
+  "trap": "Shutdown only tested after run completes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eclipse-glsp/glsp-server-node",
+    "pr_number": 150,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tortmayr (NOASSERTION); verbatim comment not stored. Source: https://github.com/eclipse-glsp/glsp-server-node/pull/150#discussion_r3860872617 at packages/server/src/node/launch/websocket-server-launcher.ts:69.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

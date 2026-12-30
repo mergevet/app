@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-batch-rejection-silently-drops-valid-edits",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "batch-rejection-silently-drops-valid-edits",
+  "category": "error-handling",
+  "trigger": "One invalid field in batched section edits rejects whole patch",
+  "guard_missing": "Keep failed patch data for retry and split invalid entries from valid",
+  "root_cause": "One invalid field in batched section edits rejects whole patch",
+  "example": "title edit and invalid color share batch, title silently never saved",
+  "fix_example": "Keep failed patch data for retry and split invalid entries from valid",
+  "trap": "Single-field patch where all-or-nothing rejection loses nothing",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Verfassungsblog/PublishGoods",
+    "pr_number": 122,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by anghenfil (AGPL-3.0); verbatim comment not stored. Source: https://github.com/Verfassungsblog/PublishGoods/pull/122#discussion_r4988389185 at typescript/Editor/Views/ViewForm.ts:65.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

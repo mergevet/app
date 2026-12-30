@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-timeout-budget-starts-after-scheduling-delay",
+  "bank": "production",
+  "language": "Rust",
+  "class": "timeout-budget-starts-after-scheduling-delay",
+  "category": "api-contract",
+  "trigger": "Turn timeout begins only when task resumes excluding queue wait",
+  "guard_missing": "Start turn budget when request is enqueued not resumed",
+  "root_cause": "Turn timeout begins only when task resumes excluding queue wait",
+  "example": "Scheduled delay lets admission succeed after caller deadline passed",
+  "fix_example": "Start turn budget when request is enqueued not resumed",
+  "trap": "Not a bug when scheduling delay is intentionally outside budget",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AuthScaffold/tacacs-rs",
+    "pr_number": 350,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/AuthScaffold/tacacs-rs/pull/350#discussion_r4996521228 at libraries/tacacsrs_agent/src/services/tacacs_proxy/upstream_bridge/session.rs:699.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

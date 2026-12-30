@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-http-client-without-timeout-hangs-generator",
+  "bank": "production",
+  "language": "Go",
+  "class": "http-client-without-timeout-hangs-generator",
+  "category": "data-integrity",
+  "trigger": "HTTP client created with zero timeout for registry requests",
+  "guard_missing": "Configure explicit request timeout on HTTP client",
+  "root_cause": "HTTP client created with zero timeout for registry requests",
+  "example": "Unresponsive registry stalls version generation indefinitely",
+  "fix_example": "Configure explicit request timeout on HTTP client",
+  "trap": "Not a bug when caller context enforces request deadline",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "platformsh/platformify",
+    "pr_number": 257,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/platformsh/platformify/pull/257#discussion_r2445355585 at internal/question/models/generate_versions.go:107.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}
