@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-full-window-rescan-quadratic-under-mutex",
+  "bank": "production",
+  "language": "Rust",
+  "class": "full-window-rescan-quadratic-under-mutex",
+  "category": "concurrency",
+  "trigger": "Each queued continue rescans all blocked entries under connection mutex",
+  "guard_missing": "Track blocked entries in queue not full linear rescan",
+  "root_cause": "Each queued continue rescans all blocked entries under connection mutex",
+  "example": "Burst of parked logins during upstream stall causes quadratic lock time",
+  "fix_example": "Track blocked entries in queue not full linear rescan",
+  "trap": "Not a bug when blocked list is bounded small by config",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AuthScaffold/tacacs-rs",
+    "pr_number": 344,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/AuthScaffold/tacacs-rs/pull/344#discussion_r4903056041 at libraries/tacacsrs_networking/src/session/manager.rs:936.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

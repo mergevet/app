@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mutation-callback-mutates-array-before-skip",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "mutation-callback-mutates-array-before-skip",
+  "category": "resource-lifecycle",
+  "trigger": "Mutation callback mutates loaded array then returns null to skip save",
+  "guard_missing": "Pass shallow copy of loaded array into mutation callback",
+  "root_cause": "Mutation callback mutates loaded array then returns null to skip save",
+  "example": "callback returns null after push, persisted list unchanged but memory mutated",
+  "fix_example": "Pass shallow copy of loaded array into mutation callback",
+  "trap": "Callback returning null without touching the array it receives",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Iktahana/illusions",
+    "pr_number": 1582,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/Iktahana/illusions/pull/1582#discussion_r3388855423 at lib/services/persisted-json-list.ts:149.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-optional-field-kept-as-undefined-key",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "optional-field-kept-as-undefined-key",
+  "category": "api-contract",
+  "trigger": "Conditional field assignment leaves explicit undefined property on object",
+  "guard_missing": "Use conditional spread to omit unavailable field entirely",
+  "root_cause": "Conditional field assignment leaves explicit undefined property on object",
+  "example": "Parsed item has expiration key undefined; existence check treats as present",
+  "fix_example": "Use conditional spread to omit unavailable field entirely",
+  "trap": "Not a bug when consumers only check property value truthiness",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "stellar/js-soroban-client",
+    "pr_number": 161,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Shaptic (Apache-2.0); verbatim comment not stored. Source: https://github.com/stellar/js-soroban-client/pull/161#discussion_r1352886478 at src/parsers.ts:48.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

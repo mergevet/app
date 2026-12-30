@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-wide-widget-hides-filter-toggle-unreachable",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "wide-widget-hides-filter-toggle-unreachable",
+  "category": "resource-lifecycle",
+  "trigger": "Toggle hidden by container query while panel defaults closed",
+  "guard_missing": "Default panel open or keep toggle visible on wide bodies",
+  "root_cause": "Toggle hidden by container query while panel defaults closed",
+  "example": "Wide widget body hides sidebar toggle with filters panel still closed",
+  "fix_example": "Default panel open or keep toggle visible on wide bodies",
+  "trap": "Not a bug when panel state persists and user previously opened it",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Hack23/cia-compliance-manager",
+    "pr_number": 1148,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/Hack23/cia-compliance-manager/pull/1148#discussion_r3143787725 at src/components/widgets/implementationguide/SecurityResourcesWidget.tsx:108.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

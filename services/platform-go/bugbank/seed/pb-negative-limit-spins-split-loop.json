@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-negative-limit-spins-split-loop",
+  "bank": "production",
+  "language": "Python",
+  "class": "negative-limit-spins-split-loop",
+  "category": "api-contract",
+  "trigger": "Configured reply limit below prefix length passes negative limit to splitter",
+  "guard_missing": "Clamp or reject negative limit before running split loop",
+  "root_cause": "Configured reply limit below prefix length passes negative limit to splitter",
+  "example": "Reply chars configured as one with multi-part prefix spins forever splitting",
+  "fix_example": "Clamp or reject negative limit before running split loop",
+  "trap": "Not a bug when limit is validated non-negative before splitting",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "chengcli/fridica",
+    "pr_number": 22,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/chengcli/fridica/pull/22#discussion_r4100202453 at src/fridica/slack/render.py:75.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

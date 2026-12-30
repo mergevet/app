@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-resume-leaves-reset-at-set",
+  "bank": "production",
+  "language": "Python",
+  "class": "resume-leaves-reset-at-set",
+  "category": "data-integrity",
+  "trigger": "Session resumed while stale reset_at remains set",
+  "guard_missing": "Clear reset_at when resuming session actor",
+  "root_cause": "Session resumed while stale reset_at remains set",
+  "example": "stale reset_at forces condition permanently true after resume",
+  "fix_example": "Clear reset_at when resuming session actor",
+  "trap": "Fresh session where reset_at never set",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "chengcli/fridica",
+    "pr_number": 22,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/chengcli/fridica/pull/22#discussion_r4100202555 at src/fridica/threads/policy.py:45.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

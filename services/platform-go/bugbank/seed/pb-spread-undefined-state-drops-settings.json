@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-spread-undefined-state-drops-settings",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "spread-undefined-state-drops-settings",
+  "category": "ui-state",
+  "trigger": "Spreading missing state entry overwrites widget settings defaults",
+  "guard_missing": "Default state entry before spreading during event handling",
+  "root_cause": "Spreading missing state entry overwrites widget settings defaults",
+  "example": "Render event arrives before state entry; settings property gets lost",
+  "fix_example": "Default state entry before spreading during event handling",
+  "trap": "Not a bug when state entries always initialized before events",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "deskulpt-apps/Deskulpt",
+    "pr_number": 790,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/deskulpt-apps/Deskulpt/pull/790#discussion_r2772209527 at packages/deskulpt-canvas/src/hooks/useRenderWidgetListener.tsx:95.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-transform-returns-series-instead-of-scalar",
+  "bank": "production",
+  "language": "Python",
+  "class": "transform-returns-series-instead-of-scalar",
+  "category": "api-contract",
+  "trigger": "Custom transform_series returns per-feature Series instead of scalar",
+  "guard_missing": "Validate transform returns scalar run metric before assigning",
+  "root_cause": "Custom transform_series returns per-feature Series instead of scalar",
+  "example": "Series assigned as run metric breaks normalize broadcasting",
+  "fix_example": "Validate transform returns scalar run metric before assigning",
+  "trap": "Transform returns scalar float as contract documents",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bigbio/mokume",
+    "pr_number": 25,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/bigbio/mokume/pull/25#discussion_r3517154914 at python/mokume/normalization/feature_normalizers.py:88.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

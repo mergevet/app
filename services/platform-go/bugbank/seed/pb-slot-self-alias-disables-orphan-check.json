@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-slot-self-alias-disables-orphan-check",
+  "bank": "production",
+  "language": "Rust",
+  "class": "slot-self-alias-disables-orphan-check",
+  "category": "concurrency",
+  "trigger": "Slot passed as section view making slot inequality always false",
+  "guard_missing": "Pass lookup name as slot so orphan comparison works",
+  "root_cause": "Slot passed as section view making slot inequality always false",
+  "example": "Renamed section pointed at by old slot not flagged orphaned in export",
+  "fix_example": "Pass lookup name as slot so orphan comparison works",
+  "trap": "Not a bug when slot intentionally aliases section view object",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Verfassungsblog/PublishGoods",
+    "pr_number": 122,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by anghenfil (AGPL-3.0); verbatim comment not stored. Source: https://github.com/Verfassungsblog/PublishGoods/pull/122#discussion_r4988389672 at src/export/prepare_v2.rs:111.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

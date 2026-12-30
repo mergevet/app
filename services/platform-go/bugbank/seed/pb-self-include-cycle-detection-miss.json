@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-self-include-cycle-detection-miss",
+  "bank": "production",
+  "language": "Rust",
+  "class": "self-include-cycle-detection-miss",
+  "category": "security",
+  "trigger": "File includes itself through dot slash path",
+  "guard_missing": "Key cycle detection on canonical path only",
+  "root_cause": "File includes itself through dot slash path",
+  "example": "self include bypasses cycle key and recurses to stack overflow",
+  "fix_example": "Key cycle detection on canonical path only",
+  "trap": "Include cycles detected by canonical path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Corgea/cli",
+    "pr_number": 240,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by corgea-security (LGPL-2.1); verbatim comment not stored. Source: https://github.com/Corgea/cli/pull/240#discussion_r4946917940 at src/precheck/parse.rs:276.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

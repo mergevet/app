@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-timeframe-ignored-without-team-id",
+  "bank": "production",
+  "language": "Rust",
+  "class": "timeframe-ignored-without-team-id",
+  "category": "api-contract",
+  "trigger": "MCP tool called with timeframe but without team_id",
+  "guard_missing": "Apply timeframe filter or reject it when team_id missing",
+  "root_cause": "MCP tool called with timeframe but without team_id",
+  "example": "timeframe silently ignored returning events outside requested range",
+  "fix_example": "Apply timeframe filter or reject it when team_id missing",
+  "trap": "Caller supplies team_id so timeframe applied normally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "danielealbano/mcp-for-azure-devops-boards",
+    "pr_number": 32,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/danielealbano/mcp-for-azure-devops-boards/pull/32#discussion_r2575888411 at src/mcp/server.rs:1262.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust",
+      "protocol-spec"
+    ]
+  }
+}

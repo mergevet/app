@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-idle-timeout-closes-mid-reply",
+  "bank": "production",
+  "language": "Rust",
+  "class": "idle-timeout-closes-mid-reply",
+  "category": "concurrency",
+  "trigger": "Connection idle timeout fires while admission error reply still writing",
+  "guard_missing": "Pause idle timer while a reply write is pending",
+  "root_cause": "Connection idle timeout fires while admission error reply still writing",
+  "example": "Slow client loses admission error reply as connection closed early",
+  "fix_example": "Pause idle timer while a reply write is pending",
+  "trap": "Not a bug when write deadline always shorter than idle timeout",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AuthScaffold/tacacs-rs",
+    "pr_number": 350,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/AuthScaffold/tacacs-rs/pull/350#discussion_r4996521210 at libraries/tacacsrs_agent/src/services/tacacs_proxy/upstream_bridge/packet_io.rs:91.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

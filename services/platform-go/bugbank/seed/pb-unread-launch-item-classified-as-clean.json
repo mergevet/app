@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unread-launch-item-classified-as-clean",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unread-launch-item-classified-as-clean",
+  "category": "api-contract",
+  "trigger": "Unreadable launch items treated same as clean ones",
+  "guard_missing": "Report distinct unread reason instead of falling through clean",
+  "root_cause": "Unreadable launch items treated same as clean ones",
+  "example": "Broken plist beside program still yields clean reasons classification",
+  "fix_example": "Report distinct unread reason instead of falling through clean",
+  "trap": "Not a bug when unread items cannot occur in scanned directories",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "alberba/monirust",
+    "pr_number": 121,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by alberba (MIT); verbatim comment not stored. Source: https://github.com/alberba/monirust/pull/121#discussion_r5048928812 at src/launch_control.rs:212.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

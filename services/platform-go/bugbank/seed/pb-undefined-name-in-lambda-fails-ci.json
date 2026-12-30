@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-undefined-name-in-lambda-fails-ci",
+  "bank": "production",
+  "language": "Python",
+  "class": "undefined-name-in-lambda-fails-ci",
+  "category": "api-contract",
+  "trigger": "Lambda references comparison_name resolved from wrong scope",
+  "guard_missing": "Resolve comparison_name from enclosing scope before lambda",
+  "root_cause": "Lambda references comparison_name resolved from wrong scope",
+  "example": "CI fails with undefined name inside lambda",
+  "fix_example": "Resolve comparison_name from enclosing scope before lambda",
+  "trap": "Module imports succeed until lambda body executes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "RedHatInsights/drift-backend",
+    "pr_number": 348,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by vkrizan (Apache-2.0); verbatim comment not stored. Source: https://github.com/RedHatInsights/drift-backend/pull/348#discussion_r942667288 at drift/info_parser.py:191.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

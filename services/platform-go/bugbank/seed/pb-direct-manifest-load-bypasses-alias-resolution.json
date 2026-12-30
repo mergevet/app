@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-direct-manifest-load-bypasses-alias-resolution",
+  "bank": "production",
+  "language": "Go",
+  "class": "direct-manifest-load-bypasses-alias-resolution",
+  "category": "api-contract",
+  "trigger": "Manifest loaded directly by name or alias string",
+  "guard_missing": "Resolve alias and verify active-engine membership before load",
+  "root_cause": "Manifest loaded directly by name or alias string",
+  "example": "bypassing alias resolution loads wrong engine model manifest",
+  "fix_example": "Resolve alias and verify active-engine membership before load",
+  "trap": "Name given is exact canonical id with no alias configured",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "canonical/inference-snaps-cli",
+    "pr_number": 456,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/canonical/inference-snaps-cli/pull/456#discussion_r4197036640 at cmd/modelctl/commands/model.go:126.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

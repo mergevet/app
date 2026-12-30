@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-query-id-never-evicted",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stale-query-id-never-evicted",
+  "category": "resource-lifecycle",
+  "trigger": "Persisted query id deleted externally returns 404 or 410",
+  "guard_missing": "Evict cached query id on not-found so it recreates",
+  "root_cause": "Persisted query id deleted externally returns 404 or 410",
+  "example": "every later call fails persistent path and never recreates query",
+  "fix_example": "Evict cached query id on not-found so it recreates",
+  "trap": "Persisted query still exists so execute succeeds normally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amanusk/starktop",
+    "pr_number": 77,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/amanusk/starktop/pull/77#discussion_r3432914011 at src/network/dune.rs:527.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

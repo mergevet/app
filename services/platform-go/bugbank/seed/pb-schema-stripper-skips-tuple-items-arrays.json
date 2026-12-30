@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-schema-stripper-skips-tuple-items-arrays",
+  "bank": "production",
+  "language": "Go",
+  "class": "schema-stripper-skips-tuple-items-arrays",
+  "category": "ui-state",
+  "trigger": "Stripping handles single schema items but not tuple items arrays",
+  "guard_missing": "Strip readOnly inside ItemsArray and prefixItems tuple forms",
+  "root_cause": "Stripping handles single schema items but not tuple items arrays",
+  "example": "Tuple-style items schema keeps readOnly fields in output instance",
+  "fix_example": "Strip readOnly inside ItemsArray and prefixItems tuple forms",
+  "trap": "Not a bug when JSON schema dialect forbids tuple items arrays",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OpenNSW/agency",
+    "pr_number": 354,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sthanikan2000 (unknown); verbatim comment not stored. Source: https://github.com/OpenNSW/agency/pull/354#discussion_r4074922417 at backend/pkg/jsonschemautil/strip.go:67.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

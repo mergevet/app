@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tap-retry-removed-causes-networkless-boot",
+  "bank": "production",
+  "language": "Rust",
+  "class": "tap-retry-removed-causes-networkless-boot",
+  "category": "concurrency",
+  "trigger": "Single TAP setup attempt replaces retry loop during CNI race",
+  "guard_missing": "Restore bounded retry with backoff around setup_tap",
+  "root_cause": "Single TAP setup attempt replaces retry loop during CNI race",
+  "example": "Transient CNI race makes pod boot without network immediately",
+  "fix_example": "Restore bounded retry with backoff around setup_tap",
+  "trap": "Not a bug when fallback boot without network is harmless",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "devigned/containerd-cloudhypervisor",
+    "pr_number": 86,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/devigned/containerd-cloudhypervisor/pull/86#discussion_r2963534520 at crates/shim/src/instance.rs:358.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

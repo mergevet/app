@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-closed-form-assumes-unsquared-residual",
+  "bank": "production",
+  "language": "Rust",
+  "class": "closed-form-assumes-unsquared-residual",
+  "category": "resource-lifecycle",
+  "trigger": "Closed form solver assumes sqrt residual while constraints use squared form",
+  "guard_missing": "Match solver residual and Jacobian to squared constraint formulation",
+  "root_cause": "Closed form solver assumes sqrt residual while constraints use squared form",
+  "example": "solve_two_distances returns wrong solution for squared distance constraints",
+  "fix_example": "Match solver residual and Jacobian to squared constraint formulation",
+  "trap": "Constraint type genuinely stores sqrt distance residual matching solver",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "akiselev/solverang",
+    "pr_number": 6,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/akiselev/solverang/pull/6#discussion_r2777204292 at crates/solverang/src/solve/closed_form.rs:202.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

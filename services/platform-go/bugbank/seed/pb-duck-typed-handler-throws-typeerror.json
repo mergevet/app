@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-duck-typed-handler-throws-typeerror",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "duck-typed-handler-throws-typeerror",
+  "category": "api-contract",
+  "trigger": "Pending handler constructor lacks isSupportedByDiagramType method",
+  "guard_missing": "Short-circuit when prototype method is not a function",
+  "root_cause": "Pending handler constructor lacks isSupportedByDiagramType method",
+  "example": "identity check passes, DI throws TypeError, caught as misleading probe failure",
+  "fix_example": "Short-circuit when prototype method is not a function",
+  "trap": "All built-in handlers extend base class with method",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eclipse-glsp/glsp-server-node",
+    "pr_number": 152,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tortmayr (NOASSERTION); verbatim comment not stored. Source: https://github.com/eclipse-glsp/glsp-server-node/pull/152#discussion_r3871860755 at packages/server-mcp/src/common/server/mcp-diagram-handler-dispatcher.ts:167.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

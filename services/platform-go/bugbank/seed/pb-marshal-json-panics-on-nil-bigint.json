@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-marshal-json-panics-on-nil-bigint",
+  "bank": "production",
+  "language": "Go",
+  "class": "marshal-json-panics-on-nil-bigint",
+  "category": "data-integrity",
+  "trigger": "Marshal JSON encodes nil big integer fields without nil checks",
+  "guard_missing": "Return error or encode nil as zero explicitly",
+  "root_cause": "Marshal JSON encodes nil big integer fields without nil checks",
+  "example": "Cheque with nil amount panics while marshaling JSON",
+  "fix_example": "Return error or encode nil as zero explicitly",
+  "trap": "Not a bug when all big integer fields are non-nil by construction",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "chain4travel/camino-messenger-bot",
+    "pr_number": 204,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/chain4travel/camino-messenger-bot/pull/204#discussion_r2566523541 at pkg/cheques/cheques.go:70.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

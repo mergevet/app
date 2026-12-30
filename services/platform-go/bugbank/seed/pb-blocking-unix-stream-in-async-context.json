@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-blocking-unix-stream-in-async-context",
+  "bank": "production",
+  "language": "Rust",
+  "class": "blocking-unix-stream-in-async-context",
+  "category": "concurrency",
+  "trigger": "DaemonClient performs blocking UnixStream reads from async code",
+  "guard_missing": "Use async UnixStream or spawn blocking IO off runtime",
+  "root_cause": "DaemonClient performs blocking UnixStream reads from async code",
+  "example": "blocking read stalls tokio worker thread on slow daemon",
+  "fix_example": "Use async UnixStream or spawn blocking IO off runtime",
+  "trap": "Synchronous context where blocking socket call is acceptable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "devigned/containerd-cloudhypervisor",
+    "pr_number": 90,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/devigned/containerd-cloudhypervisor/pull/90#discussion_r2972018887 at crates/shim/src/daemon_client.rs:162.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

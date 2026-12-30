@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-event-match-ignores-task-identity",
+  "bank": "production",
+  "language": "Python",
+  "class": "event-match-ignores-task-identity",
+  "category": "concurrency",
+  "trigger": "Source event from another task shares same workspace channel",
+  "guard_missing": "Verify task identity when matching source event",
+  "root_cause": "Source event from another task shares same workspace channel",
+  "example": "update from sibling task treated as match for this task",
+  "fix_example": "Verify task identity when matching source event",
+  "trap": "Channel carries events for single task only",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "chengcli/fridica",
+    "pr_number": 16,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/chengcli/fridica/pull/16#discussion_r4078400024 at src/fridica/collaboration.py:157.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

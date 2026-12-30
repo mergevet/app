@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-duplicate-reconnect-handlers-spawn-sockets",
+  "bank": "production",
+  "language": "Go",
+  "class": "duplicate-reconnect-handlers-spawn-sockets",
+  "category": "resource-lifecycle",
+  "trigger": "Socket error followed by close each schedule reconnect",
+  "guard_missing": "Route reconnect transitions through single scheduler owner",
+  "root_cause": "Socket error followed by close each schedule reconnect",
+  "example": "one failure creates multiple sockets and reconnect burst",
+  "fix_example": "Route reconnect transitions through single scheduler owner",
+  "trap": "Only one of error or close handlers registered",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "sardarmukhshaf.com",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (sardarmukhshaf.com); verbatim page text not stored. Source: https://sardarmukhshaf.com/blog/websocket-reconnection-storm-fix/.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "go"
+    ]
+  }
+}

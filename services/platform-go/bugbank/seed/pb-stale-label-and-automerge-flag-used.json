@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-label-and-automerge-flag-used",
+  "bank": "production",
+  "language": "Python",
+  "class": "stale-label-and-automerge-flag-used",
+  "category": "data-integrity",
+  "trigger": "Opt-out label added after first PR read",
+  "guard_missing": "Re-read labels and auto-merge state with latest fetch",
+  "root_cause": "Opt-out label added after first PR read",
+  "example": "opt-out label ignored because decision uses stale first read",
+  "fix_example": "Re-read labels and auto-merge state with latest fetch",
+  "trap": "No label change between first and second reads",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "meridianlabs-ai/agents",
+    "pr_number": 221,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dragonstyle (unknown); verbatim comment not stored. Source: https://github.com/meridianlabs-ai/agents/pull/221#discussion_r4552068193 at .github/scripts/dependabot_merge.py:265.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

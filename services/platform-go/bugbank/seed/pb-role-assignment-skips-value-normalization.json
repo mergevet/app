@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-role-assignment-skips-value-normalization",
+  "bank": "production",
+  "language": "Rust",
+  "class": "role-assignment-skips-value-normalization",
+  "category": "data-integrity",
+  "trigger": "Set root role only checks fit without converting dates or truncating",
+  "guard_missing": "Reuse full fit normalization when assigning template role values",
+  "root_cause": "Set root role only checks fit without converting dates or truncating",
+  "example": "Assigning Date to role via editor stores value different from import",
+  "fix_example": "Reuse full fit normalization when assigning template role values",
+  "trap": "Not a bug when role editor inputs are already normalized values",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Verfassungsblog/PublishGoods",
+    "pr_number": 122,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by anghenfil (AGPL-3.0); verbatim comment not stored. Source: https://github.com/Verfassungsblog/PublishGoods/pull/122#discussion_r4988548176 at src/render_api.rs:748.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

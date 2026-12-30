@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unsanitized-args-passed-to-command",
+  "bank": "production",
+  "language": "Go",
+  "class": "unsanitized-args-passed-to-command",
+  "category": "security",
+  "trigger": "User controlled key or filePath passed into command invocation",
+  "guard_missing": "Validate or sanitize arguments before passing to command",
+  "root_cause": "User controlled key or filePath passed into command invocation",
+  "example": "malicious key value injects extra arguments into executed command",
+  "fix_example": "Validate or sanitize arguments before passing to command",
+  "trap": "Arguments come from trusted internal constants not user input",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "buildkite/zstash",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/buildkite/zstash/pull/49#discussion_r2220589692 at internal/store/nsc.go:145.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-import-diagnostic-order-nondeterministic",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "import-diagnostic-order-nondeterministic",
+  "category": "api-contract",
+  "trigger": "tsc prints import diagnostics in output order",
+  "guard_missing": "Choose import diagnostic deterministically by sent line first",
+  "root_cause": "tsc prints import diagnostics in output order",
+  "example": "both imports fail, chosen gate depends on tsc diagnostic ordering",
+  "fix_example": "Choose import diagnostic deterministically by sent line first",
+  "trap": "Single import diagnostic emitted so selection is unambiguous",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "carrick-tools/carrick",
+    "pr_number": 420,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/carrick-tools/carrick/pull/420#discussion_r3612987241 at src/sidecar/src/capture/check-classify.ts:125.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

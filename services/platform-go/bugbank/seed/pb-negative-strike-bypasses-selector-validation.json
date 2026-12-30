@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-negative-strike-bypasses-selector-validation",
+  "bank": "production",
+  "language": "Go",
+  "class": "negative-strike-bypasses-selector-validation",
+  "category": "api-contract",
+  "trigger": "Negative strike values pass validation then skipped by positivity gate",
+  "guard_missing": "Reject negative strike selector values explicitly before filtering",
+  "root_cause": "Negative strike values pass validation then skipped by positivity gate",
+  "example": "Strike set negative bypasses filters and reaches wrong option chain results",
+  "fix_example": "Reject negative strike selector values explicitly before filtering",
+  "trap": "Not a bug when negatives intentionally mean unset selector",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "major/schwab-agent",
+    "pr_number": 134,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/major/schwab-agent/pull/134#discussion_r3204526190 at internal/commands/option_chain_opts.go:96.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

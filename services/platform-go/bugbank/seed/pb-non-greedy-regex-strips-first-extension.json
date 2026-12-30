@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-non-greedy-regex-strips-first-extension",
+  "bank": "production",
+  "language": "Python",
+  "class": "non-greedy-regex-strips-first-extension",
+  "category": "api-contract",
+  "trigger": "Regex capture stops at first extension occurrence in basename",
+  "guard_missing": "Anchor extension stripping to final suffix occurrence",
+  "root_cause": "Regex capture stops at first extension occurrence in basename",
+  "example": "Basename foo.raw.bar.raw derives wrong key foo instead of full stem",
+  "fix_example": "Anchor extension stripping to final suffix occurrence",
+  "trap": "Not a bug when basenames contain at most one extension token",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bigbio/mokume",
+    "pr_number": 74,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/bigbio/mokume/pull/74#discussion_r3740531175 at python/mokume/io/msstats.py:40.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

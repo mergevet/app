@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-settings-read-error-returns-incomplete-success",
+  "bank": "production",
+  "language": "Go",
+  "class": "settings-read-error-returns-incomplete-success",
+  "category": "security",
+  "trigger": "Platformify returns success when reading settings.py fails",
+  "guard_missing": "Return read error instead of silently skipping settings update",
+  "root_cause": "Platformify returns success when reading settings.py fails",
+  "example": "Permission error reading settings file yields incomplete configuration successfully",
+  "fix_example": "Return read error instead of silently skipping settings update",
+  "trap": "Not a bug when missing settings file is explicitly optional",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "platformsh/platformify",
+    "pr_number": 261,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/platformsh/platformify/pull/261#discussion_r2976153586 at platformifier/django.go:59.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

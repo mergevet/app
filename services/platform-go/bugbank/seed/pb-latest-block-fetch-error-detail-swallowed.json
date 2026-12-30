@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-latest-block-fetch-error-detail-swallowed",
+  "bank": "production",
+  "language": "Rust",
+  "class": "latest-block-fetch-error-detail-swallowed",
+  "category": "error-handling",
+  "trigger": "Latest block fetch fails in new fallback branch",
+  "guard_missing": "Include underlying error in log instead of dropping detail",
+  "root_cause": "Latest block fetch fails in new fallback branch",
+  "example": "MetaTxs branch logs generic failure, losing original RPC error message",
+  "fix_example": "Include underlying error in log instead of dropping detail",
+  "trap": "Branch reached where error detail previously logged elsewhere",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amanusk/starktop",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/amanusk/starktop/pull/49#discussion_r3254372208 at src/network/address.rs:3558.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

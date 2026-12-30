@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-resize-callback-uses-stale-geometry-state",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "resize-callback-uses-stale-geometry-state",
+  "category": "ui-state",
+  "trigger": "onResizeStop fires before React geometry state updates",
+  "guard_missing": "Compute final geometry from resize start ref plus delta",
+  "root_cause": "onResizeStop fires before React geometry state updates",
+  "example": "stale geometry saved as final widget dimensions after resize",
+  "fix_example": "Compute final geometry from resize start ref plus delta",
+  "trap": "Resize ends after state settled so geometry already final",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "deskulpt-apps/Deskulpt",
+    "pr_number": 683,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/deskulpt-apps/Deskulpt/pull/683#discussion_r2530042062 at packages/deskulpt-canvas/src/components/WidgetContainer.tsx:125.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

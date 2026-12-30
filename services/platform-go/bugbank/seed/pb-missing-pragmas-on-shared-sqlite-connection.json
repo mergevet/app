@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-pragmas-on-shared-sqlite-connection",
+  "bank": "production",
+  "language": "Rust",
+  "class": "missing-pragmas-on-shared-sqlite-connection",
+  "category": "security",
+  "trigger": "New connection to shared cache database skips WAL and timeout pragmas",
+  "guard_missing": "Apply same connection pragmas as other cache database users",
+  "root_cause": "New connection to shared cache database skips WAL and timeout pragmas",
+  "example": "Concurrent writers hit database locked because busy timeout not set",
+  "fix_example": "Apply same connection pragmas as other cache database users",
+  "trap": "Not a bug when pragmas are database-persistent and already set",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amanusk/starktop",
+    "pr_number": 75,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/amanusk/starktop/pull/75#discussion_r3419164962 at src/network/dune.rs:244.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

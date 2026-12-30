@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-requires-python-floor-assumes-exact-prefix",
+  "bank": "production",
+  "language": "Python",
+  "class": "requires-python-floor-assumes-exact-prefix",
+  "category": "data-integrity",
+  "trigger": "Version floor parsed by blindly stripping prefix from specifier",
+  "guard_missing": "Parse full PEP 440 specifier list instead of string prefix",
+  "root_cause": "Version floor parsed by blindly stripping prefix from specifier",
+  "example": "Specifier >=3.11,<3.13 leaves upper bound appended to floor version",
+  "fix_example": "Parse full PEP 440 specifier list instead of string prefix",
+  "trap": "Not a bug when requires-python is always single lower bound",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kalonji-tools/oxitest",
+    "pr_number": 2186,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by snregales (MIT); verbatim comment not stored. Source: https://github.com/kalonji-tools/oxitest/pull/2186#discussion_r3792299141 at scripts/check_platform_sets.py:389.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-threshold-config-never-read",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stale-threshold-config-never-read",
+  "category": "data-integrity",
+  "trigger": "New stale_threshold config value never read by server init",
+  "guard_missing": "Wire stale_threshold into server initialization path",
+  "root_cause": "New stale_threshold config value never read by server init",
+  "example": "configured stale threshold ignored because initialization uses defaults",
+  "fix_example": "Wire stale_threshold into server initialization path",
+  "trap": "Server init reads same config field through another accessor",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bandprotocol/bothan",
+    "pr_number": 141,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/bandprotocol/bothan/pull/141#discussion_r2894739493 at bothan-api/server/src/config/manager/forex_info.rs:34.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

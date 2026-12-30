@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stateless-resample-rounding-causes-drift",
+  "bank": "production",
+  "language": "Go",
+  "class": "stateless-resample-rounding-causes-drift",
+  "category": "api-contract",
+  "trigger": "Stateless resampler rounds each callback independently",
+  "guard_missing": "Track fractional resample phase across callbacks",
+  "root_cause": "Stateless resampler rounds each callback independently",
+  "example": "per callback rounding drifts clock alignment over long playback",
+  "fix_example": "Track fractional resample phase across callbacks",
+  "trap": "Resampling ratios exact integers with no rounding",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lancekrogers/samantha",
+    "pr_number": 175,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lancekrogers (Apache-2.0); verbatim comment not stored. Source: https://github.com/lancekrogers/samantha/pull/175#discussion_r3652391799 at internal/audio/player.go:544.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

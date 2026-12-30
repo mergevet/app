@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-part-attribute-change-breaks-ui",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "part-attribute-change-breaks-ui",
+  "category": "ui-state",
+  "trigger": "Existing consumers styled accordion using old part",
+  "guard_missing": "Use part selector instead of changing consumed attribute",
+  "root_cause": "Existing consumers styled accordion using old part",
+  "example": "UI breaks for apps already consuming component styles",
+  "fix_example": "Use part selector instead of changing consumed attribute",
+  "trap": "Storybook stories do not exercise external styling",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ollionorg/flow-core",
+    "pr_number": 183,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by vikas-cldcvr (MIT); verbatim comment not stored. Source: https://github.com/ollionorg/flow-core/pull/183#discussion_r1377288137 at packages/flow-core/src/components/f-accordion/f-accordion.ts:191.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-instrumentation-import-failure-silently-disables-tracing",
+  "bank": "production",
+  "language": "Python",
+  "class": "instrumentation-import-failure-silently-disables-tracing",
+  "category": "api-contract",
+  "trigger": "Optional instrumentation import fails and wrapper silently skips tracing",
+  "guard_missing": "Log or raise installation error instead of swallowing import failure",
+  "root_cause": "Optional instrumentation import fails and wrapper silently skips tracing",
+  "example": "missing dependency makes import pass block fail silently, no spans emitted",
+  "fix_example": "Log or raise installation error instead of swallowing import failure",
+  "trap": "Instrumentation deliberately disabled by explicit user configuration flag",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "agentuity/sdk-py",
+    "pr_number": 68,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jsw324 (NOASSERTION); verbatim comment not stored. Source: https://github.com/agentuity/sdk-py/pull/68#discussion_r2175501185 at agentuity/instrument/httpx_wrap.py:20.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

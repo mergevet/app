@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-call-argument-breaks-compile",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stale-call-argument-breaks-compile",
+  "category": "security",
+  "trigger": "load_scans call passes trailing None no longer accepted",
+  "guard_missing": "Remove extra None argument matching new signature",
+  "root_cause": "load_scans call passes trailing None no longer accepted",
+  "example": "compile error due to extra argument in load_scans call",
+  "fix_example": "Remove extra None argument matching new signature",
+  "trap": "Signature still accepts the extra argument",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Corgea/cli",
+    "pr_number": 238,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by corgea-security (LGPL-2.1); verbatim comment not stored. Source: https://github.com/Corgea/cli/pull/238#discussion_r4929483512 at src/interactive/jobs.rs:567.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

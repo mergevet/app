@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-migration-logged-hides-legacy-content",
+  "bank": "production",
+  "language": "Rust",
+  "class": "failed-migration-logged-hides-legacy-content",
+  "category": "data-integrity",
+  "trigger": "Project migration fails once and error is only logged",
+  "guard_missing": "Surface migration failure or keep legacy content discoverable afterwards",
+  "root_cause": "Project migration fails once and error is only logged",
+  "example": "reconcile creates empty sections then legacy ids skipped forever",
+  "fix_example": "Surface migration failure or keep legacy content discoverable afterwards",
+  "trap": "Successful migration marks project sections present and legacy scanned",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Verfassungsblog/PublishGoods",
+    "pr_number": 122,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by anghenfil (AGPL-3.0); verbatim comment not stored. Source: https://github.com/Verfassungsblog/PublishGoods/pull/122#discussion_r4988389116 at src/db/template_v2_migration.rs:74.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

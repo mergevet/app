@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-storage-prefix-reuse-without-migration",
+  "bank": "production",
+  "language": "Rust",
+  "class": "storage-prefix-reuse-without-migration",
+  "category": "ui-state",
+  "trigger": "Pallet renamed backing storage while keeping identical storage prefix",
+  "guard_missing": "Migrate or version storage prefix before deploying pallet change",
+  "root_cause": "Pallet renamed backing storage while keeping identical storage prefix",
+  "example": "Existing on-chain TokenGateway storage decoded with new layout corrupts state",
+  "fix_example": "Migrate or version storage prefix before deploying pallet change",
+  "trap": "Not a bug when runtime never held old pallet storage on any chain",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Cerebellum-Network/blockchain-node",
+    "pr_number": 725,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by yahortsaryk (Unlicense); verbatim comment not stored. Source: https://github.com/Cerebellum-Network/blockchain-node/pull/725#discussion_r3499518825 at runtime/cere/src/lib.rs:1687.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

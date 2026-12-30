@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-prefixed-prompt-concatenated-twice",
+  "bank": "production",
+  "language": "Python",
+  "class": "prefixed-prompt-concatenated-twice",
+  "category": "data-integrity",
+  "trigger": "Prompt template already includes instruction prefix",
+  "guard_missing": "Append generated text to existing prompt without duplicating prefix",
+  "root_cause": "Prompt template already includes instruction prefix",
+  "example": "same instruction sentence repeated twice in final prompt",
+  "fix_example": "Append generated text to existing prompt without duplicating prefix",
+  "trap": "Template includes only placeholder without instruction text",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tensorchord/vechord",
+    "pr_number": 60,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/tensorchord/vechord/pull/60#discussion_r2247623574 at vechord/entity.py:204.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

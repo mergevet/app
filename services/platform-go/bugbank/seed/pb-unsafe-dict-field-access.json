@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unsafe-dict-field-access",
+  "bank": "production",
+  "language": "Python",
+  "class": "unsafe-dict-field-access",
+  "category": "api-contract",
+  "trigger": "Record arrives without data field in transformer",
+  "guard_missing": "Access data field safely with fallback",
+  "root_cause": "Record arrives without data field in transformer",
+  "example": "missing data key raises exception and aborts stream",
+  "fix_example": "Access data field safely with fallback",
+  "trap": "Fixture records always contain data field",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aws-solutions/unified-profile-for-travellers-and-guests-on-aws",
+    "pr_number": 59,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by grollat (Apache-2.0); verbatim comment not stored. Source: https://github.com/aws-solutions/unified-profile-for-travellers-and-guests-on-aws/pull/59#discussion_r1132887280 at source/ucp-real-time-transformer/e2e/src/index.py:25.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

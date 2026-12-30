@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-comment-instead-of-fatal-check",
+  "bank": "production",
+  "language": "Go",
+  "class": "comment-instead-of-fatal-check",
+  "category": "api-contract",
+  "trigger": "Variant validation left as comment in main",
+  "guard_missing": "Call Fatal when unsupported variant is chosen",
+  "root_cause": "Variant validation left as comment in main",
+  "example": "misconfigured variant starts silently because only comment warns",
+  "fix_example": "Call Fatal when unsupported variant is chosen",
+  "trap": "Variant value validated elsewhere before main runs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openshift-online/rosa-trusted-actions",
+    "pr_number": 160,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bergmannf (Apache-2.0); verbatim comment not stored. Source: https://github.com/openshift-online/rosa-trusted-actions/pull/160#discussion_r4535363557 at cmd/server/main.go:244.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-async-subscribe-callback-unhandled-rejection",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "async-subscribe-callback-unhandled-rejection",
+  "category": "concurrency",
+  "trigger": "Async subscribe callback awaits fetch without catching rejection",
+  "guard_missing": "Catch fetch failure inside callback or use void handler",
+  "root_cause": "Async subscribe callback awaits fetch without catching rejection",
+  "example": "Network error during project fetch raises unhandled promise rejection",
+  "fix_example": "Catch fetch failure inside callback or use void handler",
+  "trap": "Not a bug when framework catches async listener rejections globally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "codervisor/devlog",
+    "pr_number": 34,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/codervisor/devlog/pull/34#discussion_r2255951026 at packages/web/app/projects/ProjectListPage.tsx:48.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

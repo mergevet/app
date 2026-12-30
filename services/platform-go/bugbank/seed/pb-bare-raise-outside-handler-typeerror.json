@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-bare-raise-outside-handler-typeerror",
+  "bank": "production",
+  "language": "Python",
+  "class": "bare-raise-outside-handler-typeerror",
+  "category": "api-contract",
+  "trigger": "Bare raise statement called outside exception handler raises TypeError",
+  "guard_missing": "Raise a concrete exception type instead of bare raise",
+  "root_cause": "Bare raise statement called outside exception handler raises TypeError",
+  "example": "Calling accept request triggers TypeError instead of expected rejection error",
+  "fix_example": "Raise a concrete exception type instead of bare raise",
+  "trap": "Not a bug when raise sits inside active except block",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "status-im/desktop-qa-automation",
+    "pr_number": 395,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by anastasiyaig (unknown); verbatim comment not stored. Source: https://github.com/status-im/desktop-qa-automation/pull/395#discussion_r1431355965 at gui/screens/settings_messaging.py:72.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

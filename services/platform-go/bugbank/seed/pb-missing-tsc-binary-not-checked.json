@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-tsc-binary-not-checked",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "missing-tsc-binary-not-checked",
+  "category": "error-handling",
+  "trigger": "Vendored pnpm exists but vendored tsc binary missing",
+  "guard_missing": "Verify vendored tsc binary exists with clear error message",
+  "root_cause": "Vendored pnpm exists but vendored tsc binary missing",
+  "example": "runCheck assumes tsc exists and fails opaquely when absent",
+  "fix_example": "Verify vendored tsc binary exists with clear error message",
+  "trap": "Both vendored binaries present so check proceeds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "carrick-tools/carrick",
+    "pr_number": 420,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/carrick-tools/carrick/pull/420#discussion_r3612987313 at src/sidecar/src/capture/check.ts:218.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

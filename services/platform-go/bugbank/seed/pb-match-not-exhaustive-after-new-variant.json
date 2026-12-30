@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-match-not-exhaustive-after-new-variant",
+  "bank": "production",
+  "language": "Rust",
+  "class": "match-not-exhaustive-after-new-variant",
+  "category": "api-contract",
+  "trigger": "New DucModelElement variant added to element enum",
+  "guard_missing": "Add DucModelElement arm handling width and height",
+  "root_cause": "New DucModelElement variant added to element enum",
+  "example": "non-exhaustive match fails to compile after enum extension",
+  "fix_example": "Add DucModelElement arm handling width and height",
+  "trap": "Enum change compiled before new variant added",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ducflair/duc",
+    "pr_number": 178,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/ducflair/duc/pull/178#discussion_r2784844328 at packages/ducpdf/src/duc2pdf/src/streaming/stream_elements.rs:224.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

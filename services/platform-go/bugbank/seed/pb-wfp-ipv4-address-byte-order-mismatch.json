@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-wfp-ipv4-address-byte-order-mismatch",
+  "bank": "production",
+  "language": "Rust",
+  "class": "wfp-ipv4-address-byte-order-mismatch",
+  "category": "data-integrity",
+  "trigger": "WFP filter passes IPv4 as host order but from expects network",
+  "guard_missing": "Convert IPv4 address to host byte order for WFP",
+  "root_cause": "WFP filter passes IPv4 as host order but from expects network",
+  "example": "filter blocks wrong address because byte order swapped",
+  "fix_example": "Convert IPv4 address to host byte order for WFP",
+  "trap": "Platform layer documents network order matching from conversion",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "automators-com/flowproof",
+    "pr_number": 323,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/automators-com/flowproof/pull/323#discussion_r3695329017 at crates/flowproof-adapters/src/egress_windows/filters.rs:210.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

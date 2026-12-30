@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nearest-duplicate-hunk-patched-despite-drift",
+  "bank": "production",
+  "language": "Rust",
+  "class": "nearest-duplicate-hunk-patched-despite-drift",
+  "category": "data-integrity",
+  "trigger": "Named lines changed near duplicate context hunk",
+  "guard_missing": "Reject patch when named lines no longer match",
+  "root_cause": "Named lines changed near duplicate context hunk",
+  "example": "patch applied to nearest duplicate silently corrupting file",
+  "fix_example": "Reject patch when named lines no longer match",
+  "trap": "Named lines unchanged around patched hunk",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Corgea/cli",
+    "pr_number": 235,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by corgea-security (LGPL-2.1); verbatim comment not stored. Source: https://github.com/Corgea/cli/pull/235#discussion_r4904662514 at src/interactive/patch.rs:221.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

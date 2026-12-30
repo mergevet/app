@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-history-page-cap-silently-shrinks-window",
+  "bank": "production",
+  "language": "Python",
+  "class": "history-page-cap-silently-shrinks-window",
+  "category": "concurrency",
+  "trigger": "Pagination cap logs and returns partial result as successful pass",
+  "guard_missing": "Signal truncation so catchup does not advance time window",
+  "root_cause": "Pagination cap logs and returns partial result as successful pass",
+  "example": "Busy channel exceeds ten pages; older messages skipped when window narrows",
+  "fix_example": "Signal truncation so catchup does not advance time window",
+  "trap": "Not a bug when partial results retain the prior wider time window",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "chengcli/fridica",
+    "pr_number": 22,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/chengcli/fridica/pull/22#discussion_r4100202424 at src/fridica/slack/egress.py:135.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

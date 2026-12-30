@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-notfound-state-breaks-evm-list-navigation",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "notfound-state-breaks-evm-list-navigation",
+  "category": "api-contract",
+  "trigger": "User visits EVM chain then navigates to infinite list",
+  "guard_missing": "Return null or code from client on not found response",
+  "root_cause": "User visits EVM chain then navigates to infinite list",
+  "example": "notFound not handled in client produces broken list state",
+  "fix_example": "Return null or code from client on not found response",
+  "trap": "Non-EVM chain navigation where notFound path never hit",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "modularcloud/explorer",
+    "pr_number": 188,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by fredk3 (unknown); verbatim comment not stored. Source: https://github.com/modularcloud/explorer/pull/188#discussion_r1369318401 at apps/web/lib/isomorphic-headless-utils.ts:17.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

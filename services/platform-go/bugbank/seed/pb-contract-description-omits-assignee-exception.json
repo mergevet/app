@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-contract-description-omits-assignee-exception",
+  "bank": "production",
+  "language": "Python",
+  "class": "contract-description-omits-assignee-exception",
+  "category": "api-contract",
+  "trigger": "Structured-output contract describes blocked-reply clearing for blocker only",
+  "guard_missing": "Document assignee exception in clearing rule contract text",
+  "root_cause": "Structured-output contract describes blocked-reply clearing for blocker only",
+  "example": "model keeps assignee field because contract omits clearing exception",
+  "fix_example": "Document assignee exception in clearing rule contract text",
+  "trap": "Blocked reply touching only blocker and next_step fields",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "chengcli/fridica",
+    "pr_number": 28,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/chengcli/fridica/pull/28#discussion_r4116150245 at src/fridica/parent/schemas.py:63.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

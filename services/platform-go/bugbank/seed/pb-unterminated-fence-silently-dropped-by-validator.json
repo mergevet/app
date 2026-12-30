@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unterminated-fence-silently-dropped-by-validator",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unterminated-fence-silently-dropped-by-validator",
+  "category": "resource-lifecycle",
+  "trigger": "Unclosed mermaid code fence never pushed so validator skips block",
+  "guard_missing": "Emit broken-fence error when closing fence is missing",
+  "root_cause": "Unclosed mermaid code fence never pushed so validator skips block",
+  "example": "Markdown missing closing fence passes mermaid validation silently",
+  "fix_example": "Emit broken-fence error when closing fence is missing",
+  "trap": "Not a bug when markdown parser rejects unclosed fences earlier",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Hack23/cia-compliance-manager",
+    "pr_number": 1218,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/Hack23/cia-compliance-manager/pull/1218#discussion_r3295480758 at scripts/validate-mermaid.mjs:94.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

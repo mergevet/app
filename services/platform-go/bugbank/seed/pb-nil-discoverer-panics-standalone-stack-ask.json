@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nil-discoverer-panics-standalone-stack-ask",
+  "bank": "production",
+  "language": "Go",
+  "class": "nil-discoverer-panics-standalone-stack-ask",
+  "category": "api-contract",
+  "trigger": "Stack Ask dereferences Discoverer not initialized by prior step",
+  "guard_missing": "Lazily initialize Discoverer from working directory when nil",
+  "root_cause": "Stack Ask dereferences Discoverer not initialized by prior step",
+  "example": "Calling Stack Ask alone panics because Discoverer never initialized",
+  "fix_example": "Lazily initialize Discoverer from working directory when nil",
+  "trap": "Not a bug when Stack Ask API requires prior directory call",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "platformsh/platformify",
+    "pr_number": 262,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/platformsh/platformify/pull/262#discussion_r2976451394 at internal/question/stack.go:42.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-inflight-connect-reinstalls-token-after-logout",
+  "bank": "production",
+  "language": "Rust",
+  "class": "inflight-connect-reinstalls-token-after-logout",
+  "category": "concurrency",
+  "trigger": "In-flight connect completes after logout cleared token",
+  "guard_missing": "Re-check auth state before reinstalling token",
+  "root_cause": "In-flight connect completes after logout cleared token",
+  "example": "logged out session regains token from racing connect",
+  "fix_example": "Re-check auth state before reinstalling token",
+  "trap": "No concurrent logout during connect",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Corgea/cli",
+    "pr_number": 235,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by corgea-security (LGPL-2.1); verbatim comment not stored. Source: https://github.com/Corgea/cli/pull/235#discussion_r4904662692 at src/interactive/jobs.rs:299.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}
