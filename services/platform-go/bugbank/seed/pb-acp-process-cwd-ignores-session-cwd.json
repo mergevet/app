@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-acp-process-cwd-ignores-session-cwd",
+  "bank": "production",
+  "language": "Rust",
+  "class": "acp-process-cwd-ignores-session-cwd",
+  "category": "error-handling",
+  "trigger": "ACP host opens the repository from process current directory instead of session cwd",
+  "guard_missing": "Resolve repository from the session cwd supplied in session/new",
+  "root_cause": "ACP host opens the repository from process current directory instead of session cwd",
+  "example": "Client starts acp from home; session names repo elsewhere and answers use the wrong git root",
+  "fix_example": "Resolve repository from the session cwd supplied in session/new",
+  "trap": "ACP process always started inside the single repository it serves",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "penso/duet",
+    "pr_number": 18,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by penso (MIT); verbatim comment not stored. Source: https://github.com/penso/duet/pull/18#discussion_r4730241192 at crates/cli/src/acp/mod.rs:191.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

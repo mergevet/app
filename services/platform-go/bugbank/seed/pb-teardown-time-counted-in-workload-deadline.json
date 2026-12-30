@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-teardown-time-counted-in-workload-deadline",
+  "bank": "production",
+  "language": "Python",
+  "class": "teardown-time-counted-in-workload-deadline",
+  "category": "resource-lifecycle",
+  "trigger": "Shared coverage deadline keeps running while teardown consumes budget",
+  "guard_missing": "Stop deadline clock before cleanup or give cleanup separate budget",
+  "root_cause": "Shared coverage deadline keeps running while teardown consumes budget",
+  "example": "Tests finish inside timeout then report generation exits 124 during cleanup",
+  "fix_example": "Stop deadline clock before cleanup or give cleanup separate budget",
+  "trap": "Teardown runs on its own independent timer",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/rust-mqtt-client",
+    "pr_number": 272,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/rust-mqtt-client/pull/272#discussion_r4859665217 at tests/interop/fixtures/run_interop.py:254.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

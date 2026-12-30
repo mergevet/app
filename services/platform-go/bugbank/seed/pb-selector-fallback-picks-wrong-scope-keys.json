@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-selector-fallback-picks-wrong-scope-keys",
+  "bank": "production",
+  "language": "Go",
+  "class": "selector-fallback-picks-wrong-scope-keys",
+  "category": "api-contract",
+  "trigger": "Conflict marker fallback extracts scope keys from wrapper function names",
+  "guard_missing": "Normalize wrapped selector keys back to real top-level keys",
+  "root_cause": "Conflict marker fallback extracts scope keys from wrapper function names",
+  "example": "Complex selector wraps as result so unrelated keys included in conflict scope",
+  "fix_example": "Normalize wrapped selector keys back to real top-level keys",
+  "trap": "Selectors in this file are always plain key paths",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "fentas/b",
+    "pr_number": 182,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/fentas/b/pull/182#discussion_r3680927191 at pkg/env/splice.go:281.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

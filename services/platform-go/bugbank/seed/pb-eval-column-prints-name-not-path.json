@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-eval-column-prints-name-not-path",
+  "bank": "production",
+  "language": "Go",
+  "class": "eval-column-prints-name-not-path",
+  "category": "api-contract",
+  "trigger": "Eval column is filled with the inv name instead of the eval path",
+  "guard_missing": "Print inv EvalPath in the Eval column when HasEval is set",
+  "root_cause": "Eval column is filled with the inv name instead of the eval path",
+  "example": "Init output shows Eval: default while the eval file lives at another path",
+  "fix_example": "Print inv EvalPath in the Eval column when HasEval is set",
+  "trap": "Inventory names always equal their eval file paths",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "spboyer/waza-orig",
+    "pr_number": 437,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/spboyer/waza-orig/pull/437#discussion_r2855407824 at cmd/waza/cmd_init.go:98.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

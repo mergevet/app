@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-close-timeout-drops-task-before-flush",
+  "bank": "production",
+  "language": "Rust",
+  "class": "close-timeout-drops-task-before-flush",
+  "category": "resource-lifecycle",
+  "trigger": "Bounded close timeout expires while a throttled link still has queued output",
+  "guard_missing": "Await the link to drain or finish the recorder from a drop guard",
+  "root_cause": "Bounded close timeout expires while a throttled link still has queued output",
+  "example": "Host at 256 KiB/s throttle; close wait times out and the recorder never writes the final marker",
+  "fix_example": "Await the link to drain or finish the recorder from a drop guard",
+  "trap": "Link queue is empty at close or the runtime always awaits the task to completion",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "penso/duet",
+    "pr_number": 24,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by penso (MIT); verbatim comment not stored. Source: https://github.com/penso/duet/pull/24#discussion_r4730121406 at crates/cli/src/share.rs:233. Merged near-duplicate pattern: Generalized pattern from public PR review comment by penso (MIT); verbatim comment not stored. Source: https://github.com/penso/duet/pull/24#discussion_r4729821049 at crates/cli/src/host.rs:359.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

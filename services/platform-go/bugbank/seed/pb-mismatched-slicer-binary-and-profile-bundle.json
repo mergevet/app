@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mismatched-slicer-binary-and-profile-bundle",
+  "bank": "production",
+  "language": "Rust",
+  "class": "mismatched-slicer-binary-and-profile-bundle",
+  "category": "api-contract",
+  "trigger": "Server pairs any orca-slicer found on PATH with the fixed opt profile bundle",
+  "guard_missing": "Resolve the profile bundle beside the discovered binary or verify versions match",
+  "root_cause": "Server pairs any orca-slicer found on PATH with the fixed opt profile bundle",
+  "example": "Newer slicer on PATH is combined with older opt bundle producing wrong slices",
+  "fix_example": "Resolve the profile bundle beside the discovered binary or verify versions match",
+  "trap": "PATH orca-slicer always comes from the same install as the opt bundle",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sksat/bambu-rs",
+    "pr_number": 18,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sksat/bambu-rs/pull/18#discussion_r3742702150 at src/server/slice.rs:240.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

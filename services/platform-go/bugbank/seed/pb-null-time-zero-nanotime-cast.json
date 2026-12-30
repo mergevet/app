@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-null-time-zero-nanotime-cast",
+  "bank": "production",
+  "language": "Go",
+  "class": "null-time-zero-nanotime-cast",
+  "category": "api-contract",
+  "trigger": "Nullable timeout_at converted with UnixNano without checking sql NullTime validity",
+  "guard_missing": "Return zero when timeout_at NULL before converting to uint64",
+  "root_cause": "Nullable timeout_at converted with UnixNano without checking sql NullTime validity",
+  "example": "Non-pending transfer has NULL timeout_at; zero time UnixNano negative casts to huge uint64 value",
+  "fix_example": "Return zero when timeout_at NULL before converting to uint64",
+  "trap": "timeout_at column is non-null or rows converted are always pending",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "interledger/interledger-app",
+    "pr_number": 701,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/interledger/interledger-app/pull/701#discussion_r3594472650 at go/pacioli/ledger/tigerroach/transfers.go:286.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

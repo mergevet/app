@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-bed-check-ignores-carried-position",
+  "bank": "production",
+  "language": "Rust",
+  "class": "bed-check-ignores-carried-position",
+  "category": "api-contract",
+  "trigger": "Off-bed check only inspects coordinates written on the extrusion line",
+  "guard_missing": "Track toolhead position from prior moves when validating each extrusion",
+  "root_cause": "Off-bed check only inspects coordinates written on the extrusion line",
+  "example": "G1 X185 then G1 Y10 E1 extrudes outside a 180 mm bed and passes the check",
+  "fix_example": "Track toolhead position from prior moves when validating each extrusion",
+  "trap": "Every extrusion line repeats both X and Y coordinates",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sksat/bambu-rs",
+    "pr_number": 18,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sksat/bambu-rs/pull/18#discussion_r3741375931 at src/core/slice.rs:471.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

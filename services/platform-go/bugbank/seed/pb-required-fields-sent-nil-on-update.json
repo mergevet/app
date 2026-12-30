@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-required-fields-sent-nil-on-update",
+  "bank": "production",
+  "language": "Go",
+  "class": "required-fields-sent-nil-on-update",
+  "category": "api-contract",
+  "trigger": "Update payload assigns nil to required fields when model unset",
+  "guard_missing": "Omit null or unknown fields from update payload",
+  "root_cause": "Update payload assigns nil to required fields when model unset",
+  "example": "Partially configured resource update sends null code and api rejects request",
+  "fix_example": "Omit null or unknown fields from update payload",
+  "trap": "Backend treats null required field as clear value intentionally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hookdeck/terraform-provider-hookdeck",
+    "pr_number": 172,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/hookdeck/terraform-provider-hookdeck/pull/172#discussion_r2359413528 at internal/provider/transformation/sdk.go:271.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

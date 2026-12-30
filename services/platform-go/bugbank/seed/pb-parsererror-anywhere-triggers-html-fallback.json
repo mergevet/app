@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-parsererror-anywhere-triggers-html-fallback",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "parsererror-anywhere-triggers-html-fallback",
+  "category": "ui-state",
+  "trigger": "Any parsererror element in the parsed document triggers the HTML fallback",
+  "guard_missing": "Treat parsererror as parse failure only at root or top level",
+  "root_cause": "Any parsererror element in the parsed document triggers the HTML fallback",
+  "example": "EPUB containing literal parsererror markup switches to HTML parsing despite valid XHTML",
+  "fix_example": "Treat parsererror as parse failure only at root or top level",
+  "trap": "EPUB content never contains an element named parsererror",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "likecoin/epub.ts",
+    "pr_number": 39,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/likecoin/epub.ts/pull/39#discussion_r3711101368 at src/utils/core.ts:397.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

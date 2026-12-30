@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-short-token-redaction-corrupts-identifiers",
+  "bank": "production",
+  "language": "Rust",
+  "class": "short-token-redaction-corrupts-identifiers",
+  "category": "security",
+  "trigger": "Redactor replaces four-digit code substring across all later conversation text",
+  "guard_missing": "Match short codes as whole tokens and skip refs or numeric fields",
+  "root_cause": "Redactor replaces four-digit code substring across all later conversation text",
+  "example": "Code 1234 redacted inside ref e1234 and price 12345, corrupting selectors and amounts",
+  "fix_example": "Match short codes as whole tokens and skip refs or numeric fields",
+  "trap": "Redacted tokens always long unique strings or boundaries enforced by tokenizer",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hhoangg/zptah",
+    "pr_number": 367,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by hhoangg (MIT); verbatim comment not stored. Source: https://github.com/hhoangg/zptah/pull/367#discussion_r5082992017 at crates/monocode-core/src/mono/browser/ardia/upstream/emailed_code.rs:867.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

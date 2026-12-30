@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-quarter-kb-applies-all-majors",
+  "bank": "production",
+  "language": "Go",
+  "class": "quarter-kb-applies-all-majors",
+  "category": "error-handling",
+  "trigger": "Hotpatch KB identified from one article applied across whole quarter builds",
+  "guard_missing": "Scope hotpatch baseline to builds present in the quarter",
+  "root_cause": "Hotpatch KB identified from one article applied across whole quarter builds",
+  "example": "Edge lost because single article adds whole quarter causing gap or wrong build coverage",
+  "fix_example": "Scope hotpatch baseline to builds present in the quarter",
+  "trap": "Quarter has single build line so any build matches same members",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "MaineK00n/vuls-data-update",
+    "pr_number": 1117,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shino (Apache-2.0); verbatim comment not stored. Source: https://github.com/MaineK00n/vuls-data-update/pull/1117#discussion_r4869755427 at pkg/extract/microsoft/servicing/servicing.go:1038.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

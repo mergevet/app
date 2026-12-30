@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hex-float-significand-overflows-before-exponent",
+  "bank": "production",
+  "language": "Rust",
+  "class": "hex-float-significand-overflows-before-exponent",
+  "category": "api-contract",
+  "trigger": "Unscaled hexadecimal significand accumulated in f64 overflows before exponent applies",
+  "guard_missing": "Scale digits incrementally keeping exponent in range while parsing",
+  "root_cause": "Unscaled hexadecimal significand accumulated in f64 overflows before exponent applies",
+  "example": "0x1 followed by 256 zeroes with p-1024 becomes infinity instead of 1.0",
+  "fix_example": "Scale digits incrementally keeping exponent in range while parsing",
+  "trap": "Hex floats in configs never exceed significand precision of f64",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "palakpsheth/VarDictRust",
+    "pr_number": 212,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/palakpsheth/VarDictRust/pull/212#discussion_r4901871164 at crates/vardictrust-core/src/config.rs:2167.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-concept-insert-race-duplicate-key-python",
+  "bank": "production",
+  "language": "Python",
+  "class": "concept-insert-race-duplicate-key",
+  "category": "concurrency",
+  "trigger": "Concurrent runners insert the same concept and one commit hits the unique key",
+  "guard_missing": "Use ON CONFLICT DO NOTHING or catch UniqueViolation on concept insert",
+  "root_cause": "Concurrent runners insert the same concept and one commit hits the unique key",
+  "example": "Two ingestions starting together both insert concept and one run crashes on duplicate key",
+  "fix_example": "Use ON CONFLICT DO NOTHING or catch UniqueViolation on concept insert",
+  "trap": "Only one ingestion process ever runs at a time",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jhu-bids/TermHub",
+    "pr_number": 877,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by joeflack4 (GPL-3.0); verbatim comment not stored. Source: https://github.com/jhu-bids/TermHub/pull/877#discussion_r1755844352 at enclave_wrangler/objects_api.py:524. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/snapshot-labs-archived/snapshot-sequencer/pull/630#discussion_r2945146407 at src/writer/alias.ts:27.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

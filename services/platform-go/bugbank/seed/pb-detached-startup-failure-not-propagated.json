@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-detached-startup-failure-not-propagated",
+  "bank": "production",
+  "language": "Rust",
+  "class": "detached-startup-failure-not-propagated",
+  "category": "ui-state",
+  "trigger": "WebSocket server start spawned detached with discarded join handle",
+  "guard_missing": "Bind before spawning or propagate startup error over ready channel",
+  "root_cause": "WebSocket server start spawned detached with discarded join handle",
+  "example": "WebSocket port bind fails; oracle keeps running and health reports websocket enabled true",
+  "fix_example": "Bind before spawning or propagate startup error over ready channel",
+  "trap": "Health check probes actual socket or failure logged only causes exit elsewhere",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "joaquinbejar/market2nats",
+    "pr_number": 58,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/joaquinbejar/market2nats/pull/58#discussion_r3077971433 at crates/oracle/src/main.rs:87.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

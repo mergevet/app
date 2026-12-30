@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-reanchor-bypasses-serialized-queue",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "reanchor-bypasses-serialized-queue",
+  "category": "ui-state",
+  "trigger": "Content reflow calls manager display directly bypassing rendition queue",
+  "guard_missing": "Enqueue re-anchor display through the same serialized queue",
+  "root_cause": "Content reflow calls manager display directly bypassing rendition queue",
+  "example": "Queued next navigation pending; reflow display runs concurrently mutating manager and yanking reader back",
+  "fix_example": "Enqueue re-anchor display through the same serialized queue",
+  "trap": "All manager mutations go through queue lock or reflow only when idle",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "likecoin/epub.ts",
+    "pr_number": 18,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/likecoin/epub.ts/pull/18#discussion_r3306632081 at src/rendition.ts:607. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/likecoin/epub.ts/pull/18#discussion_r3306776109 at src/rendition.ts:607.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

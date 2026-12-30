@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-verification-ignores-invalid-witness-result",
+  "bank": "production",
+  "language": "Rust",
+  "class": "verification-ignores-invalid-witness-result",
+  "category": "api-contract",
+  "trigger": "Verification runs reevaluation even when the witness report flags invalid witnesses",
+  "guard_missing": "Gate reevaluation on the witness report any_invalid flag",
+  "root_cause": "Verification runs reevaluation even when the witness report flags invalid witnesses",
+  "example": "Invalid witness fails audit verify-pack yet evaluation still reports reproduced",
+  "fix_example": "Gate reevaluation on the witness report any_invalid flag",
+  "trap": "Witness validity is checked separately after evaluation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jordan-dimov/morpholog",
+    "pr_number": 462,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/jordan-dimov/morpholog/pull/462#discussion_r4179372121 at crates/morpholog-postgres/src/receipt.rs:341.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

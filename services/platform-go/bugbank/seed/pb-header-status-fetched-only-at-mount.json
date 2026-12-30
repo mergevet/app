@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-header-status-fetched-only-at-mount",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "header-status-fetched-only-at-mount",
+  "category": "api-contract",
+  "trigger": "Printer status suffixes are fetched once at mount and never refreshed",
+  "guard_missing": "Refresh printer list periodically without overlapping requests",
+  "root_cause": "Printer status suffixes are fetched once at mount and never refreshed",
+  "example": "Long-lived dashboard keeps labeling a printer running after it became idle",
+  "fix_example": "Refresh printer list periodically without overlapping requests",
+  "trap": "Status suffixes are updated by the printer status stream events instead",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sksat/bambu-rs",
+    "pr_number": 19,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sksat/bambu-rs/pull/19#discussion_r3741371485 at web/src/components/Header.tsx:22.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-algorithm-check-runs-when-signing-disabled",
+  "bank": "production",
+  "language": "Rust",
+  "class": "algorithm-check-runs-when-signing-disabled",
+  "category": "security",
+  "trigger": "Signature algorithm resolution runs even when both signing targets are false",
+  "guard_missing": "Skip algorithm resolution and return unchanged XML when signing is disabled",
+  "root_cause": "Signature algorithm resolution runs even when both signing targets are false",
+  "example": "Unsigned response with HSM signer and different preference fails UnsupportedAlgorithm",
+  "fix_example": "Skip algorithm resolution and return unchanged XML when signing is disabled",
+  "trap": "Algorithm resolution is cheap and cannot fail for configured preferences",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kushaldas/gamlastan",
+    "pr_number": 43,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-2-Clause); verbatim comment not stored. Source: https://github.com/kushaldas/gamlastan/pull/43#discussion_r4154462619 at crates/gamlastan/src/profiles/sso/idp.rs:770.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-git-builds-parser-false-positive",
+  "bank": "production",
+  "language": "Go",
+  "class": "git-builds-parser-false-positive",
+  "category": "api-contract",
+  "trigger": "Trailer parser recognizes continuation and spaced-key tokens as builds git ignores",
+  "guard_missing": "Reject continuation lines and keys with spaces to match git trailer parsing",
+  "root_cause": "Trailer parser recognizes continuation and spaced-key tokens as builds git ignores",
+  "example": "Commit message with GitHub Actions key yields a build git 2.53 reports as none",
+  "fix_example": "Reject continuation lines and keys with spaces to match git trailer parsing",
+  "trap": "Only well-formed Vuls-Data-Update trailer lines appear in commit messages",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "MaineK00n/vuls-data-update",
+    "pr_number": 1089,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shino (Apache-2.0); verbatim comment not stored. Source: https://github.com/MaineK00n/vuls-data-update/pull/1089#discussion_r4870032294 at pkg/extract/util/git/git_test.go:304.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

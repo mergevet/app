@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-token-contract-undefined-passed-as-string",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "token-contract-undefined-passed-as-string",
+  "category": "api-contract",
+  "trigger": "Optional tokenContract may be undefined while flow parameter requires a string",
+  "guard_missing": "Omit undefined tokenContract or fall back to an empty string before the call",
+  "root_cause": "Optional tokenContract may be undefined while flow parameter requires a string",
+  "example": "exactOptionalPropertyTypes build fails where tokenContract string or undefined is passed",
+  "fix_example": "Omit undefined tokenContract or fall back to an empty string before the call",
+  "trap": "exactOptionalPropertyTypes is disabled in this project",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tupui/soroban-versioning",
+    "pr_number": 387,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Shadow-MMN (NOASSERTION); verbatim comment not stored. Source: https://github.com/tupui/soroban-versioning/pull/387#discussion_r2751226099 at dapp/src/components/page/proposal/CreateProposalModal.tsx:400.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

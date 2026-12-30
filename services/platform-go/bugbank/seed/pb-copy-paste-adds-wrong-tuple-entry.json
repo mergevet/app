@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-copy-paste-adds-wrong-tuple-entry",
+  "bank": "production",
+  "language": "Python",
+  "class": "copy-paste-adds-wrong-tuple-entry",
+  "category": "error-handling",
+  "trigger": "Copy paste puts a wrong entry inside the tuple initializer",
+  "guard_missing": "Remove the stray entry and keep only the intended tuple members",
+  "root_cause": "Copy paste puts a wrong entry inside the tuple initializer",
+  "example": "Tuple contains an unrelated member causing wrong schema or default value",
+  "fix_example": "Remove the stray entry and keep only the intended tuple members",
+  "trap": "The extra tuple member is intentional in this version",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ladybug-tools/honeybee-energy",
+    "pr_number": 752,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by chriswmackey (AGPL-3.0); verbatim comment not stored. Source: https://github.com/ladybug-tools/honeybee-energy/pull/752#discussion_r709396365 at honeybee_energy/hvac/allair/_base.py:72.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

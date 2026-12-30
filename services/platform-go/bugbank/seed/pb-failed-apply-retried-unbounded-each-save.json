@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-apply-retried-unbounded-each-save",
+  "bank": "production",
+  "language": "Rust",
+  "class": "failed-apply-retried-unbounded-each-save",
+  "category": "concurrency",
+  "trigger": "Rejected record_match stays in changes and retries on every save",
+  "guard_missing": "Bound retries then surface one loud error and drop bad match",
+  "root_cause": "Rejected record_match stays in changes and retries on every save",
+  "example": "Row violating check constraint blocks history forever with error logged every save",
+  "fix_example": "Bound retries then surface one loud error and drop bad match",
+  "trap": "Failed changes dropped after first error or bounded retry counter",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "srp-survarium/skhid-srp",
+    "pr_number": 1537,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sushi-shi (GPL-3.0); verbatim comment not stored. Source: https://github.com/srp-survarium/skhid-srp/pull/1537#discussion_r4512200446 at srp-026g/crates/session/src/v026g/rewards.rs:966.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

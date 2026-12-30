@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-second-mqtt-connection-clashes",
+  "bank": "production",
+  "language": "Rust",
+  "class": "second-mqtt-connection-clashes",
+  "category": "ui-state",
+  "trigger": "Hook opens a second MQTT connection beside the shared live link",
+  "guard_missing": "Route hook commands and reports through the existing live connection",
+  "root_cause": "Hook opens a second MQTT connection beside the shared live link",
+  "example": "One-connection printer disconnects relay when hook connects so status goes stale",
+  "fix_example": "Route hook commands and reports through the existing live connection",
+  "trap": "Printer protocol permits multiple concurrent client connections",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sksat/bambu-rs",
+    "pr_number": 16,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sksat/bambu-rs/pull/16#discussion_r3741140793 at src/server/hook.rs:174.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

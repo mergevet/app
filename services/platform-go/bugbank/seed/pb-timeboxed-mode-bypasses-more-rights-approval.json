@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-timeboxed-mode-bypasses-more-rights-approval",
+  "bank": "production",
+  "language": "Rust",
+  "class": "timeboxed-mode-bypasses-more-rights-approval",
+  "category": "error-handling",
+  "trigger": "Gives_more compares against current guest mode not the mode after timebox ends",
+  "guard_missing": "Compare candidate mode against the share mode restored when the timebox ends",
+  "root_cause": "Gives_more compares against current guest mode not the mode after timebox ends",
+  "example": "Read-only for one minute looks like restriction then guest returns to wider share mode unasked",
+  "fix_example": "Compare candidate mode against the share mode restored when the timebox ends",
+  "trap": "Timeboxed guest modes never revert to a broader share mode",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "penso/duet",
+    "pr_number": 23,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by penso (MIT); verbatim comment not stored. Source: https://github.com/penso/duet/pull/23#discussion_r4729822228 at crates/cli/src/rights/tools.rs:71.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

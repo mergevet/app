@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-check-then-execute-cooldown-race",
+  "bank": "production",
+  "language": "Python",
+  "class": "check-then-execute-cooldown-race",
+  "category": "concurrency",
+  "trigger": "Cooldown checked then job executed without atomic reservation",
+  "guard_missing": "Reserve cooldown atomically before executing job",
+  "root_cause": "Cooldown checked then job executed without atomic reservation",
+  "example": "Multiple job instances pass check together and all hit rate limits",
+  "fix_example": "Reserve cooldown atomically before executing job",
+  "trap": "Single scheduler instance runs jobs serially",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aibtcdev/aibtcdev-backend",
+    "pr_number": 618,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/aibtcdev/aibtcdev-backend/pull/618#discussion_r2608470544 at app/services/infrastructure/job_management/base.py:224.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

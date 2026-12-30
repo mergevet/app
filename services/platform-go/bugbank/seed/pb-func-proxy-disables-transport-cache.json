@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-func-proxy-disables-transport-cache",
+  "bank": "production",
+  "language": "Go",
+  "class": "func-proxy-disables-transport-cache",
+  "category": "data-integrity",
+  "trigger": "Proxy function makes client config uncacheable creating duplicate transports",
+  "guard_missing": "Set comparable proxy url instead of function to keep cache key stable",
+  "root_cause": "Proxy function makes client config uncacheable creating duplicate transports",
+  "example": "Clientset and dynamic client build separate transports doubling connections",
+  "fix_example": "Set comparable proxy url instead of function to keep cache key stable",
+  "trap": "Transport cache handles function proxy values by identity",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "illumio/cloud-operator",
+    "pr_number": 523,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ganesh-talla (NOASSERTION); verbatim comment not stored. Source: https://github.com/illumio/cloud-operator/pull/523#discussion_r4590032231 at internal/controller/k8sclient/client.go:83.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

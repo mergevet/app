@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-register-css-skips-selected-theme-update",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "register-css-skips-selected-theme-update",
+  "category": "ui-state",
+  "trigger": "Registering css for the currently selected theme skips the update call",
+  "guard_missing": "Include the current selection in the registerCss update guard",
+  "root_cause": "Registering css for the currently selected theme skips the update call",
+  "example": "Re-registering the selected theme leaves rendered contents stale until next section render",
+  "fix_example": "Include the current selection in the registerCss update guard",
+  "trap": "Selecting a theme always records it in the injected map",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "likecoin/epub.ts",
+    "pr_number": 48,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/likecoin/epub.ts/pull/48#discussion_r3735533758 at src/themes.ts:101.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

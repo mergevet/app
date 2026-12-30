@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-secure-context-api-without-fallback",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "secure-context-api-without-fallback",
+  "category": "api-contract",
+  "trigger": "uuid helper calls crypto.randomUUID directly on non-secure origins",
+  "guard_missing": "Feature-detect randomUUID and fall back or raise supported environment floor",
+  "root_cause": "uuid helper calls crypto.randomUUID directly on non-secure origins",
+  "example": "epub opened over plain http throws TypeError because crypto.randomUUID is undefined",
+  "fix_example": "Feature-detect randomUUID and fall back or raise supported environment floor",
+  "trap": "Supported environments guarantee crypto.randomUUID in secure contexts only",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "likecoin/epub.ts",
+    "pr_number": 15,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/likecoin/epub.ts/pull/15#discussion_r3056629078 at src/utils/core.ts:25.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

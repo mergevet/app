@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rate-limit-fallback-applied-all-errors",
+  "bank": "production",
+  "language": "Python",
+  "class": "rate-limit-fallback-applied-all-errors",
+  "category": "api-contract",
+  "trigger": "Fallback rate limit cooldown applied to every first post failure",
+  "guard_missing": "Check error status is rate limit before applying cooldown",
+  "root_cause": "Fallback rate limit cooldown applied to every first post failure",
+  "example": "Tweet fails with invalid content; job cools down fifteen minutes as if rate limited",
+  "fix_example": "Check error status is rate limit before applying cooldown",
+  "trap": "Only rate limit errors reach fallback path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aibtcdev/aibtcdev-backend",
+    "pr_number": 621,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/aibtcdev/aibtcdev-backend/pull/621#discussion_r2611156112 at app/services/infrastructure/job_management/tasks/tweet_task.py:593.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

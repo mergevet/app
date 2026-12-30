@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-await-publish-blocks-poll-loop",
+  "bank": "production",
+  "language": "Rust",
+  "class": "await-publish-blocks-poll-loop",
+  "category": "concurrency",
+  "trigger": "Retry loop awaits bounded publish channel while same loop drains it",
+  "guard_missing": "Use try_publish so the poll loop keeps draining responses",
+  "root_cause": "Retry loop awaits bounded publish channel while same loop drains",
+  "example": "Full request channel blocks retry so eventloop never polls and watch times out",
+  "fix_example": "Use try_publish so the poll loop keeps draining responses",
+  "trap": "Publish channel unbounded or drained by another task",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sksat/bambu-rs",
+    "pr_number": 48,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sksat/bambu-rs/pull/48#discussion_r4840594832 at src/client.rs:304.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

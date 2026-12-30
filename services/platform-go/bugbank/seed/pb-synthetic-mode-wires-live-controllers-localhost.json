@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-synthetic-mode-wires-live-controllers-localhost",
+  "bank": "production",
+  "language": "Rust",
+  "class": "synthetic-mode-wires-live-controllers-localhost",
+  "category": "api-contract",
+  "trigger": "Synthetic mode constructs live controllers pointing at localhost default ports instead of emulated ports",
+  "guard_missing": "Wire synthetic mode to the emulated printer ports and identities",
+  "root_cause": "Synthetic mode constructs live controllers pointing at localhost default ports instead of emulated ports",
+  "example": "Dashboard action in fake emulate mode is sent to a real localhost printer or fails",
+  "fix_example": "Wire synthetic mode to the emulated printer ports and identities",
+  "trap": "Emulated services listen on the default localhost ports",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sksat/bambu-rs",
+    "pr_number": 15,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sksat/bambu-rs/pull/15#discussion_r3740916478 at src/server/mod.rs:129.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

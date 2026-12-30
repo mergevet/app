@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-narrow-search-window-skips-better-match",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "narrow-search-window-skips-better-match",
+  "category": "data-integrity",
+  "trigger": "Node search around estimated index checks only immediate neighbors before returning",
+  "guard_missing": "Verify candidate against wider walk or fall back to full scan",
+  "root_cause": "Node search around estimated index checks only immediate neighbors before returning",
+  "example": "Ratio estimate off by three nodes due to images; later predicate match returned, wrong range built",
+  "fix_example": "Verify candidate against wider walk or fall back to full scan",
+  "trap": "Estimate error bounded to one node or predicate matches unique node",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "likecoin/epub.ts",
+    "pr_number": 12,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/likecoin/epub.ts/pull/12#discussion_r3050011541 at src/mapping.ts:451.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

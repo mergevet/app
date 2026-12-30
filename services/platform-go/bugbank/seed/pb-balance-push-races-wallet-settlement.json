@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-balance-push-races-wallet-settlement",
+  "bank": "production",
+  "language": "Rust",
+  "class": "balance-push-races-wallet-settlement",
+  "category": "concurrency",
+  "trigger": "GameFinished is broadcast before final in-game balances are written to the wallet",
+  "guard_missing": "Send balance updates from the actor after settlement persists",
+  "root_cause": "GameFinished is broadcast before final in-game balances are written to the wallet",
+  "example": "Forwarder reads and pushes the previous wallet balance after a finished round",
+  "fix_example": "Send balance updates from the actor after settlement persists",
+  "trap": "Wallet settlement happens synchronously before the GameFinished broadcast",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "skharchikov/blackjack",
+    "pr_number": 46,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/skharchikov/blackjack/pull/46#discussion_r3254917433 at server/src/routes/ws.rs:331.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

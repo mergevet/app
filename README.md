@@ -98,9 +98,9 @@ npx @mergevet/cli review
 }
 ```
 
-Reviews are backed by two curated pattern banks — **14,313 Bug Patterns Bank
+Reviews are backed by two curated pattern banks — **14,865 Bug Patterns Bank
 patterns in this repository + 22,563 Security Patterns Bank patterns =
-36,876 patterns** (the live count is at
+37,428 patterns** (the live count is at
 [bank-stats](https://mergevet.com/v1/open/bank-stats), and the banks grow in
 curation waves, so the live number wins).
 Fixture results, TypeScript round 4 (local model, no pattern-bank material):
@@ -771,7 +771,7 @@ docker-compose.public.yml  Optional Coolify/Traefik public HTTPS overlay
   budget; offline provenance is never sent in prompts). The binary/local
   default remains opt-in `false`, while `docker-compose.staging.yml` enables
   it by default (overridable to `false`). When enabled, the platform combines
-  14,313 curated Bug Patterns Bank patterns shipped with the repository
+  14,865 curated Bug Patterns Bank patterns shipped with the repository
   (across Go, Rust, TypeScript, JavaScript, and Python, plus markup and
   config patterns) with any optional on-disk entries under
   `<MERGEVET_EVAL_DATASET_DIR>/production/` (on-disk entries win on ID

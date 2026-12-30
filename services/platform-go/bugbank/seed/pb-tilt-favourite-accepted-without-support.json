@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tilt-favourite-accepted-without-support",
+  "bank": "production",
+  "language": "Python",
+  "class": "tilt-favourite-accepted-without-support",
+  "category": "data-integrity",
+  "trigger": "Tilt-only favourite stored even when tilt support unavailable on cover",
+  "guard_missing": "Count tilt target only when cover advertises usable tilt support",
+  "root_cause": "Tilt-only favourite stored even when tilt support unavailable on cover",
+  "example": "Recall after disabling tilt calls set tilt position none and fails",
+  "fix_example": "Count tilt target only when cover advertises usable tilt support",
+  "trap": "Stored favourites revalidated against capabilities on every recall",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Sese-Schneider/ha-cover-time-based",
+    "pr_number": 330,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Sese-Schneider/ha-cover-time-based/pull/330#discussion_r4719467577 at custom_components/cover_time_based/cover_favourite.py:78.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

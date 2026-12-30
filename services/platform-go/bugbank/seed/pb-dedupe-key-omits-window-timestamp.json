@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dedupe-key-omits-window-timestamp",
+  "bank": "production",
+  "language": "Go",
+  "class": "dedupe-key-omits-window-timestamp",
+  "category": "data-integrity",
+  "trigger": "Deduplication key excludes aggregation window timestamp",
+  "guard_missing": "Include aggregation window in flow deduplication key",
+  "root_cause": "Deduplication key excludes aggregation window timestamp",
+  "example": "New aggregation result for same flow key suppressed by long active timeout",
+  "fix_example": "Include aggregation window in flow deduplication key",
+  "trap": "Aggregation emits once per flow so key uniqueness holds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "illumio/cloud-operator",
+    "pr_number": 337,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/illumio/cloud-operator/pull/337#discussion_r4251603352 at api/illumio/cloud/k8sclustersync/v1/calico_flow.go:51.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

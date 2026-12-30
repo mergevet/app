@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-control-id-mapping-mismatched",
+  "bank": "production",
+  "language": "Python",
+  "class": "control-id-mapping-mismatched",
+  "category": "ui-state",
+  "trigger": "Reporter control table maps STIG identifiers different from analyzer output",
+  "guard_missing": "Share single control id mapping between analyzer and reporter",
+  "root_cause": "Reporter control table maps STIG identifiers different from analyzer output",
+  "example": "Session lifetime finding listed under wrong control section in report",
+  "fix_example": "Share single control id mapping between analyzer and reporter",
+  "trap": "Reporter remaps identifiers through separate normalization pass",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hackIDLE/okta-inspector-py",
+    "pr_number": 6,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/hackIDLE/okta-inspector-py/pull/6#discussion_r2978920747 at src/okta_inspector/reporters/stig.py:18.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}
