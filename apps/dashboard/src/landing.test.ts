@@ -1673,11 +1673,45 @@ describe('startup program section', () => {
       expect(section.textContent).toContain('MongoDB for Startups')
       expect(section.textContent).toContain('Accepted into the program')
 
+      const cards = findStubElements(
+        section,
+        (node) => node.tagName === 'ARTICLE' && node.className.split(/\s+/).includes('vf-startup-card'),
+      )
+      expect(cards).toHaveLength(2)
+
       const logos = findStubElements(section, (node) => node.tagName === 'IMG')
-      expect(logos).toHaveLength(1)
+      expect(logos).toHaveLength(2)
       expect(logos[0]?.getAttribute('src')).toBe('/mongodb-logo.svg')
       expect(logos[0]?.getAttribute('alt')).toBe('MongoDB logo')
-      expect(findStubElements(section, (node) => node.tagName === 'A')).toHaveLength(0)
+      expect(logos[0]?.className.split(/\s+/)).toContain('vf-startup-logo')
+
+      const posthogLogo = logos[1]!
+      expect(posthogLogo.getAttribute('src')).toBe(
+        'https://brand.posthog.com/badges/posthog-badge-dark.svg',
+      )
+      expect(posthogLogo.getAttribute('alt')).toBe('Built with PostHog')
+      expect(posthogLogo.className.split(/\s+/)).toContain('vf-startup-logo')
+      for (const logo of [logos[0]!, posthogLogo]) {
+        const sized = logo as unknown as { width: number; height: number }
+        expect(sized.width).toBe(144)
+        expect(sized.height).toBe(44)
+      }
+
+      const links = findStubElements(section, (node) => node.tagName === 'A')
+      expect(links).toHaveLength(1)
+      expect(links[0]?.getAttribute('href')).toBe(
+        'https://posthog.com/?utm_source=badge&utm_medium=referral&utm_content=posthog-badge-dark',
+      )
+      expect(links[0]?.getAttribute('target')).toBe('_blank')
+      expect(links[0]?.getAttribute('rel')).toBe('noopener')
+      const linkedLogos = findStubElements(links[0]!, (node) => node.tagName === 'IMG')
+      expect(linkedLogos).toHaveLength(1)
+      expect(linkedLogos[0]).toBe(posthogLogo)
+
+      const posthogCard = cards[1]!
+      expect(posthogCard.textContent).toContain('PostHog for Startups')
+      expect(posthogCard.textContent).toContain('Accepted into the program')
+      expect(cards[0]?.textContent).toContain('MongoDB for Startups')
 
       // Acceptance only: no partnership, membership, build, or credit claims.
       expect(section.textContent).not.toMatch(/MongoDB Partner|Official Member|Built with MongoDB/i)
@@ -1688,7 +1722,7 @@ describe('startup program section', () => {
       expect(findStubElements(section, (node) => node.className.includes('vf-startup-strip'))).toHaveLength(1)
       expect(landingCss).toMatch(/\.vf-startup-strip\s*\{[^}]*grid-template-columns:\s*repeat\(auto-fit, minmax\(180px, 220px\)\);/s)
       expect(landingCss).toMatch(/\.vf-startup-card\s*\{[^}]*background:\s*#001e2b;/s)
-      expect(landingCss).toMatch(/\.vf-startup-logo\s*\{[^}]*width:\s*144px;[^}]*height:\s*auto;/s)
+      expect(landingCss).toMatch(/\.vf-startup-logo\s*\{[^}]*width:\s*144px;[^}]*height:\s*44px;[^}]*object-fit:\s*contain;/s)
       expect(landingCss).toMatch(/\.vf-startup-logo\s*\{\s*width:\s*136px;/s)
       expect(landingCss).not.toMatch(/\.vf-startup-logo\s*\{[^}]*width:\s*min\((?:480|320)px/s)
       // Specific selector so compact padding beats the shared section rule.
