@@ -82,12 +82,14 @@ services:
       VERIFORGE_PLATFORM_MAX_JOBS: "${VERIFORGE_PLATFORM_MAX_JOBS:-1000}"
       VERIFORGE_PLATFORM_MAX_CONTENT_BYTES: "${VERIFORGE_PLATFORM_MAX_CONTENT_BYTES:-134217728}"
       # Durable Outcome Bank v1 store (0600 JSON, 90d raw metadata pruned into
-      # 24-month aggregate rollups). Learning-loop hint weights default OFF until
-      # live outcome volumes clear minimum-sample thresholds and are measured safe.
+      # 24-month aggregate rollups). Learning-loop hint weights default OFF in
+      # compose; production enables them via the env file (see
+      # docs/outcome-bank.md). Min samples defaults to 5; production sets 3.
       VERIFORGE_OUTCOME_BANK_PATH: "/var/lib/veriforge/eval-dataset/outcome-bank/outcome-bank.json"
       VERIFORGE_HARD_NEGATIVE_BANK_PATH: "/var/lib/veriforge/eval-dataset/hard-negative-bank/hard-negative-bank.json"
       VERIFORGE_TRAJECTORY_BANK_PATH: "/var/lib/veriforge/eval-dataset/trajectory-bank/trajectory-bank.json"
       VERIFORGE_OUTCOME_WEIGHTS_ENABLED: "${VERIFORGE_OUTCOME_WEIGHTS_ENABLED:-false}"
+      VERIFORGE_OUTCOME_WEIGHT_MIN_SAMPLES: "${VERIFORGE_OUTCOME_WEIGHT_MIN_SAMPLES:-5}"
       VERIFORGE_BUG_REPORTS_DIR: "/var/lib/veriforge/eval-dataset/bug-reports"
       VERIFORGE_USERS_DIR: "/var/lib/veriforge/eval-dataset/users"
       # Production bug-bank retrieval defaults to enabled in the staging/production
