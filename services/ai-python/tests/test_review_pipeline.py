@@ -3852,6 +3852,47 @@ class BankGateDocumentedBehaviorFamilyTests(unittest.TestCase):
         result = self._gate("package main\nbreak\n", finding)
         self.assertEqual(len(result), 1)
 
+    def test_snapshot_nul_suffix_check_phrasing_suppressed_with_namespace_context(self):
+        scoped = "storageID := scopedJobID(jobID, tenant)"
+        check = 'if dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID) {'
+        content = "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n" + scoped + "\n" + check + "\n}\n"
+        for title in (
+            "JobID suffix check accepts any id ending in NUL+JobID",
+            "HasSuffix check accepts NUL-terminated job IDs",
+        ):
+            finding = gate_finding(title=title, evidence=check, line=3, file="persistence.go")
+            self.assertEqual(self._gate(content, finding), [])
+
+    def test_snapshot_nul_suffix_check_phrasing_kept_without_namespace_context(self):
+        check = 'if dto.Job.JobID != storageID && !strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID) {'
+        content = "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n" + check + "\n}\n"
+        finding = gate_finding(
+            title="JobID suffix check accepts any id ending in NUL+JobID",
+            evidence=check,
+            line=2,
+            file="persistence.go",
+        )
+        result = self._gate(content, finding)
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["line"], 2)
+
+    def test_snapshot_nul_suffix_check_phrasing_kept_for_reversed_suffix_guard(self):
+        check = 'if dto.Job.JobID != storageID && strings.HasSuffix(storageID, "\\x00"+dto.Job.JobID) {'
+        content = (
+            "func (s *fileLifecycleStore) load(o *Orchestrator) error {\n"
+            "  storageID := scopedJobID(jobID, tenant)\n"
+            "  " + check + "\n"
+            "}\n"
+        )
+        finding = gate_finding(
+            title="JobID suffix check accepts any id ending in NUL+JobID",
+            evidence=check,
+            line=3,
+            file="persistence.go",
+        )
+        result = self._gate(content, finding)
+        self.assertEqual(len(result), 1)
+
 
 class PostfinderGuardTests(unittest.TestCase):
     def test_csv_registered_strict_dialect_does_not_emit_strict_finding(self):

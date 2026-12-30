@@ -795,9 +795,11 @@ _FINGERPRINT_NOCONTENTS_EVIDENCE = re.compile(
     r"\bjob\.Contents\s*=\s*nil\b", re.IGNORECASE
 )
 _SNAPSHOT_NUL_KEY_CLAIM = re.compile(
-    r"\b(?:snapshot|storage\s+(?:ids?|keys?)|tenant[- ]scoped\s+(?:job\s+)?(?:ids?|keys?)|job\s+ids?)\b"
+    r"\b(?:snapshot|storage\s+(?:ids?|keys?)|tenant[- ]scoped\s+(?:job\s+)?(?:ids?|keys?)|job[\s_-]*ids?)\b"
     r"[^\n]{0,120}(?:\bNUL\b|\\x00)"
-    r"|(?:\bNUL\b|\\x00)[^\n]{0,120}\b(?:snapshot|storage\s+(?:ids?|keys?)|tenant[- ]scoped\s+(?:job\s+)?(?:ids?|keys?)|job\s+ids?)\b",
+    r"|(?:\bNUL\b|\\x00)[^\n]{0,120}\b(?:snapshot|storage\s+(?:ids?|keys?)|tenant[- ]scoped\s+(?:job\s+)?(?:ids?|keys?)|job[\s_-]*ids?)\b"
+    r"|\b(?:suffix(?:es)?|HasSuffix)\b[^\n]{0,100}(?:\bNUL\b|\\x00)"
+    r"|\baccept(?:s|ing)?\b[^\n]{0,100}(?:\bNUL\b|\\x00)",
     re.IGNORECASE,
 )
 _SNAPSHOT_NUL_KEY_EVIDENCE = re.compile(
