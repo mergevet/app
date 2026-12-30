@@ -99,9 +99,9 @@ npx @mergevet/cli review
 ```
 
 Reviews are backed by two curated pattern banks — **13,865 Bug Patterns Bank +
-22,440 Security Patterns Bank = 36,305 patterns** (live count at
-[bank-stats](https://mergevet.com/v1/open/bank-stats), checked
-2026-12-25; the banks grow in curation waves, so the live number wins).
+22,440 Security Patterns Bank = 36,305 patterns** (repository total; the
+live count is at [bank-stats](https://mergevet.com/v1/open/bank-stats), and
+the banks grow in curation waves, so the live number wins).
 Fixture results, TypeScript round 4 (local model, no pattern-bank material):
 **8/8 planted bugs caught, 6/6 clean traps with zero findings**, 18.4 s mean
 latency.

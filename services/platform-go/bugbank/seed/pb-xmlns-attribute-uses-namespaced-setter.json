@@ -10,7 +10,7 @@
   "root_cause": "Namespaced element applies setAttributeNS to xmlns attributes, causing a runtime exception on SVG.",
   "example": "An SVG element with an xmlns attribute receives a runtime exception from setAttributeNS.",
   "fix_example": "Special-case xmlns attributes to use the non-namespaced setAttribute setter.",
-  "trap": "Not a bug when the attribute genuinely requires a namespace URI.",
+  "trap": "Not a bug when setAttributeNS passes the XMLNS namespace http://www.w3.org/2000/xmlns/ for xmlns.",
   "provenance": {
     "source": "public-github-pr-review-comment",
     "repository": "fitzgen/dodrio",
