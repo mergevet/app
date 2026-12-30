@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-i64-to-u32-cast-truncates-ids",
+  "bank": "production",
+  "language": "Rust",
+  "class": "i64-to-u32-cast-truncates-ids",
+  "category": "data-integrity",
+  "trigger": "Work item ID cast directly with as to unsigned integer",
+  "guard_missing": "Validate ID range or convert with checked conversion",
+  "root_cause": "Work item ID cast directly with as to unsigned integer",
+  "example": "Negative or large work item ID wraps into wrong u32 value",
+  "fix_example": "Validate ID range or convert with checked conversion",
+  "trap": "Not a bug when IDs are guaranteed non-negative below u32 max",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "danielealbano/mcp-for-azure-devops-boards",
+    "pr_number": 10,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/danielealbano/mcp-for-azure-devops-boards/pull/10#discussion_r2565002483 at src/mcp/server.rs:694.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cleanup-leaves-tc-qdisc-filters-behind",
+  "bank": "production",
+  "language": "Rust",
+  "class": "cleanup-leaves-tc-qdisc-filters-behind",
+  "category": "resource-lifecycle",
+  "trigger": "Namespace cleanup deletes tap link but leaves ingress qdisc filters",
+  "guard_missing": "Remove ingress qdisc and redirect filters during teardown",
+  "root_cause": "Namespace cleanup deletes tap link but leaves ingress qdisc filters",
+  "example": "Reused network namespace retains stale tc filters from prior pod",
+  "fix_example": "Remove ingress qdisc and redirect filters during teardown",
+  "trap": "Not a bug when netns is always destroyed after cleanup",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "devigned/containerd-cloudhypervisor",
+    "pr_number": 86,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/devigned/containerd-cloudhypervisor/pull/86#discussion_r2963534495 at crates/shim/src/netns.rs:43.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

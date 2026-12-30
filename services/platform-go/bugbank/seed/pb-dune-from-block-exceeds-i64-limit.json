@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dune-from-block-exceeds-i64-limit",
+  "bank": "production",
+  "language": "Rust",
+  "class": "dune-from-block-exceeds-i64-limit",
+  "category": "data-integrity",
+  "trigger": "from_block bigint literal exceeds i64 max in Dune query",
+  "guard_missing": "Clamp from_block like to_block before building bigint literal",
+  "root_cause": "from_block bigint literal exceeds i64 max in Dune query",
+  "example": "uncapped from_block serializes beyond i64 range, query rejected",
+  "fix_example": "Clamp from_block like to_block before building bigint literal",
+  "trap": "Range where both from_block and to_block fit i64 limits",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amanusk/starktop",
+    "pr_number": 77,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/amanusk/starktop/pull/77#discussion_r3434167088 at src/network/dune.rs:672.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

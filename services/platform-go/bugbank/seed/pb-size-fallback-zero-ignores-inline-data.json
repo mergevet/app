@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-size-fallback-zero-ignores-inline-data",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "size-fallback-zero-ignores-inline-data",
+  "category": "api-contract",
+  "trigger": "Restored file revision lacks sizeBytes but has inline data",
+  "guard_missing": "Compute fallback size from legacy inline blob length",
+  "root_cause": "Restored file revision lacks sizeBytes but has inline data",
+  "example": "sizeBytes set to zero, comparisons and merging logic inaccurate",
+  "fix_example": "Compute fallback size from legacy inline blob length",
+  "trap": "New format always includes sizeBytes metadata",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ducflair/duc",
+    "pr_number": 225,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/ducflair/duc/pull/225#discussion_r2963268676 at packages/ducjs/src/restore/restoreDataState.ts:261.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

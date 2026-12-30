@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nickname-mistaken-for-account-hash",
+  "bank": "production",
+  "language": "Go",
+  "class": "nickname-mistaken-for-account-hash",
+  "category": "data-integrity",
+  "trigger": "Account nickname matches heuristic for account hash",
+  "guard_missing": "Check nicknames before treating identifier as account hash",
+  "root_cause": "Account nickname matches heuristic for account hash",
+  "example": "nickname shaped like hash skips nickname lookup entirely",
+  "fix_example": "Check nicknames before treating identifier as account hash",
+  "trap": "Identifier truly is an account hash not nickname",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "major/schwab-agent",
+    "pr_number": 98,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/major/schwab-agent/pull/98#discussion_r3190732790 at internal/commands/account.go:257.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

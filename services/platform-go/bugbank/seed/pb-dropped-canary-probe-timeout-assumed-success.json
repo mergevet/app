@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dropped-canary-probe-timeout-assumed-success",
+  "bank": "production",
+  "language": "Rust",
+  "class": "dropped-canary-probe-timeout-assumed-success",
+  "category": "api-contract",
+  "trigger": "Semaphore exhaustion drops request silently while timeout means success",
+  "guard_missing": "Return explicit overload error or treat timeout as failure",
+  "root_cause": "Semaphore exhaustion drops request silently while timeout means success",
+  "example": "Exhausted canary probe semaphore makes timed-out requests count successful",
+  "fix_example": "Return explicit overload error or treat timeout as failure",
+  "trap": "Not a bug when timeout response explicitly distinguishes overload",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "WithAutonomi/saorsa-core",
+    "pr_number": 136,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/WithAutonomi/saorsa-core/pull/136#discussion_r3684059663 at src/dht_network_manager.rs:5216.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

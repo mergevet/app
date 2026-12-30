@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-import-order-violates-lint-rule",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "import-order-violates-lint-rule",
+  "category": "api-contract",
+  "trigger": "Pictogram import placed after types import statement",
+  "guard_missing": "Move import next to other NFC pictogram imports",
+  "root_cause": "Pictogram import placed after types import statement",
+  "example": "import order lint rule fails CI build on pictogram file",
+  "fix_example": "Move import next to other NFC pictogram imports",
+  "trap": "Imports alphabetically grouped where lint accepts placement",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pagopa-archive/io-app-design-system",
+    "pr_number": 567,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/pagopa-archive/io-app-design-system/pull/567#discussion_r3419456293 at src/components/pictograms/Pictogram.tsx:124.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

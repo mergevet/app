@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unchecked-default-transport-type-assertion-panics",
+  "bank": "production",
+  "language": "Go",
+  "class": "unchecked-default-transport-type-assertion-panics",
+  "category": "api-contract",
+  "trigger": "Default transport asserted directly as pointer to http Transport",
+  "guard_missing": "Use type check with comma ok and clone safely",
+  "root_cause": "Default transport asserted directly as pointer to http Transport",
+  "example": "Custom RoundTripper installed; insecure registry option panics on assertion",
+  "fix_example": "Use type check with comma ok and clone safely",
+  "trap": "Not a bug when DefaultTransport is documented always standard",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kairos-io/kairos-sdk",
+    "pr_number": 769,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kairos-io/kairos-sdk/pull/769#discussion_r3355587415 at utils/image/image.go:153.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

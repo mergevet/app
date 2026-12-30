@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-best-effort-join-blocks-loading-state",
+  "bank": "production",
+  "language": "Rust",
+  "class": "best-effort-join-blocks-loading-state",
+  "category": "concurrency",
+  "trigger": "Join awaits best-effort Dune stream before emitting loaded state",
+  "guard_missing": "Do not gate primary scan completion on optional Dune stream",
+  "root_cause": "Join awaits best-effort Dune stream before emitting loaded state",
+  "example": "Dune tails for minutes; address loading stays blocked despite completed scan",
+  "fix_example": "Do not gate primary scan completion on optional Dune stream",
+  "trap": "Not a bug when optional stream is required for the result",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amanusk/starktop",
+    "pr_number": 85,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/amanusk/starktop/pull/85#discussion_r3495889570 at src/network/address.rs:3757.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

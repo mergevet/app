@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-basic-challenge-leaves-stale-oauth-fields",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "basic-challenge-leaves-stale-oauth-fields",
+  "category": "data-integrity",
+  "trigger": "Switching from OAuth to basic challenge does not clear OAuth settings",
+  "guard_missing": "Reset OAuth endpoint and scope fields when parsing basic challenge",
+  "root_cause": "Switching from OAuth to basic challenge does not clear OAuth settings",
+  "example": "Reused provider sends basic auth with stale OAuth service configured",
+  "fix_example": "Reset OAuth endpoint and scope fields when parsing basic challenge",
+  "trap": "Not a bug when new provider instance is created per challenge",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/vscode-docker-extensibility",
+    "pr_number": 356,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/vscode-docker-extensibility/pull/356#discussion_r3089163286 at packages/vscode-docker-registries/src/auth/BasicOAuthProvider.ts:87.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

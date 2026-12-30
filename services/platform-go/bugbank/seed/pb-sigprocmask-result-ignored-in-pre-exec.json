@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sigprocmask-result-ignored-in-pre-exec",
+  "bank": "production",
+  "language": "Rust",
+  "class": "sigprocmask-result-ignored-in-pre-exec",
+  "category": "ui-state",
+  "trigger": "pre_exec hook calls sigprocmask to clear signal mask",
+  "guard_missing": "Check sigprocmask return value and abort child exec on failure",
+  "root_cause": "pre_exec hook calls sigprocmask to clear signal mask",
+  "example": "sigprocmask failure silently leaves inherited blocked signals in child",
+  "fix_example": "Check sigprocmask return value and abort child exec on failure",
+  "trap": "sigprocmask succeeds and signal mask cleared as intended",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "devigned/containerd-cloudhypervisor",
+    "pr_number": 93,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/devigned/containerd-cloudhypervisor/pull/93#discussion_r2978356607 at crates/daemon/src/vm_lifecycle.rs:108.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-new-sqlite-connection-missing-busy-timeout",
+  "bank": "production",
+  "language": "Rust",
+  "class": "new-sqlite-connection-missing-busy-timeout",
+  "category": "security",
+  "trigger": "New persistent cache connection opens shared database without WAL",
+  "guard_missing": "Set WAL mode and busy_timeout like other cache pools",
+  "root_cause": "New persistent cache connection opens shared database without WAL",
+  "example": "concurrent writers hit SQLITE_BUSY immediately on new connection",
+  "fix_example": "Set WAL mode and busy_timeout like other cache pools",
+  "trap": "New connection only used while no other cache connection writes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amanusk/starktop",
+    "pr_number": 75,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/amanusk/starktop/pull/75#discussion_r3420350772 at src/network/dune.rs:224.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-donation-race-quarantines-refill",
+  "bank": "production",
+  "language": "Rust",
+  "class": "donation-race-quarantines-refill",
+  "category": "concurrency",
+  "trigger": "Donation arrives between reading top-up balance and burning",
+  "guard_missing": "Re-check balance still full or below minimum before burn",
+  "root_cause": "Donation arrives between reading top-up balance and burning",
+  "example": "captured amount no longer full balance, burn returns BadBurn, refill quarantined",
+  "fix_example": "Re-check balance still full or below minimum before burn",
+  "trap": "Single-threaded test lacks intervening donation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dfinity/cksol",
+    "pr_number": 309,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/dfinity/cksol/pull/309#discussion_r4858509101 at minter/src/operating_balance/mod.rs:95.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unknown-args-turned-into-no-check",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unknown-args-turned-into-no-check",
+  "category": "api-contract",
+  "trigger": "Another user's process has unreadable arguments",
+  "guard_missing": "Keep unknown arguments pending instead of skipping check",
+  "root_cause": "Another user's process has unreadable arguments",
+  "example": "system daemon stays xpcproxy with check disabled until exit",
+  "fix_example": "Keep unknown arguments pending instead of skipping check",
+  "trap": "Own processes always expose their arguments",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "alberba/monirust",
+    "pr_number": 116,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by alberba (MIT); verbatim comment not stored. Source: https://github.com/alberba/monirust/pull/116#discussion_r5048967886 at src/monitor.rs:1744.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

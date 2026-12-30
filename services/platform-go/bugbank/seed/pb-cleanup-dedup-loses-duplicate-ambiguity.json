@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cleanup-dedup-loses-duplicate-ambiguity",
+  "bank": "production",
+  "language": "Rust",
+  "class": "cleanup-dedup-loses-duplicate-ambiguity",
+  "category": "resource-lifecycle",
+  "trigger": "Uniqueness check drops records leaving ambiguous entries misclassified across runs",
+  "guard_missing": "Preserve multiplicity when deduplicating exit records",
+  "root_cause": "Uniqueness check drops records leaving ambiguous entries misclassified across runs",
+  "example": "History with repeated false command leaves earlier second unclassified after dedup",
+  "fix_example": "Preserve multiplicity when deduplicating exit records",
+  "trap": "Not a bug when duplicate records are truly interchangeable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Automaat/zsh-clean-history",
+    "pr_number": 191,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Automaat/zsh-clean-history/pull/191#discussion_r4177218332 at src/history.rs:100.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

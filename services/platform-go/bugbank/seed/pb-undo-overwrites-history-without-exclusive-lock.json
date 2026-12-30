@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-undo-overwrites-history-without-exclusive-lock",
+  "bank": "production",
+  "language": "Rust",
+  "class": "undo-overwrites-history-without-exclusive-lock",
+  "category": "concurrency",
+  "trigger": "Undo copy overwrites history file while shell may append concurrently",
+  "guard_missing": "Acquire exclusive history lock around undo restore",
+  "root_cause": "Undo copy overwrites history file while shell may append concurrently",
+  "example": "Shell append during undo restore loses new commands or corrupts file",
+  "fix_example": "Acquire exclusive history lock around undo restore",
+  "trap": "Not a bug when undo runs in single-user offline mode",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Automaat/zsh-clean-history",
+    "pr_number": 24,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Automaat/zsh-clean-history/pull/24#discussion_r3207936286 at src/main.rs:217.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-exact-mcp-name-misses-prefixed-tools",
+  "bank": "production",
+  "language": "Python",
+  "class": "exact-mcp-name-misses-prefixed-tools",
+  "category": "security",
+  "trigger": "Allowlist checks exact mcp__github name while Claude prefixes tool names",
+  "guard_missing": "Match server tool prefix mcp__github__ or normalize names",
+  "root_cause": "Allowlist checks exact mcp__github name while Claude prefixes tool names",
+  "example": "GitHub enabled but agent cannot call any mcp__github__list_issues tool",
+  "fix_example": "Match server tool prefix mcp__github__ or normalize names",
+  "trap": "Not a bug when client exposes unprefixed MCP tool names",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "chengcli/fridica",
+    "pr_number": 16,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/chengcli/fridica/pull/16#discussion_r4078235884 at src/fridica/agents.py:317.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python",
+      "url-allowlist"
+    ]
+  }
+}

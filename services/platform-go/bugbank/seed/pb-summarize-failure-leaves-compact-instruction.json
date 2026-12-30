@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-summarize-failure-leaves-compact-instruction",
+  "bank": "production",
+  "language": "Go",
+  "class": "summarize-failure-leaves-compact-instruction",
+  "category": "resource-lifecycle",
+  "trigger": "Summarize fails after provider appended compact instruction",
+  "guard_missing": "Restore history when summarize call returns error",
+  "root_cause": "Summarize fails after provider appended compact instruction",
+  "example": "live history keeps dangling compact prompt turn",
+  "fix_example": "Restore history when summarize call returns error",
+  "trap": "Test only asserts LoadHistory and OnTurn not called",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lancekrogers/samantha",
+    "pr_number": 172,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by obey-agent (Apache-2.0); verbatim comment not stored. Source: https://github.com/lancekrogers/samantha/pull/172#discussion_r3652083640 at internal/pipeline/pipeline.go:1155.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

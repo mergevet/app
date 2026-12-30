@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-revisions-keyed-by-object-key",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "revisions-keyed-by-object-key",
+  "category": "data-integrity",
+  "trigger": "Restoring revisions-based file format with key differing from r.id",
+  "guard_missing": "Insert revisions under validated revId and ensure active id exists",
+  "root_cause": "Restoring revisions-based file format with key differing from r.id",
+  "example": "activeRevisionId lookup fails because map keyed by revKey",
+  "fix_example": "Insert revisions under validated revId and ensure active id exists",
+  "trap": "Tests use matching revKey and revId values",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ducflair/duc",
+    "pr_number": 220,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/ducflair/duc/pull/220#discussion_r2907293349 at packages/ducjs/src/restore/restoreDataState.ts:273.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

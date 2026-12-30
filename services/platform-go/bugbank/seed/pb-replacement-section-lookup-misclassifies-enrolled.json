@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-replacement-section-lookup-misclassifies-enrolled",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "replacement-section-lookup-misclassifies-enrolled",
+  "category": "api-contract",
+  "trigger": "Existing swap lookup matches only replacement section ignoring enrollment state",
+  "guard_missing": "Distinguish enrolled replacement from active swap when removing",
+  "root_cause": "Existing swap lookup matches only replacement section ignoring enrollment state",
+  "example": "User enrolled in replacement section; calendar treats enrolled section as swap",
+  "fix_example": "Distinguish enrolled replacement from active swap when removing",
+  "trap": "Not a bug when enrolled sections are excluded from imported schedule",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "UWFlow/uwflow_frontend",
+    "pr_number": 297,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/UWFlow/uwflow_frontend/pull/297#discussion_r3700862846 at src/pages/swapPage/SwapCalendar.tsx:521.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

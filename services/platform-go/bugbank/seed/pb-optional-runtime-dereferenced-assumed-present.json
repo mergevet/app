@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-optional-runtime-dereferenced-assumed-present",
+  "bank": "production",
+  "language": "Go",
+  "class": "optional-runtime-dereferenced-assumed-present",
+  "category": "api-contract",
+  "trigger": "Engine manifest has optional runtime field unset",
+  "guard_missing": "Load runtime only when engineManifest.Runtime is set",
+  "root_cause": "Engine manifest has optional runtime field unset",
+  "example": "unconditional load with empty name breaks model listing for engines",
+  "fix_example": "Load runtime only when engineManifest.Runtime is set",
+  "trap": "Engine manifest defines runtime so load succeeds normally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "canonical/inference-snaps-cli",
+    "pr_number": 456,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/canonical/inference-snaps-cli/pull/456#discussion_r4197852093 at cmd/modelctl/common/model.go:195.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

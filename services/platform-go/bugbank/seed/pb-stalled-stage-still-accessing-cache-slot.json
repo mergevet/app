@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stalled-stage-still-accessing-cache-slot",
+  "bank": "production",
+  "language": "Go",
+  "class": "stalled-stage-still-accessing-cache-slot",
+  "category": "resource-lifecycle",
+  "trigger": "Global memory stall freezes stages in multi-port pipeline",
+  "guard_missing": "Skip AccessSlot calls for stalled pipeline stages",
+  "root_cause": "Global memory stall freezes stages in multi-port pipeline",
+  "example": "frozen stage still advances cache slot access each cycle",
+  "fix_example": "Skip AccessSlot calls for stalled pipeline stages",
+  "trap": "Single-port pipeline where stall blocks all stage access",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sarchlab/m2sim",
+    "pr_number": 428,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/sarchlab/m2sim/pull/428#discussion_r2790859394 at timing/pipeline/cache_stages.go:189.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

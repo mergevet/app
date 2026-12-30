@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-raw-specifier-vs-module-id-mismatch",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "raw-specifier-vs-module-id-mismatch",
+  "category": "api-contract",
+  "trigger": "Module tree membership compares raw specifiers to normalized extensionless ids",
+  "guard_missing": "Normalize specifiers before comparing against module id set",
+  "root_cause": "Module tree membership compares raw specifiers to normalized extensionless ids",
+  "example": "Absolute internal import specifier falsely demoted as outside module tree",
+  "fix_example": "Normalize specifiers before comparing against module id set",
+  "trap": "Not a bug when specifiers are pre-normalized before membership checks",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "carrick-tools/carrick",
+    "pr_number": 423,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/carrick-tools/carrick/pull/423#discussion_r3616679311 at src/sidecar/src/capture/index.ts:450.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

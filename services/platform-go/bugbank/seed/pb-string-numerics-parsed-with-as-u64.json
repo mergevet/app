@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-string-numerics-parsed-with-as-u64",
+  "bank": "production",
+  "language": "Rust",
+  "class": "string-numerics-parsed-with-as-u64",
+  "category": "api-contract",
+  "trigger": "Dune returns COUNT or MIN as quoted string numbers",
+  "guard_missing": "Parse numeric fields accepting both string and integer JSON",
+  "root_cause": "Dune returns COUNT or MIN as quoted string numbers",
+  "example": "as_u64 returns None on quoted string so probe result lost",
+  "fix_example": "Parse numeric fields accepting both string and integer JSON",
+  "trap": "Dune response returns plain JSON numbers not quoted strings",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amanusk/starktop",
+    "pr_number": 77,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/amanusk/starktop/pull/77#discussion_r3427969857 at src/network/dune.rs:841.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

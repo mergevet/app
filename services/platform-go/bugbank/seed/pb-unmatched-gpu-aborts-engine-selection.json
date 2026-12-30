@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unmatched-gpu-aborts-engine-selection",
+  "bank": "production",
+  "language": "Go",
+  "class": "unmatched-gpu-aborts-engine-selection",
+  "category": "api-contract",
+  "trigger": "Selected engine requires VRAM no available GPU can satisfy",
+  "guard_missing": "Return zero usable VRAM for unmatched GPU to continue",
+  "root_cause": "Selected engine requires VRAM no available GPU can satisfy",
+  "example": "cuda-generic on 4G GPU fails instead of selecting engine without model",
+  "fix_example": "Return zero usable VRAM for unmatched GPU to continue",
+  "trap": "GPU satisfying engine VRAM constraint selected directly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "canonical/inference-snaps-cli",
+    "pr_number": 475,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/canonical/inference-snaps-cli/pull/475#discussion_r4348671928 at cmd/modelctl/common/model.go:383.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

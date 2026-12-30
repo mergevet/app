@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-deleted-records-included-in-average-score",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "deleted-records-included-in-average-score",
+  "category": "api-contract",
+  "trigger": "Filter changed to non-null score check dropping deleted-record exclusion",
+  "guard_missing": "Exclude rows whose change-data-capture operation is delete",
+  "root_cause": "Filter changed to non-null score check dropping deleted-record exclusion",
+  "example": "Deleted record with non-null score inflates average consumption score",
+  "fix_example": "Exclude rows whose change-data-capture operation is delete",
+  "trap": "Not a bug when deleted records always have null scores",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "514-labs/area-code",
+    "pr_number": 160,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/514-labs/area-code/pull/160#discussion_r2283762839 at ufa/services/analytical-moose-foobar/app/apis/foo/consumption/foo-average-score-api.ts:24.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-pr-state-used-after-reread",
+  "bank": "production",
+  "language": "Python",
+  "class": "stale-pr-state-used-after-reread",
+  "category": "resource-lifecycle",
+  "trigger": "PR closes between list call and fresh state read",
+  "guard_missing": "Re-check state along with base ref after fresh read",
+  "root_cause": "PR closes between list call and fresh state read",
+  "example": "closed PR still merged because only base ref revalidated",
+  "fix_example": "Re-check state along with base ref after fresh read",
+  "trap": "PR state unchanged between list call and reread",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "meridianlabs-ai/agents",
+    "pr_number": 221,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dragonstyle (unknown); verbatim comment not stored. Source: https://github.com/meridianlabs-ai/agents/pull/221#discussion_r4552187751 at .github/scripts/dependabot_merge.py:248.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

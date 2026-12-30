@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-pdftotext-silently-skips-privacy-check",
+  "bank": "production",
+  "language": "Python",
+  "class": "missing-pdftotext-silently-skips-privacy-check",
+  "category": "error-handling",
+  "trigger": "Privacy check skipped silently when pdftotext binary unavailable",
+  "guard_missing": "Fail build when privacy scanner dependency is missing",
+  "root_cause": "Privacy check skipped silently when pdftotext binary unavailable",
+  "example": "Clean environment builds docs with Slack IDs unread by missing checker",
+  "fix_example": "Fail build when privacy scanner dependency is missing",
+  "trap": "Not a bug when pdftotext is guaranteed installed in build image",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "chengcli/fridica",
+    "pr_number": 25,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/chengcli/fridica/pull/25#discussion_r4111767890 at docs/scripts/build.py:313.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

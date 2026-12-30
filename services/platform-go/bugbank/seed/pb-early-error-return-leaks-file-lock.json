@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-early-error-return-leaks-file-lock",
+  "bank": "production",
+  "language": "Rust",
+  "class": "early-error-return-leaks-file-lock",
+  "category": "concurrency",
+  "trigger": "Blocking write or join fails before lock removal executes",
+  "guard_missing": "Release file lock with scope guard on every error path",
+  "root_cause": "Blocking write or join fails before lock removal executes",
+  "example": "write failure returns early leaving storage locked until process restart",
+  "fix_example": "Release file lock with scope guard on every error path",
+  "trap": "Write succeeds so remove_file_lock always runs before return",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Verfassungsblog/PublishGoods",
+    "pr_number": 40,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/Verfassungsblog/PublishGoods/pull/40#discussion_r2978366189 at src/storage/data_storage/current.rs:245.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

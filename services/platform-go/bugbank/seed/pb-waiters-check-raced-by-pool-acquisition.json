@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-waiters-check-raced-by-pool-acquisition",
+  "bank": "production",
+  "language": "Rust",
+  "class": "waiters-check-raced-by-pool-acquisition",
+  "category": "concurrency",
+  "trigger": "No-waiters fast path checked separately from asynchronous pool acquisition",
+  "guard_missing": "Synchronize fast path claim with waiting queue atomically",
+  "root_cause": "No-waiters fast path checked separately from asynchronous pool acquisition",
+  "example": "Caller passes waiters check, pauses, steals slot from queued waiter",
+  "fix_example": "Synchronize fast path claim with waiting queue atomically",
+  "trap": "Not a bug when pool acquisition rechecks waiters under lock",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AuthScaffold/tacacs-rs",
+    "pr_number": 344,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/AuthScaffold/tacacs-rs/pull/344#discussion_r4903055962 at libraries/tacacsrs_networking/src/client/selection.rs:502.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

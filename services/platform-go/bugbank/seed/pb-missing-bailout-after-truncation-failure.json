@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-bailout-after-truncation-failure",
+  "bank": "production",
+  "language": "Go",
+  "class": "missing-bailout-after-truncation-failure",
+  "category": "security",
+  "trigger": "Truncation fails while redaction succeeds in exporter",
+  "guard_missing": "Return early after truncation fails before exporting span",
+  "root_cause": "Truncation fails while redaction succeeds in exporter",
+  "example": "span still exported even though truncation failed",
+  "fix_example": "Return early after truncation fails before exporting span",
+  "trap": "Normal case truncation succeeds so early return never needed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "postmanlabs/postman-sdk-go",
+    "pr_number": 24,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by piyush-daga (NOASSERTION); verbatim comment not stored. Source: https://github.com/postmanlabs/postman-sdk-go/pull/24#discussion_r1169851193 at postmansdk/exporter/exporter.go:36.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

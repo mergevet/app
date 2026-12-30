@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-transcript-write-errors-swallowed",
+  "bank": "production",
+  "language": "Go",
+  "class": "transcript-write-errors-swallowed",
+  "category": "api-contract",
+  "trigger": "Transcript write encounters marshal or sync failure",
+  "guard_missing": "Propagate write and sync errors from transcript helper",
+  "root_cause": "Transcript write encounters marshal or sync failure",
+  "example": "disk full during write silently loses transcript record",
+  "fix_example": "Propagate write and sync errors from transcript helper",
+  "trap": "Successful write path returns without error",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lancekrogers/samantha",
+    "pr_number": 178,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by obey-agent (Apache-2.0); verbatim comment not stored. Source: https://github.com/lancekrogers/samantha/pull/178#discussion_r3670077276 at internal/transcript/transcript.go:283.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-logout-skips-clear-without-auth-ipc",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "logout-skips-clear-without-auth-ipc",
+  "category": "data-integrity",
+  "trigger": "Electron environment without initialized auth IPC calls logout",
+  "guard_missing": "Clear user state and tokens regardless of auth IPC presence",
+  "root_cause": "Electron environment without initialized auth IPC calls logout",
+  "example": "missing window.electronAPI.auth returns early, stale token survives logout",
+  "fix_example": "Clear user state and tokens regardless of auth IPC presence",
+  "trap": "Browser environment where auth API object is always available",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Iktahana/illusions",
+    "pr_number": 1586,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/Iktahana/illusions/pull/1586#discussion_r3389226607 at lib/auth/use-auth-session.ts:218.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

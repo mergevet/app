@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-positive-sample-crashes-distribution",
+  "bank": "production",
+  "language": "Python",
+  "class": "empty-positive-sample-crashes-distribution",
+  "category": "data-integrity",
+  "trigger": "Sample has no positive values after filtering",
+  "guard_missing": "Filter order to samples present in grouped values",
+  "root_cause": "Sample has no positive values after filtering",
+  "example": "order includes empty sample, indexing values raises crash",
+  "fix_example": "Filter order to samples present in grouped values",
+  "trap": "Every sample keeps at least one positive value",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bigbio/mokume",
+    "pr_number": 111,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by timosachsenberg (MIT); verbatim comment not stored. Source: https://github.com/bigbio/mokume/pull/111#discussion_r4465285829 at python/mokume/plotting/distributions.py:165.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

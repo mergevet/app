@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ps-failure-treated-as-no-processes",
+  "bank": "production",
+  "language": "Python",
+  "class": "ps-failure-treated-as-no-processes",
+  "category": "api-contract",
+  "trigger": "ps command fails and its nonzero exit code is ignored",
+  "guard_missing": "Check ps exit status before treating empty output as done",
+  "root_cause": "ps command fails and its nonzero exit code is ignored",
+  "example": "Ctrl-C kills ps, empty output ends polling loop early",
+  "fix_example": "Check ps exit status before treating empty output as done",
+  "trap": "Successful ps returning empty process list genuinely means no processes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "alberba/monirust",
+    "pr_number": 134,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by alberba (MIT); verbatim comment not stored. Source: https://github.com/alberba/monirust/pull/134#discussion_r5049481844 at scripts/without.py:274.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

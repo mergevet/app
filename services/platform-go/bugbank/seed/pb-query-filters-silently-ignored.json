@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-query-filters-silently-ignored",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "query-filters-silently-ignored",
+  "category": "api-contract",
+  "trigger": "Stream endpoint receives machineId and workspaceId query params",
+  "guard_missing": "Apply machineId and workspaceId filters when querying events",
+  "root_cause": "Stream endpoint receives machineId and workspaceId query params",
+  "example": "client filtering by machineId receives events from all machines",
+  "fix_example": "Apply machineId and workspaceId filters when querying events",
+  "trap": "Request without query parameters where unfiltered stream is intended",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "codervisor/devlog",
+    "pr_number": 62,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/codervisor/devlog/pull/62#discussion_r2484786791 at apps/web/app/api/events/stream/route.ts:83.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

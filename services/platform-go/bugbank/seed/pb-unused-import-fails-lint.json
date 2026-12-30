@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unused-import-fails-lint",
+  "bank": "production",
+  "language": "Python",
+  "class": "unused-import-fails-lint",
+  "category": "data-integrity",
+  "trigger": "TokenPayload imported only for type hints in module",
+  "guard_missing": "Remove unused import or use it at runtime",
+  "root_cause": "TokenPayload imported only for type hints in module",
+  "example": "unused import triggers F401 lint failure in CI",
+  "fix_example": "Remove unused import or use it at runtime",
+  "trap": "Type-only import guarded under TYPE_CHECKING block",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nokia-wroclaw/innovativeproject-pm-generator",
+    "pr_number": 40,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/nokia-wroclaw/innovativeproject-pm-generator/pull/40#discussion_r3398702864 at apps/backend/app/services/s3/visualization.py:13.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

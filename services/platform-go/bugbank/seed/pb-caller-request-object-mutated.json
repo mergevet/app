@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-caller-request-object-mutated",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "caller-request-object-mutated",
+  "category": "data-integrity",
+  "trigger": "httpRequest mutates caller provided request object setting duplex",
+  "guard_missing": "Clone request object before setting duplex property",
+  "root_cause": "httpRequest mutates caller provided request object setting duplex",
+  "example": "shared request object reused later carries unexpected duplex field",
+  "fix_example": "Clone request object before setting duplex property",
+  "trap": "Request object created fresh per call by caller",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/vscode-docker-extensibility",
+    "pr_number": 356,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/vscode-docker-extensibility/pull/356#discussion_r3089163190 at packages/vscode-docker-registries/src/utils/httpRequest.ts:46.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

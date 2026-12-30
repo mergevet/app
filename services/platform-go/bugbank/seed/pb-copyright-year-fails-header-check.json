@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-copyright-year-fails-header-check",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "copyright-year-fails-header-check",
+  "category": "error-handling",
+  "trigger": "pnpm headers:check runs on touched source files",
+  "guard_missing": "Update copyright end year to 2026 in headers",
+  "root_cause": "pnpm headers:check runs on touched source files",
+  "example": "headers check fails on three touched launcher source files",
+  "fix_example": "Update copyright end year to 2026 in headers",
+  "trap": "Header check only runs in separate pnpm script",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eclipse-glsp/glsp-server-node",
+    "pr_number": 150,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tortmayr (NOASSERTION); verbatim comment not stored. Source: https://github.com/eclipse-glsp/glsp-server-node/pull/150#discussion_r3860873610 at packages/server/src/node/launch/socket-server-launcher.ts:1.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

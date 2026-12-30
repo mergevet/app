@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-click-hit-test-rejects-offset-clicks",
+  "bank": "production",
+  "language": "Rust",
+  "class": "click-hit-test-rejects-offset-clicks",
+  "category": "api-contract",
+  "trigger": "Click hit test only checks element contains clicked point",
+  "guard_missing": "Match Hover check accepting ancestor or contained descendant",
+  "root_cause": "Click hit test only checks element contains clicked point",
+  "example": "offset click fails although same element passes Hover visibility gate",
+  "fix_example": "Match Hover check accepting ancestor or contained descendant",
+  "trap": "Click directly inside element where both containment checks agree",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "automators-com/flowproof",
+    "pr_number": 352,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/automators-com/flowproof/pull/352#discussion_r3696197938 at crates/flowproof-adapters/src/web.rs:2414.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

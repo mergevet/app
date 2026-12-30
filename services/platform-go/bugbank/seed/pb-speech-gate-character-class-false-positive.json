@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-speech-gate-character-class-false-positive",
+  "bank": "production",
+  "language": "Go",
+  "class": "speech-gate-character-class-false-positive",
+  "category": "api-contract",
+  "trigger": "Speech includes dollar sign or backtick characters",
+  "guard_missing": "Remove ordinary punctuation from denied character class",
+  "root_cause": "Speech includes dollar sign or backtick characters",
+  "example": "That costs five dollars sentence falsely rejected by gate",
+  "fix_example": "Remove ordinary punctuation from denied character class",
+  "trap": "Actual code-like placeholder syntax intended to be denied",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lancekrogers/samantha",
+    "pr_number": 207,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by obey-agent (Apache-2.0); verbatim comment not stored. Source: https://github.com/lancekrogers/samantha/pull/207#discussion_r3732089317 at internal/pipeline/voicegate.go:35.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-useref-missing-initial-value-type-error",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "useref-missing-initial-value-type-error",
+  "category": "ui-state",
+  "trigger": "useRef declared without initial value in component",
+  "guard_missing": "Pass null initial value to useRef generic",
+  "root_cause": "useRef declared without initial value in component",
+  "example": "TypeScript error disappears once ref initialized with null",
+  "fix_example": "Pass null initial value to useRef generic",
+  "trap": "File compiles only when tsconfig strictness relaxes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GovTechSG/sgds-govtech-react",
+    "pr_number": 86,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by clukhei (MIT); verbatim comment not stored. Source: https://github.com/GovTechSG/sgds-govtech-react/pull/86#discussion_r831757778 at src/FileUpload/FileUpload.tsx:30.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

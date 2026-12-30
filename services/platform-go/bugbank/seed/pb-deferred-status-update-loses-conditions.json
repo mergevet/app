@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-deferred-status-update-loses-conditions",
+  "bank": "production",
+  "language": "Go",
+  "class": "deferred-status-update-loses-conditions",
+  "category": "api-contract",
+  "trigger": "syncWorkerMCPStatus fails before deferred status update",
+  "guard_missing": "Record status conditions even when sync worker fails",
+  "root_cause": "syncWorkerMCPStatus fails before deferred status update",
+  "example": "conditions lost because status update deferred too late",
+  "fix_example": "Record status conditions even when sync worker fails",
+  "trap": "Happy path sync always succeeds in tests",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openshift/node-observability-operator",
+    "pr_number": 99,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by alebedev87 (Apache-2.0); verbatim comment not stored. Source: https://github.com/openshift/node-observability-operator/pull/99#discussion_r1004849939 at pkg/operator/controller/machineconfig/controller.go:241.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "protocol-spec"
+    ]
+  }
+}

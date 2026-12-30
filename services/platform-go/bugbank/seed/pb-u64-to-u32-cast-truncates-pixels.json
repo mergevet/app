@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-u64-to-u32-cast-truncates-pixels",
+  "bank": "production",
+  "language": "Rust",
+  "class": "u64-to-u32-cast-truncates-pixels",
+  "category": "ui-state",
+  "trigger": "to_px parsed as u64 then truncated by u32 cast",
+  "guard_missing": "Validate u64 fits u32 or reject oversized pixel values",
+  "root_cause": "to_px parsed as u64 then truncated by u32 cast",
+  "example": "trace pixel coordinate above u32 max truncates to wrong value",
+  "fix_example": "Validate u64 fits u32 or reject oversized pixel values",
+  "trap": "Pixel values bounded to screen dimensions well below u32 max",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "automators-com/flowproof",
+    "pr_number": 361,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/automators-com/flowproof/pull/361#discussion_r3696473167 at crates/flowproof-replay/src/lib.rs:2038.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

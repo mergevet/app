@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-forwarded-accept-encoding-undecoded",
+  "bank": "production",
+  "language": "Rust",
+  "class": "forwarded-accept-encoding-undecoded",
+  "category": "data-integrity",
+  "trigger": "Proxy forwards client Accept-Encoding while its HTTP client lacks gzip support",
+  "guard_missing": "Strip Accept-Encoding from forwarded request or enable decoding",
+  "root_cause": "Proxy forwards client Accept-Encoding while its HTTP client lacks gzip support",
+  "example": "Client requests gzip; gateway responds compressed; proxy forwards undecoded bytes",
+  "fix_example": "Strip Accept-Encoding from forwarded request or enable decoding",
+  "trap": "Not a bug when ureq build enables gzip decoding features",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AI-native-Systems-Research/scratchy",
+    "pr_number": 713,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by paulcastro (Apache-2.0); verbatim comment not stored. Source: https://github.com/AI-native-Systems-Research/scratchy/pull/713#discussion_r4393511876 at crates/cli/scr/src/commands/launch_proxy.rs:118.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

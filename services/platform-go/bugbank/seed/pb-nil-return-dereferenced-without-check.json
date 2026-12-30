@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nil-return-dereferenced-without-check",
+  "bank": "production",
+  "language": "Go",
+  "class": "nil-return-dereferenced-without-check",
+  "category": "api-contract",
+  "trigger": "Function returns nil metrics value on certain cgroup paths",
+  "guard_missing": "Return error or empty value instead of nil pointer",
+  "root_cause": "Function returns nil metrics value on certain cgroup paths",
+  "example": "caller uses returned value without nil check causing panic",
+  "fix_example": "Return error or empty value instead of nil pointer",
+  "trap": "Callers all check nil before dereferencing result",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "elastic/elastic-agent-system-metrics",
+    "pr_number": 224,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by AndersonQ (Apache-2.0); verbatim comment not stored. Source: https://github.com/elastic/elastic-agent-system-metrics/pull/224#discussion_r2144386117 at report/metrics_file_descriptors.go:43.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

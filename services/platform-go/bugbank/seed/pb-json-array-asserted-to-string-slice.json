@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-json-array-asserted-to-string-slice",
+  "bank": "production",
+  "language": "Go",
+  "class": "json-array-asserted-to-string-slice",
+  "category": "data-integrity",
+  "trigger": "GetJSONValue unmarshals JSON keyword arrays as any slice",
+  "guard_missing": "Convert any slice elements to strings before assertion",
+  "root_cause": "GetJSONValue unmarshals JSON keyword arrays as any slice",
+  "example": "keywords assertion always fails so shopware detection never runs",
+  "fix_example": "Convert any slice elements to strings before assertion",
+  "trap": "Value actually decoded directly into string slice type",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "platformsh/platformify",
+    "pr_number": 262,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/platformsh/platformify/pull/262#discussion_r2976451317 at discovery/stack.go:167.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

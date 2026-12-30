@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-manifest-check-passes-with-empty-comparison",
+  "bank": "production",
+  "language": "Python",
+  "class": "manifest-check-passes-with-empty-comparison",
+  "category": "api-contract",
+  "trigger": "Manifest comparison glob matches no files",
+  "guard_missing": "Fail when expected manifest set is empty",
+  "root_cause": "Manifest comparison glob matches no files",
+  "example": "empty glob makes equality check pass vacuously",
+  "fix_example": "Fail when expected manifest set is empty",
+  "trap": "Glob matches expected manifest files",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kalonji-tools/oxitest",
+    "pr_number": 2186,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by snregales (MIT); verbatim comment not stored. Source: https://github.com/kalonji-tools/oxitest/pull/2186#discussion_r3792299134 at scripts/check_artifact.py:55.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

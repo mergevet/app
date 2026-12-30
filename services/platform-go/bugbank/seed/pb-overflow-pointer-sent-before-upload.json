@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-overflow-pointer-sent-before-upload",
+  "bank": "production",
+  "language": "Python",
+  "class": "overflow-pointer-sent-before-upload",
+  "category": "security",
+  "trigger": "Reply text overflowed and upload happens after pointer message",
+  "guard_missing": "Send pointer only after upload succeeds or retry on failure",
+  "root_cause": "Reply text overflowed and upload happens after pointer message",
+  "example": "upload failure leaves user with truncated reply but attached promise",
+  "fix_example": "Send pointer only after upload succeeds or retry on failure",
+  "trap": "Upload succeeds before pointer sent, full reply attached",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "chengcli/fridica",
+    "pr_number": 21,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/chengcli/fridica/pull/21#discussion_r4098989032 at src/fridica/replies.py:49.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

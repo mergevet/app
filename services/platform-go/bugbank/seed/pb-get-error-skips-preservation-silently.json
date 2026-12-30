@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-get-error-skips-preservation-silently",
+  "bank": "production",
+  "language": "Go",
+  "class": "get-error-skips-preservation-silently",
+  "category": "data-integrity",
+  "trigger": "clientInfra Get returns transient or RBAC error",
+  "guard_missing": "Treat only NotFound as absent, return other errors",
+  "root_cause": "clientInfra Get returns transient or RBAC error",
+  "example": "network error skips preservation then patch overwrites repoURL",
+  "fix_example": "Treat only NotFound as absent, return other errors",
+  "trap": "Get error specifically NotFound indicating truly absent app",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "platform-mesh/platform-mesh-operator",
+    "pr_number": 343,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by aaronschweig (Apache-2.0); verbatim comment not stored. Source: https://github.com/platform-mesh/platform-mesh-operator/pull/343#discussion_r3219235882 at pkg/subroutines/deployment_helpers.go:291.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-comment-visitor-unreachable-in-traversal",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "comment-visitor-unreachable-in-traversal",
+  "category": "security",
+  "trigger": "Traversal visits only program body so comment visitor never runs",
+  "guard_missing": "Reject comment visitors or traverse comment nodes explicitly",
+  "root_cause": "Traversal visits only program body so comment visitor never runs",
+  "example": "Rule defines Comment visitor and silently never fires on files",
+  "fix_example": "Reject comment visitors or traverse comment nodes explicitly",
+  "trap": "Not a bug when documentation states comments are out of scope",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eslint/shell",
+    "pr_number": 3,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/eslint/shell/pull/3#discussion_r4125665801 at src/types.ts:467.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

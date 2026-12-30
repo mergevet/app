@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-info-logger-routed-through-console-warn",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "info-logger-routed-through-console-warn",
+  "category": "api-contract",
+  "trigger": "Logger info and debug methods emit warnings to stderr instead",
+  "guard_missing": "Map logger levels to matching console methods stdout stderr",
+  "root_cause": "Logger info and debug methods emit warnings to stderr instead",
+  "example": "Info logs land in stderr warnings breaking log level filters",
+  "fix_example": "Map logger levels to matching console methods stdout stderr",
+  "trap": "Not a bug when logger intentionally sends all output to stderr",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Hack23/cia-compliance-manager",
+    "pr_number": 1224,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/Hack23/cia-compliance-manager/pull/1224#discussion_r3307765334 at src/utils/logger.ts:56.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

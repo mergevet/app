@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-legacy-parametric-elements-dropped",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "legacy-parametric-elements-dropped",
+  "category": "api-contract",
+  "trigger": "Old duc file contains parametric elements in FlatBuffers union",
+  "guard_missing": "Keep parsing case or migrate parametric elements to model elements",
+  "root_cause": "Old duc file contains parametric elements in FlatBuffers union",
+  "example": "parametric elements silently dropped during binary parsing",
+  "fix_example": "Keep parsing case or migrate parametric elements to model elements",
+  "trap": "Union still lists deprecated variant so schema looks supported",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ducflair/duc",
+    "pr_number": 177,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/ducflair/duc/pull/177#discussion_r2784286196 at packages/ducjs/src/parse.ts:1280.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

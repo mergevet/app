@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ignored-context-ok-nil-writer-panics",
+  "bank": "production",
+  "language": "Go",
+  "class": "ignored-context-ok-nil-writer-panics",
+  "category": "error-handling",
+  "trigger": "Color context lookup ok ignored leaving nil stderr writer",
+  "guard_missing": "Check ok and fall back to default output writer",
+  "root_cause": "Color context lookup ok ignored leaving nil stderr writer",
+  "example": "Running questions without colors context panics writing to nil stderr",
+  "fix_example": "Check ok and fall back to default output writer",
+  "trap": "Not a bug when context always carries color writer upstream",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "platformsh/platformify",
+    "pr_number": 263,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/platformsh/platformify/pull/263#discussion_r2976463352 at internal/question/working_directory.go:22.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-flat-config-parser-misplaced",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "flat-config-parser-misplaced",
+  "category": "api-contract",
+  "trigger": "ESLint flat config nests parser under parserOptions",
+  "guard_missing": "Move parser setting to languageOptions parser field",
+  "root_cause": "ESLint flat config nests parser under parserOptions",
+  "example": "configured parser ignored causing wrong syntax parsing",
+  "fix_example": "Move parser setting to languageOptions parser field",
+  "trap": "Legacy eslintrc config format where parserOptions applies",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tarkovtracker-org/TarkovTracker-Archive",
+    "pr_number": 137,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/tarkovtracker-org/TarkovTracker-Archive/pull/137#discussion_r2501659647 at eslint.config.js:85.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

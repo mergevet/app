@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-undefined-value-rendered-into-href",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "undefined-value-rendered-into-href",
+  "category": "ui-state",
+  "trigger": "Link href prop receives undefined instead of empty string",
+  "guard_missing": "Default href to empty string when target is undefined",
+  "root_cause": "Link href prop receives undefined instead of empty string",
+  "example": "anchor renders href undefined literal and navigates to wrong page",
+  "fix_example": "Default href to empty string when target is undefined",
+  "trap": "Link target always defined so string interpolation safe",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sitecorelabs/xmcloud-foundation-head-dev",
+    "pr_number": 70,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sc-ruslanmatkovskyi (unknown); verbatim comment not stored. Source: https://github.com/sitecorelabs/xmcloud-foundation-head-dev/pull/70#discussion_r1103005446 at src/sxastarter/src/components/play-travel/PageCard.tsx:72.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

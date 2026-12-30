@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-exported-name-not-defined",
+  "bank": "production",
+  "language": "Python",
+  "class": "exported-name-not-defined",
+  "category": "security",
+  "trigger": "Wildcard import reads names listed in __all__",
+  "guard_missing": "Define or lazily export get_redactor before listing",
+  "root_cause": "Wildcard import reads names listed in __all__",
+  "example": "import fails looking up undefined exported name",
+  "fix_example": "Define or lazily export get_redactor before listing",
+  "trap": "Targeted imports bypass __all__ export check",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "zircote/git-notes-memory",
+    "pr_number": 27,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/zircote/git-notes-memory/pull/27#discussion_r2647456273 at src/git_notes_memory/security/__init__.py:46.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}
