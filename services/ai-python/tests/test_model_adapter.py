@@ -492,6 +492,12 @@ class SystemPromptCoverageTests(unittest.TestCase):
         self.assertIn("not an exact quote", _SYSTEM_PROMPT)
         self.assertIn("missing guard", _SYSTEM_PROMPT)
 
+    def test_prompt_asks_title_to_name_exact_mechanism(self):
+        from model_adapter import _SYSTEM_PROMPT
+
+        self.assertIn("name the mechanism in plain words", _SYSTEM_PROMPT)
+        self.assertIn("<symbol> operator", _SYSTEM_PROMPT)
+
     def test_prompt_allows_empty_findings_for_disproved_suspicions(self):
         from model_adapter import _SYSTEM_PROMPT
 
