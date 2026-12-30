@@ -3,7 +3,9 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-RUN npm run build && rm -f previous-assets/.gitkeep && { ls dist/assets; ls previous-assets; } | sort -u > dist/asset-manifest.txt
+ARG VITE_POSTHOG_KEY
+ARG VITE_POSTHOG_HOST
+ENV VITE_POSTHOG_KEY=\ VITE_POSTHOG_HOST=\nRUN npm run build && rm -f previous-assets/.gitkeep && { ls dist/assets; ls previous-assets; } | sort -u > dist/asset-manifest.txt
 
 FROM nginxinc/nginx-unprivileged:1.27-alpine
 ARG VCS_REF=unknown

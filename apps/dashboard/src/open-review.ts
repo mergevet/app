@@ -18,6 +18,7 @@ import {
 } from './session-reviews'
 import { GITHUB_APP_INSTALL_URL, INSTALL_COMMANDS } from './site-config'
 import { showToast } from './toast'
+import { captureEvent } from './posthog'
 
 const severityOrder = ['critical', 'high', 'medium', 'low', 'info'] as const
 const terminalStatuses = new Set(['completed', 'failed', 'cancelled'])
@@ -2171,12 +2172,19 @@ export function mountOpenReviewPage(root: HTMLElement, options: MountOpenReviewO
     const onMountAbort = (): void => runController.abort()
     mountController.signal.addEventListener('abort', onMountAbort, { once: true })
 
+    captureEvent('review_started', { kind, mode })
     mountInitialPendingView('Submitting review', pendingDetail)
     void (async () => {
       try {
         const submitted = await postOpenReview(requestBody, runController.signal)
         recordSessionResult(submitted, kind, runEpoch)
         const finalResult = await pollUntilTerminal(submitted, kind, runController.signal, runEpoch)
+        captureEvent('review_completed', {
+          kind,
+          mode,
+          status: finalResult.status,
+          findings_count: finalResult.findings?.length ?? 0,
+        })
         recordSessionResult(finalResult, kind, runEpoch)
         renderResult(output, finalResult, mountController.signal)
       } catch (error) {

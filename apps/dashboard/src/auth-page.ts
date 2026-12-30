@@ -18,6 +18,7 @@ import {
 import { afterLogin } from './organization-picker'
 import { createBrandLogo } from './brand-mark'
 import { createPublicFooter, createPublicHeader } from './public-chrome'
+import { captureEvent, identifyUser } from './posthog'
 
 export type AuthMode = 'login' | 'signup'
 
@@ -575,6 +576,11 @@ export function mountAuthPage(
 
       void request
         .then((user) => {
+          identifyUser(user.id)
+          captureEvent(activeMode === 'signup' ? 'signup_completed' : 'login_completed', {
+            plan: user.plan,
+            auth_provider: user.auth_provider ?? 'password',
+          })
           if (signal.aborted) return
           submitting = false
           syncModeUi()
