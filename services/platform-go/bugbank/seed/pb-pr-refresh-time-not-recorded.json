@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pr-refresh-time-not-recorded",
+  "bank": "production",
+  "language": "Rust",
+  "class": "pr-refresh-time-not-recorded",
+  "category": "api-contract",
+  "trigger": "Lists refreshed timestamp only updated on issue success not PR success",
+  "guard_missing": "Update the refresh timestamp when either list fetch succeeds",
+  "root_cause": "Lists refreshed timestamp only updated on issue success not PR success",
+  "example": "PR list refreshes after a lagging issue failure and status bar shows stale age",
+  "fix_example": "Update the refresh timestamp when either list fetch succeeds",
+  "trap": "Issue and PR lists always refresh together in one success path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "td72/vig",
+    "pr_number": 179,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/td72/vig/pull/179#discussion_r3965865821 at src/github/state.rs:542.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

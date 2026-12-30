@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-removed-config-key-silently-ignored",
+  "bank": "production",
+  "language": "Python",
+  "class": "removed-config-key-silently-ignored",
+  "category": "concurrency",
+  "trigger": "Removed config field makes old configs silently drop their block",
+  "guard_missing": "Reject unknown config keys or warn on removed sections",
+  "root_cause": "Removed config field makes old configs silently drop their block",
+  "example": "Third party config with commands block silently loses behavior without error",
+  "fix_example": "Reject unknown config keys or warn on removed sections",
+  "trap": "Removed key documented deprecation and migration not needed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "iclinic/afyapowers-plugin-dev",
+    "pr_number": 16,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/iclinic/afyapowers-plugin-dev/pull/16#discussion_r3260883709 at sync.py:24.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

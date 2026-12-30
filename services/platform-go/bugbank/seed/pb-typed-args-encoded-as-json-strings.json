@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-typed-args-encoded-as-json-strings",
+  "bank": "production",
+  "language": "Rust",
+  "class": "typed-args-encoded-as-json-strings",
+  "category": "api-contract",
+  "trigger": "Fixed arguments encoded as JSON strings fail Bool and collection parameter decoding",
+  "guard_missing": "Convert fixed values according to inferred parameter kinds before decoding",
+  "root_cause": "Fixed arguments encoded as JSON strings fail Bool and collection parameter decoding",
+  "example": "--arg enabled=true and --arg ports=[\"p1\"] fail for Bool and typed collection parameters",
+  "fix_example": "Convert fixed values according to inferred parameter kinds before decoding",
+  "trap": "All fixed parameters are string-encoded scalar kinds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jordan-dimov/morpholog",
+    "pr_number": 649,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/jordan-dimov/morpholog/pull/649#discussion_r4437613607 at crates/morpholog-cli/src/commands/generate_days.rs:207.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

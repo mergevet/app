@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-displaying-cleared-before-event-emit",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "displaying-cleared-before-event-emit",
+  "category": "ui-state",
+  "trigger": "Displaying flag is cleared before the DISPLAYED event invokes listeners",
+  "guard_missing": "Clear the displaying flag after the displayed event completes",
+  "root_cause": "Displaying flag is cleared before the DISPLAYED event invokes listeners",
+  "example": "Listener calling display re-entrantly starts a second render instead of reusing the in-flight promise",
+  "fix_example": "Clear the displaying flag after the displayed event completes",
+  "trap": "Displayed listeners never call display synchronously",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "likecoin/epub.ts",
+    "pr_number": 38,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/likecoin/epub.ts/pull/38#discussion_r3703279970 at src/managers/views/iframe.ts:639.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-undecided-shell-denial-reported-user-rejected",
+  "bank": "production",
+  "language": "Python",
+  "class": "undecided-shell-denial-reported-user-rejected",
+  "category": "error-handling",
+  "trigger": "Any truthy user feedback is reported to the model as if the user rejected",
+  "guard_missing": "Treat PermissionNotDecided results separately from a real user rejection",
+  "root_cause": "Any truthy user feedback is reported to the model as if the user rejected",
+  "example": "Cancelled shell approval dialog reaches the model with user rejected feedback",
+  "fix_example": "Treat PermissionNotDecided results separately from a real user rejection",
+  "trap": "Approval prompts only ever return explicit approve or reject feedback",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mpfaffenberger/code_puppy_core_plugins",
+    "pr_number": 113,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by AndrewTilson (MIT); verbatim comment not stored. Source: https://github.com/mpfaffenberger/code_puppy_core_plugins/pull/113#discussion_r4434164532 at code_puppy_core_plugins/acp/permissions.py:252.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cleanup-error-ignored-hides-cause",
+  "bank": "production",
+  "language": "Rust",
+  "class": "cleanup-error-ignored-hides-cause",
+  "category": "resource-lifecycle",
+  "trigger": "Stale worktree cleanup ignores remove and remove_dir_all errors before re-adding",
+  "guard_missing": "Log or return cleanup failure so later worktree add error keeps cause",
+  "root_cause": "Stale worktree cleanup ignores remove and remove_dir_all errors before re-adding",
+  "example": "Busy stale directory blocks remove; worktree add fails generic message hiding permission root cause",
+  "fix_example": "Log or return cleanup failure so later worktree add error keeps cause",
+  "trap": "Cleanup errors are impossible or later add error includes details",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Stephen-Collins-tech/hotspots",
+    "pr_number": 57,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Stephen-Collins-tech/hotspots/pull/57#discussion_r3015707040 at hotspots-core/src/git.rs:382.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

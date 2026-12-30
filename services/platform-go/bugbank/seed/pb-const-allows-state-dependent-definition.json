@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-const-allows-state-dependent-definition",
+  "bank": "production",
+  "language": "Rust",
+  "class": "const-allows-state-dependent-definition",
+  "category": "api-contract",
+  "trigger": "Const initializer validation accepts Defined calls whose body reads dynamic state",
+  "guard_missing": "Reject Defined references not proven constant in const initializers",
+  "root_cause": "Const initializer validation accepts Defined calls whose body reads dynamic state",
+  "example": "const pallet_allocated = (allocated(#pallet)) passes validation though allocated sums live allocation rows",
+  "fix_example": "Reject Defined references not proven constant in const initializers",
+  "trap": "Defined bodies only reference literals and other constants",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jordan-dimov/morpholog",
+    "pr_number": 755,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jordan-dimov (Apache-2.0); verbatim comment not stored. Source: https://github.com/jordan-dimov/morpholog/pull/755#discussion_r4531039754 at crates/morpholog-surface/src/parser/consts.rs:559.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

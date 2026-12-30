@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-delayed-replay-includes-future-leaves",
+  "bank": "production",
+  "language": "Rust",
+  "class": "delayed-replay-includes-future-leaves",
+  "category": "resource-lifecycle",
+  "trigger": "Delayed watcher filters events only by end bound ignoring requested time",
+  "guard_missing": "Bound events after requested time and before window end",
+  "root_cause": "Delayed watcher filters events only by end bound ignoring requested time",
+  "example": "Player who left seconds ago vanishes immediately for delayed spectator until clock catches up",
+  "fix_example": "Bound events both after requested time",
+  "trap": "Delayed replay filter clips events to requested time window",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "srp-survarium/skhid-srp",
+    "pr_number": 1537,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sushi-shi (GPL-3.0); verbatim comment not stored. Source: https://github.com/srp-survarium/skhid-srp/pull/1537#discussion_r4512153862 at srp-026g/servers/match-server/src/v026g/game/spectate.rs:1167.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nesting-unaware-end-scan-breaks-recovery",
+  "bank": "production",
+  "language": "Rust",
+  "class": "nesting-unaware-end-scan-breaks-recovery",
+  "category": "ui-state",
+  "trigger": "End marker scan stops at nested component end breaking recovery",
+  "guard_missing": "Track component nesting depth when skipping to matching end",
+  "root_cause": "End marker scan stops at nested component end breaking recovery",
+  "example": "Malformed event recovery stops at valarm end leaving remainder misparsed",
+  "fix_example": "Track component nesting depth when skipping to matching end",
+  "trap": "Parsed components never contain nested subcomponents",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hrniels/Eventix",
+    "pr_number": 43,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/hrniels/Eventix/pull/43#discussion_r3213239998 at libs/ical/src/util.rs:389.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-approval-delivery-resolves-session-again",
+  "bank": "production",
+  "language": "Rust",
+  "class": "approval-delivery-resolves-session-again",
+  "category": "security",
+  "trigger": "Approved guest prompt re-reads current shared session after waiting up to thirty seconds",
+  "guard_missing": "Pin the session at approval time and refuse delivery if it changed",
+  "root_cause": "Approved guest prompt re-reads current shared session after waiting up to thirty seconds",
+  "example": "Person switches thread during idle wait; approved guest text runs in another thread they never saw",
+  "fix_example": "Pin the session at approval time and refuse delivery if it changed",
+  "trap": "Agent process serves only one shared session at a time",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "penso/duet",
+    "pr_number": 27,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by penso (MIT); verbatim comment not stored. Source: https://github.com/penso/duet/pull/27#discussion_r4729821666 at crates/cli/src/acp/proxy.rs:316.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

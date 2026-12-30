@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-timeout-advance-unscheduled-next-player",
+  "bank": "production",
+  "language": "Rust",
+  "class": "timeout-advance-unscheduled-next-player",
+  "category": "api-contract",
+  "trigger": "Timeout advance clears player deadline without scheduling a timer for the next player",
+  "guard_missing": "Schedule the next player turn timeout when advancing on expiry",
+  "root_cause": "Timeout advance clears player deadline without scheduling a timer for the next player",
+  "example": "Next player never acts manually and the round stalls without further timeouts",
+  "fix_example": "Schedule the next player turn timeout when advancing on expiry",
+  "trap": "Clients schedule their own action timer for the next player",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "skharchikov/blackjack",
+    "pr_number": 46,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/skharchikov/blackjack/pull/46#discussion_r3254500779 at server/src/session/table_actor.rs:134.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

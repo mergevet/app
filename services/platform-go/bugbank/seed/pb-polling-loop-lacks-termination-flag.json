@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-polling-loop-lacks-termination-flag",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "polling-loop-lacks-termination-flag",
+  "category": "api-contract",
+  "trigger": "Polling loop has no termination condition checked between iterations",
+  "guard_missing": "Add running flag cleared by stop method to end loop",
+  "root_cause": "Polling loop has no termination condition checked between iterations",
+  "example": "Polling loop continues forever after stop because loop condition is constant",
+  "fix_example": "Add running flag cleared by stop method to end loop",
+  "trap": "Loop exits through thrown cancellation signal from outside",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "getwax/wax",
+    "pr_number": 200,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jacque006 (MIT); verbatim comment not stored. Source: https://github.com/getwax/wax/pull/200#discussion_r1479294084 at account-integrations/zkp/relayer/src/services/emailService.ts:29.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

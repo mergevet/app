@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-batch-decrement-applied-once-per-row",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "batch-decrement-applied-once-per-row",
+  "category": "data-integrity",
+  "trigger": "Batch update decrements vote_count once even when user has multiple votes in the batch",
+  "guard_missing": "Aggregate vote counts per user and space before decrementing",
+  "root_cause": "Batch update decrements vote_count once even when user has multiple votes in the batch",
+  "example": "Two deleted votes from one user subtract only one vote_count leaving count too high",
+  "fix_example": "Aggregate vote counts per user and space before decrementing",
+  "trap": "Each user can have at most one vote per space",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "snapshot-labs-archived/snapshot-sequencer",
+    "pr_number": 571,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/snapshot-labs-archived/snapshot-sequencer/pull/571#discussion_r2870525430 at src/helpers/deleteProposalVotes.ts:50.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

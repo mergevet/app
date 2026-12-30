@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-error-transformer-logs-and-throws",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "error-transformer-logs-and-throws",
+  "category": "error-handling",
+  "trigger": "Error transformer prints an application error and throws an exception at once",
+  "guard_missing": "Set suppressLog true so the exception is the only reported failure",
+  "root_cause": "Error transformer prints an application error and throws an exception at once",
+  "example": "Failed transaction shows duplicate app error output alongside the thrown exception",
+  "fix_example": "Set suppressLog true so the exception is the only reported failure",
+  "trap": "Error transformer is meant to both log and throw for visibility",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "algorandfoundation/algokit-utils-ts",
+    "pr_number": 597,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by meetthosar (MIT); verbatim comment not stored. Source: https://github.com/algorandfoundation/algokit-utils-ts/pull/597#discussion_r3814397598 at examples/concepts/transactions.algo.ts:243.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

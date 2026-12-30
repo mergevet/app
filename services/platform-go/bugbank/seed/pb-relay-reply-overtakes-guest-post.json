@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-relay-reply-overtakes-guest-post",
+  "bank": "production",
+  "language": "Rust",
+  "class": "relay-reply-overtakes-guest-post",
+  "category": "error-handling",
+  "trigger": "HTTP relay writes Applied reply directly so a reply can overtake a guest post",
+  "guard_missing": "Order host replies after pending guest posts on the relay stream",
+  "root_cause": "HTTP relay writes Applied reply directly so a reply can overtake a guest post",
+  "example": "Host reply arrives first and host drops the earlier guest post for good",
+  "fix_example": "Order host replies after pending guest posts on the relay stream",
+  "trap": "Relay stream preserves posting order for replies and guest posts",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "penso/duet",
+    "pr_number": 21,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by penso (MIT); verbatim comment not stored. Source: https://github.com/penso/duet/pull/21#discussion_r4729823799 at crates/cli/src/room.rs:314.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

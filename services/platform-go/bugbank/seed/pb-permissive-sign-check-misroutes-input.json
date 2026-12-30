@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-permissive-sign-check-misroutes-input",
+  "bank": "production",
+  "language": "Rust",
+  "class": "permissive-sign-check-misroutes-input",
+  "category": "ui-state",
+  "trigger": "Integer pre-check accepts signs anywhere so malformed tokens pass validation",
+  "guard_missing": "Validate numeric syntax strictly or let parse decide before returning",
+  "root_cause": "Integer pre-check accepts signs anywhere so malformed tokens pass validation",
+  "example": "Timestamp-like string passes loose integer check then fails with generic invalid integer error",
+  "fix_example": "Validate numeric syntax strictly or let parse decide before returning",
+  "trap": "Input grammar cannot overlap between integer and timestamp parsers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "spaceandtimefdn/sxt-proof-of-sql-sdk",
+    "pr_number": 158,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/spaceandtimefdn/sxt-proof-of-sql-sdk/pull/158#discussion_r2487781226 at src/base/serde/param.rs:124.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

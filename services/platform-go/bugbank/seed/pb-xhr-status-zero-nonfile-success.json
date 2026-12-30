@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-xhr-status-zero-nonfile-success",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "xhr-status-zero-nonfile-success",
+  "category": "api-contract",
+  "trigger": "XHR fallback treats status zero as success for non-file URLs too",
+  "guard_missing": "Restrict the status zero success case to file URLs",
+  "root_cause": "XHR fallback treats status zero as success for non-file URLs too",
+  "example": "Network failure reported with status zero resolves successfully when XHR serves an http URL",
+  "fix_example": "Restrict the status zero success case to file URLs",
+  "trap": "XHR is only used for file URLs where status zero is expected",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "likecoin/epub.ts",
+    "pr_number": 25,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/likecoin/epub.ts/pull/25#discussion_r3522633823 at src/utils/request.ts:63.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

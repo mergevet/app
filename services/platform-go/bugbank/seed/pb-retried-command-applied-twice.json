@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retried-command-applied-twice",
+  "bank": "production",
+  "language": "Rust",
+  "class": "retried-command-applied-twice",
+  "category": "data-integrity",
+  "trigger": "Request IDs are copied but never recorded so retried commands apply twice",
+  "guard_missing": "Store processed request IDs and deduplicate retried commands",
+  "root_cause": "Request IDs are copied but never recorded so retried commands apply twice",
+  "example": "Client retries Hit after a lost ack and both attempts apply turning one card into two",
+  "fix_example": "Store processed request IDs and deduplicate retried commands",
+  "trap": "Clients never retry a command after a lost acknowledgement",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "skharchikov/blackjack",
+    "pr_number": 46,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/skharchikov/blackjack/pull/46#discussion_r3254917514 at server/src/session/table_actor.rs:118.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

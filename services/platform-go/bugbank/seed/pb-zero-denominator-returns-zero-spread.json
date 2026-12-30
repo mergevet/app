@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zero-denominator-returns-zero-spread",
+  "bank": "production",
+  "language": "Rust",
+  "class": "zero-denominator-returns-zero-spread",
+  "category": "error-handling",
+  "trigger": "Spread calculation returns zero when minimum price is zero",
+  "guard_missing": "Distinguish all-zero prices from mixed zero and positive prices",
+  "root_cause": "Spread calculation returns zero when minimum price is zero",
+  "example": "One source reports zero and another positive price; spread returned zero boosts confidence",
+  "fix_example": "Distinguish all-zero prices from mixed zero and positive prices",
+  "trap": "Zero price filtered out before spread or all sources report zero together",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "joaquinbejar/market2nats",
+    "pr_number": 44,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/joaquinbejar/market2nats/pull/44#discussion_r3070035672 at crates/oracle/src/domain/pipeline.rs:146.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

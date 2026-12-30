@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unresolved-root-agent-marked-finished",
+  "bank": "production",
+  "language": "Python",
+  "class": "unresolved-root-agent-marked-finished",
+  "category": "error-handling",
+  "trigger": "Agent scan ignores roots that fail to resolve so running agents are reported finished",
+  "guard_missing": "Consult unresolved roots before declaring an agent finished or gone",
+  "root_cause": "Agent scan ignores roots that fail to resolve so running agents are reported finished",
+  "example": "Root path fails a re-read and its running agent is booked finished freeing its bay",
+  "fix_example": "Consult unresolved roots before declaring an agent finished or gone",
+  "trap": "Roots in review.repo_roots always resolve while agents are running",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "latekvo/Diplomat",
+    "pr_number": 253,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by latekvo (unknown); verbatim comment not stored. Source: https://github.com/latekvo/Diplomat/pull/253#discussion_r4523991940 at packages/diplomat-platform/linux/diplomat_app/probes.py:678.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

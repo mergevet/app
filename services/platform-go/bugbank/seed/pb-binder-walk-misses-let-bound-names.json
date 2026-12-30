@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-binder-walk-misses-let-bound-names",
+  "bank": "production",
+  "language": "Rust",
+  "class": "binder-walk-misses-let-bound-names",
+  "category": "ui-state",
+  "trigger": "Name collector walks only variable terms and ignores names introduced by let for binders",
+  "guard_missing": "Collect let, for, binder and transformation introduced names during validation",
+  "root_cause": "Name collector walks only variable terms and ignores names introduced by let for binders",
+  "example": "Valid short form using a let-bound name fails validation because the name is not collected",
+  "fix_example": "Collect let, for, binder and transformation introduced names during validation",
+  "trap": "All names in scope come from Slot or Value variable terms",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jordan-dimov/morpholog",
+    "pr_number": 752,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jordan-dimov (Apache-2.0); verbatim comment not stored. Source: https://github.com/jordan-dimov/morpholog/pull/752#discussion_r4527777589 at crates/morpholog-surface/src/parser/mint.rs:37.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-advisory-check-fails-on-missing-frontmatter",
+  "bank": "production",
+  "language": "Go",
+  "class": "advisory-check-fails-on-missing-frontmatter",
+  "category": "api-contract",
+  "trigger": "Advisory version check returns failed result when frontmatter or version is missing",
+  "guard_missing": "Return a warning status with a passing result for missing metadata",
+  "root_cause": "Advisory version check returns failed result when frontmatter or version is missing",
+  "example": "Skill without frontmatter fails spec compliance despite the advisory rule",
+  "fix_example": "Return a warning status with a passing result for missing metadata",
+  "trap": "Spec compliance treats warnings as failures",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "spboyer/waza-orig",
+    "pr_number": 433,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/spboyer/waza-orig/pull/433#discussion_r2854170457 at internal/checks/spec_checks.go:338.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

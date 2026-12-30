@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fallback-rebaselines-instead-of-anchor",
+  "bank": "production",
+  "language": "Python",
+  "class": "fallback-rebaselines-instead-of-anchor",
+  "category": "data-integrity",
+  "trigger": "Timeout fallback resumes calibration from current time instead of returned anchor",
+  "guard_missing": "Baseline timing field to confirmed anchor timestamp returned by wait",
+  "root_cause": "Timeout fallback resumes calibration from current time instead of returned anchor",
+  "example": "ON accepted twelve seconds after two second start measures duration ten seconds short",
+  "fix_example": "Baseline timing field to confirmed anchor timestamp returned by wait",
+  "trap": "Fallback always returns current monotonic time as anchor",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Sese-Schneider/ha-cover-time-based",
+    "pr_number": 343,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Sese-Schneider/ha-cover-time-based/pull/343#discussion_r4992779306 at custom_components/cover_time_based/cover_calibration.py:193.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

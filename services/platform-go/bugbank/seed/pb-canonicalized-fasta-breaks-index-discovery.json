@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-canonicalized-fasta-breaks-index-discovery",
+  "bank": "production",
+  "language": "Python",
+  "class": "canonicalized-fasta-breaks-index-discovery",
+  "category": "concurrency",
+  "trigger": "Canonicalizing the FASTA filename changes which companion index is discovered",
+  "guard_missing": "Validate FASTA and its original-filename derived index independently",
+  "root_cause": "Canonicalizing the FASTA filename changes which companion index is discovered",
+  "example": "Symlink alias.fa to reference.fa finds alias.fa.fai but lookup needs reference.fa.fai",
+  "fix_example": "Validate FASTA and its original-filename derived index independently",
+  "trap": "Companion index files always sit beside the canonical target path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "palakpsheth/VarDictRust",
+    "pr_number": 235,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/palakpsheth/VarDictRust/pull/235#discussion_r5051599683 at harness/build_builtin_hotspots.py:1804.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

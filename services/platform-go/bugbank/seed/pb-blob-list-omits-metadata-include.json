@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-blob-list-omits-metadata-include",
+  "bank": "production",
+  "language": "Go",
+  "class": "blob-list-omits-metadata-include",
+  "category": "api-contract",
+  "trigger": "Flat blob listing uses nil options so blob metadata is never populated",
+  "guard_missing": "Request metadata inclusion in the list pager options",
+  "root_cause": "Flat blob listing uses nil options so blob metadata is never populated",
+  "example": "findBlobByMetadata receives empty metadata for every blob and the fallback never matches",
+  "fix_example": "Request metadata inclusion in the list pager options",
+  "trap": "Azure list blobs returns metadata by default without asking",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "spboyer/waza-orig",
+    "pr_number": 473,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/spboyer/waza-orig/pull/473#discussion_r2866173773 at internal/storage/azure_blob.go:273.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

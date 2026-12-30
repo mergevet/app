@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-raw-size-check-ignores-json-escapes",
+  "bank": "production",
+  "language": "Rust",
+  "class": "raw-size-check-ignores-json-escapes",
+  "category": "security",
+  "trigger": "Handoff size limit counts raw bytes before JSON escaping control characters",
+  "guard_missing": "Check serialized JSON frame size against relay maximum before offering",
+  "root_cause": "Handoff size limit counts raw bytes before JSON escaping control characters",
+  "example": "Text with many escape characters passes 256 KiB check then exceeds 1 MiB relay frame",
+  "fix_example": "Check serialized JSON frame size against relay maximum before offering",
+  "trap": "Transport frames binary payload unchanged without escaping growth",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "penso/duet",
+    "pr_number": 22,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by penso (MIT); verbatim comment not stored. Source: https://github.com/penso/duet/pull/22#discussion_r4729820213 at crates/cli/src/handoff/mod.rs:92.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

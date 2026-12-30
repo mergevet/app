@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-promise-string-type-hides-undefined",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "promise-string-type-hides-undefined",
+  "category": "api-contract",
+  "trigger": "Function can return undefined but its declared type promises a string",
+  "guard_missing": "Widen the return type to Promise string or undefined to match behavior",
+  "root_cause": "Function can return undefined but its declared type promises a string",
+  "example": "Caller awaiting the promise receives undefined despite the string only signature",
+  "fix_example": "Widen the return type to Promise string or undefined to match behavior",
+  "trap": "tx is always defined when the function returns",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "iotaledger-archive/integration-services",
+    "pr_number": 615,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Schereo (Apache-2.0); verbatim comment not stored. Source: https://github.com/iotaledger-archive/integration-services/pull/615#discussion_r931841786 at api/ssi-bridge/src/services/ssi-service.ts:136.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

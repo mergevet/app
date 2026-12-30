@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-quoted-string-length-lt-two-panics",
+  "bank": "production",
+  "language": "Rust",
+  "class": "quoted-string-length-lt-two-panics",
+  "category": "api-contract",
+  "trigger": "Single character quote string passes quote checks then slices and panics",
+  "guard_missing": "Reject quoted strings shorter than two characters before slicing",
+  "root_cause": "Single character quote string passes quote checks then slices and panics",
+  "example": "Parameter value double quote causes a panic instead of a parse error",
+  "fix_example": "Reject quoted strings shorter than two characters before slicing",
+  "trap": "A quoted parameter always contains at least one character between quotes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "spaceandtimefdn/sxt-proof-of-sql-sdk",
+    "pr_number": 158,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/spaceandtimefdn/sxt-proof-of-sql-sdk/pull/158#discussion_r2482503810 at src/base/serde/param.rs:131.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

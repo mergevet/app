@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-open-failure-leaves-ready-pending",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "open-failure-leaves-ready-pending",
+  "category": "api-contract",
+  "trigger": "Failed open on a book constructed without URL never rejects opened or ready",
+  "guard_missing": "Reject opened and loading promises inside open failure handling",
+  "root_cause": "Failed open on a book constructed without URL never rejects opened or ready",
+  "example": "Consumer awaiting book.opened after a failed later open hangs forever",
+  "fix_example": "Reject opened and loading promises inside open failure handling",
+  "trap": "Book.open is only ever called from the constructor auto-open path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "likecoin/epub.ts",
+    "pr_number": 26,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/likecoin/epub.ts/pull/26#discussion_r3523729067 at src/book.ts:312.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

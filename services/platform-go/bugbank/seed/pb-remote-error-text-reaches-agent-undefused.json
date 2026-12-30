@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-remote-error-text-reaches-agent-undefused",
+  "bank": "production",
+  "language": "Rust",
+  "class": "remote-error-text-reaches-agent-undefused",
+  "category": "api-contract",
+  "trigger": "Remote JSON-RPC error message is returned to the agent without defusing",
+  "guard_missing": "Apply the same defuse and length cap used for tool-result text",
+  "root_cause": "Remote JSON-RPC error message is returned to the agent without defusing",
+  "example": "Relay returns initialize error containing markup; host passes raw text to its model prompt",
+  "fix_example": "Apply the same defuse and length cap used for tool-result text",
+  "trap": "Remote error strings are rendered only to a human terminal, never to a model",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "penso/duet",
+    "pr_number": 20,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by penso (MIT); verbatim comment not stored. Source: https://github.com/penso/duet/pull/20#discussion_r4730122876 at crates/cli/src/specialist/reach.rs:345.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

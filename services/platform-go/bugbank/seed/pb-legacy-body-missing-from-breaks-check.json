@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-legacy-body-missing-from-breaks-check",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "legacy-body-missing-from-breaks-check",
+  "category": "api-contract",
+  "trigger": "Alias verify reads message from but legacy alias bodies only carry address and msg",
+  "guard_missing": "Use the legacy address fallback when from is absent in alias writes",
+  "root_cause": "Alias verify reads message from but legacy alias bodies only carry address and msg",
+  "example": "Legacy alias write with undefined from skips the self and duplicate checks",
+  "fix_example": "Use the legacy address fallback when from is absent in alias writes",
+  "trap": "All alias messages include a from field from the new pipeline",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "snapshot-labs-archived/snapshot-sequencer",
+    "pr_number": 629,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/snapshot-labs-archived/snapshot-sequencer/pull/629#discussion_r2935334049 at src/writer/alias.ts:23.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

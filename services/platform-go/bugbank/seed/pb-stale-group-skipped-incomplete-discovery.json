@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-group-skipped-incomplete-discovery",
+  "bank": "production",
+  "language": "Go",
+  "class": "stale-group-skipped-incomplete-discovery",
+  "category": "data-integrity",
+  "trigger": "Wanted API group lacks available version and is skipped with warning",
+  "guard_missing": "Return error for wanted groups so discovery is retried",
+  "root_cause": "Wanted API group lacks available version and is skipped with warning",
+  "example": "Aggregated API server briefly unavailable; discovery returns incomplete map and its resources stay unwatched forever",
+  "fix_example": "Return error for wanted groups so discovery is retried",
+  "trap": "Discovery reruns periodically or group never wants stale version",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "illumio/cloud-operator",
+    "pr_number": 524,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/illumio/cloud-operator/pull/524#discussion_r4591705474 at internal/controller/stream/resources/resources.go:126.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

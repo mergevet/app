@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-player-join-creates-duplicate-entry",
+  "bank": "production",
+  "language": "Rust",
+  "class": "player-join-creates-duplicate-entry",
+  "category": "resource-lifecycle",
+  "trigger": "PlayerJoined removes observer entries but appends player without duplicate check",
+  "guard_missing": "Skip or replace an existing players entry before pushing the joined player",
+  "root_cause": "PlayerJoined removes observer entries but appends player without duplicate check",
+  "example": "Re-applying PlayerJoined or a re-join yields duplicate players breaking turn position logic",
+  "fix_example": "Skip or replace an existing players entry before pushing the joined player",
+  "trap": "PlayerJoined is guaranteed to be applied exactly once per player",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "skharchikov/blackjack",
+    "pr_number": 47,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/skharchikov/blackjack/pull/47#discussion_r3409028520 at core/src/domain/engine/game_state.rs:73.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-first-broadcast-lost-before-subscribe",
+  "bank": "production",
+  "language": "Rust",
+  "class": "first-broadcast-lost-before-subscribe",
+  "category": "resource-lifecycle",
+  "trigger": "Broadcast sent before subscribers attach is dropped so cache starts from deltas",
+  "guard_missing": "Seed state synchronously or subscribe before spawning the ticker",
+  "root_cause": "Broadcast sent before subscribers attach is dropped so cache starts from deltas",
+  "example": "Dashboard and emulator miss first messages and cache holds no gcode state",
+  "fix_example": "Seed state synchronously or subscribe before spawning the ticker",
+  "trap": "Broadcast channel created with capacity retains the first message for late receivers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sksat/bambu-rs",
+    "pr_number": 15,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sksat/bambu-rs/pull/15#discussion_r3740916422 at src/server/synthetic.rs:130.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

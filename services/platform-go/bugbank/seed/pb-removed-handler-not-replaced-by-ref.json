@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-removed-handler-not-replaced-by-ref",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "removed-handler-not-replaced-by-ref",
+  "category": "concurrency",
+  "trigger": "Change removed change handler without registering replacement ref",
+  "guard_missing": "Attach ref to inputs and read value when handler removed",
+  "root_cause": "Change removed change handler without registering replacement ref",
+  "example": "Password fields register no text because onChange was deleted without ref",
+  "fix_example": "Attach ref to inputs and read value when handler removed",
+  "trap": "Form library collects values through native form submission instead",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cesium/lazuli",
+    "pr_number": 572,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tiago-bacelar (MIT); verbatim comment not stored. Source: https://github.com/cesium/lazuli/pull/572#discussion_r1391800016 at layout/SignUp/components/SignUpForm/index.tsx:96.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

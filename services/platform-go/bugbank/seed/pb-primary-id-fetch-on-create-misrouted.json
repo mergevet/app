@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-primary-id-fetch-on-create-misrouted",
+  "bank": "production",
+  "language": "Python",
+  "class": "primary-id-fetch-on-create-misrouted",
+  "category": "api-contract",
+  "trigger": "Primary id fields with fetch_on_create take the non-primary else branch",
+  "guard_missing": "Check the primary flag before branching on fetch_on_create",
+  "root_cause": "Primary id fields with fetch_on_create take the non-primary else branch",
+  "example": "Primary id column marked fetch_on_create follows the wrong path on insert",
+  "fix_example": "Check the primary flag before branching on fetch_on_create",
+  "trap": "Primary ids never set fetch_on_create in column definitions",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NarrativeScience-old/pynocular",
+    "pr_number": 20,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ssantana-ns (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/NarrativeScience-old/pynocular/pull/20#discussion_r857857505 at pynocular/backends/memory.py:220.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

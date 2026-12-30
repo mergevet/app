@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-discarded-fast-answer-marks-card-allowed",
+  "bank": "production",
+  "language": "Rust",
+  "class": "discarded-fast-answer-marks-card-allowed",
+  "category": "error-handling",
+  "trigger": "Answer card is marked from the raw answer before the too-fast check discards it",
+  "guard_missing": "Defer card state until the answer is accepted not discarded",
+  "root_cause": "Answer card is marked from the raw answer before the too-fast check discards",
+  "example": "Fast allow is thrown away and asked again while the card still shows allowed",
+  "fix_example": "Defer card state until the answer is accepted not discarded",
+  "trap": "Discarded fast answers reset the card state afterwards",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "penso/duet",
+    "pr_number": 27,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by penso (MIT); verbatim comment not stored. Source: https://github.com/penso/duet/pull/27#discussion_r4729821797 at crates/cli/src/acp/ask.rs:170.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

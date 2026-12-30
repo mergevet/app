@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-page-save-marks-step-complete",
+  "bank": "production",
+  "language": "Rust",
+  "class": "page-save-marks-step-complete",
+  "category": "data-integrity",
+  "trigger": "Saving each page calls mark_done on the frontier step before work finishes",
+  "guard_missing": "Mark the step done only after the final page completes",
+  "root_cause": "Saving each page calls mark_done on the frontier step before work finishes",
+  "example": "Process crashes after saving first page and steps_done reports frontier complete",
+  "fix_example": "Mark the step done only after the final page completes",
+  "trap": "A single page save is equivalent to completing the step",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jordan-dimov/morpholog",
+    "pr_number": 635,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jordan-dimov (Apache-2.0); verbatim comment not stored. Source: https://github.com/jordan-dimov/morpholog/pull/635#discussion_r4426216856 at crates/morpholog-postgres/src/preparation.rs:634.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

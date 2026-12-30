@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-namespace-scan-error-dropped",
+  "bank": "production",
+  "language": "Go",
+  "class": "namespace-scan-error-dropped",
+  "category": "resource-lifecycle",
+  "trigger": "ScanAllNamespaces logged per namespace errors but returned nil to caller",
+  "guard_missing": "Join per-namespace errors and return combined error",
+  "root_cause": "ScanAllNamespaces logged per namespace errors but returned nil to caller",
+  "example": "One namespace scan fails; audit scan reports success and caller assumes clean cluster",
+  "fix_example": "Join per-namespace errors and return combined error",
+  "trap": "Callers never check scan error or per-namespace failures are nonfatal",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kubewarden/audit-scanner",
+    "pr_number": 538,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jvanz (Apache-2.0); verbatim comment not stored. Source: https://github.com/kubewarden/audit-scanner/pull/538#discussion_r2123697770 at internal/scanner/scanner.go:233.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

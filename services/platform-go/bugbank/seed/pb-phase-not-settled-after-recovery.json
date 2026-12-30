@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-phase-not-settled-after-recovery",
+  "bank": "production",
+  "language": "Python",
+  "class": "phase-not-settled-after-recovery",
+  "category": "error-handling",
+  "trigger": "Backdated confirmed press recovery leaves phase moving until next updater tick",
+  "guard_missing": "Settle recovered endpoint phase before allowing held commands",
+  "root_cause": "Backdated confirmed press recovery leaves phase moving until next updater tick",
+  "example": "Motor already at limit after press; held Stop sees moving phase and restarts motor untracked",
+  "fix_example": "Settle recovered endpoint phase before allowing held commands",
+  "trap": "Updater tick always runs before any held command resumes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Sese-Schneider/ha-cover-time-based",
+    "pr_number": 343,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Sese-Schneider/ha-cover-time-based/pull/343#discussion_r4993811289 at custom_components/cover_time_based/cover_echo_filter.py:387.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

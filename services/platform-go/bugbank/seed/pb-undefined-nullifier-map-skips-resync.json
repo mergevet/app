@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-undefined-nullifier-map-skips-resync",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "undefined-nullifier-map-skips-resync",
+  "category": "data-integrity",
+  "trigger": "Undefined mapNullifierNote does not trigger a sync from scratch",
+  "guard_missing": "Start a full sync when mapNullifierNote is absent for old wallets",
+  "root_cause": "Undefined mapNullifierNote does not trigger a sync from scratch",
+  "example": "Old wallet lacks the map and receives only delta activity missing earlier notes",
+  "fix_example": "Start a full sync when mapNullifierNote is absent for old wallets",
+  "trap": "mapNullifierNote is always initialized for every wallet",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "PIVX-Labs/pivx-shield",
+    "pr_number": 81,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Duddino (MIT); verbatim comment not stored. Source: https://github.com/PIVX-Labs/pivx-shield/pull/81#discussion_r1789758642 at js/pivx_shield.ts:282.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

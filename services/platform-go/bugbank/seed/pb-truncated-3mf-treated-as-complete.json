@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-truncated-3mf-treated-as-complete",
+  "bank": "production",
+  "language": "Rust",
+  "class": "truncated-3mf-treated-as-complete",
+  "category": "api-contract",
+  "trigger": "3MF model read stops at 256 MiB and treats the prefix as complete",
+  "guard_missing": "Reject uploads exceeding the cap instead of parsing a truncated model",
+  "root_cause": "3MF model read stops at 256 MiB and treats the prefix as complete",
+  "example": "Valid model over cap loses build items placed after the truncation point",
+  "fix_example": "Reject uploads exceeding the cap instead of parsing a truncated model",
+  "trap": "Build section always precedes mesh resources in 3MF files",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sksat/bambu-rs",
+    "pr_number": 18,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sksat/bambu-rs/pull/18#discussion_r3742670876 at src/core/project.rs:223.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

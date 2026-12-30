@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unknown-return-kind-loses-type-relations",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unknown-return-kind-loses-type-relations",
+  "category": "api-contract",
+  "trigger": "Unknown return kind admits any type argument losing declared relationships",
+  "guard_missing": "Constrain admits against the unknown return kind inferred from the body",
+  "root_cause": "Unknown return kind admits any type argument losing declared relationships",
+  "example": "admit Amount(identity(#person)) passes although the value kind is person not Decimal",
+  "fix_example": "Constrain admits against the unknown return kind inferred from the body",
+  "trap": "Unknown kind never reaches admits in valid programs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jordan-dimov/morpholog",
+    "pr_number": 755,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jordan-dimov (Apache-2.0); verbatim comment not stored. Source: https://github.com/jordan-dimov/morpholog/pull/755#discussion_r4531039764 at crates/morpholog-core/src/check/mod.rs:1750.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

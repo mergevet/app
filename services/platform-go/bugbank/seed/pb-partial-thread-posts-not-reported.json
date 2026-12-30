@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-partial-thread-posts-not-reported",
+  "bank": "production",
+  "language": "Python",
+  "class": "partial-thread-posts-not-reported",
+  "category": "concurrency",
+  "trigger": "Mid-thread TooManyRequests returns failure result without tweet id or sent count",
+  "guard_missing": "Include first tweet id and tweets sent count for partial recovery",
+  "root_cause": "Mid-thread TooManyRequests returns failure result without tweet id or sent count",
+  "example": "Third tweet in thread gets 429; caller cannot record or clean up first two posted tweets",
+  "fix_example": "Include first tweet id and tweets sent count for partial recovery",
+  "trap": "Threads post atomically or retry starts from scratch fresh thread",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aibtcdev/aibtcdev-backend",
+    "pr_number": 618,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/aibtcdev/aibtcdev-backend/pull/618#discussion_r2608517118 at app/services/infrastructure/job_management/tasks/tweet_task.py:481.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

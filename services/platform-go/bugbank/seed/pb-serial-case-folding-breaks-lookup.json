@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-serial-case-folding-breaks-lookup",
+  "bank": "production",
+  "language": "Rust",
+  "class": "serial-case-folding-breaks-lookup",
+  "category": "data-integrity",
+  "trigger": "Serial prefix is lowercased when building HMS cache filename",
+  "guard_missing": "Preserve serial case exactly as the device reports it",
+  "root_cause": "Serial prefix is lowercased when building HMS cache filename",
+  "example": "P1S serial 01P looks for hms_en_01p.json and misses the real cache file",
+  "fix_example": "Preserve serial case exactly as the device reports",
+  "trap": "HMS cache files are always named with lowercase prefixes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sksat/bambu-rs",
+    "pr_number": 45,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sksat/bambu-rs/pull/45#discussion_r4840085575 at src/hms_db.rs:53.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

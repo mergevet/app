@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-lowercase-offsets-mismatch-original-columns",
+  "bank": "production",
+  "language": "Rust",
+  "class": "lowercase-offsets-mismatch-original-columns",
+  "category": "api-contract",
+  "trigger": "Byte offsets in lowercased copy converted to original string columns",
+  "guard_missing": "Use length-preserving folding or map offsets back to original text",
+  "root_cause": "Byte offsets in lowercased copy converted to original string columns",
+  "example": "Character expanding when lowercased shifts highlight columns and scroll target for later matches",
+  "fix_example": "Use length-preserving folding or map offsets back to original text",
+  "trap": "Matched text is ASCII-only where case folding preserves byte length",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "td72/vig",
+    "pr_number": 167,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/td72/vig/pull/167#discussion_r3948179405 at src/files/panes/preview.rs:523.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

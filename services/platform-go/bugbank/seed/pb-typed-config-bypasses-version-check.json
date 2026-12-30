@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-typed-config-bypasses-version-check",
+  "bank": "production",
+  "language": "Go",
+  "class": "typed-config-bypasses-version-check",
+  "category": "api-contract",
+  "trigger": "Exported request struct lets callers skip API version validation",
+  "guard_missing": "Validate API version from session inside shared request path",
+  "root_cause": "Exported request struct lets callers skip API version validation",
+  "example": "Caller at older API version sends version 3.3 TOTP fields using wrong version",
+  "fix_example": "Validate API version from session inside shared request path",
+  "trap": "Exported struct only reachable after version gate enforced elsewhere",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "BeyondTrust/go-client-library-passwordsafe",
+    "pr_number": 358,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/BeyondTrust/go-client-library-passwordsafe/pull/358#discussion_r4272512676 at api/secrets/secrets.go:309.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

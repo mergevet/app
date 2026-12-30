@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-donor-mask-wrong-dimension-slice",
+  "bank": "production",
+  "language": "Python",
+  "class": "donor-mask-wrong-dimension-slice",
+  "category": "api-contract",
+  "trigger": "Donor mask slices the second dimension while donors occupy the third",
+  "guard_missing": "Slice with eps_[:, :, donor_mask] matching the donor dimension",
+  "root_cause": "Donor mask slices the second dimension while donors occupy the third",
+  "example": "Donor selection removes the wrong column producing malformed latent tensors",
+  "fix_example": "Slice with eps_[:, :, donor_mask] matching the donor dimension",
+  "trap": "Input tensors always carry donors in the second dimension",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "YosefLab/mrvi",
+    "pr_number": 71,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by PierreBoyeau (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/YosefLab/mrvi/pull/71#discussion_r1252959431 at src/scvi_v2/_model.py:1065.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}
