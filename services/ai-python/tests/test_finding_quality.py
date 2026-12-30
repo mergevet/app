@@ -518,19 +518,157 @@ class FindingQualityTests(unittest.TestCase):
         )
         self.assertFalse(is_speculative_finding(item, source))
 
-    def test_short_circuit_nil_guard_suppresses_medium_not_high(self):
-        source = """def check(dto, id):
+    def test_short_circuit_nil_guard_requires_direct_receiver(self):
+        nested_source = """def check(dto, id):
     if dto is None or dto.Job.JobID != id:
         return 1
     return 0
 """
-        evidence = "if dto is None or dto.Job.JobID != id:"
-        low = finding("low", "Nil pointer dereferenced in validation", file="a.go", line=2, evidence=evidence)
-        medium = finding("medium", "Nil job pointer dereferenced in validation", file="a.go", line=2, evidence=evidence)
-        high = finding("high", "Nil job pointer dereferenced in validation", file="a.go", line=2, evidence=evidence)
-        self.assertTrue(is_speculative_finding(low, source))
-        self.assertTrue(is_speculative_finding(medium, source))
-        self.assertFalse(is_speculative_finding(high, source))
+        nested = "if dto is None or dto.Job.JobID != id:"
+        low = finding("low", "Nil pointer dereferenced in validation", file="a.go", line=2, evidence=nested)
+        medium = finding("medium", "Nil job pointer dereferenced in validation", file="a.go", line=2, evidence=nested)
+        high = finding("high", "Nil job pointer dereferenced in validation", file="a.go", line=2, evidence=nested)
+        self.assertFalse(is_speculative_finding(low, nested_source))
+        self.assertFalse(is_speculative_finding(medium, nested_source))
+        self.assertFalse(is_speculative_finding(high, nested_source))
+        direct_source = """def check(dto, id):
+    if dto is None or dto.Job != id:
+        return 1
+    return 0
+"""
+        direct = finding(
+            "medium",
+            "Nil job pointer dereferenced in validation",
+            file="a.go",
+            line=2,
+            evidence="if dto is None or dto.Job != id:",
+        )
+        self.assertTrue(is_speculative_finding(direct, direct_source))
+
+    def test_valid_records_dropped_counts_as_concrete_harm(self):
+        item = finding("medium", "Valid records are counted as dropped")
+        self.assertFalse(is_speculative_finding(item))
+
+    def test_throw_inside_helper_arrow_in_callback_is_kept(self):
+        source = """function run(cb) {
+  try {
+    setTimeout(() => {
+      const helper = () => {
+        throw new Error("boom");
+      };
+      helper();
+    }, 0);
+  } catch (err) {
+    return null;
+  }
+}
+"""
+        item = finding(
+            "low",
+            "Function throws Error inside callback",
+            file="a.js",
+            line=5,
+            evidence='throw new Error("boom");',
+        )
+        self.assertFalse(is_speculative_finding(item, source))
+
+    def test_lock_released_twice_is_kept(self):
+        source = """import threading
+
+def run(lock):
+    lock.acquire()
+    lock.release()
+    lock.release()
+"""
+        item = finding(
+            "medium",
+            "Lock released twice",
+            file="a.py",
+            line=5,
+            evidence="lock.release()",
+        )
+        self.assertFalse(is_speculative_finding(item, source))
+
+    def test_enum_error_except_is_not_a_broad_handler(self):
+        source = """class Error(Exception):
+    pass
+
+def first(items):
+    try:
+        return items[0]
+    except Error:
+        return None
+"""
+        item = finding(
+            "low",
+            "Empty list access raises IndexError in first",
+            file="a.py",
+            line=6,
+            evidence="return items[0]",
+        )
+        self.assertFalse(is_speculative_finding(item, source))
+        broad = source.replace("except Error:", "except Exception:")
+        self.assertTrue(is_speculative_finding(item, broad))
+
+    def test_short_circuit_guard_does_not_cover_or_branch(self):
+        source = """def read(obj, enabled):
+    if obj is not None and enabled or obj.value:
+        return 1
+    return 0
+"""
+        item = finding(
+            "medium",
+            "Nil pointer dereferenced on obj.value",
+            file="a.py",
+            line=2,
+            evidence="if obj is not None and enabled or obj.value:",
+        )
+        self.assertFalse(is_speculative_finding(item, source))
+
+    def test_mixed_boolean_guard_condition_is_not_a_guard(self):
+        source = """def first(items, enabled):
+    if not items and enabled:
+        return None
+    return items[0]
+"""
+        item = finding(
+            "low",
+            "Index out of range on empty value in first",
+            file="a.py",
+            line=4,
+            evidence="return items[0]",
+        )
+        self.assertFalse(is_speculative_finding(item, source))
+
+    def test_wrapping_or_condition_is_not_a_guard(self):
+        source = """def first(items, enabled):
+    if items is not None or enabled:
+        return None
+    return items[0]
+"""
+        item = finding(
+            "low",
+            "Index out of range on empty value in first",
+            file="a.py",
+            line=4,
+            evidence="return items[0]",
+        )
+        self.assertFalse(is_speculative_finding(item, source))
+
+    def test_guard_invalidated_on_cited_line_is_kept(self):
+        source = """def first(items):
+    if not items:
+        return None
+    items.clear(); return items[0]
+"""
+        item = finding(
+            "low",
+            "Index out of range on empty value in first",
+            file="a.py",
+            line=4,
+            evidence="items.clear(); return items[0]",
+        )
+        self.assertFalse(is_speculative_finding(item, source))
 
 
 if __name__ == "__main__":
