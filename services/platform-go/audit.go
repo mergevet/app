@@ -154,6 +154,7 @@ type authenticatedAuditActor struct {
 	orchestratorTenant string // "audit-user:<id>" or "<tenant_id>"
 	rateKey            string
 	userID             string
+	internalOperator   bool
 	principal          *Principal
 	tenantID           string
 }
@@ -492,6 +493,7 @@ func (s *auditService) authenticateAuditRequest(w http.ResponseWriter, r *http.R
 			orchestratorTenant: "audit-user:" + user.ID,
 			rateKey:            "audit:user:" + user.ID,
 			userID:             user.ID,
+			internalOperator:   user.InternalOperator,
 		}, true
 	}
 
@@ -615,7 +617,10 @@ func (s *auditService) submitDecodedAudit(w http.ResponseWriter, r *http.Request
 	// concurrent submissions cannot race past the monthly cap.
 	quotaReleased := true
 	quotaKey := ""
-	if actor.actorKind == "user" && s.userAccounts != nil && s.userAccounts.store != nil {
+	if actor.actorKind == "user" && actor.internalOperator {
+		log.Printf("veriforge platform: internal operator audit quota bypass for user %s", sanitizeForLog(actor.userID))
+	}
+	if actor.actorKind == "user" && !actor.internalOperator && s.userAccounts != nil && s.userAccounts.store != nil {
 		quotaKey = actor.userID + ":" + s.now().UTC().Format("2006-01")
 		s.quotaMu.Lock()
 		used, limit, plan, qerr := s.userAccounts.store.monthlyReviewQuota(actor.userID)
