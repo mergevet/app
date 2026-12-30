@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-abort-signal-checked-only-before-dispatch",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "abort-signal-checked-only-before-dispatch",
+  "category": "concurrency",
+  "trigger": "Abort signal checked once before long-running background session starts",
+  "guard_missing": "Register abort listener after session creation and clean up",
+  "root_cause": "Background session path checks abort signal once before dispatch and registers no abort listener afterward.",
+  "example": "Calling abort during background review leaves session running until timeout",
+  "fix_example": "Register abort listener after session creation that stops the session, remove it in finally.",
+  "trap": "Not a bug when operation completes before any abort can occur",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "DGouron/review-flow",
+    "pr_number": 170,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by DGouron (MIT); verbatim comment not stored. Source: https://github.com/DGouron/review-flow/pull/170#discussion_r3290749157 at src/frameworks/claude/claudeInvoker.ts:500.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

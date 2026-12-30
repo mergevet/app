@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-detached-tab-remains-hidden-after-attach",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "detached-tab-remains-hidden-after-attach",
+  "category": "ui-state",
+  "trigger": "Active tab dragged from multi-tab stack to root edge",
+  "guard_missing": "Restore dropped item visibility after attachment",
+  "root_cause": "Removed active tab stays hidden after attach because destination addChild never restores its visibility.",
+  "example": "Dragged row tab subtree stays invisible in destination split",
+  "fix_example": "Restore visibility after attachment using _$show on the dropped item only.",
+  "trap": "When source stack has only one tab",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "deephaven/web-client-ui",
+    "pr_number": 2889,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/deephaven/web-client-ui/pull/2889#discussion_r4972160694 at packages/golden-layout/src/controls/DragProxy.ts:275.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

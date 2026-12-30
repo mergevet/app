@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-drop-target-includes-dragged-descendant",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "drop-target-includes-dragged-descendant",
+  "category": "ui-state",
+  "trigger": "Dragging a container onto a descendant stack inserts the container into its own subtree.",
+  "guard_missing": "Reject the dragged item and all descendants as drop targets.",
+  "root_cause": "Dragged container's descendant stacks remain valid drop targets, inserting it into its own subtree.",
+  "example": "A column tab dropped on an inner stack header creates a cycle and throws.",
+  "fix_example": "Reject dragged item and all descendants before recording a valid drop area.",
+  "trap": "Not a bug when the candidate target is not inside the dragged subtree.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "deephaven/web-client-ui",
+    "pr_number": 2889,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/deephaven/web-client-ui/pull/2889#discussion_r4949370776 at packages/golden-layout/src/controls/DragProxy.ts:210.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

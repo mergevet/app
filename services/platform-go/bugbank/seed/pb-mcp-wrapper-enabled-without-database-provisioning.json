@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mcp-wrapper-enabled-without-database-provisioning",
+  "bank": "production",
+  "language": "Python",
+  "class": "mcp-wrapper-enabled-without-database-provisioning",
+  "category": "error-handling",
+  "trigger": "Trial has MCP tool wrapper but no database provisioned",
+  "guard_missing": "Gate wrapper creation on database provisioning",
+  "root_cause": "MCP wrapper created without checking database provisioning, so no-DB trial sync hits TrialNotFound and becomes ungradeable.",
+  "example": "No-DB trial with MCP tool syncs mirror, gets TrialNotFound, becomes ungradeable",
+  "fix_example": "Gate wrapper creation and refresh on provisions_database so no-DB trials skip live-state sync.",
+  "trap": "Not a bug when every MCP trial provisions a database",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Toloka/tolokaforge",
+    "pr_number": 1832,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by azorej (NOASSERTION); verbatim comment not stored. Source: https://github.com/Toloka/tolokaforge/pull/1832#discussion_r4247930610 at tolokaforge/runner/service.py:760.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

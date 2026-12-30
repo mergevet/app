@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-deferred-selection-drops-requested-column",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "deferred-selection-drops-requested-column",
+  "category": "ui-state",
+  "trigger": "Unloaded destination row defers keyed selection commit in autoSelectRow mode",
+  "guard_missing": "Preserve requested cursor column when deferring selection until keys resolve",
+  "root_cause": "Deferred keyed-selection commit for unloaded row drops requested cursor column, landing on column zero after keys resolve.",
+  "example": "Ctrl+End to unloaded row resets cursor to column zero after resolution",
+  "fix_example": "Store requested cursor column with deferred selection and apply it after keys resolve.",
+  "trap": "Not a bug when destination row is already loaded before navigation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "deephaven/web-client-ui",
+    "pr_number": 2883,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/deephaven/web-client-ui/pull/2883#discussion_r4935843410 at packages/iris-grid/src/KeyedSelection.ts:635. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/deephaven/web-client-ui/pull/2883#discussion_r4934295174 at packages/grid/src/Grid.tsx:1677. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/deephaven/web-client-ui/pull/2883#discussion_r4879597743 at packages/grid/src/Grid.tsx:1653. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/deephaven/web-client-ui/pull/2883#discussion_r4981258399 at packages/grid/src/Grid.tsx:1339.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

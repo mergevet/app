@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-startup-recovery-blocks-listener-bind",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "startup-recovery-blocks-listener-bind",
+  "category": "concurrency",
+  "trigger": "Recovery replays many CLI calls before HTTP listener starts",
+  "guard_missing": "Start listener before recovery or bound recovery duration",
+  "root_cause": "Server awaits unbounded recovery replay before binding HTTP listener, so health checks fail and restarts repeat backlog.",
+  "example": "Boot waits for stale-context replay, health checks fail, process restarts into same backlog",
+  "fix_example": "Start listener before recovery or cap recovery duration so health endpoint responds during replay.",
+  "trap": "Not a bug when recovery is fast and bounded",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "DGouron/review-flow",
+    "pr_number": 206,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by DGouron (MIT); verbatim comment not stored. Source: https://github.com/DGouron/review-flow/pull/206#discussion_r3300158405 at src/main/server.ts:139.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

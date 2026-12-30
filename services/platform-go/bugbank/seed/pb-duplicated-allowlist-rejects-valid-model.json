@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-duplicated-allowlist-rejects-valid-model",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "duplicated-allowlist-rejects-valid-model",
+  "category": "api-contract",
+  "trigger": "HTTP route allowlist differs from runtime schema allowlist",
+  "guard_missing": "Single shared schema validates model names at every boundary",
+  "root_cause": "Route-local model allowlist omits haiku that runtime schema accepts, rejecting valid model.",
+  "example": "Route rejects haiku although runtime schema accepts haiku",
+  "fix_example": "Delete local array and validate with shared claudeModelSchema.safeParse at HTTP boundary.",
+  "trap": "When route intentionally exposes a narrower public subset",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "DGouron/review-flow",
+    "pr_number": 221,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by DGouron (MIT); verbatim comment not stored. Source: https://github.com/DGouron/review-flow/pull/221#discussion_r3311269925 at src/modules/cli-configuration/interface-adapters/controllers/http/settings.routes.ts:28.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

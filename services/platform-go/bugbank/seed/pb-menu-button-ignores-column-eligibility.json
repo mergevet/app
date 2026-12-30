@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-menu-button-ignores-column-eligibility",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "menu-button-ignores-column-eligibility",
+  "category": "ui-state",
+  "trigger": "Advanced filter button appears for a focused column that the calculator excludes from menus.",
+  "guard_missing": "Require the focused column to appear in getAdvancedFilterColumns before showing the button.",
+  "root_cause": "Advanced filter button check ignores eligible columns, showing a button that cannot open any menu.",
+  "example": "A calculator returns an empty advanced-filter column list, yet a standard column still shows the button.",
+  "fix_example": "Require focused column to appear in getAdvancedFilterColumns before showing the button.",
+  "trap": "Not a bug when the focused column is eligible and a menu can open.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "deephaven/web-client-ui",
+    "pr_number": 2864,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/deephaven/web-client-ui/pull/2864#discussion_r4847734523 at packages/iris-grid/src/IrisGrid.tsx:5143.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

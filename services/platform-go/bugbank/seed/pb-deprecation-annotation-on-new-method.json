@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-deprecation-annotation-on-new-method",
+  "bank": "production",
+  "language": "Rust",
+  "class": "deprecation-annotation-on-new-method",
+  "category": "api-contract",
+  "trigger": "New API method immediately marked deprecated instead of old method",
+  "guard_missing": "place deprecation on requires_sig and update message",
+  "root_cause": "Deprecation annotation sits on new non_malleable_and_requires_sig method instead of older requires_sig.",
+  "example": "requires_sig remains undeprecated while replacement non_malleable_and_requires_sig is deprecated",
+  "fix_example": "Move deprecation to requires_sig, tell users to use non_malleable_and_requires_sig, remove from new method.",
+  "trap": "Not a bug when new method intentionally deprecated during migration",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rust-bitcoin/rust-miniscript",
+    "pr_number": 1037,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by apoelstra (CC0-1.0); verbatim comment not stored. Source: https://github.com/rust-bitcoin/rust-miniscript/pull/1037#discussion_r3935167089 at src/miniscript/analyzable.rs:24.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

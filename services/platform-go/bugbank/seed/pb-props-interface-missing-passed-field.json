@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-props-interface-missing-passed-field",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "props-interface-missing-passed-field",
+  "category": "api-contract",
+  "trigger": "Page passes new prop absent from component props interface",
+  "guard_missing": "Update props type or validate build-time type checking",
+  "root_cause": "getServerSideProps returns changelog prop that LaunchItemsProps interface omits, failing the Netlify build.",
+  "example": "getServerSideProps returns changelog but LaunchItemsProps omits it",
+  "fix_example": "Add changelog to LaunchItemsProps so type checking accepts the returned prop.",
+  "trap": "Component uses loose any or index signature accepts extra props",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "open-sauced/landing-page",
+    "pr_number": 282,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bdougie (unknown); verbatim comment not stored. Source: https://github.com/open-sauced/landing-page/pull/282#discussion_r1606295634 at pages/lunchweek/[slug].tsx:62.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

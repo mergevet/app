@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-api-validation-change-breaks-ui-consumer",
+  "bank": "production",
+  "language": "Go",
+  "class": "api-validation-change-breaks-ui-consumer",
+  "category": "api-contract",
+  "trigger": "backend adds validation rejecting payload existing UI sends",
+  "guard_missing": "update consumer or render new field error",
+  "root_cause": "Backend rejects empty actions but rule editor still posts actions empty, surfacing only generic error.",
+  "example": "rule editor posts empty actions, backend returns 422, UI shows generic error",
+  "fix_example": "Disable Save with zero actions or render the actions field error in UI.",
+  "trap": "when consumer already updated or error rendered",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "compliance-framework/api",
+    "pr_number": 646,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gusfcarvalho (AGPL-3.0); verbatim comment not stored. Source: https://github.com/compliance-framework/api/pull/646#discussion_r4854675971 at internal/api/handler/rules.go:803.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rest-session-user-state-missing",
+  "bank": "production",
+  "language": "Go",
+  "class": "rest-session-user-state-missing",
+  "category": "error-handling",
+  "trigger": "A REST-only gateway session never becomes ready, leaving its user state nil.",
+  "guard_missing": "Read the bot user from a shard session or guard nil.",
+  "root_cause": "REST-only gateway session never becomes ready, so its user state stays nil and permissions drop.",
+  "example": "Region channels omit the everyone deny because the REST session has no user.",
+  "fix_example": "Read bot user from a shard session via SessionForGuild or guard the nil user.",
+  "trap": "When the gateway session is fully connected or the user is fetched separately.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Marahin/letter-bot",
+    "pr_number": 61,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Marahin (MIT); verbatim comment not stored. Source: https://github.com/Marahin/letter-bot/pull/61#discussion_r4305223727 at internal/infrastructure/bot/summaryreconciler.go:637.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-queued-viewport-update-uses-stale-columns",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "queued-viewport-update-uses-stale-columns",
+  "category": "concurrency",
+  "trigger": "viewport update queued during custom-column request runs after column remap",
+  "guard_missing": "flush queued viewport updates before remapping columns",
+  "root_cause": "Queued viewport update callback retaining stale columns runs after column remap, restoring deleted column.",
+  "example": "deleted column restored by stale queued viewport callback referencing old index",
+  "fix_example": "Flush queued viewport updates before remapping columns and add deletion regression test.",
+  "trap": "queued update is canceled or remap waits for pending request",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "deephaven/web-client-ui",
+    "pr_number": 2839,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/deephaven/web-client-ui/pull/2839#discussion_r4843156372 at packages/iris-grid/src/IrisGridTableModelTemplate.ts:430. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/deephaven/web-client-ui/pull/2839#discussion_r4833103902 at packages/iris-grid/src/IrisGridTableModelTemplate.ts:1567.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

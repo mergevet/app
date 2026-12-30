@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-node-local-prepared-id-global-routing",
+  "bank": "production",
+  "language": "Rust",
+  "class": "node-local-prepared-id-global-routing",
+  "category": "api-contract",
+  "trigger": "Prepared query IDs are node-local but execution routes through a load balancer",
+  "guard_missing": "Pin execution to the node that prepared the query ID",
+  "root_cause": "Prepared query IDs are node-local, but execution routes through a load balancer that may pick another node.",
+  "example": "Cluster prepares statement on one node then load balancer sends execute to another node",
+  "fix_example": "Track prepared IDs per node and route execution to the node that prepared them.",
+  "trap": "When all nodes share prepared statement IDs or routing is node-affine",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AlexPikalov/cdrs",
+    "pr_number": 320,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by AlexPikalov (Apache-2.0); verbatim comment not stored. Source: https://github.com/AlexPikalov/cdrs/pull/320#discussion_r392612393 at src/query/utils.rs:67.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

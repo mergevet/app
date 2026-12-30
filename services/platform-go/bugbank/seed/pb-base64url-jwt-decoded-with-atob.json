@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-base64url-jwt-decoded-with-atob",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "base64url-jwt-decoded-with-atob",
+  "category": "api-contract",
+  "trigger": "JWT payload segment contains base64url '-' or '_' characters",
+  "guard_missing": "Normalize base64url '-' and '_' before decoding",
+  "root_cause": "base64ToString decodes JWT payload with atob, which rejects base64url '-' and '_' characters.",
+  "example": "ID token payload with '-' or '_' throws during atob decode",
+  "fix_example": "Translate base64url '-' and '_' to '+' and '/' before decoding the JWT payload segment.",
+  "trap": "Token segment is standard base64 without URL-safe characters",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/vscode-fabric",
+    "pr_number": 79,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/vscode-fabric/pull/79#discussion_r2744050982 at extension/src/authentication/AccountProvider.ts:206.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

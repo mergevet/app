@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fallback-write-leaves-stale-primary-read",
+  "bank": "production",
+  "language": "Python",
+  "class": "fallback-write-leaves-stale-primary-read",
+  "category": "data-integrity",
+  "trigger": "Keychain update fails, new credentials saved to file, reads still prefer old keychain",
+  "guard_missing": "Track active credential backend or fail save when primary update fails",
+  "root_cause": "Keychain update failure writes new credentials to fallback file, but reads still prefer stale keychain entry.",
+  "example": "Refresh writes disk fallback after keychain error; next read reloads expired keychain token",
+  "fix_example": "Track the active credential backend or fail saving instead of retaining conflicting records.",
+  "trap": "When reads fall back to file after keychain failure or keychain update succeeds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "turlockmike/murl",
+    "pr_number": 69,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/turlockmike/murl/pull/69#discussion_r4434733729 at murl/token_store.py:165.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}
