@@ -92,6 +92,10 @@ type UserProfile struct {
 	AvatarURL     string    `json:"avatar_url,omitempty"`
 	AuthProvider  string    `json:"auth_provider,omitempty"`
 	CreatedAt     time.Time `json:"created_at"`
+	// InternalOperator is set only when the caller authenticated with an
+	// admin-issued API key carrying the internal scope. It is never
+	// persisted and never accepted from public signup/session auth.
+	InternalOperator bool `json:"-"`
 }
 
 type userAccountRecord struct {

@@ -2661,11 +2661,20 @@ func (svc *userAccountService) handleSecurityExport(w http.ResponseWriter, r *ht
 
 // Validation helpers
 
+// internalOperatorScope marks admin-issued operator keys whose reviews
+// bypass monthly plan quota. It can only be minted through the loopback
+// admin-issue path; public key creation rejects it.
+const internalOperatorScope = "internal"
+
 func validAPIKeyScope(scope string) bool {
 	return scope == "review" || scope == "security" || scope == "read"
 }
 
 func validateCreateAPIKeyInput(req createAPIKeyRequest) (string, []string, error) {
+	return validateCreateAPIKeyInputAllowInternal(req, false)
+}
+
+func validateCreateAPIKeyInputAllowInternal(req createAPIKeyRequest, allowInternal bool) (string, []string, error) {
 	name := strings.TrimSpace(req.Name)
 	if name == "" || utf8.RuneCountInString(name) > maxAPIKeyNameRunes || containsControlChars(name) {
 		return "", nil, errors.New("name must be between 1 and 80 characters")
@@ -2680,7 +2689,7 @@ func validateCreateAPIKeyInput(req createAPIKeyRequest) (string, []string, error
 	scopes := make([]string, 0, len(req.Scopes))
 	for _, raw := range req.Scopes {
 		sc := strings.ToLower(strings.TrimSpace(raw))
-		if !validAPIKeyScope(sc) {
+		if !validAPIKeyScope(sc) && !(allowInternal && sc == internalOperatorScope) {
 			return "", nil, errors.New("scopes must contain only review, security, or read")
 		}
 		if _, dup := seen[sc]; dup {
