@@ -125,6 +125,14 @@ const SIMPLE_PUBLIC_ROUTES: readonly (readonly [string, AppRoute])[] = [
   ['/changelog', { page: 'changelog' }],
   ['/status', { page: 'status' }],
   ['/docs', { page: 'docs' }],
+  ['/triage', { page: 'triage' }],
+  ['/automations', { page: 'automations' }],
+  ['/slack', { page: 'slack' }],
+  ['/analytics', { page: 'analytics' }],
+  ['/review', { page: 'review' }],
+  ['/secure', { page: 'secure' }],
+  ['/workspace', { page: 'workspace' }],
+  ['/missed-findings', { page: 'missed-findings' }],
 ]
 
 export function routeForPath(pathname: string): AppRoute {
@@ -144,13 +152,7 @@ export function routeForPath(pathname: string): AppRoute {
   }
   if (pathname === '/dashboard' || pathname === '/dashboard/') return { page: 'dashboard' }
   if (pathname === '/admin' || pathname === '/admin/') return { page: 'admin' }
-  if (pathname === '/triage' || pathname === '/triage/') return { page: 'triage' }
-  if (pathname === '/automations' || pathname === '/automations/') return { page: 'automations' }
-  if (pathname === '/slack' || pathname === '/slack/') return { page: 'slack' }
-  if (pathname === '/analytics' || pathname === '/analytics/') return { page: 'analytics' }
-  if (pathname === '/review' || pathname === '/review/') return { page: 'review' }
   if (pathname === '/verify' || pathname === '/verify/') return { page: 'verify' }
-  if (pathname === '/secure' || pathname === '/secure/') return { page: 'secure' }
   if (pathname === '/audit' || pathname === '/audit/') return { page: 'audit' }
   if (pathname === '/poc' || pathname === '/poc/') return { page: 'poc' }
   if (pathname === '/secure/attack-surface' || pathname === '/secure/attack-surface/') {
@@ -158,10 +160,6 @@ export function routeForPath(pathname: string): AppRoute {
   }
   if (pathname === '/secure/supply-chain' || pathname === '/secure/supply-chain/') {
     return { page: 'secure-supply-chain' }
-  }
-  if (pathname === '/workspace' || pathname === '/workspace/') return { page: 'workspace' }
-  if (pathname === '/missed-findings' || pathname === '/missed-findings/') {
-    return { page: 'missed-findings' }
   }
   if (pathname === '/scopes' || pathname === '/scopes/') return { page: 'scopes' }
   if (pathname === '/settings' || pathname === '/settings/') return { page: 'settings' }

@@ -4,6 +4,7 @@ import './styles/tokens.css'
 import './styles/base.css'
 import './styles/motion.css'
 import './styles/components.css'
+import { initSentry } from './sentry'
 import './styles/shell.css'
 import './styles/public-chrome.css'
 import './styles/landing.css'
@@ -39,6 +40,8 @@ import {
 } from './route-gate'
 import { showToast } from './toast'
 import { identifyUser, initPostHog } from './posthog'
+
+initSentry()
 
 const rootElement = document.querySelector<HTMLDivElement>('#app')
 if (!rootElement) throw new Error('Dashboard root is missing')
