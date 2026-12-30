@@ -6,7 +6,6 @@ import {
   mountPricingPage,
   PRICING_COMPARISON_ROWS,
   PRICING_FAQS,
-  PRICING_HERO_GUARANTEES,
   PRICING_TIERS,
   resolvePricingTierCta,
 } from './pricing-page'
@@ -41,19 +40,49 @@ describe('pricing-page data and commercial tier guarantees', () => {
     expect(routeForPath('/review')).toEqual({ page: 'review' })
   })
 
-  it('keeps comparison table aligned with verified backend limits', () => {
-    expect(PRICING_COMPARISON_ROWS.length).toBeGreaterThanOrEqual(8)
+  it('keeps the approved English comparison chart exact', () => {
+    expect(PRICING_COMPARISON_ROWS).toHaveLength(15)
+    expect(PRICING_COMPARISON_ROWS[0]).toEqual({
+      feature: 'Merge Guard — reviews on every PR',
+      free: '50/mo',
+      pro: '200/mo',
+      team: '500 pooled',
+    })
+    expect(PRICING_COMPARISON_ROWS[4]).toEqual({
+      feature: 'Merge Memory — portable repo map for every PR',
+      free: '1M tokens',
+      pro: '30M tokens',
+      team: '120M tokens',
+    })
+    expect(PRICING_COMPARISON_ROWS[11]).toEqual({
+      feature: 'Ghost Route — residential proxy egress',
+      free: '—',
+      pro: '5GB',
+      team: '10GB',
+    })
     const joined = JSON.stringify(PRICING_COMPARISON_ROWS)
-    expect(joined).toContain('30 req / hr / IP')
-    expect(joined).toContain('20 reviews / hr / installation')
-    expect(joined).toContain('2,000,000 chars')
-    expect(joined).toContain('50 files')
-    expect(joined).toContain('20 chunks')
-    expect(joined).toContain('Sandbox-verified finding triage (codebase audit + PoC proof)')
-    expect(joined).not.toContain('Coding Agent turns')
-    const tiersText = JSON.stringify(PRICING_TIERS)
-    expect(tiersText).toContain('Proof Engine — sandbox-verified PoC proof')
-    expect(tiersText).not.toContain('Coding Agent turns')
+    for (const feature of [
+      'Open PR review, no account',
+      'CLI / SDK / MCP / API',
+      'GitHub App',
+      'Pattern Bank — bug + security patterns',
+      'Fast Lane — priority review queue',
+      'Deep Audit — full codebase audit',
+      'Proof Engine — sandbox-verified PoC proof',
+      'Patch prove fail/pass',
+      'Report export CVSS / JSON / Markdown',
+      'Autonomous Hunter — hunts the whole codebase',
+      'Watchtower — continuous watch + CI audit',
+      'Dashboard history, triage, API keys',
+    ]) {
+      expect(joined).toContain(feature)
+    }
+    expect(joined.toLowerCase()).not.toContain('outcome')
+    const pricingSource = readFileSync(new URL('./pricing-page.ts', import.meta.url), 'utf8')
+    expect(pricingSource).toContain("['Feature', 'Free', 'Pro $15', 'Team $30/seat']")
+    expect(pricingSource).not.toContain('vf-pricing-card')
+    expect(pricingSource).not.toContain('vf-pricing-feature-list')
+    expect(pricingSource).not.toContain('vf-pricing-included-card')
   })
 
   it('uses accurate live workspace & billing copy with zero stale mockup wording', () => {
@@ -78,7 +107,7 @@ describe('pricing-page data and commercial tier guarantees', () => {
     expect(pricingSource).not.toContain('Early Access')
     expect(pricingSource).not.toContain('13318+')
     expect(pricingSource).not.toContain('4,730')
-    expect(pricingSource).toContain('Security Patterns Bank')
+    expect(pricingSource).toContain('Pattern Bank — bug + security patterns')
     expect(pricingSource).not.toContain('Instant checkout')
 
     // Explicit Available now billing status on every tier
@@ -93,12 +122,6 @@ describe('pricing-page data and commercial tier guarantees', () => {
     )
     expect(PRICING_TIERS[1]?.priceNote).toContain('+ tax')
     expect(PRICING_TIERS[2]?.priceNote).toContain('+ tax')
-    expect(PRICING_HERO_GUARANTEES).toEqual([
-      'Verified code citations',
-      'Bug Patterns Bank + Security Patterns Bank hints',
-      'Isolated per-user dashboard',
-      'No credit card for Free',
-    ])
   })
 
   it('routes paid CTAs to live Dodo checkout for anonymous and authenticated users', () => {
@@ -134,15 +157,19 @@ describe('pricing-page data and commercial tier guarantees', () => {
     })
   })
 
-  it('prevents mobile comparison table clipping, tier pill wrapping, and uses unified gold accents in pricing.css', () => {
+  it('keeps the chart a true four-column table on mobile without overflow', () => {
     const css = readFileSync(new URL('./styles/pricing.css', import.meta.url), 'utf8')
     expect(css).toContain('var(--brand-gold)')
     expect(css).not.toContain('232, 139, 72')
     expect(css).toMatch(/\.vf-pricing-hero-grid\s*\{[^}]*display:\s*grid;/s)
-    expect(css).toMatch(/\.vf-pricing-tier-pill\s*\{[^}]*white-space:\s*nowrap;[^}]*flex-shrink:\s*0;/s)
-    expect(css).toMatch(/\.vf-pricing-table-wrap\s*\{[^}]*overflow-x:\s*auto;[^}]*max-width:\s*100%;/s)
-    expect(css).toMatch(/\.vf-pricing-table\s*\{[^}]*min-width:\s*640px;/s)
-    expect(css).toMatch(/@media \(max-width: 720px\)[\s\S]*?\.vf-pricing-table td\s*\{[^}]*flex-direction:\s*column;/s)
+    expect(css).toMatch(/\.vf-pricing-table-wrap\s*\{[^}]*overflow:\s*hidden;[^}]*max-width:\s*100%;/s)
+    expect(css).toMatch(/\.vf-pricing-table\s*\{[^}]*min-width:\s*0;[^}]*table-layout:\s*fixed;/s)
+    expect(css).toMatch(/\.vf-pricing-col-feature\s*\{[^}]*width:\s*40%;/s)
+    expect(css).toMatch(/\.vf-pricing-col-tier\s*\{[^}]*width:\s*20%;/s)
+    expect(css).toMatch(/@media \(max-width: 720px\)[\s\S]*?\.vf-pricing-table th,[\s\S]*?padding:\s*10px 6px;/s)
+    expect(css).not.toContain('.vf-pricing-card')
+    expect(css).not.toContain('.vf-pricing-feature-list')
+    expect(css).not.toContain('.vf-pricing-included-card')
   })
 
   it('detaches internal link click listeners when mountPricingPage dispose() is called', () => {
@@ -263,21 +290,27 @@ describe('pricing-page data and commercial tier guarantees', () => {
         onNavigate: (path) => navigated.push(path),
         probeHealth: false,
       })
-      const includedCard = root.findAll((el) => el.dataset.pricingIncludedCard === 'true')[0]!
-      expect(includedCard).toBeDefined()
-      const includedText = includedCard
+      const chart = root.findAll((el) => el.dataset.pricingChart === 'true')[0]!
+      expect(chart).toBeDefined()
+      const chartText = chart
         .findAll(() => true)
         .map((n) => n.textContent)
         .join(' ')
-      expect(includedText).toContain('Included in every plan')
-      expect(includedText).toContain('Bug Patterns Bank + Security Patterns Bank hints')
+      expect(chartText).toContain('Feature')
+      expect(chartText).toContain('Pro $15')
+      expect(chartText).toContain('Team $30/seat')
+      expect(chartText).toContain('Merge Memory')
+      expect(chartText).toContain('120M tokens')
+      expect(chartText).toContain('Ghost Route')
+      expect(root.findAll((el) => el.className.includes('vf-pricing-card'))).toHaveLength(0)
+      expect(root.findAll((el) => el.className.includes('vf-pricing-feature-list'))).toHaveLength(0)
 
       const proAvailability = root.findAll((el) => el.dataset.pricingTierAvailability === 'pro')[0]!
       const teamAvailability = root.findAll(
         (el) => el.dataset.pricingTierAvailability === 'team-self-hosted',
       )[0]!
-      expect(proAvailability.textContent).toBe('Live Dodo Payments checkout · + tax at checkout')
-      expect(teamAvailability.textContent).toBe('Live Dodo Payments checkout · + tax at checkout')
+      expect(proAvailability.textContent).toBe('+ tax at checkout')
+      expect(teamAvailability.textContent).toBe('+ tax at checkout')
 
       const reviewCta = root.findAll((el) => el.tagName === 'A' && el.href === '/review')[0]!
       expect(reviewCta).toBeDefined()
