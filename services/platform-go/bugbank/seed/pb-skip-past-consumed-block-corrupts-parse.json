@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-skip-past-consumed-block-corrupts-parse",
+  "bank": "production",
+  "language": "Rust",
+  "class": "skip-past-consumed-block-corrupts-parse",
+  "category": "concurrency",
+  "trigger": "Error recovery skips until end marker after block already consumed",
+  "guard_missing": "Do not call skip to end on an already buffered block",
+  "root_cause": "Error recovery skips until end marker after block already consumed",
+  "example": "Timezone parse error skips unrelated events until next timezone end marker",
+  "fix_example": "Do not call skip to end on an already buffered block",
+  "trap": "Reader retains position at block start for recovery",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hrniels/Eventix",
+    "pr_number": 43,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/hrniels/Eventix/pull/43#discussion_r3213240000 at libs/ical/src/objects/calendar.rs:424.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-accepted-protocol-rejected-downstream",
+  "bank": "production",
+  "language": "Go",
+  "class": "accepted-protocol-rejected-downstream",
+  "category": "api-contract",
+  "trigger": "Parser accepts sctp but message builder handles only tcp udp icmp",
+  "guard_missing": "Implement sctp handling or reject sctp at parse boundary",
+  "root_cause": "Parser accepts sctp but message builder handles only tcp udp icmp",
+  "example": "Valid sctp log collector record fails as incomplete flow and drops",
+  "fix_example": "Implement sctp handling or reject sctp at parse boundary",
+  "trap": "Layer4 builder supports sctp in current build",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "illumio/cloud-operator",
+    "pr_number": 510,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/illumio/cloud-operator/pull/510#discussion_r4473212844 at internal/controller/collector/calicoenterprise/logcollector.go:140.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

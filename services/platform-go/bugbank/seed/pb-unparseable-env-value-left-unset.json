@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unparseable-env-value-left-unset",
+  "bank": "production",
+  "language": "Python",
+  "class": "unparseable-env-value-left-unset",
+  "category": "ui-state",
+  "trigger": "Failed boolean parse warns but leaves option property unset",
+  "guard_missing": "Assign option from parsed env value or retain previous default",
+  "root_cause": "Failed boolean parse warns but leaves option property unset",
+  "example": "Malformed environment value logs warning and option stays missing at runtime",
+  "fix_example": "Assign option from parsed env value or retain previous default",
+  "trap": "Options object has default value already populated before parsing",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "honeycombio/honeycomb-opentelemetry-python",
+    "pr_number": 39,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by robbkidd (Apache-2.0); verbatim comment not stored. Source: https://github.com/honeycombio/honeycomb-opentelemetry-python/pull/39#discussion_r1048483266 at honeycomb/opentelemetry/options.py:176.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

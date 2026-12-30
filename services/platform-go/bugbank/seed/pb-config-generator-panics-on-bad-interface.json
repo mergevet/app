@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-config-generator-panics-on-bad-interface",
+  "bank": "production",
+  "language": "Rust",
+  "class": "config-generator-panics-on-bad-interface",
+  "category": "api-contract",
+  "trigger": "Interface parsing in config generator panics instead of returning an error",
+  "guard_missing": "Extract parsing and propagate the error to the caller",
+  "root_cause": "Interface parsing in config generator panics instead of returning an error",
+  "example": "Malformed interface value crashes config generation with a panic",
+  "fix_example": "Extract parsing and propagate the error to the caller",
+  "trap": "Interface strings come only from validated configuration input",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "suse-edge/nm-configurator",
+    "pr_number": 114,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by atanasdinov (Apache-2.0); verbatim comment not stored. Source: https://github.com/suse-edge/nm-configurator/pull/114#discussion_r1803028143 at src/generate_conf.rs:102.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

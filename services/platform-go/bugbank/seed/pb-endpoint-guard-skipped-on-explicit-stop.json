@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-endpoint-guard-skipped-on-explicit-stop",
+  "bank": "production",
+  "language": "Python",
+  "class": "endpoint-guard-skipped-on-explicit-stop",
+  "category": "api-contract",
+  "trigger": "Endpoint safe skip only runs when slats finish not on explicit stop",
+  "guard_missing": "Apply endpoint guard to explicit stops after coupled travel reaches limit",
+  "root_cause": "Endpoint safe skip only runs when slats finish not on explicit stop",
+  "example": "Stop at 0.7 seconds sends opposite pulse restarting motor that reached limit",
+  "fix_example": "Apply endpoint guard to explicit stops after coupled travel reaches limit",
+  "trap": "Explicit stop handled identically to slat finish path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Sese-Schneider/ha-cover-time-based",
+    "pr_number": 333,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Sese-Schneider/ha-cover-time-based/pull/333#discussion_r4720861841 at custom_components/cover_time_based/cover_lifecycle.py:184.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-error-json-serialization-drops-fields",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "error-json-serialization-drops-fields",
+  "category": "resource-lifecycle",
+  "trigger": "Error objects serialize to an empty JSON object losing message and stack",
+  "guard_missing": "Serialize errors with explicit message stack and cause fields",
+  "root_cause": "Error objects serialize to an empty JSON object losing message and stack",
+  "example": "Logged error payload contains only braces and no message for diagnostics",
+  "fix_example": "Serialize errors with explicit message stack and cause fields",
+  "trap": "Errors are converted to plain objects before stringification",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "superfaceai/cli",
+    "pr_number": 284,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by janhalama (MIT); verbatim comment not stored. Source: https://github.com/superfaceai/cli/pull/284#discussion_r1246217346 at src/logic/application-code/application-code.ts:34.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

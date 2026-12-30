@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-multipart-path-bypasses-retry-policy",
+  "bank": "production",
+  "language": "Go",
+  "class": "multipart-path-bypasses-retry-policy",
+  "category": "api-contract",
+  "trigger": "Multipart request helper skips the session retry policy on transient failures",
+  "guard_missing": "Pass session retry policy through multipart call path",
+  "root_cause": "Multipart request helper skips the session retry policy on transient failures",
+  "example": "Single 503 during file update aborts immediately unlike credential update retries",
+  "fix_example": "Pass session retry policy through multipart call path",
+  "trap": "Multipart uploads intentionally non-retryable because payload stream cannot rewind",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "BeyondTrust/go-client-library-passwordsafe",
+    "pr_number": 358,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/BeyondTrust/go-client-library-passwordsafe/pull/358#discussion_r4286205612 at api/secrets/secrets.go:1067.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

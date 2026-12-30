@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unsynchronized-state-access-race",
+  "bank": "production",
+  "language": "Go",
+  "class": "unsynchronized-state-access-race",
+  "category": "concurrency",
+  "trigger": "Provider state fields read and written without synchronization",
+  "guard_missing": "Guard state access with a lock or accessor",
+  "root_cause": "Provider state fields read and written without synchronization",
+  "example": "Concurrent droplet calls race on shared provider state",
+  "fix_example": "Guard state access with a lock or accessor",
+  "trap": "State is immutable after initialization before goroutines start",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "skip-mev/petri",
+    "pr_number": 161,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Zygimantass (unknown); verbatim comment not stored. Source: https://github.com/skip-mev/petri/pull/161#discussion_r1922273809 at core/provider/digitalocean/droplet.go:45.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

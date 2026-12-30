@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-lost-snapshot-discards-deltas-forever",
+  "bank": "production",
+  "language": "Rust",
+  "class": "lost-snapshot-discards-deltas-forever",
+  "category": "data-integrity",
+  "trigger": "Lost pushall snapshot makes every later delta discard while stall timer keeps resetting",
+  "guard_missing": "Request a new full snapshot when deltas arrive before any snapshot was applied",
+  "root_cause": "Lost pushall snapshot makes every later delta discard while stall timer keeps resetting",
+  "example": "First snapshot response dropped then PAUSE and FINISH deltas are discarded forever",
+  "fix_example": "Request a new full snapshot when deltas arrive before any snapshot was applied",
+  "trap": "The passive interval always triggers a fresh pushall snapshot",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sksat/bambu-rs",
+    "pr_number": 48,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sksat/bambu-rs/pull/48#discussion_r4840410283 at src/cli.rs:2127.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

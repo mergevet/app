@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-queued-request-overrides-newer-stop",
+  "bank": "production",
+  "language": "Python",
+  "class": "queued-request-overrides-newer-stop",
+  "category": "api-contract",
+  "trigger": "Held travel request executes after tilt wait even though newer stop arrived",
+  "guard_missing": "Cancel queued held requests when a newer stop command is accepted",
+  "root_cause": "Held travel request executes after tilt wait even though newer stop arrived",
+  "example": "Stop during unconfirmed tilt wait still followed by travel open pulse leaving motor running",
+  "fix_example": "Cancel queued held requests when a newer stop command is accepted",
+  "trap": "Queue order guarantees stop arrives only after held request completes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Sese-Schneider/ha-cover-time-based",
+    "pr_number": 343,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Sese-Schneider/ha-cover-time-based/pull/343#discussion_r4993811308 at custom_components/cover_time_based/cover_movement.py:1082.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

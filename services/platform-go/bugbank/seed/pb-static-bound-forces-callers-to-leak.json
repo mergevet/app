@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-static-bound-forces-callers-to-leak",
+  "bank": "production",
+  "language": "Rust",
+  "class": "static-bound-forces-callers-to-leak",
+  "category": "resource-lifecycle",
+  "trigger": "Registered handler requires static response engine holding borrowed dependencies",
+  "guard_missing": "Accept owned Arc dependencies or build short-lived engine per request",
+  "root_cause": "Registered handler requires static response engine holding borrowed dependencies",
+  "example": "Application with borrowed policy and signer must Box leak state to satisfy static bound",
+  "fix_example": "Accept owned Arc dependencies or build short-lived engine per request",
+  "trap": "All engine dependencies are already static or owned values",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kushaldas/gamlastan",
+    "pr_number": 43,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-2-Clause); verbatim comment not stored. Source: https://github.com/kushaldas/gamlastan/pull/43#discussion_r4061040643 at crates/gamlastan-actix/src/idp.rs:321.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

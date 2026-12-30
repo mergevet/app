@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fetch-head-race-overwrites-branch-base",
+  "bank": "production",
+  "language": "Rust",
+  "class": "fetch-head-race-overwrites-branch-base",
+  "category": "concurrency",
+  "trigger": "PR fetch writes shared FETCH_HEAD then another fetch can replace it before worktree add",
+  "guard_missing": "Resolve the fetched commit immediately or use an explicit ref for worktree add",
+  "root_cause": "PR fetch writes shared FETCH_HEAD then another fetch can replace it before worktree add",
+  "example": "Concurrent fetch in same checkout starts the new PR branch at an unrelated commit",
+  "fix_example": "Resolve the fetched commit immediately or use an explicit ref for worktree add",
+  "trap": "Only one git operation ever runs in a checkout at a time",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "td72/vig",
+    "pr_number": 203,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/td72/vig/pull/203#discussion_r4358638535 at src/github/domain/pr_worktree.rs:108.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

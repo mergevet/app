@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-urlerror-wraps-timeout-misclassified",
+  "bank": "production",
+  "language": "Python",
+  "class": "urlerror-wraps-timeout-misclassified",
+  "category": "error-handling",
+  "trigger": "urllib raises URLError wrapping socket timeout inside reason attribute",
+  "guard_missing": "Inspect URLError reason for timeout before logging as connection failure",
+  "root_cause": "urllib raises URLError wrapping socket timeout inside reason attribute",
+  "example": "Local runner stalls past timeout; except TimeoutError misses URLError and logs wrong error message",
+  "fix_example": "Inspect URLError reason for timeout before logging as connection failure",
+  "trap": "Requests library used or timeout left uncaught",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aws/aws-durable-execution-sdk-python-testing",
+    "pr_number": 208,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by yaythomas (Apache-2.0); verbatim comment not stored. Source: https://github.com/aws/aws-durable-execution-sdk-python-testing/pull/208#discussion_r3126192640 at src/aws_durable_execution_sdk_python_testing/cli.py:384.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

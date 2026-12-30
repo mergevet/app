@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-prelock-status-reused-after-lock",
+  "bank": "production",
+  "language": "Rust",
+  "class": "prelock-status-reused-after-lock",
+  "category": "concurrency",
+  "trigger": "Migration status read before advisory lock is reused after lock acquired",
+  "guard_missing": "Re-read migration status and refuse-if-ahead under the coordinator lock",
+  "root_cause": "Migration status read before advisory lock is reused after lock acquired",
+  "example": "Runner B reads pending 27, waits; runner A finishes; B acquires lock and reruns preparation",
+  "fix_example": "Re-read migration status and refuse-if-ahead under the coordinator lock",
+  "trap": "Migration status cannot change between read and lock or lock taken before read",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jordan-dimov/morpholog",
+    "pr_number": 635,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jordan-dimov (Apache-2.0); verbatim comment not stored. Source: https://github.com/jordan-dimov/morpholog/pull/635#discussion_r4426216835 at crates/morpholog-postgres/src/migrations.rs:309.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

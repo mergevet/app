@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-reopen-then-comment-failure-suppressed",
+  "bank": "production",
+  "language": "Python",
+  "class": "reopen-then-comment-failure-suppressed",
+  "category": "error-handling",
+  "trigger": "Issue reopened then recurrence comment POST fails; retry sees open issue and skips posting",
+  "guard_missing": "Record pending recurrence publication or compare latest report against last reopening",
+  "root_cause": "Issue reopened then recurrence comment POST fails; retry sees open issue and skips posting",
+  "example": "Comment request times out after reopen succeeds; next run finds same fingerprint and posts nothing",
+  "fix_example": "Record pending recurrence publication or compare latest report against last reopening",
+  "trap": "Reopen and comment are atomic or dedupe ignores open-state suppression",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/rust-mqtt-client",
+    "pr_number": 255,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/rust-mqtt-client/pull/255#discussion_r4794447893 at .github/scripts/issue_reporting.py:63.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-inflight-release-not-persisted-before-start",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "inflight-release-not-persisted-before-start",
+  "category": "resource-lifecycle",
+  "trigger": "Lease removed from leases file before release succeeds and not recorded pending",
+  "guard_missing": "Persist pending release record before starting remote release call",
+  "root_cause": "Lease removed from leases file before release succeeds and not recorded pending",
+  "example": "Daemon SIGKILLed mid slow release; allocation in neither file and restarted daemon never retries",
+  "fix_example": "Persist pending release record before starting remote release call",
+  "trap": "Release is synchronous within request lifetime or daemon has journal",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "latekvo/Diplomat",
+    "pr_number": 201,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by latekvo (unknown); verbatim comment not stored. Source: https://github.com/latekvo/Diplomat/pull/201#discussion_r4393564328 at packages/device-allocator/src/remote.js:145.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

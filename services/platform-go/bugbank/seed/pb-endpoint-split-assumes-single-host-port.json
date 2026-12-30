@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-endpoint-split-assumes-single-host-port",
+  "bank": "production",
+  "language": "Python",
+  "class": "endpoint-split-assumes-single-host-port",
+  "category": "api-contract",
+  "trigger": "Endpoint string split by colon assumes single host and port pair",
+  "guard_missing": "Parse endpoint list handling multiple hosts and IPv6 addresses",
+  "root_cause": "Endpoint string split by colon assumes single host and port pair",
+  "example": "Relation endpoint with two comma separated hosts yields wrong host and port",
+  "fix_example": "Parse endpoint list handling multiple hosts and IPv6 addresses",
+  "trap": "Charm library guarantees single normalized host port endpoint string",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "canonical/charmed-magma-orchestrator",
+    "pr_number": 253,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ghislainbourgeois (Apache-2.0); verbatim comment not stored. Source: https://github.com/canonical/charmed-magma-orchestrator/pull/253#discussion_r1176311352 at orc8r-bootstrapper-operator/src/charm.py:221.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

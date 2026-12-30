@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-audit-expiry-ignores-normalized-lifetime",
+  "bank": "production",
+  "language": "Rust",
+  "class": "audit-expiry-ignores-normalized-lifetime",
+  "category": "error-handling",
+  "trigger": "Audit expiry keeps raw sub-second duration while wire assertion uses normalized whole seconds",
+  "guard_missing": "Derive the audit not_on_or_after from the same normalized lifetime value",
+  "root_cause": "Audit expiry keeps raw sub-second duration while wire assertion uses normalized whole seconds",
+  "example": "Fractional or negative lifetime yields audit expiry that differs from the issued assertion",
+  "fix_example": "Derive the audit not_on_or_after from the same normalized lifetime value",
+  "trap": "Configured lifetimes are always positive whole seconds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kushaldas/gamlastan",
+    "pr_number": 43,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-2-Clause); verbatim comment not stored. Source: https://github.com/kushaldas/gamlastan/pull/43#discussion_r4061623755 at crates/gamlastan/src/idp/orchestrator/respond.rs:335.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

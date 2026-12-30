@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-response-handler-throw-leaves-promise-pending",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "response-handler-throw-leaves-promise-pending",
+  "category": "concurrency",
+  "trigger": "Exception in onreadystatechange handler leaves the returned promise unsettled",
+  "guard_missing": "Wrap handleResponse in try catch and reject the promise on error",
+  "root_cause": "Exception in onreadystatechange handler leaves the returned promise unsettled",
+  "example": "Invalid JSON response throws inside the callback and caller promise never settles",
+  "fix_example": "Wrap handleResponse in try catch and reject the promise on error",
+  "trap": "onreadystatechange exceptions are converted to rejections by the environment",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "likecoin/epub.ts",
+    "pr_number": 25,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/likecoin/epub.ts/pull/25#discussion_r3522633827 at src/utils/request.ts:95.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

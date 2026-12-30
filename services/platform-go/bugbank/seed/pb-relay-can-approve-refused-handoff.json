@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-relay-can-approve-refused-handoff",
+  "bank": "production",
+  "language": "Rust",
+  "class": "relay-can-approve-refused-handoff",
+  "category": "error-handling",
+  "trigger": "Handoff question answer takes whichever source answers first including relay page",
+  "guard_missing": "Ignore relay page answers and accept only the person answer for handoff",
+  "root_cause": "Handoff question answer takes whichever source answers first including relay page",
+  "example": "Relay reports page approval after person refused and receives the host patches",
+  "fix_example": "Ignore relay page answers and accept only the person answer for handoff",
+  "trap": "Relay page companion is controlled by the same person who runs the host",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "penso/duet",
+    "pr_number": 22,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by penso (MIT); verbatim comment not stored. Source: https://github.com/penso/duet/pull/22#discussion_r4730220527 at crates/cli/src/handoff/mod.rs:230.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

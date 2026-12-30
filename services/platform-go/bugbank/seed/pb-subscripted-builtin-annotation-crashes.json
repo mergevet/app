@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-subscripted-builtin-annotation-crashes",
+  "bank": "production",
+  "language": "Python",
+  "class": "subscripted-builtin-annotation-crashes",
+  "category": "api-contract",
+  "trigger": "Type annotation subscripts enumerate as generic at runtime",
+  "guard_missing": "Annotate with plain enumerate type or remove the annotation",
+  "root_cause": "Type annotation subscripts enumerate as generic at runtime",
+  "example": "Function definition raises type error when annotations evaluated eagerly",
+  "fix_example": "Annotate with plain enumerate type or remove the annotation",
+  "trap": "Module uses postponed annotations so annotation never evaluated",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "astronomer/orbiter",
+    "pr_number": 110,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/astronomer/orbiter/pull/110#discussion_r2539457591 at orbiter/default_translation.py:142.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

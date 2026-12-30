@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-binder-scope-walk-misses-forall-source",
+  "bank": "production",
+  "language": "Rust",
+  "class": "binder-scope-walk-misses-forall-source",
+  "category": "error-handling",
+  "trigger": "Scoped walk treats a forall source as outside the binder scope",
+  "guard_missing": "Include the forall source inside its binder scope during lint collection",
+  "root_cause": "Scoped walk treats a forall source as outside the binder scope",
+  "example": "Earlier require matching same-named p causes lint even though p is quantifier-local",
+  "fix_example": "Include the forall source inside its binder scope during lint collection",
+  "trap": "Forall binder names never collide with earlier required names",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jordan-dimov/morpholog",
+    "pr_number": 473,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/jordan-dimov/morpholog/pull/473#discussion_r4200145662 at crates/morpholog-core/src/lint.rs:512.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

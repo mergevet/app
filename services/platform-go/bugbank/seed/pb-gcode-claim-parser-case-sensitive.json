@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-gcode-claim-parser-case-sensitive",
+  "bank": "production",
+  "language": "Rust",
+  "class": "gcode-claim-parser-case-sensitive",
+  "category": "security",
+  "trigger": "Claim parser matches gcode_claim_action case-sensitively unlike other G-code parsing",
+  "guard_missing": "Match G-code claim commands case-insensitively",
+  "root_cause": "Claim parser matches gcode_claim_action case-sensitively unlike other G-code parsing",
+  "example": "Lowercase m1002 gcode_claim_action sent to printer is omitted from claimed set",
+  "fix_example": "Match G-code claim commands case-insensitively",
+  "trap": "All G-code sent by the slicer is uppercase",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sksat/bambu-rs",
+    "pr_number": 10,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sksat/bambu-rs/pull/10#discussion_r3740768599 at src/core/settle.rs:262.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

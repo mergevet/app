@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unknown-extension-classified-as-video",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unknown-extension-classified-as-video",
+  "category": "api-contract",
+  "trigger": "Video reference check returns true for any extension not listed as non-video",
+  "guard_missing": "Accept only known video extensions while allowing extensionless signed URLs",
+  "root_cause": "Video reference check returns true for any extension not listed as non-video",
+  "example": "Link to document file routes request to video_url breaking input or wasting tokens",
+  "fix_example": "Accept only known video extensions while allowing extensionless signed URLs",
+  "trap": "All non-video extensions enumerated completely in the deny list",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Ahoo-Wang/GodeX",
+    "pr_number": 146,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/Ahoo-Wang/GodeX/pull/146#discussion_r3332801243 at src/bridge/request/input-normalizer.ts:399.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

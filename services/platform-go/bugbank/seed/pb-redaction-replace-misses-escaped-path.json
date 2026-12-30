@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-redaction-replace-misses-escaped-path",
+  "bank": "production",
+  "language": "Go",
+  "class": "redaction-replace-misses-escaped-path",
+  "category": "security",
+  "trigger": "URL redaction replaces the parsed escaped path inside the raw URL string",
+  "guard_missing": "Redact parsed URL components or verify replacement actually matched",
+  "root_cause": "URL redaction replaces the parsed escaped path inside the raw URL string",
+  "example": "Escaped path differs byte-wise from raw URL; Replace no-ops and returns URL with secret ID",
+  "fix_example": "Redact parsed URL components or verify replacement actually matched",
+  "trap": "Raw URL always contains the exact escaped path representation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "BeyondTrust/go-client-library-passwordsafe",
+    "pr_number": 335,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/BeyondTrust/go-client-library-passwordsafe/pull/335#discussion_r3475275714 at api/utils/httpclient.go:263.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

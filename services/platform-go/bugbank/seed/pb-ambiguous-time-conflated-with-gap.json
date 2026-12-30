@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ambiguous-time-conflated-with-gap",
+  "bank": "production",
+  "language": "Rust",
+  "class": "ambiguous-time-conflated-with-gap",
+  "category": "error-handling",
+  "trigger": "Local datetime single result none conflates dst gap with ambiguous fold",
+  "guard_missing": "Match mapped local time variant to report gap and fold separately",
+  "root_cause": "Local datetime single result none conflates dst gap with ambiguous fold",
+  "example": "Ambiguous wall clock time resize fails claiming nonexistent local time",
+  "fix_example": "Match mapped local time variant to report gap and fold separately",
+  "trap": "Resize only accepts unambiguous times due to earlier validation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hrniels/Eventix",
+    "pr_number": 44,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/hrniels/Eventix/pull/44#discussion_r3215089276 at bin/eventix/src/api/items/resize.rs:131.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

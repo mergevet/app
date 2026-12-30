@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unresolved-root-dropped-instead-of-held",
+  "bank": "production",
+  "language": "Python",
+  "class": "unresolved-root-dropped-instead-of-held",
+  "category": "resource-lifecycle",
+  "trigger": "Root whose path fails to resolve is neither read nor held during poll",
+  "guard_missing": "Treat unresolved roots as held so their fingerprints and attempts survive",
+  "root_cause": "Root whose path fails to resolve is neither read nor held during poll",
+  "example": "One transient git config timeout resets backoff and attempt records for that root",
+  "fix_example": "Treat unresolved roots as held so their fingerprints and attempts survive",
+  "trap": "Unresolvable roots stay in the resolved roots list for the poll",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "latekvo/Diplomat",
+    "pr_number": 253,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by latekvo (unknown); verbatim comment not stored. Source: https://github.com/latekvo/Diplomat/pull/253#discussion_r4523992021 at packages/diplomat-platform/linux/diplomat_app/store.py:1658.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

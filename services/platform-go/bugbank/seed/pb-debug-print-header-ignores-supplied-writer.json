@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-debug-print-header-ignores-supplied-writer",
+  "bank": "production",
+  "language": "Rust",
+  "class": "debug-print-header-ignores-supplied-writer",
+  "category": "api-contract",
+  "trigger": "Debug print ERR header separator only triggers for the stderr destination",
+  "guard_missing": "Apply the header separator to any stream receiving debug output",
+  "root_cause": "Debug print ERR header separator only triggers for the stderr destination",
+  "example": "Column header with debug ERR on custom writer prepends a Sample row to returned VCF",
+  "fix_example": "Apply the header separator to any stream receiving debug output",
+  "trap": "Debug ERR is only emitted when the output destination is stderr",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "palakpsheth/VarDictRust",
+    "pr_number": 212,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/palakpsheth/VarDictRust/pull/212#discussion_r4900138775 at crates/vardictrust-core/src/lib.rs:6328.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

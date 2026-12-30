@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-leave-allowed-during-turn-dangles-phase",
+  "bank": "production",
+  "language": "Rust",
+  "class": "leave-allowed-during-turn-dangles-phase",
+  "category": "error-handling",
+  "trigger": "PlayerLeft command accepted in any phase without checking active turn player",
+  "guard_missing": "Reject leaving during active turn or reassign phase to next player",
+  "root_cause": "PlayerLeft command accepted in any phase without checking active turn player",
+  "example": "Active player leaves table mid-turn; next stand advances from missing player and panics when empty",
+  "fix_example": "Reject leaving during active turn or reassign phase to next player",
+  "trap": "Turn phase resolves active player by identity each time or leave forbidden in turn",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "skharchikov/blackjack",
+    "pr_number": 46,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/skharchikov/blackjack/pull/46#discussion_r3254500710 at core/src/domain/engine/command/player/leave_table.rs:26.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dblock-guards-cluster-wide-role",
+  "bank": "production",
+  "language": "Rust",
+  "class": "dblock-guards-cluster-wide-role",
+  "category": "concurrency",
+  "trigger": "Concurrent database initialisations adopt same pre-created empty role under local lock",
+  "guard_missing": "Serialize role adoption cluster-wide and recheck grants after acquiring protection",
+  "root_cause": "Concurrent database initialisations adopt same pre-created empty role under local lock",
+  "example": "Two fresh databases initialize in parallel; both grant themselves the shared role authority",
+  "fix_example": "Serialize role adoption cluster-wide and recheck grants after acquiring protection",
+  "trap": "Each database gets its own pre-created roles or adoption is idempotent",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jordan-dimov/morpholog",
+    "pr_number": 484,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/jordan-dimov/morpholog/pull/484#discussion_r4200909979 at crates/morpholog-postgres/src/provision.rs:441.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

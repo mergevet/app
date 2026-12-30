@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-crlf-frontmatter-breaks-delimiter-parse",
+  "bank": "production",
+  "language": "Rust",
+  "class": "crlf-frontmatter-breaks-delimiter-parse",
+  "category": "api-contract",
+  "trigger": "Frontmatter delimiters match newline only failing on CRLF files",
+  "guard_missing": "Normalize carriage returns before splitting frontmatter delimiters",
+  "root_cause": "Frontmatter delimiters match newline only failing on CRLF files",
+  "example": "Windows checkout with CRLF line endings yields empty manifest and misleading name mismatch",
+  "fix_example": "Normalize carriage returns before splitting frontmatter delimiters",
+  "trap": "Repository enforces LF line endings via gitattributes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NetsoftHoldings/hubstaff-cli",
+    "pr_number": 41,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by skojin (MIT); verbatim comment not stored. Source: https://github.com/NetsoftHoldings/hubstaff-cli/pull/41#discussion_r3690831013 at src/command_index.rs:775.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

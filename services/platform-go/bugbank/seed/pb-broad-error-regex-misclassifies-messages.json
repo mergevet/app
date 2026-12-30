@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-broad-error-regex-misclassifies-messages",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "broad-error-regex-misclassifies-messages",
+  "category": "api-contract",
+  "trigger": "Error matching uses broad phrase that matches unrelated error messages",
+  "guard_missing": "Match fee-specific patterns instead of bare too small phrase",
+  "root_cause": "Error matching uses broad phrase that matches unrelated error messages",
+  "example": "Unrelated error containing too small gets replaced with fee-specific message",
+  "fix_example": "Match fee-specific patterns instead of bare too small phrase",
+  "trap": "Phrase only appears in fee error messages from provider",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "algorandfoundation/algokit-utils-ts",
+    "pr_number": 576,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/algorandfoundation/algokit-utils-ts/pull/576#discussion_r3234250380 at src/app-client.ts:1400.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

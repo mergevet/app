@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-table-events-forwarded-after-switch",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stale-table-events-forwarded-after-switch",
+  "category": "concurrency",
+  "trigger": "Aborted forwarder leaves queued old-table events in the shared channel",
+  "guard_missing": "Drain or tag the event channel on table switch before snapshot ack",
+  "root_cause": "Aborted forwarder leaves queued old-table events in the shared channel",
+  "example": "Old table events arrive after new table snapshot interleaving two tables on socket",
+  "fix_example": "Drain or tag the event channel on table switch before snapshot ack",
+  "trap": "The aborted forwarder held no events when it was cancelled",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "skharchikov/blackjack",
+    "pr_number": 46,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/skharchikov/blackjack/pull/46#discussion_r3254917522 at server/src/routes/ws.rs:221.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

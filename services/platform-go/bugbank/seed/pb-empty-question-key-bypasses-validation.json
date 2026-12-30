@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-question-key-bypasses-validation",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "empty-question-key-bypasses-validation",
+  "category": "data-integrity",
+  "trigger": "Answers keyed by question text accept empty or duplicate question strings",
+  "guard_missing": "Validate question keys non-empty trimmed and unique before composing answers",
+  "root_cause": "Answers keyed by question text accept empty or duplicate question strings",
+  "example": "Options-only question produces empty key and submission passes without answering it",
+  "fix_example": "Validate question keys non-empty trimmed and unique before composing answers",
+  "trap": "parseAskUserQuestions guarantees every question text is non-empty and unique",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "larrygogo/meowo",
+    "pr_number": 71,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/larrygogo/meowo/pull/71#discussion_r4002022083 at app/src/views/chat/askUserQuestion.ts:159.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

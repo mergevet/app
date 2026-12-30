@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-run-while-stopped-mutates-original-task",
+  "bank": "production",
+  "language": "Go",
+  "class": "run-while-stopped-mutates-original-task",
+  "category": "error-handling",
+  "trigger": "Run while stopped replaces the task definition in place instead of on a clone",
+  "guard_missing": "Clone the task definition before installing the command entrypoint override",
+  "root_cause": "Run while stopped replaces the task definition in place instead of on a clone",
+  "example": "Container becomes unstartable after running a command in stopped state",
+  "fix_example": "Clone the task definition before installing the command entrypoint override",
+  "trap": "Task definitions are always rebuilt from a stored immutable copy",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "skip-mev/petri",
+    "pr_number": 161,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Zygimantass (unknown); verbatim comment not stored. Source: https://github.com/skip-mev/petri/pull/161#discussion_r1922281001 at core/provider/digitalocean/task.go:369.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

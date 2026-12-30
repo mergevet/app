@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-api-error-dropped-transcript-empty",
+  "bank": "production",
+  "language": "Rust",
+  "class": "api-error-dropped-transcript-empty",
+  "category": "resource-lifecycle",
+  "trigger": "Three GitHub fetch results unwrapped with default inside transcript assembly",
+  "guard_missing": "Log fetch errors and defer archiving when any fetch failed",
+  "root_cause": "Three GitHub fetch results unwrapped with default inside transcript assembly",
+  "example": "Rate-limited get review comments returns error; transcript archived with empty section and no warning",
+  "fix_example": "Log fetch errors and defer archiving when any fetch failed",
+  "trap": "Calls cannot fail or transcript marks partial data",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NicholaiVogel/pr-reviewer",
+    "pr_number": 15,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by BusyBee3333 (MIT); verbatim comment not stored. Source: https://github.com/NicholaiVogel/pr-reviewer/pull/15#discussion_r3025729753 at src/review/engine.rs:1200.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

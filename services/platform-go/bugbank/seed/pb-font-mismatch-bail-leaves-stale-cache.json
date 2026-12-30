@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-font-mismatch-bail-leaves-stale-cache",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "font-mismatch-bail-leaves-stale-cache",
+  "category": "ui-state",
+  "trigger": "Font mismatch returns null while stale prepared node stays cached",
+  "guard_missing": "Invalidate cached prepared node before bailing on font mismatch",
+  "root_cause": "Font mismatch returns null while stale prepared node stays cached",
+  "example": "After font change every prepare returns null and canvas fast path stays disabled",
+  "fix_example": "Invalidate cached prepared node before bailing on font mismatch",
+  "trap": "Cache entry refreshed whenever measured font differs from indexed font",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "likecoin/epub.ts",
+    "pr_number": 9,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/likecoin/epub.ts/pull/9#discussion_r3020498348 at src/mapping.ts:313.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rotation-runs-before-share-open",
+  "bank": "production",
+  "language": "Rust",
+  "class": "rotation-runs-before-share-open",
+  "category": "data-integrity",
+  "trigger": "Recording store rotates and deletes oldest entry before the share opens",
+  "guard_missing": "Rotate only after the relay accepts recording for the opened share",
+  "root_cause": "Recording store rotates and deletes oldest entry before the share opens",
+  "example": "Share refused because relay predates recording still deletes the person oldest recording",
+  "fix_example": "Rotate only after the relay accepts recording for the opened share",
+  "trap": "Opening a share cannot fail after rotation runs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "penso/duet",
+    "pr_number": 24,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by penso (MIT); verbatim comment not stored. Source: https://github.com/penso/duet/pull/24#discussion_r4729821092 at crates/cli/src/recording/mod.rs:176.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

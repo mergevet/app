@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-size-cap-ends-audit-trail",
+  "bank": "production",
+  "language": "Rust",
+  "class": "size-cap-ends-audit-trail",
+  "category": "resource-lifecycle",
+  "trigger": "Reaching the recording size cap closes the recorder and drops all later events",
+  "guard_missing": "Keep recording audit events or separate audit trail size from output cap",
+  "root_cause": "Reaching the recording size cap closes the recorder and drops all later events",
+  "example": "Chatty terminal output fills cap first and later mode changes vanish from audit",
+  "fix_example": "Keep recording audit events or separate audit trail size from output cap",
+  "trap": "Output and audit events share a cap meant for the whole recording",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "penso/duet",
+    "pr_number": 24,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by penso (MIT); verbatim comment not stored. Source: https://github.com/penso/duet/pull/24#discussion_r4729821166 at crates/cli/src/recording/writer.rs:182.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-is-zero-undefined-returns-false",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "is-zero-undefined-returns-false",
+  "category": "error-handling",
+  "trigger": "isZero returns false for undefined so callers treating it as zero behave wrongly",
+  "guard_missing": "Treat undefined values as zero so isZero(value?.maybeRaw) stays consistent",
+  "root_cause": "isZero returns false for undefined so callers treating it as zero behave wrongly",
+  "example": "Optional maybeRaw absent yields false and the caller continues the wrong branch",
+  "fix_example": "Treat undefined values as zero so isZero(value?.maybeRaw) stays consistent",
+  "trap": "Callers always guard optional values before passing them to isZero",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "yearn/web-lib",
+    "pr_number": 261,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Majorfi (MIT); verbatim comment not stored. Source: https://github.com/yearn/web-lib/pull/261#discussion_r1219625250 at packages/web-lib/utils/isZero.ts:5.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

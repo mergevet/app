@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-continue-runs-failing-code",
+  "bank": "production",
+  "language": "Go",
+  "class": "missing-continue-runs-failing-code",
+  "category": "api-contract",
+  "trigger": "Missing continue lets the next line run for cases it cannot handle",
+  "guard_missing": "Continue after the early case so following code only runs for valid rows",
+  "root_cause": "Missing continue lets the next line run for cases it cannot handle",
+  "example": "Row without required data falls through to code that fails the scan",
+  "fix_example": "Continue after the early case so following code only runs for valid rows",
+  "trap": "Every row reaching this branch carries the required data",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kubewarden/audit-scanner",
+    "pr_number": 538,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by flavio (Apache-2.0); verbatim comment not stored. Source: https://github.com/kubewarden/audit-scanner/pull/538#discussion_r2112195561 at internal/scanner/scanner.go:277.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

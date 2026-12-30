@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-valid-multi-filament-slice-rejected",
+  "bank": "production",
+  "language": "Rust",
+  "class": "valid-multi-filament-slice-rejected",
+  "category": "api-contract",
+  "trigger": "Generic job start validates one mapping entry per used filament for multi-material projects",
+  "guard_missing": "Allow multiple filament mapping entries on the single-filament slice path",
+  "root_cause": "Generic job start validates one mapping entry per used filament for multi-material projects",
+  "example": "Two-or-more-filament project is rejected by the slice endpoint on the job start check",
+  "fix_example": "Allow multiple filament mapping entries on the single-filament slice path",
+  "trap": "Slice endpoint only accepts single-filament projects",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sksat/bambu-rs",
+    "pr_number": 18,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sksat/bambu-rs/pull/18#discussion_r3742578755 at src/server/api.rs:1220.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

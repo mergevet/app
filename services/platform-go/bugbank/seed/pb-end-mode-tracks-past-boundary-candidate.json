@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-end-mode-tracks-past-boundary-candidate",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "end-mode-tracks-past-boundary-candidate",
+  "category": "api-contract",
+  "trigger": "End-mode search updates previous node even when candidate starts past the boundary",
+  "guard_missing": "Update previous only when the candidate lies fully before the boundary",
+  "root_cause": "End-mode search updates previous node even when candidate starts past the boundary",
+  "example": "First checked candidate already past the end and the fast path returns that bound node",
+  "fix_example": "Update previous only when the candidate lies fully before the boundary",
+  "trap": "The first candidate is always inside the requested end boundary",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "likecoin/epub.ts",
+    "pr_number": 12,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/likecoin/epub.ts/pull/12#discussion_r3047158284 at src/mapping.ts:552.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

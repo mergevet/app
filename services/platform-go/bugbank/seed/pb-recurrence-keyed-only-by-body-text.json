@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-recurrence-keyed-only-by-body-text",
+  "bank": "production",
+  "language": "Rust",
+  "class": "recurrence-keyed-only-by-body-text",
+  "category": "api-contract",
+  "trigger": "Recurrence grouping key uses only normalized finding body text",
+  "guard_missing": "Include file path and rule identifier in recurrence fingerprint",
+  "root_cause": "Recurrence grouping key uses only normalized finding body text",
+  "example": "Two unrelated findings with similar wording merge into one misleading instruction suggestion",
+  "fix_example": "Include file path and rule identifier in recurrence fingerprint",
+  "trap": "Body text is unique per rule and file by construction",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NicholaiVogel/pr-reviewer",
+    "pr_number": 16,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by PR-Reviewer-Ant (MIT); verbatim comment not stored. Source: https://github.com/NicholaiVogel/pr-reviewer/pull/16#discussion_r3164498327 at src/review/engine.rs:2187.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

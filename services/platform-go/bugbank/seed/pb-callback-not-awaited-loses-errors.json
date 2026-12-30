@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-callback-not-awaited-loses-errors",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "callback-not-awaited-loses-errors",
+  "category": "concurrency",
+  "trigger": "Async cancel callback is invoked without awaiting its returned promise",
+  "guard_missing": "Return await callback so rejections reach the surrounding try catch",
+  "root_cause": "Async cancel callback is invoked without awaiting its returned promise",
+  "example": "Callback rejection escapes the catch block and surfaces as unhandled rejection",
+  "fix_example": "Return await callback so rejections reach the surrounding try catch",
+  "trap": "Callback never rejects or throws asynchronously",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/vscode-tye",
+    "pr_number": 62,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by philliphoff (NOASSERTION); verbatim comment not stored. Source: https://github.com/microsoft/vscode-tye/pull/62#discussion_r630381214 at src/services/httpClient.ts:64.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

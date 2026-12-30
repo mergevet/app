@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-owner-identities-split-across-author-rows",
+  "bank": "production",
+  "language": "Python",
+  "class": "owner-identities-split-across-author-rows",
+  "category": "api-contract",
+  "trigger": "Owner identities already on different author rows remain split after configuration",
+  "guard_missing": "Reconcile existing authors for every configured owner identity into the owner",
+  "root_cause": "Owner identities already on different author rows remain split after configuration",
+  "example": "Two configured Git emails ingested earlier leave later identities attributed to non-owner authors",
+  "fix_example": "Reconcile existing authors for every configured owner identity into the owner",
+  "trap": "All configured owner identities are first ingested after configuration exists",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lwm-luminx/garage-rag",
+    "pr_number": 233,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/lwm-luminx/garage-rag/pull/233#discussion_r4160595649 at garage_python/src/garage_rag/attribute/resolver.py:416.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

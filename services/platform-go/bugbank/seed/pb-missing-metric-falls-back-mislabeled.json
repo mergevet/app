@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-metric-falls-back-mislabeled",
+  "bank": "production",
+  "language": "Python",
+  "class": "missing-metric-falls-back-mislabeled",
+  "category": "error-handling",
+  "trigger": "Missing operating-point metric node falls back to raw java_metrics dictionary",
+  "guard_missing": "Reject absent requested metric path instead of substituting another evaluation",
+  "root_cause": "Missing operating-point metric node falls back to raw java_metrics dictionary",
+  "example": "optimal is null by supported schema; sync writes raw 0.6622 under operating point label",
+  "fix_example": "Reject absent requested metric path instead of substituting another evaluation",
+  "trap": "Operating-point section is always complete or label carries fallback source",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "palakpsheth/VarDictRust",
+    "pr_number": 217,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/palakpsheth/VarDictRust/pull/217#discussion_r4900943360 at harness/sync_evidence_docs.py:773.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

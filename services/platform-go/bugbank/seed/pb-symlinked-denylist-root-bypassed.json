@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-symlinked-denylist-root-bypassed",
+  "bank": "production",
+  "language": "Python",
+  "class": "symlinked-denylist-root-bypassed",
+  "category": "security",
+  "trigger": "Forbidden root denylist compares unresolved paths so symlinked roots bypass it",
+  "guard_missing": "Canonicalize each forbidden root before comparing with the canonical target",
+  "root_cause": "Forbidden root denylist compares unresolved paths so symlinked roots bypass",
+  "example": "On macOS /etc/passwd resolves to /private/etc/passwd passing the /etc denylist",
+  "fix_example": "Canonicalize each forbidden root before comparing with the canonical target",
+  "trap": "Denylisted roots are always compared after canonicalization",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "palakpsheth/VarDictRust",
+    "pr_number": 235,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/palakpsheth/VarDictRust/pull/235#discussion_r5051599706 at harness/golden_store.py:94.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

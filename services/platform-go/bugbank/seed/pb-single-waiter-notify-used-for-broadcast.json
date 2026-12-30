@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-single-waiter-notify-used-for-broadcast",
+  "bank": "production",
+  "language": "Rust",
+  "class": "single-waiter-notify-used-for-broadcast",
+  "category": "api-contract",
+  "trigger": "Notify primitive wakes only one waiter while consumers subscribe independently",
+  "guard_missing": "Use broadcast watch channel or document single-subscriber assumption",
+  "root_cause": "Notify primitive wakes only one waiter while consumers subscribe independently",
+  "example": "Second listener misses epoch change because notify_one wakes only one subscriber",
+  "fix_example": "Use broadcast watch channel or document single-subscriber assumption",
+  "trap": "Exactly one subscriber exists and never resubscribes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Linea-Consortium/status-network-monorepo",
+    "pr_number": 174,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nadeemb53 (Apache-2.0); verbatim comment not stored. Source: https://github.com/Linea-Consortium/status-network-monorepo/pull/174#discussion_r3051702151 at rln-prover/prover/src/epoch_service_2.rs:31.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

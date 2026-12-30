@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-demo-mock-missing-contract-fields",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "demo-mock-missing-contract-fields",
+  "category": "api-contract",
+  "trigger": "Demo ChatUi mock omits fields added to the contract so model switcher breaks",
+  "guard_missing": "Add the new model_select_command and queue_input fields to the demo mock",
+  "root_cause": "Demo ChatUi mock omits fields added to the contract so model switcher breaks",
+  "example": "Demo returns empty model presets because model_select_command is falsy in the mock",
+  "fix_example": "Add the new model_select_command and queue_input fields to the demo mock",
+  "trap": "Demo mock is type-checked against the updated ChatUi contract",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "larrygogo/meowo",
+    "pr_number": 79,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/larrygogo/meowo/pull/79#discussion_r4292147900 at app/src/demo/mock.ts:115.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

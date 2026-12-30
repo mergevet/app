@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-loader-reject-blocks-account-switch",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "loader-reject-blocks-account-switch",
+  "category": "concurrency",
+  "trigger": "Loader rejects consent and redirects blocking logout with correct account",
+  "guard_missing": "Redirect to login or allow account switch before rejecting grant",
+  "root_cause": "Loader rejects consent and redirects blocking logout with correct account",
+  "example": "Wrong account signed in user cannot log out then approve original consent request",
+  "fix_example": "Redirect to login or allow account switch before rejecting grant",
+  "trap": "Consent page rendered only for authenticated matching account",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "interledger/interledger-app",
+    "pr_number": 717,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/interledger/interledger-app/pull/717#discussion_r3628924927 at typescript/protea/app/routes/consent.tsx:192.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

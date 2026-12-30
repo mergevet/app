@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-text-format-guard-disables-top-limit",
+  "bank": "production",
+  "language": "Rust",
+  "class": "text-format-guard-disables-top-limit",
+  "category": "ui-state",
+  "trigger": "Format guard makes top option stop limiting structured outputs despite docs",
+  "guard_missing": "Preserve truncation for all formats accepting the top flag",
+  "root_cause": "Format guard makes top option stop limiting structured outputs despite docs",
+  "example": "Snapshot JSON and SARIF output no longer limited by top flag after guard",
+  "fix_example": "Preserve truncation for all formats accepting the top flag",
+  "trap": "Top flag documented as text-only option in updated help",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Stephen-Collins-tech/hotspots",
+    "pr_number": 70,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Stephen-Collins-tech/hotspots/pull/70#discussion_r3270409042 at hotspots-cli/src/cmd/analyze.rs:360.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

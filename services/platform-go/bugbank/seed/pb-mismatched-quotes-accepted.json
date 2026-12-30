@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mismatched-quotes-accepted",
+  "bank": "production",
+  "language": "Rust",
+  "class": "mismatched-quotes-accepted",
+  "category": "api-contract",
+  "trigger": "Quote check accepts value quoted with different opening and closing characters",
+  "guard_missing": "Require opening and closing quotes to be the same character",
+  "root_cause": "Quote check accepts value quoted with different opening and closing characters",
+  "example": "Value opening with double quote and closing with single quote parses as a quoted string",
+  "fix_example": "Require opening and closing quotes to be the same character",
+  "trap": "Parsers only see quotes written by the same serialization",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "spaceandtimefdn/sxt-proof-of-sql-sdk",
+    "pr_number": 158,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/spaceandtimefdn/sxt-proof-of-sql-sdk/pull/158#discussion_r2482503789 at src/base/serde/param.rs:82.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}
