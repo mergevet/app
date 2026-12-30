@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-vendor-only-cpe-drops-matches",
+  "bank": "production",
+  "language": "Go",
+  "class": "vendor-only-cpe-drops-matches",
+  "category": "resource-lifecycle",
+  "trigger": "Unconverted criteria get vendor-only CPE that suppresses other sources matches",
+  "guard_missing": "Skip unconverted criteria or avoid vendor-only product CPE as released vuls",
+  "root_cause": "Unconverted criteria get vendor-only CPE that suppresses other sources matches",
+  "example": "OpenSSH criterion matching nothing drops VulnCheck matches for the same CVE on old vuls",
+  "fix_example": "Skip unconverted criteria or avoid vendor-only product CPE as released vuls",
+  "trap": "Released vuls skips unconverted criteria like master",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "MaineK00n/vuls-data-update",
+    "pr_number": 1096,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shino (Apache-2.0); verbatim comment not stored. Source: https://github.com/MaineK00n/vuls-data-update/pull/1096#discussion_r4959815471 at pkg/extract/cisco/json/json.go:618.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

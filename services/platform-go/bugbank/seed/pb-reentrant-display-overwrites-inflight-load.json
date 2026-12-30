@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-reentrant-display-overwrites-inflight-load",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "reentrant-display-overwrites-inflight-load",
+  "category": "concurrency",
+  "trigger": "Second display call starts before first render finishes and overwrites onload",
+  "guard_missing": "Deduplicate in-flight display and render calls by reusing pending promise",
+  "root_cause": "Second display call starts before first render finishes and overwrites onload",
+  "example": "Rapid display calls run load twice; first promise never resolves and old blob revoked mid-navigation",
+  "fix_example": "Deduplicate in-flight display and render calls by reusing pending promise",
+  "trap": "Display serialized externally or render completes synchronously before next call",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "likecoin/epub.ts",
+    "pr_number": 37,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/likecoin/epub.ts/pull/37#discussion_r3702156385 at src/managers/views/iframe.ts:501.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

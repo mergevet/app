@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-expiry-triggers-token-rotation",
+  "bank": "production",
+  "language": "Rust",
+  "class": "missing-expiry-triggers-token-rotation",
+  "category": "security",
+  "trigger": "Auth response without expiry leaves expiry unset so refresh rotates repeatedly",
+  "guard_missing": "Default expiry or treat absent expires_in as non-rotating token",
+  "root_cause": "Auth response without expiry leaves expiry unset so refresh rotates repeatedly",
+  "example": "Server omits expires_in and client rotates refresh token on every poll forever",
+  "fix_example": "Default expiry or treat absent expires_in as non-rotating token",
+  "trap": "Server always returns expires_in so expiry is always stored",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NetsoftHoldings/hubstaff-cli",
+    "pr_number": 41,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by skojin (MIT); verbatim comment not stored. Source: https://github.com/NetsoftHoldings/hubstaff-cli/pull/41#discussion_r3690831022 at src/check.rs:237.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

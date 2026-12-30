@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-closed-summary-misses-exhausted-admit",
+  "bank": "production",
+  "language": "Rust",
+  "class": "closed-summary-misses-exhausted-admit",
+  "category": "concurrency",
+  "trigger": "Share with admit limit reached still reports open because summary checks only locked",
+  "guard_missing": "Use one closed predicate covering locked and zero remaining admits",
+  "root_cause": "Share with admit limit reached still reports open because summary checks only locked",
+  "example": "Used-up admit-1 link returns 200 invite page, guest connects, then initialize refuses them",
+  "fix_example": "Use one closed predicate covering locked and zero remaining admits",
+  "trap": "Admit limit never reaches zero while summary accessible or status recomputed on join",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "penso/duet",
+    "pr_number": 20,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by penso (MIT); verbatim comment not stored. Source: https://github.com/penso/duet/pull/20#discussion_r4729827363 at crates/relay/src/guest.rs:126.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

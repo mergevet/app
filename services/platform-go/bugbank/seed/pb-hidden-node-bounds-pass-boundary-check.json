@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hidden-node-bounds-pass-boundary-check",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "hidden-node-bounds-pass-boundary-check",
+  "category": "ui-state",
+  "trigger": "Nonblank display none nodes pass the text filter with zero bounds",
+  "guard_missing": "Fall back to the DOM walk when a window candidate has zero bounds",
+  "root_cause": "Nonblank display none nodes pass the text filter with zero bounds",
+  "example": "Window beginning among hidden nodes accepts a later paragraph and yields wrong CFI",
+  "fix_example": "Fall back to the DOM walk when a window candidate has zero bounds",
+  "trap": "Hidden nodes are excluded from the text filter before bounds are read",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "likecoin/epub.ts",
+    "pr_number": 55,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/likecoin/epub.ts/pull/55#discussion_r5027386632 at src/mapping.ts:515.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

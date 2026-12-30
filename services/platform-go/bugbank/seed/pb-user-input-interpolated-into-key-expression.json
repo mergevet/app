@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-user-input-interpolated-into-key-expression",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "user-input-interpolated-into-key-expression",
+  "category": "ui-state",
+  "trigger": "Tenant identifier interpolated directly into DynamoDB key condition expression",
+  "guard_missing": "Bind tenant value through expression attribute values placeholder",
+  "root_cause": "Tenant identifier interpolated directly into DynamoDB key condition expression",
+  "example": "Tenant id containing reserved syntax breaks query or allows condition injection",
+  "fix_example": "Bind tenant value through expression attribute values placeholder",
+  "trap": "Tenant id restricted to alphanumeric characters validated earlier",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "awslabs/fhir-works-on-aws-persistence-ddb",
+    "pr_number": 131,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by carvantes (Apache-2.0); verbatim comment not stored. Source: https://github.com/awslabs/fhir-works-on-aws-persistence-ddb/pull/131#discussion_r786438201 at src/dataServices/dynamoDbParamBuilder.ts:214.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

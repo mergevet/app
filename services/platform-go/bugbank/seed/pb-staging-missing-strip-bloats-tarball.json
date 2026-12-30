@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-staging-missing-strip-bloats-tarball",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "staging-missing-strip-bloats-tarball",
+  "category": "error-handling",
+  "trigger": "Native library staging copies binaries without running strip",
+  "guard_missing": "Strip staged binaries and smoke check them like the Python wheel build",
+  "root_cause": "Native library staging copies binaries without running strip",
+  "example": "Published npm tarball ships unstripped native library an order of magnitude larger",
+  "fix_example": "Strip staged binaries and smoke check them like the Python wheel build",
+  "trap": "Build pipeline strips binaries in a later publish step",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "oceanbase/seekdb-bindings",
+    "pr_number": 73,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dengfuping (Apache-2.0); verbatim comment not stored. Source: https://github.com/oceanbase/seekdb-bindings/pull/73#discussion_r4283083015 at typescript/scripts/stage-native.mjs:45.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

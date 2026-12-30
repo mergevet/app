@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-duplicate-fallback-causes-divergent-hashes",
+  "bank": "production",
+  "language": "Python",
+  "class": "duplicate-fallback-causes-divergent-hashes",
+  "category": "data-integrity",
+  "trigger": "Redundant fallback hash computed at two points yielding different values",
+  "guard_missing": "Compute fallback seed once before lottery result creation",
+  "root_cause": "Redundant fallback hash computed at two points yielding different values",
+  "example": "Lottery outcome and stored record use different fallback hashes breaking verification",
+  "fix_example": "Compute fallback seed once before lottery result creation",
+  "trap": "Fallback path unreachable because block data always present",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aibtcdev/aibtcdev-backend",
+    "pr_number": 615,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/aibtcdev/aibtcdev-backend/pull/615#discussion_r2604606076 at app/services/integrations/webhooks/chainhook/handlers/action_proposal_handler.py:511.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

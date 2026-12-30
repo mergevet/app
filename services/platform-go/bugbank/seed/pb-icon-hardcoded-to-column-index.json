@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-icon-hardcoded-to-column-index",
+  "bank": "production",
+  "language": "Rust",
+  "class": "icon-hardcoded-to-column-index",
+  "category": "ui-state",
+  "trigger": "Table view item icon hard-coded to column index one instead of the title column",
+  "guard_missing": "Attach the icon prefix to the column identified as the Title column",
+  "root_cause": "Table view item icon hard-coded to column index one instead of the title column",
+  "example": "Saved view ordering Priority before Title places the kind icon in the wrong column",
+  "fix_example": "Attach the icon prefix to the column identified as the Title column",
+  "trap": "Title is always the second column in table views",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "td72/vig",
+    "pr_number": 160,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/td72/vig/pull/160#discussion_r3932510845 at src/projects/panes/board.rs:787.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

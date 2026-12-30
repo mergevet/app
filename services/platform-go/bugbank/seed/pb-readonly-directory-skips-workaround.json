@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-readonly-directory-skips-workaround",
+  "bank": "production",
+  "language": "Rust",
+  "class": "readonly-directory-skips-workaround",
+  "category": "api-contract",
+  "trigger": "Read-only directory error skips organizer workaround path silently",
+  "guard_missing": "Apply workaround regardless of directory write permissions",
+  "root_cause": "Read-only directory error skips organizer workaround path silently",
+  "example": "Read-only calendar collection loses organizer guarantee relied on downstream",
+  "fix_example": "Apply workaround regardless of directory write permissions",
+  "trap": "Organizer workaround intentionally requires write access to directory",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hrniels/Eventix",
+    "pr_number": 41,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/hrniels/Eventix/pull/41#discussion_r3177674628 at libs/state/src/lib.rs:296.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

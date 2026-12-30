@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-favourites-bypass-native-tilt-dispatch",
+  "bank": "production",
+  "language": "Python",
+  "class": "favourites-bypass-native-tilt-dispatch",
+  "category": "error-handling",
+  "trigger": "Driven favourites send travel commands instead of native slat target dispatch",
+  "guard_missing": "Route driven tilt through native-aware dispatcher keeping tracked tilt passive",
+  "root_cause": "Driven favourites send travel commands instead of native slat target dispatch",
+  "example": "Cover advertising set tilt position receives open close commands from favourite",
+  "fix_example": "Route driven tilt through native-aware dispatcher keeping tracked tilt passive",
+  "trap": "Native tilt dispatch unavailable on wrapped covers in question",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Sese-Schneider/ha-cover-time-based",
+    "pr_number": 330,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Sese-Schneider/ha-cover-time-based/pull/330#discussion_r4719467668 at custom_components/cover_time_based/cover_favourite.py:304.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

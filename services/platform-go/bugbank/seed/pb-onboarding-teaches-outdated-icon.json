@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-onboarding-teaches-outdated-icon",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "onboarding-teaches-outdated-icon",
+  "category": "ui-state",
+  "trigger": "Onboarding shows star icon for pin while live menu uses arrow-up-to-line",
+  "guard_missing": "Update the onboarding icon to match the live CardContextMenu top icon",
+  "root_cause": "Onboarding shows star icon for pin while live menu uses arrow-up-to-line",
+  "example": "New users learn the outdated star symbol for pin from the onboarding screen",
+  "fix_example": "Update the onboarding icon to match the live CardContextMenu top icon",
+  "trap": "Onboarding icons are purely decorative and not meant to match the menu",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "larrygogo/meowo",
+    "pr_number": 55,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/larrygogo/meowo/pull/55#discussion_r3664696693 at app/src/views/Onboarding.tsx:84.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

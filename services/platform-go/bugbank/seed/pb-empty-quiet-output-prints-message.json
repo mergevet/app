@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-quiet-output-prints-message",
+  "bank": "production",
+  "language": "Go",
+  "class": "empty-quiet-output-prints-message",
+  "category": "api-contract",
+  "trigger": "Quiet list output still prints no containers message breaking command substitution",
+  "guard_missing": "Print nothing in quiet mode even when list is empty",
+  "root_cause": "Quiet list output still prints no containers message breaking command substitution",
+  "example": "Remove command receives words No found as container ids and fails",
+  "fix_example": "Print nothing in quiet mode even when list is empty",
+  "trap": "Quiet list intentionally prints message on empty result to inform",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eclipse-kanto/container-management",
+    "pr_number": 221,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dimitar-dimitrow (NOASSERTION); verbatim comment not stored. Source: https://github.com/eclipse-kanto/container-management/pull/221#discussion_r1430195590 at containerm/cli/cli_command_ctrs_list.go:77.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-width-math-ignores-style-padding",
+  "bank": "production",
+  "language": "Go",
+  "class": "width-math-ignores-style-padding",
+  "category": "ui-state",
+  "trigger": "Right-alignment math uses outer width despite horizontal padding",
+  "guard_missing": "Subtract container horizontal padding from available content width",
+  "root_cause": "Right-alignment math uses outer width despite horizontal padding",
+  "example": "Footer user info clipped even though space remains",
+  "fix_example": "Subtract container horizontal padding from available content width",
+  "trap": "Container style applies no horizontal padding",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "zhubert/plural",
+    "pr_number": 327,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/zhubert/plural/pull/327#discussion_r2919872130 at internal/ui/footer.go:354.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

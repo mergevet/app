@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-local-profile-serial-used-for-serve",
+  "bank": "production",
+  "language": "Rust",
+  "class": "local-profile-serial-used-for-serve",
+  "category": "api-contract",
+  "trigger": "Via-serve alert lookup uses local profile serial even when payload names another printer",
+  "guard_missing": "Prefer the serial reported by the serve payload for HMS lookup",
+  "root_cause": "Via-serve alert lookup uses local profile serial even when payload names another printer",
+  "example": "Serve printer X receives lookup from local profile Y applying wrong model HMS table",
+  "fix_example": "Prefer the serial reported by the serve payload for HMS lookup",
+  "trap": "Serve always runs on the same printer as the local default profile",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sksat/bambu-rs",
+    "pr_number": 45,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sksat/bambu-rs/pull/45#discussion_r4838358182 at src/cli.rs:1459.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

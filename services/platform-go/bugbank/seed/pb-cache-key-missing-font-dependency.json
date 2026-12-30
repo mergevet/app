@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cache-key-missing-font-dependency",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "cache-key-missing-font-dependency",
+  "category": "concurrency",
+  "trigger": "Prepared text measurement cache reused after computed font styles change",
+  "guard_missing": "Validate cached prepared font against current computed style before reuse",
+  "root_cause": "Prepared text measurement cache reused after computed font styles change",
+  "example": "Font family changes after prepare; cached widths stale and range maps to wrong CFI",
+  "fix_example": "Validate cached prepared font against current computed style before reuse",
+  "trap": "Fonts never change after preparation or cache is keyed by font",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "likecoin/epub.ts",
+    "pr_number": 9,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/likecoin/epub.ts/pull/9#discussion_r3020037838 at src/mapping.ts:331.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

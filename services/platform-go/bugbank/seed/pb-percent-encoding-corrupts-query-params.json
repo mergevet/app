@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-percent-encoding-corrupts-query-params",
+  "bank": "production",
+  "language": "Rust",
+  "class": "percent-encoding-corrupts-query-params",
+  "category": "data-integrity",
+  "trigger": "Setting url path percent-encodes existing query string breaking parameters",
+  "guard_missing": "Join relative path onto base url preserving query unchanged",
+  "root_cause": "Setting url path percent-encodes existing query string breaking parameters",
+  "example": "Redirect url with query params gets encoded ampersands and server misreads values",
+  "fix_example": "Join relative path onto base url preserving query unchanged",
+  "trap": "set_path preserves query encoding per url crate contract",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gravitational/beam-init",
+    "pr_number": 193,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rcanderson23 (Apache-2.0); verbatim comment not stored. Source: https://github.com/gravitational/beam-init/pull/193#discussion_r4456994386 at beam-init/src/services.rs:956.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

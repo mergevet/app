@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-profile-name-validation-breaks-existing-configs",
+  "bank": "production",
+  "language": "Rust",
+  "class": "profile-name-validation-breaks-existing-configs",
+  "category": "api-contract",
+  "trigger": "Profile name validation runs for single-printer serve and rejects names with spaces",
+  "guard_missing": "Apply the strict profile name rules only where profiles are created",
+  "root_cause": "Profile name validation runs for single-printer serve and rejects names with spaces",
+  "example": "Existing config named Shop A now fails before serving",
+  "fix_example": "Apply the strict profile name rules only where profiles are created",
+  "trap": "Profile names were always restricted to safe characters",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sksat/bambu-rs",
+    "pr_number": 14,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sksat/bambu-rs/pull/14#discussion_r3740990990 at src/server/mod.rs:144.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

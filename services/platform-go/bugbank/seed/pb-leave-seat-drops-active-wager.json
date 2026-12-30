@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-leave-seat-drops-active-wager",
+  "bank": "production",
+  "language": "Rust",
+  "class": "leave-seat-drops-active-wager",
+  "category": "resource-lifecycle",
+  "trigger": "LeaveSeat turns a player with an active bet into observer without settling",
+  "guard_missing": "Settle or refund outstanding wagers before removing a seated player",
+  "root_cause": "LeaveSeat turns a player with an active bet into observer without settling",
+  "example": "Leaving a seat while a bet is active drops the wager from accounting and lets player profit",
+  "fix_example": "Settle or refund outstanding wagers before removing a seated player",
+  "trap": "LeaveSeat is rejected while the player has an outstanding bet",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "skharchikov/blackjack",
+    "pr_number": 46,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/skharchikov/blackjack/pull/46#discussion_r3254917420 at core/src/domain/engine/command/player/leave_seat.rs:24.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

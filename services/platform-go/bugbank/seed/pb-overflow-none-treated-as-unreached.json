@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-overflow-none-treated-as-unreached",
+  "bank": "production",
+  "language": "Rust",
+  "class": "overflow-none-treated-as-unreached",
+  "category": "api-contract",
+  "trigger": "Checked add returns none on underflow treated as unreached expiry",
+  "guard_missing": "Treat none as valid far-future only for positive durations; underflow expires",
+  "root_cause": "Checked add returns none on underflow treated as unreached expiry",
+  "example": "Session lifetime negative huge value underflows; expired session considered reusable by passive request",
+  "fix_example": "Treat none as valid far-future only for positive durations; underflow expires",
+  "trap": "Session lifetimes validated positive before reaching this check",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kushaldas/gamlastan",
+    "pr_number": 75,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-2-Clause); verbatim comment not stored. Source: https://github.com/kushaldas/gamlastan/pull/75#discussion_r4443127495 at crates/gamlastan/src/idp/orchestrator/respond.rs:112.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

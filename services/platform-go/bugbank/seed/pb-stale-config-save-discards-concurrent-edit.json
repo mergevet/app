@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-config-save-discards-concurrent-edit",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stale-config-save-discards-concurrent-edit",
+  "category": "concurrency",
+  "trigger": "Config loaded before a long wait is saved back rewriting every profile",
+  "guard_missing": "Reload the config after discovery before saving changes",
+  "root_cause": "Config loaded before a long wait is saved back rewriting every profile",
+  "example": "config set edit completed during discovery window is silently discarded by stale save",
+  "fix_example": "Reload the config after discovery before saving changes",
+  "trap": "No other process edits config while a CLI command runs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sksat/bambu-rs",
+    "pr_number": 46,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sksat/bambu-rs/pull/46#discussion_r4838468602 at src/cli.rs:1225.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

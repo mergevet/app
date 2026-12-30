@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cursor-advanced-before-batch-processed",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "cursor-advanced-before-batch-processed",
+  "category": "data-integrity",
+  "trigger": "Batch loop advances pagination cursor before the batch update completes",
+  "guard_missing": "Advance the cursor only after the batch commits successfully",
+  "root_cause": "Batch loop advances pagination cursor before the batch update completes",
+  "example": "Batch query throws; cursor already moved past proposals that stay pending until full cycle",
+  "fix_example": "Advance the cursor only after the batch commits successfully",
+  "trap": "Work is idempotent or cursor resets when a batch fails",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "snapshot-labs-archived/snapshot-sequencer",
+    "pr_number": 623,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/snapshot-labs-archived/snapshot-sequencer/pull/623#discussion_r2819381038 at src/helpers/proposalStrategiesValue.ts:34.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

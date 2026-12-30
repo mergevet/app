@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-client-id-not-validated-against-derived",
+  "bank": "production",
+  "language": "Rust",
+  "class": "client-id-not-validated-against-derived",
+  "category": "api-contract",
+  "trigger": "Create limit order trusts client market_id instead of deriving canonical id",
+  "guard_missing": "Compare request market_id with derived market_id and reject mismatch",
+  "root_cause": "Create limit order trusts client market_id instead of deriving canonical id",
+  "example": "Client sends mismatched market id; order stored and displayed under wrong market",
+  "fix_example": "Compare request market_id with derived market_id and reject mismatch",
+  "trap": "market_id always derived client-side from same params and never altered",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Resolvr-io/deadcat",
+    "pr_number": 55,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Resolvr-io/deadcat/pull/55#discussion_r2969649077 at src-tauri/src/commands.rs:1684.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

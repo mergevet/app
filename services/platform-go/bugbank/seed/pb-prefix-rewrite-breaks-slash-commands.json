@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-prefix-rewrite-breaks-slash-commands",
+  "bank": "production",
+  "language": "Rust",
+  "class": "prefix-rewrite-breaks-slash-commands",
+  "category": "security",
+  "trigger": "Typed approval path prefixes approved slash and bang prompts as plain chat",
+  "guard_missing": "Keep approved slash commands raw on the typed prompt path",
+  "root_cause": "Typed approval path prefixes approved slash and bang prompts as plain chat",
+  "example": "Approved /compact arrives as prefixed chat text and never runs as a command",
+  "fix_example": "Keep approved slash commands raw on the typed prompt path",
+  "trap": "Typed prompts containing slash commands are rejected before typing",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "penso/duet",
+    "pr_number": 26,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by penso (MIT); verbatim comment not stored. Source: https://github.com/penso/duet/pull/26#discussion_r4728919241 at crates/cli/src/sink.rs:114.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nil-resource-field-dereferenced",
+  "bank": "production",
+  "language": "Go",
+  "class": "nil-resource-field-dereferenced",
+  "category": "resource-lifecycle",
+  "trigger": "Optional pointer resource field dereferenced without nil check",
+  "guard_missing": "Check pointer field for nil or use value type",
+  "root_cause": "Optional pointer resource field dereferenced without nil check",
+  "example": "Provider spec without resources set panics when core code reads field",
+  "fix_example": "Check pointer field for nil or use value type",
+  "trap": "Resources always populated by admission before reconciliation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gardener-attic/machine-controller-manager-provider-kubevirt",
+    "pr_number": 22,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by stoyanr (NOASSERTION); verbatim comment not stored. Source: https://github.com/gardener-attic/machine-controller-manager-provider-kubevirt/pull/22#discussion_r500393402 at pkg/kubevirt/core/core.go:201. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/hookdeck/terraform-provider-hookdeck/pull/211#discussion_r3275823965 at internal/provider/destination/resource.go:111. Merged near-duplicate pattern: Generalized pattern from public PR review comment by H1rono (unknown); verbatim comment not stored. Source: https://github.com/traPtitech/Jomon/pull/933#discussion_r2377516463 at model/application_target_impl.go:89.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

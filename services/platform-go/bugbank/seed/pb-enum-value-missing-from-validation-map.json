@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-enum-value-missing-from-validation-map",
+  "bank": "production",
+  "language": "Python",
+  "class": "enum-value-missing-from-validation-map",
+  "category": "api-contract",
+  "trigger": "New operation enum value absent from tooling validation manifest maps",
+  "guard_missing": "Register new operation value in validation schema and manifest maps",
+  "root_cause": "New operation enum value absent from tooling validation manifest maps",
+  "example": "Plugin implementing new operation is rejected because manifest map lacks key",
+  "fix_example": "Register new operation value in validation schema and manifest maps",
+  "trap": "Validation maps loaded dynamically and pick new enum automatically",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "delphix/virtualization-sdk",
+    "pr_number": 622,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/delphix/virtualization-sdk/pull/622#discussion_r2929027694 at platform/src/main/python/dlpx/virtualization/platform/operation.py:22.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

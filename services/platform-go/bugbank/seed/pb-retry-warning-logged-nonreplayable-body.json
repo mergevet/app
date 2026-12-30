@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-warning-logged-nonreplayable-body",
+  "bank": "production",
+  "language": "Go",
+  "class": "retry-warning-logged-nonreplayable-body",
+  "category": "data-integrity",
+  "trigger": "Retry warning logged before checking whether request body can be replayed",
+  "guard_missing": "Log the retry attempt only after confirming the body is rewindable",
+  "root_cause": "Retry warning logged before checking whether request body can be replayed",
+  "example": "Streamed PUT gets 503; log announces retry, but transport cannot resend body and fails after one try",
+  "fix_example": "Log the retry attempt only after confirming the body is rewindable",
+  "trap": "All retried requests have GetBody set or logging happens inside RoundTrip",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "MaineK00n/vuls-data-update",
+    "pr_number": 1156,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by MaineK00n (Apache-2.0); verbatim comment not stored. Source: https://github.com/MaineK00n/vuls-data-update/pull/1156#discussion_r4907998093 at pkg/dotgit/registry/util/oras/oras.go:197.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

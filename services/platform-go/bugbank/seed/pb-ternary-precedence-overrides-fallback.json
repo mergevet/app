@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ternary-precedence-overrides-fallback",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "ternary-precedence-overrides-fallback",
+  "category": "api-contract",
+  "trigger": "Mixed logical-or and ternary evaluates as combined condition",
+  "guard_missing": "Parenthesize fallback expression apart from ternary condition",
+  "root_cause": "Mixed logical-or and ternary evaluates as combined condition",
+  "example": "Truthy prompts with missing reprompt yields array of undefined",
+  "fix_example": "Parenthesize fallback expression apart from ternary condition",
+  "trap": "Both sides of logical-or are booleans selecting same branch",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "voiceflow/alexa-runtime",
+    "pr_number": 275,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by DecathectZero (unknown); verbatim comment not stored. Source: https://github.com/voiceflow/alexa-runtime/pull/275#discussion_r825145253 at lib/services/runtime/utils.ts:51.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

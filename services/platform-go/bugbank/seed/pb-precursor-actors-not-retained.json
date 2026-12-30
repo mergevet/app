@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-precursor-actors-not-retained",
+  "bank": "production",
+  "language": "Go",
+  "class": "precursor-actors-not-retained",
+  "category": "data-integrity",
+  "trigger": "Actors accessed by precursors are not retained in the extracted message state",
+  "guard_missing": "Retain every actor referenced by precursor messages in the TVX state",
+  "root_cause": "Actors accessed by precursors are not retained in the extracted message state",
+  "example": "Precursor message execution fails because its accessed actor was dropped from retained set",
+  "fix_example": "Retain every actor referenced by precursor messages in the TVX state",
+  "trap": "Precursors only touch actors that the main message already accesses",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "filecoin-project/oni",
+    "pr_number": 246,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by raulk (unknown); verbatim comment not stored. Source: https://github.com/filecoin-project/oni/pull/246#discussion_r493501688 at tvx/extract_msg.go:172.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

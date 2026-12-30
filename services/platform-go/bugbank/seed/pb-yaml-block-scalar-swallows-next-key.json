@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-yaml-block-scalar-swallows-next-key",
+  "bank": "production",
+  "language": "Rust",
+  "class": "yaml-block-scalar-swallows-next-key",
+  "category": "concurrency",
+  "trigger": "Block scalar parser ends only on blank line or colon-terminated line",
+  "guard_missing": "End block scalar when a less-indented key line starts",
+  "root_cause": "Block scalar parser ends only on blank line or colon-terminated line",
+  "example": "License line follows folded description without colon; license text folded into description value",
+  "fix_example": "End block scalar when a less-indented key line starts",
+  "trap": "Every following key ends with colon or blank line separates keys",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NetsoftHoldings/hubstaff-cli",
+    "pr_number": 41,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by skojin (MIT); verbatim comment not stored. Source: https://github.com/NetsoftHoldings/hubstaff-cli/pull/41#discussion_r3690831001 at src/command_index.rs:832.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

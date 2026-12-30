@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-introspection-resolver-assumes-context",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "introspection-resolver-assumes-context",
+  "category": "api-contract",
+  "trigger": "Introspection query invokes resolver with undefined context",
+  "guard_missing": "Skip context-dependent policy when context is null",
+  "root_cause": "Introspection query invokes resolver with undefined context",
+  "example": "Apollo schema hash introspection destructures context; request fails and triggers infinite schema update loop",
+  "fix_example": "Skip context-dependent policy when context is null",
+  "trap": "Introspection never calls this resolver or context always supplied",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Soluto/stitch",
+    "pr_number": 337,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by AleF83 (MIT); verbatim comment not stored. Source: https://github.com/Soluto/stitch/pull/337#discussion_r680459006 at services/src/modules/apollo-server-plugins/introspection-query-policy.ts:19.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

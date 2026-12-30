@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unwrap-relies-on-distant-invariant",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unwrap-relies-on-distant-invariant",
+  "category": "ui-state",
+  "trigger": "Unwrap relies on invariant enforced only at unrelated earlier call site",
+  "guard_missing": "Validate option or return error at point of unwrap",
+  "root_cause": "Unwrap relies on invariant enforced only at unrelated earlier call site",
+  "example": "Empty password with non-add flow reaches unwrap and panics on none",
+  "fix_example": "Validate option or return error at point of unwrap",
+  "trap": "Caller always enforces invariant before every invocation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hrniels/Eventix",
+    "pr_number": 48,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/hrniels/Eventix/pull/48#discussion_r3257427897 at bin/eventix/src/comps/syncer.rs:308.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

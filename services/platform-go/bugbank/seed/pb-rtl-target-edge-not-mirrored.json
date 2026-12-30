@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rtl-target-edge-not-mirrored",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "rtl-target-edge-not-mirrored",
+  "category": "ui-state",
+  "trigger": "RTL horizontal fast path targets the same edge as LTR ranges",
+  "guard_missing": "Swap target edge for RTL starts and ends to match the DOM walk",
+  "root_cause": "RTL horizontal fast path targets the same edge as LTR ranges",
+  "example": "RTL start range picks wrong candidate node before verification and fallback",
+  "fix_example": "Swap target edge for RTL starts and ends to match the DOM walk",
+  "trap": "RTL content is laid out using left edge offsets like LTR",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "likecoin/epub.ts",
+    "pr_number": 12,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/likecoin/epub.ts/pull/12#discussion_r3047158189 at src/mapping.ts:417.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

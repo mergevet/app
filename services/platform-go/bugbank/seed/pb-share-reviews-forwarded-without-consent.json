@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-share-reviews-forwarded-without-consent",
+  "bank": "production",
+  "language": "Rust",
+  "class": "share-reviews-forwarded-without-consent",
+  "category": "api-contract",
+  "trigger": "Declined review notes still reach the agent verbatim without asking the person",
+  "guard_missing": "Require consent before forwarding note text or escape it as untrusted",
+  "root_cause": "Declined review notes still reach the agent verbatim without asking the person",
+  "example": "ASCII injection inside a review note reaches the agent despite a declined forward",
+  "fix_example": "Require consent before forwarding note text or escape it as untrusted",
+  "trap": "Review note text is always shown to the person before reaching the agent",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "penso/duet",
+    "pr_number": 19,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by penso (MIT); verbatim comment not stored. Source: https://github.com/penso/duet/pull/19#discussion_r4729820990 at crates/cli/src/mcp_server.rs:296.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

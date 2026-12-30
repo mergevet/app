@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-human-first-thread-inverts-roles",
+  "bank": "production",
+  "language": "Rust",
+  "class": "human-first-thread-inverts-roles",
+  "category": "concurrency",
+  "trigger": "Thread assembly assumes first bot comment is finding even when human started",
+  "guard_missing": "Identify finding by author role not by thread position",
+  "root_cause": "Thread assembly assumes first bot comment is finding even when human started",
+  "example": "Human opens review thread so bot reply is stored as finding and roles swap",
+  "fix_example": "Identify finding by author role not by thread position",
+  "trap": "Bot always opens threads before any human can comment",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NicholaiVogel/pr-reviewer",
+    "pr_number": 14,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by BusyBee3333 (MIT); verbatim comment not stored. Source: https://github.com/NicholaiVogel/pr-reviewer/pull/14#discussion_r3013514361 at src/review/engine.rs:1858.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

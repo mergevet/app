@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pr-fetch-ignores-gh-selected-repo",
+  "bank": "production",
+  "language": "Rust",
+  "class": "pr-fetch-ignores-gh-selected-repo",
+  "category": "api-contract",
+  "trigger": "PR fetch always targets origin while list and detail use the gh selected repo",
+  "guard_missing": "Resolve the PR repository the same way as list_prs and get_pr",
+  "root_cause": "PR fetch always targets origin while list and detail use the gh selected repo",
+  "example": "Fork clone with upstream selected fetch a same numbered PR from the fork instead",
+  "fix_example": "Resolve the PR repository the same way as list_prs and get_pr",
+  "trap": "origin always equals the repository gh selects",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "td72/vig",
+    "pr_number": 203,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/td72/vig/pull/203#discussion_r4358638473 at src/github/domain/pr_worktree.rs:96.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

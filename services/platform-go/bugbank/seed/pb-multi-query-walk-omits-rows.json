@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-multi-query-walk-omits-rows",
+  "bank": "production",
+  "language": "Rust",
+  "class": "multi-query-walk-omits-rows",
+  "category": "data-integrity",
+  "trigger": "Cursor pagination walk reads pages in separate read-committed snapshots",
+  "guard_missing": "Run the entire walk inside one repeatable-read read-only transaction",
+  "root_cause": "Cursor pagination walk reads pages in separate read-committed snapshots",
+  "example": "Concurrent commit with earlier audit order lands after cursor moved; later pages never include it",
+  "fix_example": "Run the entire walk inside one repeatable-read read-only transaction",
+  "trap": "Audit history is immutable or walk runs in single snapshot transaction",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jordan-dimov/morpholog",
+    "pr_number": 643,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jordan-dimov (Apache-2.0); verbatim comment not stored. Source: https://github.com/jordan-dimov/morpholog/pull/643#discussion_r4432775497 at crates/morpholog-postgres/src/audit.rs:418.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

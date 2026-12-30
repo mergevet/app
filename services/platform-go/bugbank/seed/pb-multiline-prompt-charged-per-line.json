@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-multiline-prompt-charged-per-line",
+  "bank": "production",
+  "language": "Rust",
+  "class": "multiline-prompt-charged-per-line",
+  "category": "security",
+  "trigger": "Multi-line prompt counted as one prompt per line against budget",
+  "guard_missing": "Charge multi-line prompt as single submission matching sink framing",
+  "root_cause": "Multi-line prompt counted as one prompt per line against budget",
+  "example": "Single multi-line prompt consumes three of the user's allowed prompts",
+  "fix_example": "Charge multi-line prompt as single submission matching sink framing",
+  "trap": "Each line sent to a raw PTY sink is genuinely separate prompt",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "penso/duet",
+    "pr_number": 23,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by penso (MIT); verbatim comment not stored. Source: https://github.com/penso/duet/pull/23#discussion_r4730076981 at crates/cli/src/rights/budget.rs:135.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

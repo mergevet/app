@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-finish-leaves-press-task-running",
+  "bank": "production",
+  "language": "Python",
+  "class": "finish-leaves-press-task-running",
+  "category": "error-handling",
+  "trigger": "Finish cancels feedback task but leaves remaining press task active",
+  "guard_missing": "Cancel or settle pending press task when calibration finishes",
+  "root_cause": "Finish cancels feedback task but leaves remaining press task active",
+  "example": "Remaining reversal presses start motor after calibration ended and position reset",
+  "fix_example": "Cancel or settle pending press task when calibration finishes",
+  "trap": "Finish only reachable after press task completed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Sese-Schneider/ha-cover-time-based",
+    "pr_number": 343,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Sese-Schneider/ha-cover-time-based/pull/343#discussion_r4993811271 at custom_components/cover_time_based/cover_calibration.py:552.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

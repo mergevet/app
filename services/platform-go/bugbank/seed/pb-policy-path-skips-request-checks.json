@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-policy-path-skips-request-checks",
+  "bank": "production",
+  "language": "Rust",
+  "class": "policy-path-skips-request-checks",
+  "category": "api-contract",
+  "trigger": "Policy-driven Actix path never calls check_request before issuing or redirecting",
+  "guard_missing": "Integrate the request disposition checks including established-session input into this path",
+  "root_cause": "Policy-driven Actix path never calls check_request before issuing or redirecting",
+  "example": "IsPassive or ForceAuthn request is redirected or answered with reused session ignoring the requirement",
+  "fix_example": "Integrate the request disposition checks including established-session input into this path",
+  "trap": "Callbacks always enforce ForceAuthn and IsPassive themselves",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kushaldas/gamlastan",
+    "pr_number": 43,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-2-Clause); verbatim comment not stored. Source: https://github.com/kushaldas/gamlastan/pull/43#discussion_r4060300271 at crates/gamlastan-actix/src/idp.rs:372.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

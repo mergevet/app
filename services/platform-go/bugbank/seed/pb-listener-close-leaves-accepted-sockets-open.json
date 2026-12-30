@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-listener-close-leaves-accepted-sockets-open",
+  "bank": "production",
+  "language": "Go",
+  "class": "listener-close-leaves-accepted-sockets-open",
+  "category": "concurrency",
+  "trigger": "Closing listener on cancellation leaves accepted sockets blocking scanners",
+  "guard_missing": "Close accepted connections when listener shuts down",
+  "root_cause": "Closing listener on cancellation leaves accepted sockets blocking scanners",
+  "example": "Restarted collector reuses socket held by blocked old handler discarding traffic",
+  "fix_example": "Close accepted connections when listener shuts down",
+  "trap": "Scanner has read deadline bounding handler lifetime",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "illumio/cloud-operator",
+    "pr_number": 510,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/illumio/cloud-operator/pull/510#discussion_r4473212798 at internal/controller/collector/calicoenterprise/collector.go:332.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-form-field-coerced-to-null-string",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "form-field-coerced-to-null-string",
+  "category": "ui-state",
+  "trigger": "Form string conversion turns absent field into literal null text",
+  "guard_missing": "Check field presence before converting to string",
+  "root_cause": "Form string conversion turns absent field into literal null text",
+  "example": "Request without return parameter redirects browser to slash null path",
+  "fix_example": "Check field presence before converting to string",
+  "trap": "Form always includes return field due to required form input",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "interledger/interledger-app",
+    "pr_number": 717,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/interledger/interledger-app/pull/717#discussion_r3644421074 at typescript/protea/app/routes/logout.tsx:74.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

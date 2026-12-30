@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-header-parsed-without-validation",
+  "bank": "production",
+  "language": "Python",
+  "class": "retry-header-parsed-without-validation",
+  "category": "api-contract",
+  "trigger": "Retry-After header passed directly to integer conversion without guard",
+  "guard_missing": "Parse header defensively handling HTTP-date and malformed values",
+  "root_cause": "Retry-After header passed directly to integer conversion without guard",
+  "example": "Server sends HTTP-date Retry-After and job crashes with value error",
+  "fix_example": "Parse header defensively handling HTTP-date and malformed values",
+  "trap": "Upstream API guaranteed to send integer seconds only",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aibtcdev/aibtcdev-backend",
+    "pr_number": 618,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/aibtcdev/aibtcdev-backend/pull/618#discussion_r2608562215 at app/services/infrastructure/job_management/tasks/tweet_task.py:559.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

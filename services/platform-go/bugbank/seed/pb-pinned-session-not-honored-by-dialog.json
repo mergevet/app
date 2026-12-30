@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pinned-session-not-honored-by-dialog",
+  "bank": "production",
+  "language": "Rust",
+  "class": "pinned-session-not-honored-by-dialog",
+  "category": "security",
+  "trigger": "Request pins session but permission dialog asks in current shared session",
+  "guard_missing": "Ask only in pinned session while current else return unavailable",
+  "root_cause": "Request pins session but permission dialog asks in current shared session",
+  "example": "User switches threads and is asked in wrong session while card shows allowed with no delivery",
+  "fix_example": "Ask only in pinned session while current else return unavailable",
+  "trap": "Dialog resolves the session pinned at request arrival",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "penso/duet",
+    "pr_number": 27,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by penso (MIT); verbatim comment not stored. Source: https://github.com/penso/duet/pull/27#discussion_r4730066489 at crates/cli/src/acp/ask.rs:99.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}
