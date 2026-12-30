@@ -14,7 +14,9 @@ Severity policy:
   are suppressed for info, low and medium findings;
 * failure claims inside a handled try/catch and guarded bounds/nil claims are
   suppressed for info and low findings;
-* the no-harm fallback applies to info and low findings only;
+* a bounds/nil claim at medium severity is suppressed only when the cited
+  expression is itself short-circuit guarded;
+* the no-impact wording fallback applies to info and low findings only;
 * high and critical findings are never touched.
 
 The rules are wording- and code-shape based and never keyed to a specific
@@ -48,6 +50,14 @@ _HANDLED_CLAIM = re.compile(
     r")"
 )
 
+# A negated wording ("no parse errors are caught", "not handled") reports
+# missing handling, so the handled-claim pattern must not apply to it.
+_NEGATED_CLAIM = re.compile(
+    r"\b(?:not|never|without|missing|none|nothing|lacks?|lacking|fails?\s+to|"
+    r"doesn'?t|don'?t|isn'?t|aren'?t|won'?t|cannot|can'?t)\b|"
+    r"\bno\b(?![- ]?op\b)"
+)
+
 # Concrete harm that the code does not already handle. A title naming any of
 # these is never treated as a handled claim or an idempotent cleanup note.
 _CONCRETE_HARM = re.compile(
@@ -64,13 +74,13 @@ _CONCRETE_HARM = re.compile(
     r")\b"
 )
 
-# Cleanup verb plus repeat phrasing describes an idempotent second call.
+# Cleanup verb plus repeat phrasing describes an idempotent second call. Only
+# operations that are conventionally idempotent on repeat qualify; operations
+# such as remove, delete, drop or free raise or corrupt state on a second call.
 _CLEANUP_VERB = re.compile(
     r"\b(?:clos(?:e|es|ed|ing)|clean(?:up|s|ed|ing|-up)?|releas(?:e|es|ed|ing)|"
-    r"unlock(?:s|ed|ing)?|cancel(?:s|l?ed|ing)?|remov(?:e|es|ed|ing)|"
-    r"delet(?:e|es|ed|ing)|dispos(?:e|es|ed|ing)|shut(?:s|ting)?\s*down|stop(?:s|ped|ping)?|"
-    r"free(?:s|d|ing)?|destroy(?:s|ed|ing)?|unlink(?:s|ed|ing)?|rollback|revert(?:s|ed|ing)?|"
-    r"drop(?:s|ped|ping)?)\b"
+    r"unlock(?:s|ed|ing)?|cancel(?:s|l?ed|ing)?|shut(?:s|ting)?\s*down|stop(?:s|ped|ping)?|"
+    r"rollback|revert(?:s|ed|ing)?|disconnect(?:s|ed|ing)?|detach(?:es|ed|ing)?)\b"
 )
 _REPEAT_PHRASE = re.compile(
     r"\b(?:twice|a\s+second\s+time|second\s+time|again|repeatedly|duplicated?|"
@@ -95,13 +105,20 @@ _FAILURE_VETO = re.compile(
     r"incorrect|unhandled|partial|leak\w*|corrupt\w*|mask\w*|hides?|hidden|discard\w*|never)\b"
 )
 
-# Index / bounds / nil claims that an earlier guard can already exclude.
+# Index / bounds claims that an earlier emptiness guard can already exclude.
+_INDEX_CLAIM = re.compile(
+    r"\bindex out of (?:range|bounds)\b|\bout[- ]of[- ]bounds\b|\bout[- ]of[- ]range\b|"
+    r"\bslice bounds\b|\boff[- ]by[- ]one\b|\bzero[- ]length\b|"
+    r"\bempty (?:value|slice|string|list|array|map|input|buffer)\b|"
+    r"\b(?:panic|crash)\w*\s+on\s+(?:empty|nil|null|zero)\b"
+)
+# Nil / null dereference claims that an earlier nil check can already exclude.
+_NIL_CLAIM = re.compile(
+    r"\b(?:nil|null|undefined)\b[^.;]{0,48}\bdereferenc\w*|"
+    r"\b(?:nil|null|undefined)\s+(?:pointer|map)\b"
+)
 _BOUNDS_CLAIM = re.compile(
-    r"\bindex out of (?:range|bounds)\b|\bout[- ]of[- ]bounds\b|\bslice bounds\b|"
-    r"\b(?:nil|null|undefined)\s+(?:pointer\s+|record\s+|value\s+|object\s+)?dereferenc\w*|"
-    r"\bnil map\b|\bempty (?:value|slice|string|list|array|map|input|buffer)\b|"
-    r"\b(?:panic|crash)\w*\s+on\s+(?:empty|nil|null|zero)\b|\bzero[- ]length\b|"
-    r"\bdivi(?:de|ding)\s+by\s+zero\b"
+    _INDEX_CLAIM.pattern + "|" + _NIL_CLAIM.pattern + r"|\bdivi(?:de|ding)\s+by\s+zero\b"
 )
 _GUARD_VETO = re.compile(
     r"\b(?:untrusted|attacker\w*|external(?:ly)?|user[- ]controlled|"
@@ -138,6 +155,27 @@ _SECURITY_TERM = re.compile(
     r"disclos\w*|expos\w*|api[_-]?key)\b"
 )
 
+# Behavior-changing wording that keeps a low finding alive even when none of
+# the narrower harm terms above match ("rejects the supported maximum size").
+_IMPACT_WORD = re.compile(
+    r"\b(?:reject\w*|refus\w*|den(?:y|ies|ied|ial)|block\w*|prevent\w*|disallow\w*|forbid\w*|"
+    r"invalidat\w*|mismatch\w*|mis-?handl\w*|mis-?report\w*|mis-?count\w*|mis-?calculat\w*|"
+    r"mis-?classif\w*|under-?count\w*|over-?count\w*|returns?\b|yields?\b|"
+    r"terminat\w*|halt\w*|stall\w*|timeout\w*|off[- ]by[- ]one|fencepost|boundary|"
+    r"inclusive|exclusive|unexpected\w*|violat\w*|breaks?\b)\b"
+)
+
+# Positive evidence that a low note is a consistency/style remark with no
+# behavioral claim. Unfamiliar wording is kept rather than dropped, so the
+# no-impact fallback only applies when this pattern matches.
+_LOW_VALUE_NOTE = re.compile(
+    r"\b(?:instead\s+of|rather\s+than|redundant\w*|unnecessary|duplicat\w*|"
+    r"fresh\s+(?:value|instance|copy|object|slice|map)|overwrit(?:e|es|ing|ten)|"
+    r"reus(?:e|es|ing|ed)\s+(?:an?\s+|the\s+|its\s+)?(?:existing|same|previous|old|shared)|"
+    r"inconsistent\w*|convention\w*|style|naming|readability|simplif\w*|prefer\w*|"
+    r"unused|unread|no-op\w*|harmless|benign)\b"
+)
+
 # --- code-shape helpers ----------------------------------------------------
 
 _CODE_NOISE = re.compile(
@@ -148,10 +186,20 @@ _TRY_PREFIX = re.compile(r"\btry\s*$")
 _HANDLER_HEAD = re.compile(r"\s*(catch|finally)\b")
 _RETHROW = re.compile(r"\b(?:throw|rethrow|raise|panic)\b")
 _IF_RE = re.compile(r"\b(?:if|elseif|elif)\b")
-_BAIL_RE = re.compile(
-    r"\b(?:continue|break|return|throw|panic|fatal|raise|goto|exit|abort|reject)\b"
-)
 _COMMENT_PREFIXES = ("//", "#", "/*", "*")
+# Unconditional exit that must start the guard block for the guard to count.
+_BAIL_START = re.compile(
+    r"^(?:return|throw|raise|panic|continue|break|goto|exit|abort|fatal|os\.Exit|sys\.exit)\b"
+)
+# Exception class names mentioned in a finding title or evidence.
+_EXCEPTION_NAME = re.compile(r"\b([A-Za-z_][\w.]*(?:Error|Exception|Warning|Interrupt|Exit))\b")
+_BROAD_HANDLERS = {"exception", "baseexception", "throwable", "error", "object", "any", "exceptiongroup"}
+# Callbacks and deferred bodies run after the surrounding try block has exited.
+_DEFERRED_CALLBACK = re.compile(
+    r"=>|\bfunction\b|\bsetTimeout\s*\(|\bsetInterval\s*\(|\bsetImmediate\s*\(|"
+    r"\bnextTick\s*\(|\bqueueMicrotask\s*\(|\bnew\s+Promise\b|\.then\s*\(|"
+    r"\bgo\s+func\b|\bdefer\s+func\b"
+)
 
 _STOP_IDENTIFIERS = {
     "strings", "len", "cap", "make", "new", "fmt", "os", "err", "errors", "strconv", "time",
@@ -267,15 +315,61 @@ def _matching_brace(masked: str, open_index: int) -> int | None:
     return None
 
 
-def _brace_try_handles(masked: str, ranges: list[tuple[int, int]], start: int, end: int) -> bool:
+def _named_exceptions(title: str, evidence: str) -> set[str]:
+    names = set()
+    for match in _EXCEPTION_NAME.finditer(f"{title} {evidence}"):
+        names.add(match.group(1).split(".")[-1].lower())
+    return names
+
+
+def _catch_param_matches(param: str, named: set[str]) -> bool:
+    param = param.strip()
+    if not param or ":" in param:
+        return True
+    tokens = re.findall(r"[A-Za-z_$][\w$]*", param)
+    types = [
+        token for token in tokens
+        if re.match(r"[A-Z]", token) and re.search(r"(?:Error|Exception|Throwable|Fault|Failure)$", token)
+    ]
+    if not types:
+        return True
+    return any(kind.lower() in named for kind in types)
+
+
+def _deferred_after(masked: str, open_index: int, start: int, end: int) -> bool:
+    body = masked[open_index + 1:end]
+    opener = None
+    for match in _DEFERRED_CALLBACK.finditer(body):
+        opener = match
+    if opener is None:
+        return False
+    if open_index + 1 + opener.start() >= start:
+        return True
+    tail = masked[open_index + 1 + opener.end():start]
+    return tail.count("{") > tail.count("}")
+
+
+def _brace_try_handles(
+    masked: str, ranges: list[tuple[int, int]], start: int, end: int, named: set[str]
+) -> bool:
     for open_index, close_index in ranges:
         if not (open_index < start and end <= close_index):
+            continue
+        if _deferred_after(masked, open_index, start, end):
             continue
         rest_start = close_index + 1
         match = _HANDLER_HEAD.match(masked, rest_start)
         if not match or match.group(1) == "finally":
             continue
-        brace = masked.find("{", match.end())
+        brace_from = match.end()
+        paren = masked.find("(", brace_from)
+        brace = masked.find("{", brace_from)
+        if 0 <= paren and (brace < 0 or paren < brace):
+            close_paren = masked.find(")", paren)
+            if close_paren >= 0:
+                if not _catch_param_matches(masked[paren + 1:close_paren], named):
+                    continue
+                brace = masked.find("{", close_paren)
         if brace < 0:
             continue
         handler_close = _matching_brace(masked, brace)
@@ -288,7 +382,24 @@ def _brace_try_handles(masked: str, ranges: list[tuple[int, int]], start: int, e
     return False
 
 
-def _python_handled_try(lines: list[str], index: int) -> bool:
+def _python_except_handles(clause: str, named: set[str]) -> bool:
+    head = clause.split(":", 1)[0]
+    rest = head[len("except"):].strip()
+    rest = rest.split(" as ")[0].strip()
+    rest = rest.lstrip("*").strip()
+    if rest.startswith("(") and rest.endswith(")"):
+        rest = rest[1:-1]
+    kinds = [kind.strip() for kind in rest.split(",") if kind.strip()]
+    if not kinds:
+        return True
+    for kind in kinds:
+        last = kind.split(".")[-1].lower()
+        if last in _BROAD_HANDLERS or last in named:
+            return True
+    return False
+
+
+def _python_handled_try(lines: list[str], index: int, named: set[str]) -> bool:
     cited_indent = _indent(lines[index])
     block_indent = cited_indent
     try_index = None
@@ -333,7 +444,8 @@ def _python_handled_try(lines: list[str], index: int) -> bool:
             j += 1
             continue
         if re.match(r"(?:except\b|else\s*:)", stripped):
-            has_except = has_except or stripped.startswith("except")
+            if stripped.startswith("except") and _python_except_handles(stripped, named):
+                has_except = True
             if "raise" in _strip_after_colon(stripped) or re.search(r":\s*raise\b", stripped):
                 return False
             j += 1
@@ -386,22 +498,36 @@ def _candidate_identifiers(evidence: str, cited: str) -> list[str]:
     return identifiers
 
 
-def _guard_patterns(ident: str) -> list[tuple[re.Pattern[str], str]]:
+def _guard_patterns(ident: str) -> list[tuple[re.Pattern[str], str, str]]:
     q = re.escape(ident)
+    nil = r"(?:nil|null|undefined|None)"
     return [
-        (re.compile(rf"(?<![\w$]){q}\s*===?\s*(?:\"\"|''|``|nil|null|undefined|None)(?![\w$])"), "bail"),
-        (re.compile(rf"\blen\s*\(\s*{q}\s*\)\s*(?:==|<=|<)\s*(?:0|1)\b"), "bail"),
-        (re.compile(rf"(?<![\w$]){q}\s*\.\s*(?:length|size|Length)\s*(?:===?|<=?)\s*(?:0|1)\b"), "bail"),
-        (re.compile(rf"!\s*{q}(?:\s*\.\s*(?:length|size)\b|\b)"), "bail"),
-        (re.compile(rf"\bnot\s+{q}\b"), "bail"),
-        (re.compile(rf"(?<![\w$]){q}\s+is\s+(?:None|nil)\b"), "bail"),
-        (re.compile(rf"(?<![\w$]){q}\s*\.\s*isempty\s*\("), "bail"),
-        (re.compile(rf"\bis_?empty\s*\(\s*{q}\s*\)", re.IGNORECASE), "bail"),
-        (re.compile(rf"(?<![\w$]){q}\s*!==?\s*(?:\"\"|''|nil|null|undefined|None)(?![\w$])"), "wrap"),
-        (re.compile(rf"(?<![\w$]){q}\s+is\s+not\s+(?:None|nil)\b"), "wrap"),
-        (re.compile(rf"\blen\s*\(\s*{q}\s*\)\s*(?:>|>=)\s*(?:0|1)\b"), "wrap"),
-        (re.compile(rf"(?<![\w$]){q}\s*\.\s*(?:length|size|Length)\s*(?:>|>=)\s*(?:0|1)\b"), "wrap"),
+        (re.compile(rf"(?<![\w$]){q}\s*===?\s*(?:\"\"|''|``)(?![\w$])"), "bail", "empty"),
+        (re.compile(rf"(?<![\w$]){q}\s*===?\s*{nil}(?![\w$])"), "bail", "nil"),
+        (re.compile(rf"\blen\s*\(\s*{q}\s*\)\s*(?:===?\s*0|<=?\s*0|<\s*1)(?![\w$])"), "bail", "empty"),
+        (re.compile(rf"(?<![\w$]){q}\s*\.\s*(?:length|size|Length)\s*(?:===?\s*0|<=?\s*0|<\s*1)(?![\w$])"), "bail", "empty"),
+        (re.compile(rf"!\s*{q}\s*\.\s*(?:length|size)\b"), "bail", "empty"),
+        (re.compile(rf"!\s*{q}(?![\w$])"), "bail", "any"),
+        (re.compile(rf"\bnot\s+{q}\b"), "bail", "any"),
+        (re.compile(rf"(?<![\w$]){q}\s+is\s+(?:None|nil)\b"), "bail", "nil"),
+        (re.compile(rf"(?<![\w$]){q}\s*\.\s*isempty\s*\("), "bail", "empty"),
+        (re.compile(rf"\bis_?empty\s*\(\s*{q}\s*\)", re.IGNORECASE), "bail", "empty"),
+        (re.compile(rf"(?<![\w$]){q}\s*!==?\s*(?:\"\"|'')(?![\w$])"), "wrap", "empty"),
+        (re.compile(rf"(?<![\w$]){q}\s*!==?\s*{nil}(?![\w$])"), "wrap", "nil"),
+        (re.compile(rf"(?<![\w$]){q}\s+is\s+not\s+(?:None|nil)\b"), "wrap", "nil"),
+        (re.compile(rf"\blen\s*\(\s*{q}\s*\)\s*(?:>\s*0|>=\s*1)(?![\w$])"), "wrap", "empty"),
+        (re.compile(rf"(?<![\w$]){q}\s*\.\s*(?:length|size|Length)\s*(?:>\s*0|>=\s*1)(?![\w$])"), "wrap", "empty"),
     ]
+
+
+def _guard_fits(guard_class: str, index_claim: bool, nil_claim: bool) -> bool:
+    if guard_class == "any":
+        return True
+    if index_claim and not nil_claim:
+        return guard_class == "empty"
+    if nil_claim and not index_claim:
+        return guard_class == "nil"
+    return True
 
 
 def _function_start(lines: list[str], index: int) -> int:
@@ -414,14 +540,67 @@ def _function_start(lines: list[str], index: int) -> int:
     return 0
 
 
-def _reassigned_between(lines: list[str], start: int, stop: int, ident: str) -> bool:
-    pattern = re.compile(
-        rf"(?<![\w$]){re.escape(ident)}\s*(?:,\s*[A-Za-z_$][\w$]*\s*)*:?=(?!=)"
-    )
+_MUTATING_METHODS = (
+    "clear|pop|pop_back|pop_front|push|push_back|push_front|splice|shift|unshift|sort|reverse|"
+    "append|extend|insert|remove|erase|resize|truncate|fill|add|delete|discard|update|replace|"
+    "swap|assign|emplace|emplace_back|prepend"
+)
+
+
+def _invalidated_between(lines: list[str], start: int, stop: int, ident: str) -> bool:
+    q = re.escape(ident)
+    reassigned = re.compile(rf"(?<![\w$]){q}\s*(?:,\s*[A-Za-z_$][\w$]*\s*)*:?=(?!=)")
+    mutated = re.compile(rf"(?<![\w$]){q}\s*\.\s*(?:{_MUTATING_METHODS})\s*\(")
+    indexed_write = re.compile(rf"(?<![\w$]){q}\s*\[[^\]]*\]\s*(?:=(?!=)|\+=|-=|\*=|/=)")
+    property_write = re.compile(rf"(?<![\w$]){q}\s*\.\s*[\w$]+\s*=(?!=)")
+    helper = re.compile(rf"\b(?:delete|clear|slices\.Sort|slices\.Reverse|sort\.\w+|copy)\s*\(\s*{q}\b")
     for j in range(start + 1, stop):
-        if pattern.search(_mask(lines[j])):
+        code = _mask(lines[j])
+        if (
+            reassigned.search(code)
+            or mutated.search(code)
+            or indexed_write.search(code)
+            or property_write.search(code)
+            or helper.search(code)
+        ):
             return True
     return False
+
+
+def _guard_scope_reaches(lines: list[str], guard_index: int, cited_index: int) -> bool:
+    guard_indent = _indent(lines[guard_index])
+    for k in range(guard_index + 1, cited_index):
+        stripped = lines[k].strip()
+        if not stripped or stripped.startswith(_COMMENT_PREFIXES):
+            continue
+        if _indent(lines[k]) < guard_indent:
+            return False
+    return True
+
+
+def _short_circuit_guarded(text: str, ident: str) -> bool:
+    q = re.escape(ident)
+    nil = r"(?:nil|null|undefined|None)"
+    guards = [
+        re.compile(rf"(?<![\w$]){q}\s*(?:===?|is)\s*{nil}\s*(?:\|\||\bor\b)"),
+        re.compile(rf"(?<![\w$]){q}\s*(?:!==?|is\s+not)\s*{nil}\s*(?:&&|\band\b)"),
+        re.compile(rf"!\s*{q}(?![\w$])\s*(?:\|\||\bor\b)"),
+        re.compile(rf"(?<![\w$]){q}\s*(?:&&|\band\b)"),
+    ]
+    for pattern in guards:
+        for match in pattern.finditer(text):
+            rest = text[match.end():]
+            if re.search(rf"(?<![\w$]){q}\s*(?:\?\.|\.|\[)", rest):
+                return True
+    return False
+
+
+def _first_element_access(text: str) -> bool:
+    literals = [part.strip() for part in re.findall(r"\[\s*([^\[\]\n]*?)\s*\]", text)]
+    literals = [part for part in literals if part]
+    if literals:
+        return all(part in ("0", "+0") for part in literals)
+    return bool(re.search(r"\.(?:first|front|head|peek|begin)\b|\bhead\s*\(", text, re.IGNORECASE))
 
 
 def _block_end_brace(lines: list[str], start: int) -> int:
@@ -441,9 +620,13 @@ def _block_bails(lines: list[str], start: int) -> bool:
     line = lines[start]
     code = _mask(line)
     if "{" in code:
-        end = _block_end_brace(lines, start)
-        block = "\n".join(_mask(lines[k]) for k in range(start, end + 1))
-        return bool(_BAIL_RE.search(block))
+        joined = "\n".join(_mask(lines[k]) for k in range(start, min(len(lines), start + 80)))
+        open_index = joined.find("{")
+        close_index = _matching_brace(joined, open_index) if open_index >= 0 else None
+        if close_index is None:
+            return False
+        body = joined[open_index + 1:close_index].strip()
+        return bool(_BAIL_START.match(body))
     if line.rstrip().endswith(":"):
         base_indent = _indent(line)
         for k in range(start + 1, min(len(lines), start + 40)):
@@ -451,33 +634,42 @@ def _block_bails(lines: list[str], start: int) -> bool:
             if not stripped or stripped.startswith("#"):
                 continue
             if _indent(lines[k]) <= base_indent:
-                break
-            if _BAIL_RE.search(_mask(lines[k])):
-                return True
+                return False
+            return bool(_BAIL_START.match(_mask(lines[k]).strip()))
         return False
-    single = code.split(")", 1)[1] if ")" in code else code
-    return bool(_BAIL_RE.search(single))
+    if ":" in code:
+        single = code.split(":", 1)[1]
+    elif ")" in code:
+        single = code.split(")", 1)[1]
+    else:
+        single = code
+    return bool(_BAIL_START.match(single.strip().lstrip("{").strip()))
 
 
 def _block_contains(lines: list[str], start: int, index: int) -> bool:
     line = lines[start]
-    if line.rstrip().endswith(":") or "{" not in line:
-        if "{" not in line:
-            base_indent = _indent(line)
-            if _indent(lines[index]) <= base_indent:
+    if "{" not in line:
+        base_indent = _indent(line)
+        if _indent(lines[index]) <= base_indent:
+            return False
+        for k in range(start + 1, index):
+            stripped = lines[k].strip()
+            if stripped and not stripped.startswith("#") and _indent(lines[k]) <= base_indent:
                 return False
-            for k in range(start + 1, index):
-                stripped = lines[k].strip()
-                if stripped and not stripped.startswith("#") and _indent(lines[k]) <= base_indent:
-                    return False
-            return True
+        return True
     end = _block_end_brace(lines, start)
     return start < index <= end
 
 
-def _guarded_bounds_claim(finding: Mapping[str, Any], content: str) -> bool:
-    title = _title(finding)
+def _guarded_bounds_claim(
+    finding: Mapping[str, Any], content: str, line_local_only: bool = False
+) -> bool:
+    title = _title(finding).lower()
     if not _BOUNDS_CLAIM.search(title) or _GUARD_VETO.search(title):
+        return False
+    index_claim = bool(_INDEX_CLAIM.search(title))
+    nil_claim = bool(_NIL_CLAIM.search(title))
+    if not index_claim and not nil_claim:
         return False
     line_no = _line_number(finding)
     if line_no is None:
@@ -487,10 +679,20 @@ def _guarded_bounds_claim(finding: Mapping[str, Any], content: str) -> bool:
         return False
     index = line_no - 1
     evidence = _evidence(finding)
-    candidates = _candidate_identifiers(evidence, lines[index])
+    cited = lines[index]
+    candidates = _candidate_identifiers(evidence, cited)
     if not candidates:
         return False
-    cited_indent = _indent(lines[index])
+    if index_claim and not _first_element_access(f"{evidence}\n{cited}"):
+        return False
+    masked_cited = _mask(cited)
+    masked_evidence = _mask(evidence)
+    for ident in candidates:
+        if _short_circuit_guarded(masked_cited, ident) or _short_circuit_guarded(masked_evidence, ident):
+            return True
+    if line_local_only:
+        return False
+    cited_indent = _indent(cited)
     start = _function_start(lines, index)
     for ident in candidates:
         patterns = _guard_patterns(ident)
@@ -502,13 +704,16 @@ def _guarded_bounds_claim(finding: Mapping[str, Any], content: str) -> bool:
             if not _IF_RE.search(line) or _indent(line) > cited_indent:
                 continue
             kind = None
-            for pattern, candidate_kind in patterns:
+            guard_class = None
+            for pattern, candidate_kind, candidate_class in patterns:
                 if pattern.search(line):
-                    kind = candidate_kind
+                    kind, guard_class = candidate_kind, candidate_class
                     break
-            if kind is None:
+            if kind is None or not _guard_fits(guard_class, index_claim, nil_claim):
                 continue
-            if _reassigned_between(lines, j, index, ident):
+            if _invalidated_between(lines, j, index, ident):
+                continue
+            if not _guard_scope_reaches(lines, j, index):
                 continue
             if kind == "bail" and _block_bails(lines, j):
                 return True
@@ -531,7 +736,7 @@ def is_speculative_finding(finding: Mapping[str, Any], content: str | None = Non
     low = severity in _LOW_SEVERITIES
     harm = bool(_CONCRETE_HARM.search(title))
 
-    if _HANDLED_CLAIM.search(title) and not harm:
+    if _HANDLED_CLAIM.search(title) and not harm and not _NEGATED_CLAIM.search(title):
         return True
 
     if _CLEANUP_VERB.search(title) and _REPEAT_PHRASE.search(title):
@@ -559,13 +764,16 @@ def is_speculative_finding(finding: Mapping[str, Any], content: str | None = Non
                 start = offsets[line_no - 1] if line_no - 1 < len(offsets) else len(content)
                 end = offsets[line_no] - 1 if line_no < len(offsets) else len(content)
                 ranges = _try_block_ranges(masked)
-                if _brace_try_handles(masked, ranges, start, end):
+                named = _named_exceptions(_title(finding), _evidence(finding))
+                if _brace_try_handles(masked, ranges, start, end, named):
                     return True
-                if "\n" in content and _python_handled_try(lines, line_no - 1):
+                if "\n" in content and _python_handled_try(lines, line_no - 1, named):
                     return True
 
-    if low and _BOUNDS_CLAIM.search(title) and content and _guarded_bounds_claim(finding, content):
-        return True
+    if content and _BOUNDS_CLAIM.search(title):
+        line_local_only = severity not in _LOW_SEVERITIES
+        if _guarded_bounds_claim(finding, content, line_local_only=line_local_only):
+            return True
 
     if low:
         located = bool(str(finding.get("file") or "").strip()) or _line_number(finding) is not None
@@ -574,8 +782,9 @@ def is_speculative_finding(finding: Mapping[str, Any], content: str | None = Non
             or bool(_FAILURE_CLAIM.search(title))
             or bool(_BOUNDS_CLAIM.search(title))
             or bool(_SECURITY_TERM.search(title))
+            or bool(_IMPACT_WORD.search(title))
         )
-        if located and not has_impact:
+        if located and not has_impact and _LOW_VALUE_NOTE.search(title):
             return True
     return False
 
