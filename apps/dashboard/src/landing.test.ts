@@ -1697,7 +1697,7 @@ describe('startup program section', () => {
       for (const logo of logos) {
         const sized = logo as unknown as { width: number; height: number }
         expect(sized.height).toBe(32)
-        expect(sized.width).toBeLessThanOrEqual(160)
+        expect(sized.width).toBeLessThanOrEqual(132)
       }
 
       expect(findStubElements(section, (node) => node.tagName === 'A')).toHaveLength(0)
@@ -1710,10 +1710,15 @@ describe('startup program section', () => {
 
       // Plain logo-only strip: no card surface, same logo height.
       expect(findStubElements(section, (node) => node.className.includes('vf-startup-strip'))).toHaveLength(1)
-      expect(landingCss).toMatch(/\.vf-startup-strip\s*\{[^}]*display:\s*flex;[^}]*flex-wrap:\s*wrap;/s)
+      expect(landingCss).toMatch(/\.vf-startup-strip\s*\{[^}]*display:\s*grid;[^}]*grid-template-columns:\s*repeat\(4, minmax\(0, 1fr\)\);/s)
+      expect(landingCss).toMatch(/grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\);/)
       expect(landingCss).not.toMatch(/\.vf-startup-card\s*\{[^}]*background:/s)
-      expect(landingCss).toMatch(/\.vf-startup-logo\s*\{[^}]*max-width:\s*120px;[^}]*height:\s*32px;[^}]*object-fit:\s*contain;/s)
-      expect(landingCss).toMatch(/\.vf-startup-logo\s*\{[^}]*max-width:\s*104px;[^}]*height:\s*28px;/s)
+      expect(landingCss).toMatch(/\.vf-startup-logo\s*\{[^}]*max-width:\s*150px;[^}]*height:\s*28px;[^}]*object-fit:\s*contain;/s)
+      expect(landingCss).toContain(".vf-startup-logo-posthog { height: 24px;")
+      expect(landingCss).toContain(".vf-startup-logo-depot { height: 25px;")
+      expect(landingCss).toMatch(/\.vf-startup-logo\s*\{[^}]*max-width:\s*138px;[^}]*height:\s*25px;/s)
+      expect(landingCss).toContain(".vf-startup-logo-posthog { height: 21px;")
+      expect(landingCss).toContain(".vf-startup-logo-depot { height: 22px;")
       expect(landingCss).not.toContain('vf-startup-card-title')
       expect(landingCss).not.toContain('vf-startup-card-status')
       expect(landingCss).toMatch(/\.vf-landing-section\.vf-startup-program\s*\{[^}]*padding:\s*28px 0 32px;/s)
