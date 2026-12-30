@@ -99,3 +99,43 @@ func TestInternalScopeOnlyMintableViaAdminPath(t *testing.T) {
 		t.Fatalf("admin scopes = %v, want internal included", scopes)
 	}
 }
+
+func TestInternalOperatorKeyBypassesPlanKeyLimit(t *testing.T) {
+	dir := t.TempDir()
+	store, err := newUserAccountStore(dir)
+	if err != nil {
+		t.Fatalf("newUserAccountStore: %v", err)
+	}
+	defer store.wal.Close()
+	user, _, err := store.signup("operator-keys@example.com", "strong-pass-1234", "Operator", "free")
+	if err != nil {
+		t.Fatalf("signup: %v", err)
+	}
+	for i := 0; i < 3; i++ {
+		if _, _, err := store.createAPIKey(user.ID, fmt.Sprintf("Key %d", i), []string{"review"}); err != nil {
+			t.Fatalf("createAPIKey %d: %v", i, err)
+		}
+	}
+	if _, _, err := store.createAPIKey(user.ID, "Key 4", []string{"review"}); err == nil {
+		t.Fatal("customer key past plan limit must be refused")
+	}
+	if _, _, err := store.createAPIKey(user.ID, "Operator Internal", []string{"review", internalOperatorScope}); err != nil {
+		t.Fatalf("internal operator key past plan limit: %v", err)
+	}
+	// The internal key must not block customer rotation either:
+	// revoke one customer key, its replacement still issues.
+	keys, err := store.listAPIKeys(user.ID)
+	if err != nil {
+		t.Fatalf("listAPIKeys: %v", err)
+	}
+	for _, k := range keys {
+		if k.Name == "Key 0" {
+			if err := store.deleteAPIKey(user.ID, k.ID); err != nil {
+				t.Fatalf("deleteAPIKey: %v", err)
+			}
+		}
+	}
+	if _, _, err := store.createAPIKey(user.ID, "Key 0 replacement", []string{"review"}); err != nil {
+		t.Fatalf("customer replacement with internal key present: %v", err)
+	}
+}
