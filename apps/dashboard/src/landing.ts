@@ -1625,7 +1625,36 @@ function buildStartupProgramSection(): HTMLElement {
     el('h3', 'MongoDB for Startups', 'vf-startup-card-title'),
     el('p', 'Accepted into the program', 'vf-startup-card-status'),
   )
-  strip.append(card)
+
+  const posthogCard = el('article', undefined, 'vf-startup-card')
+  posthogCard.dataset.reveal = ''
+  const posthogLink = el('a')
+  posthogLink.href =
+    'https://posthog.com/?utm_source=badge&utm_medium=referral&utm_content=posthog-badge-dark'
+  posthogLink.setAttribute(
+    'href',
+    'https://posthog.com/?utm_source=badge&utm_medium=referral&utm_content=posthog-badge-dark',
+  )
+  posthogLink.target = '_blank'
+  posthogLink.setAttribute('target', '_blank')
+  posthogLink.rel = 'noopener'
+  posthogLink.setAttribute('rel', 'noopener')
+  const posthogLogo = el('img', undefined, 'vf-startup-logo')
+  posthogLogo.src = 'https://brand.posthog.com/badges/posthog-badge-dark.svg'
+  posthogLogo.setAttribute('src', 'https://brand.posthog.com/badges/posthog-badge-dark.svg')
+  posthogLogo.alt = 'Built with PostHog'
+  posthogLogo.setAttribute('alt', 'Built with PostHog')
+  posthogLogo.width = 144
+  posthogLogo.height = 44
+  posthogLogo.loading = 'lazy'
+  posthogLogo.decoding = 'async'
+  posthogLink.append(posthogLogo)
+  posthogCard.append(
+    posthogLink,
+    el('h3', 'PostHog for Startups', 'vf-startup-card-title'),
+    el('p', 'Accepted into the program', 'vf-startup-card-status'),
+  )
+  strip.append(card, posthogCard)
 
   container.append(head, strip)
   section.append(container)
