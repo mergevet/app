@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-version-gated-exception-group-nameerror",
+  "bank": "production",
+  "language": "Python",
+  "class": "version-gated-exception-group-nameerror",
+  "category": "error-handling",
+  "trigger": "Python 3.10 runtime hits BaseExceptionGroup reference without compatibility import",
+  "guard_missing": "Import BaseExceptionGroup from exceptiongroup on Python below 3.11",
+  "root_cause": "Python 3.10 lacks BaseExceptionGroup import, so 401 retry handling raises NameError instead.",
+  "example": "401 retry handler catches request error on Python 3.10 and raises NameError instead",
+  "fix_example": "Import BaseExceptionGroup from exceptiongroup on Python below 3.11 or avoid the reference.",
+  "trap": "When project requires Python 3.11 or compatibility import exists",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "turlockmike/murl",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/turlockmike/murl/pull/49#discussion_r2834932807 at murl/cli.py:434.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-route-change-breaks-client-call",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "route-change-breaks-client-call",
+  "category": "api-contract",
+  "trigger": "Backend route path changes while frontend still calls old URL.",
+  "guard_missing": "Update all client callers or preserve backward-compatible route.",
+  "root_cause": "Controller route changes but frontend still requests old duplicated /api/projects/projects endpoint.",
+  "example": "Controller removes duplicate projects segment, but UI service still requests /api/projects/projects.",
+  "fix_example": "Update frontend caller to /api/projects or keep a backward-compatible route alias.",
+  "trap": "When old route remains as alias or clients are versioned.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "c2siorg/Webiu",
+    "pr_number": 417,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/c2siorg/Webiu/pull/417#discussion_r2853494992 at webiu-server/src/project/project.controller.ts:8.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

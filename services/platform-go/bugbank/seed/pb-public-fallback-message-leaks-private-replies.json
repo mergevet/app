@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-public-fallback-message-leaks-private-replies",
+  "bank": "production",
+  "language": "Go",
+  "class": "public-fallback-message-leaks-private-replies",
+  "category": "security",
+  "trigger": "Fallback offer posted publicly then edited with private booking errors.",
+  "guard_missing": "Send ephemeral replies in guild channels and strip buttons only on success.",
+  "root_cause": "Public fallback offer message is edited with private booking errors visible to the whole guild.",
+  "example": "Command channel fallback offer is edited with booking failure text visible to whole guild.",
+  "fix_example": "Reply ephemerally in guild channels and strip buttons only on success or cancel.",
+  "trap": "Not a bug in direct messages or when replies are intentionally public.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Marahin/letter-bot",
+    "pr_number": 61,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Marahin (MIT); verbatim comment not stored. Source: https://github.com/Marahin/letter-bot/pull/61#discussion_r4305223763 at internal/infrastructure/bot/queue.go:142.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

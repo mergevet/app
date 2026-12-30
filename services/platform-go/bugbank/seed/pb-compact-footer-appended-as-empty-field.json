@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-compact-footer-appended-as-empty-field",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "compact-footer-appended-as-empty-field",
+  "category": "data-integrity",
+  "trigger": "Snapshot compact totals columns with includeHeaders enabled",
+  "guard_missing": "Skip footer append when compactTotalsRows is non-null",
+  "root_cause": "Snapshot appends empty compact-row footer when includeHeaders is true, adding extra field that overwrites data.",
+  "example": "Copying three columns yields fourth empty field overwriting data",
+  "fix_example": "Guard both footer appends with includeHeaders and compactTotalsRows == null.",
+  "trap": "When compact totals rows still expose a footer label",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "deephaven/web-client-ui",
+    "pr_number": 2898,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/deephaven/web-client-ui/pull/2898#discussion_r5079739227 at packages/iris-grid/src/IrisGridTableModelTemplate.ts:991.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

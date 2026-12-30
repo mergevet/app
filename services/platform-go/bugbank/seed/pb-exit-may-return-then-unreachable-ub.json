@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-exit-may-return-then-unreachable-ub",
+  "bank": "production",
+  "language": "Rust",
+  "class": "exit-may-return-then-unreachable-ub",
+  "category": "error-handling",
+  "trigger": "Semihosting exit can return when disabled, reaching unreachable UB",
+  "guard_missing": "use infinite loop instead of unreachable after exit",
+  "root_cause": "debug::exit can return when semihosting is disabled, executing unreachable and triggering undefined behavior.",
+  "example": "debug::exit returns on hardware without semihosting, then unreachable executes",
+  "fix_example": "Replace unreachable hint with an infinite loop after debug::exit.",
+  "trap": "Not a bug when exit is guaranteed never to return on target",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rust-embedded/cortex-m-rt",
+    "pr_number": 128,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by japaric (Apache-2.0); verbatim comment not stored. Source: https://github.com/rust-embedded/cortex-m-rt/pull/128#discussion_r219249528 at examples/qemu.rs:34.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

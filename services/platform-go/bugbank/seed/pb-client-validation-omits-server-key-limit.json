@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-client-validation-omits-server-key-limit",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "client-validation-omits-server-key-limit",
+  "category": "api-contract",
+  "trigger": "Storage key exceeds 255 code points but passes client validation",
+  "guard_missing": "Enforce server code-point key limit before sending request",
+  "root_cause": "Client key validator omits server 255-code-point limit, letting invalid keys reach the service.",
+  "example": "256-character key reaches service and set resolves false instead of TypeError",
+  "fix_example": "Enforce 255 code points in client validation and add boundary tests for 255 versus 256.",
+  "trap": "Not a bug when server limit matches client validation.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "decentraland/js-sdk-toolchain",
+    "pr_number": 1630,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by decentraland-bot (Apache-2.0); verbatim comment not stored. Source: https://github.com/decentraland/js-sdk-toolchain/pull/1630#discussion_r4087922780 at packages/@dcl/sdk/src/server/storage/serialize.ts:118.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

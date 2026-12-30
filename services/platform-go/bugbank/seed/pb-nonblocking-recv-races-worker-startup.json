@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nonblocking-recv-races-worker-startup",
+  "bank": "production",
+  "language": "Rust",
+  "class": "nonblocking-recv-races-worker-startup",
+  "category": "concurrency",
+  "trigger": "Replacing blocking channel receive with try_recv before worker sends result",
+  "guard_missing": "Wait for worker completion or retry until result arrives",
+  "root_cause": "Blocking recv replaced by try_recv, which returns Empty before the spawned render thread sends its result.",
+  "example": "Audio context spawns render thread then immediately calls try_recv, observing Empty",
+  "fix_example": "Keep the blocking recv or retry until the worker sends success or failure.",
+  "trap": "When worker result is guaranteed already queued before receive",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "servo/media",
+    "pr_number": 424,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jdm (MPL-2.0); verbatim comment not stored. Source: https://github.com/servo/media/pull/424#discussion_r1716121186 at audio/context.rs:159.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}
