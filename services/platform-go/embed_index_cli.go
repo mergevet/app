@@ -60,8 +60,9 @@ func runBuildEmbedIndex(args []string) int {
 
 	prodDir := flags.String("production-dir", bugbank.ProductionDirFromEnv(mergevetGetenv), "production bug-bank directory (merged with embedded seed)")
 	outputPath := flags.String("output", defaultCfg.IndexPath, "output .vfidx file path")
-	model := flags.String("model", defaultCfg.Model, "0G embedding model id")
-	baseURL := flags.String("base-url", defaultCfg.BaseURL, "0G router OpenAI-compatible base URL")
+	provider := flags.String("provider", "0g", "embedding provider: 0g or voyage")
+	model := flags.String("model", defaultCfg.Model, "embedding model id")
+	baseURL := flags.String("base-url", defaultCfg.BaseURL, "embedding API base URL")
 	apiKeyFile := flags.String("api-key-file", defaultCfg.APIKeyFile, "mode-600 API key file path")
 	batchSize := flags.Int("batch-size", bugbank.DefaultZeroGEmbedBatchSize, "number of curated patterns per embedding API request")
 	timeoutMs := flags.Int("timeout-ms", 30000, "per-batch HTTP timeout in milliseconds")
@@ -77,14 +78,52 @@ func runBuildEmbedIndex(args []string) int {
 		return 2
 	}
 
+	providerName := strings.ToLower(strings.TrimSpace(*provider))
+	if providerName != "0g" && providerName != "voyage" {
+		fmt.Fprintln(os.Stderr, "build-embed-index: --provider must be 0g or voyage")
+		return 2
+	}
+	explicit := map[string]bool{}
+	flags.Visit(func(f *flag.Flag) { explicit[f.Name] = true })
+	var voyageCfg bugbank.VoyageEmbedConfig
+	if providerName == "voyage" {
+		voyageCfg = bugbank.VoyageEmbedConfigFromEnv(mergevetGetenv)
+		if !explicit["model"] {
+			*model = voyageCfg.Model
+		}
+		if !explicit["base-url"] {
+			*baseURL = voyageCfg.BaseURL
+		}
+		if !explicit["api-key-file"] {
+			*apiKeyFile = voyageCfg.APIKeyFile
+		}
+		if !explicit["batch-size"] {
+			*batchSize = voyageCfg.BatchSize
+		}
+		if !explicit["timeout-ms"] {
+			*timeoutMs = int(voyageCfg.Timeout / time.Millisecond)
+		}
+	}
 	resolvedModel := strings.TrimSpace(*model)
 	if resolvedModel == "" {
-		resolvedModel = bugbank.DefaultZeroGEmbedModel
+		if providerName == "voyage" {
+			resolvedModel = bugbank.DefaultVoyageEmbedModel
+		} else {
+			resolvedModel = bugbank.DefaultZeroGEmbedModel
+		}
 	}
-	outFile := bugbank.ResolveZeroGIndexPath(bugbank.ZeroGEmbedConfig{
-		Model:     resolvedModel,
-		IndexPath: *outputPath,
-	}, datasetDir)
+	var outFile string
+	if providerName == "voyage" {
+		outFile = bugbank.ResolveVoyageIndexPath(bugbank.VoyageEmbedConfig{
+			Model:     resolvedModel,
+			IndexPath: *outputPath,
+		}, datasetDir)
+	} else {
+		outFile = bugbank.ResolveZeroGIndexPath(bugbank.ZeroGEmbedConfig{
+			Model:     resolvedModel,
+			IndexPath: *outputPath,
+		}, datasetDir)
+	}
 	if outFile == "" {
 		fmt.Fprintln(os.Stderr, "build-embed-index: --output is required")
 		return 2
@@ -140,6 +179,15 @@ func runBuildEmbedIndex(args []string) int {
 				AlertRatio:       defaultCost.AlertRatio,
 				LedgerPath:       resolvedLedger,
 			})
+			if providerName == "voyage" {
+				return bugbank.NewVoyageEmbeddingClient(bugbank.VoyageEmbedConfig{
+					Enabled:    true,
+					BaseURL:    *baseURL,
+					Model:      resolvedModel,
+					APIKeyFile: strings.TrimSpace(*apiKeyFile),
+					Timeout:    time.Duration(*timeoutMs) * time.Millisecond,
+				}, costGuard, nil)
+			}
 			return bugbank.NewZeroGEmbeddingClient(bugbank.ZeroGEmbedConfig{
 				Enabled:    true,
 				BaseURL:    *baseURL,
