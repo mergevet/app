@@ -378,6 +378,26 @@ bank-assisted tracing:
 When retrieval is disabled (the binary/local default) or no production entry
 meets the operator-set matching bar, `bug_bank` is omitted and nothing is
 injected into the prompt.
+
+When `MERGEVET_AUDIT_PROOF_GATE` is enabled (off by default), each gated
+finding (severity `medium` or higher, `scope` other than `hardening` or
+`audit`) carries an optional `proof_gate` object in results and durable open
+recordings; when the gate is off or did not evaluate the finding the field is
+absent. Fields: `status` (`proven`, `unproven`, `inconclusive`, `error`,
+`timeout`), `verdict`, `action` (`kept`, `downgraded_to_hardening`,
+`fail_open`), `confirmed` (true only after a fresh second sandbox re-exploit
+confirmation with a new per-run canary), `reason`, `language`, `duration_ms`,
+`confirmation` (method, verdict, status, evidence ref, duration),
+`asset_graph` (nodes for file, function, endpoint and auth-flow touched, with
+`evidence_ref`, plus edges), `exploration_graph` (tried, proven and failed
+steps with `evidence_ref`, detail and duration) and an optional
+`suggested_patch` (PR draft suggestion only, `auto_merge` is always false).
+When a patch candidate exists it is applied in a sandbox copy of the files and
+the PoC is rerun, recording `retest.status` (`passed`, `failed`,
+`inconclusive` or `not_run`). No patch generator is wired in production yet, so
+`suggested_patch.status` is `not_generated` with a note; patches are never
+auto-merged. Unproven findings change `scope` to `hardening`; inconclusive,
+errored or timed-out gate runs fail open and keep the finding as reported.
 The internal `bug_bank_hints` field on `contracts/review-job.schema.json` is
 attached only by the platform worker before calling the AI service; external
 clients submitting `bug_bank_hints` to `POST /v1/reviews` are rejected with

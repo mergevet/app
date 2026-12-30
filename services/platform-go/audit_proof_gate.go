@@ -1,0 +1,1110 @@
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"regexp"
+	"strconv"
+	"strings"
+	"time"
+)
+
+// Audit proof gate for mergevet review findings.
+//
+// MERGEVET_AUDIT_PROOF_GATE (default OFF) makes medium+ PR review findings
+// pass a sandbox PoC proof gate before they stay labelled as review
+// findings. The gate is selective and fail-open:
+//
+//   - low/info findings and already-hardening/audit-scoped findings are
+//     never touched;
+//   - a finding whose PoC does not reproduce (verdict unproven) is
+//     downgraded to hardening scope;
+//   - timeouts, sandbox errors and inconclusive probes fail open: the
+//     finding stays exactly as the current review produced it, with the
+//     gate status recorded on the finding;
+//   - a proven primary run must be confirmed by an independent fresh
+//     sandbox re-exploit run before it is labelled proven.
+//
+// Every gated finding carries dual-graph metadata (asset graph and
+// exploration graph) in its JSON representation.
+
+const (
+	auditProofGateFlagEnv        = "MERGEVET_AUDIT_PROOF_GATE"
+	auditProofGateTimeoutEnv     = "MERGEVET_AUDIT_PROOF_GATE_TIMEOUT"
+	auditProofGateRunTimeoutEnv  = "MERGEVET_AUDIT_PROOF_GATE_RUN_TIMEOUT"
+	auditProofGateConcurrencyEnv = "MERGEVET_AUDIT_PROOF_GATE_CONCURRENCY"
+
+	defaultAuditProofGateTimeout     = 20 * time.Second
+	defaultAuditProofGateRunTimeout  = 8 * time.Second
+	defaultAuditProofGateConcurrency = 4
+	maxAuditProofGateConcurrency     = 16
+	maxAuditProofGateAssetScanLines  = 80
+)
+
+const (
+	auditProofStatusError     = "error"
+	auditProofStatusTimeout   = "timeout"
+	auditProofStatusNotRun    = "not_run"
+	auditProofStatusPassed    = "passed"
+	auditProofStatusFailed    = "failed"
+	auditProofStatusSuggested = "suggested"
+
+	auditProofActionKept       = "kept"
+	auditProofActionDowngraded = "downgraded_to_hardening"
+	auditProofActionFailOpen   = "fail_open"
+
+	auditProofConfirmMethodFreshSandbox = "fresh_sandbox_reexploit"
+)
+
+// AuditGraphNode is one node in the asset graph attached to a gated finding.
+type AuditGraphNode struct {
+	ID          string `json:"id"`
+	Kind        string `json:"kind"` // file, function, endpoint, auth_flow
+	Label       string `json:"label"`
+	File        string `json:"file,omitempty"`
+	Line        int    `json:"line,omitempty"`
+	EvidenceRef string `json:"evidence_ref"`
+}
+
+// AuditGraphEdge connects two asset graph nodes.
+type AuditGraphEdge struct {
+	From string `json:"from"`
+	To   string `json:"to"`
+	Kind string `json:"kind"`
+}
+
+// AuditAssetGraph lists the code assets a finding touches.
+type AuditAssetGraph struct {
+	Nodes []AuditGraphNode `json:"nodes"`
+	Edges []AuditGraphEdge `json:"edges,omitempty"`
+}
+
+// AuditExplorationNode is one step of the proof exploration graph.
+// Kind is "tried" (attempted without a decisive result), "proven"
+// (exploit condition reproduced) or "failed" (PoC did not reproduce).
+type AuditExplorationNode struct {
+	Step        int    `json:"step"`
+	Kind        string `json:"kind"`
+	Action      string `json:"action"`
+	Status      string `json:"status"`
+	EvidenceRef string `json:"evidence_ref"`
+	Detail      string `json:"detail,omitempty"`
+	DurationMS  int64  `json:"duration_ms"`
+}
+
+// AuditProofConfirmation records the independent re-exploit verification.
+type AuditProofConfirmation struct {
+	Method      string `json:"method"`
+	Verdict     string `json:"verdict"`
+	Status      string `json:"status"`
+	Reason      string `json:"reason,omitempty"`
+	EvidenceRef string `json:"evidence_ref,omitempty"`
+	DurationMS  int64  `json:"duration_ms"`
+}
+
+// AuditPatchRetest records the sandbox fail-before / pass-after retest of a
+// candidate fix patch.
+type AuditPatchRetest struct {
+	Status        string `json:"status"` // passed, failed, inconclusive, not_run
+	BeforeVerdict string `json:"before_verdict"`
+	AfterVerdict  string `json:"after_verdict"`
+	Reason        string `json:"reason,omitempty"`
+	EvidenceRef   string `json:"evidence_ref,omitempty"`
+	DurationMS    int64  `json:"duration_ms"`
+}
+
+// AuditSuggestedPatch is a PR draft suggestion only; it is never merged
+// automatically (AutoMerge is always false).
+type AuditSuggestedPatch struct {
+	Kind        string            `json:"kind"`
+	Status      string            `json:"status"`
+	Source      string            `json:"source,omitempty"`
+	Summary     string            `json:"summary,omitempty"`
+	ProposalURL string            `json:"proposal_url,omitempty"`
+	AutoMerge   bool              `json:"auto_merge"`
+	Note        string            `json:"note,omitempty"`
+	Retest      *AuditPatchRetest `json:"retest,omitempty"`
+}
+
+// AuditProofGate is stored on a gated ReviewFinding under "proof_gate".
+type AuditProofGate struct {
+	Flag             string                  `json:"flag"`
+	Status           string                  `json:"status"`  // proven, unproven, inconclusive, error, timeout
+	Verdict          string                  `json:"verdict"` // proven, unproven, inconclusive
+	Action           string                  `json:"action"`  // kept, downgraded_to_hardening, fail_open
+	Confirmed        bool                    `json:"confirmed"`
+	Reason           string                  `json:"reason,omitempty"`
+	Language         string                  `json:"language,omitempty"`
+	DurationMS       int64                   `json:"duration_ms"`
+	Confirmation     *AuditProofConfirmation `json:"confirmation,omitempty"`
+	AssetGraph       AuditAssetGraph         `json:"asset_graph"`
+	ExplorationGraph []AuditExplorationNode  `json:"exploration_graph"`
+	SuggestedPatch   *AuditSuggestedPatch    `json:"suggested_patch,omitempty"`
+}
+
+// auditProofRunOutcome is one sandbox PoC execution result.
+type auditProofRunOutcome struct {
+	Verdict        string
+	Reason         string
+	Language       string
+	DurationMS     int64
+	EvidenceHash   string
+	ProbeCompleted bool
+}
+
+// auditProofRunner runs a single PoC probe in an isolated sandbox.
+type auditProofRunner interface {
+	RunProof(ctx context.Context, finding AuditFinding, files []ReviewContentItem, language string) (auditProofRunOutcome, error)
+}
+
+// auditProofConfirmer performs the independent second verification pass.
+type auditProofConfirmer interface {
+	Confirm(ctx context.Context, finding AuditFinding, files []ReviewContentItem, language string, primary auditProofRunOutcome) (auditProofRunOutcome, error)
+}
+
+// auditPatchCandidate is a candidate AutoFix patch supplied by a patch
+// generator or by a caller that already computed the fix.
+type auditPatchCandidate struct {
+	Summary     string
+	Source      string
+	ProposalURL string
+	Files       []ReviewContentItem
+}
+
+// auditPatchSuggester is the optional AutoFix hook. The review path has no
+// patch generator wired today, so production leaves this nil and a proven
+// finding records suggested_patch.status = "not_generated".
+type auditPatchSuggester interface {
+	SuggestPatch(ctx context.Context, finding ReviewFinding, files []ReviewContentItem) (auditPatchCandidate, bool, error)
+}
+
+type auditProofGate struct {
+	runner         auditProofRunner
+	confirmer      auditProofConfirmer
+	patchSuggester auditPatchSuggester
+	timeout        time.Duration
+	runTimeout     time.Duration
+	concurrency    int
+}
+
+var errAuditProofSandboxUnavailable = errors.New("sandbox proof runner is not configured")
+
+// sandboxAuditProofRunner reuses the existing E2B/sandbox PoC prover used by
+// the audit proof endpoints (pocProverService.runPocOnce).
+type sandboxAuditProofRunner struct {
+	prover *pocProverService
+}
+
+func (r *sandboxAuditProofRunner) RunProof(ctx context.Context, finding AuditFinding, files []ReviewContentItem, language string) (auditProofRunOutcome, error) {
+	if r == nil || r.prover == nil || strings.TrimSpace(r.prover.sandboxSocket) == "" || r.prover.sandboxClient == nil {
+		return auditProofRunOutcome{}, errAuditProofSandboxUnavailable
+	}
+	out, err := r.prover.runPocOnce(ctx, finding, files, language)
+	if err != nil {
+		return auditProofRunOutcome{}, err
+	}
+	return auditProofRunOutcome{
+		Verdict:        out.summary.Verdict,
+		Reason:         out.summary.VerdictReason,
+		Language:       out.summary.Language,
+		DurationMS:     out.summary.DurationMs,
+		EvidenceHash:   out.summary.EvidenceHash,
+		ProbeCompleted: out.probeCompleted,
+	}, nil
+}
+
+// freshSandboxAuditProofConfirmer confirms a proven finding with a fresh
+// sandbox run (new sandbox execution and fresh per-run canary).
+type freshSandboxAuditProofConfirmer struct {
+	runner auditProofRunner
+}
+
+func (c *freshSandboxAuditProofConfirmer) Confirm(ctx context.Context, finding AuditFinding, files []ReviewContentItem, language string, primary auditProofRunOutcome) (auditProofRunOutcome, error) {
+	if c == nil || c.runner == nil {
+		return auditProofRunOutcome{}, errors.New("re-exploit confirmation runner unavailable")
+	}
+	return c.runner.RunProof(ctx, finding, files, language)
+}
+
+func auditProofGateEnabledFromEnv() bool {
+	switch strings.ToLower(strings.TrimSpace(mergevetGetenv(auditProofGateFlagEnv))) {
+	case "1", "true", "yes", "on":
+		return true
+	default:
+		return false
+	}
+}
+
+func auditProofDurationFromEnv(name string, fallback time.Duration) time.Duration {
+	raw := strings.TrimSpace(mergevetGetenv(name))
+	if raw == "" {
+		return fallback
+	}
+	if d, err := time.ParseDuration(raw); err == nil && d > 0 {
+		return d
+	}
+	if secs, err := strconv.Atoi(raw); err == nil && secs > 0 {
+		return time.Duration(secs) * time.Second
+	}
+	return fallback
+}
+
+func auditProofConcurrencyFromEnv() int {
+	raw := strings.TrimSpace(mergevetGetenv(auditProofGateConcurrencyEnv))
+	if raw == "" {
+		return defaultAuditProofGateConcurrency
+	}
+	n, err := strconv.Atoi(raw)
+	if err != nil || n < 1 {
+		return defaultAuditProofGateConcurrency
+	}
+	if n > maxAuditProofGateConcurrency {
+		return maxAuditProofGateConcurrency
+	}
+	return n
+}
+
+// newAuditProofGateFromEnv returns nil when the flag is OFF (no-op gate).
+func newAuditProofGateFromEnv() *auditProofGate {
+	if !auditProofGateEnabledFromEnv() {
+		return nil
+	}
+	runner := &sandboxAuditProofRunner{prover: newPocProverService(nil)}
+	return &auditProofGate{
+		runner:      runner,
+		confirmer:   &freshSandboxAuditProofConfirmer{runner: runner},
+		timeout:     auditProofDurationFromEnv(auditProofGateTimeoutEnv, defaultAuditProofGateTimeout),
+		runTimeout:  auditProofDurationFromEnv(auditProofGateRunTimeoutEnv, defaultAuditProofGateRunTimeout),
+		concurrency: auditProofConcurrencyFromEnv(),
+	}
+}
+
+func (g *auditProofGate) effectiveTimeout() time.Duration {
+	if g != nil && g.timeout > 0 {
+		return g.timeout
+	}
+	return defaultAuditProofGateTimeout
+}
+
+func (g *auditProofGate) effectiveRunTimeout() time.Duration {
+	if g != nil && g.runTimeout > 0 {
+		return g.runTimeout
+	}
+	return defaultAuditProofGateRunTimeout
+}
+
+func (g *auditProofGate) effectiveConcurrency() int {
+	if g != nil && g.concurrency > 0 {
+		if g.concurrency > maxAuditProofGateConcurrency {
+			return maxAuditProofGateConcurrency
+		}
+		return g.concurrency
+	}
+	return defaultAuditProofGateConcurrency
+}
+
+func auditProofSeverityGated(severity string) bool {
+	switch strings.ToLower(strings.TrimSpace(severity)) {
+	case "critical", "high", "medium":
+		return true
+	default:
+		return false
+	}
+}
+
+// auditProofGateEligible selects medium+ PR findings. Low/info findings are
+// already hardening (or audit scoped) and are left untouched.
+func auditProofGateEligible(f ReviewFinding) bool {
+	if !auditProofSeverityGated(f.Severity) {
+		return false
+	}
+	switch f.Scope {
+	case findingScopeHardening, findingScopeAudit:
+		return false
+	}
+	return true
+}
+
+func auditProofFiles(job ReviewJob) []ReviewContentItem {
+	files := make([]ReviewContentItem, 0, len(job.Contents)+len(job.ContextFiles))
+	seen := make(map[string]bool, len(job.Contents)+len(job.ContextFiles))
+	for _, item := range job.Contents {
+		if seen[item.Path] {
+			continue
+		}
+		seen[item.Path] = true
+		files = append(files, item)
+	}
+	for _, item := range job.ContextFiles {
+		if seen[item.Path] {
+			continue
+		}
+		seen[item.Path] = true
+		files = append(files, item)
+	}
+	return files
+}
+
+func auditProofFindingForSandbox(finding ReviewFinding, index int) AuditFinding {
+	return AuditFinding{
+		FindingID: fmt.Sprintf("review-finding-%d", index+1),
+		Severity:  finding.Severity,
+		File:      finding.File,
+		Line:      finding.Line,
+		Title:     finding.Title,
+		Evidence:  finding.Evidence,
+	}
+}
+
+// applyProofGate runs the gate over every eligible finding in parallel with
+// a hard total deadline. Ineligible findings and all findings when the flag
+// is OFF are returned unchanged.
+func (g *auditProofGate) apply(ctx context.Context, job ReviewJob, findings []ReviewFinding) []ReviewFinding {
+	if g == nil || g.runner == nil {
+		return findings
+	}
+	eligible := make([]int, 0, len(findings))
+	for i := range findings {
+		if auditProofGateEligible(findings[i]) {
+			eligible = append(eligible, i)
+		}
+	}
+	if len(eligible) == 0 {
+		return findings
+	}
+
+	out := make([]ReviewFinding, len(findings))
+	copy(out, findings)
+	files := auditProofFiles(job)
+
+	totalTimeout := g.effectiveTimeout()
+	gateCtx, cancel := context.WithTimeout(ctx, totalTimeout)
+	defer cancel()
+
+	type gateOutcome struct {
+		index   int
+		finding ReviewFinding
+	}
+	results := make(chan gateOutcome, len(eligible))
+	sem := make(chan struct{}, g.effectiveConcurrency())
+	started := time.Now()
+
+	for _, idx := range eligible {
+		idx := idx
+		original := findings[idx]
+		go func() {
+			select {
+			case sem <- struct{}{}:
+				defer func() { <-sem }()
+			case <-gateCtx.Done():
+				return
+			}
+			finding, meta := g.evaluate(gateCtx, original, files, idx)
+			meta.DurationMS = time.Since(started).Milliseconds()
+			finding.ProofGate = &meta
+			results <- gateOutcome{index: idx, finding: finding}
+		}()
+	}
+
+	done := make(chan struct{})
+	go func() {
+		received := 0
+		for received < len(eligible) {
+			res := <-results
+			received++
+			out[res.index] = res.finding
+		}
+		close(done)
+	}()
+
+	select {
+	case <-done:
+		return out
+	case <-gateCtx.Done():
+	}
+
+	// Hard deadline reached: collect whatever finished in time, then fail
+	// open for the rest without waiting on stragglers.
+drain:
+	for {
+		select {
+		case res := <-results:
+			out[res.index] = res.finding
+		default:
+			break drain
+		}
+	}
+	for _, idx := range eligible {
+		if out[idx].ProofGate != nil {
+			continue
+		}
+		meta := AuditProofGate{
+			Flag:       auditProofGateFlagEnv,
+			Status:     auditProofStatusTimeout,
+			Verdict:    PocVerdictInconclusive,
+			Action:     auditProofActionFailOpen,
+			Confirmed:  false,
+			Reason:     "proof gate hard timeout reached before the sandbox probe completed; finding kept as-is",
+			DurationMS: time.Since(started).Milliseconds(),
+			AssetGraph: buildAuditAssetGraph(findings[idx], files),
+			ExplorationGraph: []AuditExplorationNode{{
+				Step:        1,
+				Kind:        "tried",
+				Action:      "sandbox_poc_primary",
+				Status:      auditProofStatusTimeout,
+				EvidenceRef: "gate://hard-timeout",
+				Detail:      "hard timeout reached before sandbox proof completed",
+				DurationMS:  time.Since(started).Milliseconds(),
+			}},
+		}
+		f := findings[idx]
+		f.ProofGate = &meta
+		out[idx] = f
+	}
+	return out
+}
+
+func (g *auditProofGate) evaluate(ctx context.Context, finding ReviewFinding, files []ReviewContentItem, index int) (ReviewFinding, AuditProofGate) {
+	meta := AuditProofGate{
+		Flag:             auditProofGateFlagEnv,
+		AssetGraph:       buildAuditAssetGraph(finding, files),
+		ExplorationGraph: []AuditExplorationNode{},
+	}
+	auditFinding := auditProofFindingForSandbox(finding, index)
+	proofID := generateAuditProofID(index)
+	runTimeout := g.effectiveRunTimeout()
+
+	runCtx, cancel := context.WithTimeout(ctx, runTimeout)
+	primary, primaryErr := g.runner.RunProof(runCtx, auditFinding, files, "")
+	cancel()
+	if primaryErr != nil {
+		return g.failOpen(finding, meta, primaryErr, ctx, "sandbox_poc_primary", auditProofEvidenceRef(proofID, "primary", ""))
+	}
+	meta.Language = primary.Language
+	primaryStatus := classifyAuditProofOutcome(primary)
+	primaryRef := auditProofEvidenceRef(proofID, "primary", primary.EvidenceHash)
+	meta.ExplorationGraph = append(meta.ExplorationGraph, AuditExplorationNode{
+		Step:        len(meta.ExplorationGraph) + 1,
+		Kind:        auditProofExplorationKind(primaryStatus),
+		Action:      "sandbox_poc_primary",
+		Status:      primaryStatus,
+		EvidenceRef: primaryRef,
+		Detail:      auditProofDetail(primary.Reason),
+		DurationMS:  primary.DurationMS,
+	})
+
+	switch primaryStatus {
+	case PocVerdictUnproven:
+		meta.Status = PocVerdictUnproven
+		meta.Verdict = PocVerdictUnproven
+		meta.Action = auditProofActionDowngraded
+		meta.Confirmed = false
+		meta.Reason = auditProofDetail(firstNonEmpty(primary.Reason, "sandbox PoC did not reproduce the finding"))
+		finding.Scope = findingScopeHardening
+		return finding, meta
+	case PocVerdictProven:
+		// confirmed below
+	default:
+		meta.Status = primaryStatus
+		meta.Verdict = PocVerdictInconclusive
+		meta.Action = auditProofActionFailOpen
+		meta.Confirmed = false
+		meta.Reason = auditProofDetail(firstNonEmpty(primary.Reason, "sandbox PoC was inconclusive; finding kept as-is"))
+		return finding, meta
+	}
+
+	// Independent re-exploit confirmation: a fresh sandbox execution with a
+	// new per-run canary is required before the proven label is applied.
+	if g.confirmer == nil {
+		confirmErr := errors.New("re-exploit confirmation is not configured")
+		return g.confirmationFailOpen(finding, meta, confirmErr, ctx, proofID, 0)
+	}
+	confirmCtx, cancelConfirm := context.WithTimeout(ctx, runTimeout)
+	confirm, confirmErr := g.confirmer.Confirm(confirmCtx, auditFinding, files, "", primary)
+	cancelConfirm()
+	if confirmErr != nil {
+		return g.confirmationFailOpen(finding, meta, confirmErr, ctx, proofID, confirm.DurationMS)
+	}
+	confirmStatus := classifyAuditProofOutcome(confirm)
+	confirmRef := auditProofEvidenceRef(proofID, "confirm", confirm.EvidenceHash)
+	meta.Confirmation = &AuditProofConfirmation{
+		Method:      auditProofConfirmMethodFreshSandbox,
+		Verdict:     auditProofVerdictForStatus(confirmStatus),
+		Status:      confirmStatus,
+		Reason:      auditProofDetail(confirm.Reason),
+		EvidenceRef: confirmRef,
+		DurationMS:  confirm.DurationMS,
+	}
+	meta.ExplorationGraph = append(meta.ExplorationGraph, AuditExplorationNode{
+		Step:        len(meta.ExplorationGraph) + 1,
+		Kind:        auditProofExplorationKind(confirmStatus),
+		Action:      "sandbox_poc_confirm",
+		Status:      confirmStatus,
+		EvidenceRef: confirmRef,
+		Detail:      auditProofDetail(confirm.Reason),
+		DurationMS:  confirm.DurationMS,
+	})
+
+	switch confirmStatus {
+	case PocVerdictProven:
+		meta.Status = PocVerdictProven
+		meta.Verdict = PocVerdictProven
+		meta.Action = auditProofActionKept
+		meta.Confirmed = true
+		meta.Reason = "sandbox PoC reproduced the finding and a fresh re-exploit run confirmed it"
+		g.attachSuggestedPatch(ctx, &finding, &meta, files, index)
+		return finding, meta
+	case PocVerdictUnproven:
+		meta.Status = PocVerdictUnproven
+		meta.Verdict = PocVerdictUnproven
+		meta.Action = auditProofActionDowngraded
+		meta.Confirmed = false
+		meta.Reason = "primary sandbox PoC reproduced the finding but the fresh re-exploit confirmation did not; downgraded to hardening"
+		finding.Scope = findingScopeHardening
+		return finding, meta
+	default:
+		meta.Status = confirmStatus
+		meta.Verdict = PocVerdictInconclusive
+		meta.Action = auditProofActionFailOpen
+		meta.Confirmed = false
+		meta.Reason = auditProofDetail(firstNonEmpty(confirm.Reason, "re-exploit confirmation was inconclusive; finding kept as-is"))
+		return finding, meta
+	}
+}
+
+func (g *auditProofGate) confirmationFailOpen(finding ReviewFinding, meta AuditProofGate, err error, parent context.Context, proofID string, durationMS int64) (ReviewFinding, AuditProofGate) {
+	status := auditProofStatusForError(err, parent)
+	reason := auditProofDetail(auditProofReasonForError(err, status))
+	meta.Confirmation = &AuditProofConfirmation{
+		Method:      auditProofConfirmMethodFreshSandbox,
+		Verdict:     PocVerdictInconclusive,
+		Status:      status,
+		Reason:      reason,
+		EvidenceRef: auditProofEvidenceRef(proofID, "confirm", ""),
+		DurationMS:  durationMS,
+	}
+	meta.ExplorationGraph = append(meta.ExplorationGraph, AuditExplorationNode{
+		Step:        len(meta.ExplorationGraph) + 1,
+		Kind:        "tried",
+		Action:      "sandbox_poc_confirm",
+		Status:      status,
+		EvidenceRef: auditProofEvidenceRef(proofID, "confirm", ""),
+		Detail:      reason,
+		DurationMS:  durationMS,
+	})
+	meta.Status = status
+	meta.Verdict = PocVerdictInconclusive
+	meta.Action = auditProofActionFailOpen
+	meta.Confirmed = false
+	meta.Reason = "primary sandbox PoC reproduced the finding but re-exploit confirmation " + status + "; finding kept as-is"
+	return finding, meta
+}
+
+func (g *auditProofGate) failOpen(finding ReviewFinding, meta AuditProofGate, err error, parent context.Context, action, evidenceRef string) (ReviewFinding, AuditProofGate) {
+	status := auditProofStatusForError(err, parent)
+	reason := auditProofDetail(auditProofReasonForError(err, status))
+	meta.Status = status
+	meta.Verdict = PocVerdictInconclusive
+	meta.Action = auditProofActionFailOpen
+	meta.Confirmed = false
+	meta.Reason = reason
+	meta.ExplorationGraph = append(meta.ExplorationGraph, AuditExplorationNode{
+		Step:        len(meta.ExplorationGraph) + 1,
+		Kind:        "tried",
+		Action:      action,
+		Status:      status,
+		EvidenceRef: evidenceRef,
+		Detail:      reason,
+		DurationMS:  0,
+	})
+	return finding, meta
+}
+
+func classifyAuditProofOutcome(outcome auditProofRunOutcome) string {
+	switch outcome.Verdict {
+	case PocVerdictProven:
+		if outcome.ProbeCompleted {
+			return PocVerdictProven
+		}
+	case PocVerdictUnproven:
+		if outcome.ProbeCompleted {
+			return PocVerdictUnproven
+		}
+	}
+	return PocVerdictInconclusive
+}
+
+func auditProofVerdictForStatus(status string) string {
+	switch status {
+	case PocVerdictProven, PocVerdictUnproven:
+		return status
+	default:
+		return PocVerdictInconclusive
+	}
+}
+
+func auditProofExplorationKind(status string) string {
+	switch status {
+	case PocVerdictProven:
+		return "proven"
+	case PocVerdictUnproven:
+		return "failed"
+	default:
+		return "tried"
+	}
+}
+
+func auditProofStatusForError(err error, parent context.Context) string {
+	if err == nil {
+		return auditProofStatusError
+	}
+	if errors.Is(err, context.DeadlineExceeded) || (parent != nil && errors.Is(parent.Err(), context.DeadlineExceeded)) {
+		return auditProofStatusTimeout
+	}
+	if errors.Is(err, context.Canceled) {
+		return auditProofStatusTimeout
+	}
+	return auditProofStatusError
+}
+
+func auditProofReasonForError(err error, status string) string {
+	if err == nil {
+		return "sandbox proof failed without an error detail; finding kept as-is"
+	}
+	if errors.Is(err, errAuditProofSandboxUnavailable) {
+		return "sandbox PoC proof runner is not configured; finding kept as-is (fail-open)"
+	}
+	if status == auditProofStatusTimeout {
+		return "sandbox PoC proof timed out; finding kept as-is (fail-open): " + err.Error()
+	}
+	return "sandbox PoC proof error; finding kept as-is (fail-open): " + err.Error()
+}
+
+func auditProofDetail(text string) string {
+	clean := strings.TrimSpace(strings.ReplaceAll(strings.ReplaceAll(text, "\r", " "), "\n", " "))
+	clean = redactSecretsInText(clean)
+	if clean == "" {
+		return ""
+	}
+	return truncateUTF8Runes(clean, 240, "...")
+}
+
+func firstNonEmpty(values ...string) string {
+	for _, v := range values {
+		if strings.TrimSpace(v) != "" {
+			return v
+		}
+	}
+	return ""
+}
+
+func generateAuditProofID(index int) string {
+	if id, err := generatePocID(); err == nil && id != "" {
+		return id
+	}
+	return fmt.Sprintf("poc-gate-%d-%d", index+1, time.Now().UnixNano())
+}
+
+func auditProofEvidenceRef(proofID, role, evidenceHash string) string {
+	ref := "sandbox://proof/" + proofID + "/" + role
+	if evidenceHash != "" {
+		ref += "#sha256:" + evidenceHash
+	}
+	return ref
+}
+
+// attachSuggestedPatch records the optional AutoFix PR draft suggestion and,
+// when a candidate patch is available, retests it inside the sandbox by
+// rerunning the PoC against the patched files. It never merges anything.
+func (g *auditProofGate) attachSuggestedPatch(ctx context.Context, finding *ReviewFinding, meta *AuditProofGate, files []ReviewContentItem, index int) {
+	auditFinding := auditProofFindingForSandbox(*finding, index)
+	patch := &AuditSuggestedPatch{
+		Kind:      "pr_draft_suggestion",
+		Status:    "not_generated",
+		AutoMerge: false,
+		Note:      "no AutoFix patch generator is wired in the review path; suggested_patch is populated only when a patch candidate is supplied",
+	}
+	if g.patchSuggester == nil {
+		meta.SuggestedPatch = patch
+		return
+	}
+	candidate, ok, err := g.patchSuggester.SuggestPatch(ctx, *finding, files)
+	if err != nil || !ok || len(candidate.Files) == 0 {
+		meta.SuggestedPatch = patch
+		return
+	}
+	patch.Status = auditProofStatusSuggested
+	patch.Source = candidate.Source
+	patch.Summary = auditProofDetail(candidate.Summary)
+	patch.ProposalURL = candidate.ProposalURL
+	meta.SuggestedPatch = patch
+	retest := g.retestPatch(ctx, auditFinding, files, candidate.Files, meta.Language, PocVerdictProven)
+	patch.Retest = &retest
+	switch retest.Status {
+	case auditProofStatusPassed:
+		patch.Status = "retested_passed"
+	case auditProofStatusFailed:
+		patch.Status = "retested_failed"
+	default:
+		patch.Status = "retest_inconclusive"
+	}
+	stepKind := "tried"
+	switch retest.Status {
+	case auditProofStatusPassed:
+		stepKind = "proven"
+	case auditProofStatusFailed:
+		stepKind = "failed"
+	}
+	meta.ExplorationGraph = append(meta.ExplorationGraph, AuditExplorationNode{
+		Step:        len(meta.ExplorationGraph) + 1,
+		Kind:        stepKind,
+		Action:      "patch_retest",
+		Status:      retest.Status,
+		EvidenceRef: retest.EvidenceRef,
+		Detail:      retest.Reason,
+		DurationMS:  retest.DurationMS,
+	})
+}
+
+// retestPatch applies a candidate patch to the staged files in the sandbox
+// and reruns the PoC: pass means the exploit no longer reproduces on the
+// patched copy.
+func (g *auditProofGate) retestPatch(ctx context.Context, auditFinding AuditFinding, files, patchFiles []ReviewContentItem, language, beforeVerdict string) AuditPatchRetest {
+	started := time.Now()
+	retest := AuditPatchRetest{
+		Status:        auditProofStatusFailed,
+		BeforeVerdict: beforeVerdict,
+		AfterVerdict:  PocVerdictInconclusive,
+	}
+	if beforeVerdict != PocVerdictProven {
+		retest.Status = auditProofStatusNotRun
+		retest.Reason = "fail-before baseline was not proven; patch retest is not applicable"
+		return retest
+	}
+	patched := mergePatchFiles(files, patchFiles)
+	runCtx, cancel := context.WithTimeout(ctx, g.effectiveRunTimeout())
+	after, err := g.runner.RunProof(runCtx, auditFinding, patched, language)
+	cancel()
+	retest.DurationMS = time.Since(started).Milliseconds()
+	if err != nil {
+		status := auditProofStatusForError(err, ctx)
+		retest.Status = "inconclusive"
+		retest.Reason = auditProofDetail("patch retest " + status + ": " + err.Error())
+		return retest
+	}
+	afterStatus := classifyAuditProofOutcome(after)
+	retest.AfterVerdict = auditProofVerdictForStatus(afterStatus)
+	retest.EvidenceRef = "sandbox://proof/" + generateAuditProofID(0) + "/patch-retest#" + after.EvidenceHash
+	retest.Reason = auditProofDetail(after.Reason)
+	switch afterStatus {
+	case PocVerdictUnproven:
+		retest.Status = auditProofStatusPassed
+		retest.Reason = auditProofDetail(firstNonEmpty(after.Reason, "exploit no longer reproduced on the patched copy"))
+	case PocVerdictProven:
+		retest.Status = auditProofStatusFailed
+		retest.Reason = auditProofDetail(firstNonEmpty(after.Reason, "exploit still reproduced after applying the patch"))
+	default:
+		retest.Status = "inconclusive"
+	}
+	return retest
+}
+
+// ---- asset graph extraction ----
+
+var (
+	auditFuncPatterns = []*regexp.Regexp{
+		regexp.MustCompile(`^\s*func\s+(?:\([^)]*\)\s*)?([A-Za-z_][A-Za-z0-9_]*)\s*\(`),
+		regexp.MustCompile(`^\s*(?:async\s+)?def\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(`),
+		regexp.MustCompile(`^\s*(?:export\s+)?(?:default\s+)?(?:async\s+)?function\s+([A-Za-z_$][A-Za-z0-9_$]*)\s*\(`),
+		regexp.MustCompile(`^\s*(?:export\s+)?(?:const|let|var)\s+([A-Za-z_$][A-Za-z0-9_$]*)\s*=\s*(?:async\s*)?\(`),
+		regexp.MustCompile(`^\s*(?:public\s+|private\s+|protected\s+|static\s+|async\s+)*(?:get\s+|set\s+)?([A-Za-z_$][A-Za-z0-9_$]*)\s*\([^;]*\)\s*(?::\s*[^{]+)?\{\s*$`),
+		regexp.MustCompile(`^\s*(?:public\s+|private\s+|protected\s+|static\s+)*function\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(`),
+	}
+	auditNonFunctionWords = map[string]bool{
+		"if": true, "for": true, "while": true, "switch": true, "catch": true,
+		"with": true, "function": true, "return": true, "else": true, "do": true,
+	}
+	auditRouteVerbRe  = regexp.MustCompile(`(?:app|router|server)\.(GET|POST|PUT|PATCH|DELETE|get|post|put|patch|delete|all)\(\s*['"]([^'"]+)['"]`)
+	auditFlaskRouteRe = regexp.MustCompile(`@(?:app|router|blueprint)\.(?:route|get|post|put|patch|delete)\(\s*['"]([^'"]+)['"]`)
+	auditGoHandleRe   = regexp.MustCompile(`(?:HandleFunc|Handle)\(\s*"([^"]+)"`)
+	auditHTTPVerbRe   = regexp.MustCompile(`\b(GET|POST|PUT|PATCH|DELETE)\s+['"]?(/[A-Za-z0-9_./{}:\-]+)`)
+	auditBarePathRe   = regexp.MustCompile("(?:^|[\\s'\"(`])(/[A-Za-z0-9_\\-]+(?:/[A-Za-z0-9_{}:\\-]+)+)")
+	auditAuthTerms    = []string{"authentication", "authorization", "auth", "oauth", "token", "session", "jwt", "permission", "allowlist", "credential", "cookie", "login", "password", "bearer", "signature", "csrf", "nonce", "capability", "tenant"}
+	auditAuthTermRe   = func() map[string]*regexp.Regexp {
+		out := make(map[string]*regexp.Regexp, len(auditAuthTerms))
+		for _, term := range auditAuthTerms {
+			out[term] = regexp.MustCompile(`(?i)\b` + regexp.QuoteMeta(term) + `\b`)
+		}
+		return out
+	}()
+)
+
+func buildAuditAssetGraph(finding ReviewFinding, files []ReviewContentItem) AuditAssetGraph {
+	graph := AuditAssetGraph{Nodes: []AuditGraphNode{}}
+	filePath := strings.TrimSpace(finding.File)
+	if filePath == "" {
+		filePath = "unknown"
+	}
+	fileID := "file:" + filePath
+	fileRef := "file:" + filePath
+	if finding.Line > 0 {
+		fileRef += ":" + strconv.Itoa(finding.Line)
+	}
+	graph.Nodes = append(graph.Nodes, AuditGraphNode{
+		ID:          fileID,
+		Kind:        "file",
+		Label:       truncateUTF8Runes(filePath, 160, "..."),
+		File:        filePath,
+		Line:        finding.Line,
+		EvidenceRef: fileRef,
+	})
+
+	content, hasContent := auditFileContent(files, finding.File)
+	var lines []string
+	if hasContent {
+		lines = strings.Split(content, "\n")
+	}
+	anchor := finding.Line
+	if anchor < 1 {
+		anchor = 1
+	}
+	if len(lines) > 0 && anchor > len(lines) {
+		anchor = len(lines)
+	}
+
+	// function node: nearest enclosing function declaration above the anchor
+	if len(lines) > 0 {
+		start := anchor - 1
+		lower := start - maxAuditProofGateAssetScanLines
+		if lower < 0 {
+			lower = 0
+		}
+		for i := start; i >= lower; i-- {
+			name, ok := auditFunctionNameAtLine(lines[i])
+			if !ok {
+				continue
+			}
+			id := "function:" + name
+			if !auditGraphHasNode(graph.Nodes, id) {
+				graph.Nodes = append(graph.Nodes, AuditGraphNode{
+					ID:          id,
+					Kind:        "function",
+					Label:       truncateUTF8Runes(name, 120, "..."),
+					File:        filePath,
+					Line:        i + 1,
+					EvidenceRef: "file:" + filePath + ":" + strconv.Itoa(i+1),
+				})
+			}
+			graph.Edges = append(graph.Edges, AuditGraphEdge{From: fileID, To: id, Kind: "defines"})
+			break
+		}
+	}
+
+	// endpoint nodes from finding text and nearby source lines
+	nearbyLines := auditNearbySource(lines, anchor, 12)
+	for _, ep := range auditExtractEndpoints(finding, nearbyLines) {
+		id := "endpoint:" + ep.label
+		if !auditGraphHasNode(graph.Nodes, id) {
+			graph.Nodes = append(graph.Nodes, AuditGraphNode{
+				ID:          id,
+				Kind:        "endpoint",
+				Label:       truncateUTF8Runes(ep.label, 120, "..."),
+				File:        filePath,
+				Line:        ep.line,
+				EvidenceRef: ep.evidenceRef,
+			})
+		}
+		if fnID := firstAuditGraphNode(graph.Nodes, "function"); fnID != "" {
+			graph.Edges = append(graph.Edges, AuditGraphEdge{From: fnID, To: id, Kind: "handles"})
+		} else {
+			graph.Edges = append(graph.Edges, AuditGraphEdge{From: fileID, To: id, Kind: "contains"})
+		}
+	}
+
+	// auth_flow nodes when auth-related terms are touched
+	text := strings.ToLower(finding.Title + "\n" + finding.Evidence + "\n" + strings.Join(nearbyLines, "\n"))
+	authAdded := 0
+	for _, term := range auditAuthTerms {
+		if authAdded >= 3 {
+			break
+		}
+		if !auditAuthTermRe[term].MatchString(text) {
+			continue
+		}
+		id := "auth_flow:" + term
+		if auditGraphHasNode(graph.Nodes, id) {
+			continue
+		}
+		graph.Nodes = append(graph.Nodes, AuditGraphNode{
+			ID:          id,
+			Kind:        "auth_flow",
+			Label:       "auth flow: " + term,
+			File:        filePath,
+			Line:        finding.Line,
+			EvidenceRef: fileRef,
+		})
+		authAdded++
+		if epID := firstAuditGraphNode(graph.Nodes, "endpoint"); epID != "" {
+			graph.Edges = append(graph.Edges, AuditGraphEdge{From: epID, To: id, Kind: "gated_by"})
+		} else if fnID := firstAuditGraphNode(graph.Nodes, "function"); fnID != "" {
+			graph.Edges = append(graph.Edges, AuditGraphEdge{From: fnID, To: id, Kind: "touches"})
+		} else {
+			graph.Edges = append(graph.Edges, AuditGraphEdge{From: fileID, To: id, Kind: "touches"})
+		}
+	}
+	return graph
+}
+
+type auditEndpoint struct {
+	label       string
+	line        int
+	evidenceRef string
+}
+
+func auditExtractEndpoints(finding ReviewFinding, nearbyLines []string) []auditEndpoint {
+	type sourceText struct {
+		text        string
+		line        int
+		evidenceRef string
+	}
+	findingRef := "finding:" + finding.File
+	if finding.Line > 0 && finding.File != "" {
+		findingRef = "finding:" + finding.File + ":" + strconv.Itoa(finding.Line)
+	}
+	sources := []sourceText{
+		{text: finding.Title + "\n" + finding.Evidence, line: finding.Line, evidenceRef: findingRef},
+	}
+	for _, nl := range nearbyLines {
+		idx := strings.Index(nl, ":")
+		if idx <= 0 {
+			continue
+		}
+		lineNo, err := strconv.Atoi(nl[:idx])
+		if err != nil {
+			continue
+		}
+		sources = append(sources, sourceText{
+			text:        nl[idx+1:],
+			line:        lineNo,
+			evidenceRef: "file:" + finding.File + ":" + strconv.Itoa(lineNo),
+		})
+	}
+
+	out := make([]auditEndpoint, 0, 2)
+	seenPaths := map[string]bool{}
+	add := func(label string, line int, ref string) {
+		label = strings.TrimSpace(label)
+		if label == "" || len(out) >= 2 {
+			return
+		}
+		if !strings.HasPrefix(label, "/") && !strings.Contains(label, " /") {
+			label = "/" + label
+		}
+		path := label
+		if idx := strings.Index(label, " "); idx >= 0 {
+			path = label[idx+1:]
+		}
+		if seenPaths[path] {
+			return
+		}
+		if ref == "" {
+			ref = "finding:" + finding.File
+		}
+		seenPaths[path] = true
+		out = append(out, auditEndpoint{label: truncateUTF8Runes(label, 120, "..."), line: line, evidenceRef: ref})
+	}
+	for _, src := range sources {
+		if m := auditRouteVerbRe.FindStringSubmatch(src.text); m != nil && m[1] != "" && m[2] != "" {
+			verb := strings.ToUpper(m[1])
+			if verb == "ALL" {
+				verb = ""
+			}
+			add(strings.TrimSpace(verb+" "+m[2]), src.line, src.evidenceRef)
+		}
+		if m := auditFlaskRouteRe.FindStringSubmatch(src.text); m != nil && m[1] != "" {
+			add(m[1], src.line, src.evidenceRef)
+		}
+		if m := auditGoHandleRe.FindStringSubmatch(src.text); m != nil && m[1] != "" {
+			add(m[1], src.line, src.evidenceRef)
+		}
+		if m := auditHTTPVerbRe.FindStringSubmatch(src.text); m != nil && m[1] != "" && m[2] != "" {
+			add(strings.ToUpper(m[1])+" "+m[2], src.line, src.evidenceRef)
+		}
+		if m := auditBarePathRe.FindStringSubmatch(src.text); m != nil && m[1] != "" {
+			add(m[1], src.line, src.evidenceRef)
+		}
+		if len(out) >= 2 {
+			break
+		}
+	}
+	return out
+}
+
+func auditFileContent(files []ReviewContentItem, path string) (string, bool) {
+	for _, f := range files {
+		if f.Path == path {
+			return f.Content, true
+		}
+	}
+	base := path
+	if i := strings.LastIndex(path, "/"); i >= 0 {
+		base = path[i+1:]
+	}
+	for _, f := range files {
+		if f.Path == base {
+			return f.Content, true
+		}
+	}
+	return "", false
+}
+
+func auditFunctionNameAtLine(line string) (string, bool) {
+	for _, re := range auditFuncPatterns {
+		m := re.FindStringSubmatch(line)
+		if len(m) == 2 && !auditNonFunctionWords[strings.ToLower(m[1])] {
+			return m[1], true
+		}
+	}
+	return "", false
+}
+
+func auditNearbySource(lines []string, anchor, radius int) []string {
+	if len(lines) == 0 {
+		return nil
+	}
+	if anchor < 1 {
+		anchor = 1
+	}
+	lo := anchor - radius
+	if lo < 1 {
+		lo = 1
+	}
+	hi := anchor + radius
+	if hi > len(lines) {
+		hi = len(lines)
+	}
+	out := make([]string, 0, hi-lo+1)
+	for i := lo; i <= hi; i++ {
+		out = append(out, strconv.Itoa(i)+":"+lines[i-1])
+	}
+	return out
+}
+
+func auditGraphHasNode(nodes []AuditGraphNode, id string) bool {
+	for _, n := range nodes {
+		if n.ID == id {
+			return true
+		}
+	}
+	return false
+}
+
+func firstAuditGraphNode(nodes []AuditGraphNode, kind string) string {
+	for _, n := range nodes {
+		if n.Kind == kind {
+			return n.ID
+		}
+	}
+	return ""
+}
