@@ -1609,7 +1609,7 @@ function buildStartupProgramSection(): HTMLElement {
   const strip = el('div', undefined, 'vf-startup-strip')
   const card = el('article', undefined, 'vf-startup-card')
   card.dataset.reveal = ''
-  const logo = el('img', undefined, 'vf-startup-logo')
+  const logo = el('img', undefined, 'vf-startup-logo vf-startup-logo-mongodb')
   logo.src = '/mongodb-logo.svg'
   logo.setAttribute('src', '/mongodb-logo.svg')
   logo.alt = 'MongoDB logo'
@@ -1622,12 +1622,12 @@ function buildStartupProgramSection(): HTMLElement {
 
   const posthogCard = el('article', undefined, 'vf-startup-card')
   posthogCard.dataset.reveal = ''
-  const posthogLogo = el('img', undefined, 'vf-startup-logo vf-startup-logo-wide')
+  const posthogLogo = el('img', undefined, 'vf-startup-logo vf-startup-logo-posthog')
   posthogLogo.src = '/posthog-logo.svg'
   posthogLogo.setAttribute('src', '/posthog-logo.svg')
   posthogLogo.alt = 'PostHog logo'
   posthogLogo.setAttribute('alt', 'PostHog logo')
-  posthogLogo.width = 160
+  posthogLogo.width = 132
   posthogLogo.height = 32
   posthogLogo.loading = 'lazy'
   posthogLogo.decoding = 'async'
@@ -1635,12 +1635,12 @@ function buildStartupProgramSection(): HTMLElement {
 
   const depotCard = el('article', undefined, 'vf-startup-card')
   depotCard.dataset.reveal = ''
-  const depotLogo = el('img', undefined, 'vf-startup-logo')
+  const depotLogo = el('img', undefined, 'vf-startup-logo vf-startup-logo-depot')
   depotLogo.src = '/depot-logo.svg'
   depotLogo.setAttribute('src', '/depot-logo.svg')
   depotLogo.alt = 'Depot logo'
   depotLogo.setAttribute('alt', 'Depot logo')
-  depotLogo.width = 120
+  depotLogo.width = 112
   depotLogo.height = 32
   depotLogo.loading = 'lazy'
   depotLogo.decoding = 'async'
@@ -1648,12 +1648,12 @@ function buildStartupProgramSection(): HTMLElement {
 
   const sentryCard = el('article', undefined, 'vf-startup-card')
   sentryCard.dataset.reveal = ''
-  const sentryLogo = el('img', undefined, 'vf-startup-logo')
+  const sentryLogo = el('img', undefined, 'vf-startup-logo vf-startup-logo-sentry')
   sentryLogo.src = '/sentry-logo.svg'
   sentryLogo.setAttribute('src', '/sentry-logo.svg')
   sentryLogo.alt = 'Sentry logo'
   sentryLogo.setAttribute('alt', 'Sentry logo')
-  sentryLogo.width = 92
+  sentryLogo.width = 96
   sentryLogo.height = 32
   sentryLogo.loading = 'lazy'
   sentryLogo.decoding = 'async'

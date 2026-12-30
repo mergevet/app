@@ -984,11 +984,11 @@
 }
 
 .vf-startup-strip {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: center;
-  justify-content: center;
-  gap: 16px 40px;
+  justify-items: center;
+  gap: 16px 24px;
   max-width: 880px;
   margin: 0 auto;
 }
@@ -997,22 +997,25 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 32px;
+  width: 100%;
+  height: 44px;
   text-align: center;
 }
 
 .vf-startup-logo {
   display: block;
   width: auto;
-  max-width: 120px;
-  height: 32px;
+  max-width: 150px;
+  height: 28px;
   object-fit: contain;
   margin: 0 auto;
 }
 
-.vf-startup-logo-wide {
-  max-width: 160px;
-}
+/* Optical sizing: bold/wide marks render smaller than light/thin marks. */
+.vf-startup-logo-mongodb { height: 30px; max-width: 142px; }
+.vf-startup-logo-posthog { height: 24px; max-width: 132px; }
+.vf-startup-logo-depot { height: 25px; max-width: 112px; }
+.vf-startup-logo-sentry { height: 23px; max-width: 104px; }
 
 @media (max-width: 760px) {
   .vf-landing-section.vf-startup-program {
@@ -1030,21 +1033,24 @@
   }
 
   .vf-startup-strip {
-    gap: 12px 28px;
-  }
-
-  .vf-startup-logo {
-    max-width: 104px;
-    height: 28px;
-  }
-
-  .vf-startup-logo-wide {
-    max-width: 140px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
+    max-width: 420px;
   }
 
   .vf-startup-card {
-    height: 28px;
+    height: 40px;
   }
+
+  .vf-startup-logo {
+    max-width: 138px;
+    height: 25px;
+  }
+
+  .vf-startup-logo-mongodb { height: 27px; max-width: 132px; }
+  .vf-startup-logo-posthog { height: 21px; max-width: 122px; }
+  .vf-startup-logo-depot { height: 22px; max-width: 104px; }
+  .vf-startup-logo-sentry { height: 20px; max-width: 96px; }
 }
 
 /* ========================================================================== */
