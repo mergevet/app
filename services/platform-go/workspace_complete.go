@@ -621,6 +621,13 @@ func (s *userAccountStore) createAPIKeyLocked(userID, name string, scopes []stri
 	}
 	planSpec := planSpecFor(acct.Plan)
 	keyLimit := planSpec.APIKeysLimit
+	if apiKeyHasScope(scopes, internalOperatorScope) {
+		// Admin-issued internal operator keys are not plan keys: the
+		// plan key-count limit must not block operator rotation. The
+		// absolute cap still applies. Public creation rejects the
+		// internal scope, so customers cannot reach this branch.
+		keyLimit = maxUserAPIKeys
+	}
 	if keyLimit <= 0 || keyLimit > maxUserAPIKeys {
 		keyLimit = maxUserAPIKeys
 	}
