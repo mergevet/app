@@ -1687,10 +1687,8 @@ describe('startup program section', () => {
       expect(logos[0]?.className.split(/\s+/)).toContain('vf-startup-logo')
 
       const posthogLogo = logos[1]!
-      expect(posthogLogo.getAttribute('src')).toBe(
-        'https://brand.posthog.com/badges/posthog-badge-dark.svg',
-      )
-      expect(posthogLogo.getAttribute('alt')).toBe('Built with PostHog')
+      expect(posthogLogo.getAttribute('src')).toBe('/posthog-logo.svg')
+      expect(posthogLogo.getAttribute('alt')).toBe('PostHog logo')
       expect(posthogLogo.className.split(/\s+/)).toContain('vf-startup-logo')
       expect(logos[2]?.getAttribute('src')).toBe('/depot-logo.svg')
       expect(logos[2]?.getAttribute('alt')).toBe('Depot logo')
@@ -1699,19 +1697,10 @@ describe('startup program section', () => {
       for (const logo of logos) {
         const sized = logo as unknown as { width: number; height: number }
         expect(sized.height).toBe(32)
-        expect(sized.width).toBeLessThanOrEqual(120)
+        expect(sized.width).toBeLessThanOrEqual(160)
       }
 
-      const links = findStubElements(section, (node) => node.tagName === 'A')
-      expect(links).toHaveLength(1)
-      expect(links[0]?.getAttribute('href')).toBe(
-        'https://posthog.com/?utm_source=badge&utm_medium=referral&utm_content=posthog-badge-dark',
-      )
-      expect(links[0]?.getAttribute('target')).toBe('_blank')
-      expect(links[0]?.getAttribute('rel')).toBe('noopener')
-      const linkedLogos = findStubElements(links[0]!, (node) => node.tagName === 'IMG')
-      expect(linkedLogos).toHaveLength(1)
-      expect(linkedLogos[0]).toBe(posthogLogo)
+      expect(findStubElements(section, (node) => node.tagName === 'A')).toHaveLength(0)
 
       for (const card of cards) expect(card.textContent.trim()).toBe('')
 
