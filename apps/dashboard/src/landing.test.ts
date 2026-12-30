@@ -1641,7 +1641,7 @@ describe('landing calibration benchmark', () => {
 })
 
 describe('startup program section', () => {
-  it('renders the compact MongoDB for Startups logo strip between benchmark and pricing', () => {
+  it('renders the plain logo-only startup strip between benchmark and pricing', () => {
     withLandingDom((root) => {
       const cleanup = mountLandingPage(
         root as unknown as HTMLElement,
@@ -1670,17 +1670,18 @@ describe('startup program section', () => {
       expect(section.className).toContain('vf-startup-program')
       expect(section.textContent).toContain('STARTUP PROGRAM')
       expect(section.textContent).toContain("Programs supporting MergeVet's next stage")
-      expect(section.textContent).toContain('MongoDB for Startups')
-      expect(section.textContent).toContain('Accepted into the program')
+      expect(section.textContent).not.toContain('MongoDB for Startups')
+      expect(section.textContent).not.toContain('PostHog for Startups')
+      expect(section.textContent).not.toContain('Accepted into the program')
 
       const cards = findStubElements(
         section,
         (node) => node.tagName === 'ARTICLE' && node.className.split(/\s+/).includes('vf-startup-card'),
       )
-      expect(cards).toHaveLength(2)
+      expect(cards).toHaveLength(4)
 
       const logos = findStubElements(section, (node) => node.tagName === 'IMG')
-      expect(logos).toHaveLength(2)
+      expect(logos).toHaveLength(4)
       expect(logos[0]?.getAttribute('src')).toBe('/mongodb-logo.svg')
       expect(logos[0]?.getAttribute('alt')).toBe('MongoDB logo')
       expect(logos[0]?.className.split(/\s+/)).toContain('vf-startup-logo')
@@ -1691,10 +1692,14 @@ describe('startup program section', () => {
       )
       expect(posthogLogo.getAttribute('alt')).toBe('Built with PostHog')
       expect(posthogLogo.className.split(/\s+/)).toContain('vf-startup-logo')
-      for (const logo of [logos[0]!, posthogLogo]) {
+      expect(logos[2]?.getAttribute('src')).toBe('/depot-logo.svg')
+      expect(logos[2]?.getAttribute('alt')).toBe('Depot logo')
+      expect(logos[3]?.getAttribute('src')).toBe('/sentry-logo.svg')
+      expect(logos[3]?.getAttribute('alt')).toBe('Sentry logo')
+      for (const logo of logos) {
         const sized = logo as unknown as { width: number; height: number }
-        expect(sized.width).toBe(144)
-        expect(sized.height).toBe(44)
+        expect(sized.height).toBe(32)
+        expect(sized.width).toBeLessThanOrEqual(120)
       }
 
       const links = findStubElements(section, (node) => node.tagName === 'A')
@@ -1708,26 +1713,21 @@ describe('startup program section', () => {
       expect(linkedLogos).toHaveLength(1)
       expect(linkedLogos[0]).toBe(posthogLogo)
 
-      const posthogCard = cards[1]!
-      expect(posthogCard.textContent).toContain('PostHog for Startups')
-      expect(posthogCard.textContent).toContain('Accepted into the program')
-      expect(cards[0]?.textContent).toContain('MongoDB for Startups')
+      for (const card of cards) expect(card.textContent.trim()).toBe('')
 
       // Acceptance only: no partnership, membership, build, or credit claims.
       expect(section.textContent).not.toMatch(/MongoDB Partner|Official Member|Built with MongoDB/i)
       expect(section.textContent).not.toMatch(/credit|token/i)
 
-      // Compact logo strip, not a feature card: small auto-fit cells and a
-      // normal-size logo (~120-160px) on desktop and mobile alike.
+      // Plain logo-only strip: no card surface, same logo height.
       expect(findStubElements(section, (node) => node.className.includes('vf-startup-strip'))).toHaveLength(1)
-      expect(landingCss).toMatch(/\.vf-startup-strip\s*\{[^}]*grid-template-columns:\s*repeat\(auto-fit, minmax\(180px, 220px\)\);/s)
-      expect(landingCss).toMatch(/\.vf-startup-card\s*\{[^}]*background:\s*#001e2b;/s)
-      expect(landingCss).toMatch(/\.vf-startup-logo\s*\{[^}]*width:\s*144px;[^}]*height:\s*44px;[^}]*object-fit:\s*contain;/s)
-      expect(landingCss).toMatch(/\.vf-startup-logo\s*\{\s*width:\s*136px;/s)
-      expect(landingCss).not.toMatch(/\.vf-startup-logo\s*\{[^}]*width:\s*min\((?:480|320)px/s)
-      // Specific selector so compact padding beats the shared section rule.
-      expect(landingCss).toMatch(/\.vf-landing-section\.vf-startup-program\s*\{[^}]*padding:\s*36px 0 40px;/s)
-      expect(landingCss).toMatch(/\.vf-landing-section\.vf-startup-program\s*\{\s*padding:\s*28px 0 32px;/s)
+      expect(landingCss).toMatch(/\.vf-startup-strip\s*\{[^}]*display:\s*flex;[^}]*flex-wrap:\s*wrap;/s)
+      expect(landingCss).not.toMatch(/\.vf-startup-card\s*\{[^}]*background:/s)
+      expect(landingCss).toMatch(/\.vf-startup-logo\s*\{[^}]*max-width:\s*120px;[^}]*height:\s*32px;[^}]*object-fit:\s*contain;/s)
+      expect(landingCss).toMatch(/\.vf-startup-logo\s*\{[^}]*max-width:\s*104px;[^}]*height:\s*28px;/s)
+      expect(landingCss).not.toContain('vf-startup-card-title')
+      expect(landingCss).not.toContain('vf-startup-card-status')
+      expect(landingCss).toMatch(/\.vf-landing-section\.vf-startup-program\s*\{[^}]*padding:\s*28px 0 32px;/s)
 
       cleanup()
     })

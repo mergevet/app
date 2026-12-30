@@ -1592,7 +1592,7 @@ function buildBenchmarkProofBand(signal: AbortSignal, onNavigate?: (path: string
   return section
 }
 /* ---------- Section 2a: Startup Program ---------- */
-// Acceptance only: this section states program acceptance and nothing more.
+// Logo-only strip: official program logos, no acceptance copy.
 function buildStartupProgramSection(): HTMLElement {
   const section = el('section', undefined, 'vf-landing-section vf-startup-program')
   section.id = 'startup-program'
@@ -1616,15 +1616,11 @@ function buildStartupProgramSection(): HTMLElement {
   logo.setAttribute('src', '/mongodb-logo.svg')
   logo.alt = 'MongoDB logo'
   logo.setAttribute('alt', 'MongoDB logo')
-  logo.width = 144
-  logo.height = 44
+  logo.width = 120
+  logo.height = 32
   logo.loading = 'lazy'
   logo.decoding = 'async'
-  card.append(
-    logo,
-    el('h3', 'MongoDB for Startups', 'vf-startup-card-title'),
-    el('p', 'Accepted into the program', 'vf-startup-card-status'),
-  )
+  card.append(logo)
 
   const posthogCard = el('article', undefined, 'vf-startup-card')
   posthogCard.dataset.reveal = ''
@@ -1644,17 +1640,39 @@ function buildStartupProgramSection(): HTMLElement {
   posthogLogo.setAttribute('src', 'https://brand.posthog.com/badges/posthog-badge-dark.svg')
   posthogLogo.alt = 'Built with PostHog'
   posthogLogo.setAttribute('alt', 'Built with PostHog')
-  posthogLogo.width = 144
-  posthogLogo.height = 44
+  posthogLogo.width = 120
+  posthogLogo.height = 32
   posthogLogo.loading = 'lazy'
   posthogLogo.decoding = 'async'
   posthogLink.append(posthogLogo)
-  posthogCard.append(
-    posthogLink,
-    el('h3', 'PostHog for Startups', 'vf-startup-card-title'),
-    el('p', 'Accepted into the program', 'vf-startup-card-status'),
-  )
-  strip.append(card, posthogCard)
+  posthogCard.append(posthogLink)
+  const depotCard = el('article', undefined, 'vf-startup-card')
+  depotCard.dataset.reveal = ''
+  const depotLogo = el('img', undefined, 'vf-startup-logo')
+  depotLogo.src = '/depot-logo.svg'
+  depotLogo.setAttribute('src', '/depot-logo.svg')
+  depotLogo.alt = 'Depot logo'
+  depotLogo.setAttribute('alt', 'Depot logo')
+  depotLogo.width = 120
+  depotLogo.height = 32
+  depotLogo.loading = 'lazy'
+  depotLogo.decoding = 'async'
+  depotCard.append(depotLogo)
+
+  const sentryCard = el('article', undefined, 'vf-startup-card')
+  sentryCard.dataset.reveal = ''
+  const sentryLogo = el('img', undefined, 'vf-startup-logo')
+  sentryLogo.src = '/sentry-logo.svg'
+  sentryLogo.setAttribute('src', '/sentry-logo.svg')
+  sentryLogo.alt = 'Sentry logo'
+  sentryLogo.setAttribute('alt', 'Sentry logo')
+  sentryLogo.width = 92
+  sentryLogo.height = 32
+  sentryLogo.loading = 'lazy'
+  sentryLogo.decoding = 'async'
+  sentryCard.append(sentryLogo)
+
+  strip.append(card, posthogCard, depotCard, sentryCard)
 
   container.append(head, strip)
   section.append(container)
