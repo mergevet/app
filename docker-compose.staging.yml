@@ -179,6 +179,15 @@ services:
       VERIFORGE_CODING_RATE_LIMIT_PER_IP_HOURLY: "${VERIFORGE_CODING_RATE_LIMIT_PER_IP_HOURLY:-10}"
       VERIFORGE_CODING_RATE_LIMIT_PER_IP_DAILY: "${VERIFORGE_CODING_RATE_LIMIT_PER_IP_DAILY:-30}"
       VERIFORGE_CODING_SANDBOX_SOCKET: "/run/veriforge-sandbox/runner.sock"
+      # Sandbox PoC proof gate for medium+ PR review findings (default OFF).
+      # When on, findings must reproduce in the sandbox before they are shown as
+      # bug findings; unproven PoCs downgrade to hardening and timeouts/errors
+      # fail open with the gate status recorded. Leave off in production until
+      # the benchmark clears and the owner enables it.
+      MERGEVET_AUDIT_PROOF_GATE: "${MERGEVET_AUDIT_PROOF_GATE:-off}"
+      MERGEVET_AUDIT_PROOF_GATE_TIMEOUT: "${MERGEVET_AUDIT_PROOF_GATE_TIMEOUT:-20s}"
+      MERGEVET_AUDIT_PROOF_GATE_RUN_TIMEOUT: "${MERGEVET_AUDIT_PROOF_GATE_RUN_TIMEOUT:-8s}"
+      MERGEVET_AUDIT_PROOF_GATE_CONCURRENCY: "${MERGEVET_AUDIT_PROOF_GATE_CONCURRENCY:-4}"
       # Installable GitHub App webhook (stateless HMAC + installation token).
       # Empty defaults keep staging bootable unconfigured (returns 503).
       VERIFORGE_GITHUB_APP_ID: "${VERIFORGE_GITHUB_APP_ID:-}"
