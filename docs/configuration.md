@@ -158,8 +158,10 @@ trusted network or block the port at the firewall.
 | `MERGEVET_AI_MODEL_TIMEOUT_SECONDS` | No | `300` | Provider socket timeout (clamped to the 3570s provider cap) |
 | `MERGEVET_AI_MODEL_MAX_TOKENS` | No | `130000` | Output token cap for review and chat requests (ASCII integer, surrounding whitespace trimmed, clamped to 1–130000; floats, underscores, non-ASCII digits, or other invalid values fall back to `130000`). Chat `max_tokens` is capped at this value and routing prefilter at `min(4096, cap)` |
 | `MERGEVET_AI_MODEL_RETRY_MAX_TOKENS` | No | `0` | One-time higher output token cap for review retries (ASCII integer, clamped to 0–130000, invalid falls back to `0`; `0` disables). When greater than `MERGEVET_AI_MODEL_MAX_TOKENS`, a review attempt that fails with `model_error`, `model_timeout`, or `adapter_invalid_output` (including findings-parse failure after the structured-to-plain retry) retries once at this higher cap with a fresh socket+30s deadline; `invalid_input` is never retried. Also doubles the per-attempt pipeline budget (still capped at 3600s) |
-| `MERGEVET_AI_FALLBACK_MODEL_NAME` | For fallback model | empty | Fallback model name. Inert unless this AND `MERGEVET_AI_FALLBACK_MODEL_API_KEY` are set; there is no hardcoded default |
-| `MERGEVET_AI_FALLBACK_MODEL_API_KEY` | For fallback model | empty | Fallback provider key. Never passed to the platform container |
+| `MERGEVET_AI_MODEL_FALLBACK_NAME` | For fallback model | empty | Fallback model name (legacy alias `MERGEVET_AI_FALLBACK_MODEL_NAME`). Inert unless set; there is no hardcoded default. Key and base URL default to the primary's, so a same-router fallback needs only the name |
+| `MERGEVET_AI_MODEL_FALLBACK_PROVIDER_ADDRESS` | No | empty | 0G router provider pin: sent as `X-0G-Provider-Address` on fallback requests |
+| `MERGEVET_AI_MODEL_FALLBACK_PROVIDER_IDENTITY` | No | empty | 0G router upstream pin: sent as `X-0G-Provider-Identity`; needed when the provider address is shared by several upstreams |
+| `MERGEVET_AI_FALLBACK_MODEL_API_KEY` | No | primary key | Fallback provider key when it differs from the primary. Never passed to the platform container |
 | `MERGEVET_AI_FALLBACK_MODEL_BASE_URL` | No | primary base URL | Fallback provider base URL; must pass the same HTTPS/origin validation as the primary |
 | `MERGEVET_AI_FALLBACK_MODEL_TIMEOUT_SECONDS` | No | primary timeout | Fallback provider socket timeout (same grammar and clamp as the primary) |
 | `MERGEVET_AI_REASONING_EFFORT_LIGHT` | No | `low` | Reasoning effort for light reviews (at most 5 files and 20,000 chars, non-security mode). One of `minimal`, `low`, `medium`, `high`, `xhigh`, `max`; `none`/`off` omits the field; an invalid value falls back to the default |
@@ -167,11 +169,13 @@ trusted network or block the port at the firewall.
 | `MERGEVET_AI_STRUCTURED_OUTPUT` | No | `1` | Request strict JSON-schema findings output. Set `0`/`off` to disable. If the provider rejects the schema or the payload fails contract validation, the adapter retries once with the plain prompt and parser |
 | `MERGEVET_AI_ROUTING_PREFILTER` | No | `1` | Low-effort classification pre-filter for large multi-file review/qa jobs (at least 8 files and 60,000 chars). Only high-confidence trivial files with no deterministic risk signal are routed out, skipped volume is capped at 30%, every skip is logged with its path, classifier failure fails open to full review, and security/audit jobs are never routed. Set `0`/`off` to disable |
 
-The fallback model runs only after primary timeout exhaustion (adapter
-`model_timeout` classification or the pipeline queue timeout), never on
-other model errors, and never as the default review path. When it is
-configured, the platform also learns of it through
-`MERGEVET_AI_FALLBACK_MODEL_NAME` (name and timeout only — never the key)
+The fallback model runs once after primary attempts are exhausted on a
+timeout (adapter `model_timeout` classification or the pipeline queue
+timeout) or a retryable provider HTTP error (400, 429, 5xx) — never on
+auth/config errors, invalid input/output, or as the default review path.
+The model actually used is logged on every provider call and labelled in
+the result. When it is configured, the platform also learns of it through
+`MERGEVET_AI_MODEL_FALLBACK_NAME` (name and timeout only — never the key)
 so its derived analyze deadline covers the extra attempt.
 
 Model prompts put the stable prefix first (system instructions, mode

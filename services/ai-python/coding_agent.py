@@ -9,7 +9,7 @@ from collections.abc import Mapping
 from typing import Any, Protocol
 
 from model_adapter import MAX_TOKENS, _strip_fences
-from review_pipeline import ModelAdapterError, redact_sensitive
+from review_pipeline import ModelAdapterError, is_fallback_eligible_error, redact_sensitive
 
 LOGGER = logging.getLogger("veriforge.ai.coding")
 
@@ -362,7 +362,7 @@ def run_coding_turn(
     *,
     fallback_adapter: ChatCompletionAdapter | None = None,
 ) -> dict[str, Any]:
-    """Validate, prompt, execute (with timeout-only fallback), and validate a coding turn."""
+    """Validate, prompt, execute (with fallback on timeout/400/429/5xx), and validate a coding turn."""
     validated = validate_coding_request(raw_request)
     if adapter is None:
         raise CodingModelError(503, "model_unavailable", "no coding model is configured")
@@ -372,8 +372,12 @@ def run_coding_turn(
     try:
         raw_output = active_adapter.complete_chat(messages, max_tokens=CODING_MAX_TOKENS)
     except ModelAdapterError as exc:
-        if exc.code == "model_timeout" and fallback_adapter is not None:
-            LOGGER.info("coding turn primary model timed out; trying configured fallback model")
+        if is_fallback_eligible_error(exc) and fallback_adapter is not None:
+            LOGGER.info(
+                "coding turn primary model failed (%s); trying fallback model %s",
+                exc.code,
+                fallback_adapter.model_name,
+            )
             active_adapter = fallback_adapter
             try:
                 raw_output = active_adapter.complete_chat(messages, max_tokens=CODING_MAX_TOKENS)

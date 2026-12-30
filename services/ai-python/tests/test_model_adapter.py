@@ -804,6 +804,78 @@ class FallbackAdapterConfigTests(unittest.TestCase):
         self.assertEqual(adapter.config.base_url, "https://fallback.example/v1")
         self.assertEqual(adapter.config.timeout_seconds, 45.0)
 
+    def test_fallback_same_router_name_only_inherits_primary_key_and_base(self):
+        from model_adapter import build_fallback_adapter_from_env
+
+        adapter = build_fallback_adapter_from_env(
+            {
+                "VERIFORGE_AI_MODEL_NAME": "primary-model",
+                "VERIFORGE_AI_MODEL_BASE_URL": "https://router-api.0g.ai/v1",
+                "VERIFORGE_AI_MODEL_API_KEY": "primary-key",
+                "VERIFORGE_AI_MODEL_FALLBACK_NAME": "fallback-model",
+                "VERIFORGE_AI_MODEL_FALLBACK_PROVIDER_ADDRESS": "0x000000003f486c7198d6203568a98d02b91f8044",
+                "VERIFORGE_AI_MODEL_FALLBACK_PROVIDER_IDENTITY": "bytedance",
+            }
+        )
+        self.assertIsNotNone(adapter)
+        self.assertEqual(adapter.model_name, "fallback-model")
+        self.assertEqual(adapter.config.base_url, "https://router-api.0g.ai/v1")
+        self.assertEqual(adapter.config.api_key, "primary-key")
+        self.assertEqual(
+            adapter.config.provider_address,
+            "0x000000003f486c7198d6203568a98d02b91f8044",
+        )
+        self.assertEqual(adapter.config.provider_identity, "bytedance")
+        self.assertEqual(adapter.config.retry_attempts, 0)
+
+    def test_fallback_provider_pin_headers_are_sent(self):
+        from model_adapter import build_fallback_adapter_from_env
+
+        adapter = build_fallback_adapter_from_env(
+            {
+                "VERIFORGE_AI_MODEL_BASE_URL": "https://router-api.0g.ai/v1",
+                "VERIFORGE_AI_MODEL_API_KEY": "primary-key",
+                "VERIFORGE_AI_MODEL_FALLBACK_NAME": "fallback-model",
+                "VERIFORGE_AI_MODEL_FALLBACK_PROVIDER_ADDRESS": "0x000000003f486c7198d6203568a98d02b91f8044",
+                "VERIFORGE_AI_MODEL_FALLBACK_PROVIDER_IDENTITY": "bytedance",
+            }
+        )
+        captured = []
+        with mock.patch("model_adapter._urlopen_with_redirect_guard", adapter_with(captured, payload=EMPTY_ENVELOPE)):
+            adapter.review(JOB)
+        self.assertEqual(len(captured), 1)
+        self.assertEqual(
+            captured[0].get_header("X-0g-provider-address"),
+            "0x000000003f486c7198d6203568a98d02b91f8044",
+        )
+        self.assertEqual(captured[0].get_header("X-0g-provider-identity"), "bytedance")
+        self.assertEqual(json.loads(captured[0].data.decode("utf-8"))["model"], "fallback-model")
+
+    def test_fallback_invalid_provider_pin_stays_inert(self):
+        from model_adapter import build_fallback_adapter_from_env
+
+        adapter = build_fallback_adapter_from_env(
+            {
+                "VERIFORGE_AI_MODEL_API_KEY": "primary-key",
+                "VERIFORGE_AI_MODEL_FALLBACK_NAME": "fallback-model",
+                "VERIFORGE_AI_MODEL_FALLBACK_PROVIDER_ADDRESS": "bytedance",
+            }
+        )
+        self.assertIsNone(adapter)
+
+    def test_http_error_carries_status_for_fallback_decision(self):
+        def failing(request, base_origin, timeout=None):
+            raise urllib.error.HTTPError(
+                "https://router-api.0g.ai/v1/chat/completions", 429, "rate", {}, io.BytesIO(b"")
+            )
+
+        adapter = EmberModelAdapter(ModelConfig(api_key="test-key", retry_attempts=0))
+        with mock.patch("model_adapter._urlopen_with_redirect_guard", failing):
+            with self.assertRaises(ModelAdapterError) as ctx:
+                adapter.review(JOB)
+        self.assertEqual(ctx.exception.code, "model_error")
+        self.assertEqual(ctx.exception.http_status, 429)
+
     def test_invalid_fallback_config_stays_inert(self):
         from model_adapter import build_fallback_adapter_from_env
 

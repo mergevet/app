@@ -325,7 +325,7 @@ func derivedCodingTimeouts() (aiHTTPTimeout, jobTimeout time.Duration) {
 		primary = d
 	}
 	fallback := primary
-	if strings.TrimSpace(mergevetGetenv("VERIFORGE_AI_FALLBACK_MODEL_NAME")) != "" {
+	if strings.TrimSpace(mergevetGetenv("VERIFORGE_AI_FALLBACK_MODEL_NAME")) != "" || strings.TrimSpace(mergevetGetenv("VERIFORGE_AI_MODEL_FALLBACK_NAME")) != "" {
 		if d := codingProviderTimeoutFromEnv("VERIFORGE_AI_FALLBACK_MODEL_TIMEOUT_SECONDS"); d > 0 {
 			fallback = d
 		}
