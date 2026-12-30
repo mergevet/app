@@ -52,7 +52,7 @@ describe('pricing-page data and commercial tier guarantees', () => {
     expect(joined).toContain('Sandbox-verified finding triage (codebase audit + PoC proof)')
     expect(joined).not.toContain('Coding Agent turns')
     const tiersText = JSON.stringify(PRICING_TIERS)
-    expect(tiersText).toContain('Sandbox-verified finding triage: codebase audit + PoC proof')
+    expect(tiersText).toContain('Proof Engine — sandbox-verified PoC proof')
     expect(tiersText).not.toContain('Coding Agent turns')
   })
 
@@ -66,8 +66,8 @@ describe('pricing-page data and commercial tier guarantees', () => {
 
     const tiersText = JSON.stringify(PRICING_TIERS)
     expect(tiersText.toLowerCase()).not.toContain('mockup')
-    expect(tiersText).toContain('Live usage meters, spend alerts & Personal API Keys')
-    expect(tiersText).toContain('Live Triage, Automations, Slack Bot & Analytics included')
+    expect(tiersText).toContain('Everything in Free, plus:')
+    expect(tiersText).toContain('Autonomous Hunter — hunts the whole codebase')
     expect(firstAnswer.toLowerCase()).not.toContain('mockup')
     expect(firstAnswer).toContain('Prices exclude tax')
     expect(firstAnswer).toContain('activation is confirmed after payment')
