@@ -98,6 +98,10 @@ export const PRIVACY_DATA_CARDS: readonly PrivacyCard[] = [
         body: 'A session cookie keeps you signed in and protects your workspace. We do not use advertising trackers.',
       },
       {
+        lead: 'Product analytics (PostHog): ',
+        body: 'We use PostHog (US Cloud) for product analytics: page views, clicks, feature usage, web vitals, error reports, and masked session replay. Inputs are always masked, code and diff text are masked in replay and scrubbed from events, network bodies and headers are not recorded, and signed-in users are identified by opaque user ID only — never email. Do Not Track and Global Privacy Control signals disable analytics entirely.',
+      },
+      {
         lead: 'Payment data: ',
         body: 'Payments are handled by Dodo Payments as merchant and payment provider. MergeVet does not see or store card numbers; we receive only billing status, plan, and limited transaction details such as the last four digits.',
       },
