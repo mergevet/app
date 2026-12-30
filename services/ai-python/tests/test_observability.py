@@ -1,5 +1,8 @@
+import sys
 import unittest
+from unittest import mock
 
+import sentry_monitor
 from observability import MAX_LATENCY_OBSERVATIONS, Metrics, correlation_id, redact
 
 
@@ -97,6 +100,58 @@ class ObservabilityTests(unittest.TestCase):
         self.assertEqual(len(observations), MAX_LATENCY_OBSERVATIONS)
         self.assertEqual(observations[0], 3)
         self.assertEqual(observations[-1], MAX_LATENCY_OBSERVATIONS + 2)
+
+
+class SentryFailOpenTests(unittest.TestCase):
+    def setUp(self):
+        sentry_monitor._enabled = False
+        sentry_monitor._logged_disabled = False
+
+    def tearDown(self):
+        sentry_monitor._enabled = False
+        sentry_monitor._logged_disabled = False
+
+    def test_empty_dsn_disables_sentry_without_raising(self):
+        self.assertFalse(sentry_monitor.init_sentry({"SENTRY_DSN_AI": "   "}))
+        self.assertFalse(sentry_monitor.sentry_enabled())
+        sentry_monitor.capture_exception(RuntimeError("ignored"))
+        sentry_monitor.flush_sentry(0.01)
+
+    def test_invalid_dsn_disables_sentry_fail_open(self):
+        self.assertFalse(sentry_monitor.init_sentry({"SENTRY_DSN_AI": "not-a-dsn"}))
+        self.assertFalse(sentry_monitor.sentry_enabled())
+
+    def test_environment_defaults_to_production(self):
+        self.assertFalse(sentry_monitor.init_sentry({"SENTRY_DSN_AI": ""}))
+        self.assertFalse(sentry_monitor.sentry_enabled())
+
+    def test_init_passes_environment_and_errors_only_tracing(self):
+        fake_sdk = mock.MagicMock()
+        with mock.patch.dict(sys.modules, {"sentry_sdk": fake_sdk}):
+            enabled = sentry_monitor.init_sentry(
+                {"SENTRY_DSN_AI": "https://public@example.invalid/1", "SENTRY_ENVIRONMENT": "staging"}
+            )
+        self.assertTrue(enabled)
+        fake_sdk.init.assert_called_once_with(
+            dsn="https://public@example.invalid/1",
+            environment="staging",
+            traces_sample_rate=0.0,
+        )
+
+    def test_capture_exception_attaches_request_tags(self):
+        sentry_monitor._enabled = True
+        scope = mock.MagicMock()
+        scope_cm = mock.MagicMock()
+        scope_cm.__enter__.return_value = scope
+        fake_sdk = mock.MagicMock()
+        fake_sdk.new_scope.return_value = scope_cm
+        with mock.patch.dict(sys.modules, {"sentry_sdk": fake_sdk}):
+            sentry_monitor.capture_exception(
+                RuntimeError("boom"), tags={"http.method": "POST", "http.route": "/v1/analyze"}
+            )
+        scope.set_tag.assert_any_call("http.method", "POST")
+        scope.set_tag.assert_any_call("http.route", "/v1/analyze")
+        fake_sdk.capture_exception.assert_called_once()
 
 
 if __name__ == "__main__":

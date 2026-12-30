@@ -169,6 +169,21 @@ class HTTPTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(payload, {"service": "ai-python", "status": "ok"})
 
+    def test_unhandled_handler_exception_is_captured_and_returns_500(self):
+        body = json.dumps(VALID_JOB).encode()
+        headers = {"Content-Type": "application/json", "Content-Length": str(len(body))}
+        with mock.patch("server.result_for", side_effect=RuntimeError("boom")), mock.patch(
+            "server.capture_exception"
+        ) as capture:
+            status, payload = self.request("POST", "/v1/analyze", body, headers)
+        self.assertEqual(status, 500)
+        self.assertEqual(payload, {"error": "internal_error"})
+        capture.assert_called_once()
+        self.assertEqual(
+            capture.call_args.kwargs.get("tags"),
+            {"http.method": "POST", "http.route": "/v1/analyze"},
+        )
+
     def test_valid_analysis_is_deterministic_and_contract_compatible(self):
         body = json.dumps(VALID_JOB).encode()
         headers = {"Content-Type": "application/json", "Content-Length": str(len(body))}

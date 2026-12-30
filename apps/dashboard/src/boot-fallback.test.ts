@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
+import { initSentry, isValidSentryDsn, sentryEnabled } from './sentry'
 
 const DASHBOARD_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -58,5 +59,47 @@ describe('SPA boot fallback and HTML cache policy', () => {
     // cached HTML keeps finding its bundles across multiple deploys.
     expect(dockerfile).toContain('{ ls dist/assets; ls previous-assets; } | sort -u > dist/asset-manifest.txt')
     expect(existsSync(resolve(DASHBOARD_ROOT, 'previous-assets/.gitkeep'))).toBe(true)
+  })
+
+  it('fails open when the Sentry DSN is empty or invalid', () => {
+    expect(isValidSentryDsn('')).toBe(false)
+    expect(isValidSentryDsn('not-a-dsn')).toBe(false)
+    expect(isValidSentryDsn('ftp://key@example.invalid/1')).toBe(false)
+    expect(isValidSentryDsn('https://key-name@example.invalid/1')).toBe(false)
+    expect(isValidSentryDsn('https://key@example.invalid/not-a-project')).toBe(false)
+    expect(isValidSentryDsn('https://key@example.invalid/sentry/7')).toBe(true)
+    expect(isValidSentryDsn('https://key@example.invalid/1')).toBe(true)
+    expect(initSentry('')).toBe(false)
+    expect(initSentry('   ')).toBe(false)
+    expect(initSentry('not-a-dsn')).toBe(false)
+    expect(initSentry('https://key-name@example.invalid/1')).toBe(false)
+    expect(initSentry('https://key@example.invalid/not-a-project')).toBe(false)
+    expect(sentryEnabled()).toBe(false)
+  })
+
+  it('does not let an empty dashboard DSN alias shadow the configured DSN', async () => {
+    const previousPublic = process.env.NEXT_PUBLIC_SENTRY_DSN_DASHBOARD
+    const previousServer = process.env.SENTRY_DSN_DASHBOARD
+    process.env.NEXT_PUBLIC_SENTRY_DSN_DASHBOARD = ''
+    process.env.SENTRY_DSN_DASHBOARD = 'https://key@example.invalid/7'
+    try {
+      const factory = (await import('../vite.config')).default as unknown as (env: {
+        command: string
+        mode: string
+      }) => { define?: Record<string, string> }
+      const resolved = factory({ command: 'build', mode: 'production' })
+      expect(resolved.define?.__SENTRY_DSN_DASHBOARD__).toBe(JSON.stringify('https://key@example.invalid/7'))
+    } finally {
+      if (previousPublic === undefined) delete process.env.NEXT_PUBLIC_SENTRY_DSN_DASHBOARD
+      else process.env.NEXT_PUBLIC_SENTRY_DSN_DASHBOARD = previousPublic
+      if (previousServer === undefined) delete process.env.SENTRY_DSN_DASHBOARD
+      else process.env.SENTRY_DSN_DASHBOARD = previousServer
+    }
+  })
+
+  it('blocks the internal sentry test route in nginx', () => {
+    const nginx = readDashboardText('nginx.conf')
+
+    expect(nginx).toMatch(/location = \/v1\/internal\/sentry-test \{\s*return 404;\s*\}/)
   })
 })

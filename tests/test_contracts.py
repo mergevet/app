@@ -196,10 +196,11 @@ class ContractTests(unittest.TestCase):
         seed_dir = ROOT / "services" / "platform-go" / "bugbank" / "seed"
         seed_files = sorted(seed_dir.glob("*.json"))
         self.assertEqual(len(seed_files), 15503)
+        validator = jsonschema.Draft202012Validator(schema)
         for seed_path in seed_files:
             with self.subTest(seed=seed_path.name):
                 with seed_path.open("r", encoding="utf-8-sig") as handle:
-                    jsonschema.validate(json.load(handle), schema)
+                    validator.validate(json.load(handle))
         full = {
             **minimal,
             "provenance": {
