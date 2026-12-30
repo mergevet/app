@@ -136,7 +136,7 @@ func newAdminIssueKeyHandler(deps adminIssueKeyDeps) http.HandlerFunc {
 			writeUserError(w, http.StatusBadRequest, "exactly one of user_id, github_login, or email is required")
 			return
 		}
-		name, scopes, err := validateCreateAPIKeyInput(createAPIKeyRequest{Name: req.Name, Scopes: req.Scopes})
+		name, scopes, err := validateCreateAPIKeyInputAllowInternal(createAPIKeyRequest{Name: req.Name, Scopes: req.Scopes}, true)
 		if err != nil {
 			writeUserError(w, http.StatusBadRequest, err.Error())
 			return
