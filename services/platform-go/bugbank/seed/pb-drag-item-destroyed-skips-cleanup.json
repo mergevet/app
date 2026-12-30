@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-drag-item-destroyed-skips-cleanup",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "drag-item-destroyed-skips-cleanup",
+  "category": "ui-state",
+  "trigger": "Dragged panel closes before mouseup while drag proxy retains stale reference",
+  "guard_missing": "Cancel drag on item destruction and guarantee cleanup after failed drop",
+  "root_cause": "Destroying dragged item leaves stale parent reference, so removal throws and drag finish never saves layout state.",
+  "example": "Panel closes mid-drag; stale parent makes removal throw and defers state save",
+  "fix_example": "Cancel drag when dragged item is destroyed and run cleanup even when commit drop fails.",
+  "trap": "Not a bug when dragged item remains alive through mouseup",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "deephaven/web-client-ui",
+    "pr_number": 2889,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/deephaven/web-client-ui/pull/2889#discussion_r5007353021 at packages/golden-layout/src/controls/DragProxy.ts:312.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

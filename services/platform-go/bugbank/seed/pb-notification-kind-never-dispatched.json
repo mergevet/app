@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-notification-kind-never-dispatched",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "notification-kind-never-dispatched",
+  "category": "ui-state",
+  "trigger": "Pending-confirmation job broadcasts pending-changed refresh without dispatching notification kind.",
+  "guard_missing": "Dispatch registered reviewPendingConfirmation notification when a new pending request appears.",
+  "root_cause": "Pending-confirmation job broadcasts only pending-changed, so registered notification kind never fires.",
+  "example": "Pending review appears silently because dashboard only refetches without notification.",
+  "fix_example": "Dispatch reviewPendingConfirmation notification when a new pending request is first persisted.",
+  "trap": "Not a bug when desktop notifications are disabled or handled by another path.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "DGouron/review-flow",
+    "pr_number": 188,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by DGouron (MIT); verbatim comment not stored. Source: https://github.com/DGouron/review-flow/pull/188#discussion_r3293345090 at src/main/websocket.ts:77.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

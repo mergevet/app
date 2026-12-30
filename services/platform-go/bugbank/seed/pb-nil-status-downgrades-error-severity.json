@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nil-status-downgrades-error-severity",
+  "bank": "production",
+  "language": "Go",
+  "class": "nil-status-downgrades-error-severity",
+  "category": "error-handling",
+  "trigger": "Nil status with template-not-found error changes StateError to StateWarning.",
+  "guard_missing": "Preserve error severity when status is nil and template missing.",
+  "root_cause": "Nil status combined with template-not-found error now maps to warning instead of error.",
+  "example": "Template-not-found with nil status reports warning instead of error.",
+  "fix_example": "Preserve error severity when status is nil and the template is missing.",
+  "trap": "Not a bug when nil status intentionally maps to warning.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kyma-project/lifecycle-manager",
+    "pr_number": 3534,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by medmes (Apache-2.0); verbatim comment not stored. Source: https://github.com/kyma-project/lifecycle-manager/pull/3534#discussion_r3796806630 at internal/service/kyma/status/modules/generator/fromerror/generator.go:68.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

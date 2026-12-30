@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-assignment-split-uses-wrong-delimiter",
+  "bank": "production",
+  "language": "Python",
+  "class": "assignment-split-uses-wrong-delimiter",
+  "category": "api-contract",
+  "trigger": "Parsing key=value flags splits at := rather than first equals sign",
+  "guard_missing": "Split assignment at first equals sign and preserve remaining value",
+  "root_cause": "Flag parser splits assignments at := before first equals, breaking values containing colon-equals.",
+  "example": "Flag value containing := is split at wrong delimiter and JSON decode fails",
+  "fix_example": "Choose the assignment delimiter at the first equals sign and keep remaining value intact.",
+  "trap": "When values never contain :=, wrong delimiter selection is unobservable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "turlockmike/murl",
+    "pr_number": 69,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/turlockmike/murl/pull/69#discussion_r4434733748 at tests/test_cli.py:1477.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

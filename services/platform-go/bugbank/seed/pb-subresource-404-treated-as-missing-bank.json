@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-subresource-404-treated-as-missing-bank",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "subresource-404-treated-as-missing-bank",
+  "category": "error-handling",
+  "trigger": "Mental-model list 404 treated as missing bank despite profile success.",
+  "guard_missing": "Use profile existence result and treat catalog 404 as warning.",
+  "root_cause": "Mental-model list 404 treated as missing bank even when profile lookup succeeded.",
+  "example": "Unavailable mental-model endpoint triggers starter provisioning for existing bank.",
+  "fix_example": "Use profile existence result and treat catalog 404 as warning plus skip.",
+  "trap": "Not a bug when profile lookup also reports bank missing",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "luxus/pi-hindsight",
+    "pr_number": 514,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/luxus/pi-hindsight/pull/514#discussion_r3564942244 at extensions/tui/guided-setup.ts:379.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

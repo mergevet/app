@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zero-slot-count-causes-tensor-mismatch",
+  "bank": "production",
+  "language": "Python",
+  "class": "zero-slot-count-causes-tensor-mismatch",
+  "category": "api-contract",
+  "trigger": "max_instances_when_exported set to zero or negative during export",
+  "guard_missing": "Validate slot count is at least one before building prompts",
+  "root_cause": "Public slot-count parameter accepts zero or negative values, producing empty background rows and tensor-size error.",
+  "example": "Zero background rows concatenated with one foreground row raises tensor-size error",
+  "fix_example": "Validate max_instances_when_exported is at least one before building export prompts.",
+  "trap": "Zero is explicitly supported to disable exported instances",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "open-edge-platform/geti-instant-learn",
+    "pr_number": 1136,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/open-edge-platform/geti-instant-learn/pull/1136#discussion_r3922669653 at library/src/instantlearn/components/sam/decoder.py:96.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

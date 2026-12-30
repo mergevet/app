@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-export-omits-unloaded-relations-silently",
+  "bank": "production",
+  "language": "Go",
+  "class": "export-omits-unloaded-relations-silently",
+  "category": "data-integrity",
+  "trigger": "export loader omits relations and schema still validates",
+  "guard_missing": "verify all relations loaded or report incomplete export",
+  "root_cause": "Export loaders omit unloaded relations, returning a schema-valid document that silently drops catalog and plan content.",
+  "example": "OSCAL export drops back-matter and roles but returns valid-looking document",
+  "fix_example": "Load every relation in export loaders and test full content round-trip.",
+  "trap": "when export intentionally excludes relations and documents it",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "compliance-framework/api",
+    "pr_number": 687,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gusfcarvalho (AGPL-3.0); verbatim comment not stored. Source: https://github.com/compliance-framework/api/pull/687#discussion_r5030979450 at internal/api/handler/oscal/export.go:54.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

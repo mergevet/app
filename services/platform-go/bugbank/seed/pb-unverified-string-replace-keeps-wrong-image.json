@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unverified-string-replace-keeps-wrong-image",
+  "bank": "production",
+  "language": "Go",
+  "class": "unverified-string-replace-keeps-wrong-image",
+  "category": "error-handling",
+  "trigger": "API server image lacks literal kube-apiserver substring during replacement",
+  "guard_missing": "Validate replacement matched and fail fast on unchanged image",
+  "root_cause": "String replacement silently no-ops when source image lacks literal substring, leaving controller-manager referencing API server image.",
+  "example": "Controller-manager pod silently references API server image after no-op replacement",
+  "fix_example": "Verify replacement matched and fail fast; derive image from structured configuration instead string substitution.",
+  "trap": "Not a bug when source image format is guaranteed by configuration",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "siderolabs/talemu",
+    "pr_number": 63,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/siderolabs/talemu/pull/63#discussion_r3423282698 at internal/pkg/machine/controllers/static_pods.go:383. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/siderolabs/talemu/pull/63#discussion_r3423282634 at internal/pkg/machine/controllers/static_pods.go:358.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

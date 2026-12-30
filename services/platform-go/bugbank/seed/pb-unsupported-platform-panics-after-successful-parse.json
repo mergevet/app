@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unsupported-platform-panics-after-successful-parse",
+  "bank": "production",
+  "language": "Go",
+  "class": "unsupported-platform-panics-after-successful-parse",
+  "category": "error-handling",
+  "trigger": "private key constructor succeeds on unsupported macOS version",
+  "guard_missing": "check platform support before accepting seed or return error",
+  "root_cause": "Private key constructor accepts ML-DSA seeds on unsupported macOS versions; PublicKey then panics during derivation.",
+  "example": "pre-macOS-26 parses ML-DSA seed then PublicKey panics during derivation",
+  "fix_example": "Check platform support before accepting the seed or return a normal error from PublicKey.",
+  "trap": "platform support is guaranteed by build tags or constructor validation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/go-crypto-darwin",
+    "pr_number": 196,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/go-crypto-darwin/pull/196#discussion_r3189890006 at xcrypto/mldsa.go:141.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

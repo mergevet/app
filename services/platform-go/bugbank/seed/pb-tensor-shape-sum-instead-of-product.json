@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tensor-shape-sum-instead-of-product",
+  "bank": "production",
+  "language": "Rust",
+  "class": "tensor-shape-sum-instead-of-product",
+  "category": "data-integrity",
+  "trigger": "Computing tensor element count by summing dimensions instead of multiplying them",
+  "guard_missing": "Use product of dimensions or tensor length for element count",
+  "root_cause": "Tensor element count computed by summing dimensions instead of multiplying them.",
+  "example": "Shape [0, 10] yields 10 elements instead of zero, causing wrong formatting",
+  "fix_example": "Use product of dimensions or tensor.len() for the element count.",
+  "trap": "When tensor has one dimension, sum equals product and bug is hidden",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tensorflow/rust",
+    "pr_number": 363,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by adamcrume (Apache-2.0); verbatim comment not stored. Source: https://github.com/tensorflow/rust/pull/363#discussion_r920724364 at src/lib.rs:1289.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

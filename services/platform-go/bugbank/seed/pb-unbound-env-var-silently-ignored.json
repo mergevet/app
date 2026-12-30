@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unbound-env-var-silently-ignored",
+  "bank": "production",
+  "language": "Go",
+  "class": "unbound-env-var-silently-ignored",
+  "category": "api-contract",
+  "trigger": "Config loader reads key from global viper, but environment variable is never bound.",
+  "guard_missing": "Bind the environment variable during startup and test real binding path.",
+  "root_cause": "Global viper lacks env binding for oscal_import_validation, so CCF_OSCAL_IMPORT_VALIDATION is silently ignored.",
+  "example": "Setting CCF_OSCAL_IMPORT_VALIDATION=enforce is ignored; only fresh test viper instances receive the value.",
+  "fix_example": "Bind oscal_import_validation with viper.MustBindEnv in bindEnvironmentVariables and cover config loading.",
+  "trap": "Not a bug when automatic environment binding is enabled or key bound elsewhere.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "compliance-framework/api",
+    "pr_number": 654,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gusfcarvalho (AGPL-3.0); verbatim comment not stored. Source: https://github.com/compliance-framework/api/pull/654#discussion_r4887295809 at internal/config/oscal.go:34.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

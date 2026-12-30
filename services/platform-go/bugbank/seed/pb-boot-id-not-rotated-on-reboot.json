@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-boot-id-not-rotated-on-reboot",
+  "bank": "production",
+  "language": "Go",
+  "class": "boot-id-not-rotated-on-reboot",
+  "category": "data-integrity",
+  "trigger": "Boot ID cached at service construction and never refreshed after reboot",
+  "guard_missing": "Regenerate boot ID when reboot or upgrade lifecycle completes",
+  "root_cause": "Boot ID cached at service construction and never refreshed after reboot, serving stale value.",
+  "example": "Clients read /proc/sys/kernel/random/boot_id and see same value after reboot",
+  "fix_example": "Regenerate boot ID when reboot or upgrade lifecycle completes.",
+  "trap": "When boot ID is intentionally stable for emulator lifetime",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "siderolabs/talemu",
+    "pr_number": 64,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/siderolabs/talemu/pull/64#discussion_r3427963658 at internal/pkg/machine/services/machined.go:394.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}
