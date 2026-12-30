@@ -65,6 +65,14 @@ func EmbeddingListPricePer1M(model string) float64 {
 	switch strings.ToLower(strings.TrimSpace(model)) {
 	case "qwen3-embedding-0.6b":
 		return ListPriceEmbedQwen06BPer1M
+	case "voyage-code-4", "voyage-4-large":
+		return ListPriceVoyageEmbedCode4Per1M
+	case "voyage-code-3", "voyage-3-large":
+		return ListPriceVoyageEmbedCode3Per1M
+	case "voyage-4":
+		return 0.06
+	case "voyage-4-lite":
+		return 0.02
 	default:
 		return ListPriceEmbedQwen8BPer1M
 	}

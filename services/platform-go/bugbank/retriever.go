@@ -140,12 +140,20 @@ type Retriever struct {
 	zeroGCoveredCount    int
 	zeroGUncoveredIDs    map[string]bool
 	zeroGUncoveredByLang map[string][]indexedEntry
+	embedSource          string
 	hybridRerankEnabled  bool
 
+	// Optional local guard: keeps only Voyage candidates ranked in the local 0G
+	// embedding top-N (fail-open when the filtered set would be empty).
+	localGuardEmbedder   QueryEmbedder
+	localGuardIndex      *EmbeddingIndex
+	voyageLocalGuardTopN int
 	// Optional cross-encoder reranker stage (flag-gated, fail-open to recall order).
 	reranker            Reranker
 	rerankMaxCandidates int
 	rerankMinScore      float64
+	rerankDocFormat     string
+	rerankHybridWeight  float64
 
 	// Optional 0GM-2.0 cross-session memory recall layer (flag-gated, fail-open).
 	zeroGM         MemoryRecaller
@@ -275,6 +283,36 @@ func (r *Retriever) SetHybridRerankEnabled(enabled bool) {
 	r.hybridRerankEnabled = enabled
 }
 
+// SetRerankDocFormat selects the candidate text format for the cross-encoder
+// reranker ("mechanism" = cause/trigger/missing-guard first; "" = default).
+func (r *Retriever) SetRerankDocFormat(format string) {
+	if r == nil {
+		return
+	}
+	switch strings.ToLower(strings.TrimSpace(format)) {
+	case "mechanism":
+		r.rerankDocFormat = "mechanism"
+	case "mechanism_trap":
+		r.rerankDocFormat = "mechanism_trap"
+	default:
+		r.rerankDocFormat = ""
+	}
+}
+
+// SetRerankHybridWeight blends the reranker score with the local hybrid
+// (embed-rank + IDF code-symbol RRF) score, min-max normalized across the
+// reranked pool: final = (1-w)*rerankNorm + w*localNorm. Zero (or invalid)
+// leaves the pure reranker order unchanged.
+func (r *Retriever) SetRerankHybridWeight(weight float64) {
+	if r == nil {
+		return
+	}
+	if math.IsNaN(weight) || math.IsInf(weight, 0) || weight <= 0 || weight > 1 {
+		return
+	}
+	r.rerankHybridWeight = weight
+}
+
 // SetZeroGEmbedding attaches an optional pre-computed 0G embedding index and
 // query embedder. Passing nil disables the neural layer and keeps local
 // retrieval active. Any production entry missing from the index (or whose
@@ -347,6 +385,68 @@ func (r *Retriever) SetZeroGEmbedding(client QueryEmbedder, index *EmbeddingInde
 			covered, r.totalEntries, len(uncoveredIDs))
 	}
 	return true
+}
+
+// neuralEmbedSource returns the retrieval source label for the attached neural
+// embedding provider (0G by default, or "voyage-embed" when attached via
+// SetVoyageEmbedding).
+func (r *Retriever) neuralEmbedSource() string {
+	if r != nil && strings.TrimSpace(r.embedSource) != "" {
+		return r.embedSource
+	}
+	return SourceZeroGEmbed
+}
+
+func (r *Retriever) neuralEmbedHybridSource() string {
+	src := r.neuralEmbedSource()
+	if src == SourceZeroGEmbed {
+		return SourceZeroGEmbedHybrid
+	}
+	return src + "+hybrid"
+}
+
+func (r *Retriever) neuralEmbedRerankSource() string {
+	src := r.neuralEmbedSource()
+	if src == SourceZeroGEmbed {
+		return SourceZeroGEmbedRerank
+	}
+	return src + "+rerank"
+}
+
+// SetVoyageEmbedding attaches a Voyage embedding client and prebuilt index to
+// the same neural recall pipeline used by 0G, relabeling results as
+// SourceVoyageEmbed. Returns false (fail-open to local retrieval) on mismatch.
+func (r *Retriever) SetVoyageEmbedding(client QueryEmbedder, index *EmbeddingIndex, minSimilarity float64, topK int) bool {
+	if r == nil {
+		return false
+	}
+	ok := r.SetZeroGEmbedding(client, index, minSimilarity, topK)
+	if !ok {
+		r.embedSource = ""
+		return false
+	}
+	r.embedSource = SourceVoyageEmbed
+	return true
+}
+
+// SetVoyageLocalGuard attaches the local 0G embedder and index used to filter
+// Voyage rerank candidates to the local top-N. topN <= 0 disables the guard.
+func (r *Retriever) SetVoyageLocalGuard(client QueryEmbedder, index *EmbeddingIndex, topN int) {
+	if r == nil {
+		return
+	}
+	if client == nil || index == nil || topN <= 0 {
+		r.localGuardEmbedder = nil
+		r.localGuardIndex = nil
+		r.voyageLocalGuardTopN = 0
+		return
+	}
+	if topN > 50 {
+		topN = 50
+	}
+	r.localGuardEmbedder = client
+	r.localGuardIndex = index
+	r.voyageLocalGuardTopN = topN
 }
 
 // ZeroGCoverage reports how many validated production entries are covered by
@@ -802,7 +902,7 @@ func (r *Retriever) RecallCandidatesWithContext(ctx context.Context, items []Que
 			if len(r.zeroGUncoveredIDs) > 0 {
 				candidates = r.supplementUncoveredLocalCandidates(items, candidates, topK)
 			}
-			return candidates, SourceZeroGEmbed, ""
+			return candidates, r.neuralEmbedSource(), ""
 		}
 		// Fail-open to local retrieval whenever 0G fails, times out, or returns zero hits.
 		local := r.recallLocalCandidates(items, topK)
@@ -838,7 +938,7 @@ func (r *Retriever) retrieveWithContextCore(ctx context.Context, items []QueryIt
 	if fallbackReason != "" {
 		log.Printf("veriforge bugbank: 0G embedding fallback to local retrieval (%q)", sanitizeReasonForLog(fallbackReason))
 	}
-	if r.hybridRerankEnabled && source == SourceZeroGEmbed && len(candidates) > 1 {
+	if r.hybridRerankEnabled && source == r.neuralEmbedSource() && len(candidates) > 1 {
 		var localSupplementIDs map[string]bool
 		if len(r.zeroGUncoveredIDs) > 0 {
 			for _, c := range candidates {
@@ -851,7 +951,7 @@ func (r *Retriever) retrieveWithContextCore(ctx context.Context, items []QueryIt
 			}
 		}
 		reranked := r.hybridRerankCandidates(items, candidates)
-		if len(reranked) > 0 && reranked[0].Source == SourceZeroGEmbedHybrid {
+		if len(reranked) > 0 && reranked[0].Source == r.neuralEmbedHybridSource() {
 			if len(localSupplementIDs) > 0 {
 				for i := range reranked {
 					if localSupplementIDs[reranked[i].ID] {
@@ -860,7 +960,7 @@ func (r *Retriever) retrieveWithContextCore(ctx context.Context, items []QueryIt
 				}
 			}
 			candidates = reranked
-			source = SourceZeroGEmbedHybrid
+			source = r.neuralEmbedHybridSource()
 		}
 	}
 	upstreamCandidates := candidates
@@ -907,7 +1007,7 @@ func (r *Retriever) retrieveWithContextCore(ctx context.Context, items []QueryIt
 		if len(fallbackPool) > neuralLimit {
 			fallbackPool = fallbackPool[:neuralLimit]
 		}
-		if upstreamSource != SourceZeroGEmbedHybrid {
+		if upstreamSource != r.neuralEmbedHybridSource() {
 			fallbackPool = r.applyOutcomeWeights(fallbackPool)
 		}
 		res = r.SelectBounded(fallbackPool, upstreamSource, fallbackReason)
@@ -1075,12 +1175,22 @@ func (r *Retriever) rerankCandidates(
 	}
 	docs := make([]RerankDocument, len(pool))
 	byID := make(map[string]RetrievedEntry, len(pool))
+	poolPos := make(map[string]int, len(pool))
 	for i, cand := range pool {
+		text := FormatRerankDocument(cand)
+		if r.rerankDocFormat == "mechanism" {
+			text = FormatMechanismRerankDocument(cand)
+		} else if r.rerankDocFormat == "mechanism_trap" {
+			text = FormatMechanismTrapRerankDocument(cand)
+		}
 		docs[i] = RerankDocument{
 			ID:   cand.ID,
-			Text: FormatRerankDocument(cand),
+			Text: text,
 		}
 		byID[cand.ID] = cand
+		if _, ok := poolPos[cand.ID]; !ok {
+			poolPos[cand.ID] = i
+		}
 	}
 
 	scores, err := r.reranker.Rerank(ctx, query, docs, len(docs))
@@ -1089,8 +1199,8 @@ func (r *Retriever) rerankCandidates(
 	}
 
 	rerankSource := SourceLocalRerank
-	if upstreamSource == SourceZeroGEmbed || upstreamSource == SourceZeroGEmbedHybrid {
-		rerankSource = SourceZeroGEmbedRerank
+	if upstreamSource == r.neuralEmbedSource() || upstreamSource == r.neuralEmbedHybridSource() {
+		rerankSource = r.neuralEmbedRerankSource()
 	}
 
 	out := make([]RetrievedEntry, 0, len(scores))
@@ -1113,7 +1223,95 @@ func (r *Retriever) rerankCandidates(
 	if len(out) == 0 {
 		return nil, upstreamSource, "rerank produced zero candidates above min score"
 	}
+	if r.voyageLocalGuardTopN > 0 && r.localGuardEmbedder != nil && r.localGuardIndex != nil {
+		if qv, _, err := r.localGuardEmbedder.EmbedQuery(ctx, query); err == nil && len(qv) > 0 {
+			hits := r.localGuardIndex.SearchTopK(qv, nil, r.voyageLocalGuardTopN, -1)
+			if len(hits) > 0 {
+				allow := make(map[string]bool, len(hits))
+				for _, h := range hits {
+					allow[h.ID] = true
+				}
+				filtered := make([]RetrievedEntry, 0, len(out))
+				for _, cand := range out {
+					if allow[cand.ID] {
+						filtered = append(filtered, cand)
+					}
+				}
+				if len(filtered) > 0 {
+					out = filtered
+				}
+			}
+		}
+	}
+	if r.rerankHybridWeight > 0 && len(out) > 1 {
+		out = r.blendRerankWithHybrid(items, pool, poolPos, out)
+	}
 	return out, rerankSource, ""
+}
+
+// blendRerankWithHybrid combines the reranker order/score with the local
+// hybrid (embed-rank + IDF code-symbol RRF) signal over the reranked survivors:
+// final = (1-w)*rerankNorm + w*localNorm, both min-max normalized in the
+// survivor set. The blended value replaces Similarity and the result is
+// re-sorted by it (ties keep the reranker order).
+func (r *Retriever) blendRerankWithHybrid(items []QueryItem, pool []RetrievedEntry, poolPos map[string]int, out []RetrievedEntry) []RetrievedEntry {
+	local := r.hybridRerankScores(items, pool)
+	w := r.rerankHybridWeight
+	if local == nil || len(out) <= 1 || w <= 0 || w > 1 {
+		return out
+	}
+	ls := make([]float64, len(out))
+	vMin, vMax := math.Inf(1), math.Inf(-1)
+	lMin, lMax := math.Inf(1), math.Inf(-1)
+	for i, cand := range out {
+		pos, ok := poolPos[cand.ID]
+		if !ok {
+			return out
+		}
+		ls[i] = local[pos]
+		v := cand.Similarity
+		if v < vMin {
+			vMin = v
+		}
+		if v > vMax {
+			vMax = v
+		}
+		if ls[i] < lMin {
+			lMin = ls[i]
+		}
+		if ls[i] > lMax {
+			lMax = ls[i]
+		}
+	}
+	norm := func(x, lo, hi float64) float64 {
+		if hi <= lo {
+			return 0
+		}
+		return (x - lo) / (hi - lo)
+	}
+	type row struct {
+		entry RetrievedEntry
+		final float64
+		orig  int
+	}
+	rows := make([]row, len(out))
+	for i, cand := range out {
+		final := (1-w)*norm(cand.Similarity, vMin, vMax) + w*norm(ls[i], lMin, lMax)
+		entry := cand
+		entry.Similarity = roundSimilarity(final)
+		rows[i] = row{entry: entry, final: final, orig: i}
+	}
+	sort.SliceStable(rows, func(i, j int) bool {
+		if rows[i].final != rows[j].final {
+			return rows[i].final > rows[j].final
+		}
+		return rows[i].orig < rows[j].orig
+	})
+	blended := make([]RetrievedEntry, len(rows))
+	for i := range rows {
+		blended[i] = rows[i].entry
+	}
+	return blended
 }
 
 // truncateRunes returns s capped to at most maxRunes Unicode code points
@@ -1222,7 +1420,7 @@ func (r *Retriever) recallZeroGCandidates(ctx context.Context, items []QueryItem
 			continue
 		}
 		seenClass[classKey] = true
-		out = append(out, retrievedFromIndexed(ie, hit.Similarity, SourceZeroGEmbed))
+		out = append(out, retrievedFromIndexed(ie, hit.Similarity, r.neuralEmbedSource()))
 	}
 	if len(out) == 0 {
 		return nil, "no matching production entries in index"
