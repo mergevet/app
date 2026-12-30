@@ -1010,10 +1010,8 @@
   margin: 0 auto;
 }
 
-.vf-startup-card a {
-  display: block;
-  width: fit-content;
-  margin: 0 auto;
+.vf-startup-logo-wide {
+  max-width: 160px;
 }
 
 @media (max-width: 760px) {
@@ -1038,6 +1036,10 @@
   .vf-startup-logo {
     max-width: 104px;
     height: 28px;
+  }
+
+  .vf-startup-logo-wide {
+    max-width: 140px;
   }
 
   .vf-startup-card {

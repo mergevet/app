@@ -1624,28 +1624,17 @@ function buildStartupProgramSection(): HTMLElement {
 
   const posthogCard = el('article', undefined, 'vf-startup-card')
   posthogCard.dataset.reveal = ''
-  const posthogLink = el('a')
-  posthogLink.href =
-    'https://posthog.com/?utm_source=badge&utm_medium=referral&utm_content=posthog-badge-dark'
-  posthogLink.setAttribute(
-    'href',
-    'https://posthog.com/?utm_source=badge&utm_medium=referral&utm_content=posthog-badge-dark',
-  )
-  posthogLink.target = '_blank'
-  posthogLink.setAttribute('target', '_blank')
-  posthogLink.rel = 'noopener'
-  posthogLink.setAttribute('rel', 'noopener')
-  const posthogLogo = el('img', undefined, 'vf-startup-logo')
-  posthogLogo.src = 'https://brand.posthog.com/badges/posthog-badge-dark.svg'
-  posthogLogo.setAttribute('src', 'https://brand.posthog.com/badges/posthog-badge-dark.svg')
-  posthogLogo.alt = 'Built with PostHog'
-  posthogLogo.setAttribute('alt', 'Built with PostHog')
-  posthogLogo.width = 120
+  const posthogLogo = el('img', undefined, 'vf-startup-logo vf-startup-logo-wide')
+  posthogLogo.src = '/posthog-logo.svg'
+  posthogLogo.setAttribute('src', '/posthog-logo.svg')
+  posthogLogo.alt = 'PostHog logo'
+  posthogLogo.setAttribute('alt', 'PostHog logo')
+  posthogLogo.width = 160
   posthogLogo.height = 32
   posthogLogo.loading = 'lazy'
   posthogLogo.decoding = 'async'
-  posthogLink.append(posthogLogo)
-  posthogCard.append(posthogLink)
+  posthogCard.append(posthogLogo)
+
   const depotCard = el('article', undefined, 'vf-startup-card')
   depotCard.dataset.reveal = ''
   const depotLogo = el('img', undefined, 'vf-startup-logo')
