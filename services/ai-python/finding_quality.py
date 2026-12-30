@@ -68,20 +68,29 @@ _CONCRETE_HARM = re.compile(
     r"exhaust\w*|overflow\w*|underflow\w*|use-after-free|double-free|stale|missing|"
     r"omit\w*|unhandled|never|drops|skips?|discard\w*|ignor(?:e|es|ed|ing)|over-?broad|overbroad|"
     r"excess\w*|beyond|partial\w*|unmarked|leaving|unchecked|unsafe|broken|unverified|"
-    r"unvalidated|fail\w*|unreachable|insecure\w*|plaintext|cleartext|hardcod\w*|"
+    r"unvalidated|valid|legitimate|supported|fail\w*|unreachable|insecure\w*|plaintext|cleartext|hardcod\w*|"
     r"not\s+(?:closed|checked|handled|released|validated|guarded|reported|cancelled|canceled|"
     r"verified|enforced|restored|preserved|cleared|updated|recorded|propagated|accounted)"
     r")\b"
 )
 
 # Cleanup verb plus repeat phrasing describes an idempotent second call. Only
-# operations that are conventionally idempotent on repeat qualify; operations
-# such as remove, delete, drop or free raise or corrupt state on a second call.
+# operations that are conventionally idempotent on repeat qualify: close and
+# cleanup. Release/unlock (a second lock release raises or panics), cancel,
+# stop, disconnect, rollback and detach are not idempotent in general.
 _CLEANUP_VERB = re.compile(
-    r"\b(?:clos(?:e|es|ed|ing)|clean(?:up|s|ed|ing|-up)?|releas(?:e|es|ed|ing)|"
-    r"unlock(?:s|ed|ing)?|cancel(?:s|l?ed|ing)?|shut(?:s|ting)?\s*down|stop(?:s|ped|ping)?|"
-    r"rollback|revert(?:s|ed|ing)?|disconnect(?:s|ed|ing)?|detach(?:es|ed|ing)?)\b"
+    r"\b(?:clos(?:e|es|ed|ing)|clean(?:up|s|ed|ing|-up)?)\b"
 )
+# A failure word that names the trigger ("after failed Close", "on error") is
+# not evidence of harm from the repeated cleanup itself.
+_FAILED_TRIGGER = re.compile(
+    r"\b(?:after|on|when|if)\s+(?:a\s+|the\s+)?(?:failed|failing|error(?:ed)?|failure)"
+    r"(?:\s+[A-Za-z_$][\w$]*)?"
+)
+
+
+def _cleanup_harm(title: str) -> bool:
+    return bool(_CONCRETE_HARM.search(_FAILED_TRIGGER.sub(" ", title)))
 _REPEAT_PHRASE = re.compile(
     r"\b(?:twice|a\s+second\s+time|second\s+time|again|repeatedly|duplicated?|"
     r"already\s+(?:closed|removed|released|unlocked|cancell?ed|deleted|disposed|freed|cleaned)|"
@@ -193,7 +202,7 @@ _BAIL_START = re.compile(
 )
 # Exception class names mentioned in a finding title or evidence.
 _EXCEPTION_NAME = re.compile(r"\b([A-Za-z_][\w.]*(?:Error|Exception|Warning|Interrupt|Exit))\b")
-_BROAD_HANDLERS = {"exception", "baseexception", "throwable", "error", "object", "any", "exceptiongroup"}
+_BROAD_HANDLERS = {"exception", "baseexception", "throwable"}
 # Callbacks and deferred bodies run after the surrounding try block has exited.
 _DEFERRED_CALLBACK = re.compile(
     r"=>|\bfunction\b|\bsetTimeout\s*\(|\bsetInterval\s*\(|\bsetImmediate\s*\(|"
@@ -336,17 +345,58 @@ def _catch_param_matches(param: str, named: set[str]) -> bool:
     return any(kind.lower() in named for kind in types)
 
 
+def _deferred_body_span(masked: str, pos: int) -> tuple[int, int]:
+    """Return the span of the callback body that starts at *pos*."""
+    n = len(masked)
+    k = pos
+    while k < n and masked[k] in " \t\r\n":
+        k += 1
+    if k < n and masked[k] == "{":
+        close = _matching_brace(masked, k)
+        return k, (n - 1 if close is None else close)
+    name = re.match(r"[A-Za-z_$][\w$]*\s*", masked[k:k + 120])
+    if name and name.group(0).strip():
+        after = k + name.end()
+        if after < n and masked[after] == "(":
+            k = after
+    if k < n and masked[k] == "(":
+        depth = 0
+        for j in range(k, n):
+            char = masked[j]
+            if char == "(":
+                depth += 1
+            elif char == ")":
+                depth -= 1
+                if depth == 0:
+                    k = j + 1
+                    break
+        while k < n and masked[k] in " \t\r\n":
+            k += 1
+        if k < n and masked[k] == "{":
+            close = _matching_brace(masked, k)
+            return k, (n - 1 if close is None else close)
+    depth = 0
+    j = k
+    while j < n:
+        char = masked[j]
+        if char in "([{":
+            depth += 1
+        elif char in ")]}":
+            if depth == 0:
+                return k, j - 1
+            depth -= 1
+        elif char in ",;\n" and depth == 0:
+            return k, j - 1
+        j += 1
+    return k, n - 1
+
+
 def _deferred_after(masked: str, open_index: int, start: int, end: int) -> bool:
-    body = masked[open_index + 1:end]
-    opener = None
-    for match in _DEFERRED_CALLBACK.finditer(body):
-        opener = match
-    if opener is None:
-        return False
-    if open_index + 1 + opener.start() >= start:
-        return True
-    tail = masked[open_index + 1 + opener.end():start]
-    return tail.count("{") > tail.count("}")
+    for match in _DEFERRED_CALLBACK.finditer(masked, open_index + 1, end + 1):
+        body_start, body_end = _deferred_body_span(masked, match.end())
+        if body_start <= end and body_end >= start:
+            return True
+    return False
 
 
 def _brace_try_handles(
@@ -530,6 +580,147 @@ def _guard_fits(guard_class: str, index_claim: bool, nil_claim: bool) -> bool:
     return True
 
 
+def _split_top(text: str, operators: tuple[str, ...]) -> list[str]:
+    """Split *text* on *operators* that sit at bracket depth zero."""
+    parts: list[str] = []
+    start = 0
+    depth = 0
+    quote = ""
+    i = 0
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if quote:
+            if ch == "\\":
+                i += 2
+                continue
+            if ch == quote:
+                quote = ""
+            i += 1
+            continue
+        if ch in "\"'`":
+            quote = ch
+            i += 1
+            continue
+        if ch in "([{":
+            depth += 1
+            i += 1
+            continue
+        if ch in ")]}":
+            depth = max(0, depth - 1)
+            i += 1
+            continue
+        if depth == 0:
+            matched = None
+            for op in operators:
+                if not text.startswith(op, i):
+                    continue
+                if op[0].isalpha() or op[-1].isalpha():
+                    before = text[i - 1] if i > 0 else " "
+                    after = text[i + len(op)] if i + len(op) < n else " "
+                    if before.isalnum() or before in "_$" or after.isalnum() or after in "_$":
+                        continue
+                matched = op
+                break
+            if matched:
+                parts.append(text[start:i].strip())
+                i += len(matched)
+                start = i
+                continue
+        i += 1
+    parts.append(text[start:].strip())
+    return parts
+
+
+def _if_condition(line: str) -> str | None:
+    match = _IF_RE.search(line)
+    if not match:
+        return None
+    rest = line[match.end():]
+    for marker in ("//", "#"):
+        index = rest.find(marker)
+        if index >= 0:
+            rest = rest[:index]
+    rest = rest.strip()
+    if "{" in rest:
+        rest = rest.split("{", 1)[0].strip()
+    if rest.endswith(":"):
+        rest = rest[:-1].strip()
+    colon = _split_top(rest, (":",))
+    if len(colon) > 1 and "?" not in colon[0]:
+        rest = colon[0].strip()
+    semicolon = _split_top(rest, (";",))
+    if len(semicolon) > 1:
+        rest = semicolon[-1].strip()
+    while rest.startswith("(") and rest.endswith(")"):
+        inner = rest[1:-1]
+        depth = 0
+        balanced = True
+        for char in inner:
+            if char == "(":
+                depth += 1
+            elif char == ")":
+                depth -= 1
+                if depth < 0:
+                    balanced = False
+                    break
+        if not balanced or depth != 0:
+            break
+        rest = inner.strip()
+    return rest or None
+
+
+def _guard_match(
+    term: str, patterns: list[tuple[re.Pattern[str], str, str]]
+) -> tuple[str | None, str | None]:
+    for pattern, kind, guard_class in patterns:
+        if pattern.search(term):
+            return kind, guard_class
+    return None, None
+
+
+def _classify_guard(
+    condition: str,
+    patterns: list[tuple[re.Pattern[str], str, str]],
+    index_claim: bool,
+    nil_claim: bool,
+) -> tuple[str | None, str | None]:
+    """Classify a complete guard condition; the needed state must be implied.
+
+    An OR bail-out (`bad || other { return }`) implies the guard holds after
+    the block as long as no term asserts the opposite; an AND wrapper
+    (`other && good { ... }`) implies it inside the block the same way.
+    """
+    or_terms = _split_top(condition, ("||", "or"))
+    if len(or_terms) > 1:
+        classes: list[str] = []
+        for term in or_terms:
+            kind, guard_class = _guard_match(term, patterns)
+            if kind == "wrap":
+                return None, None
+            if kind == "bail" and guard_class is not None:
+                classes.append(guard_class)
+        if not classes or not any(_guard_fits(c, index_claim, nil_claim) for c in classes):
+            return None, None
+        return "bail", classes[0]
+    and_terms = _split_top(condition, ("&&", "and"))
+    if len(and_terms) > 1:
+        classes = []
+        for term in and_terms:
+            kind, guard_class = _guard_match(term, patterns)
+            if kind == "bail":
+                return None, None
+            if kind == "wrap" and guard_class is not None:
+                classes.append(guard_class)
+        if not classes or not any(_guard_fits(c, index_claim, nil_claim) for c in classes):
+            return None, None
+        return "wrap", classes[0]
+    kind, guard_class = _guard_match(condition, patterns)
+    if kind is None or guard_class is None or not _guard_fits(guard_class, index_claim, nil_claim):
+        return None, None
+    return kind, guard_class
+
+
 def _function_start(lines: list[str], index: int) -> int:
     for j in range(index - 1, -1, -1):
         stripped = lines[j].strip()
@@ -547,24 +738,24 @@ _MUTATING_METHODS = (
 )
 
 
-def _invalidated_between(lines: list[str], start: int, stop: int, ident: str) -> bool:
+def _line_mutates(code: str, ident: str) -> bool:
     q = re.escape(ident)
     reassigned = re.compile(rf"(?<![\w$]){q}\s*(?:,\s*[A-Za-z_$][\w$]*\s*)*:?=(?!=)")
     mutated = re.compile(rf"(?<![\w$]){q}\s*\.\s*(?:{_MUTATING_METHODS})\s*\(")
     indexed_write = re.compile(rf"(?<![\w$]){q}\s*\[[^\]]*\]\s*(?:=(?!=)|\+=|-=|\*=|/=)")
     property_write = re.compile(rf"(?<![\w$]){q}\s*\.\s*[\w$]+\s*=(?!=)")
     helper = re.compile(rf"\b(?:delete|clear|slices\.Sort|slices\.Reverse|sort\.\w+|copy)\s*\(\s*{q}\b")
-    for j in range(start + 1, stop):
-        code = _mask(lines[j])
-        if (
-            reassigned.search(code)
-            or mutated.search(code)
-            or indexed_write.search(code)
-            or property_write.search(code)
-            or helper.search(code)
-        ):
-            return True
-    return False
+    return bool(
+        reassigned.search(code)
+        or mutated.search(code)
+        or indexed_write.search(code)
+        or property_write.search(code)
+        or helper.search(code)
+    )
+
+
+def _invalidated_between(lines: list[str], start: int, stop: int, ident: str) -> bool:
+    return any(_line_mutates(_mask(lines[j]), ident) for j in range(start + 1, stop))
 
 
 def _guard_scope_reaches(lines: list[str], guard_index: int, cited_index: int) -> bool:
@@ -578,19 +769,107 @@ def _guard_scope_reaches(lines: list[str], guard_index: int, cited_index: int) -
     return True
 
 
+_CHAIN_STEP = re.compile(r"[ \t]*(?:\?\.|\.)[ \t]*[A-Za-z_$][\w$]*")
+
+
+def _access_chain_depth(text: str, ident: str) -> int:
+    """Return the longest member/index chain rooted at *ident* in *text*."""
+    depth = 0
+    pattern = re.compile(rf"(?<![\w$]){re.escape(ident)}(?![\w$])")
+    for match in pattern.finditer(text):
+        pos = match.end()
+        steps = 0
+        while True:
+            step = _CHAIN_STEP.match(text, pos)
+            if step:
+                pos = step.end()
+                steps += 1
+                continue
+            probe = pos
+            while probe < len(text) and text[probe] in " \t":
+                probe += 1
+            if probe < len(text) and text[probe] == "[":
+                level = 0
+                close = -1
+                for j in range(probe, len(text)):
+                    if text[j] == "[":
+                        level += 1
+                    elif text[j] == "]":
+                        level -= 1
+                        if level == 0:
+                            close = j
+                            break
+                if close < 0:
+                    break
+                pos = close + 1
+                steps += 1
+                continue
+            break
+        depth = max(depth, steps)
+    return depth
+
+
+def _short_circuit_prefix(rest: str, cut_or: bool) -> str:
+    """Return the operand prefix protected by the guard; stop at top-level boundaries."""
+    depth = 0
+    quote = ""
+    i = 0
+    n = len(rest)
+    while i < n:
+        ch = rest[i]
+        if quote:
+            if ch == "\\":
+                i += 2
+                continue
+            if ch == quote:
+                quote = ""
+            i += 1
+            continue
+        if ch in "\"'`":
+            quote = ch
+            i += 1
+            continue
+        if ch in "([{":
+            depth += 1
+            i += 1
+            continue
+        if ch in ")]}":
+            if depth == 0:
+                return rest[:i]
+            depth -= 1
+            i += 1
+            continue
+        if depth == 0:
+            if ch in ";,":
+                return rest[:i]
+            if ch == "?" and not rest.startswith("?.", i):
+                return rest[:i]
+            if cut_or:
+                if rest.startswith("||", i):
+                    return rest[:i]
+                if rest.startswith("or", i):
+                    before = rest[i - 1] if i > 0 else " "
+                    after = rest[i + 2] if i + 2 < n else " "
+                    if not (before.isalnum() or before in "_$") and not (after.isalnum() or after in "_$"):
+                        return rest[:i]
+        i += 1
+    return rest
+
+
 def _short_circuit_guarded(text: str, ident: str) -> bool:
     q = re.escape(ident)
     nil = r"(?:nil|null|undefined|None)"
     guards = [
-        re.compile(rf"(?<![\w$]){q}\s*(?:===?|is)\s*{nil}\s*(?:\|\||\bor\b)"),
-        re.compile(rf"(?<![\w$]){q}\s*(?:!==?|is\s+not)\s*{nil}\s*(?:&&|\band\b)"),
-        re.compile(rf"!\s*{q}(?![\w$])\s*(?:\|\||\bor\b)"),
-        re.compile(rf"(?<![\w$]){q}\s*(?:&&|\band\b)"),
+        (re.compile(rf"(?<![\w$]){q}\s*(?:===?|is)\s*{nil}\s*(?:\|\||\bor\b)"), False),
+        (re.compile(rf"(?<![\w$]){q}\s*(?:!==?|is\s+not)\s*{nil}\s*(?:&&|\band\b)"), True),
+        (re.compile(rf"!\s*{q}(?![\w$])\s*(?:\|\||\bor\b)"), False),
+        (re.compile(rf"(?<![\w$]){q}\s*(?:&&|\band\b)"), True),
     ]
-    for pattern in guards:
+    access = re.compile(rf"(?<![\w$]){q}\s*(?:\?\.|\.|\[)")
+    for pattern, cut_or in guards:
         for match in pattern.finditer(text):
-            rest = text[match.end():]
-            if re.search(rf"(?<![\w$]){q}\s*(?:\?\.|\.|\[)", rest):
+            prefix = _short_circuit_prefix(text[match.end():], cut_or)
+            if access.search(prefix):
                 return True
     return False
 
@@ -687,6 +966,20 @@ def _guarded_bounds_claim(
         return False
     masked_cited = _mask(cited)
     masked_evidence = _mask(evidence)
+    if nil_claim and not index_claim:
+        # A guard on `dto` proves `dto` is non-null, not that a nested
+        # receiver such as `dto.Job` is non-null.
+        candidates = [
+            ident
+            for ident in candidates
+            if max(
+                _access_chain_depth(masked_cited, ident),
+                _access_chain_depth(masked_evidence, ident),
+            )
+            <= 1
+        ]
+        if not candidates:
+            return False
     for ident in candidates:
         if _short_circuit_guarded(masked_cited, ident) or _short_circuit_guarded(masked_evidence, ident):
             return True
@@ -696,6 +989,8 @@ def _guarded_bounds_claim(
     start = _function_start(lines, index)
     for ident in candidates:
         patterns = _guard_patterns(ident)
+        if _line_mutates(masked_cited, ident):
+            continue
         for j in range(index - 1, start - 1, -1):
             line = lines[j]
             stripped = line.strip()
@@ -703,13 +998,11 @@ def _guarded_bounds_claim(
                 continue
             if not _IF_RE.search(line) or _indent(line) > cited_indent:
                 continue
-            kind = None
-            guard_class = None
-            for pattern, candidate_kind, candidate_class in patterns:
-                if pattern.search(line):
-                    kind, guard_class = candidate_kind, candidate_class
-                    break
-            if kind is None or not _guard_fits(guard_class, index_claim, nil_claim):
+            condition = _if_condition(line)
+            if not condition:
+                continue
+            kind, guard_class = _classify_guard(condition, patterns, index_claim, nil_claim)
+            if kind is None:
                 continue
             if _invalidated_between(lines, j, index, ident):
                 continue
@@ -740,7 +1033,7 @@ def is_speculative_finding(finding: Mapping[str, Any], content: str | None = Non
         return True
 
     if _CLEANUP_VERB.search(title) and _REPEAT_PHRASE.search(title):
-        if not harm and not _IDEMPOTENT_VETO.search(title):
+        if not _cleanup_harm(title) and not _IDEMPOTENT_VETO.search(title):
             return True
 
     if _ORDERING_ONLY_CLAIM.search(title) and not _ORDERING_VETO.search(title) and not harm:
