@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-server-fetch-cached-without-no-store",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "server-fetch-cached-without-no-store",
+  "category": "ui-state",
+  "trigger": "Server component calls fetch without no-store cache option",
+  "guard_missing": "Pass cache no-store on server-side fetch requests",
+  "root_cause": "Server component calls fetch without no-store cache option",
+  "example": "server fetch caches values indefinitely until process restarts",
+  "fix_example": "Pass cache no-store on server-side fetch requests",
+  "trap": "Static fetch where intentional caching is desired",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "modularcloud/explorer",
+    "pr_number": 154,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Fredkiss3 (unknown); verbatim comment not stored. Source: https://github.com/modularcloud/explorer/pull/154#discussion_r1309200030 at apps/web/lib/utils.ts:59.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

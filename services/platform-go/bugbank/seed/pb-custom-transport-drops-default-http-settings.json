@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-custom-transport-drops-default-http-settings",
+  "bank": "production",
+  "language": "Go",
+  "class": "custom-transport-drops-default-http-settings",
+  "category": "security",
+  "trigger": "Fresh transport with only TLS config loses proxy pooling and timeouts",
+  "guard_missing": "Clone default transport and override only TLS configuration",
+  "root_cause": "Fresh transport with only TLS config loses proxy pooling and timeouts",
+  "example": "Custom TLS client ignores proxy environment and hangs without timeout",
+  "fix_example": "Clone default transport and override only TLS configuration",
+  "trap": "Not a bug when fresh transport inherits zero-value defaults safely",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "major/schwab-agent",
+    "pr_number": 115,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/major/schwab-agent/pull/115#discussion_r3197006410 at internal/commands/root.go:150.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

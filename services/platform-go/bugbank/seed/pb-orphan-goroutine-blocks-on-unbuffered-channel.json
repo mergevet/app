@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-orphan-goroutine-blocks-on-unbuffered-channel",
+  "bank": "production",
+  "language": "Go",
+  "class": "orphan-goroutine-blocks-on-unbuffered-channel",
+  "category": "concurrency",
+  "trigger": "Client disconnect exits handler while spawned restore goroutine still sends",
+  "guard_missing": "Cancel or drain restore goroutine when request context closes",
+  "root_cause": "Client disconnect exits handler while spawned restore goroutine still sends",
+  "example": "Ctrl+C disconnects client; restore goroutine hangs forever sending result",
+  "fix_example": "Cancel or drain restore goroutine when request context closes",
+  "trap": "Not a bug when restore goroutine uses buffered channel or context",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "vulpemventures/ocean",
+    "pr_number": 43,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sekulicd (MIT); verbatim comment not stored. Source: https://github.com/vulpemventures/ocean/pull/43#discussion_r1064697737 at internal/interfaces/grpc/handler/wallet.go:129.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-npx-parse-stops-at-first-positional",
+  "bank": "production",
+  "language": "Rust",
+  "class": "npx-parse-stops-at-first-positional",
+  "category": "api-contract",
+  "trigger": "npx argument parser breaks at first command skipping later options",
+  "guard_missing": "Continue parsing flags after positional command arguments",
+  "root_cause": "npx argument parser breaks at first command skipping later options",
+  "example": "npx cmd --package evil misses package spec and passes unguarded",
+  "fix_example": "Continue parsing flags after positional command arguments",
+  "trap": "Not a bug when npx forbids options after command",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Corgea/cli",
+    "pr_number": 229,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by corgea-security (LGPL-2.1); verbatim comment not stored. Source: https://github.com/Corgea/cli/pull/229#discussion_r4790717995 at src/precheck/parse.rs:1057.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

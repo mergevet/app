@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-built-not-run-reports-green",
+  "bank": "production",
+  "language": "Python",
+  "class": "built-not-run-reports-green",
+  "category": "api-contract",
+  "trigger": "Test binary compiles but application tests never run",
+  "guard_missing": "Require test execution, not just build success, before reporting GREEN",
+  "root_cause": "Test binary compiles but application tests never run",
+  "example": "menu_bar change compiles under --test design answers GREEN without running tests",
+  "fix_example": "Require test execution, not just build success, before reporting GREEN",
+  "trap": "Script confirms test count actually ran for targeted module",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "alberba/monirust",
+    "pr_number": 134,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by alberba (MIT); verbatim comment not stored. Source: https://github.com/alberba/monirust/pull/134#discussion_r5049698419 at scripts/without.py:24.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

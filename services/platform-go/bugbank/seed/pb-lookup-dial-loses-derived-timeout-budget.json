@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-lookup-dial-loses-derived-timeout-budget",
+  "bank": "production",
+  "language": "Rust",
+  "class": "lookup-dial-loses-derived-timeout-budget",
+  "category": "concurrency",
+  "trigger": "Iterative lookup dial awaits connect without derived timeout budget",
+  "guard_missing": "Reinstate min of connection and request timeout around dial",
+  "root_cause": "Iterative lookup dial awaits connect without derived timeout budget",
+  "example": "lookup dial stalls unbounded instead of honoring derived timeout budget",
+  "fix_example": "Reinstate min of connection and request timeout around dial",
+  "trap": "Caller already wraps whole lookup in its own request timeout",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "WithAutonomi/saorsa-core",
+    "pr_number": 124,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/WithAutonomi/saorsa-core/pull/124#discussion_r3320715093 at src/dht_network_manager.rs:3500.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-legacy-fallback-sets-zero-size-bytes",
+  "bank": "production",
+  "language": "Rust",
+  "class": "legacy-fallback-sets-zero-size-bytes",
+  "category": "ui-state",
+  "trigger": "Legacy schema parser hardcodes size bytes zero despite loaded blob",
+  "guard_missing": "Compute size bytes from loaded blob in legacy fallback",
+  "root_cause": "Legacy schema parser hardcodes size bytes zero despite loaded blob",
+  "example": "Old .duc file reports zero size and breaks progress display",
+  "fix_example": "Compute size bytes from loaded blob in legacy fallback",
+  "trap": "Not a bug when legacy format has no stored size metadata",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ducflair/duc",
+    "pr_number": 222,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/ducflair/duc/pull/222#discussion_r2911761371 at packages/ducrs/src/parse.rs:197.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-flag-alias-resolution-skipped-in-preview",
+  "bank": "production",
+  "language": "Go",
+  "class": "flag-alias-resolution-skipped-in-preview",
+  "category": "api-contract",
+  "trigger": "User passes alias flag to sell covered call preview",
+  "guard_missing": "Call resolveOrderFlagAliasesViaFlags before reading bound flags",
+  "root_cause": "User passes alias flag to sell covered call preview",
+  "example": "preview ignores alias value because resolution step never runs",
+  "fix_example": "Call resolveOrderFlagAliasesViaFlags before reading bound flags",
+  "trap": "Caller passes canonical flag names requiring no alias resolution",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "major/schwab-agent",
+    "pr_number": 142,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/major/schwab-agent/pull/142#discussion_r3212187417 at internal/commands/order_porcelain_covered_call.go:136.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-context-shadowed-in-shutdown-handler",
+  "bank": "production",
+  "language": "Go",
+  "class": "context-shadowed-in-shutdown-handler",
+  "category": "concurrency",
+  "trigger": "Handler shadows outer context inside shutdown goroutine",
+  "guard_missing": "Use received context value instead of shadowing variable",
+  "root_cause": "Handler shadows outer context inside shutdown goroutine",
+  "example": "cancel called on wrong context so shutdown signal never propagates",
+  "fix_example": "Use received context value instead of shadowing variable",
+  "trap": "Shadowed variable only used locally where values match",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "triggermesh/knative-sources",
+    "pr_number": 64,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by antoineco (Apache-2.0); verbatim comment not stored. Source: https://github.com/triggermesh/knative-sources/pull/64#discussion_r460510212 at pkg/adapter/httpsource/http.go:60.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

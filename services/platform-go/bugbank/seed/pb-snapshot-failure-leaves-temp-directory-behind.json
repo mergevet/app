@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-snapshot-failure-leaves-temp-directory-behind",
+  "bank": "production",
+  "language": "Rust",
+  "class": "snapshot-failure-leaves-temp-directory-behind",
+  "category": "resource-lifecycle",
+  "trigger": "Early return after snapshot failure skips temporary directory cleanup",
+  "guard_missing": "Remove temporary snapshot directory on every error path",
+  "root_cause": "Early return after snapshot failure skips temporary directory cleanup",
+  "example": "Repeated snapshot failures fill tmpfs with leftover temp directories",
+  "fix_example": "Remove temporary snapshot directory on every error path",
+  "trap": "Not a bug when temp directory is cleaned by periodic sweeper",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "devigned/containerd-cloudhypervisor",
+    "pr_number": 87,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/devigned/containerd-cloudhypervisor/pull/87#discussion_r2965393026 at crates/shim/src/instance.rs:1730.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

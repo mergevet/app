@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-local-swap-data-overwrites-network-refetch",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "local-swap-data-overwrites-network-refetch",
+  "category": "data-integrity",
+  "trigger": "Merged swap sections let local entries override freshly fetched network sections",
+  "guard_missing": "Prefer network-fetched sections over cached local entries in merge",
+  "root_cause": "Merged swap sections let local entries override freshly fetched network sections",
+  "example": "Network-only refetch returns new sections but stale local swap still shown",
+  "fix_example": "Prefer network-fetched sections over cached local entries in merge",
+  "trap": "Not a bug when local entries are always newer than network response",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "UWFlow/uwflow_frontend",
+    "pr_number": 286,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/UWFlow/uwflow_frontend/pull/286#discussion_r3659277502 at src/pages/swapPage/SwapCalendar.tsx:356.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-summary-load-error-skips-route-failure",
+  "bank": "production",
+  "language": "Go",
+  "class": "summary-load-error-skips-route-failure",
+  "category": "data-integrity",
+  "trigger": "Early return on summary load error skips recording route failure event",
+  "guard_missing": "Record route failed event on summary load error before returning",
+  "root_cause": "Early return on summary load error skips recording route failure event",
+  "example": "Corrupt summary JSON leaves bundle pending forever retried every launch",
+  "fix_example": "Record route failed event on summary load error before returning",
+  "trap": "Not a bug when summary load errors cannot recur across launches",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lancekrogers/samantha",
+    "pr_number": 227,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by obey-agent (Apache-2.0); verbatim comment not stored. Source: https://github.com/lancekrogers/samantha/pull/227#discussion_r3780513008 at internal/meeting/sweep.go:111.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-extglob-split-across-empty-quotes-missed",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "extglob-split-across-empty-quotes-missed",
+  "category": "api-contract",
+  "trigger": "Extended glob pattern formed across separate quoted parts",
+  "guard_missing": "Analyze parts jointly to detect cross-part extglob patterns",
+  "root_cause": "Extended glob pattern formed across separate quoted parts",
+  "example": "flag=1 with quoted pieces hides extglob splitting from rule",
+  "fix_example": "Analyze parts jointly to detect cross-part extglob patterns",
+  "trap": "Glob entirely contained within single part analyzed correctly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eslint/shell",
+    "pr_number": 42,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/eslint/shell/pull/42#discussion_r4847916224 at src/rules/no-unquoted-expansions.ts:48.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

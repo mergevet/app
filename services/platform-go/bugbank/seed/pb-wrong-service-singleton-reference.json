@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-wrong-service-singleton-reference",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "wrong-service-singleton-reference",
+  "category": "api-contract",
+  "trigger": "Page imports service constructor instead of existing singleton getter",
+  "guard_missing": "Reference PrismaProjectService.getInstance instead of new instance",
+  "root_cause": "Page imports service constructor instead of existing singleton getter",
+  "example": "direct service reference uses wrong instance name, failing build",
+  "fix_example": "Reference PrismaProjectService.getInstance instead of new instance",
+  "trap": "Module without singleton accessor requires direct construction",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "codervisor/devlog",
+    "pr_number": 55,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/codervisor/devlog/pull/55#discussion_r2481436282 at apps/web/app/projects/[name]/hierarchy/page.tsx:25.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

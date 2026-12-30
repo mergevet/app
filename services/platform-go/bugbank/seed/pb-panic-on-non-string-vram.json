@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-panic-on-non-string-vram",
+  "bank": "production",
+  "language": "Go",
+  "class": "panic-on-non-string-vram",
+  "category": "api-contract",
+  "trigger": "vram field in model metadata is not a string",
+  "guard_missing": "Split type assertion and handle failed ok separately",
+  "root_cause": "vram field in model metadata is not a string",
+  "example": "unchecked type assertion panics while parsing model info",
+  "fix_example": "Split type assertion and handle failed ok separately",
+  "trap": "All test fixtures store vram as string",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "canonical/inference-snaps-cli",
+    "pr_number": 456,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by farshidtz (GPL-3.0); verbatim comment not stored. Source: https://github.com/canonical/inference-snaps-cli/pull/456#discussion_r4264496999 at cmd/modelctl/common/model.go:372.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

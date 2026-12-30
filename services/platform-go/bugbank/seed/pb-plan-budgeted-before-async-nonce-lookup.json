@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-plan-budgeted-before-async-nonce-lookup",
+  "bank": "production",
+  "language": "Rust",
+  "class": "plan-budgeted-before-async-nonce-lookup",
+  "category": "concurrency",
+  "trigger": "Withdrawal plan budgeted then nonce read awaits",
+  "guard_missing": "Re-check budget after awaiting verified nonce lookup",
+  "root_cause": "Withdrawal plan budgeted then nonce read awaits",
+  "example": "sweep timer reserves funds meanwhile leaving plan overspent",
+  "fix_example": "Re-check budget after awaiting verified nonce lookup",
+  "trap": "No concurrent reserves occur during await in single flight",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dfinity/cksol",
+    "pr_number": 307,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/dfinity/cksol/pull/307#discussion_r4862146218 at minter/src/withdraw/mod.rs:261.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

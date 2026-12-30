@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-git-lookup-caches-unknown-forever",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "failed-git-lookup-caches-unknown-forever",
+  "category": "data-integrity",
+  "trigger": "Null check caches failure sentinel string so later calls skip retry",
+  "guard_missing": "Use undefined sentinel or retry when cached value is unknown",
+  "root_cause": "Null check caches failure sentinel string so later calls skip retry",
+  "example": "Git command fails once, cached unknown persists for all later builds",
+  "fix_example": "Use undefined sentinel or retry when cached value is unknown",
+  "trap": "Not a bug when unknown value is refreshed on every build start",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tarkovtracker-org/TarkovTracker-Archive",
+    "pr_number": 111,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/tarkovtracker-org/TarkovTracker-Archive/pull/111#discussion_r2501937945 at frontend/vite.config.ts:34.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

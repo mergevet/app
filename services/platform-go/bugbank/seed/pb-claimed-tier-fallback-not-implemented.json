@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-claimed-tier-fallback-not-implemented",
+  "bank": "production",
+  "language": "Go",
+  "class": "claimed-tier-fallback-not-implemented",
+  "category": "concurrency",
+  "trigger": "Message promises multi-tier download while resolver still fail-closes missing tier",
+  "guard_missing": "Implement tier fallback or remove misleading fallback claim",
+  "root_cause": "Message promises multi-tier download while resolver still fail-closes missing tier",
+  "example": "Package without 1.7b tier still fails despite message promising download",
+  "fix_example": "Implement tier fallback or remove misleading fallback claim",
+  "trap": "Not a bug when missing tier correctly fail-closes per documented policy",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lancekrogers/samantha",
+    "pr_number": 235,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by obey-agent (Apache-2.0); verbatim comment not stored. Source: https://github.com/lancekrogers/samantha/pull/235#discussion_r3792606774 at internal/tui/settings_qwen.go:183.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

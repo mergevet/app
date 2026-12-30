@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-wrong-loop-bound-uses-outer-length",
+  "bank": "production",
+  "language": "Go",
+  "class": "wrong-loop-bound-uses-outer-length",
+  "category": "error-handling",
+  "trigger": "Inner loop bound uses resource logs length instead of scope logs",
+  "guard_missing": "Iterate rl.ScopeLogs().Len() for inner scope log loop",
+  "root_cause": "Inner loop bound uses resource logs length instead of scope logs",
+  "example": "Resource with one log and multiple scope logs panics or skips entries",
+  "fix_example": "Iterate rl.ScopeLogs().Len() for inner scope log loop",
+  "trap": "Not a bug when resource and scope log counts always equal",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "splunk/splunk-connect-for-otlp",
+    "pr_number": 8,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/splunk/splunk-connect-for-otlp/pull/8#discussion_r2673492223 at internal/exporter/stdoutexporter/exporter.go:71.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

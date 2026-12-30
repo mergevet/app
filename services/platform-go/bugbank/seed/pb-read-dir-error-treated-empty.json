@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-read-dir-error-treated-empty",
+  "bank": "production",
+  "language": "Rust",
+  "class": "read-dir-error-treated-empty",
+  "category": "security",
+  "trigger": "CodeSignature directory cannot be listed due permissions",
+  "guard_missing": "Return None when directory exists but read_dir errors",
+  "root_cause": "CodeSignature directory cannot be listed due permissions",
+  "example": "unreadable folder treated as empty, app classified Unsigned",
+  "fix_example": "Return None when directory exists but read_dir errors",
+  "trap": "Test folders always readable by owner",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "alberba/monirust",
+    "pr_number": 121,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by alberba (MIT); verbatim comment not stored. Source: https://github.com/alberba/monirust/pull/121#discussion_r5049100812 at src/signature.rs:202.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

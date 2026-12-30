@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-module-declared-without-worker-file",
+  "bank": "production",
+  "language": "Rust",
+  "class": "module-declared-without-worker-file",
+  "category": "error-handling",
+  "trigger": "Rust module forex declares pub mod worker without file",
+  "guard_missing": "Add missing worker.rs file for declared module",
+  "root_cause": "Rust module forex declares pub mod worker without file",
+  "example": "cargo build fails because forex/worker.rs does not exist",
+  "fix_example": "Add missing worker.rs file for declared module",
+  "trap": "Module file present at expected path so declaration resolves",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bandprotocol/bothan",
+    "pr_number": 141,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/bandprotocol/bothan/pull/141#discussion_r2937997681 at bothan-core/src/manager/asset_info/forex.rs:1.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

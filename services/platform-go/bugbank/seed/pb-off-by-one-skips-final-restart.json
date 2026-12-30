@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-off-by-one-skips-final-restart",
+  "bank": "production",
+  "language": "Python",
+  "class": "off-by-one-skips-final-restart",
+  "category": "error-handling",
+  "trigger": "Retry counter compares before final allowed install attempt completes",
+  "guard_missing": "Re-exec module after last permitted recovery install attempt",
+  "root_cause": "Retry counter compares before final allowed install attempt completes",
+  "example": "Three missing packages exhaust max attempts leaving final install unexecuted",
+  "fix_example": "Re-exec module after last permitted recovery install attempt",
+  "trap": "Not a bug when loop bound counts completed recovery cycles",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "runpod-workers/flash",
+    "pr_number": 77,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/runpod-workers/flash/pull/77#discussion_r2908994585 at src/handler.py:86.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

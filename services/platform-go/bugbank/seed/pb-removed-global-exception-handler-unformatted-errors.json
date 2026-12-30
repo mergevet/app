@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-removed-global-exception-handler-unformatted-errors",
+  "bank": "production",
+  "language": "Python",
+  "class": "removed-global-exception-handler-unformatted-errors",
+  "category": "api-contract",
+  "trigger": "Unhandled exceptions no longer reach registered error handler after removal",
+  "guard_missing": "Restore app error handler registration for uncaught exceptions",
+  "root_cause": "Unhandled exceptions no longer reach registered error handler after removal",
+  "example": "Unexpected server error returns raw unformatted response instead of handler",
+  "fix_example": "Restore app error handler registration for uncaught exceptions",
+  "trap": "Not a bug when framework default handler formats errors identically",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tensorchord/vechord",
+    "pr_number": 35,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/tensorchord/vechord/pull/35#discussion_r2161973804 at vechord/service.py:184.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

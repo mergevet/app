@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sql-built-with-sprintf",
+  "bank": "production",
+  "language": "Go",
+  "class": "sql-built-with-sprintf",
+  "category": "security",
+  "trigger": "Query string assembled with fmt.Sprintf from input",
+  "guard_missing": "Use parameterized query placeholders instead of Sprintf",
+  "root_cause": "Query string assembled with fmt.Sprintf from input",
+  "example": "malicious input injected into SQL query",
+  "fix_example": "Use parameterized query placeholders instead of Sprintf",
+  "trap": "Input looks like trusted internal identifier",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bmstu-iu9/ptp2022-8-todo-list",
+    "pr_number": 65,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by stewkk (MIT); verbatim comment not stored. Source: https://github.com/bmstu-iu9/ptp2022-8-todo-list/pull/65#discussion_r962712236 at backend/internal/items/repository.go:39.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

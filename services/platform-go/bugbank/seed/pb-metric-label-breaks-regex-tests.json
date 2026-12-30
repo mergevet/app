@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-metric-label-breaks-regex-tests",
+  "bank": "production",
+  "language": "Rust",
+  "class": "metric-label-breaks-regex-tests",
+  "category": "data-integrity",
+  "trigger": "Queue label added to failed mint metric samples",
+  "guard_missing": "Update regex patterns to allow label before reason",
+  "root_cause": "Queue label added to failed mint metric samples",
+  "example": "existing regex expects reason immediately after metric name, test fails",
+  "fix_example": "Update regex patterns to allow label before reason",
+  "trap": "New label inserted between metric name and reason",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dfinity/cksol",
+    "pr_number": 305,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/dfinity/cksol/pull/305#discussion_r4862128352 at minter/src/metrics.rs:230.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

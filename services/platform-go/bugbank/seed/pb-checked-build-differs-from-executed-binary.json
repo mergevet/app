@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-checked-build-differs-from-executed-binary",
+  "bank": "production",
+  "language": "Rust",
+  "class": "checked-build-differs-from-executed-binary",
+  "category": "data-integrity",
+  "trigger": "Gate validates registry install but executes npx running another binary",
+  "guard_missing": "Execute exactly the package build that was inspected",
+  "root_cause": "Gate validates registry install but executes npx running another binary",
+  "example": "Bare command checked as latest install but npx runs local version",
+  "fix_example": "Execute exactly the package build that was inspected",
+  "trap": "Not a bug when npx resolution matches registry resolution for bare spec",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Corgea/cli",
+    "pr_number": 229,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by corgea-security (LGPL-2.1); verbatim comment not stored. Source: https://github.com/Corgea/cli/pull/229#discussion_r4825948412 at src/precheck/mod.rs:604.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

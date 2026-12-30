@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-new-enum-variant-breaks-exhaustive-match",
+  "bank": "production",
+  "language": "Rust",
+  "class": "new-enum-variant-breaks-exhaustive-match",
+  "category": "api-contract",
+  "trigger": "Element enum gains variant while streaming match handles old variants only",
+  "guard_missing": "Handle new DucModelElement variant in streaming element match",
+  "root_cause": "Element enum gains variant while streaming match handles old variants only",
+  "example": "Adding model elements breaks compilation of streaming resource match",
+  "fix_example": "Handle new DucModelElement variant in streaming element match",
+  "trap": "Not a bug when match arm has wildcard fallback",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ducflair/duc",
+    "pr_number": 178,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/ducflair/duc/pull/178#discussion_r2784844284 at packages/ducpdf/src/duc2pdf/src/streaming/stream_elements.rs:532.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

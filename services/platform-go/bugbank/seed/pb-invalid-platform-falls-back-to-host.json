@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-invalid-platform-falls-back-to-host",
+  "bank": "production",
+  "language": "Go",
+  "class": "invalid-platform-falls-back-to-host",
+  "category": "api-contract",
+  "trigger": "Non-empty invalid platform reference silently resolved to host platform",
+  "guard_missing": "Return error when explicit platform reference cannot be parsed",
+  "root_cause": "Non-empty invalid platform reference silently resolved to host platform",
+  "example": "Typo in platform flag pulls host architecture image without warning",
+  "fix_example": "Return error when explicit platform reference cannot be parsed",
+  "trap": "Not a bug when unknown platforms intentionally default to host",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kairos-io/kairos-sdk",
+    "pr_number": 776,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kairos-io/kairos-sdk/pull/776#discussion_r3380368672 at utils/image/extractor.go:48.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-head-refresh-defeats-timestamp-check",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stale-head-refresh-defeats-timestamp-check",
+  "category": "data-integrity",
+  "trigger": "fetch_max rejects older replayed head but timestamp still refreshed",
+  "guard_missing": "Refresh timestamp only when head block is actually accepted",
+  "root_cause": "fetch_max rejects older replayed head but timestamp still refreshed",
+  "example": "replayed head keeps stale block looking fresh, fallback skipped",
+  "fix_example": "Refresh timestamp only when head block is actually accepted",
+  "trap": "New head strictly higher so timestamp refresh matches progress",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amanusk/starktop",
+    "pr_number": 48,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/amanusk/starktop/pull/48#discussion_r3252939120 at src/network/mod.rs:68.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

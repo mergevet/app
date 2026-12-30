@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-adr-status-regex-misses-heading-status",
+  "bank": "production",
+  "language": "Python",
+  "class": "adr-status-regex-misses-heading-status",
+  "category": "api-contract",
+  "trigger": "Existing ADR uses heading Status section instead of Status line",
+  "guard_missing": "Parse heading form status section and normalize accepted value",
+  "root_cause": "Existing ADR uses heading Status section instead of Status line",
+  "example": "old status None bypasses immutable Accepted enforcement on existing ADR",
+  "fix_example": "Parse heading form status section and normalize accepted value",
+  "trap": "ADR files using Status colon line already matched by regex",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "WithAutonomi/saorsa-core",
+    "pr_number": 127,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/WithAutonomi/saorsa-core/pull/127#discussion_r3335199711 at scripts/adr-governance.py:32.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

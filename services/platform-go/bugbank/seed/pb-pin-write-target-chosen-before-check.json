@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pin-write-target-chosen-before-check",
+  "bank": "production",
+  "language": "Rust",
+  "class": "pin-write-target-chosen-before-check",
+  "category": "api-contract",
+  "trigger": "Dylint pin written after checking only one candidate file",
+  "guard_missing": "Check both dylint config files before choosing write target",
+  "root_cause": "Dylint pin written after checking only one candidate file",
+  "example": "pin written to wrong dylint.toml when existing file lives elsewhere",
+  "fix_example": "Check both dylint config files before choosing write target",
+  "trap": "Only one candidate file exists and is selected correctly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "constructorfabric/cargo-gears",
+    "pr_number": 127,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by fdlockgraf (Apache-2.0); verbatim comment not stored. Source: https://github.com/constructorfabric/cargo-gears/pull/127#discussion_r4283008306 at crates/cargo-gears-core/src/lint/dylint.rs:153.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

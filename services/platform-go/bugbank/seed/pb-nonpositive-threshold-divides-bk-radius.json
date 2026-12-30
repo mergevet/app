@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nonpositive-threshold-divides-bk-radius",
+  "bank": "production",
+  "language": "Rust",
+  "class": "nonpositive-threshold-divides-bk-radius",
+  "category": "api-contract",
+  "trigger": "Similarity threshold divides radius computation without positivity validation",
+  "guard_missing": "Reject threshold zero or negative at CLI parse time",
+  "root_cause": "Similarity threshold divides radius computation without positivity validation",
+  "example": "--similarity 0 yields infinite radius and breaks BK-tree probe",
+  "fix_example": "Reject threshold zero or negative at CLI parse time",
+  "trap": "Not a bug when clap validates threshold range as positive",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Automaat/zsh-clean-history",
+    "pr_number": 66,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Automaat/zsh-clean-history/pull/66#discussion_r3211051061 at src/similarity.rs:97.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

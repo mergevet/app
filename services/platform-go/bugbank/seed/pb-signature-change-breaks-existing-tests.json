@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-signature-change-breaks-existing-tests",
+  "bank": "production",
+  "language": "Rust",
+  "class": "signature-change-breaks-existing-tests",
+  "category": "security",
+  "trigger": "spawn_ws_subscriber now requires head_block argument",
+  "guard_missing": "Update integration tests calling old three-argument API",
+  "root_cause": "spawn_ws_subscriber now requires head_block argument",
+  "example": "cargo test fails compiling integration tests against old signature",
+  "fix_example": "Update integration tests calling old three-argument API",
+  "trap": "All call sites updated together in same change",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amanusk/starktop",
+    "pr_number": 48,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/amanusk/starktop/pull/48#discussion_r3252939109 at src/network/ws.rs:117.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

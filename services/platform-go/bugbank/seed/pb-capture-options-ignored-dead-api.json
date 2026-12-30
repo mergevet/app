@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-capture-options-ignored-dead-api",
+  "bank": "production",
+  "language": "Go",
+  "class": "capture-options-ignored-dead-api",
+  "category": "api-contract",
+  "trigger": "Capture override never assigned from options so configuration is ignored",
+  "guard_missing": "Assign provided capture options before falling back to device",
+  "root_cause": "Capture override never assigned from options so configuration is ignored",
+  "example": "Caller supplies Capture option but pipeline still records from default device",
+  "fix_example": "Assign provided capture options before falling back to device",
+  "trap": "Not a bug when Capture options are intentionally reserved for future use",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lancekrogers/samantha",
+    "pr_number": 224,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by obey-agent (Apache-2.0); verbatim comment not stored. Source: https://github.com/lancekrogers/samantha/pull/224#discussion_r3762898790 at pkg/voiceagent/voiceagent.go:193.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-forgotten-child-handle-leaks-zombie-processes",
+  "bank": "production",
+  "language": "Rust",
+  "class": "forgotten-child-handle-leaks-zombie-processes",
+  "category": "resource-lifecycle",
+  "trigger": "Spawned child handle forgotten so hypervisor exit never reaped",
+  "guard_missing": "Keep child handle and reap it in background task",
+  "root_cause": "Spawned child handle forgotten so hypervisor exit never reaped",
+  "example": "Cloud hypervisor exits unexpectedly; zombie processes accumulate over time",
+  "fix_example": "Keep child handle and reap it in background task",
+  "trap": "Not a bug when forgotten child is reaped by parent init process",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "devigned/containerd-cloudhypervisor",
+    "pr_number": 90,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/devigned/containerd-cloudhypervisor/pull/90#discussion_r2972018882 at crates/daemon/src/vm_lifecycle.rs:109.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

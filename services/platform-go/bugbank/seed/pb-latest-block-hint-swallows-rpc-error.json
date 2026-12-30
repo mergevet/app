@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-latest-block-hint-swallows-rpc-error",
+  "bank": "production",
+  "language": "Rust",
+  "class": "latest-block-hint-swallows-rpc-error",
+  "category": "api-contract",
+  "trigger": "Default latest_block_hint implementation calls ok on RPC error",
+  "guard_missing": "Log or propagate underlying RPC error instead of swallowing it",
+  "root_cause": "Default latest_block_hint implementation calls ok on RPC error",
+  "example": "RPC failure yields no hint and callers lose previous error context",
+  "fix_example": "Log or propagate underlying RPC error instead of swallowing it",
+  "trap": "RPC succeeds and hint returned normally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amanusk/starktop",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/amanusk/starktop/pull/49#discussion_r3254372188 at src/data/mod.rs:75.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

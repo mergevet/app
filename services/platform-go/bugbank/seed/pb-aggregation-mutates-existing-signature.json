@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-aggregation-mutates-existing-signature",
+  "bank": "production",
+  "language": "Go",
+  "class": "aggregation-mutates-existing-signature",
+  "category": "security",
+  "trigger": "Aggregation points initial value at existing signature",
+  "guard_missing": "Copy signature before mutating aggregated result",
+  "root_cause": "Aggregation points initial value at existing signature",
+  "example": "original winningGroup signer signature mutated, repeated call differs",
+  "fix_example": "Copy signature before mutating aggregated result",
+  "trap": "Single aggregation call hides repeated-call difference",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Layr-Labs/hourglass-monorepo",
+    "pr_number": 175,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gnattishness (MIT); verbatim comment not stored. Source: https://github.com/Layr-Labs/hourglass-monorepo/pull/175#discussion_r2412375584 at ponos/pkg/signing/aggregation/bn254.go:346.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

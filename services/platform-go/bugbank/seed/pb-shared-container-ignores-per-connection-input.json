@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shared-container-ignores-per-connection-input",
+  "bank": "production",
+  "language": "Rust",
+  "class": "shared-container-ignores-per-connection-input",
+  "category": "api-contract",
+  "trigger": "Factory receives per-connection configuration_profile but shares container",
+  "guard_missing": "Create per-connection container or store connection-specific config",
+  "root_cause": "Factory receives per-connection configuration_profile but shares container",
+  "example": "second connection reuses first profile settings from shared container",
+  "fix_example": "Create per-connection container or store connection-specific config",
+  "trap": "Single connection per process so sharing container has no effect",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aws/aws-advanced-rust-driver-wrapper",
+    "pr_number": 227,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kenrickyap (Apache-2.0); verbatim comment not stored. Source: https://github.com/aws/aws-advanced-rust-driver-wrapper/pull/227#discussion_r4724043150 at aws-advanced-rust-driver-wrapper-core/src/core_services_container.rs:60.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-precision-weights-request-silently-ignored",
+  "bank": "production",
+  "language": "Rust",
+  "class": "precision-weights-request-silently-ignored",
+  "category": "api-contract",
+  "trigger": "Precision weights requested but design path sets precision None",
+  "guard_missing": "Forward precision weights through design path instead of None",
+  "root_cause": "Precision weights requested but design path sets precision None",
+  "example": "CLI precision request silently ignored and unweighted design used",
+  "fix_example": "Forward precision weights through design path instead of None",
+  "trap": "Request without precision weights where None is expected",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bigbio/mokume",
+    "pr_number": 111,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by timosachsenberg (MIT); verbatim comment not stored. Source: https://github.com/bigbio/mokume/pull/111#discussion_r4465287582 at rust/crates/mokume-pipeline/src/de/design.rs:335.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

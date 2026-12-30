@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-separate-per-port-caches-incoherent",
+  "bank": "production",
+  "language": "Go",
+  "class": "separate-per-port-caches-incoherent",
+  "category": "data-integrity",
+  "trigger": "Pipeline creates separate cache instance per port",
+  "guard_missing": "Share single write-back D-cache across all ports",
+  "root_cause": "Pipeline creates separate cache instance per port",
+  "example": "store on one port invisible to load on another port",
+  "fix_example": "Share single write-back D-cache across all ports",
+  "trap": "Read-only workloads where cache coherence irrelevant",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sarchlab/m2sim",
+    "pr_number": 423,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/sarchlab/m2sim/pull/423#discussion_r2789954313 at timing/pipeline/pipeline.go:224.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

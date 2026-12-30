@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-error-check-outside-else-missing",
+  "bank": "production",
+  "language": "Go",
+  "class": "error-check-outside-else-missing",
+  "category": "api-contract",
+  "trigger": "Error returned from if branch bypasses else error check",
+  "guard_missing": "Move error check after if else block",
+  "root_cause": "Error returned from if branch bypasses else error check",
+  "example": "error from if branch silently ignored",
+  "fix_example": "Move error check after if else block",
+  "trap": "Tests only hit error in else branch",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "thedatafoundation/project-nova",
+    "pr_number": 137,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by edisonz0718 (MIT); verbatim comment not stored. Source: https://github.com/thedatafoundation/project-nova/pull/137#discussion_r1258476672 at api/cmd/api/main.go:94.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-donation-race-quarantines-operating-balance-refills",
+  "bank": "production",
+  "language": "Rust",
+  "class": "donation-race-quarantines-operating-balance-refills",
+  "category": "concurrency",
+  "trigger": "Donation between balance read and transfer makes top-up burn fail",
+  "guard_missing": "Retry burn with clamped amount when balance changes",
+  "root_cause": "Donation between balance read and transfer makes top-up burn fail",
+  "example": "Top-up burn fails BadBurn and quarantine blocks all later automatic refills",
+  "fix_example": "Retry burn with clamped amount when balance changes",
+  "trap": "Not a bug when donation races are retried by scheduler automatically",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dfinity/cksol",
+    "pr_number": 310,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/dfinity/cksol/pull/310#discussion_r4858183397 at minter/src/operating_balance/mod.rs:98.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

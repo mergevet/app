@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-multi-contrast-runs-clobber-outputs",
+  "bank": "production",
+  "language": "Python",
+  "class": "multi-contrast-runs-clobber-outputs",
+  "category": "concurrency",
+  "trigger": "Two contrasts run in same report directory concurrently",
+  "guard_missing": "Namespace output filenames per contrast or synchronize writes",
+  "root_cause": "Two contrasts run in same report directory concurrently",
+  "example": "second contrast overwrites first outputs and races on shared files",
+  "fix_example": "Namespace output filenames per contrast or synchronize writes",
+  "trap": "Single contrast per run writing unique output directory",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bigbio/mokume",
+    "pr_number": 23,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ypriverol (MIT); verbatim comment not stored. Source: https://github.com/bigbio/mokume/pull/23#discussion_r3508394973 at python/mokume/agentic/reporter.py:163.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

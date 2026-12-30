@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-allof-anyof-concatenation-requires-both",
+  "bank": "production",
+  "language": "Go",
+  "class": "allof-anyof-concatenation-requires-both",
+  "category": "resource-lifecycle",
+  "trigger": "Engine defines alternatives across allof and anyof groups",
+  "guard_missing": "Preserve device group semantics instead of concatenating requirements",
+  "root_cause": "Engine defines alternatives across allof and anyof groups",
+  "example": "CPU alternative rejected because concatenated requirements demand GPU memory",
+  "fix_example": "Preserve device group semantics instead of concatenating requirements",
+  "trap": "Engine has only single combined device group with AND semantics",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "canonical/inference-snaps-cli",
+    "pr_number": 475,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/canonical/inference-snaps-cli/pull/475#discussion_r4348671822 at cmd/modelctl/common/engine.go:268.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

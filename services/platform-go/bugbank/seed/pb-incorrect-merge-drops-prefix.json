@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-incorrect-merge-drops-prefix",
+  "bank": "production",
+  "language": "Python",
+  "class": "incorrect-merge-drops-prefix",
+  "category": "data-integrity",
+  "trigger": "Merge conflict resolution stripped PREFIX from constant",
+  "guard_missing": "Restore PREFIX prefix after resolving merge conflict",
+  "root_cause": "Merge conflict resolution stripped PREFIX from constant",
+  "example": "mib enricher constant wrong after bad conflict resolution",
+  "fix_example": "Restore PREFIX prefix after resolving merge conflict",
+  "trap": "Tests import constant without checking its prefix",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "splunk/splunk-connect-for-snmp-poller",
+    "pr_number": 101,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by weliasz (Apache-2.0); verbatim comment not stored. Source: https://github.com/splunk/splunk-connect-for-snmp-poller/pull/101#discussion_r692015487 at splunk_connect_for_snmp_poller/manager/static/mib_enricher.py:69.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

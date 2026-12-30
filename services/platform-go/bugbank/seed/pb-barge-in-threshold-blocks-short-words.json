@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-barge-in-threshold-blocks-short-words",
+  "bank": "production",
+  "language": "Go",
+  "class": "barge-in-threshold-blocks-short-words",
+  "category": "api-contract",
+  "trigger": "Short barge-in word stop arrives as few chunks",
+  "guard_missing": "Accept short utterances without requiring ten chunks",
+  "root_cause": "Short barge-in word stop arrives as few chunks",
+  "example": "single syllable stop never triggers barge-in due to chunk minimum",
+  "fix_example": "Accept short utterances without requiring ten chunks",
+  "trap": "Long continuous speech satisfying chunk threshold",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lancekrogers/samantha",
+    "pr_number": 175,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lancekrogers (Apache-2.0); verbatim comment not stored. Source: https://github.com/lancekrogers/samantha/pull/175#discussion_r3652391801 at internal/pipeline/interrupt.go:19.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

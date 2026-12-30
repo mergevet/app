@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-deregistration-failure-returns-nil-error",
+  "bank": "production",
+  "language": "Go",
+  "class": "deregistration-failure-returns-nil-error",
+  "category": "api-contract",
+  "trigger": "Deregister handler returns nil regardless of underlying failure",
+  "guard_missing": "Return deregistration error to caller instead of masking",
+  "root_cause": "Deregister handler returns nil regardless of underlying failure",
+  "example": "Failed deregistration reports success so caller skips retry",
+  "fix_example": "Return deregistration error to caller instead of masking",
+  "trap": "Not a bug when failures are deliberately reported in response body",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Layr-Labs/hourglass-monorepo",
+    "pr_number": 179,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Layr-Labs/hourglass-monorepo/pull/179#discussion_r2310774837 at ponos/pkg/aggregator/handlers.go:61.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

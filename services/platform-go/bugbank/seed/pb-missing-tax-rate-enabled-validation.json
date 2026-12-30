@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-tax-rate-enabled-validation",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "missing-tax-rate-enabled-validation",
+  "category": "api-contract",
+  "trigger": "Request sends taxRate without taxRateEnabled flag",
+  "guard_missing": "Reject request when taxRate set but enabled missing",
+  "root_cause": "Request sends taxRate without taxRateEnabled flag",
+  "example": "malformed tax settings accepted instead of BadRequestError",
+  "fix_example": "Reject request when taxRate set but enabled missing",
+  "trap": "Clients always send both fields together",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "beabee-communityrm/beabee",
+    "pr_number": 397,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by wpf500 (AGPL-3.0); verbatim comment not stored. Source: https://github.com/beabee-communityrm/beabee/pull/397#discussion_r1581141889 at src/api/controllers/ContentController.ts:102.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

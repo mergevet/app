@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-contract-gap-fill-uses-account-kind",
+  "bank": "production",
+  "language": "Rust",
+  "class": "contract-gap-fill-uses-account-kind",
+  "category": "api-contract",
+  "trigger": "pf-backed gap fill for contract routes as Account query",
+  "guard_missing": "Select EventQueryKind based on contract flag in gap fill",
+  "root_cause": "pf-backed gap fill for contract routes as Account query",
+  "example": "contract call gap fill sends account query kind, missing events",
+  "fix_example": "Select EventQueryKind based on contract flag in gap fill",
+  "trap": "Address gap fill where account query kind is correct",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amanusk/starktop",
+    "pr_number": 86,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/amanusk/starktop/pull/86#discussion_r3489540509 at src/network/address.rs:2584.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

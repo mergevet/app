@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-string-value-ambiguous-in-compact",
+  "bank": "production",
+  "language": "Rust",
+  "class": "empty-string-value-ambiguous-in-compact",
+  "category": "api-contract",
+  "trigger": "Record field holds empty string value",
+  "guard_missing": "Quote empty strings or use explicit empty marker",
+  "root_cause": "Record field holds empty string value",
+  "example": "empty value between colon and comma parsed as missing field",
+  "fix_example": "Quote empty strings or use explicit empty marker",
+  "trap": "Fields always have non-empty values so ambiguity cannot occur",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "danielealbano/mcp-for-azure-devops-boards",
+    "pr_number": 9,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/danielealbano/mcp-for-azure-devops-boards/pull/9#discussion_r2564959831 at src/compact_llm.rs:26.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

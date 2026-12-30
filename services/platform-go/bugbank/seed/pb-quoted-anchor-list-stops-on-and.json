@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-quoted-anchor-list-stops-on-and",
+  "bank": "production",
+  "language": "Rust",
+  "class": "quoted-anchor-list-stops-on-and",
+  "category": "api-contract",
+  "trigger": "Conjunction word and not followed by quoted anchor ends list",
+  "guard_missing": "Continue parsing quoted anchors after plain and token",
+  "root_cause": "Conjunction word and not followed by quoted anchor ends list",
+  "example": "second quoted anchor dropped silently, wrong rule matching applied",
+  "fix_example": "Continue parsing quoted anchors after plain and token",
+  "trap": "Anchor list ends where no further quoted anchors exist",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "automators-com/flowproof",
+    "pr_number": 338,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/automators-com/flowproof/pull/338#discussion_r3695509854 at crates/flowproof-agent/src/rules.rs:1141.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

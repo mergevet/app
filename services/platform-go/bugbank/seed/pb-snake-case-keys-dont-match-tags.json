@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-snake-case-keys-dont-match-tags",
+  "bank": "production",
+  "language": "Go",
+  "class": "snake-case-keys-dont-match-tags",
+  "category": "api-contract",
+  "trigger": "Registry JSON uses snake_case keys like relationship_type",
+  "guard_missing": "Add json tags matching snake_case registry keys",
+  "root_cause": "Registry JSON uses snake_case keys like relationship_type",
+  "example": "fields stay zero because struct tags expect camelCase names",
+  "fix_example": "Add json tags matching snake_case registry keys",
+  "trap": "Struct defines explicit tags matching every registry key",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "platformsh/platformify",
+    "pr_number": 260,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/platformsh/platformify/pull/260#discussion_r2974965390 at internal/question/models/service_name.go:22.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-loop-never-terminates",
+  "bank": "production",
+  "language": "Python",
+  "class": "retry-loop-never-terminates",
+  "category": "api-contract",
+  "trigger": "CoreClient creation reaches retry loop with failing condition",
+  "guard_missing": "Make loop condition change or bound retry attempts",
+  "root_cause": "CoreClient creation reaches retry loop with failing condition",
+  "example": "loop runs forever and CoreClient creation never returns",
+  "fix_example": "Make loop condition change or bound retry attempts",
+  "trap": "Happy path exits loop on first iteration",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "MoBagel/decanter-ai-core-sdk",
+    "pr_number": 46,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by yuwaj6 (NOASSERTION); verbatim comment not stored. Source: https://github.com/MoBagel/decanter-ai-core-sdk/pull/46#discussion_r669550071 at src/decanter/core/context.py:12.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

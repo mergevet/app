@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-root-slash-trimmed-empty-breaks-containment",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "root-slash-trimmed-empty-breaks-containment",
+  "category": "api-contract",
+  "trigger": "Filesystem root becomes empty string after trimming trailing slashes",
+  "guard_missing": "Preserve bare slash root and reject empty root in path containment",
+  "root_cause": "Filesystem root becomes empty string after trimming trailing slashes",
+  "example": "empty root check makes startsWith('/') true, any absolute path accepted",
+  "fix_example": "Preserve bare slash root and reject empty root in path containment",
+  "trap": "Normal non-root directories still containing trailing slash characters",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Iktahana/illusions",
+    "pr_number": 1583,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/Iktahana/illusions/pull/1583#discussion_r3388854125 at electron/lib/path-utils.js:30.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

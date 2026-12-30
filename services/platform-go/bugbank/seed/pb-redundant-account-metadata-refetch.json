@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-redundant-account-metadata-refetch",
+  "bank": "production",
+  "language": "Go",
+  "class": "redundant-account-metadata-refetch",
+  "category": "data-integrity",
+  "trigger": "resolveAccountDetailed already fetched numbers metadata",
+  "guard_missing": "Reuse fetched metadata instead of calling enrichAccountHash again",
+  "root_cause": "resolveAccountDetailed already fetched numbers metadata",
+  "example": "second metadata fetch doubles API calls and latency",
+  "fix_example": "Reuse fetched metadata instead of calling enrichAccountHash again",
+  "trap": "Metadata missing from first fetch requiring enrichment call",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "major/schwab-agent",
+    "pr_number": 98,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/major/schwab-agent/pull/98#discussion_r3190599911 at internal/commands/account.go:262.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

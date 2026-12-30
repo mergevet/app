@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pagepublished-before-load-and-checksum-complete",
+  "bank": "production",
+  "language": "Rust",
+  "class": "pagepublished-before-load-and-checksum-complete",
+  "category": "concurrency",
+  "trigger": "Page table entry visible while page disk load still in progress",
+  "guard_missing": "Publish page only after checksum verification succeeds",
+  "root_cause": "Page table entry visible while page disk load still in progress",
+  "example": "Concurrent pin reads partially loaded page or corrupt page after checksum fail",
+  "fix_example": "Publish page only after checksum verification succeeds",
+  "trap": "Not a bug when page table insertion holds exclusive pool latch",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "BlocSoc-iitr/FluxDB",
+    "pr_number": 35,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/BlocSoc-iitr/FluxDB/pull/35#discussion_r3336713218 at crates/storage/src/buffer_pool/manager.rs:115.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

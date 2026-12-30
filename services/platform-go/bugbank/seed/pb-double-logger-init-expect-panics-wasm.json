@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-double-logger-init-expect-panics-wasm",
+  "bank": "production",
+  "language": "Rust",
+  "class": "double-logger-init-expect-panics-wasm",
+  "category": "error-handling",
+  "trigger": "Logger initialization uses expect and panics when called more than once",
+  "guard_missing": "Ignore already-initialized logger error instead of panicking",
+  "root_cause": "Logger initialization uses expect and panics when called more than once",
+  "example": "WASM module reinitialized sets logger twice and panics at startup",
+  "fix_example": "Ignore already-initialized logger error instead of panicking",
+  "trap": "Not a bug when logger init is guaranteed to run exactly once",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ducflair/duc",
+    "pr_number": 178,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/ducflair/duc/pull/178#discussion_r2784844359 at packages/ducpdf/src/duc2pdf/src/lib.rs:10.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

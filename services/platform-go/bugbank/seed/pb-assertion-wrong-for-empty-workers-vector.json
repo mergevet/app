@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-assertion-wrong-for-empty-workers-vector",
+  "bank": "production",
+  "language": "Rust",
+  "class": "assertion-wrong-for-empty-workers-vector",
+  "category": "api-contract",
+  "trigger": "Constructor initializes workers vector as empty",
+  "guard_missing": "Assert after spawning workers or check expected non-empty state",
+  "root_cause": "Constructor initializes workers vector as empty",
+  "example": "debug assertion workers.len != 0 fails immediately after construction",
+  "fix_example": "Assert after spawning workers or check expected non-empty state",
+  "trap": "Workers populated before assertion runs in constructor",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "heuristic-team/nop",
+    "pr_number": 43,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/heuristic-team/nop/pull/43#discussion_r2303540951 at runtime/src/gc/mod.rs:66.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

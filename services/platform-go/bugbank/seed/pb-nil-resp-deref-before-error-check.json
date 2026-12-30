@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nil-resp-deref-before-error-check",
+  "bank": "production",
+  "language": "Go",
+  "class": "nil-resp-deref-before-error-check",
+  "category": "api-contract",
+  "trigger": "HTTP request returns error with nil response",
+  "guard_missing": "Check error before closing resp.Body",
+  "root_cause": "HTTP request returns error with nil response",
+  "example": "nil resp dereferenced causes panic on request failure",
+  "fix_example": "Check error before closing resp.Body",
+  "trap": "Tests use mocked responses that never fail",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "topolvm/pie",
+    "pr_number": 172,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by molpako (Apache-2.0); verbatim comment not stored. Source: https://github.com/topolvm/pie/pull/172#discussion_r3165340074 at probe/exporter.go:52.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

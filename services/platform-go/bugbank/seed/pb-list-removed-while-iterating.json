@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-list-removed-while-iterating",
+  "bank": "production",
+  "language": "Python",
+  "class": "list-removed-while-iterating",
+  "category": "api-contract",
+  "trigger": "Items removed from list during for loop iteration",
+  "guard_missing": "Filter into new list instead of removing during iteration",
+  "root_cause": "Items removed from list during for loop iteration",
+  "example": "next element skipped after removal, dead link stays",
+  "fix_example": "Filter into new list instead of removing during iteration",
+  "trap": "Single dead link never shows skipped neighbor",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Zuehlke/archetypes",
+    "pr_number": 70,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/Zuehlke/archetypes/pull/70#discussion_r2582396118 at scripts/kill_the_dead_links.py:25.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

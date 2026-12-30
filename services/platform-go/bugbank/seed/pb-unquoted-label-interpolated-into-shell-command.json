@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unquoted-label-interpolated-into-shell-command",
+  "bank": "production",
+  "language": "Go",
+  "class": "unquoted-label-interpolated-into-shell-command",
+  "category": "api-contract",
+  "trigger": "Disk label interpolated unquoted into shell blkid command",
+  "guard_missing": "Quote label or invoke blkid directly without shell",
+  "root_cause": "Disk label interpolated unquoted into shell blkid command",
+  "example": "Partition label with spaces or semicolon breaks lookup or executes command",
+  "fix_example": "Quote label or invoke blkid directly without shell",
+  "trap": "Not a bug when labels are validated to safe character set",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kairos-io/kairos-sdk",
+    "pr_number": 822,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kairos-io/kairos-sdk/pull/822#discussion_r3718560114 at kcrypt/encryptor.go:640.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}
