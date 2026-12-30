@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nil-field-error-assumes-specific-cause",
+  "bank": "production",
+  "language": "Go",
+  "class": "nil-field-error-assumes-specific-cause",
+  "category": "error-handling",
+  "trigger": "Response data field is nil for reasons other than nonce bug.",
+  "guard_missing": "Report generic nil-data error or inspect actual cause.",
+  "root_cause": "Nil response data is reported as a nonce problem even when the cause differs.",
+  "example": "Client returns nonce remediation whenever response data is nil.",
+  "fix_example": "Report a generic nil-data error or inspect the actual cause before advising nonce.",
+  "trap": "When nil data uniquely identifies the documented nonce condition.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hyperledger-archives/sawtooth-seth",
+    "pr_number": 32,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dplumb94 (Apache-2.0); verbatim comment not stored. Source: https://github.com/hyperledger-archives/sawtooth-seth/pull/32#discussion_r190926393 at cli/src/seth_cli/client/client.go:87.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-using-timestamp-bypasses-delete-where-guard",
+  "bank": "production",
+  "language": "Go",
+  "class": "using-timestamp-bypasses-delete-where-guard",
+  "category": "data-integrity",
+  "trigger": "DELETE USING TIMESTAMP without WHERE clause",
+  "guard_missing": "reject empty WHERE clauses before adding timestamp filter",
+  "root_cause": "Allocated params let USING TIMESTAMP DELETE without WHERE become valid DML deleting all rows.",
+  "example": "DELETE FROM table USING TIMESTAMP 123 becomes DELETE WHERE last_commit_ts <= 123",
+  "fix_example": "Return an error when clause list is empty before adding the timestamp filter.",
+  "trap": "when query already has a WHERE clause",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cloudspannerecosystem/cassandra-to-spanner-proxy",
+    "pr_number": 75,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by pabloecol (Apache-2.0); verbatim comment not stored. Source: https://github.com/cloudspannerecosystem/cassandra-to-spanner-proxy/pull/75#discussion_r4937212289 at translator/translator_delete.go:125.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

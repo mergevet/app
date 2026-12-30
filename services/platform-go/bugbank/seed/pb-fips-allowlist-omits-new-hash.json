@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fips-allowlist-omits-new-hash",
+  "bank": "production",
+  "language": "Go",
+  "class": "fips-allowlist-omits-new-hash",
+  "category": "api-contract",
+  "trigger": "Caller checks FIPS approval for newly supported SHA-224",
+  "guard_missing": "Include SHA-224 in FIPS-approved hash allowlist",
+  "root_cause": "NewSHA224 stack supports SHA-224, but FIPSApprovedHash allowlist still rejects crypto.SHA224.",
+  "example": "NewSHA224 exists but FIPSApprovedHash returns false for crypto.SHA224",
+  "fix_example": "Include crypto.SHA224 in the FIPS-approved hash allowlist and add a test.",
+  "trap": "Not a bug when SHA-224 is intentionally excluded from FIPS approval",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/go-crypto-darwin",
+    "pr_number": 110,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/go-crypto-darwin/pull/110#discussion_r3260018048 at xcrypto/hash.go:329.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

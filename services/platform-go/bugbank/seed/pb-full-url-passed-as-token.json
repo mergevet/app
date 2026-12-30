@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-full-url-passed-as-token",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "full-url-passed-as-token",
+  "category": "api-contract",
+  "trigger": "Caller passes full verification URL to helper expecting raw token.",
+  "guard_missing": "Pass raw token or make helper accept full URL consistently.",
+  "root_cause": "Register passes full verification URL to helper expecting raw token, producing nested broken verification link.",
+  "example": "Email template embeds URL as token query value, producing nested verification link.",
+  "fix_example": "Pass verificationToken to sendVerificationEmail or make the template accept full URLs.",
+  "trap": "When helper explicitly accepts and encodes full URLs.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "c2siorg/Webiu",
+    "pr_number": 615,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/c2siorg/Webiu/pull/615#discussion_r3006768698 at webiu-server/src/auth/auth.service.ts:157.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

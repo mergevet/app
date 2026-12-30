@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-drop-target-pruned-before-insert",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "drop-target-pruned-before-insert",
+  "category": "ui-state",
+  "trigger": "Removing a dragged item recursively prunes empty ancestors that include the drop destination.",
+  "guard_missing": "Preserve the destination during source removal or reject drops that destroy it.",
+  "root_cause": "Removing dragged item prunes empty ancestors including drop destination, then inserts into detached stack.",
+  "example": "Dragging a panel onto an outer stack header removes that stack before insertion.",
+  "fix_example": "Preserve destination during source removal or reject drops that would destroy it.",
+  "trap": "Not a bug when the drop target is outside the removed ancestor chain.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "deephaven/web-client-ui",
+    "pr_number": 2889,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/deephaven/web-client-ui/pull/2889#discussion_r4972060125 at packages/golden-layout/src/controls/DragProxy.ts:274.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

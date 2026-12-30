@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-preflight-blocks-existing-job-reuse",
+  "bank": "production",
+  "language": "Go",
+  "class": "preflight-blocks-existing-job-reuse",
+  "category": "resource-lifecycle",
+  "trigger": "Retry runs preflight before checking existing deterministic Kubernetes Job",
+  "guard_missing": "Look up existing managed job before preflight validation",
+  "root_cause": "Preflight validation runs before checking existing managed Kubernetes Job, blocking retry reuse when secret temporarily unavailable.",
+  "example": "Existing build job is reused only after preflight; missing secret makes retry fail",
+  "fix_example": "Look up existing managed job first and return it; run preflight only when creating a new job.",
+  "trap": "Not a bug when preflight is required even for existing jobs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "codex-k8s/kodex-old",
+    "pr_number": 1059,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ai-da-stas (Apache-2.0); verbatim comment not stored. Source: https://github.com/codex-k8s/kodex-old/pull/1059#discussion_r3387501309 at services/internal/runtime-manager/internal/clients/kubernetes/executor.go:238.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

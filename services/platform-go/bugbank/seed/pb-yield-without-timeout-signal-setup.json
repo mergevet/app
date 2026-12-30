@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-yield-without-timeout-signal-setup",
+  "bank": "production",
+  "language": "Rust",
+  "class": "yield-without-timeout-signal-setup",
+  "category": "error-handling",
+  "trigger": "Guest yields without hostcall wrapper that arms timeout signaling.",
+  "guard_missing": "Wrap yield in hostcall macro to configure timeout signaling.",
+  "root_cause": "Yield path skips hostcall wrapper, so a yielded guest timeout sends SIGALRM to the embedder.",
+  "example": "Embedder receives SIGALRM when yielded guest times out because timeout mechanism was not armed.",
+  "fix_example": "Wrap yield in lucet_hostcall macro so timeout signaling is configured before yielding.",
+  "trap": "When yielded guest cannot time out or wrapper already arms timeout.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bytecodealliance/lucet",
+    "pr_number": 612,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by iximeow (Apache-2.0); verbatim comment not stored. Source: https://github.com/bytecodealliance/lucet/pull/612#discussion_r528049993 at lucet-runtime/src/c_api.rs:513.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

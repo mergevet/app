@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-resource-uri-drops-query-after-validation",
+  "bank": "production",
+  "language": "Python",
+  "class": "resource-uri-drops-query-after-validation",
+  "category": "api-contract",
+  "trigger": "Advertised resource URI includes query component required by authorization server",
+  "guard_missing": "Preserve validated resource query or derive parameter from metadata",
+  "root_cause": "Canonical resource URI strips query validated by metadata check, sending authorization server identifier it rejects.",
+  "example": "Metadata resource has tenant query; token request sends bare path",
+  "fix_example": "Preserve resource-identifying query components or derive resource parameter from validated metadata during token requests.",
+  "trap": "Not a bug when resource identifier intentionally excludes query",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "turlockmike/murl",
+    "pr_number": 69,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/turlockmike/murl/pull/69#discussion_r4434749350 at murl/auth.py:485.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python",
+      "protocol-spec"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-forced-reflow-before-animation",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "missing-forced-reflow-before-animation",
+  "category": "ui-state",
+  "trigger": "Height resets to zero immediately before animation starts",
+  "guard_missing": "Force layout reflow after setting initial height",
+  "root_cause": "Height reset to zero and animation start batch into one paint without forced reflow.",
+  "example": "Browser batches zero-height and animation start into one paint",
+  "fix_example": "Read offsetHeight after setting zero height and before starting the animation.",
+  "trap": "When animation library already forces layout internally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "DGouron/review-flow",
+    "pr_number": 204,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by DGouron (MIT); verbatim comment not stored. Source: https://github.com/DGouron/review-flow/pull/204#discussion_r3299977632 at src/dashboard/modules/animations.js:330.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

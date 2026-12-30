@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-negated-term-still-matches-positive-check",
+  "bank": "production",
+  "language": "Python",
+  "class": "negated-term-still-matches-positive-check",
+  "category": "api-contract",
+  "trigger": "Text contains negated GPU term such as no cuda",
+  "guard_missing": "Run positive term check on negation-stripped text",
+  "root_cause": "Positive term check scans original text, so cuda inside no cuda matches as GPU required.",
+  "example": "Input no cuda check routes as GPU required due substring",
+  "fix_example": "Run positive term check on text with negated strong terms removed first.",
+  "trap": "Not a bug when negation terms are absent from positive list.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aliasocracy/enoch-agentic-research-system",
+    "pr_number": 114,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by aliasocracy (NOASSERTION); verbatim comment not stored. Source: https://github.com/aliasocracy/enoch-agentic-research-system/pull/114#discussion_r3284528252 at enoch_control_plane/control_plane/workload_routing.py:158.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

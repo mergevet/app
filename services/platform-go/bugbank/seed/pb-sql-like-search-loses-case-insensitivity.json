@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sql-like-search-loses-case-insensitivity",
+  "bank": "production",
+  "language": "Go",
+  "class": "sql-like-search-loses-case-insensitivity",
+  "category": "api-contract",
+  "trigger": "Replacing lowercased contains filter with SQL LIKE changes case matching.",
+  "guard_missing": "Normalize both sides or use case-insensitive database collation.",
+  "root_cause": "Replacing lowercased contains filter with SQL LIKE loses case-insensitive matching on case-sensitive collation.",
+  "example": "Spot named BlaBla no longer matches filter bla after query switches to case-sensitive LIKE.",
+  "fix_example": "Normalize both sides to lowercase or use case-insensitive database collation for LIKE.",
+  "trap": "Not a bug when collation is case-insensitive or both sides normalized.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Marahin/letter-bot",
+    "pr_number": 45,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Marahin (MIT); verbatim comment not stored. Source: https://github.com/Marahin/letter-bot/pull/45#discussion_r2622971500 at internal/core/booking/booking.go:28.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

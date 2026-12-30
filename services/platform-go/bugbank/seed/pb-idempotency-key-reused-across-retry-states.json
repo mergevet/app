@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-idempotency-key-reused-across-retry-states",
+  "bank": "production",
+  "language": "Go",
+  "class": "idempotency-key-reused-across-retry-states",
+  "category": "data-integrity",
+  "trigger": "retry same plan after non-ready or transient failure",
+  "guard_missing": "scope idempotency key to build-plan state or replay existing result",
+  "root_cause": "Fixed idempotency key self_deploy_build:<planID> collides when retrying a plan after earlier failed dispatch.",
+  "example": "first failed dispatch inserts command result; later ready dispatch conflicts on unique key",
+  "fix_example": "Scope idempotency key to build-plan state or replay the existing command result.",
+  "trap": "when retries use distinct idempotency keys",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "codex-k8s/kodex-old",
+    "pr_number": 1036,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ai-da-stas (Apache-2.0); verbatim comment not stored. Source: https://github.com/codex-k8s/kodex-old/pull/1036#discussion_r3360596361 at services/internal/agent-manager/internal/domain/service/self_deploy_build_dispatch.go:207.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

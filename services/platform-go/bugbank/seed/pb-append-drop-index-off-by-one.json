@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-append-drop-index-off-by-one",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "append-drop-index-off-by-one",
+  "category": "ui-state",
+  "trigger": "Dragging tab into blank header after last tab computes wrong index",
+  "guard_missing": "Clamp computed drop index to tab count",
+  "root_cause": "Header drop index not clamped, so dragging a tab to header end matches original position and cancels.",
+  "example": "Tabs A/B/C, drag B after C; append treated as original position and cancelled",
+  "fix_example": "Clamp computed drop index with Math.min(i + 1, tabsLength) and add regression test.",
+  "trap": "Not a bug when drop index is clamped before comparison.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "deephaven/web-client-ui",
+    "pr_number": 2889,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/deephaven/web-client-ui/pull/2889#discussion_r5007353114 at packages/golden-layout/src/controls/DragProxy.ts:245.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}
