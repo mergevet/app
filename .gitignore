@@ -35,3 +35,4 @@ apps/dashboard/previous-assets/*
 
 # Local self-host data (scripts/self-host.sh)
 .veriforge-data/
+.tandem/
