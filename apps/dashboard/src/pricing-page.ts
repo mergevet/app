@@ -1,7 +1,7 @@
 import { getCachedAuthUser } from './auth-client'
 import { observeReveals } from './motion'
 import { createPublicFooter, createPublicHeader } from './public-chrome'
-import { DODO_LIVE_CHECKOUT_URLS, PAID_PLAN_ACTIVATION_NOTE, PRICING_FACTS } from './site-config'
+import { DODO_LIVE_CHECKOUT_URLS, PAID_PLAN_ACTIVATION_NOTE } from './site-config'
 
 export type PricingTier = Readonly<{
   id: string
@@ -21,18 +21,11 @@ export type PricingTier = Readonly<{
   secondaryCtaHref?: string
 }>
 
-export const PRICING_HERO_GUARANTEES: readonly string[] = [
-  'Verified code citations',
-  'Bug Patterns Bank + Security Patterns Bank hints',
-  'Isolated per-user dashboard',
-  'No credit card for Free',
-] as const
-
 export type PricingComparisonRow = Readonly<{
-  capability: string
-  openAccess: string
-  githubApp: string
-  selfHosted: string
+  feature: string
+  free: string
+  pro: string
+  team: string
 }>
 
 export type PricingFaqItem = Readonly<{
@@ -122,60 +115,26 @@ export const PRICING_TIERS: readonly PricingTier[] = [
 ] as const
 
 export const PRICING_COMPARISON_ROWS: readonly PricingComparisonRow[] = [
+  { feature: 'Merge Guard — reviews on every PR', free: '50/mo', pro: '200/mo', team: '500 pooled' },
+  { feature: 'Open PR review, no account', free: '✓', pro: '✓', team: '✓' },
+  { feature: 'CLI / SDK / MCP / API', free: '✓', pro: '✓', team: '✓' },
+  { feature: 'GitHub App', free: 'Public repos', pro: 'Private repos', team: 'Private multi-repo' },
   {
-    capability: 'Account & checkout',
-    openAccess: 'Free GitHub/Email account (no credit card)',
-    githubApp: 'Live Dodo Payments checkout · + tax at checkout',
-    selfHosted: 'Live Dodo Payments checkout · + tax at checkout',
+    feature: 'Merge Memory — portable repo map for every PR',
+    free: '1M tokens',
+    pro: '30M tokens',
+    team: '120M tokens',
   },
-  {
-    capability: 'Default rate limit',
-    openAccess: `${PRICING_FACTS.reviewsPerHourPerIp} req / hr / IP`,
-    githubApp: `${PRICING_FACTS.githubAppReviewsPerHour} reviews / hr / installation`,
-    selfHosted: 'Configurable + allowlist',
-  },
-  {
-    capability: 'Max review input',
-    openAccess: `${PRICING_FACTS.maxFiles} files · ${PRICING_FACTS.maxCharacters.toLocaleString('en-US')} chars · ${PRICING_FACTS.maxChunks} chunks`,
-    githubApp: `${PRICING_FACTS.maxFiles} files · ${PRICING_FACTS.maxCharacters.toLocaleString('en-US')} chars · ${PRICING_FACTS.maxChunks} chunks`,
-    selfHosted: 'Same engine caps (8 MiB body)',
-  },
-  {
-    capability: 'Citation verification & coverage',
-    openAccess: 'Included on every review',
-    githubApp: 'Included on every PR comment',
-    selfHosted: 'Included on every review',
-  },
-  {
-    capability: 'Private repositories',
-    openAccess: 'No (public PR URLs or pasted diffs)',
-    githubApp: 'Yes (selected installed repos)',
-    selfHosted: 'Yes (full private deployment)',
-  },
-  {
-    capability: 'Sandbox-verified finding triage (codebase audit + PoC proof)',
-    openAccess: 'Free account / API key (authenticated audit API)',
-    githubApp: 'Authenticated audit API',
-    selfHosted: 'Included with your E2B_API_KEY',
-  },
-  {
-    capability: 'OSV.dev & 9 runtime security rules',
-    openAccess: 'Included (runs in browser, 0 server quota)',
-    githubApp: 'Use /secure or /workspace',
-    selfHosted: 'Included',
-  },
-  {
-    capability: 'CLI, TypeScript SDK & MCP server',
-    openAccess: '@mergevet/* v0.2.1',
-    githubApp: 'Compatible with same backend',
-    selfHosted: 'Point MERGEVET_BASE_URL to your host',
-  },
-  {
-    capability: 'Missed-findings & Bug Bank export',
-    openAccess: 'Operator bearer token required',
-    githubApp: 'Public PR comparator only',
-    selfHosted: 'Full operator control',
-  },
+  { feature: 'Pattern Bank — bug + security patterns', free: 'Basic', pro: 'Full', team: 'Full' },
+  { feature: 'Fast Lane — priority review queue', free: '—', pro: '✓', team: '✓' },
+  { feature: 'Deep Audit — full codebase audit', free: '—', pro: '✓', team: '✓' },
+  { feature: 'Proof Engine — sandbox-verified PoC proof', free: '—', pro: '✓', team: '✓' },
+  { feature: 'Patch prove fail/pass', free: '—', pro: '✓', team: '✓' },
+  { feature: 'Report export CVSS / JSON / Markdown', free: '—', pro: '✓', team: '✓' },
+  { feature: 'Ghost Route — residential proxy egress', free: '—', pro: '5GB', team: '10GB' },
+  { feature: 'Autonomous Hunter — hunts the whole codebase', free: '—', pro: '—', team: '✓' },
+  { feature: 'Watchtower — continuous watch + CI audit', free: '—', pro: '—', team: '✓' },
+  { feature: 'Dashboard history, triage, API keys', free: '✓', pro: '✓', team: '✓' },
 ] as const
 
 export const PRICING_FAQS: readonly PricingFaqItem[] = [
@@ -314,59 +273,76 @@ export function mountPricingPage(
   )
   heroInner.append(billingBanner)
 
-  const includedCard = el('aside', undefined, 'vf-pricing-included-card')
-  includedCard.dataset.pricingIncludedCard = 'true'
-  includedCard.append(
-    el('p', 'STANDARD ACROSS TIERS', 'vf-pricing-included-kicker'),
-    el('h2', 'Included in every plan', 'vf-pricing-included-title'),
-  )
-  const includedList = el('ul', undefined, 'vf-pricing-included-list')
-  for (const guarantee of PRICING_HERO_GUARANTEES) {
-    includedList.append(el('li', guarantee))
-  }
-  includedCard.append(
-    includedList,
-    el('p', 'Every backend cap enforced transparently in Go & Python.', 'vf-pricing-included-note'),
-  )
-
-  heroGrid.append(heroInner, includedCard)
+  heroGrid.append(heroInner)
   heroContainer.append(heroGrid)
   hero.append(heroContainer)
 
-  // 2. Tier Cards
-  const tiersSection = el('section', undefined, 'vf-pricing-section')
-  const tiersContainer = el('div', undefined, 'vf-landing-container')
-  const tiersGrid = el('div', undefined, 'vf-pricing-grid')
+  // 2. Approved comparison chart — one table, no checklist cards.
+  const chartSection = el('section', undefined, 'vf-pricing-section vf-pricing-chart-section')
+  const chartContainer = el('div', undefined, 'vf-landing-container')
+  const chartHead = el('div', undefined, 'vf-landing-section-head')
+  chartHead.dataset.reveal = ''
+  chartHead.append(
+    el('p', '01 / COMPARISON', 'vf-landing-eyebrow'),
+    el('h2', 'Compare plans'),
+  )
+
+  const tableWrap = el('div', undefined, 'vf-pricing-table-wrap')
+  tableWrap.dataset.pricingChart = 'true'
+  const table = el('table', undefined, 'vf-pricing-table')
+  table.setAttribute('aria-label', 'MergeVet plan comparison')
+  const colgroup = el('colgroup')
+  for (const className of [
+    'vf-pricing-col-feature',
+    'vf-pricing-col-tier',
+    'vf-pricing-col-tier is-pro',
+    'vf-pricing-col-tier',
+  ]) {
+    colgroup.append(el('col', undefined, className))
+  }
+  table.append(colgroup)
+
+  const thead = el('thead')
+  const headRow = el('tr')
+  for (const col of ['Feature', 'Free', 'Pro $15', 'Team $30/seat']) {
+    const th = el('th', col)
+    th.setAttribute('scope', 'col')
+    headRow.append(th)
+  }
+  thead.append(headRow)
+  table.append(thead)
+
+  const tbody = el('tbody')
+  for (const row of PRICING_COMPARISON_ROWS) {
+    const tr = el('tr')
+    const featureCell = el('th', undefined, 'vf-pricing-td-cap')
+    featureCell.setAttribute('scope', 'row')
+    const [featureName, ...featureDetail] = row.feature.split(' — ')
+    featureCell.append(el('strong', featureName))
+    if (featureDetail.length > 0) {
+      featureCell.append(el('span', ` — ${featureDetail.join(' — ')}`))
+    }
+    tr.append(featureCell)
+    for (const value of [row.free, row.pro, row.team]) {
+      const cell = el(
+        'td',
+        value,
+        value === '✓' ? 'vf-pricing-check' : value === '—' ? 'vf-pricing-empty' : undefined,
+      )
+      tr.append(cell)
+    }
+    tbody.append(tr)
+  }
+  table.append(tbody)
 
   const isAuthenticated = getCachedAuthUser() !== null
-
-  PRICING_TIERS.forEach((tier, idx) => {
-    const card = el(
-      'article',
-      undefined,
-      `vf-pricing-card${tier.highlighted ? ' is-highlighted' : ''}`,
-    )
-    card.dataset.reveal = ''
-    card.style.setProperty('--stagger-index', String(idx))
-
-    const top = el('div', undefined, 'vf-pricing-card-top')
-    top.append(
-      el('span', tier.kicker, 'vf-card-kicker'),
-      el('span', tier.badge, `vf-pricing-tier-pill${tier.highlighted ? ' is-accent' : ''}`),
-    )
-
-    const priceRow = el('div', undefined, 'vf-pricing-price-row')
-    priceRow.append(
-      el('strong', tier.price, 'vf-pricing-amount'),
-      el('span', tier.priceNote, 'vf-pricing-price-note'),
-    )
-
-    const list = el('ul', undefined, 'vf-pricing-feature-list')
-    for (const bullet of tier.bullets) {
-      list.append(el('li', bullet))
-    }
-
-    const actions = el('div', undefined, 'vf-pricing-card-actions')
+  const tfoot = el('tfoot')
+  const ctaRow = el('tr')
+  const ctaLabel = el('th', 'Choose your plan', 'vf-pricing-td-cap vf-pricing-cta-label')
+  ctaLabel.setAttribute('scope', 'row')
+  ctaRow.append(ctaLabel)
+  for (const tier of PRICING_TIERS) {
+    const cell = el('td', undefined, 'vf-pricing-chart-cta')
     const resolvedCta = resolvePricingTierCta(tier, isAuthenticated)
     const primary = el(
       'a',
@@ -381,75 +357,22 @@ export function mountPricingPage(
     } else {
       attachInternalLink(primary, resolvedCta.href, options.onNavigate, signal)
     }
-    actions.append(primary)
-
-    const availabilityEl = el('p', tier.availabilityNote, 'vf-pricing-cta-sublabel')
-    availabilityEl.dataset.pricingTierAvailability = tier.id
-    actions.append(availabilityEl)
-
-    if (tier.secondaryCtaLabel && tier.secondaryCtaHref) {
-      const secondary = el('a', tier.secondaryCtaLabel, 'vf-landing-btn vf-landing-btn-secondary')
-      attachInternalLink(secondary, tier.secondaryCtaHref, options.onNavigate, signal)
-      actions.append(secondary)
-    }
-
-    card.append(
-      top,
-      el('h2', tier.name, 'vf-pricing-card-title'),
-      priceRow,
-      el('p', tier.summary, 'vf-pricing-card-summary'),
-      list,
-      actions,
-    )
-    tiersGrid.append(card)
-  })
-
-  tiersContainer.append(tiersGrid)
-  tiersSection.append(tiersContainer)
-
-  // 3. Comparison Table
-  const compareSection = el('section', undefined, 'vf-pricing-section vf-pricing-section-border')
-  const compareContainer = el('div', undefined, 'vf-landing-container')
-  const compareHead = el('div', undefined, 'vf-landing-section-head')
-  compareHead.dataset.reveal = ''
-  compareHead.append(
-    el('p', '01 / COMPARISON', 'vf-landing-eyebrow'),
-    el('h2', 'Exact limits across access modes'),
-    el(
+    const availabilityEl = el(
       'p',
-      'Every limit below is enforced in services/platform-go and services/sandbox-runner — no hidden tiers or unverified quotas.',
-    ),
-  )
-
-  const tableWrap = el('div', undefined, 'vf-pricing-table-wrap')
-  const table = el('table', undefined, 'vf-pricing-table')
-  const thead = el('thead')
-  const headRow = el('tr')
-  for (const col of ['Capability', 'Free ($0 · 50 reviews)', 'Pro ($15/mo · 200 reviews)', 'Team ($30/seat/mo · 500 pooled)']) {
-    headRow.append(el('th', col))
+      tier.id === 'free' ? 'No credit card' : '+ tax at checkout',
+      'vf-pricing-cta-sublabel',
+    )
+    availabilityEl.dataset.pricingTierAvailability = tier.id
+    cell.append(primary, availabilityEl)
+    ctaRow.append(cell)
   }
-  thead.append(headRow)
-
-  const tbody = el('tbody')
-  for (const row of PRICING_COMPARISON_ROWS) {
-    const tr = el('tr')
-    const c0 = el('td', row.capability, 'vf-pricing-td-cap')
-    c0.dataset.label = 'Capability'
-    const c1 = el('td', row.openAccess)
-    c1.dataset.label = 'Free ($0 · 50 reviews)'
-    const c2 = el('td', row.githubApp)
-    c2.dataset.label = 'Pro ($15/mo · 200 reviews)'
-    const c3 = el('td', row.selfHosted)
-    c3.dataset.label = 'Team ($30/seat/mo · 500 pooled)'
-    tr.append(c0, c1, c2, c3)
-    tbody.append(tr)
-  }
-  table.append(thead, tbody)
+  tfoot.append(ctaRow)
+  table.append(tfoot)
   tableWrap.append(table)
-  compareContainer.append(compareHead, tableWrap)
-  compareSection.append(compareContainer)
+  chartContainer.append(chartHead, tableWrap)
+  chartSection.append(chartContainer)
 
-  // 4. Pricing FAQ
+  // 3. Pricing FAQ
   const faqSection = el('section', undefined, 'vf-pricing-section vf-pricing-section-border')
   const faqContainer = el('div', undefined, 'vf-landing-container')
   const faqHead = el('div', undefined, 'vf-landing-section-head')
@@ -470,7 +393,7 @@ export function mountPricingPage(
   faqContainer.append(faqHead, faqGrid)
   faqSection.append(faqContainer)
 
-  // 5. Final CTA Band
+  // 4. Final CTA Band
   const ctaSection = el('section', undefined, 'vf-pricing-section vf-pricing-section-border')
   const ctaContainer = el('div', undefined, 'vf-landing-container')
   const ctaBand = el('div', undefined, 'vf-pricing-cta-band')
@@ -494,7 +417,7 @@ export function mountPricingPage(
   ctaContainer.append(ctaBand)
   ctaSection.append(ctaContainer)
 
-  main.append(hero, tiersSection, compareSection, faqSection, ctaSection)
+  main.append(hero, chartSection, faqSection, ctaSection)
 
   const footer = createPublicFooter({
     signal,
