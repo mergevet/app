@@ -1013,9 +1013,9 @@
 
 /* Optical sizing: bold/wide marks render smaller than light/thin marks. */
 .vf-startup-logo-mongodb { height: 30px; max-width: 142px; }
-.vf-startup-logo-posthog { height: 24px; max-width: 132px; }
+.vf-startup-logo-posthog { height: 22px; max-width: 122px; }
 .vf-startup-logo-depot { height: 25px; max-width: 112px; }
-.vf-startup-logo-sentry { height: 23px; max-width: 104px; }
+.vf-startup-logo-sentry { height: 26px; max-width: 104px; }
 
 @media (max-width: 760px) {
   .vf-landing-section.vf-startup-program {
@@ -1048,9 +1048,9 @@
   }
 
   .vf-startup-logo-mongodb { height: 27px; max-width: 132px; }
-  .vf-startup-logo-posthog { height: 21px; max-width: 122px; }
+  .vf-startup-logo-posthog { height: 19px; max-width: 110px; }
   .vf-startup-logo-depot { height: 22px; max-width: 104px; }
-  .vf-startup-logo-sentry { height: 20px; max-width: 96px; }
+  .vf-startup-logo-sentry { height: 24px; max-width: 96px; }
 }
 
 /* ========================================================================== */
