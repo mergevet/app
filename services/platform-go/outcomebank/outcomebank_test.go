@@ -439,6 +439,66 @@ func TestWeightClampMinSamplesAndFlagOff(t *testing.T) {
 	}
 }
 
+// TestWeightMinSamplesThreeMovesMultiplier proves the production enablement
+// configuration (min_samples=3): a unanimous 3/3 fixed pattern recorded
+// through the real store ingestion path gets multiplier
+// 1 + 0.25*(3.6/8.6) = 1.1047, a 3/3 false_positive pattern gets the mirror
+// 0.8953, and patterns below 3 decided outcomes stay neutral.
+func TestWeightMinSamplesThreeMovesMultiplier(t *testing.T) {
+	store, err := OpenStore(StoreConfig{IncludeDogfoodSeed: false})
+	if err != nil {
+		t.Fatal(err)
+	}
+	record := func(job, pattern string, outcome Outcome, n int) {
+		t.Helper()
+		for i := 0; i < n; i++ {
+			if _, _, err := store.Record(OutcomeRecord{
+				FindingFingerprint: HashFindingFingerprint(job, "a.go", i, "t"),
+				Outcome:            outcome,
+				PatternIDs:         []string{pattern},
+				Category:           "error-handling",
+				Language:           "Go",
+				ActorHash:          HashActor("user", "u"),
+				Source:             SourceAPI,
+			}); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	record("job-fixed3", "pb-fixed-three", OutcomeFixed, 3)
+	record("job-fp3", "pb-false-positive-three", OutcomeFalsePositive, 3)
+	record("job-fixed2", "pb-fixed-two", OutcomeFixed, 2)
+
+	cfg := WeightConfig{Enabled: true, MinSamples: 3, MaxDelta: 0.25}
+	if w := store.PatternWeight("pb-fixed-three", cfg); w != 1.1047 {
+		t.Fatalf("3/3 fixed at min_samples=3: expected 1.1047, got %v", w)
+	}
+	if w := store.PatternWeight("pb-false-positive-three", cfg); w != 0.8953 {
+		t.Fatalf("3/3 false_positive at min_samples=3: expected 0.8953, got %v", w)
+	}
+	if w := store.PatternWeight("pb-fixed-two", cfg); w != 1.0 {
+		t.Fatalf("below min_samples=3 must stay neutral 1.0, got %v", w)
+	}
+	// Same tallies under the default min_samples=5 stay neutral.
+	cfgDefault := WeightConfig{Enabled: true, MinSamples: 5, MaxDelta: 0.25}
+	if w := store.PatternWeight("pb-fixed-three", cfgDefault); w != 1.0 {
+		t.Fatalf("3 decided at min_samples=5 must stay neutral 1.0, got %v", w)
+	}
+	// Env parsing carries the production values.
+	cfgEnv := WeightConfigFromEnv(func(k string) string {
+		switch k {
+		case "VERIFORGE_OUTCOME_WEIGHTS_ENABLED":
+			return "true"
+		case "VERIFORGE_OUTCOME_WEIGHT_MIN_SAMPLES":
+			return "3"
+		}
+		return ""
+	})
+	if !cfgEnv.Enabled || cfgEnv.MinSamples != 3 {
+		t.Fatalf("env config: expected enabled min_samples=3, got %+v", cfgEnv)
+	}
+}
+
 func TestStoreConfigFromEnvUsesDedicatedSubdirectory(t *testing.T) {
 	cfg := StoreConfigFromEnv(func(k string) string {
 		if k == "VERIFORGE_EVAL_DATASET_DIR" {
