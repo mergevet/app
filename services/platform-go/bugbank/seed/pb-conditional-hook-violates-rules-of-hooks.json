@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-conditional-hook-violates-rules-of-hooks",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "conditional-hook-violates-rules-of-hooks",
+  "category": "ui-state",
+  "trigger": "Hook called inside conditional branch of render",
+  "guard_missing": "Call hook unconditionally at top level of component",
+  "root_cause": "Hook called inside conditional branch of render",
+  "example": "toggle branch renders more hooks than previous render error",
+  "fix_example": "Call hook unconditionally at top level of component",
+  "trap": "Condition stable for component lifetime so hook count constant",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "parseablehq/console",
+    "pr_number": 332,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by balaji-jr (AGPL-3.0); verbatim comment not stored. Source: https://github.com/parseablehq/console/pull/332#discussion_r1780894488 at src/pages/Stream/Views/Explore/JSONView.tsx:39.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

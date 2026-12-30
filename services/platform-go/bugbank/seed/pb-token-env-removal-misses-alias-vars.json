@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-token-env-removal-misses-alias-vars",
+  "bank": "production",
+  "language": "Python",
+  "class": "token-env-removal-misses-alias-vars",
+  "category": "resource-lifecycle",
+  "trigger": "Same GitHub token present in another standard environment variable",
+  "guard_missing": "Strip all variables matching token value not just configured name",
+  "root_cause": "Same GitHub token present in another standard environment variable",
+  "example": "GH_TOKEN alias survives environment scrubbing and leaks to child",
+  "fix_example": "Strip all variables matching token value not just configured name",
+  "trap": "Token only exported through configured github_token_env variable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "chengcli/fridica",
+    "pr_number": 16,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/chengcli/fridica/pull/16#discussion_r4078323330 at src/fridica/runner.py:40.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

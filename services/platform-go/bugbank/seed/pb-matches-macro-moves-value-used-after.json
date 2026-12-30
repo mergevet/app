@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-matches-macro-moves-value-used-after",
+  "bank": "production",
+  "language": "Rust",
+  "class": "matches-macro-moves-value-used-after",
+  "category": "api-contract",
+  "trigger": "matches macro tests non-Copy result value then reuses it",
+  "guard_missing": "Match on borrowed reference or inspect without consuming value",
+  "root_cause": "matches macro tests non-Copy result value then reuses it",
+  "example": "matches moves result, later create_response_message call fails to compile",
+  "fix_example": "Match on borrowed reference or inspect without consuming value",
+  "trap": "Copy type or reference matched so original value still usable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "WithAutonomi/saorsa-core",
+    "pr_number": 145,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/WithAutonomi/saorsa-core/pull/145#discussion_r3562583478 at src/dht_network_manager.rs:4357.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-non-null-cast-optional-env-crashes",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "non-null-cast-optional-env-crashes",
+  "category": "error-handling",
+  "trigger": "NEXT_PUBLIC_WEBSOCKET_URL env variable not provided",
+  "guard_missing": "Guard optional env value instead of non-null assertion",
+  "root_cause": "NEXT_PUBLIC_WEBSOCKET_URL env variable not provided",
+  "example": "accessing length on undefined crashes the pod",
+  "fix_example": "Guard optional env value instead of non-null assertion",
+  "trap": "Deploy config always sets websocket URL",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GaloyMoney/galoy-pay",
+    "pr_number": 521,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nicolasburtey (MIT); verbatim comment not stored. Source: https://github.com/GaloyMoney/galoy-pay/pull/521#discussion_r1247734548 at lib/config.ts:2.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

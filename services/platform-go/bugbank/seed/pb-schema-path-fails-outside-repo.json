@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-schema-path-fails-outside-repo",
+  "bank": "production",
+  "language": "Python",
+  "class": "schema-path-fails-outside-repo",
+  "category": "security",
+  "trigger": "ducpy installed from PyPI without workspace schema directory",
+  "guard_missing": "Ship search.sql as package data or embed SQL",
+  "root_cause": "ducpy installed from PyPI without workspace schema directory",
+  "example": "_find_schema_dir raises, ensure_search_schema cannot initialize search index",
+  "fix_example": "Ship search.sql as package data or embed SQL",
+  "trap": "Tests run inside monorepo where schema directory exists",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ducflair/duc",
+    "pr_number": 227,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/ducflair/duc/pull/227#discussion_r2963656887 at packages/ducpy/src/ducpy/search/search_elements.py:261.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

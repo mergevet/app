@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-injectable-decorator-breaks-di",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "missing-injectable-decorator-breaks-di",
+  "category": "security",
+  "trigger": "NestJS class LabelBot gains constructor dependency without decorator",
+  "guard_missing": "Add Injectable decorator to LabelBot provider class",
+  "root_cause": "NestJS class LabelBot gains constructor dependency without decorator",
+  "example": "Nest fails resolving constructor dependency at runtime startup",
+  "fix_example": "Add Injectable decorator to LabelBot provider class",
+  "trap": "Class manually instantiated in tests without DI container",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "home-assistant/service-hub",
+    "pr_number": 342,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/home-assistant/service-hub/pull/342#discussion_r2947203868 at services/bots/src/github-webhook/handlers/label_bot/handler.ts:39.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

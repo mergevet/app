@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-full-path-fails-after-open",
+  "bank": "production",
+  "language": "Python",
+  "class": "full-path-fails-after-open",
+  "category": "api-contract",
+  "trigger": "Caller passes full file path into helper",
+  "guard_missing": "Preserve path before open or use original argument correctly",
+  "root_cause": "Caller passes full file path into helper",
+  "example": "file handle consumed so later path lookup fails to find it",
+  "fix_example": "Preserve path before open or use original argument correctly",
+  "trap": "Caller passes base directory name handled correctly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jataware/dojo-deprecated",
+    "pr_number": 188,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by fivegrant (MIT); verbatim comment not stored. Source: https://github.com/jataware/dojo-deprecated/pull/188#discussion_r929117224 at api/src/utils.py:88.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

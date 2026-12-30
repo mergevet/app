@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-return-after-error",
+  "bank": "production",
+  "language": "Go",
+  "class": "missing-return-after-error",
+  "category": "api-contract",
+  "trigger": "Reconcile function updates status then hits error branch",
+  "guard_missing": "Return error immediately after status update fails",
+  "root_cause": "Reconcile function updates status then hits error branch",
+  "example": "error branch continues running instead of returning reconcile result",
+  "fix_example": "Return error immediately after status update fails",
+  "trap": "Deferred status update intentionally runs after continuing on error",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openshift/node-observability-operator",
+    "pr_number": 99,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by alebedev87 (Apache-2.0); verbatim comment not stored. Source: https://github.com/openshift/node-observability-operator/pull/99#discussion_r1004909187 at pkg/operator/controller/machineconfig/controller.go:187.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

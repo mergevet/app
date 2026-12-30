@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-first-retry-lacks-backoff-delay",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "first-retry-lacks-backoff-delay",
+  "category": "error-handling",
+  "trigger": "First attempt fails and retry fires immediately",
+  "guard_missing": "Add backoff delay before first retry attempt",
+  "root_cause": "First attempt fails and retry fires immediately",
+  "example": "rapid retry loop hits server with no delay",
+  "fix_example": "Add backoff delay before first retry attempt",
+  "trap": "Retry delay configured for later attempts",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Balmy-protocol/sdk",
+    "pr_number": 655,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by 0xsambugs (unknown); verbatim comment not stored. Source: https://github.com/Balmy-protocol/sdk/pull/655#discussion_r1954974477 at src/services/fetch/fetch-service.ts:43.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

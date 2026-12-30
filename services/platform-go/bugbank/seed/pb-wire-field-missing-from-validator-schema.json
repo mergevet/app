@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-wire-field-missing-from-validator-schema",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "wire-field-missing-from-validator-schema",
+  "category": "api-contract",
+  "trigger": "param_name added to TS wire type but not sidecar validator",
+  "guard_missing": "Add param_name to CaptureAnchorRequestSchema stdio validator",
+  "root_cause": "param_name added to TS wire type but not sidecar validator",
+  "example": "capture request carrying param_name fails validation in sidecar",
+  "fix_example": "Add param_name to CaptureAnchorRequestSchema stdio validator",
+  "trap": "Requests without param_name where schema fields match",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "carrick-tools/carrick",
+    "pr_number": 500,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/carrick-tools/carrick/pull/500#discussion_r3738916052 at src/sidecar/src/capture/api.ts:112.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

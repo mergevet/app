@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-aveexpr-holds-logfc-not-average",
+  "bank": "production",
+  "language": "Python",
+  "class": "aveexpr-holds-logfc-not-average",
+  "category": "api-contract",
+  "trigger": "Top table reports AveExpr column computed from fit",
+  "guard_missing": "Compute average expression from original matrix or rename column",
+  "root_cause": "Top table reports AveExpr column computed from fit",
+  "example": "AveExpr equals log2 fold change so filtering by expression wrong",
+  "fix_example": "Compute average expression from original matrix or rename column",
+  "trap": "Caller only uses AveExpr for ordering not absolute threshold",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bigbio/mokume",
+    "pr_number": 23,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ypriverol (MIT); verbatim comment not stored. Source: https://github.com/bigbio/mokume/pull/23#discussion_r3508392798 at python/mokume/analysis/limma.py:387.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

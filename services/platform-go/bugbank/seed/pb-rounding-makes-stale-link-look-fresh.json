@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rounding-makes-stale-link-look-fresh",
+  "bank": "production",
+  "language": "Rust",
+  "class": "rounding-makes-stale-link-look-fresh",
+  "category": "data-integrity",
+  "trigger": "Link age near boundary rounds down to fresh threshold",
+  "guard_missing": "Compare unrounded age against staleness threshold before rounding",
+  "root_cause": "Link age near boundary rounds down to fresh threshold",
+  "example": "age 60.4 seconds rounds to 60 and reported fresh despite stale contract",
+  "fix_example": "Compare unrounded age against staleness threshold before rounding",
+  "trap": "Age well within boundary so rounding cannot flip verdict",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "chengcli/fridica",
+    "pr_number": 75,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/chengcli/fridica/pull/75#discussion_r4157817744 at src/github/links.rs:154.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

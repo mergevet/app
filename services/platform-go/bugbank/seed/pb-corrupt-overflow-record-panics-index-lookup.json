@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-corrupt-overflow-record-panics-index-lookup",
+  "bank": "production",
+  "language": "Rust",
+  "class": "corrupt-overflow-record-panics-index-lookup",
+  "category": "security",
+  "trigger": "Reifying value expects descriptor bytes present in persisted overflow record",
+  "guard_missing": "Return index error on malformed overflow record instead of panicking",
+  "root_cause": "Reifying value expects descriptor bytes present in persisted overflow record",
+  "example": "Corrupted overflow record bytes crash range scan with expect panic",
+  "fix_example": "Return index error on malformed overflow record instead of panicking",
+  "trap": "Not a bug when overflow records are validated before reify",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "BlocSoc-iitr/FluxDB",
+    "pr_number": 106,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/BlocSoc-iitr/FluxDB/pull/106#discussion_r3502911422 at crates/storage/src/index/mod.rs:968.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

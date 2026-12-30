@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-container-breakpoint-vs-window-width-desync",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "container-breakpoint-vs-window-width-desync",
+  "category": "resource-lifecycle",
+  "trigger": "CSS hides toggle by container width while JS uses window width",
+  "guard_missing": "Use same container width signal in JavaScript logic",
+  "root_cause": "CSS hides toggle by container width while JS uses window width",
+  "example": "Wide window with narrow widget cell hides toggle while JS thinks closed",
+  "fix_example": "Use same container width signal in JavaScript logic",
+  "trap": "Not a bug when widget always spans full window width",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Hack23/cia-compliance-manager",
+    "pr_number": 1148,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/Hack23/cia-compliance-manager/pull/1148#discussion_r3143898261 at src/components/widgets/implementationguide/SecurityResourcesWidget.tsx:152.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

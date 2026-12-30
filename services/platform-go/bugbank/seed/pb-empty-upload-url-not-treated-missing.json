@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-upload-url-not-treated-missing",
+  "bank": "production",
+  "language": "Rust",
+  "class": "empty-upload-url-not-treated-missing",
+  "category": "data-integrity",
+  "trigger": "Cloud returns empty string for payload upload URL",
+  "guard_missing": "Treat empty upload URL same as None before retrying",
+  "root_cause": "Cloud returns empty string for payload upload URL",
+  "example": "empty string falls through retry loop instead of failing fast",
+  "fix_example": "Treat empty upload URL same as None before retrying",
+  "trap": "Upload URL always non-empty when cloud storage returns one",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "carrick-tools/carrick",
+    "pr_number": 487,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/carrick-tools/carrick/pull/487#discussion_r3667257760 at src/cloud_storage/aws_storage.rs:405.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

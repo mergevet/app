@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-parent-timeout-persists-null-failure-context",
+  "bank": "production",
+  "language": "Rust",
+  "class": "parent-timeout-persists-null-failure-context",
+  "category": "data-integrity",
+  "trigger": "Actor parent timeout has null failure so persisted context omits cause",
+  "guard_missing": "Record parent timeout error in persisted context JSON failure",
+  "root_cause": "Actor parent timeout has null failure so persisted context omits cause",
+  "example": "Timed-out actor call audits null failure and loses timeout cause",
+  "fix_example": "Record parent timeout error in persisted context JSON failure",
+  "trap": "Not a bug when parent timeout intentionally has no failure payload",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "chengcli/fridica",
+    "pr_number": 65,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/chengcli/fridica/pull/65#discussion_r4156542204 at src/threads/actor.rs:746.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

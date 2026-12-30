@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-optional-extra-import-breaks-reports",
+  "bank": "production",
+  "language": "Python",
+  "class": "optional-extra-import-breaks-reports",
+  "category": "api-contract",
+  "trigger": "Pure-Python reports extra installed without plotting dependency",
+  "guard_missing": "Guard optional matplotlib import or declare hard dependency",
+  "root_cause": "Pure-Python reports extra installed without plotting dependency",
+  "example": "module import fails at top level when optional extra missing",
+  "fix_example": "Guard optional matplotlib import or declare hard dependency",
+  "trap": "Environment where reports extra installs all required dependencies",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bigbio/mokume",
+    "pr_number": 111,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by timosachsenberg (MIT); verbatim comment not stored. Source: https://github.com/bigbio/mokume/pull/111#discussion_r4465285276 at python/mokume/reports/_plots.py:6.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

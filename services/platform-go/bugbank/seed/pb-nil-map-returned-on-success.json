@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nil-map-returned-on-success",
+  "bank": "production",
+  "language": "Go",
+  "class": "nil-map-returned-on-success",
+  "category": "api-contract",
+  "trigger": "Platformify returns nil map with nil error",
+  "guard_missing": "Return empty initialized map on success path",
+  "root_cause": "Platformify returns nil map with nil error",
+  "example": "caller writes to nil map and panics after success",
+  "fix_example": "Return empty initialized map on success path",
+  "trap": "Caller only reads map and never writes to it",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "platformsh/platformify",
+    "pr_number": 261,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/platformsh/platformify/pull/261#discussion_r2976153455 at platformifier/laravel.go:50.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

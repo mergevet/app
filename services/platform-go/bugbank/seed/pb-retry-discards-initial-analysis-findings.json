@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-discards-initial-analysis-findings",
+  "bank": "production",
+  "language": "Rust",
+  "class": "retry-discards-initial-analysis-findings",
+  "category": "data-integrity",
+  "trigger": "Retry recovers missing graphql_operations section successfully",
+  "guard_missing": "Splice recovered section into initial result keeping other findings",
+  "root_cause": "Retry recovers missing graphql_operations section successfully",
+  "example": "returning whole retry result loses mounts and endpoints from initial sample",
+  "fix_example": "Splice recovered section into initial result keeping other findings",
+  "trap": "Initial sample has no other findings besides graphql_operations",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "carrick-tools/carrick",
+    "pr_number": 411,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/carrick-tools/carrick/pull/411#discussion_r3611148660 at src/agents/file_analyzer_agent.rs:605.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

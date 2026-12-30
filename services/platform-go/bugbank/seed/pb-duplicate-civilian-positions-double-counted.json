@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-duplicate-civilian-positions-double-counted",
+  "bank": "production",
+  "language": "Rust",
+  "class": "duplicate-civilian-positions-double-counted",
+  "category": "data-integrity",
+  "trigger": "Unplanned civilian positions added twice to position tracker",
+  "guard_missing": "Skip second insertion when civilian already recorded in tracker",
+  "root_cause": "Unplanned civilian positions added twice to position tracker",
+  "example": "duplicate tracker entries distort civilian position counts and targeting",
+  "fix_example": "Skip second insertion when civilian already recorded in tracker",
+  "trap": "Planned civilians added once and unplanned civilians never added earlier",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "agluszak/rust-imperialism",
+    "pr_number": 82,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/agluszak/rust-imperialism/pull/82#discussion_r2734388811 at src/ai/planner.rs:450.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

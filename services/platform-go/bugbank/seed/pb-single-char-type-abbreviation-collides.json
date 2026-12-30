@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-single-char-type-abbreviation-collides",
+  "bank": "production",
+  "language": "Rust",
+  "class": "single-char-type-abbreviation-collides",
+  "category": "api-contract",
+  "trigger": "Two work item types share same first character",
+  "guard_missing": "Use distinct abbreviations not derived from first char only",
+  "root_cause": "Two work item types share same first character",
+  "example": "Bug and Board both abbreviated B causing collision",
+  "fix_example": "Use distinct abbreviations not derived from first char only",
+  "trap": "All work item types start with unique letters",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "danielealbano/mcp-for-azure-devops-boards",
+    "pr_number": 24,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/danielealbano/mcp-for-azure-devops-boards/pull/24#discussion_r2573786522 at src/mcp/server.rs:190.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

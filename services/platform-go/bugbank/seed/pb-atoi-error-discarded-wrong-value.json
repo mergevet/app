@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-atoi-error-discarded-wrong-value",
+  "bank": "production",
+  "language": "Go",
+  "class": "atoi-error-discarded-wrong-value",
+  "category": "api-contract",
+  "trigger": "Expiration part from key fails strconv Atoi parse",
+  "guard_missing": "Check Atoi error before using parsed integer value",
+  "root_cause": "Expiration part from key fails strconv Atoi parse",
+  "example": "malformed expiry silently parses as zero and selected wrongly",
+  "fix_example": "Check Atoi error before using parsed integer value",
+  "trap": "Expiry string guaranteed numeric by prior validation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "major/schwab-agent",
+    "pr_number": 144,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/major/schwab-agent/pull/144#discussion_r3212193131 at internal/commands/ta.go:1586.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

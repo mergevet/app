@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stage-name-quotes-break-mermaid-syntax",
+  "bank": "production",
+  "language": "Python",
+  "class": "stage-name-quotes-break-mermaid-syntax",
+  "category": "api-contract",
+  "trigger": "Stage name contains double quote embedded in node label",
+  "guard_missing": "Escape double quotes in stage name before building label string",
+  "root_cause": "Stage name contains double quote embedded in node label",
+  "example": "Expert Advanced label produces unescaped quote breaking mermaid parsing",
+  "fix_example": "Escape double quotes in stage name before building label string",
+  "trap": "Stage name with single quotes or none needs no escaping",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Zuehlke/archetypes",
+    "pr_number": 55,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/Zuehlke/archetypes/pull/55#discussion_r2527156245 at archetype_macros.py:40.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

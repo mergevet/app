@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-blocking-pipe-read-defeats-timeout",
+  "bank": "production",
+  "language": "Rust",
+  "class": "blocking-pipe-read-defeats-timeout",
+  "category": "concurrency",
+  "trigger": "Sidecar stops emitting output on blocking stdout pipe",
+  "guard_missing": "Set stdout non-blocking or use reader thread with timeout",
+  "root_cause": "Sidecar stops emitting output on blocking stdout pipe",
+  "example": "read_line blocks forever because WouldBlock never returned",
+  "fix_example": "Set stdout non-blocking or use reader thread with timeout",
+  "trap": "Sidecar always writes responses promptly so read returns",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "carrick-tools/carrick",
+    "pr_number": 421,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/carrick-tools/carrick/pull/421#discussion_r3613350478 at src/services/type_sidecar.rs:1276.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

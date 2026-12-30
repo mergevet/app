@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hidden-attribute-overridden-by-css",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "hidden-attribute-overridden-by-css",
+  "category": "ui-state",
+  "trigger": "Stylesheet forces hidden elements display block at wide container widths",
+  "guard_missing": "Respect hidden attribute or remove conflicting display override",
+  "root_cause": "Stylesheet forces hidden elements display block at wide container widths",
+  "example": "Collapsed sidebar panel remains visually visible while marked hidden",
+  "fix_example": "Respect hidden attribute or remove conflicting display override",
+  "trap": "Not a bug when hidden attribute meant as accessibility hint for collapsed styling",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Hack23/cia-compliance-manager",
+    "pr_number": 1148,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/Hack23/cia-compliance-manager/pull/1148#discussion_r3143729641 at src/components/widgets/implementationguide/SecurityResourcesWidget.tsx:385.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

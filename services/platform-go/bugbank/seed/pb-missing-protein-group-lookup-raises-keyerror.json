@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-protein-group-lookup-raises-keyerror",
+  "bank": "production",
+  "language": "Python",
+  "class": "missing-protein-group-lookup-raises-keyerror",
+  "category": "data-integrity",
+  "trigger": "Protein group lookup misses a protein name in frame",
+  "guard_missing": "Check membership before indexing groups by protein name",
+  "root_cause": "Protein group lookup misses a protein name in frame",
+  "example": "groups.loc raises KeyError when requested protein absent",
+  "fix_example": "Check membership before indexing groups by protein name",
+  "trap": "Groups file covers every protein in expression frame",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bigbio/mokume",
+    "pr_number": 111,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by timosachsenberg (MIT); verbatim comment not stored. Source: https://github.com/bigbio/mokume/pull/111#discussion_r4465288776 at python/mokume/plotting/ma.py:56.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

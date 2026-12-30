@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-update-path-discards-errors",
+  "bank": "production",
+  "language": "Go",
+  "class": "update-path-discards-errors",
+  "category": "api-contract",
+  "trigger": "Update operation calls client.Update while update flag true",
+  "guard_missing": "Return error from update call instead of discarding it",
+  "root_cause": "Update operation calls client.Update while update flag true",
+  "example": "client.Update fails but update function reports no error",
+  "fix_example": "Return error from update call instead of discarding it",
+  "trap": "Initial create path where no update call runs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cisco-app-networking/nsm-nse",
+    "pr_number": 70,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ondrej-fabry (Apache-2.0); verbatim comment not stored. Source: https://github.com/cisco-app-networking/nsm-nse/pull/70#discussion_r578346587 at pkg/universal-cnf/vppagent/operations.go:119.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

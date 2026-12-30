@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-version-graph-number-collisions",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "version-graph-number-collisions",
+  "category": "data-integrity",
+  "trigger": "Checkpoints and deltas normalized independently for version numbers",
+  "guard_missing": "Normalize version numbers across combined checkpoint and delta set",
+  "root_cause": "Checkpoints and deltas normalized independently for version numbers",
+  "example": "checkpoint version collides with delta version, delta hidden on restore",
+  "fix_example": "Normalize version numbers across combined checkpoint and delta set",
+  "trap": "Graphs where ranges never overlap in tests",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ducflair/duc",
+    "pr_number": 218,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/ducflair/duc/pull/218#discussion_r2899542150 at packages/ducjs/src/serialize.ts:120.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

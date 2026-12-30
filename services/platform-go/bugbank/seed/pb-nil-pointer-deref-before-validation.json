@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nil-pointer-deref-before-validation",
+  "bank": "production",
+  "language": "Go",
+  "class": "nil-pointer-deref-before-validation",
+  "category": "api-contract",
+  "trigger": "NumValidators pointer nil when validator count compared",
+  "guard_missing": "Check pointer is non-nil before dereferencing it",
+  "root_cause": "NumValidators pointer nil when validator count compared",
+  "example": "nil pointer dereference crashes validation instead of returning error",
+  "fix_example": "Check pointer is non-nil before dereferencing it",
+  "trap": "Tests always populate NumValidators pointer",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Fantom-foundation/Norma",
+    "pr_number": 270,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by HerbertJordan (LGPL-3.0); verbatim comment not stored. Source: https://github.com/Fantom-foundation/Norma/pull/270#discussion_r1829138799 at driver/parser/check.go:428.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-eslint-project-parser-misses-js-exclusion",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "eslint-project-parser-misses-js-exclusion",
+  "category": "ui-state",
+  "trigger": "Lint script targets JS files excluded from configured tsconfig project",
+  "guard_missing": "Include JS files in tsconfig or override parser for JS files",
+  "root_cause": "Lint script targets JS files excluded from configured tsconfig project",
+  "example": "npm run lint example fails parsing react-native.config.js with project error",
+  "fix_example": "Include JS files in tsconfig or override parser for JS files",
+  "trap": "Not a bug when lint script only matches TypeScript extensions",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pagopa-archive/io-app-design-system",
+    "pr_number": 560,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/pagopa-archive/io-app-design-system/pull/560#discussion_r3145814252 at example/.eslintrc.js:114.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

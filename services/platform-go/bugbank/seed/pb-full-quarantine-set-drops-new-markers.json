@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-full-quarantine-set-drops-new-markers",
+  "bank": "production",
+  "language": "Rust",
+  "class": "full-quarantine-set-drops-new-markers",
+  "category": "resource-lifecycle",
+  "trigger": "Quarantine marker set reaches cap with nothing redundant to prune",
+  "guard_missing": "Evict recovered marker or retain new marker instead of dropping silently",
+  "root_cause": "Quarantine marker set reaches cap with nothing redundant to prune",
+  "example": "evicted peer trust recovers, missing marker stops quarantine avoidance",
+  "fix_example": "Evict recovered marker or retain new marker instead of dropping silently",
+  "trap": "Marker set below cap so new quarantine markers are always inserted",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "WithAutonomi/saorsa-core",
+    "pr_number": 119,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/WithAutonomi/saorsa-core/pull/119#discussion_r3562252671 at src/dht/core_engine.rs:1761.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

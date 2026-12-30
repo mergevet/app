@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-conditional-import-unbound-local",
+  "bank": "production",
+  "language": "Python",
+  "class": "conditional-import-unbound-local",
+  "category": "api-contract",
+  "trigger": "FLASH_RESOURCE_NAME set with generated handler present",
+  "guard_missing": "Import RemoteExecutor unconditionally or before branch",
+  "root_cause": "FLASH_RESOURCE_NAME set with generated handler present",
+  "example": "fallback branch not taken leaves RemoteExecutor unbound, NameError",
+  "fix_example": "Import RemoteExecutor unconditionally or before branch",
+  "trap": "Fallback branch always taken when generated handler absent",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "runpod-workers/flash",
+    "pr_number": 68,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/runpod-workers/flash/pull/68#discussion_r2840817038 at src/handler.py:123.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

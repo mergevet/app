@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-taproot-missing-prevout-panics",
+  "bank": "production",
+  "language": "Go",
+  "class": "taproot-missing-prevout-panics",
+  "category": "api-contract",
+  "trigger": "Taproot signing input lacks prevout in SignTaprootArgs.validate",
+  "guard_missing": "Validate every input has specified prevout before signing",
+  "root_cause": "Taproot signing input lacks prevout in SignTaprootArgs.validate",
+  "example": "missing prevout causes panic during taproot signing",
+  "fix_example": "Validate every input has specified prevout before signing",
+  "trap": "Pset fixtures always include prevout information",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "vulpemventures/ocean",
+    "pr_number": 78,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by altafan (MIT); verbatim comment not stored. Source: https://github.com/vulpemventures/ocean/pull/78#discussion_r1472932950 at pkg/wallet/single-sig/sign.go:415.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

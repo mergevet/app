@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-file-logger-leaks-on-panic",
+  "bank": "production",
+  "language": "Go",
+  "class": "file-logger-leaks-on-panic",
+  "category": "concurrency",
+  "trigger": "Program panics after logger creation before deferred shutdown runs",
+  "guard_missing": "defer flushTicker.Stop() and file.Close() immediately after creation",
+  "root_cause": "Program panics after logger creation before deferred shutdown runs",
+  "example": "panic skips explicit Stop and Close leaving ticker and file handle open",
+  "fix_example": "defer flushTicker.Stop() and file.Close() immediately after creation",
+  "trap": "Clean shutdown path where both Stop and Close always execute normally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Hyperloop-UPV/h8-backend",
+    "pr_number": 97,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jmaralo (MIT); verbatim comment not stored. Source: https://github.com/Hyperloop-UPV/h8-backend/pull/97#discussion_r1175217774 at src/file_logger/file_logger.go:66.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-write-queue-swallows-worker-failure",
+  "bank": "production",
+  "language": "Python",
+  "class": "write-queue-swallows-worker-failure",
+  "category": "concurrency",
+  "trigger": "Background write worker dies on error while close reports success",
+  "guard_missing": "Propagate worker thread failure to close and queued writers",
+  "root_cause": "Background write worker dies on error while close reports success",
+  "example": "Disk write error kills writer thread; close returns success dropping buffered rows",
+  "fix_example": "Propagate worker thread failure to close and queued writers",
+  "trap": "Not a bug when worker errors are captured and re-raised on close",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bigbio/mokume",
+    "pr_number": 23,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ypriverol (MIT); verbatim comment not stored. Source: https://github.com/bigbio/mokume/pull/23#discussion_r3508396577 at rust/python/mokume/core/write_queue.py:100.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

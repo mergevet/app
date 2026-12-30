@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sparse-constraint-ids-indexed-by-slice",
+  "bank": "production",
+  "language": "Rust",
+  "class": "sparse-constraint-ids-indexed-by-slice",
+  "category": "data-integrity",
+  "trigger": "Sparse constraint indices used to index dense constraint slice",
+  "guard_missing": "Store constraints in index-addressed map or keep dense indices",
+  "root_cause": "Sparse constraint indices used to index dense constraint slice",
+  "example": "constraint id ten skips get because slice length smaller, constraint missed",
+  "fix_example": "Store constraints in index-addressed map or keep dense indices",
+  "trap": "Constraint indices guaranteed dense and contiguous before decomposition",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "akiselev/solverang",
+    "pr_number": 6,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/akiselev/solverang/pull/6#discussion_r2777204301 at crates/solverang/src/graph/decompose.rs:62.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

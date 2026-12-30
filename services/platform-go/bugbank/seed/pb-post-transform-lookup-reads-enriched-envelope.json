@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-post-transform-lookup-reads-enriched-envelope",
+  "bank": "production",
+  "language": "Rust",
+  "class": "post-transform-lookup-reads-enriched-envelope",
+  "category": "api-contract",
+  "trigger": "Template lookup after transform reads enriched envelope instead of raw log",
+  "guard_missing": "Perform template lookup on original raw log consistently",
+  "root_cause": "Template lookup after transform reads enriched envelope instead of raw log",
+  "example": "Existing template matches different log after metadata wraps envelope",
+  "fix_example": "Perform template lookup on original raw log consistently",
+  "trap": "Not a bug when lookup is documented to inspect enriched fields",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "coralogix/coralogix-aws-shipper",
+    "pr_number": 257,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by royfur (Apache-2.0); verbatim comment not stored. Source: https://github.com/coralogix/coralogix-aws-shipper/pull/257#discussion_r4506006228 at src/logs/coralogix.rs:384.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

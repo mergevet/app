@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-panel-data-vanishes-at-debugger-breakpoint",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "panel-data-vanishes-at-debugger-breakpoint",
+  "category": "resource-lifecycle",
+  "trigger": "Debugger breakpoint pauses file while panel data updates",
+  "guard_missing": "Keep panel data buffered while debugger session paused",
+  "root_cause": "Debugger breakpoint pauses file while panel data updates",
+  "example": "reproduced bug panel data disappears at debugger breakpoint",
+  "fix_example": "Keep panel data buffered while debugger session paused",
+  "trap": "Normal execution without breakpoint retains panel data",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "temporalio/vscode-debugger-extension",
+    "pr_number": 24,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by laurakwhit (MIT); verbatim comment not stored. Source: https://github.com/temporalio/vscode-debugger-extension/pull/24#discussion_r1034976980 at extension/src/panel.ts:88.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

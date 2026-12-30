@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tied-counts-produce-nan-pvalues",
+  "bank": "production",
+  "language": "Python",
+  "class": "tied-counts-produce-nan-pvalues",
+  "category": "api-contract",
+  "trigger": "Protein has many tied counts reaching floor threshold",
+  "guard_missing": "Handle tied counts in loess fit to avoid zero variance",
+  "root_cause": "Protein has many tied counts reaching floor threshold",
+  "example": "tied counts yield NaN p-values unlike previous statsmodels path",
+  "fix_example": "Handle tied counts in loess fit to avoid zero variance",
+  "trap": "Distinct count values with no ties in fitted set",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bigbio/mokume",
+    "pr_number": 111,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by timosachsenberg (MIT); verbatim comment not stored. Source: https://github.com/bigbio/mokume/pull/111#discussion_r4465283661 at python/mokume/analysis/_deqms_loess.py:70.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

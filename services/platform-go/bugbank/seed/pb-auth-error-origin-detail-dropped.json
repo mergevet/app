@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-auth-error-origin-detail-dropped",
+  "bank": "production",
+  "language": "Go",
+  "class": "auth-error-origin-detail-dropped",
+  "category": "api-contract",
+  "trigger": "Provider returns 401 response with detailed message",
+  "guard_missing": "Include original status and detail in auth expired message",
+  "root_cause": "Provider returns 401 response with detailed message",
+  "example": "user only sees provider message without reason or origin context",
+  "fix_example": "Include original status and detail in auth expired message",
+  "trap": "401 response whose API message is already fully explanatory",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "major/schwab-agent",
+    "pr_number": 115,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/major/schwab-agent/pull/115#discussion_r3197006426 at internal/commands/schwabgo_errors.go:30.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nullable-abstract-graph-not-narrowed",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "nullable-abstract-graph-not-narrowed",
+  "category": "data-integrity",
+  "trigger": "Graph variable typed as AbstractGraph or null",
+  "guard_missing": "Narrow null before calling concrete graph methods",
+  "root_cause": "Graph variable typed as AbstractGraph or null",
+  "example": "graphology methods missing on AbstractGraph type cause type error",
+  "fix_example": "Narrow null before calling concrete graph methods",
+  "trap": "Concrete Graph instance always assigned before method calls",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tarkovtracker-org/TarkovTracker-Archive",
+    "pr_number": 95,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/tarkovtracker-org/TarkovTracker-Archive/pull/95#discussion_r2501900414 at frontend/src/composables/tarkovdata.ts:56.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}
