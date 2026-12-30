@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-replacement-attach-not-retried",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "replacement-attach-not-retried",
+  "category": "error-handling",
+  "trigger": "claimLeaderSession retries attach only for null session, minted replacement gets one attempt",
+  "guard_missing": "Retry transient attach errors for minted replacement session too",
+  "root_cause": "claimLeaderSession retries attach only for a null session, so a minted replacement gets a single attempt",
+  "example": "502 or 429 on just-minted replacement attach aborts leader replacement with no retry",
+  "fix_example": "Retry transient attach errors for the minted replacement session too",
+  "trap": "Single attach attempt is acceptable or caller retries claimReplacement",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ai-ecoverse/slicc",
+    "pr_number": 4113,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by trieloff (Apache-2.0); verbatim comment not stored. Source: https://github.com/ai-ecoverse/slicc/pull/4113#discussion_r4362148714 at packages/webapp/src/scoops/tray-leader.ts:1106.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

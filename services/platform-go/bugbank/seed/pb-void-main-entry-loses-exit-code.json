@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-void-main-entry-loses-exit-code",
+  "bank": "production",
+  "language": "Go",
+  "class": "void-main-entry-loses-exit-code",
+  "category": "api-contract",
+  "trigger": "Generated main template returns void but backend exports main directly for C runtime",
+  "guard_missing": "Generate main returning integer exit status or wrap entry point",
+  "root_cause": "Generated main template returns void while the backend exports main directly for the C runtime",
+  "example": "Void main linked through clang leaves undefined exit code for executable",
+  "fix_example": "Generate main returning an integer exit status or wrap the entry point",
+  "trap": "Backend wraps main entry or C runtime accepts void main",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Ferret-Language/Ferret",
+    "pr_number": 33,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/Ferret-Language/Ferret/pull/33#discussion_r3002129308 at cmd/ferret/cli/init.go:68.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

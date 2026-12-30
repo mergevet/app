@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mock-drafter-sentinel-forwarded-as-path",
+  "bank": "production",
+  "language": "Rust",
+  "class": "mock-drafter-sentinel-forwarded-as-path",
+  "category": "api-contract",
+  "trigger": "drafter_raw mock passes none filter and sets aux_dir to mock",
+  "guard_missing": "exclude mock sentinel alongside none before setting aux_dir",
+  "root_cause": "Draft raw mock sentinel passes none filter and is forwarded as aux directory path",
+  "example": "spec-mode mtp with mock drafter loads aux directory named mock",
+  "fix_example": "Exclude mock sentinel alongside none before setting aux_dir",
+  "trap": "Comparing only one sentinel string when stripping placeholders",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jayleaton/subframe",
+    "pr_number": 36,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jayleaton (NOASSERTION); verbatim comment not stored. Source: https://github.com/jayleaton/subframe/pull/36#discussion_r5066888023 at crates/rk-cli/src/worker.rs:178. Merged near-duplicate pattern: Generalized pattern from public PR review comment by jayleaton (NOASSERTION); verbatim comment not stored. Source: https://github.com/jayleaton/subframe/pull/36#discussion_r5066888020 at crates/rk-cli/src/serve.rs:191.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

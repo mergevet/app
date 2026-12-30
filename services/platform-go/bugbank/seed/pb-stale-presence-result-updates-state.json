@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-presence-result-updates-state",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "stale-presence-result-updates-state",
+  "category": "concurrency",
+  "trigger": "Async checkPresence result applies setUsesFreegrind after unmount or profileId change",
+  "guard_missing": "Track active request or cancel fetch when profileId changes or component unmounts",
+  "root_cause": "Async checkPresence result applies setUsesFreegrind after unmount or profileId change, overwriting the new profile status",
+  "example": "Switch profile while presence check pending, old false arrives and overwrites new profile status",
+  "fix_example": "Track the active request or cancel the fetch when profileId changes or the component unmounts",
+  "trap": "Presence result keyed by profileId or hook fetches fresh state per render",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "imaoreo/free-grind",
+    "pr_number": 23,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/imaoreo/free-grind/pull/23#discussion_r3171176236 at src/hooks/usePresenceCheck.ts:38.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

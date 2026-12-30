@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-key-type-field-read-but-unchecked",
+  "bank": "production",
+  "language": "Rust",
+  "class": "key-type-field-read-but-unchecked",
+  "category": "security",
+  "trigger": "row.key_type read but never checked before parsing bytes as RSA",
+  "guard_missing": "assert row.key_type equals AP_KEY_TYPE before decrypt and sign",
+  "root_cause": "row.key_type is read but never checked before the stored bytes are parsed as PKCS#8 RSA",
+  "example": "Second key type added, bytes parsed as PKCS#8 RSA and signed with rsa-sha256",
+  "fix_example": "Assert row.key_type equals AP_KEY_TYPE before decrypting and signing",
+  "trap": "Trusting the stored key bytes match the expected algorithm",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "divinevideo/keycast",
+    "pr_number": 247,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by realmeylisdev (MIT); verbatim comment not stored. Source: https://github.com/divinevideo/keycast/pull/247#discussion_r3613185462 at api/src/api/http/ap.rs:281.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

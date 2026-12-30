@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hardcoded-ipv6-loopback-bind-panic",
+  "bank": "production",
+  "language": "Rust",
+  "class": "hardcoded-ipv6-loopback-bind-panic",
+  "category": "error-handling",
+  "trigger": "Server binds [::1]:50051 and panics on hosts without IPv6 loopback",
+  "guard_missing": "bind IPv4 loopback or handle bind error instead of unwrap",
+  "root_cause": "Server binds hardcoded IPv6 loopback and panics on hosts without IPv6",
+  "example": "Startup on Vagrant machine without IPv6 localhost panics during Bind",
+  "fix_example": "Bind IPv4 loopback or handle bind error instead of unwrapping",
+  "trap": "Unwrapping parse or bind of a hardcoded IPv6 loopback address",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "orbitalci/orbital",
+    "pr_number": 226,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by eccramer (GPL-3.0); verbatim comment not stored. Source: https://github.com/orbitalci/orbital/pull/226#discussion_r343288635 at cli/orb/src/subcommand/operator/start.rs:30.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

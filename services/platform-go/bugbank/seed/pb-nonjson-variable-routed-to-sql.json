@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nonjson-variable-routed-to-sql",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "nonjson-variable-routed-to-sql",
+  "category": "api-contract",
+  "trigger": "metricFindQuery sends strings not starting with brace to SQL endpoint even with sqlEnabled false",
+  "guard_missing": "Check sqlEnabled and object queryType before routing to the SQL endpoint",
+  "root_cause": "metricFindQuery sends any string not starting with a brace to the SQL endpoint even when sqlEnabled is false",
+  "example": "Saved Lucene variable with sqlEnabled false now POSTs to _plugins/_sql and silently returns empty",
+  "fix_example": "Check sqlEnabled and an object queryType before routing to the SQL endpoint",
+  "trap": "SQL plugin always installed or metricFindQuery only receives JSON objects",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "grafana/opensearch-datasource",
+    "pr_number": 1191,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by fabrizio-grafana (Apache-2.0); verbatim comment not stored. Source: https://github.com/grafana/opensearch-datasource/pull/1191#discussion_r4628659623 at src/opensearchDatasource.ts:1076.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

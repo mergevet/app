@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-metadata-lookup-error-skips-network-check",
+  "bank": "production",
+  "language": "Rust",
+  "class": "metadata-lookup-error-skips-network-check",
+  "category": "error-handling",
+  "trigger": "Endpoint metadata request failure skips network validation and still uses endpoint",
+  "guard_missing": "Propagate metadata lookup error instead of proceeding with unverified endpoint",
+  "root_cause": "Endpoint metadata request failure skips network validation and still uses the unverified endpoint",
+  "example": "Server fails metadata but answers blocks and supplies data from the wrong network",
+  "fix_example": "Propagate metadata lookup errors instead of proceeding with an unverified endpoint",
+  "trap": "Metadata failures cannot happen or wrong-network data detectable elsewhere",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "craftsoldier/zorg",
+    "pr_number": 34,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/craftsoldier/zorg/pull/34#discussion_r4441719446 at src/main.rs:287.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

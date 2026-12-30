@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nullable-project-id-coalesce-leak",
+  "bank": "production",
+  "language": "Rust",
+  "class": "nullable-project-id-coalesce-leak",
+  "category": "data-integrity",
+  "trigger": "Empty trail selects project_id without COALESCE letting standalone workspace leak to Home",
+  "guard_missing": "Apply COALESCE(project_id, id) and filter sessions by resolved project",
+  "root_cause": "Empty trail selects project_id without COALESCE, so a standalone workspace resolves None and leaks into Home candidates",
+  "example": "Trail on standalone workspace resolves project None and leaks into Home chat candidates",
+  "fix_example": "Apply COALESCE(project_id, id) and filter sessions by the resolved project",
+  "trap": "workspaces.project_id always non-null or callers filter sessions by project",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Atharva-Kanherkar/bridge-harness",
+    "pr_number": 1848,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Atharva-Kanherkar (MIT); verbatim comment not stored. Source: https://github.com/Atharva-Kanherkar/bridge-harness/pull/1848#discussion_r5055525745 at src-tauri/bridge-core/src/trails/place.rs:250.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

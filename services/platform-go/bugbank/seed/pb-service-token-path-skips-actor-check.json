@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-service-token-path-skips-actor-check",
+  "bank": "production",
+  "language": "Rust",
+  "class": "service-token-path-skips-actor-check",
+  "category": "security",
+  "trigger": "Service-token path validates pubkey syntax without confirming actor exists",
+  "guard_missing": "verify the actor user row exists before storing key material",
+  "root_cause": "Service-token path validates pubkey syntax without confirming the actor user row exists",
+  "example": "Trusted caller bug stores encrypted AP keys for a pubkey with no user",
+  "fix_example": "Verify the actor user row exists before storing key material",
+  "trap": "Treating syntactic pubkey validity as proof the actor exists",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "divinevideo/keycast",
+    "pr_number": 247,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by NotThatKindOfDrLiz (MIT); verbatim comment not stored. Source: https://github.com/divinevideo/keycast/pull/247#discussion_r3611802813 at api/src/api/http/ap.rs:177.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

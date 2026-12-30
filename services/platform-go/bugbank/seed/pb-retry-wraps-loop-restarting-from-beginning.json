@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-wraps-loop-restarting-from-beginning",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "retry-wraps-loop-restarting-from-beginning",
+  "category": "error-handling",
+  "trigger": "pRetry around nodeWatcher restarts while loop from START_FROM on error",
+  "guard_missing": "retry only the failing loop iteration instead of the whole watcher",
+  "root_cause": "pRetry wraps entire nodeWatcher while loop so errors restart indexing from START_FROM",
+  "example": "Transient RPC error makes watcher re-index blocks from START_FROM again",
+  "fix_example": "Retry only the failing loop iteration instead of whole watcher",
+  "trap": "Wrapping an entire polling loop in retry instead of its inner step",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "paritytech/Nomidot",
+    "pr_number": 254,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by amaury1093 (Apache-2.0); verbatim comment not stored. Source: https://github.com/paritytech/Nomidot/pull/254#discussion_r397335305 at back/node_watcher/src/index.ts:13.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

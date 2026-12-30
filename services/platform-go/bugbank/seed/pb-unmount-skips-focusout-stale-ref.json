@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unmount-skips-focusout-stale-ref",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unmount-skips-focusout-stale-ref",
+  "category": "ui-state",
+  "trigger": "unmounting focused element fires no focusout leaving stale caret ref",
+  "guard_missing": "check DOM presence and resolve active composer live",
+  "root_cause": "Unmounting focused element fires no focusout leaving stale caret ref",
+  "example": "Keyboard shortcut navigating away leaves appshot caret on unmounted session",
+  "fix_example": "Check DOM presence and resolve active composer live",
+  "trap": "Relying on focusout to clear ref when element unmounts",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Atharva-Kanherkar/bridge-harness",
+    "pr_number": 1772,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Atharva-Kanherkar (MIT); verbatim comment not stored. Source: https://github.com/Atharva-Kanherkar/bridge-harness/pull/1772#discussion_r5049279565 at src/App.tsx:4755.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

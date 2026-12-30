@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-signout-race-leaves-stale-pending-signin",
+  "bank": "production",
+  "language": "Rust",
+  "class": "signout-race-leaves-stale-pending-signin",
+  "category": "concurrency",
+  "trigger": "oauth_start checks sign_outs then inserts pending under separate mutexes allowing interleaved signout",
+  "guard_missing": "Combine sign_outs and pending under one mutex or hold both locks",
+  "root_cause": "oauth_start checks sign_outs then inserts pending under separate mutexes, allowing an interleaved signout to leave stale pending sign-in",
+  "example": "Concurrent oauth_sign_out deletes token before oauth_start stores stale pending sign-in",
+  "fix_example": "Combine sign_outs and pending under one mutex or hold both locks",
+  "trap": "Both maps share one lock or oauth_start rechecks generation after insert",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ttulttul/Ferrum",
+    "pr_number": 495,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ttulttul (NOASSERTION); verbatim comment not stored. Source: https://github.com/ttulttul/Ferrum/pull/495#discussion_r4849971244 at src/mcp_gateway.rs:2580.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

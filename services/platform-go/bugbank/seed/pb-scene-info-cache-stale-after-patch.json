@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-scene-info-cache-stale-after-patch",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "scene-info-cache-stale-after-patch",
+  "category": "data-integrity",
+  "trigger": "Element classes fetched only when sceneId changes while in-place fix adds elements",
+  "guard_missing": "Refresh element info when scene revision changes not only scene id",
+  "root_cause": "Element classes are fetched only when sceneId changes, but in-place fixes add elements without changing the id",
+  "example": "Accepted offset fix adds new GlobalIds unknown to cached info so visibility wrong",
+  "fix_example": "Refresh element info when the scene revision changes, not only the scene id",
+  "trap": "Scene id changes on every patch or viewer refetches info independently",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "IssueLab-Limited/ORCA-hackathon-2026",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dodzikojo (MIT); verbatim comment not stored. Source: https://github.com/IssueLab-Limited/ORCA-hackathon-2026/pull/49#discussion_r4424826158 at web/src/App.tsx:382.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-filter-prop-missing-on-folded-board",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "filter-prop-missing-on-folded-board",
+  "category": "ui-state",
+  "trigger": "Alternate sidebar board never receives filtering prop so folded matches stay hidden",
+  "guard_missing": "Pass filtering state to board and unfold sections when active changes",
+  "root_cause": "Alternate sidebar board never receives the filtering prop, so matches in folded sections stay hidden",
+  "example": "Search matching chats in Quiet and Done sections leaves them hidden behind folded headers",
+  "fix_example": "Pass filtering state to the board and unfold sections when active changes",
+  "trap": "Board receives filter via context or folded sections auto-expand during search",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Atharva-Kanherkar/bridge-harness",
+    "pr_number": 1848,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Atharva-Kanherkar (MIT); verbatim comment not stored. Source: https://github.com/Atharva-Kanherkar/bridge-harness/pull/1848#discussion_r5055525764 at src/components/trails/SidebarTrailBoard.tsx:148.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

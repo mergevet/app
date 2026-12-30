@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-migration-check-recreates-deleted-index",
+  "bank": "production",
+  "language": "Rust",
+  "class": "migration-check-recreates-deleted-index",
+  "category": "concurrency",
+  "trigger": "Sync probes endpoint then ensure_db_migrated_once opens SQLite with creation enabled",
+  "guard_missing": "open the index without creating after availability check succeeds",
+  "root_cause": "Sync probes the endpoint then ensure_db_migrated_once opens SQLite with creation enabled after another process deleted the index",
+  "example": "Another process deletes last account during probe, sync recreates empty database and index",
+  "fix_example": "Open the index without creating it after the availability check succeeds",
+  "trap": "Re-checking availability with a creation-enabled open",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "craftsoldier/zorg",
+    "pr_number": 34,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/craftsoldier/zorg/pull/34#discussion_r4442469679 at src/main.rs:344.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

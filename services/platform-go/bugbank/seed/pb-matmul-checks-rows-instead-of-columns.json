@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-matmul-checks-rows-instead-of-columns",
+  "bank": "production",
+  "language": "Python",
+  "class": "matmul-checks-rows-instead-of-columns",
+  "category": "data-integrity",
+  "trigger": "DOT_PRODUCT asserts matrix rows equal vector size instead of columns",
+  "guard_missing": "check matrix shape[1] equals vector length before dot product",
+  "root_cause": "DOT_PRODUCT asserts matrix rows match vector size instead of matrix columns",
+  "example": "2x3 matrix times length-3 vector fails assertion because 2 compared to 3",
+  "fix_example": "Check matrix shape[1] equals vector length before dot product",
+  "trap": "Checking first dimension when matrix-vector needs second",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "flojoy-ai/nodes",
+    "pr_number": 273,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by itsjoeoui (MIT); verbatim comment not stored. Source: https://github.com/flojoy-ai/nodes/pull/273#discussion_r1315148098 at TRANSFORMERS/MATRIX_MANIPULATION/DOT_PRODUCT/DOT_PRODUCT.py:39.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nil-ipblock-dereferenced-on-error",
+  "bank": "production",
+  "language": "Go",
+  "class": "nil-ipblock-dereferenced-on-error",
+  "category": "error-handling",
+  "trigger": "toIPBlocks returns nil on parse error and String calls ListToPrint on nil result",
+  "guard_missing": "return empty IPBlock or check nil before calling method",
+  "root_cause": "toIPBlocks returns nil on parse error and String calls ListToPrint on nil",
+  "example": "Grouped external nodes with malformed CIDR panic during string formatting",
+  "fix_example": "Return empty IPBlock or check nil before calling method",
+  "trap": "Changing error fallback to nil while caller dereferences result",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "np-guard/vpc-network-config-analyzer",
+    "pr_number": 895,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by zivnevo (Apache-2.0); verbatim comment not stored. Source: https://github.com/np-guard/vpc-network-config-analyzer/pull/895#discussion_r1782184827 at pkg/vpcmodel/grouping.go:660.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

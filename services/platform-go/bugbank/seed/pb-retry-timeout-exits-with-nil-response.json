@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-timeout-exits-with-nil-response",
+  "bank": "production",
+  "language": "Go",
+  "class": "retry-timeout-exits-with-nil-response",
+  "category": "error-handling",
+  "trigger": "Retry loop leaves response nil when timeout expires; caller dereferences without nil check",
+  "guard_missing": "Return error when response is nil before retry or dereference",
+  "root_cause": "Retry loop exits with nil response when timeout expires and caller dereferences it without nil check",
+  "example": "All seven attempts time out, response stays nil and later access panics instead of returning error",
+  "fix_example": "Return an error when the response is nil and stop retrying on timeout",
+  "trap": "Loop always returns non-nil response or error exits before dereference",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hyperledger-labs/orion-sdk-go",
+    "pr_number": 167,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tock-ibm (Apache-2.0); verbatim comment not stored. Source: https://github.com/hyperledger-labs/orion-sdk-go/pull/167#discussion_r1200252502 at pkg/bcdb/tx_context.go:108.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-isolate-blanks-model-before-index-ready",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "isolate-blanks-model-before-index-ready",
+  "category": "ui-state",
+  "trigger": "Isolate this level applies empty id filter while facets index not yet prepared",
+  "guard_missing": "Disable isolate until index ready or treat unready index as unfiltered",
+  "root_cause": "Isolate this level applies an empty id filter while the facets index is not yet prepared",
+  "example": "Clicking Isolate within 9 seconds of model draw hides every element until index loads",
+  "fix_example": "Disable isolate until the index is ready, or treat an unready index as unfiltered",
+  "trap": "Facets index prepared before storey bar renders or filter waits for index",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "IssueLab-Limited/ORCA-hackathon-2026",
+    "pr_number": 75,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dodzikojo (MIT); verbatim comment not stored. Source: https://github.com/IssueLab-Limited/ORCA-hackathon-2026/pull/75#discussion_r4431873726 at web/src/App.tsx:2916.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

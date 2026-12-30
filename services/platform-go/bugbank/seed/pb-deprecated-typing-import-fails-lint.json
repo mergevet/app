@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-deprecated-typing-import-fails-lint",
+  "bank": "production",
+  "language": "Python",
+  "class": "deprecated-typing-import-fails-lint",
+  "category": "api-contract",
+  "trigger": "Mapping imported from typing triggers ruff UP035 lint error",
+  "guard_missing": "import Mapping from collections abc instead",
+  "root_cause": "Mapping imported from typing triggers ruff UP035 lint error",
+  "example": "CI lint job fails on new file with deprecated typing import",
+  "fix_example": "Import Mapping from collections.abc instead",
+  "trap": "Adding typing import that newer ruff flags",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "supernovae/model-lab",
+    "pr_number": 964,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TarsBot-lab (MIT); verbatim comment not stored. Source: https://github.com/supernovae/model-lab/pull/964#discussion_r5083450127 at src/klab/evaluation/text_bits.py:26.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

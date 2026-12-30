@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failure-event-recorded-before-result-check",
+  "bank": "production",
+  "language": "Rust",
+  "class": "failure-event-recorded-before-result-check",
+  "category": "error-handling",
+  "trigger": "Agent commits a good merge but writes no valid result file",
+  "guard_missing": "record MERGE_TURN_FAILED only when finished_merge returns None",
+  "root_cause": "MERGE_TURN_FAILED is recorded before finished_merge checks the result, so a successful merge logs both events",
+  "example": "Merge-no-result flag alone produces PARENTS_MERGED and MERGE_TURN_FAILED together",
+  "fix_example": "Record MERGE_TURN_FAILED only when finished_merge returns None",
+  "trap": "Logging failure before checking whether the merge actually succeeded",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amaru-oss/amaru-light",
+    "pr_number": 737,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by orp-bot (Apache-2.0); verbatim comment not stored. Source: https://github.com/amaru-oss/amaru-light/pull/737#discussion_r5080638119 at src/lifecycle/stack.rs:394.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

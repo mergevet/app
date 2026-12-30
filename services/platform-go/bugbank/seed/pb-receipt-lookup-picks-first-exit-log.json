@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-receipt-lookup-picks-first-exit-log",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "receipt-lookup-picks-first-exit-log",
+  "category": "data-integrity",
+  "trigger": "startedExitFromReceipt returns first ExitStarted log when receipt confirms two burns",
+  "guard_missing": "Match exit event to target burn id or scan every receipt log",
+  "root_cause": "startedExitFromReceipt returns the first ExitStarted log when one receipt confirms two burns",
+  "example": "Batched confirm with two ExitStarted logs makes second burn status compare to first exit and throw",
+  "fix_example": "Match the exit event to the target burn id or scan every receipt log",
+  "trap": "One transaction confirms at most one burn",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "0xPolygon/matic.js",
+    "pr_number": 503,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shan8851 (MIT); verbatim comment not stored. Source: https://github.com/0xPolygon/matic.js/pull/503#discussion_r4718576926 at packages/maticjs/src/plasma/exit-id.ts:90.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

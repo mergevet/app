@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-syntax-reject-credited-when-status-none",
+  "bank": "production",
+  "language": "Python",
+  "class": "syntax-reject-credited-when-status-none",
+  "category": "data-integrity",
+  "trigger": "FORAGER_SYNTAX_REJECT gets exec_ok when expect_foraging_status is None",
+  "guard_missing": "guard exec_ok credit with foraging_status not FORAGER_SYNTAX_REJECT",
+  "root_cause": "FORAGER_SYNTAX_REJECT scores exec_ok when expect_foraging_status is None",
+  "example": "Broken forager emitting garbage syntax scores exec_ok on fail-closed items",
+  "fix_example": "Guard exec_ok credit with foraging_status and not FORAGER_SYNTAX_REJECT",
+  "trap": "Crediting expected fail-closed when status is unknown",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "supernovae/model-lab",
+    "pr_number": 939,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TarsBot-lab (MIT); verbatim comment not stored. Source: https://github.com/supernovae/model-lab/pull/939#discussion_r5058918417 at src/klab/probes/epistemic_assay.py:1434. Merged near-duplicate pattern: Generalized pattern from public PR review comment by TarsBot-lab (MIT); verbatim comment not stored. Source: https://github.com/supernovae/model-lab/pull/942#discussion_r5062070355 at src/klab/probes/language_transfer.py:933.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

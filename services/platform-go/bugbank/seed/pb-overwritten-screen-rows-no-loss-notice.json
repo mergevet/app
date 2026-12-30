@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-overwritten-screen-rows-no-loss-notice",
+  "bank": "production",
+  "language": "Python",
+  "class": "overwritten-screen-rows-no-loss-notice",
+  "category": "ui-state",
+  "trigger": "Carriage-return progress rows overwritten by history never emitted with loss notice",
+  "guard_missing": "Include overwritten unreturned rows in the clear-case loss count",
+  "root_cause": "Carriage-return progress rows overwritten by history are never emitted or counted in the loss notice",
+  "example": "Working progress row overwritten by 24 history lines disappears without warning",
+  "fix_example": "Include overwritten unreturned rows in the clear-case loss count",
+  "trap": "Rows only overwritten when already returned or loss notice not required",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Kerkov-Security/kerkov",
+    "pr_number": 785,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jianyihuang (Apache-2.0); verbatim comment not stored. Source: https://github.com/Kerkov-Security/kerkov/pull/785#discussion_r5080892775 at src/kerkov/core/process/screen_renderer.py:138.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

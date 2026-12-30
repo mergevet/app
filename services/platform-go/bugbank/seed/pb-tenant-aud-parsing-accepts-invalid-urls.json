@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tenant-aud-parsing-accepts-invalid-urls",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "tenant-aud-parsing-accepts-invalid-urls",
+  "category": "security",
+  "trigger": "Aud string parsing accepts URLs missing the tenant segment or with extra path",
+  "guard_missing": "require exact baseUrl/tenant/tenantId shape using res.locals.serverUrl as base",
+  "root_cause": "Aud string parsing accepts URLs missing the tenant segment or carrying an extra path",
+  "example": "https://xxxx.execute-api.us-east-2.amazonaws.com/dev/t2 and /dev/many/other/things both pass tenant validation",
+  "fix_example": "Require exact baseUrl/tenant/tenantId shape using res.locals.serverUrl as base",
+  "trap": "Prefix matching without requiring the literal tenant path segment",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "awslabs/fhir-works-on-aws-routing",
+    "pr_number": 98,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by carvantes (Apache-2.0); verbatim comment not stored. Source: https://github.com/awslabs/fhir-works-on-aws-routing/pull/98#discussion_r662126765 at src/router/middlewares/setTenantId.ts:24.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cli-world-seed-overrides-trace-seed",
+  "bank": "production",
+  "language": "Python",
+  "class": "cli-world-seed-overrides-trace-seed",
+  "category": "data-integrity",
+  "trigger": "Entry records CLI world_seed 42 while trace uses existing world seed 0",
+  "guard_missing": "pass trace.world_seed when recording the entry",
+  "root_cause": "Entry records CLI world_seed 42 while trace uses existing world seed zero",
+  "example": "Existing SQLite world causes WORLD_MISMATCH after recording wrong seed",
+  "fix_example": "Pass trace.world_seed when recording the entry",
+  "trap": "Using CLI default seed instead of the opened world seed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "supernovae/model-lab",
+    "pr_number": 921,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TarsBot-lab (MIT); verbatim comment not stored. Source: https://github.com/supernovae/model-lab/pull/921#discussion_r5037073286 at src/klab/ir/fabric_cli.py:714.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

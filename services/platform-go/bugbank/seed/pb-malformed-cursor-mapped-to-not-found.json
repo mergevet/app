@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-malformed-cursor-mapped-to-not-found",
+  "bank": "production",
+  "language": "Rust",
+  "class": "malformed-cursor-mapped-to-not-found",
+  "category": "api-contract",
+  "trigger": "Cursor that parses to a non-number returns NotFound instead of invalid request",
+  "guard_missing": "Map cursor decode failure to Invalid like the Page extractor",
+  "root_cause": "Cursor decode failure returns NotFound instead of invalid-request error, misreporting malformed pagination input as 404",
+  "example": "nextCursor from listExecutions is sent to a route expecting numbers and client receives 404",
+  "fix_example": "Map cursor decode failures to Invalid request errors, matching the Page extractor behavior",
+  "trap": "API contract documents malformed cursors as 404 not-found",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amaru-oss/amaru-light",
+    "pr_number": 767,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by orp-bot (Apache-2.0); verbatim comment not stored. Source: https://github.com/amaru-oss/amaru-light/pull/767#discussion_r5082623301 at runtime/src/api/executions.rs:211.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

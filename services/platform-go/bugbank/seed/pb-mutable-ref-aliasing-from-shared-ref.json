@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mutable-ref-aliasing-from-shared-ref",
+  "bank": "production",
+  "language": "Rust",
+  "class": "mutable-ref-aliasing-from-shared-ref",
+  "category": "concurrency",
+  "trigger": "submit_to_mut derives mutable reference from shared reference without uniqueness check",
+  "guard_missing": "require mutable self borrow before handing out mutable references",
+  "root_cause": "submit_to_mut derives mutable reference from shared reference without uniqueness check",
+  "example": "Two queued tasks each hold mutable reference to same service instance",
+  "fix_example": "Require mutable self borrow before handing out mutable references",
+  "trap": "Creating mutable reference from shared reference relying on caller promise",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "zpp-2022-rust-seastar/seastar-rs",
+    "pr_number": 46,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by piodul (unknown); verbatim comment not stored. Source: https://github.com/zpp-2022-rust-seastar/seastar-rs/pull/46#discussion_r1177695771 at seastar/src/distributed.rs:340.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

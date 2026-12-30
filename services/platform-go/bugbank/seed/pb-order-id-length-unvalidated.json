@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-order-id-length-unvalidated",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "order-id-length-unvalidated",
+  "category": "api-contract",
+  "trigger": "Order ID passed along without checking its 1-30 character length",
+  "guard_missing": "verify order ID length between 1 and 30 before encryption",
+  "root_cause": "Order ID is passed along without checking its 1-30 character length before encryption",
+  "example": "Order ID longer than 30 characters reaches encryption and fails downstream",
+  "fix_example": "Verify the order ID length is between 1 and 30 before encrypting",
+  "trap": "Trusting caller order IDs to satisfy encryption spec bounds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "brave/brave-site-specific-scripts",
+    "pr_number": 46,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by orspetol (MIT); verbatim comment not stored. Source: https://github.com/brave/brave-site-specific-scripts/pull/46#discussion_r598966367 at scripts/brave_rewards/ads/conversions/yubico.ts:13.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

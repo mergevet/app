@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stopped-step-recorded-as-succeeded",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stopped-step-recorded-as-succeeded",
+  "category": "data-integrity",
+  "trigger": "Stop with empty Advance makes Blocked or NeedsInput step fall to Succeeded arm",
+  "guard_missing": "Map Blocked and NeedsInput to Failed when goes_on is false",
+  "root_cause": "Stop with empty Advance makes a Blocked or NeedsInput step fall through to the Succeeded arm",
+  "example": "Person cancels while agent runs, agent reports NeedsInput, step shown succeeded with blocked outcome",
+  "fix_example": "Map Blocked and NeedsInput to Failed when goes_on is false",
+  "trap": "Stop path sets suspend true so these kinds never reach fallthrough",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amaru-oss/amaru-light",
+    "pr_number": 767,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by orp-bot (Apache-2.0); verbatim comment not stored. Source: https://github.com/amaru-oss/amaru-light/pull/767#discussion_r5082477774 at runtime/src/domain/execution.rs:345.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

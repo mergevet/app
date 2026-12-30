@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-proxy-body-read-unwrap-panics",
+  "bank": "production",
+  "language": "Rust",
+  "class": "proxy-body-read-unwrap-panics",
+  "category": "error-handling",
+  "trigger": "Proxy handler unwraps resp.bytes().await when reading response body",
+  "guard_missing": "Propagate body read error with question mark or return 502",
+  "root_cause": "Proxy handler unwraps resp.bytes().await when reading the upstream response body, panicking on mid-body disconnects",
+  "example": "Upstream connection drops mid-body and unwrap panics the proxy request",
+  "fix_example": "Propagate the body read error with the question mark operator or return 502",
+  "trap": "Body read cannot fail or panic recovered by framework",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "faas-rs/faasd-in-rust",
+    "pr_number": 22,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/faas-rs/faasd-in-rust/pull/22#discussion_r2026287774 at crates/provider/src/proxy/proxy_handler.rs:104.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

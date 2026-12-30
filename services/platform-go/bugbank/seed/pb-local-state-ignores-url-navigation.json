@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-local-state-ignores-url-navigation",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "local-state-ignores-url-navigation",
+  "category": "ui-state",
+  "trigger": "ProductList size kept in local state ignores browser navigation changes",
+  "guard_missing": "derive page size from the URL instead of local state",
+  "root_cause": "ProductList size kept in local state ignores browser navigation URL changes",
+  "example": "Going back to previous URL params leaves old page size rendered",
+  "fix_example": "Derive page size from the URL instead of local state",
+  "trap": "Mirroring a URL parameter in component state",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "strvcom/react-nights-2019",
+    "pr_number": 11,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dannytce (unknown); verbatim comment not stored. Source: https://github.com/strvcom/react-nights-2019/pull/11#discussion_r277281931 at src/pages/ProductList/index.js:28.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

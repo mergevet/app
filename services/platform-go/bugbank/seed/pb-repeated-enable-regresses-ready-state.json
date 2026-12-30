@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-repeated-enable-regresses-ready-state",
+  "bank": "production",
+  "language": "Rust",
+  "class": "repeated-enable-regresses-ready-state",
+  "category": "data-integrity",
+  "trigger": "Redundant enable request moves an already-ready account back to pending",
+  "guard_missing": "Short-circuit when account is ready or guard the state update predicate",
+  "root_cause": "Redundant enable request updates an already-ready account back to pending instead of short-circuiting",
+  "example": "Client retry or settings screen enabling on open moves ready account to pending",
+  "fix_example": "Short-circuit when account is ready or guard the state update predicate",
+  "trap": "Enable called once or ready to pending transition is legitimate",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "divinevideo/keycast",
+    "pr_number": 334,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dcadenas (MIT); verbatim comment not stored. Source: https://github.com/divinevideo/keycast/pull/334#discussion_r3742528604 at core/src/repositories/user.rs:1545.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

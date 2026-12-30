@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-array-of-structures-without-leaves-dropped",
+  "bank": "production",
+  "language": "Python",
+  "class": "array-of-structures-without-leaves-dropped",
+  "category": "data-integrity",
+  "trigger": "Array of structures with only array leaves silently dropped on export",
+  "guard_missing": "derive element count from an array leaf or expose AoS length",
+  "root_cause": "Arrays of structures with only array leaves are silently dropped on export",
+  "example": "Separatrix levelset r and z segments missing from exported IDS",
+  "fix_example": "Derive element count from an array leaf or expose AoS length",
+  "trap": "Skipping structure arrays that have no scalar leaves",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tokamak-energy/gsfit",
+    "pr_number": 142,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/tokamak-energy/gsfit/pull/142#discussion_r4914496749 at python/gsfit/database_writers/imas/stage_2_map_results_to_database.py:280.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

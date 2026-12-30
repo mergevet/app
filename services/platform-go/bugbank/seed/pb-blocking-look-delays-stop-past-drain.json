@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-blocking-look-delays-stop-past-drain",
+  "bank": "production",
+  "language": "Rust",
+  "class": "blocking-look-delays-stop-past-drain",
+  "category": "concurrency",
+  "trigger": "stop signal only checked between database looks each taking beyond drain limit",
+  "guard_missing": "select look against stop signal so shutdown interrupts wait",
+  "root_cause": "Stop signal only checked between database looks each taking beyond drain limit",
+  "example": "Shutdown during postgres outage reports task did not finish within 8 seconds",
+  "fix_example": "Select look against stop signal so shutdown interrupts wait",
+  "trap": "Polling shutdown flag only between long blocking calls",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amaru-oss/amaru-light",
+    "pr_number": 773,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by orp-bot (Apache-2.0); verbatim comment not stored. Source: https://github.com/amaru-oss/amaru-light/pull/773#discussion_r5085119496 at runtime/src/compose.rs:111.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

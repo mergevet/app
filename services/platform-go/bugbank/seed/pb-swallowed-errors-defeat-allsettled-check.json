@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-swallowed-errors-defeat-allsettled-check",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "swallowed-errors-defeat-allsettled-check",
+  "category": "error-handling",
+  "trigger": "allSettled status check expects rejection but callbacks swallow their errors",
+  "guard_missing": "rethrow callback failures so runPostUpdateCallbacks can detect them",
+  "root_cause": "Callbacks swallow errors so Promise.allSettled never sees rejection and check passes",
+  "example": "Update check failure logs success because trackUpdateCheck resolved anyway",
+  "fix_example": "Rethrow callback failures so runPostUpdateCallbacks detects them",
+  "trap": "Inspecting settled statuses of promises that never reject",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "imaoreo/free-grind",
+    "pr_number": 23,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/imaoreo/free-grind/pull/23#discussion_r3171176365 at src/services/hotswap.ts:188.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

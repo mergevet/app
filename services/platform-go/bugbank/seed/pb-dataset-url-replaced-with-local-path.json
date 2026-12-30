@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dataset-url-replaced-with-local-path",
+  "bank": "production",
+  "language": "Python",
+  "class": "dataset-url-replaced-with-local-path",
+  "category": "api-contract",
+  "trigger": "Dataset URL table points MMSIVideoBench to developer's absolute local path",
+  "guard_missing": "Keep public URL default and allow override through config or environment",
+  "root_cause": "Dataset URL table points MMSIVideoBench at a developer's absolute local path instead of the public HuggingFace URL",
+  "example": "Users without the /mnt/aigc path fail to download dataset instead of using HuggingFace",
+  "fix_example": "Keep the public URL default and allow overrides through configuration or environment",
+  "trap": "Dataset always mounted locally or path configured per environment",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "EvolvingLMMs-Lab/VLMEvalKit",
+    "pr_number": 36,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/EvolvingLMMs-Lab/VLMEvalKit/pull/36#discussion_r2664380249 at vlmeval/dataset/mmsibench.py:131.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-input-during-await-misses-held-snapshot",
+  "bank": "production",
+  "language": "Python",
+  "class": "input-during-await-misses-held-snapshot",
+  "category": "concurrency",
+  "trigger": "Unsent snapshot taken before switch await, input added meanwhile not held",
+  "guard_missing": "Hold new input while direct switch pending or recompute unsent after await",
+  "root_cause": "Unsent snapshot is taken before the switch await, so input added meanwhile is not held",
+  "example": "Paused /resume missing then typed for other gets delivered to the old conversation",
+  "fix_example": "Hold new input while a direct switch is pending, or recompute unsent after the await",
+  "trap": "Input blocked during switch or snapshot refreshed after await completes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Kerkov-Security/kerkov",
+    "pr_number": 782,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jianyihuang (Apache-2.0); verbatim comment not stored. Source: https://github.com/Kerkov-Security/kerkov/pull/782#discussion_r5079280396 at src/kerkov/tui/runtime/host.py:507.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

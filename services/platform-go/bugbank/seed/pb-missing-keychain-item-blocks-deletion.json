@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-keychain-item-blocks-deletion",
+  "bank": "production",
+  "language": "Rust",
+  "class": "missing-keychain-item-blocks-deletion",
+  "category": "error-handling",
+  "trigger": "Keychain item absent prevents deletion while import rejects duplicate seed",
+  "guard_missing": "allow deletion of account whose Keychain item is already missing",
+  "root_cause": "A missing Keychain item prevents account deletion while import rejects the duplicate seed",
+  "example": "Account cannot be deleted due to missing item and phrase cannot be reimported",
+  "fix_example": "Allow deletion of an account whose Keychain item is already missing",
+  "trap": "Requiring a readable secret to authorize removing its own record",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "craftsoldier/zorg",
+    "pr_number": 34,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/craftsoldier/zorg/pull/34#discussion_r4441719925 at src/main.rs:459.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

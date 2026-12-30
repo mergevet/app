@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-worker-unwrap-panics-on-rpc-error",
+  "bank": "production",
+  "language": "Rust",
+  "class": "worker-unwrap-panics-on-rpc-error",
+  "category": "error-handling",
+  "trigger": "Block ingestor worker unwraps RPC fetch and DB insert results",
+  "guard_missing": "Propagate get_state_update and add_state_update errors instead of unwrap",
+  "root_cause": "Block ingestor worker unwraps RPC fetch and database insert results, panicking on any error mid-sync",
+  "example": "RPC node returns error mid-sync and worker thread panics crashing the process",
+  "fix_example": "Propagate get_state_update and add_state_update errors instead of unwrapping them",
+  "trap": "Worker errors are caught by panic hook or calls are infallible",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dojoengine/saya",
+    "pr_number": 40,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/dojoengine/saya/pull/40#discussion_r2763136442 at saya/core/src/block_ingestor/polling.rs:128.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

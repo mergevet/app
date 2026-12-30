@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nonoptional-address-fails-null-response",
+  "bank": "production",
+  "language": "Rust",
+  "class": "nonoptional-address-fails-null-response",
+  "category": "api-contract",
+  "trigger": "Response struct types address as non-optional though API returns null for missing",
+  "guard_missing": "Deserialize address as Option and skip reverse when null",
+  "root_cause": "Response struct types address as non-optional although the API returns null for missing addresses",
+  "example": "POI without address returned null triggers JSON parse warning on every run",
+  "fix_example": "Deserialize address as Option and skip the reverse lookup when null",
+  "trap": "API never returns null address or field is defaulted",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Qwant/fafnir",
+    "pr_number": 47,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by amatissart (Apache-2.0); verbatim comment not stored. Source: https://github.com/Qwant/fafnir/pull/47#discussion_r408855225 at src/addresses.rs:36.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-expired-lease-not-ended-unreadable-execution",
+  "bank": "production",
+  "language": "Rust",
+  "class": "expired-lease-not-ended-unreadable-execution",
+  "category": "error-handling",
+  "trigger": "end_lost for expired lease calls end_one which fails reading unreadable execution",
+  "guard_missing": "Close lease row without needing graph read or handle unreadable execution",
+  "root_cause": "end_lost for an expired lease calls end_one, which fails reading the unreadable execution, leaving the lease open",
+  "example": "Execution row cannot be read so expired lease stays open and attempt remains claimed",
+  "fix_example": "Close the lease row without needing the graph read, or handle unreadable executions",
+  "trap": "Unreadable execution implies no open lease or end_lost bypasses graph read",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amaru-oss/amaru-light",
+    "pr_number": 769,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by orp-bot (Apache-2.0); verbatim comment not stored. Source: https://github.com/amaru-oss/amaru-light/pull/769#discussion_r5083150193 at runtime/src/compose.rs:92.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

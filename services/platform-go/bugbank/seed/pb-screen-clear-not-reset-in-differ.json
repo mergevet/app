@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-screen-clear-not-reset-in-differ",
+  "bank": "production",
+  "language": "Python",
+  "class": "screen-clear-not-reset-in-differ",
+  "category": "ui-state",
+  "trigger": "Renderer subtracts previously returned rows from drop count without noticing screen clear",
+  "guard_missing": "Reset tracked overlap when terminal clear sequence appears between polls",
+  "root_cause": "Renderer subtracts previously returned rows from the drop count without noticing a terminal screen clear between polls",
+  "example": "Clear then new0..new25 starts next poll at new2 and drops two new lines without notice",
+  "fix_example": "Reset the tracked overlap when a terminal clear sequence appears between polls",
+  "trap": "Screen never clears between polls or renderer reads full buffer each time",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Kerkov-Security/kerkov",
+    "pr_number": 785,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jianyihuang (Apache-2.0); verbatim comment not stored. Source: https://github.com/Kerkov-Security/kerkov/pull/785#discussion_r5080495347 at src/kerkov/core/process/screen_renderer.py:119.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

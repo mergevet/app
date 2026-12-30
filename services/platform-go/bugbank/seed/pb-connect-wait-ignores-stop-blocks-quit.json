@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-connect-wait-ignores-stop-blocks-quit",
+  "bank": "production",
+  "language": "Rust",
+  "class": "connect-wait-ignores-stop-blocks-quit",
+  "category": "concurrency",
+  "trigger": "connect_pool handshake ignores stop signal and joins secondary handshakes up to 40s",
+  "guard_missing": "Pass stop into connect handshakes and abort tunnel promptly when stop flips",
+  "root_cause": "connect_pool handshake ignores the stop signal and joins secondary handshakes, blocking cancel and quit up to 40 seconds",
+  "example": "Blackholed remote link makes machines_leave and app exit stall 40 seconds",
+  "fix_example": "Pass stop into connect handshakes and abort the tunnel promptly when stop flips",
+  "trap": "Handshake timeout short or join happens on detached thread",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Atharva-Kanherkar/bridge-harness",
+    "pr_number": 1759,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Atharva-Kanherkar (MIT); verbatim comment not stored. Source: https://github.com/Atharva-Kanherkar/bridge-harness/pull/1759#discussion_r5049047983 at src-tauri/src/machines/link.rs:253.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

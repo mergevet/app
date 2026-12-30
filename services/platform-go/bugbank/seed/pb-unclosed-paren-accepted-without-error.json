@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unclosed-paren-accepted-without-error",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unclosed-paren-accepted-without-error",
+  "category": "api-contract",
+  "trigger": "parsePrimary consumes opening paren then skips closing paren without throwing",
+  "guard_missing": "Throw SyntaxError when closing paren is missing after inner parse",
+  "root_cause": "parsePrimary consumes the opening paren then parses the inner expression without requiring or consuming a closing paren",
+  "example": "Input '(1 + 2' is accepted and evaluated with no SyntaxError",
+  "fix_example": "Throw SyntaxError when the closing paren is missing after the inner parse",
+  "trap": "Parser runs on pre-validated expressions or always consumes matching paren",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "objectstack-ai/objectui",
+    "pr_number": 1174,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/objectstack-ai/objectui/pull/1174#discussion_r3025947083 at packages/core/src/evaluator/SafeExpressionParser.ts:406.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

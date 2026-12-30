@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-remove-before-backup-loses-stored-value",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "remove-before-backup-loses-stored-value",
+  "category": "data-integrity",
+  "trigger": "removeItem succeeds, copy and restore setItem throw, helper returns false with value gone",
+  "guard_missing": "Keep value on key until copy durable and restore raw on failed replacement",
+  "root_cause": "removeItem succeeds before copy and restore setItem throw; helper returns false with the stored value gone",
+  "example": "Second tab fills quota between remove and restore, quarantined localStorage value is lost while callers assume intact",
+  "fix_example": "Keep original key until copy is durable and restore raw value on failed replacement",
+  "trap": "Storage cannot fail after remove or original value recoverable elsewhere",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ai-ecoverse/slicc",
+    "pr_number": 4149,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by trieloff (Apache-2.0); verbatim comment not stored. Source: https://github.com/ai-ecoverse/slicc/pull/4149#discussion_r4391534976 at packages/shared-ts/src/storage-quarantine.ts:61.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

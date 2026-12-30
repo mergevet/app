@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-prompt-bypasses-switch-pending-guard",
+  "bank": "production",
+  "language": "Python",
+  "class": "empty-prompt-bypasses-switch-pending-guard",
+  "category": "data-integrity",
+  "trigger": "Empty-prompt shortcut releases held entry while direct switch_pending is set",
+  "guard_missing": "Check switch_pending in shortcut and queue action so held entries stay held",
+  "root_cause": "Empty-prompt shortcut releases the held entry while a direct switch_pending is set",
+  "example": "Retry failed /resume then Ctrl+X S with empty prompt sends held for other to old conversation",
+  "fix_example": "Check switch_pending in the shortcut and queue action so held entries stay held",
+  "trap": "All submit paths share one guard or pending switch blocks input dispatch",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Kerkov-Security/kerkov",
+    "pr_number": 782,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jianyihuang (Apache-2.0); verbatim comment not stored. Source: https://github.com/Kerkov-Security/kerkov/pull/782#discussion_r5080524859 at src/kerkov/tui/app.py:627.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

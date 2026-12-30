@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-every-403-treated-as-app-token",
+  "bank": "production",
+  "language": "Rust",
+  "class": "every-403-treated-as-app-token",
+  "category": "error-handling",
+  "trigger": "GitHub answers 403 for rate limit or suspension and is_forbidden says app token",
+  "guard_missing": "match the app token refusal message before classifying 403 as integration",
+  "root_cause": "is_forbidden classifies every 403 as an app-token refusal, including rate-limit and suspension responses",
+  "example": "Rate limited account gets 403, doctor reports Runtime ready and drops GitHub's message",
+  "fix_example": "Match the app-token refusal message before classifying a 403 as an integration",
+  "trap": "Classifying by status code alone and discarding the response message",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amaru-oss/amaru-light",
+    "pr_number": 759,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by orp-bot (Apache-2.0); verbatim comment not stored. Source: https://github.com/amaru-oss/amaru-light/pull/759#discussion_r5080797120 at forge/src/access.rs:283.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

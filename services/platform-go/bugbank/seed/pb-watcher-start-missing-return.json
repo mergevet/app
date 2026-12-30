@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-watcher-start-missing-return",
+  "bank": "production",
+  "language": "Go",
+  "class": "watcher-start-missing-return",
+  "category": "resource-lifecycle",
+  "trigger": "Tick goroutine missing return calls RegisterAndStart repeatedly spawning duplicate watchers",
+  "guard_missing": "Return after successful start and make watcher registration idempotent",
+  "root_cause": "Tick goroutine is missing a return after RegisterAndStart, so it registers a new watcher every tick",
+  "example": "Node role discovery loop registers multiple log watchers each tick flooding logs",
+  "fix_example": "Return after successful start and make watcher registration idempotent",
+  "trap": "Register is idempotent or goroutine exits after first call",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Metrika-Inc/agent",
+    "pr_number": 95,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-30T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by iogakos (Apache-2.0); verbatim comment not stored. Source: https://github.com/Metrika-Inc/agent/pull/95#discussion_r1040072428 at internal/pkg/watch/registry.go:83.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}
