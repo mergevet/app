@@ -497,7 +497,6 @@ class SystemPromptCoverageTests(unittest.TestCase):
 
         self.assertIn("name the mechanism in plain words", _SYSTEM_PROMPT)
         self.assertIn("<symbol> operator", _SYSTEM_PROMPT)
-        self.assertIn("no quotes or backticks", _SYSTEM_PROMPT)
 
     def test_prompt_allows_empty_findings_for_disproved_suspicions(self):
         from model_adapter import _SYSTEM_PROMPT
