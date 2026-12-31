@@ -203,8 +203,15 @@ func documentedIntentCitation(finding AuditFinding, files []ReviewContentItem) s
 			if !phrase {
 				continue
 			}
-			if strings.Contains(line, base) || (stem != "" && strings.Contains(line, stem)) ||
-				(fnName != "" && strings.Contains(line, fnName)) {
+			// Scope to the claimed function when known, so a documented
+			// module does not exempt every finding inside it.
+			mentioned := false
+			if fnName != "" {
+				mentioned = strings.Contains(line, fnName)
+			} else {
+				mentioned = strings.Contains(line, base) || (stem != "" && strings.Contains(line, stem))
+			}
+			if mentioned {
 				return fmt.Sprintf("%s:%d", f.Path, i+1)
 			}
 		}
@@ -237,29 +244,38 @@ func validateLlmPocScript(script string, finding AuditFinding, files []ReviewCon
 		}
 	}
 	lower := strings.ToLower(script)
-	// Never stub/mock the call path under test.
-	for _, pattern := range []string{
-		"sys.modules[\"" + strings.ToLower(stem), "sys.modules['" + strings.ToLower(stem),
-		"mock.patch(\"" + strings.ToLower(stem), "mock.patch('" + strings.ToLower(stem),
-		"jest.mock(", "monkeypatch.setattr(" + strings.ToLower(stem),
-	} {
-		if stem != "" && strings.Contains(lower, pattern) {
+	// Never stub/mock the call path under test, including package-qualified
+	// targets and imported mock aliases.
+	if stem != "" {
+		targetMockRe := regexp.MustCompile(`(?i)(mock\.patch|patch|monkeypatch\.setattr|jest\.mock|sys\.modules\[)\s*\(?[^\n)]*` + regexp.QuoteMeta(strings.ToLower(stem)))
+		if targetMockRe.MatchString(script) {
 			return false, fmt.Errorf("script stubs or mocks the target under test")
 		}
+	}
+	if strings.Contains(lower, "jest.mock(") {
+		return false, fmt.Errorf("script stubs or mocks the target under test")
 	}
 	// Never decide the verdict by reading source as text, including via a
 	// variable holding the target path. Drivers observe runtime behavior
 	// through imports/subprocess capture instead of file reads.
 	for _, pattern := range []string{
 		"read_text", "readfilesync", "readfile(", ".read()", "read_bytes",
+		"join(open(", "list(open(", "for line in open(",
 	} {
 		if strings.Contains(lower, pattern) {
 			return false, fmt.Errorf("script reads files as text instead of observing runtime behavior; use imports or subprocess capture")
 		}
 	}
+	if openRe := regexp.MustCompile(`(?i)\bopen\s*\(`); openRe.MatchString(script) {
+		writeOpenRe := regexp.MustCompile(`(?i)\bopen\s*\([^)]*['"][wa]`)
+		if len(openRe.FindAllString(script, -1)) > len(writeOpenRe.FindAllString(script, -1)) {
+			return false, fmt.Errorf("script opens files for reading instead of observing runtime behavior; use imports or subprocess capture")
+		}
+	}
 	stubAssisted := strings.Contains(script, "STUB_ASSISTED") ||
 		strings.Contains(lower, "sys.modules[") || strings.Contains(lower, "types.moduletype") ||
-		strings.Contains(lower, "unittest.mock") || strings.Contains(lower, "magicmock")
+		strings.Contains(lower, "unittest.mock") || strings.Contains(lower, "from unittest import") ||
+		strings.Contains(lower, "mock.patch") || strings.Contains(lower, "magicmock")
 	return stubAssisted, nil
 }
 
@@ -365,14 +381,14 @@ func llmPocContext(finding AuditFinding, files []ReviewContentItem) string {
 
 func (s *pocProverService) generateLlmPoc(ctx context.Context, finding AuditFinding, files []ReviewContentItem, feedback string, attempt int) (llmPocGenerateResponse, error) {
 	reqBody, err := json.Marshal(llmPocGenerateRequest{
-		Title:         finding.Title,
-		Evidence:      truncateUTF8Runes(finding.Evidence, 4000, "..."),
+		Title:         redactSecretsInText(finding.Title),
+		Evidence:      redactSecretsInText(truncateUTF8Runes(finding.Evidence, 4000, "...")),
 		File:          finding.File,
 		Line:          finding.Line,
-		TargetExcerpt: llmPocTargetExcerpt(finding, files),
-		Context:       llmPocContext(finding, files),
-		NearestTest:   llmPocNearestTest(finding, files),
-		Feedback:      truncateUTF8Runes(feedback, 4000, "..."),
+		TargetExcerpt: maskMultilineCredentials(llmPocTargetExcerpt(finding, files)),
+		Context:       maskMultilineCredentials(llmPocContext(finding, files)),
+		NearestTest:   maskMultilineCredentials(llmPocNearestTest(finding, files)),
+		Feedback:      redactSecretsInText(truncateUTF8Runes(feedback, 4000, "...")),
 		Attempt:       attempt,
 	})
 	if err != nil {
@@ -539,6 +555,10 @@ func (s *pocProverService) runLlmPocOnce(ctx context.Context, finding AuditFindi
 			}
 			if gen.Usage != nil {
 				sess.totalTokens += gen.Usage.TotalTokens
+			}
+			if sess.oracle != "" && gen.Oracle != sess.oracle {
+				feedback = "Oracle changed across repair attempts; keep the locked oracle exactly: " + sess.oracle
+				continue
 			}
 			sess.oracle = gen.Oracle
 			sess.oracleHash = sha256Hex(gen.Oracle)[:16]

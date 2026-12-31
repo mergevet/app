@@ -781,18 +781,25 @@ class SandboxUnixHTTPServer(socketserver.ThreadingMixIn, socketserver.UnixStream
             return self.api_key.strip()
         return os.getenv("E2B_API_KEY", "").strip()
 
+    def _env(self, name: str) -> str:
+        # Public MERGEVET_* name first, legacy VERIFORGE_* fallback.
+        return (
+            os.getenv("MERGEVET_" + name, "").strip()
+            or os.getenv("VERIFORGE_" + name, "").strip()
+        )
+
     def resolve_template(self, language: str | None = None) -> str | None:
         if language == "php":
             if self.php_template is not None:
                 val = self.php_template.strip()
                 return val or DEFAULT_PHP_TEMPLATE
-            val = os.getenv("VERIFORGE_E2B_PHP_TEMPLATE", "").strip()
+            val = self._env("E2B_PHP_TEMPLATE")
             return val or DEFAULT_PHP_TEMPLATE
         if self.template is not None:
             # Explicit generic override (including empty = base image).
             val = self.template.strip()
             return val or None
-        val = os.getenv("VERIFORGE_E2B_TEMPLATE", "").strip()
+        val = self._env("E2B_TEMPLATE")
         if val:
             return val
         # Default: the prover template carries the pre-installed import
@@ -802,7 +809,7 @@ class SandboxUnixHTTPServer(socketserver.ThreadingMixIn, socketserver.UnixStream
         if self.prover_template is not None:
             val = self.prover_template.strip()
             return val or DEFAULT_PROVER_TEMPLATE
-        val = os.getenv("VERIFORGE_E2B_PROVER_TEMPLATE", "").strip()
+        val = self._env("E2B_PROVER_TEMPLATE")
         return val or DEFAULT_PROVER_TEMPLATE
 
     def resolve_lifecycle_seconds(self) -> int:

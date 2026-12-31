@@ -696,7 +696,9 @@ written to the host/container filesystem:
   `MERGEVET_E2B_PROVER_TEMPLATE`, pre-installing the common import closure
   such as pandas/jsonschema plus Go and Rust toolchains because sandbox
   runs have no internet to install dependencies at proof time; PHP runs use
-  `veriforge-php`; `MERGEVET_E2B_TEMPLATE` overrides both), and metadata
+  `veriforge-php`; `MERGEVET_E2B_TEMPLATE` overrides both; provision the
+  prover template first with `services/sandbox-runner/build_prover_template.py`
+  or point `MERGEVET_E2B_PROVER_TEMPLATE` at an existing template), and metadata
   `{"app": "mergevet-coding"}`. Sandboxes are never reused across runs and are
   always destroyed (`kill()`) in a `finally` block after the run.
 - **Broker isolation & credentials:** The broker holds `E2B_API_KEY`
