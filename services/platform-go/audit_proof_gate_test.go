@@ -665,8 +665,13 @@ func TestAuditProofGateEndToEndWithFakeSandbox(t *testing.T) {
 	if pf.ProofGate == nil || pf.ProofGate.Status != PocVerdictProven || !pf.ProofGate.Confirmed || pf.Scope != "" {
 		t.Fatalf("proven finding = %#v / %#v", pf, pf.ProofGate)
 	}
-	if sandboxRuns.Load() != 3 {
-		t.Fatalf("sandbox runs for proven finding = %d; want 3 (head + base differential + confirm)", sandboxRuns.Load())
+	// Static differential runs first in the sandbox, then the PoC
+	// differential: static + head + base + confirm.
+	if sandboxRuns.Load() != 4 {
+		t.Fatalf("sandbox runs for proven finding = %d; want 4 (static differential + head + base differential + confirm)", sandboxRuns.Load())
+	}
+	if pf.ProofGate.RepoGuard == nil || pf.ProofGate.StaticDiff == nil {
+		t.Fatalf("proven finding must carry repo_guard and static_differential metadata: %#v", pf.ProofGate)
 	}
 	if pf.ProofGate.Differential == nil || pf.ProofGate.Differential.Status != auditProofDifferentialPassed {
 		t.Fatalf("proven finding differential = %#v; want passed", pf.ProofGate.Differential)
@@ -681,8 +686,8 @@ func TestAuditProofGateEndToEndWithFakeSandbox(t *testing.T) {
 	if uf.Scope != findingScopeHardening {
 		t.Fatalf("unproven finding scope = %q; want %q (downgraded to hardening)", uf.Scope, findingScopeHardening)
 	}
-	if sandboxRuns.Load() != 4 {
-		t.Fatalf("sandbox runs after unproven finding = %d; want 4 total", sandboxRuns.Load())
+	if sandboxRuns.Load() != 5 {
+		t.Fatalf("sandbox runs after unproven finding = %d; want 5 total (head PoC only for the unproven finding; its static differential is inconclusive without a sandbox run because base reconstruction fails)", sandboxRuns.Load())
 	}
 }
 
