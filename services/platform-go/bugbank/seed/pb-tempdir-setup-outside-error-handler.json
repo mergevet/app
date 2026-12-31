@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tempdir-setup-outside-error-handler",
+  "bank": "production",
+  "language": "Python",
+  "class": "tempdir-setup-outside-error-handler",
+  "category": "resource-lifecycle",
+  "trigger": "uv-backed preflight row selected and tempdir creation raises",
+  "guard_missing": "TemporaryDirectory called before error handler",
+  "root_cause": "Uv-backed preflight row selected and tempdir creation raises; TemporaryDirectory called before error handler.",
+  "example": "preflight crashes with traceback instead of reporting issue",
+  "fix_example": "Add guard: TemporaryDirectory called before error handler.",
+  "trap": "only when temp directory unavailable.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lance0/rustbgpd",
+    "pr_number": 5557,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/lance0/rustbgpd/pull/5557#discussion_r5092179815 at tests/release/candidate_preflight.py:186. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/lance0/rustbgpd/pull/5556#discussion_r5091482555 at tests/release/candidate_preflight.py:184.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

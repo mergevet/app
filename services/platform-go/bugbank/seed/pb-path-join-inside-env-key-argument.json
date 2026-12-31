@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-path-join-inside-env-key-argument",
+  "bank": "production",
+  "language": "Python",
+  "class": "path-join-inside-env-key-argument",
+  "category": "api-contract",
+  "trigger": "public key path resolved with default expression",
+  "guard_missing": "os.path.join nested inside env var key lookup",
+  "root_cause": "Public key path resolved with default expression; os.path.join nested inside env var key lookup.",
+  "example": "env key becomes concatenated nonsense string",
+  "fix_example": "Add guard: os.path.join nested inside env var key lookup.",
+  "trap": "only default key location.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "HASKI-RAK/HASKI-Backend",
+    "pr_number": 141,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (LGPL-2.1); verbatim comment not stored. Source: https://github.com/HASKI-RAK/HASKI-Backend/pull/141#discussion_r2588927604 at service_layer/crypto/JWTKeyManagement.py:34. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (LGPL-2.1); verbatim comment not stored. Source: https://github.com/HASKI-RAK/HASKI-Backend/pull/141#discussion_r2588927583 at service_layer/crypto/JWTKeyManagement.py:25.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

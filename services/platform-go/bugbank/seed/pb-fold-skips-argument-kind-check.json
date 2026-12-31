@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fold-skips-argument-kind-check",
+  "bank": "production",
+  "language": "Rust",
+  "class": "fold-skips-argument-kind-check",
+  "category": "api-contract",
+  "trigger": "constant folding evaluates call with bool branch argument",
+  "guard_missing": "fold path skips argument kind validation",
+  "root_cause": "Constant folding evaluates call with bool branch argument; fold path skips argument kind validation.",
+  "example": "folded constant accepts bool where number expected",
+  "fix_example": "Add guard: fold path skips argument kind validation.",
+  "trap": "only compile-time folded expressions.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "LAPKB/pharmsol",
+    "pr_number": 407,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/LAPKB/pharmsol/pull/407#discussion_r4627158070 at pharmsol-dsl/src/analyze.rs:3090.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

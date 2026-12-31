@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cancel-and-replace-commands-ignored",
+  "bank": "production",
+  "language": "Rust",
+  "class": "cancel-and-replace-commands-ignored",
+  "category": "error-handling",
+  "trigger": "strategy submits cancel or replace lifecycle command",
+  "guard_missing": "no mapping to book order lifecycle applied",
+  "root_cause": "Strategy submits cancel or replace lifecycle command with no mapping to book order lifecycle applied.",
+  "example": "cancelled strategy order stays live and fills",
+  "fix_example": "Add mapping to book order lifecycle applied.",
+  "trap": "only lifecycle commands.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "joaquinbejar/IronCondor",
+    "pr_number": 79,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by joaquinbejar (MIT); verbatim comment not stored. Source: https://github.com/joaquinbejar/IronCondor/pull/79#discussion_r3593852151 at src/execution/realistic.rs:775.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

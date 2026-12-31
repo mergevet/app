@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-deprecated-command-rejects-legacy-flag",
+  "bank": "production",
+  "language": "Go",
+  "class": "deprecated-command-rejects-legacy-flag",
+  "category": "error-handling",
+  "trigger": "user runs aivm rebuild-image --force",
+  "guard_missing": "hidden deprecated command does not declare force flag",
+  "root_cause": "User runs aivm rebuild-image --force; hidden deprecated command does not declare force flag.",
+  "example": "unknown flag error hides migration message",
+  "fix_example": "Add guard: hidden deprecated command does not declare force flag.",
+  "trap": "only deprecated command legacy flag invocation.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sisimomo/aivm",
+    "pr_number": 21,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sisimomo/aivm/pull/21#discussion_r3296252534 at internal/cli/root.go:112.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-slack-provenance-uses-embedded-record-number",
+  "bank": "production",
+  "language": "Rust",
+  "class": "slack-provenance-uses-embedded-record-number",
+  "category": "error-handling",
+  "trigger": "file record embedded number tampered",
+  "guard_missing": "slack record built from embedded number not physical slot",
+  "root_cause": "File record embedded number tampered; slack record built from embedded number not physical slot.",
+  "example": "slack csv rows disagree with physical source",
+  "fix_example": "Add guard: slack record built from embedded number not physical slot.",
+  "trap": "only corrupted embedded record numbers.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Yamato-Security/juntei",
+    "pr_number": 54,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Shirofune-Security (NOASSERTION); verbatim comment not stored. Source: https://github.com/Yamato-Security/juntei/pull/54#discussion_r4429629904 at src/mft_csv.rs:413.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

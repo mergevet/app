@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-truthy-whitespace-label-drops-node-summary",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "truthy-whitespace-label-drops-node-summary",
+  "category": "error-handling",
+  "trigger": "explore node label is whitespace-only or object",
+  "guard_missing": "label truthy check precedes flattening and name check",
+  "root_cause": "Explore node label is whitespace-only or object; label truthy check precedes flattening and name check.",
+  "example": "node with real id missing from search transcript",
+  "fix_example": "Add guard: label truthy check precedes flattening and name check.",
+  "trap": "only blank or non-string labels.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/ds-dot",
+    "pr_number": 233,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/ds-dot/pull/233#discussion_r4941703308 at src/cards.ts:161.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

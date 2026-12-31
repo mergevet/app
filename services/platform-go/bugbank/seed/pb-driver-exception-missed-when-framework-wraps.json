@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-driver-exception-missed-when-framework-wraps",
+  "bank": "production",
+  "language": "Python",
+  "class": "driver-exception-missed-when-framework-wraps",
+  "category": "error-handling",
+  "trigger": "handler catches raw connector timeout but Django wraps it as database Error",
+  "guard_missing": "no catch of framework database error base alongside driver error",
+  "root_cause": "No catch of framework database error base alongside driver error.",
+  "example": "driver read timeout escapes handler and turns handled path into 500",
+  "fix_example": "Add catch of framework database error base alongside driver error.",
+  "trap": "catching one connector error while other wrapper base classes still escape.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "antgroup/ai-vision",
+    "pr_number": 617,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by webup (Apache-2.0); verbatim comment not stored. Source: https://github.com/antgroup/ai-vision/pull/617#discussion_r5081175134 at ai-vision/aivision-py-be/apps/core/views/langfuse_ingest.py:1293.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

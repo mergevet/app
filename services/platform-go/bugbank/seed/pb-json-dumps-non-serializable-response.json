@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-json-dumps-non-serializable-response",
+  "bank": "production",
+  "language": "Python",
+  "class": "json-dumps-non-serializable-response",
+  "category": "api-contract",
+  "trigger": "idempotency response contains uuid or datetime",
+  "guard_missing": "json dumps called without default encoder",
+  "root_cause": "Idempotency response contains uuid or datetime; json dumps called without default encoder.",
+  "example": "saving idempotent response raises type error",
+  "fix_example": "Add guard: json dumps called without default encoder.",
+  "trap": "only appointment response rows.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Yehia-Bou-lahia/ClinicOS",
+    "pr_number": 16,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Yehia-Bou-lahia/ClinicOS/pull/16#discussion_r3042035555 at clinic_project/database/queries/idempotency_repository.py:34.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-gc-reference-scan-swallows-read-errors",
+  "bank": "production",
+  "language": "Go",
+  "class": "gc-reference-scan-swallows-read-errors",
+  "category": "error-handling",
+  "trigger": "pinned entry meta.json read error continues and drops referenced digests",
+  "guard_missing": "no abort or skip deletion on unreadable surviving entry metadata",
+  "root_cause": "No abort or skip deletion on unreadable surviving entry metadata.",
+  "example": "transient corrupt meta makes GC delete still-needed shared layers",
+  "fix_example": "Add abort or skip deletion on unreadable surviving entry metadata.",
+  "trap": "fixing ReadDir error while per-entry read still ignored.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CMGS/cocoon",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by CMGS (MIT); verbatim comment not stored. Source: https://github.com/CMGS/cocoon/pull/49#discussion_r2832313302 at storage/local/gc_oci.go:554. Merged near-duplicate pattern: Generalized pattern from public PR review comment by CMGS (MIT); verbatim comment not stored. Source: https://github.com/CMGS/cocoon/pull/49#discussion_r2832248246 at storage/local/gc_oci.go:541.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-post-unprepare-recovery-get-enqueues-update",
+  "bank": "production",
+  "language": "Go",
+  "class": "post-unprepare-recovery-get-enqueues-update",
+  "category": "concurrency",
+  "trigger": "recovery GET finishes after Unprepare cancelled claim",
+  "guard_missing": "checkpoint membership not rechecked under mutex",
+  "root_cause": "Recovery GET finishes after Unprepare cancelled claim; checkpoint membership not rechecked under mutex.",
+  "example": "released claim gets stale device update enqueued",
+  "fix_example": "Add guard: checkpoint membership not rechecked under mutex.",
+  "trap": "only when claim still exists with same UID.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kubernetes-sigs/dra-example-driver",
+    "pr_number": 278,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kubernetes-sigs/dra-example-driver/pull/278#discussion_r4614533586 at cmd/dra-example-kubeletplugin/state.go:380.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

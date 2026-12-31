@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-field-length-validation",
+  "bank": "production",
+  "language": "Rust",
+  "class": "missing-field-length-validation",
+  "category": "api-contract",
+  "trigger": "JSON provides empty or wrong-length chain code or key",
+  "guard_missing": "no size validation after decode before use",
+  "root_cause": "JSON provides empty or wrong-length chain code or key with no size validation after decode before use.",
+  "example": "empty chain code accepted and fails later on device",
+  "fix_example": "Add size validation after decode before use.",
+  "trap": "only malformed JSON input.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hewigovens/hw-core",
+    "pr_number": 43,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/hewigovens/hw-core/pull/43#discussion_r2977435438 at crates/hw-wallet/src/btc.rs:688.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

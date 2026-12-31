@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-query-targets-missing-table-migration",
+  "bank": "production",
+  "language": "Python",
+  "class": "query-targets-missing-table-migration",
+  "category": "data-integrity",
+  "trigger": "fresh database with all migrations applied",
+  "guard_missing": "repository queries features table never created",
+  "root_cause": "Fresh database with all migrations applied; repository queries features table never created.",
+  "example": "feature repository fails at runtime",
+  "fix_example": "Add guard: repository queries features table never created.",
+  "trap": "only fresh database installs.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Yehia-Bou-lahia/ClinicOS",
+    "pr_number": 14,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Yehia-Bou-lahia/ClinicOS/pull/14#discussion_r3022596378 at clinic_project/database/queries/feature_repository.py:13.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

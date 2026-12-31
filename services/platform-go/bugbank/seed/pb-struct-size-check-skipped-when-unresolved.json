@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-struct-size-check-skipped-when-unresolved",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "struct-size-check-skipped-when-unresolved",
+  "category": "api-contract",
+  "trigger": "struct size depends on type declared later",
+  "guard_missing": "check skipped while size null never requeued",
+  "root_cause": "Struct size depends on type declared later; check skipped while size null never requeued.",
+  "example": "invalid huge sizeof constant emitted",
+  "fix_example": "Check skipped while size null never requeued.",
+  "trap": "only forward-referenced type dependencies.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "creationix/encantis",
+    "pr_number": 358,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/creationix/encantis/pull/358#discussion_r4796053963 at packages/compiler/checker.ts:6044.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

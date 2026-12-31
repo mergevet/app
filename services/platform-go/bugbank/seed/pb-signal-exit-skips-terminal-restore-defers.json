@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-signal-exit-skips-terminal-restore-defers",
+  "bank": "production",
+  "language": "Go",
+  "class": "signal-exit-skips-terminal-restore-defers",
+  "category": "error-handling",
+  "trigger": "second SIGINT swallowed and os.Exit from goroutine skips defers",
+  "guard_missing": "no forced second-signal exit and no normal driver return path",
+  "root_cause": "Second SIGINT swallowed and os.Exit from goroutine skips defers with no forced second-signal exit and no normal driver return path.",
+  "example": "terminal left raw because TUI restore defer never runs on SIGTERM",
+  "fix_example": "Add forced second-signal exit and no normal driver return path.",
+  "trap": "printing progress without handling second signal or restoring terminal.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "buchenberg/yaah",
+    "pr_number": 1668,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by buchenberg (NOASSERTION); verbatim comment not stored. Source: https://github.com/buchenberg/yaah/pull/1668#discussion_r4608484179 at cmd/yaah/session.go:656.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

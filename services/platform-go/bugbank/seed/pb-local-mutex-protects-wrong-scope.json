@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-local-mutex-protects-wrong-scope",
+  "bank": "production",
+  "language": "Go",
+  "class": "local-mutex-protects-wrong-scope",
+  "category": "concurrency",
+  "trigger": "AddURL and AddReader called concurrently",
+  "guard_missing": "mutex local to call not shared across entry points",
+  "root_cause": "AddURL and AddReader called concurrently; mutex local to call not shared across entry points.",
+  "example": "concurrent AddURL races on filter structures",
+  "fix_example": "Add guard: mutex local to call not shared across entry points.",
+  "trap": "only single-goroutine use.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "irbis-sh/zen-core",
+    "pr_number": 40,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by anfragment (MIT); verbatim comment not stored. Source: https://github.com/irbis-sh/zen-core/pull/40#discussion_r2740982340 at filter/filter.go:157.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

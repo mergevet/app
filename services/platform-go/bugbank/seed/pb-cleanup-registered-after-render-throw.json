@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cleanup-registered-after-render-throw",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "cleanup-registered-after-render-throw",
+  "category": "ui-state",
+  "trigger": "page throws during first render inside act",
+  "guard_missing": "onTestFinished hook registered after render resolves",
+  "root_cause": "Page throws during first render inside act; onTestFinished hook registered after render resolves.",
+  "example": "subscriptions and timers outlive the test",
+  "fix_example": "Add guard: onTestFinished hook registered after render resolves.",
+  "trap": "only components throwing on initial render.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nocobase/nocobase3",
+    "pr_number": 528,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by chenos (unknown); verbatim comment not stored. Source: https://github.com/nocobase/nocobase3/pull/528#discussion_r4175475323 at packages/tools/app-testing/src/client/render.tsx:182.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

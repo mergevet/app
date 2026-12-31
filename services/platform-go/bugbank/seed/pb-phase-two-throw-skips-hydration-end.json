@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-phase-two-throw-skips-hydration-end",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "phase-two-throw-skips-hydration-end",
+  "category": "ui-state",
+  "trigger": "activateAotRuntime throws at deadline in Phase 2",
+  "guard_missing": "hydrationEnd call skipped on thrown error",
+  "root_cause": "ActivateAotRuntime throws at deadline in Phase 2; hydrationEnd call skipped on thrown error.",
+  "example": "hydration-complete event permanently blocked",
+  "fix_example": "Add guard: hydrationEnd call skipped on thrown error.",
+  "trap": "only exceptions during Phase 2 activation.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/webui",
+    "pr_number": 823,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mddinbox (MIT); verbatim comment not stored. Source: https://github.com/microsoft/webui/pull/823#discussion_r5071726276 at packages/webui-framework/src/element.ts:1985.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

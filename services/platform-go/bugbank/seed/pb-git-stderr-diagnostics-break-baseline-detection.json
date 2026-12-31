@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-git-stderr-diagnostics-break-baseline-detection",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "git-stderr-diagnostics-break-baseline-detection",
+  "category": "concurrency",
+  "trigger": "git trace env writes diagnostics before fatal error",
+  "guard_missing": "stderr inspected by prefix and emptiness",
+  "root_cause": "Git trace env writes diagnostics before fatal error; stderr inspected by prefix and emptiness.",
+  "example": "non-git directory baseline rejected when GIT_TRACE set",
+  "fix_example": "Add guard: stderr inspected by prefix and emptiness.",
+  "trap": "only git invocations emitting stderr diagnostics.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/ds-dot",
+    "pr_number": 178,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/ds-dot/pull/178#discussion_r4811015485 at src/artifacts.ts:995.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

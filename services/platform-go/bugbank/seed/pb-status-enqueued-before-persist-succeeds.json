@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-status-enqueued-before-persist-succeeds",
+  "bank": "production",
+  "language": "Go",
+  "class": "status-enqueued-before-persist-succeeds",
+  "category": "api-contract",
+  "trigger": "CDI or checkpoint write fails during prepare",
+  "guard_missing": "enqueue called before durable writes complete",
+  "root_cause": "CDI or checkpoint write fails during prepare; enqueue called before durable writes complete.",
+  "example": "incorrect status published to kubelet plugin",
+  "fix_example": "Add guard: enqueue called before durable writes complete.",
+  "trap": "only failed write path.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kubernetes-sigs/dra-example-driver",
+    "pr_number": 278,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bart0sh (Apache-2.0); verbatim comment not stored. Source: https://github.com/kubernetes-sigs/dra-example-driver/pull/278#discussion_r4152841374 at cmd/dra-example-kubeletplugin/state.go:183.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

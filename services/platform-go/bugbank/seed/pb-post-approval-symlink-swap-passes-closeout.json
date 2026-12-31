@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-post-approval-symlink-swap-passes-closeout",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "post-approval-symlink-swap-passes-closeout",
+  "category": "security",
+  "trigger": "approved file replaced by placeholder symlink with same bytes",
+  "guard_missing": "placeholder skip allows symlink not in snapshot",
+  "root_cause": "Approved file replaced by placeholder symlink with same bytes; placeholder skip allows symlink not in snapshot.",
+  "example": "closeout accepts symlink swap after approval",
+  "fix_example": "Add guard: placeholder skip allows symlink not in snapshot.",
+  "trap": "only files covered by earlier directory scope.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/ds-dot",
+    "pr_number": 183,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/ds-dot/pull/183#discussion_r4811782609 at src/service.ts:6546.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

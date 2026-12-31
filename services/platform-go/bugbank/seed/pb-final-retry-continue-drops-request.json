@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-final-retry-continue-drops-request",
+  "bank": "production",
+  "language": "Python",
+  "class": "final-retry-continue-drops-request",
+  "category": "error-handling",
+  "trigger": "401 on last retry iteration continues out of loop returning None",
+  "guard_missing": "no refresh-and-final-request or error after retries exhausted",
+  "root_cause": "401 on last retry iteration continues out of loop returning None with no refresh-and-final-request or error after retries exhausted.",
+  "example": "token refreshed on final attempt never used function silently returns None",
+  "fix_example": "Add refresh-and-final-request or error after retries exhausted.",
+  "trap": "looping for range(retries) where continue skips final post-loop attempt.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AnthropicBots/hiero-bot-py",
+    "pr_number": 228,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by BHUVANSH855 (MIT); verbatim comment not stored. Source: https://github.com/AnthropicBots/hiero-bot-py/pull/228#discussion_r4585354702 at app/github/client.py:1.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

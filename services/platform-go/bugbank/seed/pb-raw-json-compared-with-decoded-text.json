@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-raw-json-compared-with-decoded-text",
+  "bank": "production",
+  "language": "Python",
+  "class": "raw-json-compared-with-decoded-text",
+  "category": "api-contract",
+  "trigger": "session search falls back to langfuse io values",
+  "guard_missing": "generated decoded copies removed before matching",
+  "root_cause": "Session search falls back to langfuse io values; generated decoded copies removed before matching.",
+  "example": "matcher compares raw json string fails to match",
+  "fix_example": "Add guard: generated decoded copies removed before matching.",
+  "trap": "only fallback path over io attributes.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "antgroup/ai-vision",
+    "pr_number": 591,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by webup (Apache-2.0); verbatim comment not stored. Source: https://github.com/antgroup/ai-vision/pull/591#discussion_r5094198932 at ai-vision/aivision-py-be/apps/core/views/langfuse_ingest.py:853.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

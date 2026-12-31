@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-deserialization-bypasses-id-format-invariant",
+  "bank": "production",
+  "language": "Rust",
+  "class": "deserialization-bypasses-id-format-invariant",
+  "category": "api-contract",
+  "trigger": "malformed manifest deserializes arbitrary RunId string",
+  "guard_missing": "Deserialize and from_hex skip hex validation",
+  "root_cause": "Malformed manifest deserializes arbitrary RunId string; Deserialize and from_hex skip hex validation.",
+  "example": "invalid directory and join key accepted",
+  "fix_example": "Add guard: Deserialize and from_hex skip hex validation.",
+  "trap": "only untrusted or malformed manifests.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "joaquinbejar/IronCondor",
+    "pr_number": 87,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by joaquinbejar (MIT); verbatim comment not stored. Source: https://github.com/joaquinbejar/IronCondor/pull/87#discussion_r3605527803 at src/bundle/schema.rs:118.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

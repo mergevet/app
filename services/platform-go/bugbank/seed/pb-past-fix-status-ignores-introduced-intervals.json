@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-past-fix-status-ignores-introduced-intervals",
+  "bank": "production",
+  "language": "Go",
+  "class": "past-fix-status-ignores-introduced-intervals",
+  "category": "error-handling",
+  "trigger": "introduced 2.0.0 after fix 1.1.0 with installed 2.1.0",
+  "guard_missing": "selector compares fixed events only skips introduced",
+  "root_cause": "Introduced 2.0.0 after fix 1.1.0 with installed 2.1.0; selector compares fixed events only skips introduced.",
+  "example": "affected package marked installed version fixed",
+  "fix_example": "Add guard: selector compares fixed events only skips introduced.",
+  "trap": "only open vulnerable intervals after fixed event.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nais/v13s",
+    "pr_number": 503,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/nais/v13s/pull/503#discussion_r4346763284 at internal/sources/osv/fetcher.go:292.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

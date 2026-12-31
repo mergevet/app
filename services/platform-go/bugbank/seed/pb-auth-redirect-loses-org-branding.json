@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-auth-redirect-loses-org-branding",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "auth-redirect-loses-org-branding",
+  "category": "security",
+  "trigger": "sign-in page redirects to auth subdomain",
+  "guard_missing": "org lookup from host runs after redirect to system host",
+  "root_cause": "Sign-in page redirects to auth subdomain; org lookup from host runs after redirect to system host.",
+  "example": "branded sign-in always shows default branding",
+  "fix_example": "Add guard: org lookup from host runs after redirect to system host.",
+  "trap": "only non-auth host visits.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "TutlyLabs/Tutly",
+    "pr_number": 90,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/TutlyLabs/Tutly/pull/90#discussion_r2836697982 at apps/web/src/app/(public)/sign-in/page.tsx:20.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "redirect-credential-leak"
+    ]
+  }
+}

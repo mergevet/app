@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-milestone-count-includes-later-merges",
+  "bank": "production",
+  "language": "Python",
+  "class": "milestone-count-includes-later-merges",
+  "category": "error-handling",
+  "trigger": "multiple milestone notices pending out of order",
+  "guard_missing": "count includes merges after notice pr number",
+  "root_cause": "Multiple milestone notices pending out of order; count includes merges after notice pr number.",
+  "example": "earlier PR claims milestone crossed by later PR",
+  "fix_example": "Add guard: count includes merges after notice pr number.",
+  "trap": "only out-of-order notice processing.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AnthropicBots/hiero-bot-py",
+    "pr_number": 260,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by BHUVANSH855 (MIT); verbatim comment not stored. Source: https://github.com/AnthropicBots/hiero-bot-py/pull/260#discussion_r4877480733 at app/workflows/milestone_notices.py:1.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

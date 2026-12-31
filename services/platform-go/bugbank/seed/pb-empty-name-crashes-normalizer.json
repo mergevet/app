@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-name-crashes-normalizer",
+  "bank": "production",
+  "language": "Python",
+  "class": "empty-name-crashes-normalizer",
+  "category": "error-handling",
+  "trigger": "empty project name or root target passed",
+  "guard_missing": "no empty-string guard before indexing name[0]",
+  "root_cause": "Empty project name or root target passed with no empty-string guard before indexing name[0].",
+  "example": "--project-name empty string raises IndexError",
+  "fix_example": "Add empty-string guard before indexing name[0].",
+  "trap": "only non-default name inputs.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Jebel-Quant/rhiza-cli",
+    "pr_number": 562,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Jebel-Quant/rhiza-cli/pull/562#discussion_r3492130531 at src/rhiza/commands/_init_helpers.py:39.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

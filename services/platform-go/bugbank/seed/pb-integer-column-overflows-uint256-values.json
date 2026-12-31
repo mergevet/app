@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-integer-column-overflows-uint256-values",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "integer-column-overflows-uint256-values",
+  "category": "error-handling",
+  "trigger": "portal event amount or index stored",
+  "guard_missing": "postgres int8 column holds uint256 value",
+  "root_cause": "Portal event amount or index stored; postgres int8 column holds uint256 value.",
+  "example": "token amounts above 9e18 overflow column",
+  "fix_example": "Add guard: postgres int8 column holds uint256 value.",
+  "trap": "only large token amounts.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aztec-scan/chicmoz",
+    "pr_number": 643,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/aztec-scan/chicmoz/pull/643#discussion_r3334264243 at services/explorer-api/src/svcs/database/schema/l1/fee-juice-portal-deposit.ts:38.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

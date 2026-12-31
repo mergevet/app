@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-host-dispatcher-timeout-truncates-service-timeout-rust",
+  "bank": "production",
+  "language": "Rust",
+  "class": "host-dispatcher-timeout-truncates-service-timeout",
+  "category": "error-handling",
+  "trigger": "sandbox container exec command runs longer than 30 seconds",
+  "guard_missing": "service call wrapped in fixed host operation timeout",
+  "root_cause": "Sandbox container exec command runs longer than 30 seconds; service call wrapped in fixed host operation timeout.",
+  "example": "configured 600s timeout ignored and caller gets timeout error",
+  "fix_example": "Add guard: service call wrapped in fixed host operation timeout.",
+  "trap": "only sandbox service calls exceeding host timeout.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "whatevertogo/astrcodey",
+    "pr_number": 116,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by whatevertogo (NOASSERTION); verbatim comment not stored. Source: https://github.com/whatevertogo/astrcodey/pull/116#discussion_r5028975648 at crates/astrcode-extension-sandbox/src/services.rs:142. Merged near-duplicate pattern: Generalized pattern from public PR review comment by nickheyer (MIT); verbatim comment not stored. Source: https://github.com/discohaus/discopanel/pull/103#discussion_r3385785078 at internal/command/sender.go:98.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

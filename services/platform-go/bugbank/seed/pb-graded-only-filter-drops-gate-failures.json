@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-graded-only-filter-drops-gate-failures",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "graded-only-filter-drops-gate-failures",
+  "category": "error-handling",
+  "trigger": "trials with ungraded gate failures exist",
+  "guard_missing": "report selects only graded runs for table",
+  "root_cause": "Trials with ungraded gate failures exist; report selects only graded runs for table.",
+  "example": "comparison claims significance from partial denominators",
+  "fix_example": "Add guard: report selects only graded runs for table.",
+  "trap": "only when gate failures lack grade.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pentaho/hv-uikit-react",
+    "pr_number": 5318,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/pentaho/hv-uikit-react/pull/5318#discussion_r4699060001 at packages/cli/evals/report.ts:212.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

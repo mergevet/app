@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unix-socket-endpoint-assumed-local-namespace",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unix-socket-endpoint-assumed-local-namespace",
+  "category": "error-handling",
+  "trigger": "unix socket daemon in another network namespace",
+  "guard_missing": "local_daemon assumes all unix sockets local",
+  "root_cause": "Unix socket daemon in another network namespace; local_daemon assumes all unix sockets local.",
+  "example": "missing IPv6 bind warning silently suppressed",
+  "fix_example": "Add guard: local_daemon assumes all unix sockets local.",
+  "trap": "only unix socket endpoints crossing namespaces.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lance0/rustbgpd",
+    "pr_number": 5599,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/lance0/rustbgpd/pull/5599#discussion_r5102411491 at crates/cli/src/commands/doctor.rs:3845.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

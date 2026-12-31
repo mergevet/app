@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-server-only-failure-shown-as-confirmed",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "server-only-failure-shown-as-confirmed",
+  "category": "error-handling",
+  "trigger": "model call failed with only server spans",
+  "guard_missing": "early return labels displayed result failed",
+  "root_cause": "Model call failed with only server spans; early return labels displayed result failed.",
+  "example": "browser-confirmed verdict shown without browser report",
+  "fix_example": "Add guard: early return labels displayed result failed.",
+  "trap": "only server-only failures.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "antgroup/ai-vision",
+    "pr_number": 626,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by longbingljw (Apache-2.0); verbatim comment not stored. Source: https://github.com/antgroup/ai-vision/pull/626#discussion_r5082895320 at ai-vision/vfe/src/components/traces/assistant/observability/api.ts:29.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

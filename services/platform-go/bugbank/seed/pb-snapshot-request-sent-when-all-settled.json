@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-snapshot-request-sent-when-all-settled",
+  "bank": "production",
+  "language": "Python",
+  "class": "snapshot-request-sent-when-all-settled",
+  "category": "data-integrity",
+  "trigger": "turn edits only test files so first look settles all",
+  "guard_missing": "request and loop run without checking settled result",
+  "root_cause": "Turn edits only test files so first look settles all; request and loop run without checking settled result.",
+  "example": "snapshot built server-side and never read",
+  "fix_example": "Add guard: request and loop run without checking settled result.",
+  "trap": "only turns where first look settles every file.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "topoteretes/cognee-integrations",
+    "pr_number": 755,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ArmagedonFlamer (Apache-2.0); verbatim comment not stored. Source: https://github.com/topoteretes/cognee-integrations/pull/755#discussion_r4945792634 at integrations/claude-code/scripts/_review.py:318.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

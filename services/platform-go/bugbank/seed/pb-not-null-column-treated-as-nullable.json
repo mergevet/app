@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-not-null-column-treated-as-nullable",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "not-null-column-treated-as-nullable",
+  "category": "api-contract",
+  "trigger": "pending rss source created before bot user",
+  "guard_missing": "schema bot_user_id not null while updater later fills it",
+  "root_cause": "Pending rss source created before bot user; schema bot_user_id not null while updater later fills it.",
+  "example": "insert fails until bot user exists",
+  "fix_example": "Add guard: schema bot_user_id not null while updater later fills it.",
+  "trap": "only sources saved before bot provisioning.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ozziest/rawfeed.social",
+    "pr_number": 91,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/ozziest/rawfeed.social/pull/91#discussion_r3038842588 at migrations/20260405190009_create_rss_sources.js:6.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

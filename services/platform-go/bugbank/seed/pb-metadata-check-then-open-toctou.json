@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-metadata-check-then-open-toctou",
+  "bank": "production",
+  "language": "Rust",
+  "class": "metadata-check-then-open-toctou",
+  "category": "concurrency",
+  "trigger": "symlink swapped between metadata check and open",
+  "guard_missing": "check and open use different file handles",
+  "root_cause": "Symlink swapped between metadata check and open; check and open use different file handles.",
+  "example": "larger substituted manifest bypasses resource ceiling",
+  "fix_example": "Check and open use different file handles.",
+  "trap": "only when path replaced concurrently.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "joaquinbejar/IronCondor",
+    "pr_number": 89,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by joaquinbejar (MIT); verbatim comment not stored. Source: https://github.com/joaquinbejar/IronCondor/pull/89#discussion_r3605527997 at src/bundle/reader.rs:299.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-id-format-changed-lookups-not-updated",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "id-format-changed-lookups-not-updated",
+  "category": "resource-lifecycle",
+  "trigger": "character ids now include index suffix",
+  "guard_missing": "lookup and delete still match old format",
+  "root_cause": "Character ids now include index suffix; lookup and delete still match old format.",
+  "example": "get or delete fails to find saved character",
+  "fix_example": "Add guard: lookup and delete still match old format.",
+  "trap": "only newly generated mock ids.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gvorbeck/codex-quest",
+    "pr_number": 541,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (CC-BY-SA-4.0); verbatim comment not stored. Source: https://github.com/gvorbeck/codex-quest/pull/541#discussion_r2364283163 at src/services/characters.mock.ts:85.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

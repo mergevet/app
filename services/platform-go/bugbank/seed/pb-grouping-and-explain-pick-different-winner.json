@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-grouping-and-explain-pick-different-winner",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "grouping-and-explain-pick-different-winner",
+  "category": "error-handling",
+  "trigger": "saved reference rate overridden by later open interval",
+  "guard_missing": "grouping chooses different winning entry than explain",
+  "root_cause": "Saved reference rate overridden by later open interval; grouping chooses different winning entry than explain.",
+  "example": "current rate shown as 2.5 while marked overridden",
+  "fix_example": "Add guard: grouping chooses different winning entry than explain.",
+  "trap": "only groups with multiple overlapping price intervals.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "antgroup/ai-vision",
+    "pr_number": 659,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by webup (Apache-2.0); verbatim comment not stored. Source: https://github.com/antgroup/ai-vision/pull/659#discussion_r5098191104 at ai-vision/vfe/src/features/model-pricing/ruleGrouping.ts:125.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

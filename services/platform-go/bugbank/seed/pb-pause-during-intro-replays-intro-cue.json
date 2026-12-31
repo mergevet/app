@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pause-during-intro-replays-intro-cue",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "pause-during-intro-replays-intro-cue",
+  "category": "security",
+  "trigger": "pause pressed while level intro cue still playing",
+  "guard_missing": "resume cues intro again when level music undefined",
+  "root_cause": "Pause pressed while level intro cue still playing; resume cues intro again when level music undefined.",
+  "example": "intro replays instead of continuing level music",
+  "fix_example": "Add guard: resume cues intro again when level music undefined.",
+  "trap": "only pause during intro.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "manix84/time-pilot",
+    "pr_number": 58,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/manix84/time-pilot/pull/58#discussion_r3257723666 at src/game/__tests__/time-pilot.test.ts:645.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-client-supplied-stats-inflate-plausibility-budget",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "client-supplied-stats-inflate-plausibility-budget",
+  "category": "api-contract",
+  "trigger": "client submits inflated Era stat string",
+  "guard_missing": "budget computed from free-form stats text",
+  "root_cause": "Client submits inflated Era stat string; budget computed from free-form stats text.",
+  "example": "arbitrarily high score passes plausibility check",
+  "fix_example": "Add guard: budget computed from free-form stats text.",
+  "trap": "only attacker-controlled stat strings.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "manix84/time-pilot",
+    "pr_number": 62,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/manix84/time-pilot/pull/62#discussion_r3277719552 at server/high-score-server.mjs:395.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

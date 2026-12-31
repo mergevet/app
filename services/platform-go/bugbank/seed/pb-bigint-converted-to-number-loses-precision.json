@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-bigint-converted-to-number-loses-precision",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "bigint-converted-to-number-loses-precision",
+  "category": "data-integrity",
+  "trigger": "sparkbar normalizes bigint balances via Number",
+  "guard_missing": "no bigint safe ratio computation",
+  "root_cause": "Sparkbar normalizes bigint balances via Number with no bigint safe ratio computation.",
+  "example": "1e18 base unit balances overflow number precision",
+  "fix_example": "Add bigint safe ratio computation.",
+  "trap": "only large balances.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aztec-scan/chicmoz",
+    "pr_number": 627,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/aztec-scan/chicmoz/pull/627#discussion_r3234576178 at services/explorer-ui-v2/src/pages/address-details/index.tsx:188.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

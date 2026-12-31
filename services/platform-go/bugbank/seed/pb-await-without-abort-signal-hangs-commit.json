@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-await-without-abort-signal-hangs-commit",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "await-without-abort-signal-hangs-commit",
+  "category": "concurrency",
+  "trigger": "navigation superseded while lazy chunk stalls",
+  "guard_missing": "bare await lazyReady ignores navigation signal",
+  "root_cause": "Navigation superseded while lazy chunk stalls; bare await lazyReady ignores navigation signal.",
+  "example": "commitWithData stays pending and cleanup never runs",
+  "fix_example": "Add guard: bare await lazyReady ignores navigation signal.",
+  "trap": "only superseded navigations with slow lazy chunks.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/webui",
+    "pr_number": 823,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mddinbox (MIT); verbatim comment not stored. Source: https://github.com/microsoft/webui/pull/823#discussion_r5070736563 at packages/webui-delivery/src/router-core.ts:1078.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

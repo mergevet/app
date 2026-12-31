@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-deleted-parent-sequence-mismatch-hides-child",
+  "bank": "production",
+  "language": "Rust",
+  "class": "deleted-parent-sequence-mismatch-hides-child",
+  "category": "resource-lifecycle",
+  "trigger": "deleted directory sequence incremented on free",
+  "guard_missing": "parent lookup uses exact sequence in key",
+  "root_cause": "Deleted directory sequence incremented on free; parent lookup uses exact sequence in key.",
+  "example": "deleted gpo payload children never found",
+  "fix_example": "Add guard: parent lookup uses exact sequence in key.",
+  "trap": "only children of deleted directories.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Yamato-Security/juntei",
+    "pr_number": 84,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Shirofune-Security (NOASSERTION); verbatim comment not stored. Source: https://github.com/Yamato-Security/juntei/pull/84#discussion_r4437475510 at src/persistence_hunter/file_checks/gpo.rs:406.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

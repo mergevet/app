@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-type-ignores-nullable-backend-response",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "type-ignores-nullable-backend-response",
+  "category": "api-contract",
+  "trigger": "backend returns null user payload",
+  "guard_missing": "context type declared non-nullable while response can be null",
+  "root_cause": "Backend returns null user payload; context type declared non-nullable while response can be null.",
+  "example": "null user propagates into non-null typed context",
+  "fix_example": "Add guard: context type declared non-nullable while response can be null.",
+  "trap": "only endpoints that can return null body.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "opengovsg/askgovsg",
+    "pr_number": 889,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by LoneRifle (NOASSERTION); verbatim comment not stored. Source: https://github.com/opengovsg/askgovsg/pull/889#discussion_r760729555 at client/src/contexts/AuthContext.tsx:10.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

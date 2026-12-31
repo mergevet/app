@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-filtered-rows-still-counted-in-pagination",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "filtered-rows-still-counted-in-pagination",
+  "category": "ui-state",
+  "trigger": "timeline includes non-finalized deposits whose render returns null rows",
+  "guard_missing": "no filtering before length, pagination, and tab count computation",
+  "root_cause": "Timeline includes non-finalized deposits whose render returns null rows with no filtering before length, pagination, and tab count computation.",
+  "example": "empty pages and inflated tab counts when hidden rows split page",
+  "fix_example": "Add filtering before length, pagination, and tab count computation.",
+  "trap": "hiding rows in render while leaving source list length unchanged.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aztec-scan/chicmoz",
+    "pr_number": 643,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/aztec-scan/chicmoz/pull/643#discussion_r3334264041 at services/explorer-ui-v2/src/pages/address-details/index.tsx:116. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/aztec-scan/chicmoz/pull/643#discussion_r3334263999 at services/explorer-ui-v2/src/pages/contract-instance/index.tsx:124. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/aztec-scan/chicmoz/pull/643#discussion_r3334264078 at services/explorer-ui-v2/src/pages/contract-instance/index.tsx:116.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

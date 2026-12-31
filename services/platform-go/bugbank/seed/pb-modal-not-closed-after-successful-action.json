@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-modal-not-closed-after-successful-action",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "modal-not-closed-after-successful-action",
+  "category": "ui-state",
+  "trigger": "spell added and form reset succeeds",
+  "guard_missing": "onClose never called after handleReset",
+  "root_cause": "Spell added and form reset succeeds; onClose never called after handleReset.",
+  "example": "modal stays open after adding spell",
+  "fix_example": "Add guard: onClose never called after handleReset.",
+  "trap": "only successful spell add.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gvorbeck/codex-quest",
+    "pr_number": 553,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (CC-BY-SA-4.0); verbatim comment not stored. Source: https://github.com/gvorbeck/codex-quest/pull/553#discussion_r2510792958 at src/components/domain/spells/CustomSpellModal.tsx:116.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

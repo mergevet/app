@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-legacy-card-skips-pending-notification-retry",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "legacy-card-skips-pending-notification-retry",
+  "category": "error-handling",
+  "trigger": "legacy approval card has notificationPending answer",
+  "guard_missing": "legacy branch returns before retry UI",
+  "root_cause": "Legacy approval card has notificationPending answer; legacy branch returns before retry UI.",
+  "example": "failed card reply cannot be resent after upgrade",
+  "fix_example": "Add guard: legacy branch returns before retry UI.",
+  "trap": "only legacy cards with pending notification.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/ds-dot",
+    "pr_number": 233,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/ds-dot/pull/233#discussion_r4933128936 at src/card-client.tsx:401.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

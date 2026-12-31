@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-generation-close-aborts-valid-reply",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stale-generation-close-aborts-valid-reply",
+  "category": "error-handling",
+  "trigger": "restart closes previous generation waiters",
+  "guard_missing": "waiters closed by new generation instead of reader",
+  "root_cause": "Restart closes previous generation waiters; waiters closed by new generation instead of reader.",
+  "example": "pending request fails with stale generation error",
+  "fix_example": "Add guard: waiters closed by new generation instead of reader.",
+  "trap": "only during sidecar restart.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SakanaAI/SakanaCode",
+    "pr_number": 140,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jinhyunchun (Apache-2.0); verbatim comment not stored. Source: https://github.com/SakanaAI/SakanaCode/pull/140#discussion_r5075380966 at core/src/tools/sidecar_host.rs:202.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

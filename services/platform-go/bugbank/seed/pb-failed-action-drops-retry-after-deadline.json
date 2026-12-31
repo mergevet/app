@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-action-drops-retry-after-deadline",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "failed-action-drops-retry-after-deadline",
+  "category": "error-handling",
+  "trigger": "failed pause action cancels query and restores old state",
+  "guard_missing": "no retained retry-after deadline across failed action",
+  "root_cause": "Failed pause action cancels query and restores old state with no retained retry-after deadline across failed action.",
+  "example": "429 retry-after 60 lost then polling resumes early",
+  "fix_example": "Add retained retry-after deadline across failed action.",
+  "trap": "only after failed action mid-backoff.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "antgroup/ai-vision",
+    "pr_number": 566,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by longbingljw (Apache-2.0); verbatim comment not stored. Source: https://github.com/antgroup/ai-vision/pull/566#discussion_r5071502969 at ai-vision/vfe/src/features/telemetry-import/TelemetryImportJobDetail.tsx:392.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

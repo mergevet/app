@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-projection-version-after-rule-change",
+  "bank": "production",
+  "language": "Python",
+  "class": "stale-projection-version-after-rule-change",
+  "category": "concurrency",
+  "trigger": "trace summary recomputed with new cost rules",
+  "guard_missing": "projection version left unchanged after upgrade",
+  "root_cause": "Trace summary recomputed with new cost rules; projection version left unchanged after upgrade.",
+  "example": "queries serve old stored amounts",
+  "fix_example": "Add guard: projection version left unchanged after upgrade.",
+  "trap": "only pre-upgrade stored summaries.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "antgroup/ai-vision",
+    "pr_number": 610,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by webup (Apache-2.0); verbatim comment not stored. Source: https://github.com/antgroup/ai-vision/pull/610#discussion_r5074850767 at ai-vision/aivision-py-be/apps/core/trace_query/semantics/usage.py:414.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

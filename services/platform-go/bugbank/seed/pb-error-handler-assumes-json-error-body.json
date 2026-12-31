@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-error-handler-assumes-json-error-body",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "error-handler-assumes-json-error-body",
+  "category": "error-handling",
+  "trigger": "token server returns non-json error body like 404 text",
+  "guard_missing": "response data accessed as structured error object",
+  "root_cause": "Token server returns non-json error body like 404 text; response data accessed as structured error object.",
+  "example": "app crashes when data is Not found string",
+  "fix_example": "Add guard: response data accessed as structured error object.",
+  "trap": "only non-json error responses.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "twilio/twilio-video-diagnostics-react-app",
+    "pr_number": 38,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by timmydoza (Apache-2.0); verbatim comment not stored. Source: https://github.com/twilio/twilio-video-diagnostics-react-app/pull/38#discussion_r830208675 at src/components/AppStateProvider/AppStateProvider.tsx:378.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-resume-check-missing-resent-whole-upload",
+  "bank": "production",
+  "language": "Rust",
+  "class": "resume-check-missing-resent-whole-upload",
+  "category": "error-handling",
+  "trigger": "pin wait times out after import object exists",
+  "guard_missing": "retain checks pin without checking object first",
+  "root_cause": "Pin wait times out after import object exists; retain checks pin without checking object first.",
+  "example": "next run resends every part of car",
+  "fix_example": "Add guard: retain checks pin without checking object first.",
+  "trap": "only pin timeout retries.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "elephant-xyz/elephant-cli",
+    "pr_number": 396,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by AyaMoustafaFahmy (unknown); verbatim comment not stored. Source: https://github.com/elephant-xyz/elephant-cli/pull/396#discussion_r5090856184 at src/upload.rs:316.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

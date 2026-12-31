@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-binary-raises-uncaught-filenotfound",
+  "bank": "production",
+  "language": "Python",
+  "class": "missing-binary-raises-uncaught-filenotfound",
+  "category": "error-handling",
+  "trigger": "subprocess launch of uvx raises FileNotFoundError bypassing planned RuntimeError",
+  "guard_missing": "no catch of OSError around subprocess call with actionable message",
+  "root_cause": "Subprocess launch of uvx raises FileNotFoundError bypassing planned RuntimeError with no catch of OSError around subprocess call with actionable message.",
+  "example": "missing uvx path crashes audit instead of documented exit code",
+  "fix_example": "Add catch of OSError around subprocess call with actionable message.",
+  "trap": "handling timeout and return code but not binary lookup failure.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Jebel-Quant/rhiza-cli",
+    "pr_number": 555,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Jebel-Quant/rhiza-cli/pull/555#discussion_r3488321182 at .rhiza/utils/suppression_report.py:141. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Jebel-Quant/rhiza-cli/pull/511#discussion_r3319382153 at .rhiza/utils/suppression_audit.py:214.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

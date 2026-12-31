@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-first-pool-error-skips-second-pool-rust",
+  "bank": "production",
+  "language": "Rust",
+  "class": "first-pool-error-skips-second-pool",
+  "category": "error-handling",
+  "trigger": "legacy pool sync returns error on stale lease",
+  "guard_missing": "question mark skips syncing private pool",
+  "root_cause": "Legacy pool sync returns error on stale lease; question mark skips syncing private pool.",
+  "example": "private network vms get no dhcp address",
+  "fix_example": "Add guard: question mark skips syncing private pool.",
+  "trap": "only legacy pool failing first.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SteelCrab/firecrab",
+    "pr_number": 604,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by SteelCrab (Apache-2.0); verbatim comment not stored. Source: https://github.com/SteelCrab/firecrab/pull/604#discussion_r4957193644 at firecrab-helper/src/dhcp.rs:701. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kubernetes-sigs/dra-example-driver/pull/278#discussion_r4613307422 at cmd/dra-example-kubeletplugin/state.go:311.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

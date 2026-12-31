@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-wrong-kubebuilder-annotation-syntax",
+  "bank": "production",
+  "language": "Go",
+  "class": "wrong-kubebuilder-annotation-syntax",
+  "category": "api-contract",
+  "trigger": "crd generated from wrong default annotation",
+  "guard_missing": "colon-equals used instead of equals",
+  "root_cause": "Crd generated from wrong default annotation; colon-equals used instead of equals.",
+  "example": "workspace namespace default stays empty",
+  "fix_example": "Add guard: colon-equals used instead of equals.",
+  "trap": "only wrong annotation syntax.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "otterscale/otterscale-operator",
+    "pr_number": 62,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/otterscale/otterscale-operator/pull/62#discussion_r2766903247 at api/tenant/v1alpha1/workspace_types.go:116.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

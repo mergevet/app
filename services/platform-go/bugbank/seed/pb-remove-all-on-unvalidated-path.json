@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-remove-all-on-unvalidated-path",
+  "bank": "production",
+  "language": "Go",
+  "class": "remove-all-on-unvalidated-path",
+  "category": "api-contract",
+  "trigger": "index data corrupted produces old layout path",
+  "guard_missing": "RemoveAll called without checking under layout root",
+  "root_cause": "Index data corrupted produces old layout path; RemoveAll called without checking under layout root.",
+  "example": "unintended directories deleted outside store",
+  "fix_example": "Add guard: RemoveAll called without checking under layout root.",
+  "trap": "only corrupted index entries.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CMGS/cocoon",
+    "pr_number": 55,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by CMGS (MIT); verbatim comment not stored. Source: https://github.com/CMGS/cocoon/pull/55#discussion_r2836093539 at oci/store.go:299.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

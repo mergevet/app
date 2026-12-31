@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-default-constructor-panics-on-missing-dir",
+  "bank": "production",
+  "language": "Rust",
+  "class": "default-constructor-panics-on-missing-dir",
+  "category": "error-handling",
+  "trigger": "storage default called without write access",
+  "guard_missing": "default implementation panics instead of returning error",
+  "root_cause": "Storage default called without write access; default implementation panics instead of returning error.",
+  "example": "library panics in normal read-only environments",
+  "fix_example": "Add guard: default implementation panics instead of returning error.",
+  "trap": "only default construction.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "grandinetech/lean",
+    "pr_number": 108,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ArtiomTr (MIT); verbatim comment not stored. Source: https://github.com/grandinetech/lean/pull/108#discussion_r3612920923 at lean_client/storage/src/lib.rs:322.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

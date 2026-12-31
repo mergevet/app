@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retired-alias-subgroup-treated-as-unknown",
+  "bank": "production",
+  "language": "Rust",
+  "class": "retired-alias-subgroup-treated-as-unknown",
+  "category": "api-contract",
+  "trigger": "in-flight subgroup arrives for retired track alias during layer switch",
+  "guard_missing": "retired alias not distinguished from unknown waiting alias",
+  "root_cause": "In-flight subgroup arrives for retired track alias during layer switch; retired alias not distinguished from unknown waiting alias.",
+  "example": "old low-quality stream buffered as waiting_for_alias",
+  "fix_example": "Add guard: retired alias not distinguished from unknown waiting alias.",
+  "trap": "only streams for retired aliases.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Leonezz/media-server",
+    "pr_number": 135,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Leonezz (unknown); verbatim comment not stored. Source: https://github.com/Leonezz/media-server/pull/135#discussion_r4967573732 at proto/moq/src/moqt_engine/data_streams.rs:252.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

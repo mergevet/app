@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-csp-blocks-kakaomap-sdk-script",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "csp-blocks-kakaomap-sdk-script",
+  "category": "security",
+  "trigger": "page loads kakao maps sdk script",
+  "guard_missing": "csp header script-src lacks dapi.kakao.com",
+  "root_cause": "Page loads kakao maps sdk script; csp header script-src lacks dapi.kakao.com.",
+  "example": "browser refuses to load maps sdk script",
+  "fix_example": "Add guard: csp header script-src lacks dapi.kakao.com.",
+  "trap": "only csp directives missing kakao domain.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wafflestudio/csereal-web",
+    "pr_number": 257,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lchanss (unknown); verbatim comment not stored. Source: https://github.com/wafflestudio/csereal-web/pull/257#discussion_r1719277966 at middleware.ts:22.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

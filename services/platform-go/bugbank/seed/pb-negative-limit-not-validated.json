@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-negative-limit-not-validated",
+  "bank": "production",
+  "language": "Python",
+  "class": "negative-limit-not-validated",
+  "category": "api-contract",
+  "trigger": "caller passes negative limit or offset",
+  "guard_missing": "min clamp allows negative values",
+  "root_cause": "Caller passes negative limit or offset; min clamp permits negative values to reach query.",
+  "example": "sql error or unexpected pagination results",
+  "fix_example": "Reject negative limit and offset before clamping to maximum.",
+  "trap": "only negative pagination arguments.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Yehia-Bou-lahia/ClinicOS",
+    "pr_number": 11,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Yehia-Bou-lahia/ClinicOS/pull/11#discussion_r3016211630 at clinic_project/services/patient_service.py:200.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

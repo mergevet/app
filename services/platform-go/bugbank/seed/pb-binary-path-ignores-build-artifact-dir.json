@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-binary-path-ignores-build-artifact-dir",
+  "bank": "production",
+  "language": "Python",
+  "class": "binary-path-ignores-build-artifact-dir",
+  "category": "api-contract",
+  "trigger": "cargo build target places artifacts elsewhere",
+  "guard_missing": "release check falls back to target/debug path",
+  "root_cause": "Cargo build target places artifacts elsewhere; release check falls back to target/debug path.",
+  "example": "check runs or passes against older binary",
+  "fix_example": "Release check falls back to target/debug path.",
+  "trap": "only non-default cargo target dirs.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lance0/rustbgpd",
+    "pr_number": 5519,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/lance0/rustbgpd/pull/5519#discussion_r5087669429 at tests/release/candidate.py:319.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

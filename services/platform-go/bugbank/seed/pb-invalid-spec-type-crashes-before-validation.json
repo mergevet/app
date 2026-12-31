@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-invalid-spec-type-crashes-before-validation",
+  "bank": "production",
+  "language": "Python",
+  "class": "invalid-spec-type-crashes-before-validation",
+  "category": "api-contract",
+  "trigger": "persisted dataset spec is a list not object",
+  "guard_missing": "binding validator calls get before type check",
+  "root_cause": "Persisted dataset spec is a list not object; binding validator calls get before type check.",
+  "example": "manual trigger returns 500 instead of 422",
+  "fix_example": "Add guard: binding validator calls get before type check.",
+  "trap": "only malformed stored specs.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "antgroup/ai-vision",
+    "pr_number": 640,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by longbingljw (Apache-2.0); verbatim comment not stored. Source: https://github.com/antgroup/ai-vision/pull/640#discussion_r5085636083 at agentlens/src/agentlens/service/execution_snapshot.py:308.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

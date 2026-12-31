@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-lookup-returns-empty-instead-of-raising",
+  "bank": "production",
+  "language": "Python",
+  "class": "lookup-returns-empty-instead-of-raising",
+  "category": "error-handling",
+  "trigger": "query by unknown learning element id",
+  "guard_missing": "prior NoValidIdError raise removed",
+  "root_cause": "Query by unknown learning element id; prior NoValidIdError raise removed.",
+  "example": "caller expecting exception receives empty list",
+  "fix_example": "Add guard: prior NoValidIdError raise removed.",
+  "trap": "only callers relying on old contract.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "HASKI-RAK/HASKI-Backend",
+    "pr_number": 130,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (LGPL-2.1); verbatim comment not stored. Source: https://github.com/HASKI-RAK/HASKI-Backend/pull/130#discussion_r2454986498 at repositories/repository.py:1562.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

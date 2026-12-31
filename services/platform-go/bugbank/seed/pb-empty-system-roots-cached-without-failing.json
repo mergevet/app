@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-system-roots-cached-without-failing",
+  "bank": "production",
+  "language": "Rust",
+  "class": "empty-system-roots-cached-without-failing",
+  "category": "error-handling",
+  "trigger": "load_native_certs errors discarded and empty RootCertStore cached",
+  "guard_missing": "no fail-fast diagnostic when zero usable trust anchors loaded",
+  "root_cause": "Load_native_certs errors discarded and empty RootCertStore cached with no fail-fast diagnostic when zero usable trust anchors loaded.",
+  "example": "minimal container dials remote then fails UnknownIssuer blaming server certificate",
+  "fix_example": "Add fail-fast diagnostic when zero usable trust anchors loaded.",
+  "trap": "building TLS config after dial deadline counts cold anchor loading as timeout.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Leonezz/media-server",
+    "pr_number": 216,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Leonezz (unknown); verbatim comment not stored. Source: https://github.com/Leonezz/media-server/pull/216#discussion_r4989069909 at clients/utils/src/tls.rs:48.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

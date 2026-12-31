@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-optional-chain-length-check-misses-null",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "optional-chain-length-check-misses-null",
+  "category": "api-contract",
+  "trigger": "condition podNames?.length === 0 is false when podNames is null",
+  "guard_missing": "no explicit null check before indexing podNames first element",
+  "root_cause": "Condition podNames?.length === 0 is false when podNames is null with no explicit null check before indexing podNames first element.",
+  "example": "failed pod listing yields null then crash at podNames[0]",
+  "fix_example": "Add explicit null check before indexing podNames first element.",
+  "trap": "checking empty array but not null result from same call.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Azure/vscode-bridge-to-kubernetes",
+    "pr_number": 71,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by peterbom (MIT); verbatim comment not stored. Source: https://github.com/Azure/vscode-bridge-to-kubernetes/pull/71#discussion_r1387180141 at src/connect/ConnectWizard.ts:249.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

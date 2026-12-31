@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-connection-wrapper-api-mismatch-breaks-callers",
+  "bank": "production",
+  "language": "Python",
+  "class": "connection-wrapper-api-mismatch-breaks-callers",
+  "category": "resource-lifecycle",
+  "trigger": "SQLAlchemy connection returned where callers expect DB-API cursor",
+  "guard_missing": "no compatibility layer preserving existing DB-API interface",
+  "root_cause": "SQLAlchemy connection returned where callers expect DB-API cursor with no compatibility layer preserving interface.",
+  "example": "conn.cursor or bracket row access breaks after engine connect",
+  "fix_example": "Add compatibility layer or raw_connection preserving DB-API interface.",
+  "trap": "benefiting from QueuePool while silently changing connection type.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Yehia-Bou-lahia/ClinicOS",
+    "pr_number": 17,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Yehia-Bou-lahia/ClinicOS/pull/17#discussion_r3443823702 at clinic_project/database/connection.py:122. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Yehia-Bou-lahia/ClinicOS/pull/17#discussion_r3443823691 at clinic_project/database/connection.py:96.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

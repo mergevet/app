@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-events-published-on-separate-bus-instance",
+  "bank": "production",
+  "language": "Python",
+  "class": "events-published-on-separate-bus-instance",
+  "category": "error-handling",
+  "trigger": "user service creates its own event bus",
+  "guard_missing": "audit service subscribes only to singleton bus",
+  "root_cause": "User service creates its own event bus; audit service subscribes only to singleton bus.",
+  "example": "user registration audit events never observed",
+  "fix_example": "Add guard: audit service subscribes only to singleton bus.",
+  "trap": "only publishers not using singleton.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Yehia-Bou-lahia/ClinicOS",
+    "pr_number": 13,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Yehia-Bou-lahia/ClinicOS/pull/13#discussion_r3022141448 at clinic_project/services/audit_service.py:60. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Yehia-Bou-lahia/ClinicOS/pull/10#discussion_r3005292251 at clinic_project/services/user_service.py:25.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

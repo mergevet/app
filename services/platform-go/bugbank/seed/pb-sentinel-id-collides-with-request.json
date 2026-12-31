@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sentinel-id-collides-with-request",
+  "bank": "production",
+  "language": "Rust",
+  "class": "sentinel-id-collides-with-request",
+  "category": "api-contract",
+  "trigger": "payload tools/call request uses sentinel id",
+  "guard_missing": "fixed sentinel ids not absent from decoded payload",
+  "root_cause": "Payload tools/call request uses sentinel id; fixed sentinel ids not absent from decoded payload.",
+  "example": "valid rejection recorded as false fuzz crash",
+  "fix_example": "Add guard: fixed sentinel ids not absent from decoded payload.",
+  "trap": "only payloads with sentinel request ids.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lance0/rustbgpd",
+    "pr_number": 5607,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/lance0/rustbgpd/pull/5607#discussion_r5103645274 at tools/mcp/src/fuzz_support.rs:263.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

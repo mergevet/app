@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-effort-change-uses-stale-selected-model",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "effort-change-uses-stale-selected-model",
+  "category": "data-integrity",
+  "trigger": "effort changed before model save response returns",
+  "guard_missing": "effort callback builds patch from stale props",
+  "root_cause": "Effort changed before model save response returns; effort callback builds patch from stale props.",
+  "example": "second save overwrites model choice back",
+  "fix_example": "Add guard: effort callback builds patch from stale props.",
+  "trap": "only concurrent model save and effort change.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/ds-dot",
+    "pr_number": 235,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/ds-dot/pull/235#discussion_r4944277371 at src/settings-fields.tsx:60.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

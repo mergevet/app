@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-content-without-downloaded-flag-skipped",
+  "bank": "production",
+  "language": "Python",
+  "class": "content-without-downloaded-flag-skipped",
+  "category": "api-contract",
+  "trigger": "legacy content has downloaded null and no lazy entry",
+  "guard_missing": "migration only selects flagged or catalog content",
+  "root_cause": "Legacy content has downloaded null and no lazy entry; migration only selects flagged or catalog content.",
+  "example": "all pre-flag content left unmigrated",
+  "fix_example": "Add guard: migration only selects flagged or catalog content.",
+  "trap": "only content lacking downloaded flag.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pulp/pulp-2to3-migration",
+    "pr_number": 379,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ipanova (GPL-2.0); verbatim comment not stored. Source: https://github.com/pulp/pulp-2to3-migration/pull/379#discussion_r646821863 at pulp_2to3_migration/app/pre_migration.py:188.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

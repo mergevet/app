@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-non-string-tag-element-rejects-event",
+  "bank": "production",
+  "language": "Rust",
+  "class": "non-string-tag-element-rejects-event",
+  "category": "api-contract",
+  "trigger": "tag has non-string element like nonce number",
+  "guard_missing": "parser requires every tag element string",
+  "root_cause": "Tag has non-string element like nonce number; parser requires every tag element string.",
+  "example": "whole event rejected and migration aborts",
+  "fix_example": "Add guard: parser requires every tag element string.",
+  "trap": "only mixed-type tag arrays.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "erskingardner/wok",
+    "pr_number": 282,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by erskingardner (AGPL-3.0); verbatim comment not stored. Source: https://github.com/erskingardner/wok/pull/282#discussion_r4387473682 at crates/wok-db/src/search.rs:202.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

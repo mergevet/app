@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zip-strict-on-offset-slices-raises",
+  "bank": "production",
+  "language": "Python",
+  "class": "zip-strict-on-offset-slices-raises",
+  "category": "error-handling",
+  "trigger": "cron job group has two or more sessions",
+  "guard_missing": "zip strict compares list with one-shorter slice",
+  "root_cause": "Cron job group has two or more sessions; zip strict compares list with one-shorter slice.",
+  "example": "value error crashes detector on real data",
+  "fix_example": "Add guard: zip strict compares list with one-shorter slice.",
+  "trap": "only groups with multiple sessions.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "arm64be/theia",
+    "pr_number": 56,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by zebster-cmd (MIT); verbatim comment not stored. Source: https://github.com/arm64be/theia/pull/56#discussion_r3142145003 at theia-core/theia_core/detect/cron.py:24. Merged near-duplicate pattern: Generalized pattern from public PR review comment by zebster-cmd (MIT); verbatim comment not stored. Source: https://github.com/arm64be/theia/pull/54#discussion_r3142111086 at theia-core/theia_core/detect/cron.py:24. Merged near-duplicate pattern: Generalized pattern from public PR review comment by zebster-cmd (MIT); verbatim comment not stored. Source: https://github.com/arm64be/theia/pull/55#discussion_r3142100921 at theia-core/theia_core/detect/cron.py:24. Merged near-duplicate pattern: Generalized pattern from public PR review comment by zebster-cmd (MIT); verbatim comment not stored. Source: https://github.com/arm64be/theia/pull/47#discussion_r3142079366 at theia-core/theia_core/detect/cron.py:24.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

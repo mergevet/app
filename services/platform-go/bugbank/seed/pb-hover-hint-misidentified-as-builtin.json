@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hover-hint-misidentified-as-builtin",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "hover-hint-misidentified-as-builtin",
+  "category": "api-contract",
+  "trigger": "struct field named like builtin function",
+  "guard_missing": "field hint lacks symbol and expression marks",
+  "root_cause": "Struct field named like builtin function; field hint lacks symbol and expression marks.",
+  "example": "hover shows builtin signature instead of field type",
+  "fix_example": "Add guard: field hint lacks symbol and expression marks.",
+  "trap": "only fields named like builtins.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "creationix/encantis",
+    "pr_number": 355,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/creationix/encantis/pull/355#discussion_r4795080292 at packages/compiler/meta.ts:1848.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

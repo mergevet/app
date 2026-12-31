@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-validation-on-unregistered-webhook-type",
+  "bank": "production",
+  "language": "Go",
+  "class": "validation-on-unregistered-webhook-type",
+  "category": "api-contract",
+  "trigger": "placement api updated via openstack controlplane cr",
+  "guard_missing": "update validation placed on non-enabled webhook type",
+  "root_cause": "Placement api updated via openstack controlplane cr; update validation placed on non-enabled webhook type.",
+  "example": "spec update bypasses new webhook validation",
+  "fix_example": "Add guard: update validation placed on non-enabled webhook type.",
+  "trap": "only updates through controlplane cr path.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openstack-k8s-operators/placement-operator",
+    "pr_number": 280,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gibizer (Apache-2.0); verbatim comment not stored. Source: https://github.com/openstack-k8s-operators/placement-operator/pull/280#discussion_r1952524036 at api/v1beta1/placementapi_webhook.go:130.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

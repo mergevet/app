@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-timeout-reject-leaves-request-open",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "timeout-reject-leaves-request-open",
+  "category": "error-handling",
+  "trigger": "http request timeout fires in verification script",
+  "guard_missing": "promise rejected without destroying request",
+  "root_cause": "Http request timeout fires in verification script; promise rejected without destroying request.",
+  "example": "socket stays open keeping node process alive",
+  "fix_example": "Add guard: promise rejected without destroying request.",
+  "trap": "only timed out requests.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aztec-scan/chicmoz",
+    "pr_number": 622,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/aztec-scan/chicmoz/pull/622#discussion_r3187893078 at services/event-cannon/src/contract-projects/ExplorerShowcase/explorer-verification/testnet/register-contractclass-artifact.ts:60.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

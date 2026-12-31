@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-borrowed-connection-cursor-never-closed",
+  "bank": "production",
+  "language": "Python",
+  "class": "borrowed-connection-cursor-never-closed",
+  "category": "resource-lifecycle",
+  "trigger": "repository opens cursor on caller-supplied connection and returns without closing",
+  "guard_missing": "no context manager or finally close on provided-connection branch",
+  "root_cause": "Repository opens cursor on caller-supplied connection and returns without closing with no context manager or finally close on provided-connection branch.",
+  "example": "shared long-lived transaction leaks server cursors on every repository call",
+  "fix_example": "Add context manager or finally close on provided-connection branch.",
+  "trap": "closing pooled cursor path but leaving borrowed-connection cursor unclosed.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Yehia-Bou-lahia/ClinicOS",
+    "pr_number": 12,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Yehia-Bou-lahia/ClinicOS/pull/12#discussion_r3016621360 at clinic_project/database/queries/doctor_repository.py:117. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Yehia-Bou-lahia/ClinicOS/pull/12#discussion_r3016621290 at clinic_project/database/queries/doctor_repository.py:88. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Yehia-Bou-lahia/ClinicOS/pull/11#discussion_r3016211661 at clinic_project/database/queries/patient_repository.py:80. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Yehia-Bou-lahia/ClinicOS/pull/12#discussion_r3016621389 at clinic_project/database/queries/visit_report_repository.py:80. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Yehia-Bou-lahia/ClinicOS/pull/12#discussion_r3016621329 at clinic_project/database/queries/doctor_repository.py:105. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Yehia-Bou-lahia/ClinicOS/pull/11#discussion_r3016211714 at clinic_project/database/queries/patient_repository.py:128. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Yehia-Bou-lahia/ClinicOS/pull/11#discussion_r3016211696 at clinic_project/database/queries/patient_repository.py:109.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

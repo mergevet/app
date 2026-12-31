@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-external-delete-failure-swallowed-orphans-record",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "external-delete-failure-swallowed-orphans-record",
+  "category": "error-handling",
+  "trigger": "Cloudflare DNS delete returns an error",
+  "guard_missing": "delete error logged then swallowed",
+  "root_cause": "Cloudflare DNS delete returns an error; delete error logged then swallowed.",
+  "example": "removed subdomain leaves orphaned DNS record",
+  "fix_example": "Delete error logged then swallowed.",
+  "trap": "only external delete failures.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "TutlyLabs/Tutly",
+    "pr_number": 90,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/TutlyLabs/Tutly/pull/90#discussion_r2836698011 at apps/web/src/server/api/routers/superAdmin.ts:474.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

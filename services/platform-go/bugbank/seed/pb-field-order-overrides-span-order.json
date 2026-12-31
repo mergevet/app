@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-field-order-overrides-span-order",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "field-order-overrides-span-order",
+  "category": "api-contract",
+  "trigger": "two model calls with different output fields",
+  "guard_missing": "fields scanned across all spans before span order",
+  "root_cause": "Two model calls with different output fields; fields scanned across all spans before span order.",
+  "example": "earlier span output wins over last call output",
+  "fix_example": "Add guard: fields scanned across all spans before span order.",
+  "trap": "only multi-call traces with mixed fields.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "antgroup/ai-vision",
+    "pr_number": 589,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by webup (Apache-2.0); verbatim comment not stored. Source: https://github.com/antgroup/ai-vision/pull/589#discussion_r5081638930 at ai-vision/vfe/src/components/diagnose/diagnoser/RawTraceVariablePicker.tsx:1061.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

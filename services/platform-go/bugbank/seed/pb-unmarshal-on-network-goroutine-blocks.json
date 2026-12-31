@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unmarshal-on-network-goroutine-blocks",
+  "bank": "production",
+  "language": "Go",
+  "class": "unmarshal-on-network-goroutine-blocks",
+  "category": "api-contract",
+  "trigger": "large frame unmarshaled inline on network read goroutine",
+  "guard_missing": "frame unmarshal not kept on dedicated executor goroutine",
+  "root_cause": "Large frame unmarshaled inline on network read goroutine; frame unmarshal not kept on dedicated executor goroutine.",
+  "example": "multi-gigabyte market-deals RPC response times out",
+  "fix_example": "Add guard: frame unmarshal not kept on dedicated executor goroutine.",
+  "trap": "only large payloads are affected.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "filecoin-project/go-jsonrpc",
+    "pr_number": 113,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by magik6k (NOASSERTION); verbatim comment not stored. Source: https://github.com/filecoin-project/go-jsonrpc/pull/113#discussion_r1629075545 at websocket.go:715.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

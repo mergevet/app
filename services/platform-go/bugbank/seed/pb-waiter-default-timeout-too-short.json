@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-waiter-default-timeout-too-short",
+  "bank": "production",
+  "language": "Python",
+  "class": "waiter-default-timeout-too-short",
+  "category": "error-handling",
+  "trigger": "ECS migration task runs longer than waiter default",
+  "guard_missing": "no explicit waiter config timeout passed",
+  "root_cause": "ECS migration task runs longer than waiter default with no explicit waiter config timeout passed.",
+  "example": "ten-minute default waiter fails long migration",
+  "fix_example": "Add explicit waiter config timeout passed.",
+  "trap": "only tasks exceeding default.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "enactic/openarm-online-web",
+    "pr_number": 111,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/enactic/openarm-online-web/pull/111#discussion_r3555887909 at scripts/run_ecs_task.py:62.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

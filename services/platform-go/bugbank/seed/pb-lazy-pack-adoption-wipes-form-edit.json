@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-lazy-pack-adoption-wipes-form-edit",
+  "bank": "production",
+  "language": "Rust",
+  "class": "lazy-pack-adoption-wipes-form-edit",
+  "category": "security",
+  "trigger": "user types into ssr input while lazy pack pending",
+  "guard_missing": "single-key write replays all nodes overwriting live value",
+  "root_cause": "User types into ssr input while lazy pack pending; single-key write replays all nodes overwriting live value.",
+  "example": "unmirrored form edit wiped when pack adopted",
+  "fix_example": "Add guard: single-key write replays all nodes overwriting live value.",
+  "trap": "only lazy packs with live-bound inputs.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/webui",
+    "pr_number": 826,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mddinbox (MIT); verbatim comment not stored. Source: https://github.com/microsoft/webui/pull/826#discussion_r5081423037 at crates/webui-codegen-js/src/client/emit_block.rs:3987.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

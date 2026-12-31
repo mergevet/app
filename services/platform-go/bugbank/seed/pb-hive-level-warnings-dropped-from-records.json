@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hive-level-warnings-dropped-from-records",
+  "bank": "production",
+  "language": "Rust",
+  "class": "hive-level-warnings-dropped-from-records",
+  "category": "api-contract",
+  "trigger": "hive has no encrypt setting producing decode warning",
+  "guard_missing": "record writes only entry problems not hive warnings",
+  "root_cause": "Hive has no encrypt setting producing decode warning; record writes only entry problems not hive warnings.",
+  "example": "rot13 decoded path emitted without warning",
+  "fix_example": "Add guard: record writes only entry problems not hive warnings.",
+  "trap": "only no-encrypt hives.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Yamato-Security/juntei",
+    "pr_number": 79,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Shirofune-Security (NOASSERTION); verbatim comment not stored. Source: https://github.com/Yamato-Security/juntei/pull/79#discussion_r4430706617 at src/registry/userassist.rs:347.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

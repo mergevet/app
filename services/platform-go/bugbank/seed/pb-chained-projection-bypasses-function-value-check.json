@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-chained-projection-bypasses-function-value-check",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "chained-projection-bypasses-function-value-check",
+  "category": "error-handling",
+  "trigger": "chained projection rooted in tuple literal",
+  "guard_missing": "root-only check misses nested projection object",
+  "root_cause": "Chained projection rooted in tuple literal; root-only check misses nested projection object.",
+  "example": "invalid wasm emitted with function value",
+  "fix_example": "Add guard: root-only check misses nested projection object.",
+  "trap": "only chained literal projections.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "creationix/encantis",
+    "pr_number": 358,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/creationix/encantis/pull/358#discussion_r4796675432 at packages/compiler/checker.ts:16767. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/creationix/encantis/pull/358#discussion_r4796675382 at packages/compiler/checker.ts:9291. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/creationix/encantis/pull/358#discussion_r4796254161 at packages/compiler/checker.ts:6887. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/creationix/encantis/pull/358#discussion_r4796053917 at packages/compiler/checker.ts:5293.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

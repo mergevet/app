@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-redundant-reasoning-fallback-duplicates-item",
+  "bank": "production",
+  "language": "Go",
+  "class": "redundant-reasoning-fallback-duplicates-item",
+  "category": "api-contract",
+  "trigger": "response item lacks raw reasoning field",
+  "guard_missing": "reasoning content reconstructed even though raw round-trips",
+  "root_cause": "Response item lacks raw reasoning field; reasoning content reconstructed even though raw round-trips.",
+  "example": "second request carries reconstructed reasoning item",
+  "fix_example": "Add guard: reasoning content reconstructed even though raw round-trips.",
+  "trap": "only items whose raw reasoning is present.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "respawn-llc/kent",
+    "pr_number": 1176,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Nek-12 (AGPL-3.0); verbatim comment not stored. Source: https://github.com/respawn-llc/kent/pull/1176#discussion_r5079385181 at server/llm/openai_http_input.go:397.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

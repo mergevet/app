@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unset-container-home-dir-not-guarded",
+  "bank": "production",
+  "language": "Go",
+  "class": "unset-container-home-dir-not-guarded",
+  "category": "error-handling",
+  "trigger": "remote user cannot be determined leaving container home dir unset",
+  "guard_missing": "home dir used without empty check",
+  "root_cause": "Remote user cannot be determined leaving container home dir unset; home dir used without empty check.",
+  "example": "auto-forward fails hard instead of graceful error",
+  "fix_example": "Add guard: home dir used without empty check.",
+  "trap": "only hosts where remote user lookup fails.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kobus-v-schoor/dcx",
+    "pr_number": 89,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kobus-v-schoor (Apache-2.0); verbatim comment not stored. Source: https://github.com/kobus-v-schoor/dcx/pull/89#discussion_r3330084729 at internal/env/env.go:253.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

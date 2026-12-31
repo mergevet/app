@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-normalized-ref-bypasses-local-tag",
+  "bank": "production",
+  "language": "Go",
+  "class": "normalized-ref-bypasses-local-tag",
+  "category": "error-handling",
+  "trigger": "untagged ref normalized to latest before pull",
+  "guard_missing": "local tag keeps unresolved prepare ref",
+  "root_cause": "Untagged ref normalized to latest before pull; local tag keeps unresolved prepare ref.",
+  "example": "local tag lookup fails after auto pull",
+  "fix_example": "Add guard: local tag keeps unresolved prepare ref.",
+  "trap": "only untagged references.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CMGS/cocoon",
+    "pr_number": 25,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by CMGS (MIT); verbatim comment not stored. Source: https://github.com/CMGS/cocoon/pull/25#discussion_r2828112666 at vm/engine/manager.go:408.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

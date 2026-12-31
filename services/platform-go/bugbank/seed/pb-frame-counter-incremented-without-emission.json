@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-frame-counter-incremented-without-emission",
+  "bank": "production",
+  "language": "Rust",
+  "class": "frame-counter-incremented-without-emission",
+  "category": "error-handling",
+  "trigger": "metadata or config frame passed to publication",
+  "guard_missing": "frames_published incremented on any ok result",
+  "root_cause": "Metadata or config frame passed to publication; frames_published incremented on any ok result.",
+  "example": "counter overstates published rtp frames",
+  "fix_example": "Add guard: frames_published incremented on any ok result.",
+  "trap": "only non-media frame kinds.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Leonezz/media-server",
+    "pr_number": 229,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Leonezz (unknown); verbatim comment not stored. Source: https://github.com/Leonezz/media-server/pull/229#discussion_r4988986506 at clients/webrtc/src/client/publication.rs:59.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

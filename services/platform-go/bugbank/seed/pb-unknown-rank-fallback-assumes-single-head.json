@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unknown-rank-fallback-assumes-single-head",
+  "bank": "production",
+  "language": "Python",
+  "class": "unknown-rank-fallback-assumes-single-head",
+  "category": "error-handling",
+  "trigger": "unknown-rank rotary node has multiple inferred heads",
+  "guard_missing": "num_heads omitted so fallback assumes one head",
+  "root_cause": "Unknown-rank rotary node has multiple inferred heads; num_heads omitted so fallback assumes one head.",
+  "example": "broadcast failure slicing caches with inferred heads",
+  "fix_example": "Add guard: num_heads omitted so fallback assumes one head.",
+  "trap": "only unknown rank with inferred heads.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/Olive",
+    "pr_number": 2836,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/Olive/pull/2836#discussion_r5059894096 at olive/passes/onnx/graph_surgeries.py:872.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

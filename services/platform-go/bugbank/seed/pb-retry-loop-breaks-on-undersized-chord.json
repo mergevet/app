@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-loop-breaks-on-undersized-chord",
+  "bank": "production",
+  "language": "Python",
+  "class": "retry-loop-breaks-on-undersized-chord",
+  "category": "ui-state",
+  "trigger": "randomly chosen chord has fewer than ten values",
+  "guard_missing": "loop breaks instead of resampling position",
+  "root_cause": "Randomly chosen chord has fewer than ten values; loop breaks instead of resampling position.",
+  "example": "missingCube keeps too many values from short chord",
+  "fix_example": "Add guard: loop breaks instead of resampling position.",
+  "trap": "only chords with fewer than ten values.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "meyer-lab/systemsSerology",
+    "pr_number": 286,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by aarmey (unknown); verbatim comment not stored. Source: https://github.com/meyer-lab/systemsSerology/pull/286#discussion_r631026251 at syserol/impute.py:46.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

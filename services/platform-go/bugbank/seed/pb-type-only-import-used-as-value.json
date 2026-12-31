@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-type-only-import-used-as-value",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "type-only-import-used-as-value",
+  "category": "api-contract",
+  "trigger": "story imports provider with import type",
+  "guard_missing": "typeof meta needs value-space import",
+  "root_cause": "Story imports provider with import type; typeof meta needs value-space import.",
+  "example": "typescript compile fails cannot use as value",
+  "fix_example": "Add guard: typeof meta needs value-space import.",
+  "trap": "only type-only imports in typeof.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pentaho/hv-uikit-react",
+    "pr_number": 5268,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/pentaho/hv-uikit-react/pull/5268#discussion_r3959308912 at packages/core/src/SnackbarProvider/SnackbarProvider.stories.tsx:2.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

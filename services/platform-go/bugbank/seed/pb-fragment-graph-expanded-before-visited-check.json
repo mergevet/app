@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fragment-graph-expanded-before-visited-check",
+  "bank": "production",
+  "language": "Rust",
+  "class": "fragment-graph-expanded-before-visited-check",
+  "category": "security",
+  "trigger": "fragment dependencies pushed each pop before visited check runs later",
+  "guard_missing": "no visited guard before expanding dependency edges in graph walk",
+  "root_cause": "No visited guard before expanding dependency edges in graph walk.",
+  "example": "cyclic fragment dependencies make traversal stack never terminate",
+  "fix_example": "Add visited guard before expanding dependency edges in graph walk.",
+  "trap": "re-expanding shared dependencies on every visit while cycle still loops.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/webui",
+    "pr_number": 829,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mddinbox (MIT); verbatim comment not stored. Source: https://github.com/microsoft/webui/pull/829#discussion_r5084637469 at crates/webui-handler/src/route_handler.rs:2961.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

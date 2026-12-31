@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-promise-all-aborts-and-discards-successes",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "promise-all-aborts-and-discards-successes",
+  "category": "error-handling",
+  "trigger": "deployment fails on one chain among several",
+  "guard_missing": "Promise.all rejects at first error discarding others",
+  "root_cause": "Deployment fails on one chain among several; Promise.all rejects at first error discarding others.",
+  "example": "successful deployments on other chains lost",
+  "fix_example": "Add guard: Promise.all rejects at first error discarding others.",
+  "trap": "only multi-chain deployment with partial failure.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wormhole-foundation/example-liquidity-layer",
+    "pr_number": 144,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by scnale (Apache-2.0); verbatim comment not stored. Source: https://github.com/wormhole-foundation/example-liquidity-layer/pull/144#discussion_r1600438194 at deployment/helpers/evm.ts:25.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

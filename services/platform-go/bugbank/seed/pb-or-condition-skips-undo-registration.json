@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-or-condition-skips-undo-registration",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "or-condition-skips-undo-registration",
+  "category": "error-handling",
+  "trigger": "shape dragged purely horizontally or vertically",
+  "guard_missing": "undo condition requires both axis deltas",
+  "root_cause": "Shape dragged purely horizontally or vertically; undo condition requires both axis deltas.",
+  "example": "axis-aligned drag registers no undo entry",
+  "fix_example": "Add guard: undo condition requires both axis deltas.",
+  "trap": "only pure horizontal or vertical drags.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rocicorp/reflect-draw",
+    "pr_number": 57,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by aboodman (NOASSERTION); verbatim comment not stored. Source: https://github.com/rocicorp/reflect-draw/pull/57#discussion_r905435552 at src/frontend/rect-controller.tsx:66.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

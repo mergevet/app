@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-join-omits-version-picks-wrong-row",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "join-omits-version-picks-wrong-row",
+  "category": "ui-state",
+  "trigger": "class id exists for multiple versions",
+  "guard_missing": "join omits version column from registered table",
+  "root_cause": "Class id exists for multiple versions; join omits version column from registered table.",
+  "example": "artifact name resolved from wrong class version",
+  "fix_example": "Add guard: join omits version column from registered table.",
+  "trap": "only multi-version classes.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aztec-scan/chicmoz",
+    "pr_number": 540,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/aztec-scan/chicmoz/pull/540#discussion_r3136704705 at services/explorer-api/src/svcs/database/controllers/l2Public-call/store.ts:41.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

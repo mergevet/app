@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-locale-key-uses-english-literal",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "locale-key-uses-english-literal",
+  "category": "ui-state",
+  "trigger": "non-English locale adds new menu key",
+  "guard_missing": "locale value copies English string literally",
+  "root_cause": "Non-English locale adds new menu key; locale value copies English string literally.",
+  "example": "German menu shows Achievements instead of Erfolge",
+  "fix_example": "Add guard: locale value copies English string literally.",
+  "trap": "only locale entries without translation.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "manix84/time-pilot",
+    "pr_number": 48,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/manix84/time-pilot/pull/48#discussion_r3253415177 at src/game/i18n/de.ts:57.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

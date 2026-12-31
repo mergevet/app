@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-single-direction-field-settles-whole-call",
+  "bank": "production",
+  "language": "Python",
+  "class": "single-direction-field-settles-whole-call",
+  "category": "security",
+  "trigger": "generation span omits cost details while other direction present",
+  "guard_missing": "one otel direction treated as authoritative for whole call",
+  "root_cause": "Generation span omits cost details while other direction present; one otel direction treated as authoritative for whole call.",
+  "example": "call cost reported from single directional field",
+  "fix_example": "Add guard: one otel direction treated as authoritative for whole call.",
+  "trap": "only spans with one directional cost attribute.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "antgroup/ai-vision",
+    "pr_number": 634,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by webup (Apache-2.0); verbatim comment not stored. Source: https://github.com/antgroup/ai-vision/pull/634#discussion_r5096042403 at ai-vision/aivision-py-be/apps/core/trace_query/semantics/usage.py:466.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-requests-started-after-session-deadline",
+  "bank": "production",
+  "language": "Rust",
+  "class": "requests-started-after-session-deadline",
+  "category": "security",
+  "trigger": "upgrade completes near end of one second visit",
+  "guard_missing": "after auth wait requests start unconditionally",
+  "root_cause": "Upgrade completes near end of one second visit; after auth wait requests start unconditionally.",
+  "example": "out of slot load sent after session end",
+  "fix_example": "Add guard: after auth wait requests start unconditionally.",
+  "trap": "only slow upgrades near deadline.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "erskingardner/wok",
+    "pr_number": 237,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by erskingardner (AGPL-3.0); verbatim comment not stored. Source: https://github.com/erskingardner/wok/pull/237#discussion_r4381558570 at crates/wok-bench/src/clients.rs:3077.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

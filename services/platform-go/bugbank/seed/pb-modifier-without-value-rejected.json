@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-modifier-without-value-rejected",
+  "bank": "production",
+  "language": "Go",
+  "class": "modifier-without-value-rejected",
+  "category": "api-contract",
+  "trigger": "adblock rule with csp modifier and empty value",
+  "guard_missing": "parser requires value on csp modifier",
+  "root_cause": "Adblock rule with csp modifier and empty value; parser requires value on csp modifier.",
+  "example": "valueless csp exception fails to parse",
+  "fix_example": "Add guard: parser requires value on csp modifier.",
+  "trap": "only valueless exception modifiers.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "irbis-sh/zen-core",
+    "pr_number": 27,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by anfragment (MIT); verbatim comment not stored. Source: https://github.com/irbis-sh/zen-core/pull/27#discussion_r2617306774 at networkrules/rulemodifiers/csp.go:16.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

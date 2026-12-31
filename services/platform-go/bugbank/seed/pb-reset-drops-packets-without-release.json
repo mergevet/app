@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-reset-drops-packets-without-release",
+  "bank": "production",
+  "language": "Go",
+  "class": "reset-drops-packets-without-release",
+  "category": "resource-lifecycle",
+  "trigger": "rtp buffer reset while containing pooled packets",
+  "guard_missing": "packets set nil without Release call",
+  "root_cause": "Rtp buffer reset while containing pooled packets; packets set nil without Release call.",
+  "example": "header and payload buffers never return to pool",
+  "fix_example": "Add guard: packets set nil without Release call.",
+  "trap": "only buffers holding retainable packets.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pion/interceptor",
+    "pr_number": 405,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by y-kawawa (MIT); verbatim comment not stored. Source: https://github.com/pion/interceptor/pull/405#discussion_r2986160542 at internal/rtpbuffer/rtpbuffer.go:53.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

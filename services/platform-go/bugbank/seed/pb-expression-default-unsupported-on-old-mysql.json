@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-expression-default-unsupported-on-old-mysql",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "expression-default-unsupported-on-old-mysql",
+  "category": "error-handling",
+  "trigger": "mysql server older than 8.0.13 handles text default",
+  "guard_missing": "no server version check before expression default",
+  "root_cause": "Mysql server older than 8.0.13 handles text default with no server version check before expression default.",
+  "example": "collection creation fails with ER_PARSE_ERROR",
+  "fix_example": "Add server version check before expression default.",
+  "trap": "only mysql versions below 8.0.13.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nocobase/nocobase3",
+    "pr_number": 529,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by chenos (unknown); verbatim comment not stored. Source: https://github.com/nocobase/nocobase3/pull/529#discussion_r4175473830 at packages/libs/db-mysql/src/index.ts:52.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

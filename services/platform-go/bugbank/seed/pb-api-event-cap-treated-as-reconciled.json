@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-api-event-cap-treated-as-reconciled",
+  "bank": "production",
+  "language": "Python",
+  "class": "api-event-cap-treated-as-reconciled",
+  "category": "api-contract",
+  "trigger": "repo events API caps at 300 events yet empty page treated complete",
+  "guard_missing": "no accounting for API event cap when lookback exceeds limit",
+  "root_cause": "No accounting for API event cap when lookback exceeds limit.",
+  "example": "older activity beyond 300 events silently missing from reconciliation",
+  "fix_example": "Add accounting for API event cap when lookback exceeds limit.",
+  "trap": "stopping at empty page while cap still truncates stream.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AnthropicBots/hiero-bot-py",
+    "pr_number": 262,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by BHUVANSH855 (MIT); verbatim comment not stored. Source: https://github.com/AnthropicBots/hiero-bot-py/pull/262#discussion_r4935959956 at app/workflows/contribution_backfill.py:1.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

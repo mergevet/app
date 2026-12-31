@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-key-misreported-as-route-unavailable",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "missing-key-misreported-as-route-unavailable",
+  "category": "api-contract",
+  "trigger": "target route enabled but key env ref empty",
+  "guard_missing": "only disabled rows distinguished from unavailable routes",
+  "root_cause": "Target route enabled but key env ref empty; only disabled rows distinguished from unavailable routes.",
+  "example": "preview blames route availability instead of missing key",
+  "fix_example": "Add guard: only disabled rows distinguished from unavailable routes.",
+  "trap": "only routes missing resolved api keys.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-spaces",
+    "pr_number": 61,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (MIT); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-spaces/pull/61#discussion_r4904865997 at src/adapters/node/llm/main-model-sync.ts:375.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

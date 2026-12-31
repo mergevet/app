@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-repeated-header-array-passed-as-token",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "repeated-header-array-passed-as-token",
+  "category": "api-contract",
+  "trigger": "request sends duplicate x-recaptcha-token headers",
+  "guard_missing": "headers value used without normalizing array",
+  "root_cause": "Request sends duplicate x-recaptcha-token headers; headers value used without normalizing array.",
+  "example": "array passed where single token string expected",
+  "fix_example": "Add guard: headers value used without normalizing array.",
+  "trap": "only repeated header values.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "twilio/twilio-video-diagnostics-react-app",
+    "pr_number": 78,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/twilio/twilio-video-diagnostics-react-app/pull/78#discussion_r2921165278 at server/createExpressHandler.ts:47. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/twilio/twilio-video-diagnostics-react-app/pull/78#discussion_r2921165269 at server/verifyRecaptcha.ts:56.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

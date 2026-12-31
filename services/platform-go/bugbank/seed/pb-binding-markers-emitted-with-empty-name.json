@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-binding-markers-emitted-with-empty-name",
+  "bank": "production",
+  "language": "Rust",
+  "class": "binding-markers-emitted-with-empty-name",
+  "category": "api-contract",
+  "trigger": "fast v2 for or if target has incoming edge",
+  "guard_missing": "slot name resolved via unwrap_or empty string",
+  "root_cause": "Fast v2 for or if target has incoming edge; slot name resolved via unwrap_or empty string.",
+  "example": "for and if markers carry empty names",
+  "fix_example": "Add guard: slot name resolved via unwrap_or empty string.",
+  "trap": "only targets lacking collected root ids.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/webui",
+    "pr_number": 829,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mddinbox (MIT); verbatim comment not stored. Source: https://github.com/microsoft/webui/pull/829#discussion_r5084637464 at crates/webui-handler/src/lib.rs:4420.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

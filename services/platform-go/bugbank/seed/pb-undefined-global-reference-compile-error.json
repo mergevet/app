@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-undefined-global-reference-compile-error",
+  "bank": "production",
+  "language": "Go",
+  "class": "undefined-global-reference-compile-error",
+  "category": "error-handling",
+  "trigger": "learner handler references package global db",
+  "guard_missing": "global variable not declared in this package",
+  "root_cause": "Learner handler references package global db; global variable not declared in this package.",
+  "example": "package fails to compile",
+  "fix_example": "Add guard: global variable not declared in this package.",
+  "trap": "only handler package build.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "a2n2k3p4/tutorium-backend",
+    "pr_number": 16,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/a2n2k3p4/tutorium-backend/pull/16#discussion_r2250451549 at handlers/learner_handler.go:26.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

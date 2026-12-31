@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-signal-terminated-command-drops-failure-reason",
+  "bank": "production",
+  "language": "Rust",
+  "class": "signal-terminated-command-drops-failure-reason",
+  "category": "error-handling",
+  "trigger": "command killed by signal with empty stderr",
+  "guard_missing": "stderr not filled from rho failure message",
+  "root_cause": "Command killed by signal with empty stderr; stderr not filled from rho failure message.",
+  "example": "record row lacks exit code and failure text",
+  "fix_example": "Add guard: stderr not filled from rho failure message.",
+  "trap": "only signal-terminated commands with empty streams.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wuisabel-gif/MemWhale",
+    "pr_number": 396,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by wuisabel-gif (MIT); verbatim comment not stored. Source: https://github.com/wuisabel-gif/MemWhale/pull/396#discussion_r4180505815 at crates/mw-cli/src/agent_hook.rs:227.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

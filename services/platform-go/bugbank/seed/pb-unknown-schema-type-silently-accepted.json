@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unknown-schema-type-silently-accepted",
+  "bank": "production",
+  "language": "Python",
+  "class": "unknown-schema-type-silently-accepted",
+  "category": "api-contract",
+  "trigger": "recap input contains unknown avro schema type",
+  "guard_missing": "default branch returns value instead of raising",
+  "root_cause": "Recap input contains unknown avro schema type; default branch returns value instead of raising.",
+  "example": "invalid schema passed through to avro parsers",
+  "fix_example": "Add guard: default branch returns value instead of raising.",
+  "trap": "only unrecognized avro type strings.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gabledata/recap",
+    "pr_number": 430,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by criccomini (MIT); verbatim comment not stored. Source: https://github.com/gabledata/recap/pull/430#discussion_r1544649120 at recap/converters/avro.py:151.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

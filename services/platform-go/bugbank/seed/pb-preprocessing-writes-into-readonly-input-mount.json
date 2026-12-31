@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-preprocessing-writes-into-readonly-input-mount",
+  "bank": "production",
+  "language": "Python",
+  "class": "preprocessing-writes-into-readonly-input-mount",
+  "category": "data-integrity",
+  "trigger": "docker local sdxl lora preprocessing runs",
+  "guard_missing": "output_dir none overwrites read-only inputs",
+  "root_cause": "Docker local sdxl lora preprocessing runs; output_dir none overwrites read-only inputs.",
+  "example": "every bucket save fails leaving empty assignments",
+  "fix_example": "Add guard: output_dir none overwrites read-only inputs.",
+  "trap": "only read-only input mounts.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/Olive",
+    "pr_number": 2812,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/Olive/pull/2812#discussion_r5005662437 at olive/systems/docker/docker_system.py:218.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

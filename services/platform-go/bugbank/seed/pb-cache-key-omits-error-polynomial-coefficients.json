@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cache-key-omits-error-polynomial-coefficients",
+  "bank": "production",
+  "language": "Rust",
+  "class": "cache-key-omits-error-polynomial-coefficients",
+  "category": "error-handling",
+  "trigger": "error polynomial changed after first scoring",
+  "guard_missing": "binding cache key hashes only factor and model kind",
+  "root_cause": "Error polynomial changed after first scoring; binding cache key hashes only factor and model kind.",
+  "example": "stale dense model reused after set_errorpoly",
+  "fix_example": "Add guard: binding cache key hashes only factor and model kind.",
+  "trap": "only cached bindings after polynomial change.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "LAPKB/pharmsol",
+    "pr_number": 392,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/LAPKB/pharmsol/pull/392#discussion_r4345903311 at src/data/error_model.rs:178.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

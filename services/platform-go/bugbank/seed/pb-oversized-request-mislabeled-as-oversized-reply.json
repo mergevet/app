@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-oversized-request-mislabeled-as-oversized-reply",
+  "bank": "production",
+  "language": "Rust",
+  "class": "oversized-request-mislabeled-as-oversized-reply",
+  "category": "api-contract",
+  "trigger": "tonic rejects oversized request before handler with same status as reply",
+  "guard_missing": "no preflight request-size check or distinction from reply-too-large",
+  "root_cause": "Tonic rejects oversized request before handler with same status as reply with no preflight request-size check or distinction from reply-too-large.",
+  "example": "policy set over 4 MiB reported as oversized reply unknown outcome",
+  "fix_example": "Add preflight request-size check or distinction from reply-too-large.",
+  "trap": "advising narrowing peer limit which cannot shrink request payload.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lance0/rustbgpd",
+    "pr_number": 5533,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/lance0/rustbgpd/pull/5533#discussion_r5089517998 at crates/cli/src/connection.rs:189.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

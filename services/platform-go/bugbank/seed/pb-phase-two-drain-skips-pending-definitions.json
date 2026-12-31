@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-phase-two-drain-skips-pending-definitions",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "phase-two-drain-skips-pending-definitions",
+  "category": "resource-lifecycle",
+  "trigger": "component defined during active lazy upgrade hold before phase two",
+  "guard_missing": "definitions land in pendingDefinitions but drain loop checks deferred registrations",
+  "root_cause": "Definitions land in pendingDefinitions but drain loop checks deferred registrations.",
+  "example": "newly defined classes never upgraded after route settles",
+  "fix_example": "Add guard: definitions land in pendingDefinitions but drain loop checks deferred registrations.",
+  "trap": "only definitions made while lazy activation holds upgrade.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/webui",
+    "pr_number": 823,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mddinbox (MIT); verbatim comment not stored. Source: https://github.com/microsoft/webui/pull/823#discussion_r5071726268 at packages/webui-framework/src/element.ts:1910.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

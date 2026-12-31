@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-generator-truthiness-skips-empty-uses",
+  "bank": "production",
+  "language": "Python",
+  "class": "generator-truthiness-skips-empty-uses",
+  "category": "api-contract",
+  "trigger": "node has two output slots one unused",
+  "guard_missing": "generator object tested directly for truthiness",
+  "root_cause": "Node has two output slots one unused; generator object tested directly for truthiness.",
+  "example": "skip node with unused mean output never rewired",
+  "fix_example": "Add guard: generator object tested directly for truthiness.",
+  "trap": "only nodes with multiple outputs.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/Olive",
+    "pr_number": 2842,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/Olive/pull/2842#discussion_r5096063246 at olive/passes/onnx/graph_surgeries.py:1145.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

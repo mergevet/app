@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-repetition-clamp-empties-whole-content",
+  "bank": "production",
+  "language": "Go",
+  "class": "repetition-clamp-empties-whole-content",
+  "category": "api-contract",
+  "trigger": "one large delta triggers repetition detector with small keepbytes",
+  "guard_missing": "clamp returns input unchanged when n exceeds length",
+  "root_cause": "One large delta triggers repetition detector with small keepbytes; clamp returns input unchanged when n exceeds length.",
+  "example": "message content becomes empty after repetition clamp",
+  "fix_example": "Clamp returns input unchanged when n exceeds length.",
+  "trap": "only single-delta repetition trips under keepbytes.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "buchenberg/yaah",
+    "pr_number": 1668,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by buchenberg (NOASSERTION); verbatim comment not stored. Source: https://github.com/buchenberg/yaah/pull/1668#discussion_r4608484189 at internal/agent/llm/stream.go:237.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

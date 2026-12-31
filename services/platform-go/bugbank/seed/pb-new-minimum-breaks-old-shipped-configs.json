@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-new-minimum-breaks-old-shipped-configs",
+  "bank": "production",
+  "language": "Rust",
+  "class": "new-minimum-breaks-old-shipped-configs",
+  "category": "api-contract",
+  "trigger": "load existing graph built under old defaults",
+  "guard_missing": "validator applied during reconstruction not only admission",
+  "root_cause": "Load existing graph built under old defaults; validator applied during reconstruction not only admission.",
+  "example": "bitcoin mainnet config 144 gap rejected versus 168",
+  "fix_example": "Add guard: validator applied during reconstruction not only admission.",
+  "trap": "only pre-existing graphs from old policy.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GOATNetwork/bitvm-node",
+    "pr_number": 492,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by eigmax (Apache-2.0); verbatim comment not stored. Source: https://github.com/GOATNetwork/bitvm-node/pull/492#discussion_r4483252398 at crates/bitvm-gc/src/timelocks.rs:265.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

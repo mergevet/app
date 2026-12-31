@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-same-type-subagent-blocks-review-forever",
+  "bank": "production",
+  "language": "Python",
+  "class": "same-type-subagent-blocks-review-forever",
+  "category": "concurrency",
+  "trigger": "two subagents of same type run or one hangs",
+  "guard_missing": "presence matched by type name with no timeout",
+  "root_cause": "Two subagents of same type run or one hangs; presence matched by type name with no timeout.",
+  "example": "every later turn defers review indefinitely",
+  "fix_example": "Add guard: presence matched by type name with no timeout.",
+  "trap": "only concurrent or hung same-type subagent.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "topoteretes/cognee-integrations",
+    "pr_number": 759,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ArmagedonFlamer (Apache-2.0); verbatim comment not stored. Source: https://github.com/topoteretes/cognee-integrations/pull/759#discussion_r4948835709 at integrations/claude-code/scripts/_edit_handover.py:509.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

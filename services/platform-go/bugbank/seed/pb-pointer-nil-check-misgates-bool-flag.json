@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pointer-nil-check-misgates-bool-flag",
+  "bank": "production",
+  "language": "Go",
+  "class": "pointer-nil-check-misgates-bool-flag",
+  "category": "error-handling",
+  "trigger": "dto engine pointer non-nil but value false",
+  "guard_missing": "port update gated on non-nil not enabled flag",
+  "root_cause": "Dto engine pointer non-nil but value false; port update gated on non-nil not enabled flag.",
+  "example": "engine disabled but port still updated",
+  "fix_example": "Add guard: port update gated on non-nil not enabled flag.",
+  "trap": "only boolean flags sent as pointers.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kotalco/community-api",
+    "pr_number": 50,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mFarghaly (unknown); verbatim comment not stored. Source: https://github.com/kotalco/community-api/pull/50#discussion_r1083547250 at internal/ethereum/ethereum_service.go:202.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-trim-before-heading-check-ends-section",
+  "bank": "production",
+  "language": "Go",
+  "class": "trim-before-heading-check-ends-section",
+  "category": "error-handling",
+  "trigger": "trimmed line starting with issue number hash treated as heading",
+  "guard_missing": "whitespace trimmed before testing heading prefix",
+  "root_cause": "Trimmed line starting with issue number hash treated as heading; whitespace trimmed before testing heading prefix.",
+  "example": "wrapped list line beginning with hash number ends section",
+  "fix_example": "Add guard: whitespace trimmed before testing heading prefix.",
+  "trap": "only headings at column zero.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hivecommons/hive",
+    "pr_number": 28077,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Danathar (Apache-2.0); verbatim comment not stored. Source: https://github.com/hivecommons/hive/pull/28077#discussion_r5086620807 at src/pkg/contributorqueue/tasks.go:167.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

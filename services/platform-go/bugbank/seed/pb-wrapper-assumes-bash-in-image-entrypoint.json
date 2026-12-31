@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-wrapper-assumes-bash-in-image-entrypoint",
+  "bank": "production",
+  "language": "Go",
+  "class": "wrapper-assumes-bash-in-image-entrypoint",
+  "category": "error-handling",
+  "trigger": "custom docker image lacks bin bash like distroless",
+  "guard_missing": "entrypoint wrapper invokes bash unconditionally",
+  "root_cause": "Custom docker image lacks bin bash like distroless; entrypoint wrapper invokes bash unconditionally.",
+  "example": "container fails to start on image without bash",
+  "fix_example": "Add guard: entrypoint wrapper invokes bash unconditionally.",
+  "trap": "only images without bash installed.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "discohaus/discopanel",
+    "pr_number": 50,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nickheyer (MIT); verbatim comment not stored. Source: https://github.com/discohaus/discopanel/pull/50#discussion_r2791456642 at internal/docker/client.go:346.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

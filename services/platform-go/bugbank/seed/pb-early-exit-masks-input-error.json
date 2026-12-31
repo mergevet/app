@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-early-exit-masks-input-error",
+  "bank": "production",
+  "language": "Python",
+  "class": "early-exit-masks-input-error",
+  "category": "error-handling",
+  "trigger": "analyzer exits 2 on empty samples csv",
+  "guard_missing": "verdict reads run before error handling",
+  "root_cause": "Analyzer exits 2 on empty samples csv; verdict reads run before error handling.",
+  "example": "missing verdict.json reported instead of input error",
+  "fix_example": "Add guard: verdict reads run before error handling.",
+  "trap": "only analyzer input errors skipping verdict.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lance0/rustbgpd",
+    "pr_number": 5596,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/lance0/rustbgpd/pull/5596#discussion_r5102130428 at tests/release/candidate.py:571.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

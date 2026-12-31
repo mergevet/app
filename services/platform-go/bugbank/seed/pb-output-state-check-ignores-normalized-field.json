@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-output-state-check-ignores-normalized-field",
+  "bank": "production",
+  "language": "Python",
+  "class": "output-state-check-ignores-normalized-field",
+  "category": "error-handling",
+  "trigger": "finish reason moved out of output messages",
+  "guard_missing": "output state looks only in normalized message field",
+  "root_cause": "Finish reason moved out of output messages; output state looks only in normalized message field.",
+  "example": "cancelled and intermediate calls look completed",
+  "fix_example": "Add guard: output state looks only in normalized message field.",
+  "trap": "only langfuse-only root generations.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "antgroup/ai-vision",
+    "pr_number": 591,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by webup (Apache-2.0); verbatim comment not stored. Source: https://github.com/antgroup/ai-vision/pull/591#discussion_r5066051203 at ai-vision/aivision-py-be/apps/core/tests/test_langfuse_ingest_mappings.py:345.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

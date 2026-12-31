@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-digest-parse-failure-fails-open",
+  "bank": "production",
+  "language": "Go",
+  "class": "digest-parse-failure-fails-open",
+  "category": "error-handling",
+  "trigger": "runtime reference protection returns nil on manifest digest parse failure",
+  "guard_missing": "no error propagation or refusal when digest cannot be parsed",
+  "root_cause": "No error propagation or refusal when digest cannot be parsed.",
+  "example": "corrupted manifest digest bypasses removal and overwrite safety checks",
+  "fix_example": "Add error propagation or refusal when digest cannot be parsed.",
+  "trap": "failing open only for parse errors while other validation returns errors.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CMGS/cocoon",
+    "pr_number": 55,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by CMGS (MIT); verbatim comment not stored. Source: https://github.com/CMGS/cocoon/pull/55#discussion_r2836093534 at oci/store.go:318.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

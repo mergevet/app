@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-rendered-email-html-logged-with-tokens",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "rendered-email-html-logged-with-tokens",
+  "category": "security",
+  "trigger": "non-production path logs entire rendered email HTML to stdout",
+  "guard_missing": "no redaction of embedded verification or download URLs in logs",
+  "root_cause": "Non-production path logs entire rendered email HTML to stdout with no redaction of embedded verification or download URLs in logs.",
+  "example": "CI or staging logs capture password-reset and download tokens",
+  "fix_example": "Add redaction of embedded verification or download URLs in logs.",
+  "trap": "removing debug log only in production while staging still leaks.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ozziest/rawfeed.social",
+    "pr_number": 89,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/ozziest/rawfeed.social/pull/89#discussion_r3033276263 at src/services/email.service.ts:22.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "token-redaction"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-metadata-reports-unadjusted-parameter-value",
+  "bank": "production",
+  "language": "Python",
+  "class": "metadata-reports-unadjusted-parameter-value",
+  "category": "api-contract",
+  "trigger": "sparc reactor built with reduced plasma minor radius",
+  "guard_missing": "metadata dict reuses input parameter not adjusted value",
+  "root_cause": "Sparc reactor built with reduced plasma minor radius; metadata dict reuses input parameter not adjusted value.",
+  "example": "assembly metadata says 57 cm while bounding box is 51",
+  "fix_example": "Add guard: metadata dict reuses input parameter not adjusted value.",
+  "trap": "only parameters adjusted before construction.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "fusion-energy/paramak",
+    "pr_number": 447,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shimwell (MIT); verbatim comment not stored. Source: https://github.com/fusion-energy/paramak/pull/447#discussion_r4487406679 at src/paramak/assemblies/paper_reactors.py:430.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

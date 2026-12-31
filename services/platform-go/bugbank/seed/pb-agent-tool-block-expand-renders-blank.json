@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-agent-tool-block-expand-renders-blank",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "agent-tool-block-expand-renders-blank",
+  "category": "api-contract",
+  "trigger": "agent tool call lacks argumentsJson and linked session",
+  "guard_missing": "details panel returns empty instead of default tool details",
+  "root_cause": "Agent tool call lacks argumentsJson and linked session; details panel returns empty instead of default tool details.",
+  "example": "expanded row shows blank detail area",
+  "fix_example": "Add guard: details panel returns empty instead of default tool details.",
+  "trap": "only agent blocks without parameters or linked session.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "whatevertogo/astrcodey",
+    "pr_number": 107,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by whatevertogo (NOASSERTION); verbatim comment not stored. Source: https://github.com/whatevertogo/astrcodey/pull/107#discussion_r4973017274 at frontend/src/components/Chat/ToolCallBlock.tsx:155.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-early-return-drops-constant-range",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "early-return-drops-constant-range",
+  "category": "data-integrity",
+  "trigger": "constant shift of typed constant in indexing",
+  "guard_missing": "early returns skip typed constant range inference",
+  "root_cause": "Constant shift of typed constant in indexing; early returns skip typed constant range inference.",
+  "example": "u32 range lost and valid array index refused",
+  "fix_example": "Add guard: early returns skip typed constant range inference.",
+  "trap": "only constant shift expressions.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "creationix/encantis",
+    "pr_number": 358,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/creationix/encantis/pull/358#discussion_r4796923632 at packages/compiler/checker.ts:9057.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

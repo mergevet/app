@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-assignment-rhs-skipped-in-validation",
+  "bank": "production",
+  "language": "Rust",
+  "class": "assignment-rhs-skipped-in-validation",
+  "category": "api-contract",
+  "trigger": "assignment expression inside derive contains invalid rhs",
+  "guard_missing": "assign check never analyzes right hand side",
+  "root_cause": "Assignment expression inside derive contains invalid rhs; assign check never analyzes right hand side.",
+  "example": "invalid nested assignment bypasses validation",
+  "fix_example": "Add guard: assign check never analyzes right hand side.",
+  "trap": "only assignment expressions in derive.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "LAPKB/pharmsol",
+    "pr_number": 323,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/LAPKB/pharmsol/pull/323#discussion_r3728559833 at pharmsol-macros/src/validate/derive.rs:191.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

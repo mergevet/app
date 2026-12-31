@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-oversized-json-integer-crashes-parser",
+  "bank": "production",
+  "language": "Python",
+  "class": "oversized-json-integer-crashes-parser",
+  "category": "api-contract",
+  "trigger": "unquoted oversized integer in review JSON",
+  "guard_missing": "json.loads raises ValueError before helper sanitizes",
+  "root_cause": "Unquoted oversized integer in review JSON; json.loads raises ValueError before helper sanitizes.",
+  "example": "entire review fails on huge line value",
+  "fix_example": "Add guard: json.loads raises ValueError before helper sanitizes.",
+  "trap": "only oversized numeric tokens.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AnthropicBots/hiero-bot-py",
+    "pr_number": 265,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by BHUVANSH855 (MIT); verbatim comment not stored. Source: https://github.com/AnthropicBots/hiero-bot-py/pull/265#discussion_r4989317659 at app/ai/reviewer.py:1.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

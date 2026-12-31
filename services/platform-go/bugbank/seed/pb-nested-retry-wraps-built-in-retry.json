@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nested-retry-wraps-built-in-retry",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "nested-retry-wraps-built-in-retry",
+  "category": "error-handling",
+  "trigger": "gaxios retry config enabled inside custom loop",
+  "guard_missing": "outer while loop retries each inner retry sequence",
+  "root_cause": "Gaxios retry config enabled inside custom loop; outer while loop retries each inner retry sequence.",
+  "example": "exponential amplification of retry attempts",
+  "fix_example": "Add guard: outer while loop retries each inner retry sequence.",
+  "trap": "only failed regional boundary fetches.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "googleapis/google-cloud-node-core",
+    "pr_number": 891,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nbayati (Apache-2.0); verbatim comment not stored. Source: https://github.com/googleapis/google-cloud-node-core/pull/891#discussion_r2733958799 at packages/google-auth-library-nodejs/src/auth/regionalaccessboundary.ts:209.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

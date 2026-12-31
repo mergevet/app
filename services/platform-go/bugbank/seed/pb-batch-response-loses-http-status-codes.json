@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-batch-response-loses-http-status-codes",
+  "bank": "production",
+  "language": "Go",
+  "class": "batch-response-loses-http-status-codes",
+  "category": "api-contract",
+  "trigger": "batch error response written via wrapper writer",
+  "guard_missing": "rpcError type-asserts writer to http.ResponseWriter",
+  "root_cause": "Batch error response written via wrapper writer; rpcError type-asserts writer to http.ResponseWriter.",
+  "example": "invalid batch item returns 200 instead of 400",
+  "fix_example": "Add guard: rpcError type-asserts writer to http.ResponseWriter.",
+  "trap": "non-HTTP batch transports unaffected.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "filecoin-project/go-jsonrpc",
+    "pr_number": 148,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/filecoin-project/go-jsonrpc/pull/148#discussion_r3636360845 at handler.go:210.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

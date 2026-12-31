@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-deferred-items-cleared-before-lock-acquired",
+  "bank": "production",
+  "language": "Python",
+  "class": "deferred-items-cleared-before-lock-acquired",
+  "category": "resource-lifecycle",
+  "trigger": "review hold acquisition fails or raises",
+  "guard_missing": "deferred turns removed before hold is taken",
+  "root_cause": "Review hold acquisition fails or raises; deferred turns removed before hold is taken.",
+  "example": "covered edits dropped without review or line",
+  "fix_example": "Add guard: deferred turns removed before hold is taken.",
+  "trap": "only failed hold acquisition.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "topoteretes/cognee-integrations",
+    "pr_number": 759,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ArmagedonFlamer (Apache-2.0); verbatim comment not stored. Source: https://github.com/topoteretes/cognee-integrations/pull/759#discussion_r4948835750 at integrations/claude-code/scripts/_review.py:1095.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

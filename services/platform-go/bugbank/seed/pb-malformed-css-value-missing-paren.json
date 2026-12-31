@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-malformed-css-value-missing-paren",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "malformed-css-value-missing-paren",
+  "category": "ui-state",
+  "trigger": "tailwind scroll keyframe transform string",
+  "guard_missing": "missing closing parenthesis in calc expression",
+  "root_cause": "Tailwind scroll keyframe transform string with missing closing parenthesis in calc expression.",
+  "example": "tailwind config evaluation fails build",
+  "fix_example": "Add the missing closing parenthesis in calc expression.",
+  "trap": "only that keyframe entry.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aztec-scan/chicmoz",
+    "pr_number": 623,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/aztec-scan/chicmoz/pull/623#discussion_r3188594564 at services/explorer-ui-v2/tailwind.config.js:91.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

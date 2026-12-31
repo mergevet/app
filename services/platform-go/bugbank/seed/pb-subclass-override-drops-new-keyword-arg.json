@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-subclass-override-drops-new-keyword-arg",
+  "bank": "production",
+  "language": "Python",
+  "class": "subclass-override-drops-new-keyword-arg",
+  "category": "api-contract",
+  "trigger": "base convert gains show_progress keyword argument",
+  "guard_missing": "Wan and Lumina overrides lack parameter passthrough",
+  "root_cause": "Base convert gains show_progress keyword argument; Wan and Lumina overrides lack parameter passthrough.",
+  "example": "show_progress false raises TypeError for wan models",
+  "fix_example": "Add guard: Wan and Lumina overrides lack parameter passthrough.",
+  "trap": "only subclasses overriding convert.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hybridindie/alloy",
+    "pr_number": 25,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/hybridindie/alloy/pull/25#discussion_r2635813137 at comfyui_custom_nodes/converter_nodes.py:119.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-legacy-field-populated-with-organization-name",
+  "bank": "production",
+  "language": "Go",
+  "class": "legacy-field-populated-with-organization-name",
+  "category": "api-contract",
+  "trigger": "auth status json output built",
+  "guard_missing": "workspace field assigned organization name",
+  "root_cause": "Auth status json output built; workspace field assigned organization name.",
+  "example": "workspace field duplicates organization in json",
+  "fix_example": "Add guard: workspace field assigned organization name.",
+  "trap": "only json auth status output.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "musher-dev/mush",
+    "pr_number": 107,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/musher-dev/mush/pull/107#discussion_r2918333583 at cmd/mush/auth.go:153.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}
