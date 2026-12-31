@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pre-auth-settings-failure-blocks-recovery",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "pre-auth-settings-failure-blocks-recovery",
+  "category": "error-handling",
+  "trigger": "diagnostic settings fetch fails before token prompt shown",
+  "guard_missing": "treat lookup best effort and fall back to prompt",
+  "root_cause": "Diagnostic settings fetch fails before token prompt shown",
+  "example": "transport error leaves robot unable to recover authentication",
+  "fix_example": "Treat lookup best effort and fall back to prompt",
+  "trap": "settings fetch already wrapped in error handler",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "andymai/stackchan-kai",
+    "pr_number": 711,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/andymai/stackchan-kai/pull/711#discussion_r5067883337 at web/src/auth.ts:43. Merged near-duplicate pattern: Generalized pattern from public PR review comment by xuvyn (MIT); verbatim comment not stored. Source: https://github.com/apilots/talos/pull/350#discussion_r5054070376 at talos-app/web/src/features/chat/session-history-pages.ts:18.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

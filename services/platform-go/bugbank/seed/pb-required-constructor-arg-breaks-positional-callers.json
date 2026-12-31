@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-required-constructor-arg-breaks-positional-callers",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "required-constructor-arg-breaks-positional-callers",
+  "category": "api-contract",
+  "trigger": "required positional constructor argument inserted before existing optional ones",
+  "guard_missing": "append optional parameter or overload preserving old signature",
+  "root_cause": "Required positional constructor argument inserted before existing optional ones",
+  "example": "existing three argument calls throw type error in JavaScript",
+  "fix_example": "Append optional parameter or overload preserving old signature",
+  "trap": "constructor kept internal not exported public",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "michaldudak/typescript-api-extractor",
+    "pr_number": 226,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/michaldudak/typescript-api-extractor/pull/226#discussion_r4284938475 at src/models/export.ts:60.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

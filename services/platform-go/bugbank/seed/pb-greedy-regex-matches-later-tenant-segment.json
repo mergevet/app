@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-greedy-regex-matches-later-tenant-segment",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "greedy-regex-matches-later-tenant-segment",
+  "category": "security",
+  "trigger": "greedy pattern consumes later tenant path segment",
+  "guard_missing": "anchor segment match to first tenant occurrence",
+  "root_cause": "Greedy pattern consumes later tenant path segment",
+  "example": "resource in group tenants parsed wrong",
+  "fix_example": "Anchor segment match to first tenant occurrence",
+  "trap": "resource ids never contain tenants twice",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/vscode-azureresourcegroups",
+    "pr_number": 1991,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/vscode-azureresourcegroups/pull/1991#discussion_r4384030197 at src/tree/azure/AzureResourceTreeDataProviderBase.ts:42.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

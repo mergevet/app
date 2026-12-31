@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-write-failure-returns-before-run-cleanup",
+  "bank": "production",
+  "language": "Go",
+  "class": "write-failure-returns-before-run-cleanup",
+  "category": "resource-lifecycle",
+  "trigger": "error writing event output returns skipping remote run cleanup",
+  "guard_missing": "defer cleanup and cancellation after run starts regardless output",
+  "root_cause": "Error writing event output returns skipping remote run cleanup",
+  "example": "piped output closed early leaves remote branch and run orphaned",
+  "fix_example": "Defer cleanup and cancellation after run starts regardless output",
+  "trap": "failed output write aborts before any remote resources created",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CircleCI-Public/circleci-cli",
+    "pr_number": 1889,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by joel-thompson (MIT); verbatim comment not stored. Source: https://github.com/CircleCI-Public/circleci-cli/pull/1889#discussion_r4350931774 at internal/preflight/preflight.go:150.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

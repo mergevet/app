@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-task-endpoint-bypasses-param-validation",
+  "bank": "production",
+  "language": "Rust",
+  "class": "task-endpoint-bypasses-param-validation",
+  "category": "api-contract",
+  "trigger": "task endpoint submits unvalidated backtest params allowing huge workload",
+  "guard_missing": "run shared garde validation before executing submitted task",
+  "root_cause": "Task endpoint submits unvalidated backtest params allowing huge workload",
+  "example": "API call with extreme permutation count accepted unlike MCP tool",
+  "fix_example": "Run shared garde validation before executing submitted task",
+  "trap": "endpoint input validated by framework middleware",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "goldspanlabs/optopsy-mcp",
+    "pr_number": 177,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/goldspanlabs/optopsy-mcp/pull/177#discussion_r3040195905 at src/server/handlers/tasks.rs:978.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

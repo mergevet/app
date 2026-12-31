@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-anchor-reservation-starves-compaction-budget",
+  "bank": "production",
+  "language": "Rust",
+  "class": "anchor-reservation-starves-compaction-budget",
+  "category": "resource-lifecycle",
+  "trigger": "old anchor reservation leaves no room for new content compaction",
+  "guard_missing": "bound anchor reservation and count its tokens in budget",
+  "root_cause": "Old anchor reservation leaves no room for new content compaction",
+  "example": "compaction fails repeatedly because anchor eats remaining token budget",
+  "fix_example": "Bound anchor reservation and count its tokens in budget",
+  "trap": "anchor fits within reserved share of compaction budget",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "apilots/talos",
+    "pr_number": 349,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by xuvyn (MIT); verbatim comment not stored. Source: https://github.com/apilots/talos/pull/349#discussion_r5054139125 at talos-rs/crates/agent/kernel/src/general_turn/memory_summary.rs:591.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

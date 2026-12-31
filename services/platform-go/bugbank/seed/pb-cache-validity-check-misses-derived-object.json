@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cache-validity-check-misses-derived-object",
+  "bank": "production",
+  "language": "Python",
+  "class": "cache-validity-check-misses-derived-object",
+  "category": "data-integrity",
+  "trigger": "derived object cached array bypasses freshness check after external rewrite",
+  "guard_missing": "validate derived object freshness against file modification timestamp",
+  "root_cause": "Derived object cached array bypasses freshness check after external rewrite",
+  "example": "rewritten sac file returns stale iccs coefficients from cache",
+  "fix_example": "Validate derived object freshness against file modification timestamp",
+  "trap": "derived objects never outlive their source array",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pysmo/aimbat",
+    "pr_number": 278,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/pysmo/aimbat/pull/278#discussion_r4088124266 at src/aimbat/io/_base.py:769.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

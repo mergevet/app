@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-torque-retry-lost-on-idle-expiry",
+  "bank": "production",
+  "language": "Rust",
+  "class": "torque-retry-lost-on-idle-expiry",
+  "category": "error-handling",
+  "trigger": "idle window expiry stops retrying failed torque enable",
+  "guard_missing": "keep retry schedule independent of idle window",
+  "root_cause": "Idle window expiry stops retrying failed torque enable",
+  "example": "transient torque failure never retried after activity",
+  "fix_example": "Keep retry schedule independent of idle window",
+  "trap": "idle window longer than max retry backoff",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "andymai/stackchan-kai",
+    "pr_number": 704,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/andymai/stackchan-kai/pull/704#discussion_r5077479910 at crates/stackchan-core/src/torque.rs:63.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

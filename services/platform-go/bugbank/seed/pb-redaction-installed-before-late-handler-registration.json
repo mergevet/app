@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-redaction-installed-before-late-handler-registration",
+  "bank": "production",
+  "language": "Python",
+  "class": "redaction-installed-before-late-handler-registration",
+  "category": "security",
+  "trigger": "redaction wraps only existing handlers before framework registers capture handler",
+  "guard_missing": "apply redaction at record creation or wrap late handlers",
+  "root_cause": "Redaction wraps only existing handlers before framework registers capture handler",
+  "example": "late capture handler formats raw token into scenario log output",
+  "fix_example": "Apply redaction at record creation or wrap late handlers",
+  "trap": "all handlers registered before redaction setup runs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "canonical/ubuntu-pro-client",
+    "pr_number": 3637,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/canonical/ubuntu-pro-client/pull/3637#discussion_r4458869917 at features/util.py:442.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python",
+      "token-redaction"
+    ]
+  }
+}

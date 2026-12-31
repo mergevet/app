@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-raster-returns-none-background",
+  "bank": "production",
+  "language": "Rust",
+  "class": "failed-raster-returns-none-background",
+  "category": "error-handling",
+  "trigger": "raster failure returns none leaving background unstyled",
+  "guard_missing": "fallback background on raster failure",
+  "root_cause": "Raster failure returns none leaving background unstyled",
+  "example": "missing gesture layer on render error",
+  "fix_example": "Fall back to a raster background on raster failure",
+  "trap": "raster never fails",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "radiosilence/koan",
+    "pr_number": 2169,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by radiosilence (AGPL-3.0); verbatim comment not stored. Source: https://github.com/radiosilence/koan/pull/2169#discussion_r4497481983 at crates/koan-kit/src/components/button.rs:426.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

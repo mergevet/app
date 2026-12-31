@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-teardown-aborts-on-auxiliary-step-error",
+  "bank": "production",
+  "language": "Python",
+  "class": "teardown-aborts-on-auxiliary-step-error",
+  "category": "resource-lifecycle",
+  "trigger": "auxiliary find or log copy fails during hostile account teardown",
+  "guard_missing": "continue cleanup on non-critical failures and verify kills",
+  "root_cause": "Auxiliary find or log copy fails during hostile account teardown",
+  "example": "vanished temp file leaves hostile account active",
+  "fix_example": "Continue cleanup on non-critical failures and verify kills",
+  "trap": "teardown steps independent and retryable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "atomicinnovation/accelerator",
+    "pr_number": 398,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tobyclemson (MIT); verbatim comment not stored. Source: https://github.com/atomicinnovation/accelerator/pull/398#discussion_r5102287025 at tasks/mac_vm/steps/x2_escape.py:79.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

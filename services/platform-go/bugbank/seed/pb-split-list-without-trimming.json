@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-split-list-without-trimming",
+  "bank": "production",
+  "language": "Rust",
+  "class": "split-list-without-trimming",
+  "category": "api-contract",
+  "trigger": "comma split endpoint entries kept with surrounding spaces",
+  "guard_missing": "trim each entry before parsing endpoint address",
+  "root_cause": "Comma split endpoint entries kept with surrounding spaces",
+  "example": "documented spaced endpoint list fails to connect",
+  "fix_example": "Trim each entry before parsing endpoint address",
+  "trap": "input format forbids whitespace around commas",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "do-2k25-28/Barenetes",
+    "pr_number": 60,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by c-r-lewis (MIT); verbatim comment not stored. Source: https://github.com/do-2k25-28/Barenetes/pull/60#discussion_r3855078977 at api/src/main.rs:30.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

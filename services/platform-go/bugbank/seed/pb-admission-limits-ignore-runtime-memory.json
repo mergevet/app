@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-admission-limits-ignore-runtime-memory",
+  "bank": "production",
+  "language": "Python",
+  "class": "admission-limits-ignore-runtime-memory",
+  "category": "resource-lifecycle",
+  "trigger": "admission limits omit runtime memory bounds",
+  "guard_missing": "enforce runtime memory and cpu limits too",
+  "root_cause": "Admission limits omit runtime memory bounds",
+  "example": "tiny source consumes gigabytes at runtime",
+  "fix_example": "Enforce runtime memory and cpu limits too",
+  "trap": "source size correlates with runtime memory",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "linkerdog/rara",
+    "pr_number": 868,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/linkerdog/rara/pull/868#discussion_r3996649928 at tools/prefix_cache_eval/source_policy.py:143. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/linkerdog/rara/pull/868#discussion_r3996599995 at tools/prefix_cache_eval/source_policy.py:80.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

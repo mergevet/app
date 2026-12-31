@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-local-safe-ts-miss-not-forwarded",
+  "bank": "production",
+  "language": "Rust",
+  "class": "local-safe-ts-miss-not-forwarded",
+  "category": "data-integrity",
+  "trigger": "local safe ts miss not forwarded to peer",
+  "guard_missing": "forward safe ts misses to leader peer",
+  "root_cause": "Local safe ts miss not forwarded to peer",
+  "example": "new leader has no usable safe ts",
+  "fix_example": "Forward safe ts misses to leader peer",
+  "trap": "local node has complete safe ts",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pingcap/ticse",
+    "pr_number": 7445,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by BusyJay (Apache-2.0); verbatim comment not stored. Source: https://github.com/pingcap/ticse/pull/7445#discussion_r5108566696 at components/rfstore/src/store/read.rs:457.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

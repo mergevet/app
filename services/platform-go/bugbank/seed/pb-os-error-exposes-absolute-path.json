@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-os-error-exposes-absolute-path",
+  "bank": "production",
+  "language": "Python",
+  "class": "os-error-exposes-absolute-path",
+  "category": "security",
+  "trigger": "os error string including absolute filename shown",
+  "guard_missing": "strip filesystem paths from user-facing errors",
+  "root_cause": "Os error string including absolute filename shown",
+  "example": "server path disclosed in invalid input response",
+  "fix_example": "Strip filesystem paths from user-facing errors",
+  "trap": "errors only logged locally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "canonical/ubuntu-pro-client",
+    "pr_number": 3662,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/canonical/ubuntu-pro-client/pull/3662#discussion_r4776918841 at features/tools/suite/reader.py:130.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

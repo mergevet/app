@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-import-success-lost-on-report-exhaustion",
+  "bank": "production",
+  "language": "Python",
+  "class": "import-success-lost-on-report-exhaustion",
+  "category": "error-handling",
+  "trigger": "report generation runs before success recorded and can exhaust",
+  "guard_missing": "record committed import success before report work",
+  "root_cause": "Report generation runs before success recorded and can exhaust",
+  "example": "valid import reported failed when warnings fill quota",
+  "fix_example": "Record committed import success before report work",
+  "trap": "report budget unbounded and cannot exhaust",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jdilla1277/agentcad",
+    "pr_number": 285,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jdilla1277 (Apache-2.0); verbatim comment not stored. Source: https://github.com/jdilla1277/agentcad/pull/285#discussion_r4534181107 at src/agentcad/experimental_inspect.py:165.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

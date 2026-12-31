@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-popen-exception-leaks-detached-child-process",
+  "bank": "production",
+  "language": "Python",
+  "class": "popen-exception-leaks-detached-child-process",
+  "category": "resource-lifecycle",
+  "trigger": "exception after spawn skips process group kill leaving child running",
+  "guard_missing": "kill process group in except block whenever child active",
+  "root_cause": "Exception after spawn skips process group kill leaving child running",
+  "example": "encoding error after spawn leaks detached subprocess forever",
+  "fix_example": "Kill process group in except block whenever child active",
+  "trap": "child reaped automatically by parent exit via os init",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GoogleCloudPlatform/evalbench",
+    "pr_number": 846,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by prernakakkar-google (Apache-2.0); verbatim comment not stored. Source: https://github.com/GoogleCloudPlatform/evalbench/pull/846#discussion_r5096664296 at evalbench/generators/models/agent_cli.py:211.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

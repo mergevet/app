@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-windows-canonicalize-fallback-wrong",
+  "bank": "production",
+  "language": "Rust",
+  "class": "windows-canonicalize-fallback-wrong",
+  "category": "api-contract",
+  "trigger": "canonicalize fails for not yet existing path on windows",
+  "guard_missing": "fallback to absolute path normalization",
+  "root_cause": "Canonicalize fails for not yet existing path on windows",
+  "example": "new file path handling breaks on windows",
+  "fix_example": "Fall back to absolute path normalization",
+  "trap": "paths always exist in tests",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jdx/xx",
+    "pr_number": 183,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/jdx/xx/pull/183#discussion_r2802491042 at src/fslock.rs:60.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

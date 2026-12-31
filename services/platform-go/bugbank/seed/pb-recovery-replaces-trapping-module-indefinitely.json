@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-recovery-replaces-trapping-module-indefinitely",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "recovery-replaces-trapping-module-indefinitely",
+  "category": "error-handling",
+  "trigger": "trapping module replaced endlessly without attempt cap accumulating traps",
+  "guard_missing": "limit replacements per module and surface accumulated trap count",
+  "root_cause": "Trapping module replaced endlessly without attempt cap accumulating traps",
+  "example": "same broken module bytes load and trap forever during initialization",
+  "fix_example": "Limit replacements per module and surface accumulated trap count",
+  "trap": "module fetch always yields corrected bytes after replacement",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "spotify/confidence-resolver",
+    "pr_number": 742,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nicklasl (Apache-2.0); verbatim comment not stored. Source: https://github.com/spotify/confidence-resolver/pull/742#discussion_r4822582767 at openfeature-provider/js/src/engine/engine.ts:281.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

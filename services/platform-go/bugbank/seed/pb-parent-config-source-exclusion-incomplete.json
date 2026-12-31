@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-parent-config-source-exclusion-incomplete",
+  "bank": "production",
+  "language": "Python",
+  "class": "parent-config-source-exclusion-incomplete",
+  "category": "api-contract",
+  "trigger": "parent config source exclusion misses outer config ids",
+  "guard_missing": "exclude all ancestor config source ids",
+  "root_cause": "Parent config source exclusion misses outer config ids",
+  "example": "outer config source still included in output",
+  "fix_example": "Exclude all ancestor config source ids",
+  "trap": "single parent config level",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/agent-framework",
+    "pr_number": 10965,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/agent-framework/pull/10965#discussion_r5098989333 at python/packages/core/agent_framework/_agents.py:861.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

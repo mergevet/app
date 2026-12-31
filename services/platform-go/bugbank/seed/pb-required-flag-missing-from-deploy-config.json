@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-required-flag-missing-from-deploy-config",
+  "bank": "production",
+  "language": "Rust",
+  "class": "required-flag-missing-from-deploy-config",
+  "category": "api-contract",
+  "trigger": "making CLI flag required breaks service files without that flag",
+  "guard_missing": "update deployment scripts or provide default before requiring",
+  "root_cause": "Making CLI flag required breaks service files without that flag",
+  "example": "installed worker fails startup after server flag became required",
+  "fix_example": "Update deployment scripts or provide default before requiring",
+  "trap": "service files updated in same change to pass flag",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "do-2k25-28/Barenetes",
+    "pr_number": 91,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by GhadiSaab (MIT); verbatim comment not stored. Source: https://github.com/do-2k25-28/Barenetes/pull/91#discussion_r3915861073 at agent/src/main.rs:28.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

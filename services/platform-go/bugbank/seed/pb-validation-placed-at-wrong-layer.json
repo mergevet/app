@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-validation-placed-at-wrong-layer",
+  "bank": "production",
+  "language": "Go",
+  "class": "validation-placed-at-wrong-layer",
+  "category": "api-contract",
+  "trigger": "validation enforced where input source does not require",
+  "guard_missing": "move validation to consumer that needs constraint",
+  "root_cause": "Validation enforced where input source does not require",
+  "example": "valid value rejected at shared boundary",
+  "fix_example": "Move validation to consumer that needs constraint",
+  "trap": "tests only cover constrained source",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "fauna/fauna-go",
+    "pr_number": 174,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by pnwpedro (MPL-2.0); verbatim comment not stored. Source: https://github.com/fauna/fauna-go/pull/174#discussion_r1825990656 at event_feed.go:33.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zero-treated-like-none-in-uniqueness",
+  "bank": "production",
+  "language": "Rust",
+  "class": "zero-treated-like-none-in-uniqueness",
+  "category": "data-integrity",
+  "trigger": "zero treated as null allowing duplicate rows",
+  "guard_missing": "distinguish zero from none in uniqueness checks",
+  "root_cause": "Zero treated as null allowing duplicate rows",
+  "example": "duplicate zero valued rows accepted",
+  "fix_example": "Distinguish zero from none in uniqueness checks",
+  "trap": "values always nonzero",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tamaro-skaljic/SpacetimeDSL",
+    "pr_number": 189,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tamaro-skaljic (Apache-2.0); verbatim comment not stored. Source: https://github.com/tamaro-skaljic/SpacetimeDSL/pull/189#discussion_r4138067923 at compile-tests/tests/ui/on_delete_set_zero_on_unique_column.rs:2.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

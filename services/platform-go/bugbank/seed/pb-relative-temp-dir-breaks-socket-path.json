@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-relative-temp-dir-breaks-socket-path",
+  "bank": "production",
+  "language": "Rust",
+  "class": "relative-temp-dir-breaks-socket-path",
+  "category": "resource-lifecycle",
+  "trigger": "relative temp directory yields socket path resolved against changed cwd",
+  "guard_missing": "canonicalize temp directory to absolute path before spawning child",
+  "root_cause": "Relative temp directory yields socket path resolved against changed cwd",
+  "example": "delegate run from subdirectory cannot connect to harness socket",
+  "fix_example": "Canonicalize temp directory to absolute path before spawning child",
+  "trap": "AGENTBRIDGE_TMP_DIR always absolute validated at startup",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "a2aproject/agentbridge",
+    "pr_number": 190,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/a2aproject/agentbridge/pull/190#discussion_r4874164203 at crates/agentbridge_cli/src/commands/harness_delegate.rs:380.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

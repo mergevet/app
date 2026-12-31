@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-session-stub-written-before-discovery-reload",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "session-stub-written-before-discovery-reload",
+  "category": "data-integrity",
+  "trigger": "record model writes session stub before agent discovery reload",
+  "guard_missing": "reload discovery before writing session stub",
+  "root_cause": "Record model writes session stub before agent discovery reload",
+  "example": "session references model absent from discovery",
+  "fix_example": "Reload discovery before writing session stub",
+  "trap": "discovery already loaded",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/vscode-azureresourcegroups",
+    "pr_number": 1971,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nturinski (MIT); verbatim comment not stored. Source: https://github.com/microsoft/vscode-azureresourcegroups/pull/1971#discussion_r4428839172 at src/webviews/copilotOnRails/extension/resumeAffordances.ts:55.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

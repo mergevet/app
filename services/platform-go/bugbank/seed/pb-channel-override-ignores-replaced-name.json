@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-channel-override-ignores-replaced-name",
+  "bank": "production",
+  "language": "Python",
+  "class": "channel-override-ignores-replaced-name",
+  "category": "api-contract",
+  "trigger": "channel list overridden but name still resolves default",
+  "guard_missing": "drop replaced channels from name lookup too",
+  "root_cause": "Channel list overridden but name still resolves default",
+  "example": "override channels still pulls from conda-forge",
+  "fix_example": "Drop replaced channels from name lookup too",
+  "trap": "override names distinct from replaced names",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "acq4/acq4",
+    "pr_number": 703,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/acq4/acq4/pull/703#discussion_r4804048704 at tools/installer/installer.py:65.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

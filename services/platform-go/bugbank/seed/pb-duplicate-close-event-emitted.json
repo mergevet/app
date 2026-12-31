@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-duplicate-close-event-emitted",
+  "bank": "production",
+  "language": "Rust",
+  "class": "duplicate-close-event-emitted",
+  "category": "resource-lifecycle",
+  "trigger": "exit event handler breaks loop then default close emitted again",
+  "guard_missing": "track emitted close or skip default after explicit close",
+  "root_cause": "Exit event handler breaks loop then default close emitted again",
+  "example": "consumer receives two close notifications per exit",
+  "fix_example": "Track emitted close or skip default after explicit close",
+  "trap": "default close only runs when loop ends without event",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "marcinbunsch/overseer",
+    "pr_number": 27,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/marcinbunsch/overseer/pull/27#discussion_r3705613769 at crates/overseer-core/src/managers/hermes_agent.rs:249.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

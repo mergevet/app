@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-widget-row-missing-new-field",
+  "bank": "production",
+  "language": "Python",
+  "class": "widget-row-missing-new-field",
+  "category": "api-contract",
+  "trigger": "core adds widget row field missing from fetch",
+  "guard_missing": "select new field in widget query",
+  "root_cause": "Core adds widget row field missing from fetch",
+  "example": "move button missing on widget rows",
+  "fix_example": "Select new field in widget query",
+  "trap": "older core version tested",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OCA/account-payment",
+    "pr_number": 999,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by carlosdauden (AGPL-3.0); verbatim comment not stored. Source: https://github.com/OCA/account-payment/pull/999#discussion_r4708067350 at account_payment_return/models/account_move.py:61.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

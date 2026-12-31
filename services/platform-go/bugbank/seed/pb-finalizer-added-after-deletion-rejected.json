@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-finalizer-added-after-deletion-rejected",
+  "bank": "production",
+  "language": "Go",
+  "class": "finalizer-added-after-deletion-rejected",
+  "category": "resource-lifecycle",
+  "trigger": "finalizer update attempted on object already marked for deletion",
+  "guard_missing": "skip finalizer migration when deletion timestamp already set",
+  "root_cause": "Finalizer update attempted on object already marked for deletion",
+  "example": "object mid deletion during upgrade never finishes removing finalizers",
+  "fix_example": "Skip finalizer migration when deletion timestamp already set",
+  "trap": "api server allows adding finalizers during deletion",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "siderolabs/cluster-api-control-plane-provider-talos",
+    "pr_number": 251,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by smira (MPL-2.0); verbatim comment not stored. Source: https://github.com/siderolabs/cluster-api-control-plane-provider-talos/pull/251#discussion_r4121982729 at controllers/taloscontrolplane_controller.go:141.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

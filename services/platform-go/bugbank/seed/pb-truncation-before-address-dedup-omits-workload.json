@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-truncation-before-address-dedup-omits-workload",
+  "bank": "production",
+  "language": "Rust",
+  "class": "truncation-before-address-dedup-omits-workload",
+  "category": "data-integrity",
+  "trigger": "result truncated by workload before duplicate address removal",
+  "guard_missing": "deduplicate addresses before applying truncation limit",
+  "root_cause": "Result truncated by workload before duplicate address removal",
+  "example": "duplicate addresses hide second workload instance",
+  "fix_example": "Deduplicate addresses before applying truncation limit",
+  "trap": "addresses unique across workload instances",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "a2aproject/agentbridge",
+    "pr_number": 211,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/a2aproject/agentbridge/pull/211#discussion_r4916337421 at crates/agentbridge/src/member_source.rs:157.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

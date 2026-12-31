@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-interrupt-removes-active-peer-during-boot",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "interrupt-removes-active-peer-during-boot",
+  "category": "concurrency",
+  "trigger": "interrupt during second boot removes first active node",
+  "guard_missing": "track booting nodes before removal",
+  "root_cause": "Interrupt during second boot removes first active node",
+  "example": "ctrl-c during boot tears down running peer",
+  "fix_example": "Track booting nodes before removal",
+  "trap": "single boot at a time",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tikoci/quickchr",
+    "pr_number": 476,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mobileskyfi (MIT); verbatim comment not stored. Source: https://github.com/tikoci/quickchr/pull/476#discussion_r5090520330 at examples/networka/networka.ts:60.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

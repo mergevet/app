@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-exchange-difference-partials-processed",
+  "bank": "production",
+  "language": "Python",
+  "class": "exchange-difference-partials-processed",
+  "category": "api-contract",
+  "trigger": "exchange difference partials not skipped like core",
+  "guard_missing": "skip partials flagged as exchange difference",
+  "root_cause": "Exchange difference partials not skipped like core",
+  "example": "reconciled amounts double counted",
+  "fix_example": "Skip partials flagged as exchange difference",
+  "trap": "no exchange difference partials in tests",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OCA/account-payment",
+    "pr_number": 999,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by carlosdauden (AGPL-3.0); verbatim comment not stored. Source: https://github.com/OCA/account-payment/pull/999#discussion_r4708067423 at account_payment_return/models/account_move.py:148.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

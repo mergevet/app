@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hot-row-bloated-by-always-none-option",
+  "bank": "production",
+  "language": "Rust",
+  "class": "hot-row-bloated-by-always-none-option",
+  "category": "api-contract",
+  "trigger": "rarely set option stored inline in hot row struct",
+  "guard_missing": "box optional field or store out of line",
+  "root_cause": "Rarely set option stored inline in hot row struct",
+  "example": "every row pays memory for never set field",
+  "fix_example": "Box optional field or store out of line",
+  "trap": "field usually populated in production",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Verdenroz/finance-query",
+    "pr_number": 1209,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Verdenroz (MIT); verbatim comment not stored. Source: https://github.com/Verdenroz/finance-query/pull/1209#discussion_r5062091904 at crates/base/src/models/filings/submissions.rs:186.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

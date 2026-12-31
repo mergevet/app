@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-limit-substituted-despite-bound-variable",
+  "bank": "production",
+  "language": "Rust",
+  "class": "limit-substituted-despite-bound-variable",
+  "category": "api-contract",
+  "trigger": "limit expression substituted though variable is bound",
+  "guard_missing": "skip substitution for bound variables",
+  "root_cause": "Limit expression substituted though variable is bound",
+  "example": "limit expression replaced incorrectly",
+  "fix_example": "Skip substitution for bound variables",
+  "trap": "limit has no variable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "PushpKharat/LEMMA",
+    "pr_number": 9,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/PushpKharat/LEMMA/pull/9#discussion_r2777845186 at crates/mm-verifier/src/lib.rs:510.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

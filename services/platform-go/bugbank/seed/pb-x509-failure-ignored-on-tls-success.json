@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-x509-failure-ignored-on-tls-success",
+  "bank": "production",
+  "language": "Rust",
+  "class": "x509-failure-ignored-on-tls-success",
+  "category": "security",
+  "trigger": "x509 parser fails while tls connection succeeded",
+  "guard_missing": "treat parse failure as explicit verification result",
+  "root_cause": "X509 parser fails while tls connection succeeded",
+  "example": "malformed cert accepted because tls succeeded",
+  "fix_example": "Treat parse failure as explicit verification result",
+  "trap": "parser never fails on valid certs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cloud-gouv/portail",
+    "pr_number": 214,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by agrimault-dinum (MIT); verbatim comment not stored. Source: https://github.com/cloud-gouv/portail/pull/214#discussion_r4555042980 at src/proxy/mod.rs:215.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust",
+      "cleartext-transport"
+    ]
+  }
+}

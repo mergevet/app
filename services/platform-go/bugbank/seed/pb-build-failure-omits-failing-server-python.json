@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-build-failure-omits-failing-server-python",
+  "bank": "production",
+  "language": "Python",
+  "class": "build-failure-omits-failing-server",
+  "category": "error-handling",
+  "trigger": "failed build reports no server or check identity",
+  "guard_missing": "include failing server and check in error",
+  "root_cause": "Failed build reports no server or check identity",
+  "example": "operator cannot tell which server failed build",
+  "fix_example": "Include failing server and check in error",
+  "trap": "single server builds only",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "atomicinnovation/accelerator",
+    "pr_number": 400,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tobyclemson (MIT); verbatim comment not stored. Source: https://github.com/atomicinnovation/accelerator/pull/400#discussion_r5104423793 at tasks/test/runtime_trees.py:189. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/drasi-project/drasi-server/pull/205#discussion_r4058489195 at examples/trading/app/src/drasi/ensureTradingResources.ts:24.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

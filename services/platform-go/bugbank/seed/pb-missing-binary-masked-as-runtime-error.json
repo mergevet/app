@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-binary-masked-as-runtime-error",
+  "bank": "production",
+  "language": "Python",
+  "class": "missing-binary-masked-as-runtime-error",
+  "category": "error-handling",
+  "trigger": "broad exception catches file-not-found from missing binary",
+  "guard_missing": "let spawn errors propagate or catch narrowly",
+  "root_cause": "Broad exception catches file-not-found from missing binary",
+  "example": "missing claude binary reported as output failure",
+  "fix_example": "Let spawn errors propagate or catch narrowly",
+  "trap": "binary path existence checked before running",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hybroai/a2a-adapter",
+    "pr_number": 168,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kevinlu310 (Apache-2.0); verbatim comment not stored. Source: https://github.com/hybroai/a2a-adapter/pull/168#discussion_r5081794397 at a2a_adapter/integrations/claude_code.py:339.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

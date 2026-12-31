@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rollback-failure-skips-auth-disable",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "rollback-failure-skips-auth-disable",
+  "category": "data-integrity",
+  "trigger": "rollback write rejection exits before disabling auth",
+  "guard_missing": "disable auth in finally regardless rollback result",
+  "root_cause": "Rollback write rejection exits before disabling auth",
+  "example": "failed launch leaves auth helper enabled",
+  "fix_example": "Disable auth in finally regardless rollback result",
+  "trap": "rollback write always succeeds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/vscode-azureresourcegroups",
+    "pr_number": 1939,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/vscode-azureresourcegroups/pull/1939#discussion_r4833053825 at src/webviews/copilotOnRails/extension/controllers/ScaffoldPlanViewController.ts:198.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

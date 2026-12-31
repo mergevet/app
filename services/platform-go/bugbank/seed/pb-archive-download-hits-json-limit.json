@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-archive-download-hits-json-limit",
+  "bank": "production",
+  "language": "Rust",
+  "class": "archive-download-hits-json-limit",
+  "category": "api-contract",
+  "trigger": "raw archive download enforces json max size limit",
+  "guard_missing": "use streaming limit for archive downloads",
+  "root_cause": "Raw archive download enforces json max size limit",
+  "example": "large archive download fails max size",
+  "fix_example": "Use streaming limit for archive downloads",
+  "trap": "archives small in tests",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rustfs/mcp",
+    "pr_number": 118,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rustfs/mcp/pull/118#discussion_r4812126875 at src/admin_client.rs:294.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-non-utf8-filename-breaks-feedback",
+  "bank": "production",
+  "language": "Python",
+  "class": "non-utf8-filename-breaks-feedback",
+  "category": "api-contract",
+  "trigger": "non-utf8 filename serialized into feedback message",
+  "guard_missing": "encode filenames losslessly in diagnostics",
+  "root_cause": "Non-utf8 filename serialized into feedback message",
+  "example": "feedback fails for file with invalid utf8 name",
+  "fix_example": "Encode filenames losslessly in diagnostics",
+  "trap": "test filenames ascii",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jdilla1277/agentcad",
+    "pr_number": 280,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jdilla1277 (Apache-2.0); verbatim comment not stored. Source: https://github.com/jdilla1277/agentcad/pull/280#discussion_r4511571467 at src/agentcad/commands/feedback.py:286.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

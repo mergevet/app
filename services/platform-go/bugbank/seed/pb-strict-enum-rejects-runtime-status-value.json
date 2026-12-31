@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-strict-enum-rejects-runtime-status-value",
+  "bank": "production",
+  "language": "Python",
+  "class": "strict-enum-rejects-runtime-status-value",
+  "category": "api-contract",
+  "trigger": "response model omits value producer can emit",
+  "guard_missing": "include every emitted status in response enum",
+  "root_cause": "Response model omits value producer can emit",
+  "example": "always-run stage fails response validation",
+  "fix_example": "Include every emitted status in response enum",
+  "trap": "value filtered out before serialization",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "calkit/calkit-cloud",
+    "pr_number": 618,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/calkit/calkit-cloud/pull/618#discussion_r3453660496 at backend/app/models/core.py:909.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

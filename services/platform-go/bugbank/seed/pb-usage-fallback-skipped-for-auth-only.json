@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-usage-fallback-skipped-for-auth-only",
+  "bank": "production",
+  "language": "Rust",
+  "class": "usage-fallback-skipped-for-auth-only",
+  "category": "error-handling",
+  "trigger": "capabilities fallback bypassed for auth-only acp adapters",
+  "guard_missing": "keep usage fallback for adapters without account capability",
+  "root_cause": "Capabilities fallback bypassed for auth-only acp adapters",
+  "example": "auth-only adapter shows no usage quota",
+  "fix_example": "Keep usage fallback for adapters without account capability",
+  "trap": "all adapters support account capability",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "apilots/talos",
+    "pr_number": 330,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by xuvyn (MIT); verbatim comment not stored. Source: https://github.com/apilots/talos/pull/330#discussion_r4987757986 at talos-rs/crates/agent/provider-antigravity/src/inspect.rs:34.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

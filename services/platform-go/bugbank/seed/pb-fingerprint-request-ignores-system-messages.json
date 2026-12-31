@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fingerprint-request-ignores-system-messages",
+  "bank": "production",
+  "language": "Rust",
+  "class": "fingerprint-request-ignores-system-messages",
+  "category": "api-contract",
+  "trigger": "request body moves system messages but fingerprint omits them",
+  "guard_missing": "fingerprint transformed request including system field",
+  "root_cause": "Request body moves system messages but fingerprint omits them",
+  "example": "system prompt change not detected by fingerprint",
+  "fix_example": "Fingerprint transformed request including system field",
+  "trap": "system prompt constant across requests",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "linkerdog/rara",
+    "pr_number": 896,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/linkerdog/rara/pull/896#discussion_r4079838769 at src/llm/deepseek_anthropic.rs:481.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

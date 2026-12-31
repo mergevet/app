@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-finalizer-runs-during-owner-scan",
+  "bank": "production",
+  "language": "Python",
+  "class": "finalizer-runs-during-owner-scan",
+  "category": "resource-lifecycle",
+  "trigger": "last reference dropped by another thread while scanning owners",
+  "guard_missing": "hold strong reference until scan completes",
+  "root_cause": "Last reference dropped by another thread while scanning owners",
+  "example": "destructor mutates collection during iteration",
+  "fix_example": "Hold strong reference until scan completes",
+  "trap": "owners only allocated in single thread",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/agent-framework",
+    "pr_number": 10951,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/agent-framework/pull/10951#discussion_r5097129956 at python/packages/core/agent_framework/_tools.py:1382.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

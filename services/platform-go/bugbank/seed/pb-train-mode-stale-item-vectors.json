@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-train-mode-stale-item-vectors",
+  "bank": "production",
+  "language": "Python",
+  "class": "train-mode-stale-item-vectors",
+  "category": "data-integrity",
+  "trigger": "cached vectors refreshed only when entering evaluation",
+  "guard_missing": "refresh item vectors on entering training too",
+  "root_cause": "Cached vectors refreshed only when entering evaluation",
+  "example": "training uses stale item embeddings after update",
+  "fix_example": "Refresh item vectors on entering training too",
+  "trap": "vectors invalidated by other update path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "RUCAIBox/RecBole3.0",
+    "pr_number": 38,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/RUCAIBox/RecBole3.0/pull/38#discussion_r4666146644 at src/recbole3/model/mancar/model.py:63.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

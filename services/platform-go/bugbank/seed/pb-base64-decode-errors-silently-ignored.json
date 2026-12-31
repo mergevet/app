@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-base64-decode-errors-silently-ignored",
+  "bank": "production",
+  "language": "Rust",
+  "class": "base64-decode-errors-silently-ignored",
+  "category": "error-handling",
+  "trigger": "base64 decode error discarded during hash parsing",
+  "guard_missing": "return parse error when encoded hash invalid",
+  "root_cause": "Base64 decode error discarded during hash parsing",
+  "example": "malformed base64 hash treated as empty value",
+  "fix_example": "Return parse error when encoded hash invalid",
+  "trap": "values always come from encoder",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Erikgavs/brutecraber",
+    "pr_number": 6,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Erikgavs/brutecraber/pull/6#discussion_r2987250682 at src/main.rs:133.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

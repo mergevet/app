@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-read-misinterpreted-as-remote-clear",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "empty-read-misinterpreted-as-remote-clear",
+  "category": "data-integrity",
+  "trigger": "empty history read with matching generation treated as clear",
+  "guard_missing": "require explicit clear marker before dropping local records",
+  "root_cause": "Empty history read with matching generation treated as clear",
+  "example": "transient empty page wipes cached timeline while server holds data",
+  "fix_example": "Require explicit clear marker before dropping local records",
+  "trap": "empty read carries explicit generation clear marker",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "apilots/talos",
+    "pr_number": 350,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by xuvyn (MIT); verbatim comment not stored. Source: https://github.com/apilots/talos/pull/350#discussion_r5054147512 at talos-app/web/src/features/chat/timeline-recovery.ts:34.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

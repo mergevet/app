@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-idempotency-key-generated-not-sent",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "idempotency-key-generated-not-sent",
+  "category": "data-integrity",
+  "trigger": "registered idempotency key differs from key attached to request",
+  "guard_missing": "send exact registered key in outgoing request",
+  "root_cause": "Registered idempotency key differs from key attached to request",
+  "example": "retried attachment request duplicates without idempotency",
+  "fix_example": "Send exact registered key in outgoing request",
+  "trap": "request always has no attachments",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "apilots/talos",
+    "pr_number": 350,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by xuvyn (MIT); verbatim comment not stored. Source: https://github.com/apilots/talos/pull/350#discussion_r5054070385 at talos-app/web/src/features/chat/hooks/useSessionStreaming.ts:68.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

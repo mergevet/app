@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-body-timeout-loses-http-status-cause",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "body-timeout-loses-http-status-cause",
+  "category": "error-handling",
+  "trigger": "stream read timeout rethrown without status cause mapping to 500",
+  "guard_missing": "attach status cause or map timeout to gateway timeout",
+  "root_cause": "Stream read timeout rethrown without status cause mapping to 500",
+  "example": "slow response body becomes server error instead gateway timeout",
+  "fix_example": "Attach status cause or map timeout to gateway timeout",
+  "trap": "timeouts only originate from fetch before headers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "web3bio/web3bio-profile-api",
+    "pr_number": 438,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/web3bio/web3bio-profile-api/pull/438#discussion_r4488397797 at utils/query.ts:611.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

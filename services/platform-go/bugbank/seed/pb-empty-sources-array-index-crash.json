@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-sources-array-index-crash",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "empty-sources-array-index-crash",
+  "category": "error-handling",
+  "trigger": "insight sources or targets empty array indexed",
+  "guard_missing": "guard empty arrays before indexing",
+  "root_cause": "Insight sources or targets empty array indexed",
+  "example": "empty insight crashes render",
+  "fix_example": "Guard empty arrays before indexing",
+  "trap": "insights always populated",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "konveyor/tackle-ui-tests",
+    "pr_number": 1747,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sshveta (NOASSERTION); verbatim comment not stored. Source: https://github.com/konveyor/tackle-ui-tests/pull/1747#discussion_r2589817351 at cypress/e2e/models/migration/dynamic-report/insights/insights.ts:40.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cancel-epoch-update-not-atomic",
+  "bank": "production",
+  "language": "Rust",
+  "class": "cancel-epoch-update-not-atomic",
+  "category": "concurrency",
+  "trigger": "cancel epoch loaded then stored without synchronization",
+  "guard_missing": "perform epoch compare and store atomically",
+  "root_cause": "Cancel epoch loaded then stored without synchronization",
+  "example": "concurrent signal handler overwrites newer cancel epoch",
+  "fix_example": "Perform epoch compare and store atomically",
+  "trap": "single signal handler thread serializes updates",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "getdictus/dictus-desktop",
+    "pr_number": 143,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Pivii (MIT); verbatim comment not stored. Source: https://github.com/getdictus/dictus-desktop/pull/143#discussion_r5052454935 at src-tauri/src/signal_handle.rs:94. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Pivii (MIT); verbatim comment not stored. Source: https://github.com/getdictus/dictus-desktop/pull/143#discussion_r5050697212 at src-tauri/src/utils.rs:26.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

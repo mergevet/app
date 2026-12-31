@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-generation-drain-wait-ignores-shutdown-context",
+  "bank": "production",
+  "language": "Go",
+  "class": "generation-drain-wait-ignores-shutdown-context",
+  "category": "resource-lifecycle",
+  "trigger": "retire blocks on write lock ignoring shutdown context",
+  "guard_missing": "honor shutdown context while waiting for drain",
+  "root_cause": "Retire blocks on write lock ignoring shutdown context",
+  "example": "shutdown hangs behind long evaluation",
+  "fix_example": "Honor shutdown context while waiting for drain",
+  "trap": "evaluations short and uncontended",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "spotify/confidence-resolver",
+    "pr_number": 700,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nicklasl (Apache-2.0); verbatim comment not stored. Source: https://github.com/spotify/confidence-resolver/pull/700#discussion_r4597358384 at openfeature-provider/go/confidence/internal/engine/engine.go:359.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

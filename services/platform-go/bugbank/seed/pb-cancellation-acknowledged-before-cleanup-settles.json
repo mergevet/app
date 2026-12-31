@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cancellation-acknowledged-before-cleanup-settles",
+  "bank": "production",
+  "language": "Rust",
+  "class": "cancellation-acknowledged-before-cleanup-settles",
+  "category": "concurrency",
+  "trigger": "cancelled state persisted before member interrupt completes",
+  "guard_missing": "fence admissions and retry cleanup until settled",
+  "root_cause": "Cancelled state persisted before member interrupt completes",
+  "example": "unconfirmed member cleanup never retried after cancel",
+  "fix_example": "Fence admissions and retry cleanup until settled",
+  "trap": "cleanup synchronous and confirmed before state write",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "apilots/talos",
+    "pr_number": 322,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by xuvyn (MIT); verbatim comment not stored. Source: https://github.com/apilots/talos/pull/322#discussion_r4973496084 at talos-rs/crates/orchestration/service/src/swarm/member_ops.rs:266.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

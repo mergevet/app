@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-repeated-hide-action-crashes-site",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "repeated-hide-action-crashes-site",
+  "category": "error-handling",
+  "trigger": "hiding same exam twice throws unhandled error",
+  "guard_missing": "make hide action idempotent for already hidden item",
+  "root_cause": "Hiding same exam twice throws unhandled error",
+  "example": "double click hide crashes the page",
+  "fix_example": "Make hide action idempotent for already hidden item",
+  "trap": "button disabled after first hide",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "MathSoc/mathsoc-website",
+    "pr_number": 187,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by some-molasses (unknown); verbatim comment not stored. Source: https://github.com/MathSoc/mathsoc-website/pull/187#discussion_r1289392469 at server/api/controllers/exam-bank-controller.ts:146.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

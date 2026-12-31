@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pin-used-before-output-initialized",
+  "bank": "production",
+  "language": "Python",
+  "class": "pin-used-before-output-initialized",
+  "category": "error-handling",
+  "trigger": "rx enable pin driven before configured as output",
+  "guard_missing": "configure both control pins before first drive",
+  "root_cause": "Rx enable pin driven before configured as output",
+  "example": "radio receive control has no effect on hardware",
+  "fix_example": "Configure both control pins before first drive",
+  "trap": "pin defaults configured by board init",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openhop-dev/openhop_core",
+    "pr_number": 14,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/openhop-dev/openhop_core/pull/14#discussion_r2529242724 at src/pymc_core/hardware/sx1262_wrapper.py:776.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

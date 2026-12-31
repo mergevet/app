@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-artist-info-name-search-mismatch",
+  "bank": "production",
+  "language": "Rust",
+  "class": "artist-info-name-search-mismatch",
+  "category": "data-integrity",
+  "trigger": "artist info resolves through name search instead of id",
+  "guard_missing": "resolve artist info by stable id first",
+  "root_cause": "Artist info resolves through name search instead of id",
+  "example": "wrong artist matched on duplicate name",
+  "fix_example": "Resolve artist info by stable id first",
+  "trap": "artist names unique",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "radiosilence/koan",
+    "pr_number": 2115,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by radiosilence (AGPL-3.0); verbatim comment not stored. Source: https://github.com/radiosilence/koan/pull/2115#discussion_r4470196605 at crates/koan-server/src/subsonic.rs:2380.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

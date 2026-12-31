@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-recovery-scan-ignores-configured-wal-slots",
+  "bank": "production",
+  "language": "Rust",
+  "class": "recovery-scan-ignores-configured-wal-slots",
+  "category": "data-integrity",
+  "trigger": "recovery scans only default four WAL slots ignoring configured capacity",
+  "guard_missing": "pass store slot count and secondary directory to recovery scan",
+  "root_cause": "Recovery scans only default four WAL slots ignoring configured capacity",
+  "example": "eight slot store recovery certifies older epoch missing newer WAL",
+  "fix_example": "Pass store slot count and secondary directory to recovery scan",
+  "trap": "stores always configured with default four slots",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pingcap/ticse",
+    "pr_number": 7719,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by BusyJay (Apache-2.0); verbatim comment not stored. Source: https://github.com/pingcap/ticse/pull/7719#discussion_r5108093929 at components/rfengine/src/writer.rs:249.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

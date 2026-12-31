@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dynamic-mode-switch-breaks-flex-layout",
+  "bank": "production",
+  "language": "Python",
+  "class": "dynamic-mode-switch-breaks-flex-layout",
+  "category": "ui-state",
+  "trigger": "switching view mode stretches label bar and moves controls",
+  "guard_missing": "keep header layout stable across mode states with flex rules",
+  "root_cause": "Switching view mode stretches label bar and moves controls",
+  "example": "clicking parts tab teleports mode control across canvas top",
+  "fix_example": "Keep header layout stable across mode states with flex rules",
+  "trap": "layout intentionally changes per mode and tested",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jdilla1277/agentcad",
+    "pr_number": 337,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jdilla1277 (Apache-2.0); verbatim comment not stored. Source: https://github.com/jdilla1277/agentcad/pull/337#discussion_r4884942253 at src/agentcad/commands/view.py:88.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

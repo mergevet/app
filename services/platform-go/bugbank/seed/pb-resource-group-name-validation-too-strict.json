@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-resource-group-name-validation-too-strict",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "resource-group-name-validation-too-strict",
+  "category": "api-contract",
+  "trigger": "resource group validation rejects allowed leading dash unicode",
+  "guard_missing": "align validator with documented allowed name characters",
+  "root_cause": "Resource group validation rejects allowed leading dash unicode",
+  "example": "valid azure group named equipe accent rejected",
+  "fix_example": "Align validator with documented allowed name characters",
+  "trap": "validator matches provider documented grammar",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/vscode-azureresourcegroups",
+    "pr_number": 2127,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/vscode-azureresourcegroups/pull/2127#discussion_r5077498784 at src/utils/copilotOnRails/migrationFirewallRules.ts:90.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

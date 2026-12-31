@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-path-appended-to-base-preserving-suffix",
+  "bank": "production",
+  "language": "Rust",
+  "class": "path-appended-to-base-preserving-suffix",
+  "category": "api-contract",
+  "trigger": "base URL keeps mcp suffix when remote-api path appended",
+  "guard_missing": "normalize base URL before appending API path segment",
+  "root_cause": "Base URL keeps mcp suffix when remote-api path appended",
+  "example": "configured mcp URL produces double-suffix remote endpoint breaking requests",
+  "fix_example": "Normalize base URL before appending API path segment",
+  "trap": "base URL documented without suffixes and validated",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "linkerdog/rara",
+    "pr_number": 888,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/linkerdog/rara/pull/888#discussion_r4053158842 at crates/config/src/model.rs:358.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

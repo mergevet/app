@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-taints-set-ignoring-feature-gate",
+  "bank": "production",
+  "language": "Go",
+  "class": "taints-set-ignoring-feature-gate",
+  "category": "api-contract",
+  "trigger": "taints applied regardless of feature gate",
+  "guard_missing": "check feature gate before applying taints",
+  "root_cause": "Taints applied regardless of feature gate",
+  "example": "taints added on cluster with gate disabled",
+  "fix_example": "Check feature gate before applying taints",
+  "trap": "feature gate always enabled",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "siderolabs/cluster-api-control-plane-provider-talos",
+    "pr_number": 292,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by smira (MPL-2.0); verbatim comment not stored. Source: https://github.com/siderolabs/cluster-api-control-plane-provider-talos/pull/292#discussion_r4514604139 at controllers/machine_apply.go:61.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

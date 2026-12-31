@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ip-name-match-same-priority",
+  "bank": "production",
+  "language": "Go",
+  "class": "ip-name-match-same-priority",
+  "category": "api-contract",
+  "trigger": "ip match priority equals name match",
+  "guard_missing": "prefer exact name before ip matching",
+  "root_cause": "Ip match priority equals name match",
+  "example": "wrong etcd member matched by ip",
+  "fix_example": "Prefer exact name before ip matching",
+  "trap": "ip unique to one member",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "siderolabs/cluster-api-control-plane-provider-talos",
+    "pr_number": 289,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by smira (MPL-2.0); verbatim comment not stored. Source: https://github.com/siderolabs/cluster-api-control-plane-provider-talos/pull/289#discussion_r4513594348 at controllers/etcd.go:544.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

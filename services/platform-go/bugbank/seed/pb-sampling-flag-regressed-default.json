@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sampling-flag-regressed-default",
+  "bank": "production",
+  "language": "Python",
+  "class": "sampling-flag-regressed-default",
+  "category": "api-contract",
+  "trigger": "main no longer passes sampling false for bird interleaved",
+  "guard_missing": "preserve previous probe sampling flag default",
+  "root_cause": "Main no longer passes sampling false for bird interleaved",
+  "example": "bird interleaved results degrade after change",
+  "fix_example": "Preserve previous probe sampling flag default",
+  "trap": "tests pass explicit flag",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NVIDIA/auto-ontology-eval",
+    "pr_number": 114,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by liavnave (Apache-2.0); verbatim comment not stored. Source: https://github.com/NVIDIA/auto-ontology-eval/pull/114#discussion_r5016073123 at main.py:919.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

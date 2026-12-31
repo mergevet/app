@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-path-error-details-leak-filesystem-existence",
+  "bank": "production",
+  "language": "Python",
+  "class": "path-error-details-leak-filesystem-existence",
+  "category": "error-handling",
+  "trigger": "distinct errors expose whether arbitrary file exists",
+  "guard_missing": "return uniform error without path existence detail",
+  "root_cause": "Distinct errors expose whether arbitrary file exists",
+  "example": "probe reveals whether server file exists",
+  "fix_example": "Return uniform error without path existence detail",
+  "trap": "errors returned only to trusted local users",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GoogleCloudPlatform/evalbench",
+    "pr_number": 846,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by prernakakkar-google (Apache-2.0); verbatim comment not stored. Source: https://github.com/GoogleCloudPlatform/evalbench/pull/846#discussion_r5096664321 at evalbench/generators/models/claude_code.py:555.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

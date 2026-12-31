@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unhandled-http-exception-kills-watchdog-thread",
+  "bank": "production",
+  "language": "Python",
+  "class": "unhandled-http-exception-kills-watchdog-thread",
+  "category": "error-handling",
+  "trigger": "HTTPException escapes exception handler and terminates monitor thread",
+  "guard_missing": "catch unexpected exceptions and keep watchdog running",
+  "root_cause": "HTTPException escapes exception handler and terminates monitor thread",
+  "example": "malformed proxy response ends network watch leaving VM unmonitored",
+  "fix_example": "Catch unexpected exceptions and keep watchdog running",
+  "trap": "watch thread expected to stop permanently on transport errors",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "atomicinnovation/accelerator",
+    "pr_number": 398,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tobyclemson (MIT); verbatim comment not stored. Source: https://github.com/atomicinnovation/accelerator/pull/398#discussion_r5102287019 at tasks/mac_vm/network_watch.py:76.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

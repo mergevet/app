@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-advisor-dismissal-delayed-by-poll-budget",
+  "bank": "production",
+  "language": "Python",
+  "class": "advisor-dismissal-delayed-by-poll-budget",
+  "category": "concurrency",
+  "trigger": "advisor dismissal waits for slow poll budget",
+  "guard_missing": "dismiss advisor immediately on detection",
+  "root_cause": "Advisor dismissal waits for slow poll budget",
+  "example": "late advisor joins game before dismissal",
+  "fix_example": "Dismiss advisor immediately on detection",
+  "trap": "advisor appears before probe window",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lmwilki/civ6-mcp",
+    "pr_number": 59,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/lmwilki/civ6-mcp/pull/59#discussion_r5099713715 at src/civ_mcp/end_turn.py:1326.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

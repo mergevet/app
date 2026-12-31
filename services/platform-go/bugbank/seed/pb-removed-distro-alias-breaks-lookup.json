@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-removed-distro-alias-breaks-lookup",
+  "bank": "production",
+  "language": "Python",
+  "class": "removed-distro-alias-breaks-lookup",
+  "category": "api-contract",
+  "trigger": "released image lookup returns none after mapping removal",
+  "guard_missing": "keep legacy distro alias mapping",
+  "root_cause": "Released image lookup returns none after mapping removal",
+  "example": "bionic image lookup fails after removal",
+  "fix_example": "Keep legacy distro alias mapping",
+  "trap": "only newer distros configured",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "canonical/ubuntu-pro-client",
+    "pr_number": 3621,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/canonical/ubuntu-pro-client/pull/3621#discussion_r4159907215 at features/cloud.py:862.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

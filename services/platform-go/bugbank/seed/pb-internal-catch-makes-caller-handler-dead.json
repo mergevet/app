@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-internal-catch-makes-caller-handler-dead",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "internal-catch-makes-caller-handler-dead",
+  "category": "error-handling",
+  "trigger": "callee swallows all errors so caller error handler never runs",
+  "guard_missing": "let refresh errors propagate or return status to caller",
+  "root_cause": "Callee swallows all errors so caller error handler never runs",
+  "example": "refresh failure never logged because promise always resolves",
+  "fix_example": "Let refresh errors propagate or return status to caller",
+  "trap": "caller error log intentionally unreachable dead code",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "marcinbunsch/overseer",
+    "pr_number": 9,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/marcinbunsch/overseer/pull/9#discussion_r3386994377 at src/renderer/stores/ConfigStore.ts:317.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

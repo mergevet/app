@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rotation-not-resumable-after-completion",
+  "bank": "production",
+  "language": "Rust",
+  "class": "rotation-not-resumable-after-completion",
+  "category": "data-integrity",
+  "trigger": "rotation resume requires pending rotation that is cleared",
+  "guard_missing": "allow resumable rotation state after completion",
+  "root_cause": "Rotation resume requires pending rotation that is cleared",
+  "example": "second rotation call fails after first completes",
+  "fix_example": "Allow resumable rotation state after completion",
+  "trap": "single rotation per test",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rustfs/mcp",
+    "pr_number": 142,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rustfs/mcp/pull/142#discussion_r4828483098 at src/server/mod.rs:14103.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

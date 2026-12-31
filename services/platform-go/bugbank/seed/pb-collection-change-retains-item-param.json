@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-collection-change-retains-item-param",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "collection-change-retains-item-param",
+  "category": "api-contract",
+  "trigger": "selecting collection updates path but keeps item query param",
+  "guard_missing": "clear item param when collection changes",
+  "root_cause": "Selecting collection updates path but keeps item query param",
+  "example": "old item opens in different collection view",
+  "fix_example": "Clear item param when collection changes",
+  "trap": "item param set after collection navigation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "calkit/calkit-cloud",
+    "pr_number": 654,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/calkit/calkit-cloud/pull/654#discussion_r3653433691 at frontend/src/routes/_layout/$accountName/$projectName/_layout/references.tsx:154.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

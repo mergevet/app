@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-exact-command-match-depends-suggestion-order",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "exact-command-match-depends-suggestion-order",
+  "category": "api-contract",
+  "trigger": "exact local command checked only at selected suggestion position",
+  "guard_missing": "search all suggestions or local command list for exact match",
+  "root_cause": "Exact local command checked only at selected suggestion position",
+  "example": "skill suggestion ranked first makes Enter send slash command to agent",
+  "fix_example": "Search all suggestions or local command list for exact match",
+  "trap": "local commands always sort first and selection pinned",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "apilots/talos",
+    "pr_number": 333,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by xuvyn (MIT); verbatim comment not stored. Source: https://github.com/apilots/talos/pull/333#discussion_r4988722619 at talos-app/web/src/features/chat/components/composer-input/useComposerSuggestionActions.ts:88.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

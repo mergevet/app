@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-slim-url-bypasses-unicast-scheme-check",
+  "bank": "production",
+  "language": "Rust",
+  "class": "slim-url-bypasses-unicast-scheme-check",
+  "category": "security",
+  "trigger": "slim scheme accepted as a2a-url bypassing unicast collision check",
+  "guard_missing": "reject non-unicast schemes or check actual transport",
+  "root_cause": "Slim scheme accepted as a2a-url bypassing unicast collision check",
+  "example": "two slim listeners sharing label escape name collision validation",
+  "fix_example": "Reject non-unicast schemes or check actual transport",
+  "trap": "locator scheme validated strictly to unicast form",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "a2aproject/agentbridge",
+    "pr_number": 211,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/a2aproject/agentbridge/pull/211#discussion_r4916337313 at crates/agentbridge_cli/src/commands/delegate.rs:269.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust",
+      "url-allowlist"
+    ]
+  }
+}

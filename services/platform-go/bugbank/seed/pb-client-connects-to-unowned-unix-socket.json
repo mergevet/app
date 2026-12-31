@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-client-connects-to-unowned-unix-socket",
+  "bank": "production",
+  "language": "Rust",
+  "class": "client-connects-to-unowned-unix-socket",
+  "category": "security",
+  "trigger": "connect to unix socket path without checking ownership permissions",
+  "guard_missing": "verify socket owner and mode before sending credentials",
+  "root_cause": "Connect to unix socket path without checking ownership permissions",
+  "example": "attacker pre-created socket receives bearer token from client",
+  "fix_example": "Verify socket owner and mode before sending credentials",
+  "trap": "socket directory private and socket verified by peer credentials",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "a2aproject/agentbridge",
+    "pr_number": 243,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by muscariello (Apache-2.0); verbatim comment not stored. Source: https://github.com/a2aproject/agentbridge/pull/243#discussion_r4975626479 at crates/agentbridge_transport_slim/src/client_access.rs:162.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

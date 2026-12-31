@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-kindless-entry-inherits-wrong-envelopes",
+  "bank": "production",
+  "language": "Rust",
+  "class": "kindless-entry-inherits-wrong-envelopes",
+  "category": "api-contract",
+  "trigger": "kindless entry gets closed resource envelopes on every route",
+  "guard_missing": "handle kindless entries without template envelopes",
+  "root_cause": "Kindless entry gets closed resource envelopes on every route",
+  "example": "kindless resource accepts closed envelopes",
+  "fix_example": "Handle kindless entries without template envelopes",
+  "trap": "resources always have kind",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "praxis-proxy/policy",
+    "pr_number": 458,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by szedan-rh (Apache-2.0); verbatim comment not stored. Source: https://github.com/praxis-proxy/policy/pull/458#discussion_r5065551353 at crates/ppe-apl-runtime/src/envelope_checks.rs:280.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

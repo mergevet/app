@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-partial-replay-append-corrupts-keyframe",
+  "bank": "production",
+  "language": "Python",
+  "class": "partial-replay-append-corrupts-keyframe",
+  "category": "data-integrity",
+  "trigger": "replay append fails after writing partial line",
+  "guard_missing": "truncate partial write or write atomically",
+  "root_cause": "Replay append fails after writing partial line",
+  "example": "recovery keyframe misparsed after torn append",
+  "fix_example": "Truncate partial write or write atomically",
+  "trap": "appends always complete atomically",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lmwilki/civ6-mcp",
+    "pr_number": 62,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/lmwilki/civ6-mcp/pull/62#discussion_r5099781436 at src/civ_mcp/telemetry.py:177.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

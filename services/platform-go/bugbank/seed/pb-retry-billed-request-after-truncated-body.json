@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-billed-request-after-truncated-body",
+  "bank": "production",
+  "language": "Python",
+  "class": "retry-billed-request-after-truncated-body",
+  "category": "api-contract",
+  "trigger": "retry issued after provider sent headers but truncated body",
+  "guard_missing": "only retry before any response headers received",
+  "root_cause": "Retry issued after provider sent headers but truncated body",
+  "example": "retry duplicates billed streaming request",
+  "fix_example": "Only retry before any response headers received",
+  "trap": "retries only happen on connection errors",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "andymai/stackchan-kai",
+    "pr_number": 714,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/andymai/stackchan-kai/pull/714#discussion_r5069279142 at sidecar/src/stackchan_sidecar/keep_alive.py:42.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

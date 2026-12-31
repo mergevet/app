@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-legacy-check-misses-claimed-jobs",
+  "bank": "production",
+  "language": "Go",
+  "class": "legacy-check-misses-claimed-jobs",
+  "category": "api-contract",
+  "trigger": "legacy list check only sees running attempts",
+  "guard_missing": "include claimed and pending attempts in check",
+  "root_cause": "Legacy list check only sees running attempts",
+  "example": "claimed job never reconciled against old list",
+  "fix_example": "Include claimed and pending attempts in check",
+  "trap": "only running jobs exist in tests",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hewenyu/kilnflow.dev",
+    "pr_number": 35,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by hewenyu (Apache-2.0); verbatim comment not stored. Source: https://github.com/hewenyu/kilnflow.dev/pull/35#discussion_r5053530736 at internal/server/ci/runnerapi/runnerapi.go:172.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

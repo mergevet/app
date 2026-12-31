@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-plan-file-rewritten-before-pointer-switch",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "plan-file-rewritten-before-pointer-switch",
+  "category": "resource-lifecycle",
+  "trigger": "shared plan file rewritten for session b before pointer switch",
+  "guard_missing": "key plan files per session or switch atomically",
+  "root_cause": "Shared plan file rewritten for session b before pointer switch",
+  "example": "session a picks up session b plan",
+  "fix_example": "Key plan files per session or switch atomically",
+  "trap": "sessions never overlap",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/vscode-azureresourcegroups",
+    "pr_number": 1999,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/vscode-azureresourcegroups/pull/1999#discussion_r4427582581 at src/webviews/copilotOnRails/extension/openDeploymentPlanView.ts:187.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

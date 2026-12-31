@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-exists-check-masks-stat-errors",
+  "bank": "production",
+  "language": "Rust",
+  "class": "exists-check-masks-stat-errors",
+  "category": "error-handling",
+  "trigger": "path exists check treats permission errors as absent selects gen1",
+  "guard_missing": "inspect metadata error kind instead of treating all as missing",
+  "root_cause": "Path exists check treats permission errors as absent selects gen1",
+  "example": "unreadable sys firmware makes gen2 vm classified gen1 byte swapped",
+  "fix_example": "Inspect metadata error kind instead of treating all as missing",
+  "trap": "proc paths readable whenever vm identity requested",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Azure/azure-init",
+    "pr_number": 402,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Azure/azure-init/pull/402#discussion_r5091939394 at libazureinit-kvp/src/vm_id.rs:23.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

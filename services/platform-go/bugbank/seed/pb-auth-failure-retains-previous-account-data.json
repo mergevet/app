@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-auth-failure-retains-previous-account-data",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "auth-failure-retains-previous-account-data",
+  "category": "security",
+  "trigger": "failed auth leaves previous user's list visible",
+  "guard_missing": "clear cached account data on sign out or unauthorized",
+  "root_cause": "Failed auth leaves previous user's list visible",
+  "example": "next account sees previous account data",
+  "fix_example": "Clear cached account data on sign out or unauthorized",
+  "trap": "headers only change on successful login",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "FiligranHQ/filigran-ui",
+    "pr_number": 493,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by fred-lr (Apache-2.0); verbatim comment not stored. Source: https://github.com/FiligranHQ/filigran-ui/pull/493#discussion_r4514760659 at packages/filigran-chatbot/src/hooks/useConversations.ts:112.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

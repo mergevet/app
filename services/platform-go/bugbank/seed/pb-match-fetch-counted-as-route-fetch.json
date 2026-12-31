@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-match-fetch-counted-as-route-fetch",
+  "bank": "production",
+  "language": "Rust",
+  "class": "match-fetch-counted-as-route-fetch",
+  "category": "api-contract",
+  "trigger": "fetch inside match entry counted as route level fetch",
+  "guard_missing": "exclude match entry fetches from route validation",
+  "root_cause": "Fetch inside match entry counted as route level fetch",
+  "example": "valid match fetch rejected as unreachable",
+  "fix_example": "Exclude match entry fetches from route validation",
+  "trap": "routes contain no match fetches",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "praxis-proxy/policy",
+    "pr_number": 458,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by szedan-rh (Apache-2.0); verbatim comment not stored. Source: https://github.com/praxis-proxy/policy/pull/458#discussion_r5074421188 at crates/ppe-apl-core/src/rules.rs:798.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

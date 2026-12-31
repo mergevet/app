@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-snapshot-save-assumes-url-populated",
+  "bank": "production",
+  "language": "Python",
+  "class": "snapshot-save-assumes-url-populated",
+  "category": "data-integrity",
+  "trigger": "save action assumes snapshot blob url populated before offline",
+  "guard_missing": "disable save or populate snapshot before state change",
+  "root_cause": "Save action assumes snapshot blob url populated before offline",
+  "example": "save html exports empty snapshot after service offline",
+  "fix_example": "Disable save or populate snapshot before state change",
+  "trap": "snapshot blob generated synchronously on state change",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jdilla1277/agentcad",
+    "pr_number": 345,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jdilla1277 (Apache-2.0); verbatim comment not stored. Source: https://github.com/jdilla1277/agentcad/pull/345#discussion_r5000460460 at src/agentcad/project_viewer_page.py:498.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

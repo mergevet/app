@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-short-timeout-shuts-down-before-vms",
+  "bank": "production",
+  "language": "Go",
+  "class": "short-timeout-shuts-down-before-vms",
+  "category": "concurrency",
+  "trigger": "cleanup timeout fires while asynchronous vm creation still running",
+  "guard_missing": "wait for creation completion or cancel creation first",
+  "root_cause": "Cleanup timeout fires while asynchronous vm creation still running",
+  "example": "checkup exits before test vms finish booting",
+  "fix_example": "Wait for creation completion or cancel creation first",
+  "trap": "creation synchronous before timeout starts",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kiagnose/kiagnose",
+    "pr_number": 234,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ormergi (Apache-2.0); verbatim comment not stored. Source: https://github.com/kiagnose/kiagnose/pull/234#discussion_r1043279598 at checkups/kubevirt-vm-latency/vmlatency/internal/checkup/checkup.go:103.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

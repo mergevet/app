@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unrelated-wakeup-bypasses-failure-backoff",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unrelated-wakeup-bypasses-failure-backoff",
+  "category": "error-handling",
+  "trigger": "any library write wakes worker bypassing recorded failure backoff",
+  "guard_missing": "respect failure deadline until backoff expires regardless wakeups",
+  "root_cause": "Any library write wakes worker bypassing recorded failure backoff",
+  "example": "favouriting track triggers immediate MusicBrainz retry while rate-limited",
+  "fix_example": "Respect failure deadline until backoff expires regardless wakeups",
+  "trap": "wakeups intentionally cancel all waits including backoff",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "radiosilence/koan",
+    "pr_number": 2115,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by radiosilence (AGPL-3.0); verbatim comment not stored. Source: https://github.com/radiosilence/koan/pull/2115#discussion_r4470196901 at crates/koan-core/src/artist_info.rs:464.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

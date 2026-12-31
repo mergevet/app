@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-raw-vulkan-init-skips-backend-fallback",
+  "bank": "production",
+  "language": "Rust",
+  "class": "raw-vulkan-init-skips-backend-fallback",
+  "category": "error-handling",
+  "trigger": "raw vulkan init succeeds while configured backends lack adapters",
+  "guard_missing": "check configured backends before raw vulkan start",
+  "root_cause": "Raw vulkan init succeeds while configured backends lack adapters",
+  "example": "start succeeds with wrong backend ignoring config",
+  "fix_example": "Check configured backends before raw vulkan start",
+  "trap": "raw vulkan unavailable in tests",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "larelgit/shards-engine",
+    "pr_number": 152,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/larelgit/shards-engine/pull/152#discussion_r4834696198 at crates/shards/src/gpu_start.rs:71.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

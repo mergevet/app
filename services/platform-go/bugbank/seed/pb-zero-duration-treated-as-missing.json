@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zero-duration-treated-as-missing",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "zero-duration-treated-as-missing",
+  "category": "data-integrity",
+  "trigger": "zero duration treated as falsey and skipped",
+  "guard_missing": "check duration against undefined not truthiness",
+  "root_cause": "Zero duration treated as falsey and skipped",
+  "example": "zero millisecond task runs forever",
+  "fix_example": "Check duration against undefined not truthiness",
+  "trap": "durations always positive",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "newrelic/newrelic-telemetry-sdk-node",
+    "pr_number": 6,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by michaelgoin (Apache-2.0); verbatim comment not stored. Source: https://github.com/newrelic/newrelic-telemetry-sdk-node/pull/6#discussion_r354953577 at src/client/spans/span.ts:37.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

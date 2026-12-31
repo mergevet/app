@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unset-scalar-becomes-explicit-zero",
+  "bank": "production",
+  "language": "Go",
+  "class": "unset-scalar-becomes-explicit-zero",
+  "category": "api-contract",
+  "trigger": "conversion allocates pointer zero where original field was unset",
+  "guard_missing": "preserve nil for unset counters and make round trip symmetric",
+  "root_cause": "Conversion allocates pointer zero where original field was unset",
+  "example": "converted status differs causing perpetual patch loop after upgrade",
+  "fix_example": "Preserve nil for unset counters and make round trip symmetric",
+  "trap": "unset and zero semantically identical for status counters",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "siderolabs/cluster-api-control-plane-provider-talos",
+    "pr_number": 284,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by smira (MPL-2.0); verbatim comment not stored. Source: https://github.com/siderolabs/cluster-api-control-plane-provider-talos/pull/284#discussion_r4443525082 at api/v1alpha3/conversion.go:174.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

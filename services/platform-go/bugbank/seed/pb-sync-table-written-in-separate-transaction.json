@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sync-table-written-in-separate-transaction",
+  "bank": "production",
+  "language": "Python",
+  "class": "sync-table-written-in-separate-transaction",
+  "category": "data-integrity",
+  "trigger": "sync table write committed in separate transaction",
+  "guard_missing": "write sync table within same transaction",
+  "root_cause": "Sync table write committed in separate transaction",
+  "example": "partial failure leaves sync table inconsistent",
+  "fix_example": "Write sync table within same transaction",
+  "trap": "single writer no concurrent failure",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ooni/orchestra",
+    "pr_number": 50,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by darkk (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/ooni/orchestra/pull/50#discussion_r224210835 at scripts/sync-test-lists.py:84.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

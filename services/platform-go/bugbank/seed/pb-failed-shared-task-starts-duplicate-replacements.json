@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-shared-task-starts-duplicate-replacements",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "failed-shared-task-starts-duplicate-replacements",
+  "category": "concurrency",
+  "trigger": "first keyed installer rejects and all waiters start replacements concurrently",
+  "guard_missing": "recheck slot state after rejection before starting work",
+  "root_cause": "First keyed installer rejects and all waiters start replacements concurrently",
+  "example": "two queued launches install simultaneously into same firmware directory",
+  "fix_example": "Recheck slot state after rejection before starting work",
+  "trap": "queue serializes replacements on rejection path too",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rommapp/desktop",
+    "pr_number": 67,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/rommapp/desktop/pull/67#discussion_r4581189663 at src/main/firmware/rpcs3.ts:174.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

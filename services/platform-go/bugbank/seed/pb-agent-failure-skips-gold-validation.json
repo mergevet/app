@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-agent-failure-skips-gold-validation",
+  "bank": "production",
+  "language": "Python",
+  "class": "agent-failure-skips-gold-validation",
+  "category": "api-contract",
+  "trigger": "empty output returns before gold query executed",
+  "guard_missing": "validate gold query independently of model output",
+  "root_cause": "Empty output returns before gold query executed",
+  "example": "failed agent marks valid task as model wrong",
+  "fix_example": "Validate gold query independently of model output",
+  "trap": "gold validation always runs after comparison",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NVIDIA/auto-ontology-eval",
+    "pr_number": 19,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by liavnave (Apache-2.0); verbatim comment not stored. Source: https://github.com/NVIDIA/auto-ontology-eval/pull/19#discussion_r4121659051 at resources_servers/auto_ontology_sql/app.py:347.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

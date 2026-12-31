@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-checkpoint-missed-after-large-match-limit",
+  "bank": "production",
+  "language": "Rust",
+  "class": "checkpoint-missed-after-large-match-limit",
+  "category": "data-integrity",
+  "trigger": "checkpoint runs once per fragment despite large limits",
+  "guard_missing": "checkpoint periodically during long match loops",
+  "root_cause": "Checkpoint runs once per fragment despite large limits",
+  "example": "cancellation ignored during huge match scan",
+  "fix_example": "Checkpoint periodically during long match loops",
+  "trap": "match limit small",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nihen/ah",
+    "pr_number": 48,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/nihen/ah/pull/48#discussion_r4285165408 at src/search_hits.rs:219.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

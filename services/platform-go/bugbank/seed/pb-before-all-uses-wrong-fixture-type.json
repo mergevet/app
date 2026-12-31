@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-before-all-uses-wrong-fixture-type",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "before-all-uses-wrong-fixture-type",
+  "category": "error-handling",
+  "trigger": "before all hook treated as test info",
+  "guard_missing": "use worker info type for before all hook",
+  "root_cause": "Before all hook treated as test info",
+  "example": "test info access undefined in before all",
+  "fix_example": "Use worker info type for before all hook",
+  "trap": "only beforeEach used",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "stacklok/toolhive-cloud-ui",
+    "pr_number": 498,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/stacklok/toolhive-cloud-ui/pull/498#discussion_r3166889401 at tests/e2e/assistant.spec.ts:42.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

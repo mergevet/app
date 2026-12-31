@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-refresh-param-unsupported-providers",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "refresh-param-unsupported-providers",
+  "category": "api-contract",
+  "trigger": "refresh param wired only for some providers listed in config",
+  "guard_missing": "honor refresh across all configured providers",
+  "root_cause": "Refresh param wired only for some providers listed in config",
+  "example": "refresh ignored for provider in config",
+  "fix_example": "Honor refresh across all configured providers",
+  "trap": "only one provider tested",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "web3bio/web3bio-profile-api",
+    "pr_number": 397,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/web3bio/web3bio-profile-api/pull/397#discussion_r3255827862 at app/api/profile/ens/[handle]/route.ts:14.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

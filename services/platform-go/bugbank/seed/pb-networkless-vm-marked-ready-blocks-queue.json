@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-networkless-vm-marked-ready-blocks-queue",
+  "bank": "production",
+  "language": "Python",
+  "class": "networkless-vm-marked-ready-blocks-queue",
+  "category": "concurrency",
+  "trigger": "vm without network marked ready and holds only job slot",
+  "guard_missing": "verify network connectivity before marking vm ready",
+  "root_cause": "Vm without network marked ready and holds only job slot",
+  "example": "offline vm blocks queue indefinitely",
+  "fix_example": "Verify network connectivity before marking vm ready",
+  "trap": "only one vm available in tests",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "atomicinnovation/accelerator",
+    "pr_number": 398,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tobyclemson (MIT); verbatim comment not stored. Source: https://github.com/atomicinnovation/accelerator/pull/398#discussion_r5102286986 at tasks/mac_vm/keeper.py:265.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

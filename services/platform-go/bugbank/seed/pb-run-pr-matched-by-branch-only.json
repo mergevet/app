@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-run-pr-matched-by-branch-only",
+  "bank": "production",
+  "language": "Python",
+  "class": "run-pr-matched-by-branch-only",
+  "category": "api-contract",
+  "trigger": "matching runs to pull requests ignores pull request number",
+  "guard_missing": "bind run to pull request identifier not just branch",
+  "root_cause": "Matching runs to pull requests ignores pull request number",
+  "example": "two open pull requests from one branch get crossed run results",
+  "fix_example": "Bind run to pull request identifier not just branch",
+  "trap": "branch uniquely identifies one open pull request",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "atomicinnovation/accelerator",
+    "pr_number": 399,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tobyclemson (MIT); verbatim comment not stored. Source: https://github.com/atomicinnovation/accelerator/pull/399#discussion_r5102758804 at tasks/mac_vm/readers.py:83.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

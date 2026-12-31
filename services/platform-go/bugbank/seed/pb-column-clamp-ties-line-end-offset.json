@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-column-clamp-ties-line-end-offset",
+  "bank": "production",
+  "language": "Rust",
+  "class": "column-clamp-ties-line-end-offset",
+  "category": "api-contract",
+  "trigger": "clamped column offset equals line end and tie-break picks end",
+  "guard_missing": "prefer last character position when target column clamps",
+  "root_cause": "Clamped column offset equals line end and tie-break picks end",
+  "example": "down arrow after up appends text past end of line",
+  "fix_example": "Prefer last character position when target column clamps",
+  "trap": "cursor intentionally moves to line end at clamp",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "linkerdog/rara",
+    "pr_number": 935,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/linkerdog/rara/pull/935#discussion_r4165784142 at src/tui/composer_text.rs:58. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/marcinbunsch/overseer/pull/40#discussion_r3888659766 at crates/overseer-http/src/mcp.rs:172.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

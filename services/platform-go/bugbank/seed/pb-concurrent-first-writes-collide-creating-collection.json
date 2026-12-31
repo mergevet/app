@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-concurrent-first-writes-collide-creating-collection",
+  "bank": "production",
+  "language": "Python",
+  "class": "concurrent-first-writes-collide-creating-collection",
+  "category": "concurrency",
+  "trigger": "two adapters create same missing collection concurrently then collide",
+  "guard_missing": "serialize collection creation or handle already exists race",
+  "root_cause": "Two adapters create same missing collection concurrently then collide",
+  "example": "simultaneous first writes from two adapters fail one upsert",
+  "fix_example": "Serialize collection creation or handle already exists race",
+  "trap": "collection creation idempotent and race free upstream",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "topoteretes/cognee-community",
+    "pr_number": 732,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dexters1 (Apache-2.0); verbatim comment not stored. Source: https://github.com/topoteretes/cognee-community/pull/732#discussion_r5025918222 at packages/vector/qdrant/cognee_community_vector_adapter_qdrant/qdrant_adapter.py:1.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

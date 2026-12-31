@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nested-member-treated-as-top-level-rust",
+  "bank": "production",
+  "language": "Rust",
+  "class": "nested-member-treated-as-top-level",
+  "category": "api-contract",
+  "trigger": "every forbidden response remembered as terminal key auth failure",
+  "guard_missing": "distinguish feature scoped forbidden from invalid key",
+  "root_cause": "Every forbidden response remembered as terminal key auth failure",
+  "example": "model without access permanently blocks the key",
+  "fix_example": "Distinguish feature scoped forbidden from invalid key",
+  "trap": "forbidden response includes invalid key code",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "burin-labs/harn",
+    "pr_number": 11254,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by burin-labs-agent (Apache-2.0); verbatim comment not stored. Source: https://github.com/burin-labs/harn/pull/11254#discussion_r4515902614 at crates/harn-vm/src/llm/rate_limit/rejected_keys.rs:109.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

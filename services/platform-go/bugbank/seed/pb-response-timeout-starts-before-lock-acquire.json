@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-response-timeout-starts-before-lock-acquire",
+  "bank": "production",
+  "language": "Python",
+  "class": "response-timeout-starts-before-lock-acquire",
+  "category": "concurrency",
+  "trigger": "response timeout starts before acquiring game lock",
+  "guard_missing": "start timeout after lock acquired",
+  "root_cause": "Response timeout starts before acquiring game lock",
+  "example": "queued command times out waiting for lock",
+  "fix_example": "Start timeout after lock acquired",
+  "trap": "lock always uncontended",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lmwilki/civ6-mcp",
+    "pr_number": 61,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/lmwilki/civ6-mcp/pull/61#discussion_r5099585210 at src/civ_mcp/connection.py:282.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

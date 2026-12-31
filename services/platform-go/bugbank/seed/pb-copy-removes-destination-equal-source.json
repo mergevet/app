@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-copy-removes-destination-equal-source",
+  "bank": "production",
+  "language": "Python",
+  "class": "copy-removes-destination-equal-source",
+  "category": "data-integrity",
+  "trigger": "copy deletes destination directory when source and destination match",
+  "guard_missing": "skip removal and copy when resolved paths identical",
+  "root_cause": "Copy deletes destination directory when source and destination match",
+  "example": "installing skill onto itself deletes source then errors",
+  "fix_example": "Skip removal and copy when resolved paths identical",
+  "trap": "caller never passes identical source and destination",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GoogleCloudPlatform/evalbench",
+    "pr_number": 847,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by prernakakkar-google (Apache-2.0); verbatim comment not stored. Source: https://github.com/GoogleCloudPlatform/evalbench/pull/847#discussion_r5072504961 at evalbench/generators/models/codex_cli.py:647.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

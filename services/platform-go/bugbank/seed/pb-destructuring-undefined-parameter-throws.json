@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-destructuring-undefined-parameter-throws",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "destructuring-undefined-parameter-throws",
+  "category": "error-handling",
+  "trigger": "destructuring optional features argument without default throws error",
+  "guard_missing": "default undefined features to empty object before destructuring",
+  "root_cause": "Destructuring optional features argument without default throws error",
+  "example": "caller omits features option and upload throws type error",
+  "fix_example": "Default undefined features to empty object before destructuring",
+  "trap": "features always supplied by validated caller and type",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openkfw/Oscar",
+    "pr_number": 94,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by srezacova (GPL-3.0); verbatim comment not stored. Source: https://github.com/openkfw/Oscar/pull/94#discussion_r776009460 at initial-data-load/src/mapLayers/layersGeoDataUpload.js:37.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}
