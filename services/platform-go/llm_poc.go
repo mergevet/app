@@ -300,7 +300,7 @@ func llmPocTargetExcerpt(finding AuditFinding, files []ReviewContentItem) string
 	if start > end {
 		start = end
 	}
-	return truncateUTF8Runes(strings.Join(lines[start:end], "\n"), 24000, "\n...[truncated]")
+	return truncateUTF8Runes(strings.Join(lines[start:end], "\n"), 12000, "\n...[truncated]")
 }
 
 func isTestPath(path string) bool {
@@ -338,7 +338,7 @@ func llmPocNearestTest(finding AuditFinding, files []ReviewContentItem) string {
 	if bestScore < 0 {
 		return ""
 	}
-	return truncateUTF8Runes(best, 24000, "\n...[truncated]")
+	return truncateUTF8Runes(best, 12000, "\n...[truncated]")
 }
 
 func llmPocContext(finding AuditFinding, files []ReviewContentItem) string {
@@ -368,15 +368,15 @@ func llmPocContext(finding AuditFinding, files []ReviewContentItem) string {
 	sort.SliceStable(items, func(i, j int) bool { return items[i].score > items[j].score })
 	var b strings.Builder
 	for _, it := range items {
-		if b.Len() >= 60000 {
+		if b.Len() >= 30000 {
 			break
 		}
 		b.WriteString("=== " + it.item.Path + " ===\n")
-		b.WriteString(truncateUTF8Runes(it.item.Content, 12000, "\n...[truncated]"))
+		b.WriteString(truncateUTF8Runes(it.item.Content, 8000, "\n...[truncated]"))
 		b.WriteString("\n")
 	}
 	_ = base
-	return truncateUTF8Runes(b.String(), 60000, "\n...[truncated]")
+	return truncateUTF8Runes(b.String(), 30000, "\n...[truncated]")
 }
 
 func (s *pocProverService) generateLlmPoc(ctx context.Context, finding AuditFinding, files []ReviewContentItem, feedback string, attempt int) (llmPocGenerateResponse, error) {
