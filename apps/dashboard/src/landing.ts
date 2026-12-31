@@ -1055,7 +1055,7 @@ export const LANDING_CALIBRATION_BENCHMARK = {
       caption: 'Total tokens for the full 22-case run, 14 findings.',
     },
   ] as readonly LandingProofStat[],
-  note: 'Internal frozen sample · Bug Patterns Bank on · deterministic postfinders and channel gate in the production chain. These are internal-sample numbers, not real-world pull-request precision; external random-PR calibration is reported separately at /eval.',
+  note: 'Internal frozen fixture results · Bug Patterns Bank on · deterministic postfinders and channel gate in the production chain. These are internal-sample numbers, not real-world pull-request precision; external random-PR calibration is reported separately at /eval.',
 } as const
 
 export type LandingStoryBlock = Readonly<{
@@ -1589,7 +1589,7 @@ function buildBenchmarkProofBand(signal: AbortSignal, onNavigate?: (path: string
   const calibrationBlock = el('div', undefined, 'vf-daily-bench vf-calibration-bench')
   calibrationBlock.dataset.reveal = ''
   calibrationBlock.append(
-    el('h3', 'Internal frozen benchmark · 1 Jan 2027', 'vf-bench-subhead'),
+    el('h3', 'Internal frozen fixture benchmark · 1 Jan 2027', 'vf-bench-subhead'),
     buildBenchmarkStatsGrid(LANDING_CALIBRATION_BENCHMARK.stats, 'vf-daily-grid vf-calibration-grid'),
     el('p', LANDING_CALIBRATION_BENCHMARK.note, 'vf-daily-freeze'),
   )
