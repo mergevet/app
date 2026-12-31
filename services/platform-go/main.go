@@ -108,6 +108,12 @@ type ReviewJob struct {
 	// to the AI service; persisted with the lifecycle contents entry so
 	// a restarted queued job keeps its scope.
 	changedLines map[string]map[int]bool
+	// baseDiff is the internal unified diff for the job, used only by the
+	// proof gate to reconstruct base files for differential proof. It is
+	// never serialized to the AI service or API clients (DiffContext, the
+	// compact removals summary, is the model-facing field); it is persisted
+	// with the lifecycle contents entry so a restarted queued job keeps it.
+	baseDiff string
 }
 
 // ReviewContents carries source excerpts with a review job. Its decoder
