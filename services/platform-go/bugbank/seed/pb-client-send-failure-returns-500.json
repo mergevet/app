@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-client-send-failure-returns-500",
+  "bank": "production",
+  "language": "Go",
+  "class": "client-send-failure-returns-500",
+  "category": "error-handling",
+  "trigger": "handler fails to build rest request",
+  "guard_missing": "status code unconditionally set to 500",
+  "root_cause": "Handler fails to build rest request; status code unconditionally set to 500.",
+  "example": "client error reported as internal server error",
+  "fix_example": "Add guard: status code unconditionally set to 500.",
+  "trap": "only request construction failures.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "galasa-dev-archives/cli",
+    "pr_number": 356,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by eamansour (EPL-2.0); verbatim comment not stored. Source: https://github.com/galasa-dev-archives/cli/pull/356#discussion_r2024561609 at pkg/streams/streamsGet.go:180.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

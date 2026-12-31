@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-concurrent-unreshare-double-decrements-counter",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "concurrent-unreshare-double-decrements-counter",
+  "category": "concurrency",
+  "trigger": "two simultaneous unreshare requests same user post",
+  "guard_missing": "existence check and decrement not atomic",
+  "root_cause": "Two simultaneous unreshare requests same user post; existence check and decrement not atomic.",
+  "example": "stats_shares decremented twice for one reshare",
+  "fix_example": "Add guard: existence check and decrement not atomic.",
+  "trap": "only concurrent toggle requests.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ozziest/rawfeed.social",
+    "pr_number": 64,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/ozziest/rawfeed.social/pull/64#discussion_r2899714671 at src/routes/post.tsx:82.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mock-throws-where-backend-returns-null",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "mock-throws-where-backend-returns-null",
+  "category": "error-handling",
+  "trigger": "mock service looks up missing game",
+  "guard_missing": "throws error unlike firebase returning null",
+  "root_cause": "Mock service looks up missing game; throws error unlike firebase returning null.",
+  "example": "callers need different error handling per backend",
+  "fix_example": "Add guard: throws error unlike firebase returning null.",
+  "trap": "only mock backend.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gvorbeck/codex-quest",
+    "pr_number": 539,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (CC-BY-SA-4.0); verbatim comment not stored. Source: https://github.com/gvorbeck/codex-quest/pull/539#discussion_r2363465215 at src/services/games.mock.ts:89.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

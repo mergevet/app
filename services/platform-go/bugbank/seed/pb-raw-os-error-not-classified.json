@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-raw-os-error-not-classified",
+  "bank": "production",
+  "language": "Rust",
+  "class": "raw-os-error-not-classified",
+  "category": "error-handling",
+  "trigger": "socket allocation fails with raw error 12",
+  "guard_missing": "uncategorized error kind counted as refusal",
+  "root_cause": "Socket allocation fails with raw error 12; uncategorized error kind counted as refusal.",
+  "example": "session dials again instead of failing trial",
+  "fix_example": "Add guard: uncategorized error kind counted as refusal.",
+  "trap": "only memory exhaustion at connect.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "erskingardner/wok",
+    "pr_number": 237,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by erskingardner (AGPL-3.0); verbatim comment not stored. Source: https://github.com/erskingardner/wok/pull/237#discussion_r4382121562 at crates/wok-bench/src/clients.rs:1529.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

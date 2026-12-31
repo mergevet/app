@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-monitor-url-logic-fails-in-theia",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "monitor-url-logic-fails-in-theia",
+  "category": "error-handling",
+  "trigger": "dashboard opened inside theia che environment",
+  "guard_missing": "url logic assumes vscode environment shape",
+  "root_cause": "Dashboard opened inside theia che environment; url logic assumes vscode environment shape.",
+  "example": "perf dashboard link fails to open",
+  "fix_example": "Add guard: url logic assumes vscode environment shape.",
+  "trap": "only theia environments.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eclipse-archived/codewind-vscode",
+    "pr_number": 268,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tetchel (EPL-2.0); verbatim comment not stored. Source: https://github.com/eclipse-archived/codewind-vscode/pull/268#discussion_r343316983 at dev/src/codewind/project/Project.ts:566.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-optional-proof-decode-failure-aborts-request",
+  "bank": "production",
+  "language": "Python",
+  "class": "optional-proof-decode-failure-aborts-request",
+  "category": "api-contract",
+  "trigger": "decode of optional revision proof metadata raises before proof validation",
+  "guard_missing": "no fallback to fresh outline when decode fails",
+  "root_cause": "Decode of optional revision proof metadata raises before proof validation with no fallback to fresh outline when decode fails.",
+  "example": "truncated metadata cache turns trace open into HTTP 400 error",
+  "fix_example": "Add fallback to fresh outline when decode fails.",
+  "trap": "catching only validation failure while decoder exception still propagates.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "antgroup/ai-vision",
+    "pr_number": 588,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by webup (Apache-2.0); verbatim comment not stored. Source: https://github.com/antgroup/ai-vision/pull/588#discussion_r5071343394 at ai-vision/aivision-py-be/apps/core/trace_query/signoz/provider.py:1857.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

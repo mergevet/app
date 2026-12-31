@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-admission-reuse-skips-request-identity-check",
+  "bank": "production",
+  "language": "Rust",
+  "class": "admission-reuse-skips-request-identity-check",
+  "category": "api-contract",
+  "trigger": "init graph names different instance with same operator",
+  "guard_missing": "setup_operator present short-circuits identity validation",
+  "root_cause": "Init graph names different instance with same operator; setup_operator present short-circuits identity validation.",
+  "example": "second setup job enqueued bypassing reservation",
+  "fix_example": "Add guard: setup_operator present short-circuits identity validation.",
+  "trap": "only reused operator setup.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GOATNetwork/bitvm-node",
+    "pr_number": 506,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by eigmax (Apache-2.0); verbatim comment not stored. Source: https://github.com/GOATNetwork/bitvm-node/pull/506#discussion_r4481393515 at node/src/aggregates/graph.rs:542.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-invalid-metric-unit-rejected-by-api",
+  "bank": "production",
+  "language": "Go",
+  "class": "invalid-metric-unit-rejected-by-api",
+  "category": "api-contract",
+  "trigger": "graph definition posted with invalid unit value",
+  "guard_missing": "unit string not allowed API value",
+  "root_cause": "Graph definition posted with invalid unit value; unit string not allowed API value.",
+  "example": "mackerel API rejects graphdefs with unexpected value",
+  "fix_example": "Add guard: unit string not allowed API value.",
+  "trap": "only graphdefs with nonstandard unit.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mackerelio/mackerel-agent-plugins",
+    "pr_number": 1388,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by fujiwara (Apache-2.0); verbatim comment not stored. Source: https://github.com/mackerelio/mackerel-agent-plugins/pull/1388#discussion_r2621964424 at mackerel-plugin-redis/lib/redis.go:446.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

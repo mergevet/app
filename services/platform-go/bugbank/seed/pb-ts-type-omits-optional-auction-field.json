@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ts-type-omits-optional-auction-field",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "ts-type-omits-optional-auction-field",
+  "category": "api-contract",
+  "trigger": "local fast order filled decoded from rust struct",
+  "guard_missing": "ts type lacks auction option field present in struct",
+  "root_cause": "Local fast order filled decoded from rust struct; ts type lacks auction option field present in struct.",
+  "example": "decoded event missing auction pubkey field",
+  "fix_example": "Add guard: ts type lacks auction option field present in struct.",
+  "trap": "only rust option fields omitted from ts types.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wormhole-foundation/example-liquidity-layer",
+    "pr_number": 183,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by a5-pickle (Apache-2.0); verbatim comment not stored. Source: https://github.com/wormhole-foundation/example-liquidity-layer/pull/183#discussion_r1647599092 at solana/ts/src/matchingEngine/index.ts:187.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

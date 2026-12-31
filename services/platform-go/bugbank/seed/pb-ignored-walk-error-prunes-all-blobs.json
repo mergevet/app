@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ignored-walk-error-prunes-all-blobs",
+  "bank": "production",
+  "language": "Go",
+  "class": "ignored-walk-error-prunes-all-blobs",
+  "category": "error-handling",
+  "trigger": "manifests directory unreadable during walk",
+  "guard_missing": "WalkDir error return ignored",
+  "root_cause": "Manifests directory unreadable during walk; WalkDir error return ignored.",
+  "example": "prune deletes every blob after failed walk",
+  "fix_example": "Add guard: WalkDir error return ignored.",
+  "trap": "only walk failures during prune.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "musher-dev/mush",
+    "pr_number": 132,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/musher-dev/mush/pull/132#discussion_r2972093732 at internal/bundle/store.go:227.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

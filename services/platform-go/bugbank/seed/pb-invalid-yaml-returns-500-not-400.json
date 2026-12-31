@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-invalid-yaml-returns-500-not-400",
+  "bank": "production",
+  "language": "Python",
+  "class": "invalid-yaml-returns-500-not-400",
+  "category": "api-contract",
+  "trigger": "uploaded manifest contains invalid yaml",
+  "guard_missing": "yaml parse exception not caught and mapped",
+  "root_cause": "Uploaded manifest contains invalid yaml; yaml parse exception not caught and mapped.",
+  "example": "malformed yaml returns 500 instead of 400",
+  "fix_example": "Add guard: yaml parse exception not caught and mapped.",
+  "trap": "only yaml syntax errors.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "release-engineering/operators-manifests-push-service",
+    "pr_number": 83,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by MartinBasti (GPL-3.0); verbatim comment not stored. Source: https://github.com/release-engineering/operators-manifests-push-service/pull/83#discussion_r304487850 at omps/api/v1/push.py:174.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

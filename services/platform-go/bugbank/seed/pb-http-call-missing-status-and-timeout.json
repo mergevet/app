@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-http-call-missing-status-and-timeout",
+  "bank": "production",
+  "language": "Python",
+  "class": "http-call-missing-status-and-timeout",
+  "category": "error-handling",
+  "trigger": "login callback fetches GitHub orgs without timeout or status check",
+  "guard_missing": "no response.raise_for_status or list validation before building orgs",
+  "root_cause": "Login callback fetches GitHub orgs without timeout or status check with no response.raise_for_status or list validation before building orgs.",
+  "example": "rate-limited GitHub response crashes login with 500 TypeError",
+  "fix_example": "Add response.raise_for_status or list validation before building orgs.",
+  "trap": "adding timeout while non-2xx body still parsed as JSON list.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "enactic/openarm-online-web",
+    "pr_number": 117,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/enactic/openarm-online-web/pull/117#discussion_r3592387101 at app/routers/login.py:128.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-suffix-match-missing-segment-boundary",
+  "bank": "production",
+  "language": "Go",
+  "class": "suffix-match-missing-segment-boundary",
+  "category": "error-handling",
+  "trigger": "module named notvirtiofs.ko or foo-virtiofs.ko",
+  "guard_missing": "HasSuffix check not anchored to basename boundary",
+  "root_cause": "Module named notvirtiofs.ko or foo-virtiofs.ko; HasSuffix check not anchored to basename boundary.",
+  "example": "verify reports virtiofs support falsely",
+  "fix_example": "Add guard: HasSuffix check not anchored to basename boundary.",
+  "trap": "only names ending with same suffix.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CMGS/cocoon",
+    "pr_number": 42,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by CMGS (MIT); verbatim comment not stored. Source: https://github.com/CMGS/cocoon/pull/42#discussion_r2831610676 at oci/initramfs.go:216.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

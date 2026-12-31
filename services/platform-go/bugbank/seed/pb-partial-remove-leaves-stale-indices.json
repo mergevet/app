@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-partial-remove-leaves-stale-indices",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "partial-remove-leaves-stale-indices",
+  "category": "data-integrity",
+  "trigger": "removeIndices called for item held in multiple indices",
+  "guard_missing": "only targeted indices updated not all holders",
+  "root_cause": "RemoveIndices called for item held in multiple indices; only targeted indices updated not all holders.",
+  "example": "data at third index stays stale after removal",
+  "fix_example": "Add guard: only targeted indices updated not all holders.",
+  "trap": "only items held in multiple indices.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/ObjectStoreProvider",
+    "pr_number": 87,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jell0wed (MIT); verbatim comment not stored. Source: https://github.com/microsoft/ObjectStoreProvider/pull/87#discussion_r3754992543 at src/InMemoryProvider.ts:626.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

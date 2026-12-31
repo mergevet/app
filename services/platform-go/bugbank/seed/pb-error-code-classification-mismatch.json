@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-error-code-classification-mismatch",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "error-code-classification-mismatch",
+  "category": "error-handling",
+  "trigger": "dash player reports code 24 22 or media errors",
+  "guard_missing": "switch classifies codes against wrong categories",
+  "root_cause": "Dash player reports code 24 22 or media errors; switch classifies codes against wrong categories.",
+  "example": "unsupported key error shown as decode failure",
+  "fix_example": "Add guard: switch classifies codes against wrong categories.",
+  "trap": "only unlisted error codes.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Leonezz/media-server",
+    "pr_number": 230,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Leonezz (unknown); verbatim comment not stored. Source: https://github.com/Leonezz/media-server/pull/230#discussion_r4988901293 at studio/src/core/media/manifest-client.ts:65.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

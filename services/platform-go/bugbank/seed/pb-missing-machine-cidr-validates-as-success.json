@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-machine-cidr-validates-as-success",
+  "bank": "production",
+  "language": "Go",
+  "class": "missing-machine-cidr-validates-as-success",
+  "category": "api-contract",
+  "trigger": "cluster validation run with machine network cidr empty",
+  "guard_missing": "cidr check returns pending or success when unset",
+  "root_cause": "Cluster validation run with machine network cidr empty; cidr check returns pending or success when unset.",
+  "example": "cluster accepted without machine network defined",
+  "fix_example": "Add guard: cidr check returns pending or success when unset.",
+  "trap": "only unset machine network cidr.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "filanov/bm-inventory",
+    "pr_number": 537,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ori-amizur (Apache-2.0); verbatim comment not stored. Source: https://github.com/filanov/bm-inventory/pull/537#discussion_r464835229 at internal/cluster/validator.go:90.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

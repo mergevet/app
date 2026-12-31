@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-database-error-ignored-in-handler",
+  "bank": "production",
+  "language": "Go",
+  "class": "database-error-ignored-in-handler",
+  "category": "error-handling",
+  "trigger": "database create returns error in handler",
+  "guard_missing": "error return not checked before responding",
+  "root_cause": "Database create returns error in handler; error return not checked before responding.",
+  "example": "handler reports success after failed insert",
+  "fix_example": "Add guard: error return not checked before responding.",
+  "trap": "only database calls whose errors are dropped.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "a2n2k3p4/tutorium-backend",
+    "pr_number": 14,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/a2n2k3p4/tutorium-backend/pull/14#discussion_r2245131159 at handlers/class_session_handler.go:25.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

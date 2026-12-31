@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fixed-grid-columns-break-small-screens",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "fixed-grid-columns-break-small-screens",
+  "category": "ui-state",
+  "trigger": "delegation table rendered on narrow viewport",
+  "guard_missing": "grid columns fixed without responsive breakpoints",
+  "root_cause": "Delegation table rendered on narrow viewport; grid columns fixed without responsive breakpoints.",
+  "example": "layout overflows on small screens",
+  "fix_example": "Add guard: grid columns fixed without responsive breakpoints.",
+  "trap": "only narrow viewports with multi-column grid.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "paritytech/governance-ui",
+    "pr_number": 196,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by hamidra (GPL-3.0); verbatim comment not stored. Source: https://github.com/paritytech/governance-ui/pull/196#discussion_r1134669105 at src/ui/layouts/Delegation.tsx:124.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

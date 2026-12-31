@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-case-insensitive-path-mismatch-skips-placeholder",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "case-insensitive-path-mismatch-skips-placeholder",
+  "category": "security",
+  "trigger": "index and disk paths differ in case on macOS",
+  "guard_missing": "placeholder lookup folds case only on Windows",
+  "root_cause": "Index and disk paths differ in case on macOS; placeholder lookup folds case only on Windows.",
+  "example": "symlink placeholder treated as unchanged regular file",
+  "fix_example": "Add guard: placeholder lookup folds case only on Windows.",
+  "trap": "only case-insensitive volumes with placeholders.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/ds-dot",
+    "pr_number": 183,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/ds-dot/pull/183#discussion_r4812181699 at src/service.ts:5476.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

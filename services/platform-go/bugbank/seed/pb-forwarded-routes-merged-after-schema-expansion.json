@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-forwarded-routes-merged-after-schema-expansion",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "forwarded-routes-merged-after-schema-expansion",
+  "category": "api-contract",
+  "trigger": "forwarded router defines repository api routes",
+  "guard_missing": "expansion runs before forwarded specs merged",
+  "root_cause": "Forwarded router defines repository api routes; expansion runs before forwarded specs merged.",
+  "example": "forwarded data endpoints keep internal marker no schemas",
+  "fix_example": "Add guard: expansion runs before forwarded specs merged.",
+  "trap": "only runtime-forwarded routers.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nocobase/nocobase3",
+    "pr_number": 533,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/nocobase/nocobase3/pull/533#discussion_r4177556181 at packages/app/app-server/src/router/openapi/document.ts:379.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

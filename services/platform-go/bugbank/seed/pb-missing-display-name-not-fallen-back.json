@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-display-name-not-fallen-back",
+  "bank": "production",
+  "language": "Python",
+  "class": "missing-display-name-not-fallen-back",
+  "category": "api-contract",
+  "trigger": "github user has null name",
+  "guard_missing": "leaderboard selects name without fallback",
+  "root_cause": "Github user has null name; leaderboard selects name without fallback.",
+  "example": "user shown as anonymous despite real login",
+  "fix_example": "Add guard: leaderboard selects name without fallback.",
+  "trap": "only users without display name.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "enactic/openarm-online-web",
+    "pr_number": 85,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/enactic/openarm-online-web/pull/85#discussion_r3400907027 at app/crud.py:211.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

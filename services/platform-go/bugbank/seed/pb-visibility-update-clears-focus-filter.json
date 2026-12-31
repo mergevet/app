@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-visibility-update-clears-focus-filter",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "visibility-update-clears-focus-filter",
+  "category": "ui-state",
+  "trigger": "non-filterbar callers invoke updateVisibility",
+  "guard_missing": "focus filter cleared unconditionally without reapply",
+  "root_cause": "Non-filterbar callers invoke updateVisibility; focus filter cleared unconditionally without reapply.",
+  "example": "graph reload drops focus filter while focus enabled",
+  "fix_example": "Add guard: focus filter cleared unconditionally without reapply.",
+  "trap": "only non-filterbar update paths.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "arm64be/theia",
+    "pr_number": 67,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by zebster-cmd (MIT); verbatim comment not stored. Source: https://github.com/arm64be/theia/pull/67#discussion_r3142426499 at theia-panel/src/index.ts:220.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

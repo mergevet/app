@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-status-zero-misreported-as-api-failure",
+  "bank": "production",
+  "language": "Go",
+  "class": "status-zero-misreported-as-api-failure",
+  "category": "api-contract",
+  "trigger": "client fails to send request so response nil",
+  "guard_missing": "status code zero described as api server failure",
+  "root_cause": "Client fails to send request so response nil; status code zero described as api server failure.",
+  "example": "misleading error message on connection failure",
+  "fix_example": "Add guard: status code zero described as api server failure.",
+  "trap": "only transport failures.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "galasa-dev-archives/cli",
+    "pr_number": 356,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by eamansour (EPL-2.0); verbatim comment not stored. Source: https://github.com/galasa-dev-archives/cli/pull/356#discussion_r2024560286 at pkg/streams/streamsGet.go:144.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

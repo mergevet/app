@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-six-field-cron-accepted-as-five",
+  "bank": "production",
+  "language": "Python",
+  "class": "six-field-cron-accepted-as-five",
+  "category": "api-contract",
+  "trigger": "persisted cron value has six fields or is empty",
+  "guard_missing": "no five-field validation before croniter parse",
+  "root_cause": "Persisted cron value has six fields or is empty with no five-field validation before croniter parse.",
+  "example": "six-field expression schedules sixty tasks per minute",
+  "fix_example": "Add five-field validation before croniter parse.",
+  "trap": "only invalid stored cron strings.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "antgroup/ai-vision",
+    "pr_number": 640,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by longbingljw (Apache-2.0); verbatim comment not stored. Source: https://github.com/antgroup/ai-vision/pull/640#discussion_r5085636076 at agentlens/src/agentlens/kernel/master/schedule_scanner.py:109.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-external-side-effect-before-transaction-commit",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "external-side-effect-before-transaction-commit",
+  "category": "data-integrity",
+  "trigger": "Cloudflare DNS record deleted before database transaction commits",
+  "guard_missing": "no compensation or retry cleanup for failed database transaction",
+  "root_cause": "Cloudflare DNS record deleted before database transaction commits with no compensation or retry cleanup for failed database transaction.",
+  "example": "DNS deletion succeeds transaction fails leaving database referencing deleted record",
+  "fix_example": "Add compensation or retry cleanup for failed database transaction.",
+  "trap": "wrapping only successful path while rollback leaks external deletion.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "TutlyLabs/Tutly",
+    "pr_number": 90,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/TutlyLabs/Tutly/pull/90#discussion_r2836698004 at apps/web/src/server/api/routers/superAdmin.ts:491.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

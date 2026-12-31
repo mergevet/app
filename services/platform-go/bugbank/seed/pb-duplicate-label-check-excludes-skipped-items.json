@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-duplicate-label-check-excludes-skipped-items",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "duplicate-label-check-excludes-skipped-items",
+  "category": "data-integrity",
+  "trigger": "disabled product id matches enabled display label",
+  "guard_missing": "duplicate check sees selectable products only",
+  "root_cause": "Disabled product id matches enabled display label; duplicate check sees selectable products only.",
+  "example": "duplicate receipt label not detected",
+  "fix_example": "Add guard: duplicate check sees selectable products only.",
+  "trap": "only when skipped product shares label.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "antgroup/ai-vision",
+    "pr_number": 562,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by webup (Apache-2.0); verbatim comment not stored. Source: https://github.com/antgroup/ai-vision/pull/562#discussion_r5059038367 at ai-vision/vfe/src/pages/receipt/Receipt.tsx:229.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

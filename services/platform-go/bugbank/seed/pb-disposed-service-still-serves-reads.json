@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-disposed-service-still-serves-reads",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "disposed-service-still-serves-reads",
+  "category": "resource-lifecycle",
+  "trigger": "manageTask read called after service dispose",
+  "guard_missing": "pure read path bypasses serial close check",
+  "root_cause": "ManageTask read called after service dispose; pure read path bypasses serial close check.",
+  "example": "task json returned after dispose instead of disposed error",
+  "fix_example": "Add guard: pure read path bypasses serial close check.",
+  "trap": "only read actions after dispose.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/ds-dot",
+    "pr_number": 237,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/ds-dot/pull/237#discussion_r4947862739 at src/service.ts:2377.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

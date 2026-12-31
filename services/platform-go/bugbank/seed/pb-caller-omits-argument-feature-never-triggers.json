@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-caller-omits-argument-feature-never-triggers",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "caller-omits-argument-feature-never-triggers",
+  "category": "api-contract",
+  "trigger": "request async calls get request headers",
+  "guard_missing": "url parameter never passed so stays null",
+  "root_cause": "Request async calls get request headers; url parameter never passed so stays null.",
+  "example": "regional access boundary refresh never triggers",
+  "fix_example": "Add guard: url parameter never passed so stays null.",
+  "trap": "only regional access boundary clients.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "googleapis/google-cloud-node-core",
+    "pr_number": 891,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nbayati (Apache-2.0); verbatim comment not stored. Source: https://github.com/googleapis/google-cloud-node-core/pull/891#discussion_r2734276530 at packages/google-auth-library-nodejs/src/auth/baseexternalclient.ts:435.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

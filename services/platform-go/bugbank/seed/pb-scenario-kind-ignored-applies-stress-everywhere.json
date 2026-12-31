@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-scenario-kind-ignored-applies-stress-everywhere",
+  "bank": "production",
+  "language": "Rust",
+  "class": "scenario-kind-ignored-applies-stress-everywhere",
+  "category": "error-handling",
+  "trigger": "non-stress scenario batch reaches stress override application",
+  "guard_missing": "ScenarioParams kind not passed to function",
+  "root_cause": "Non-stress scenario batch reaches stress override application; ScenarioParams kind not passed to function.",
+  "example": "MonteCarlo batch receives stress shocks and wrong tapes",
+  "fix_example": "Add guard: ScenarioParams kind not passed to function.",
+  "trap": "only stress-test scenarios apply shocks.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "joaquinbejar/IronCondor",
+    "pr_number": 101,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by joaquinbejar (MIT); verbatim comment not stored. Source: https://github.com/joaquinbejar/IronCondor/pull/101#discussion_r3605536835 at src/engine/scenario.rs:478.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

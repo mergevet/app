@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fmt-errorf-violates-package-policy-test",
+  "bank": "production",
+  "language": "Go",
+  "class": "fmt-errorf-violates-package-policy-test",
+  "category": "error-handling",
+  "trigger": "prompt error wrapped with fmt.Errorf in cmd package",
+  "guard_missing": "no-fmt.Errorf policy enforced by CI test",
+  "root_cause": "Prompt error wrapped with fmt.Errorf in cmd package; no-fmt.Errorf policy enforced by CI test.",
+  "example": "policy test fails build for wrapped prompt error",
+  "fix_example": "Add guard: no-fmt.Errorf policy enforced by CI test.",
+  "trap": "only cmd/mush package errors.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "musher-dev/mush",
+    "pr_number": 121,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/musher-dev/mush/pull/121#discussion_r2937715590 at cmd/mush/worker_common.go:91. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/musher-dev/mush/pull/121#discussion_r2937715554 at cmd/mush/worker_common.go:137.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

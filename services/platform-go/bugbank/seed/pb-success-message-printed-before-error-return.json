@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-success-message-printed-before-error-return",
+  "bank": "production",
+  "language": "Go",
+  "class": "success-message-printed-before-error-return",
+  "category": "error-handling",
+  "trigger": "gc phase fails with zero collected items",
+  "guard_missing": "success text printed before returning aggregated error",
+  "root_cause": "Gc phase fails with zero collected items; success text printed before returning aggregated error.",
+  "example": "operators see nothing to collect despite failure",
+  "fix_example": "Add guard: success text printed before returning aggregated error.",
+  "trap": "only failing phase with zero count.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CMGS/cocoon",
+    "pr_number": 55,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by CMGS (MIT); verbatim comment not stored. Source: https://github.com/CMGS/cocoon/pull/55#discussion_r2836093537 at cmd/cocoon/gc.go:78.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-greedy-json-regex-spans-multiple-objects",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "greedy-json-regex-spans-multiple-objects",
+  "category": "api-contract",
+  "trigger": "answer contains verdict then corrected verdict",
+  "guard_missing": "greedy regex spans first brace to last",
+  "root_cause": "Answer contains verdict then corrected verdict; greedy regex spans first brace to last.",
+  "example": "valid grade left ungraded due parse failure",
+  "fix_example": "Add guard: greedy regex spans first brace to last.",
+  "trap": "only answers with multiple json objects.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pentaho/hv-uikit-react",
+    "pr_number": 5316,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/pentaho/hv-uikit-react/pull/5316#discussion_r4685054154 at packages/cli/evals/grade.ts:38.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

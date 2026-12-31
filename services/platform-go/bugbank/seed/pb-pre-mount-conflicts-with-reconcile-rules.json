@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pre-mount-conflicts-with-reconcile-rules",
+  "bank": "production",
+  "language": "Go",
+  "class": "pre-mount-conflicts-with-reconcile-rules",
+  "category": "api-contract",
+  "trigger": "overlay pre-mounted during create of OCI VM",
+  "guard_missing": "reconciler expects created VMs without mounted overlay",
+  "root_cause": "Overlay pre-mounted during create of OCI VM; reconciler expects created VMs without mounted overlay.",
+  "example": "false inconsistency reports after create",
+  "fix_example": "Add guard: reconciler expects created VMs without mounted overlay.",
+  "trap": "only create before start flow.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CMGS/cocoon",
+    "pr_number": 55,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by CMGS (MIT); verbatim comment not stored. Source: https://github.com/CMGS/cocoon/pull/55#discussion_r2836093533 at vm/engine/create.go:378.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-arity-mismatch-breaks-positional-match-assertion",
+  "bank": "production",
+  "language": "Rust",
+  "class": "arity-mismatch-breaks-positional-match-assertion",
+  "category": "error-handling",
+  "trigger": "fewer children than lhs predicates during match",
+  "guard_missing": "loop breaks early but assertion expects full count",
+  "root_cause": "Fewer children than lhs predicates during match; loop breaks early but assertion expects full count.",
+  "example": "assertion panics when constructor has fewer children",
+  "fix_example": "Add guard: loop breaks early but assertion expects full count.",
+  "trap": "only arity mismatch inputs.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hopv/catalia",
+    "pr_number": 19,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/hopv/catalia/pull/19#discussion_r2834562794 at src/absadt/chc.rs:1170.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

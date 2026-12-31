@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unsupported-segment-aborts-analysis",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unsupported-segment-aborts-analysis",
+  "category": "error-handling",
+  "trigger": "concatenated segments second one unsupported codec",
+  "guard_missing": "open stream failure returns aborting whole analysis",
+  "root_cause": "Concatenated segments second one unsupported codec; open stream failure returns aborting whole analysis.",
+  "example": "all samples from second segment discarded",
+  "fix_example": "Open stream failure returns aborting whole analysis.",
+  "trap": "only mixed codec concatenated segments.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Leonezz/media-server",
+    "pr_number": 232,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Leonezz (unknown); verbatim comment not stored. Source: https://github.com/Leonezz/media-server/pull/232#discussion_r4988795111 at analyzer/core/src/ingest/mp4.rs:290.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

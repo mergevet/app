@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-finally-release-without-acquire-tracking",
+  "bank": "production",
+  "language": "Python",
+  "class": "finally-release-without-acquire-tracking",
+  "category": "error-handling",
+  "trigger": "acquire raises before resource is obtained",
+  "guard_missing": "finally releases unconditionally without a flag",
+  "root_cause": "Acquire raises before resource is obtained; finally releases unconditionally without a flag.",
+  "example": "acquire failure masked by release error",
+  "fix_example": "Add guard: finally releases unconditionally without a flag.",
+  "trap": "only failed acquire paths.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "PrimeIntellect-ai/toploc-validator",
+    "pr_number": 99,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/PrimeIntellect-ai/toploc-validator/pull/99#discussion_r2159820391 at toplocvalidator/server.py:219.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

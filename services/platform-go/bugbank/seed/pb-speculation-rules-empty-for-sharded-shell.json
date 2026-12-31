@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-speculation-rules-empty-for-sharded-shell",
+  "bank": "production",
+  "language": "Rust",
+  "class": "speculation-rules-empty-for-sharded-shell",
+  "category": "ui-state",
+  "trigger": "render with mpa_navigation on sharded shell",
+  "guard_missing": "route patterns collected from empty fragments map",
+  "root_cause": "Render with mpa_navigation on sharded shell; route patterns collected from empty fragments map.",
+  "example": "speculationrules script omitted from sharded render",
+  "fix_example": "Add guard: route patterns collected from empty fragments map.",
+  "trap": "only sharded shell protocols.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/webui",
+    "pr_number": 827,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mddinbox (MIT); verbatim comment not stored. Source: https://github.com/microsoft/webui/pull/827#discussion_r5084003726 at crates/webui-handler/src/route_handler.rs:365.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

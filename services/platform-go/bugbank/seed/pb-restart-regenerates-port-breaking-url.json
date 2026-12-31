@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-restart-regenerates-port-breaking-url",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "restart-regenerates-port-breaking-url",
+  "category": "api-contract",
+  "trigger": "server stopped then restarted on same instance",
+  "guard_missing": "port generated inside start instead of stored",
+  "root_cause": "Server stopped then restarted on same instance; port generated inside start instead of stored.",
+  "example": "restarted server advertises different url",
+  "fix_example": "Add guard: port generated inside start instead of stored.",
+  "trap": "only stop then start cycles.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aerogear/graphql-testx",
+    "pr_number": 45,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by b1zzu (Apache-2.0); verbatim comment not stored. Source: https://github.com/aerogear/graphql-testx/pull/45#discussion_r347828792 at src/index.ts:34.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

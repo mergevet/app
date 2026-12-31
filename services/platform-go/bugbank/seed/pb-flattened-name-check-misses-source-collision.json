@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-flattened-name-check-misses-source-collision",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "flattened-name-check-misses-source-collision",
+  "category": "error-handling",
+  "trigger": "two exported globals share source name g",
+  "guard_missing": "uniqueness enforced only on flattened wasm names",
+  "root_cause": "Two exported globals share source name g; uniqueness enforced only on flattened wasm names.",
+  "example": "second export symbol silently dropped",
+  "fix_example": "Add guard: uniqueness enforced only on flattened wasm names.",
+  "trap": "only colliding source export names.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "creationix/encantis",
+    "pr_number": 358,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/creationix/encantis/pull/358#discussion_r4796254118 at packages/compiler/checker.ts:2779.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

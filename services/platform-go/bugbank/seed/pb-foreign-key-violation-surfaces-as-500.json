@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-foreign-key-violation-surfaces-as-500",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "foreign-key-violation-surfaces-as-500",
+  "category": "error-handling",
+  "trigger": "vote created for nonexistent post id",
+  "guard_missing": "post existence not checked before insert",
+  "root_cause": "Vote created for nonexistent post id; post existence not checked before insert.",
+  "example": "prisma foreign key error returned to client",
+  "fix_example": "Add guard: post existence not checked before insert.",
+  "trap": "only votes referencing missing posts.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "polarnl/PolarLearn",
+    "pr_number": 173,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/polarnl/PolarLearn/pull/173#discussion_r2724716107 at app/server/routers/forum.ts:123. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/polarnl/PolarLearn/pull/173#discussion_r2724716074 at app/server/routers/forum.ts:140. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/polarnl/PolarLearn/pull/173#discussion_r2724749602 at app/server/routers/forum.ts:124. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/polarnl/PolarLearn/pull/173#discussion_r2724749571 at app/server/routers/forum.ts:141.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

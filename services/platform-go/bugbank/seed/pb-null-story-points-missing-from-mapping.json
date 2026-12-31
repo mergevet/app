@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-null-story-points-missing-from-mapping",
+  "bank": "production",
+  "language": "Python",
+  "class": "null-story-points-missing-from-mapping",
+  "category": "error-handling",
+  "trigger": "jira issue has null story points field",
+  "guard_missing": "null key absent from settings mapping",
+  "root_cause": "Jira issue has null story points field; null key absent from settings mapping.",
+  "example": "dashboard key error for issue with no estimate",
+  "fix_example": "Add guard: null key absent from settings mapping.",
+  "trap": "only issues with null story points.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "open-craft/sprints",
+    "pr_number": 83,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Agrendalath (AGPL-3.0); verbatim comment not stored. Source: https://github.com/open-craft/sprints/pull/83#discussion_r682893039 at config/settings/base.py:615.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

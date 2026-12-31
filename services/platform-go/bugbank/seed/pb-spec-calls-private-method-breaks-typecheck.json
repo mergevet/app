@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-spec-calls-private-method-breaks-typecheck",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "spec-calls-private-method-breaks-typecheck",
+  "category": "error-handling",
+  "trigger": "pnpm typecheck runs tsc over spec config",
+  "guard_missing": "spec invokes private method through string key",
+  "root_cause": "Pnpm typecheck runs tsc over spec config; spec invokes private method through string key.",
+  "example": "ts2341 error stops typecheck on service spec",
+  "fix_example": "Add guard: spec invokes private method through string key.",
+  "trap": "only specs included in typed check config.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/ds-dot",
+    "pr_number": 203,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/ds-dot/pull/203#discussion_r4835181623 at src/service.spec.ts:1426.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-list-only-check-rejects-valid-iterables",
+  "bank": "production",
+  "language": "Python",
+  "class": "list-only-check-rejects-valid-iterables",
+  "category": "error-handling",
+  "trigger": "filter expression passes generator or tuple iterable",
+  "guard_missing": "isinstance list check rejects non-list iterables",
+  "root_cause": "Filter expression passes generator or tuple iterable; isinstance list check rejects non-list iterables.",
+  "example": "combine_filters fails on generator input",
+  "fix_example": "Add guard: isinstance list check rejects non-list iterables.",
+  "trap": "only non-list iterable filter arguments.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lanalabs/PyLana",
+    "pr_number": 15,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bosyk (Apache-2.0); verbatim comment not stored. Source: https://github.com/lanalabs/PyLana/pull/15#discussion_r494229487 at pylana/filter.py:11.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

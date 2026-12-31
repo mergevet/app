@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-permission-check-wraps-wrong-condition",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "permission-check-wraps-wrong-condition",
+  "category": "security",
+  "trigger": "translator note exists without write permission",
+  "guard_missing": "operator precedence groups permission with footnote only",
+  "root_cause": "Translator note exists without write permission; operator precedence groups permission with footnote only.",
+  "example": "translator note indicator hidden from users",
+  "fix_example": "Add guard: operator precedence groups permission with footnote only.",
+  "trap": "only note without write permission.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "globalbibletools/gbt",
+    "pr_number": 389,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Pertempto (unknown); verbatim comment not stored. Source: https://github.com/globalbibletools/gbt/pull/389#discussion_r1577585791 at packages/web/src/features/translation/TranslateWord.tsx:135.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

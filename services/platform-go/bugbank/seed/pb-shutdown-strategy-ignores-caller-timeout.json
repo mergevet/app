@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shutdown-strategy-ignores-caller-timeout",
+  "bank": "production",
+  "language": "Go",
+  "class": "shutdown-strategy-ignores-caller-timeout",
+  "category": "concurrency",
+  "trigger": "direct-boot stop calls ShutdownDirect with fixed grace period",
+  "guard_missing": "no caller timeout threaded into direct-boot shutdown path",
+  "root_cause": "Direct-boot stop calls ShutdownDirect with fixed grace period with no caller timeout threaded into direct-boot shutdown path.",
+  "example": "stop --timeout 5 waits full default grace for direct boot VM",
+  "fix_example": "Add caller timeout threaded into direct-boot shutdown path.",
+  "trap": "passing timeout to ACPI path only while direct boot uses constant.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CMGS/cocoon",
+    "pr_number": 55,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by CMGS (MIT); verbatim comment not stored. Source: https://github.com/CMGS/cocoon/pull/55#discussion_r2836093532 at vm/engine/manager.go:379.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

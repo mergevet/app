@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-probe-does-not-stop-carrier",
+  "bank": "production",
+  "language": "Python",
+  "class": "failed-probe-does-not-stop-carrier",
+  "category": "error-handling",
+  "trigger": "startup probe fails with routing enabled",
+  "guard_missing": "carrier decision path ignores failed probe state",
+  "root_cause": "Startup probe fails with routing enabled; carrier decision path ignores failed probe state.",
+  "example": "engineer tasks still dispatch route carriers",
+  "fix_example": "Add guard: carrier decision path ignores failed probe state.",
+  "trap": "only failed startup probe.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AMD-AGI/GEAK",
+    "pr_number": 574,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by iraj465 (Apache-2.0); verbatim comment not stored. Source: https://github.com/AMD-AGI/GEAK/pull/574#discussion_r4562505345 at interface/run_e2e.py:8211.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

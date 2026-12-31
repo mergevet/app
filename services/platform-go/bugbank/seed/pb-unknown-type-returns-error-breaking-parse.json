@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unknown-type-returns-error-breaking-parse",
+  "bank": "production",
+  "language": "Go",
+  "class": "unknown-type-returns-error-breaking-parse",
+  "category": "error-handling",
+  "trigger": "efi media type has unknown subtype",
+  "guard_missing": "default branch returns error instead of skipping unknown",
+  "root_cause": "Efi media type has unknown subtype; default branch returns error instead of skipping unknown.",
+  "example": "parsing fails on unrecognized media descriptor",
+  "fix_example": "Add guard: default branch returns error instead of skipping unknown.",
+  "trap": "only unknown media subtype values.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aosedge/aos_updatemanager",
+    "pr_number": 5,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by al1img (Apache-2.0); verbatim comment not stored. Source: https://github.com/aosedge/aos_updatemanager/pull/5#discussion_r785794276 at updatemodules/partitions/utils/efi/efi.go:719.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

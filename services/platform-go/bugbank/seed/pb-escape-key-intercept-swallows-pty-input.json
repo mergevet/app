@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-escape-key-intercept-swallows-pty-input",
+  "bank": "production",
+  "language": "Go",
+  "class": "escape-key-intercept-swallows-pty-input",
+  "category": "security",
+  "trigger": "user presses escape while following tail",
+  "guard_missing": "KeyEscape handled as scroll action never forwarded",
+  "root_cause": "User presses escape while following tail; KeyEscape handled as scroll action never forwarded.",
+  "example": "escape never reaches child process in harness",
+  "fix_example": "Add guard: KeyEscape handled as scroll action never forwarded.",
+  "trap": "only non-alt-screen follow mode.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "musher-dev/mush",
+    "pr_number": 119,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/musher-dev/mush/pull/119#discussion_r2937070870 at internal/harness/runtime_input_unix.go:42.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

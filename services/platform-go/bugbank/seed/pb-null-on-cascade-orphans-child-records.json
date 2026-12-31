@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-null-on-cascade-orphans-child-records",
+  "bank": "production",
+  "language": "Python",
+  "class": "null-on-cascade-orphans-child-records",
+  "category": "resource-lifecycle",
+  "trigger": "club deleted with assets created by it",
+  "guard_missing": "foreign key null true with cascade delete",
+  "root_cause": "Club deleted with assets created by it; foreign key null true with cascade delete.",
+  "example": "assets remain assigned to deleted club",
+  "fix_example": "Add guard: foreign key null true with cascade delete.",
+  "trap": "only nullable cascade foreign keys.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pennlabs/clubs-backend",
+    "pr_number": 21,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ezwang (unknown); verbatim comment not stored. Source: https://github.com/pennlabs/clubs-backend/pull/21#discussion_r344376487 at clubs/models.py:331.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

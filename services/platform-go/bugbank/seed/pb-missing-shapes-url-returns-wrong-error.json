@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-shapes-url-returns-wrong-error",
+  "bank": "production",
+  "language": "Python",
+  "class": "missing-shapes-url-returns-wrong-error",
+  "category": "error-handling",
+  "trigger": "shapes url returns 404 or does not exist",
+  "guard_missing": "single error message used for all type graph lookups",
+  "root_cause": "Shapes url returns 404 or does not exist; single error message used for all type graph lookups.",
+  "example": "client told wrong reason for missing shapes url",
+  "fix_example": "Add guard: single error message used for all type graph lookups.",
+  "trap": "only missing shapes url responses.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Informasjonsforvaltning/dcat-ap-no-validator-service",
+    "pr_number": 42,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jeffreiffers (Apache-2.0); verbatim comment not stored. Source: https://github.com/Informasjonsforvaltning/dcat-ap-no-validator-service/pull/42#discussion_r580052075 at src/dcat_ap_no_validator_service/view/validator.py:114.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

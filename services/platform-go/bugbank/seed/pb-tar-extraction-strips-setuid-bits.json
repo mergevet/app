@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tar-extraction-strips-setuid-bits",
+  "bank": "production",
+  "language": "Go",
+  "class": "tar-extraction-strips-setuid-bits",
+  "category": "security",
+  "trigger": "rootfs tar entry has setuid or setgid bit",
+  "guard_missing": "extraction masks permission bits unconditionally",
+  "root_cause": "Rootfs tar entry has setuid or setgid bit; extraction masks permission bits unconditionally.",
+  "example": "binaries relying on setuid break in guest",
+  "fix_example": "Add guard: extraction masks permission bits unconditionally.",
+  "trap": "only privileged bit entries.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CMGS/cocoon",
+    "pr_number": 55,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by CMGS (MIT); verbatim comment not stored. Source: https://github.com/CMGS/cocoon/pull/55#discussion_r2836093531 at utils/tar.go:540.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

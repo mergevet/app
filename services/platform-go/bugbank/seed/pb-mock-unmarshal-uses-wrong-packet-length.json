@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mock-unmarshal-uses-wrong-packet-length",
+  "bank": "production",
+  "language": "Go",
+  "class": "mock-unmarshal-uses-wrong-packet-length",
+  "category": "api-contract",
+  "trigger": "buffered jitter packet followed by different size packet",
+  "guard_missing": "unmarshal uses next packet length not returned length",
+  "root_cause": "Buffered jitter packet followed by different size packet; unmarshal uses next packet length not returned length.",
+  "example": "first packet gains stale payload bytes",
+  "fix_example": "Add guard: unmarshal uses next packet length not returned length.",
+  "trap": "only consecutive packets of differing sizes.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pion/interceptor",
+    "pr_number": 317,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/pion/interceptor/pull/317#discussion_r4870749150 at internal/test/mock_stream.go:165.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

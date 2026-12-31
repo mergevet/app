@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-dvr-playback-lingers-after-unload",
+  "bank": "production",
+  "language": "Python",
+  "class": "stale-dvr-playback-lingers-after-unload",
+  "category": "resource-lifecycle",
+  "trigger": "refresh replaces system dvr before entry unload",
+  "guard_missing": "unload purge compares current dvr not entry id",
+  "root_cause": "Refresh replaces system dvr before entry unload; unload purge compares current dvr not entry id.",
+  "example": "orphan playback stays in hass data for hours",
+  "fix_example": "Add guard: unload purge compares current dvr not entry id.",
+  "trap": "only systems whose dvr changed during session.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "natekspencer/ha-vivint",
+    "pr_number": 235,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by natekspencer (MIT); verbatim comment not stored. Source: https://github.com/natekspencer/ha-vivint/pull/235#discussion_r4646184490 at custom_components/vivint/__init__.py:211.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

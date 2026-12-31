@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-separate-run-overwrites-guided-diagnosis-typescript",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "separate-run-overwrites-guided-diagnosis",
+  "category": "concurrency",
+  "trigger": "separate diagnosis run shares same trace id",
+  "guard_missing": "handler checks only trace id not run identity",
+  "root_cause": "Separate diagnosis run shares same trace id; handler checks only trace id not run identity.",
+  "example": "quality url overwritten while guide paused",
+  "fix_example": "Add guard: handler checks only trace id not run identity.",
+  "trap": "only multiple runs against same trace.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "antgroup/ai-vision",
+    "pr_number": 601,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by webup (Apache-2.0); verbatim comment not stored. Source: https://github.com/antgroup/ai-vision/pull/601#discussion_r5073090235 at ai-vision/vfe/src/components/product-guide/ProductGuide.tsx:235. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/nais/v13s/pull/511#discussion_r4383088288 at internal/manager/add_workload.go:79.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

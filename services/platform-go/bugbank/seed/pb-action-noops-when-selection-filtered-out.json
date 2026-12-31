@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-action-noops-when-selection-filtered-out",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "action-noops-when-selection-filtered-out",
+  "category": "error-handling",
+  "trigger": "selected node hidden by enabled filter",
+  "guard_missing": "navigate action ignores visibility check",
+  "root_cause": "Selected node hidden by enabled filter; navigate action ignores visibility check.",
+  "example": "go to session button silently does nothing",
+  "fix_example": "Add guard: navigate action ignores visibility check.",
+  "trap": "only filtered-out selection.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "arm64be/theia",
+    "pr_number": 83,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by zebster-cmd (MIT); verbatim comment not stored. Source: https://github.com/arm64be/theia/pull/83#discussion_r3178041889 at theia-panel/src/index.ts:449.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

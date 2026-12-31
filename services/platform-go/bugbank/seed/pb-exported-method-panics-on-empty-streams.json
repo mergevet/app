@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-exported-method-panics-on-empty-streams",
+  "bank": "production",
+  "language": "Go",
+  "class": "exported-method-panics-on-empty-streams",
+  "category": "error-handling",
+  "trigger": "BuildReport called before any packets added",
+  "guard_missing": "division by stream count without empty check",
+  "root_cause": "BuildReport called before any packets added; division by stream count without empty check.",
+  "example": "divide-by-zero panic from exported BuildReport",
+  "fix_example": "Add guard: division by stream count without empty check.",
+  "trap": "only empty recorder streams.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pion/interceptor",
+    "pr_number": 425,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/pion/interceptor/pull/425#discussion_r3531135749 at pkg/rfc8888/recorder.go:53.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

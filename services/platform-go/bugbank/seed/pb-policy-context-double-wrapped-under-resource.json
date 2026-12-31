@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-policy-context-double-wrapped-under-resource",
+  "bank": "production",
+  "language": "Python",
+  "class": "policy-context-double-wrapped-under-resource",
+  "category": "concurrency",
+  "trigger": "caller wraps resource under resource key in policy context",
+  "guard_missing": "PolicyEngine.can already wraps context under resource",
+  "root_cause": "Caller wraps resource under resource key in policy context; PolicyEngine.can already wraps context under resource.",
+  "example": "nested resource makes handler read resource.resource",
+  "fix_example": "Add guard: PolicyEngine.can already wraps context under resource.",
+  "trap": "only conditions reading nested paths.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Yehia-Bou-lahia/ClinicOS",
+    "pr_number": 16,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Yehia-Bou-lahia/ClinicOS/pull/16#discussion_r3042035510 at clinic_project/services/booking_service.py:115. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Yehia-Bou-lahia/ClinicOS/pull/12#discussion_r3016621233 at clinic_project/services/visit_report_service.py:197. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Yehia-Bou-lahia/ClinicOS/pull/12#discussion_r3016621187 at clinic_project/services/visit_report_service.py:157. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Yehia-Bou-lahia/ClinicOS/pull/11#discussion_r3016211455 at clinic_project/services/patient_service.py:110. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Yehia-Bou-lahia/ClinicOS/pull/12#discussion_r3016621158 at clinic_project/services/visit_report_service.py:138. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Yehia-Bou-lahia/ClinicOS/pull/12#discussion_r3016621099 at clinic_project/services/visit_report_service.py:112. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Yehia-Bou-lahia/ClinicOS/pull/12#discussion_r3016621057 at clinic_project/services/visit_report_service.py:62. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Yehia-Bou-lahia/ClinicOS/pull/12#discussion_r3016621013 at clinic_project/services/doctor_service.py:179. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Yehia-Bou-lahia/ClinicOS/pull/12#discussion_r3016620986 at clinic_project/services/doctor_service.py:137. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Yehia-Bou-lahia/ClinicOS/pull/12#discussion_r3016620948 at clinic_project/services/doctor_service.py:117.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

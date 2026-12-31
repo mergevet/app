@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-null-result-masks-explicit-error-attribute",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "null-result-masks-explicit-error-attribute",
+  "category": "error-handling",
+  "trigger": "tool result null with explicit error attribute present",
+  "guard_missing": "error attributes only checked when result non-null",
+  "root_cause": "Tool result null with explicit error attribute present; error attributes only checked when result non-null.",
+  "example": "null result with timeout error shown as unknown",
+  "fix_example": "Add guard: error attributes only checked when result non-null.",
+  "trap": "only null-result tool spans.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "antgroup/ai-vision",
+    "pr_number": 600,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by webup (Apache-2.0); verbatim comment not stored. Source: https://github.com/antgroup/ai-vision/pull/600#discussion_r5071089074 at ai-vision/vfe/src/components/traces-otel/traceProcess.ts:309.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

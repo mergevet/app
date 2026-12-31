@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-post-commit-invalidates-indexed-memory",
+  "bank": "production",
+  "language": "Python",
+  "class": "post-commit-invalidates-indexed-memory",
+  "category": "error-handling",
+  "trigger": "commit after repository indexing with coding memory enabled",
+  "guard_missing": "plugin state dropped silently after index invalidation",
+  "root_cause": "Commit after repository indexing with coding memory enabled silently drops plugin state on invalidation.",
+  "example": "lessons and edit checks vanish after commit",
+  "fix_example": "Preserve plugin state across index invalidation and rehydration after commit.",
+  "trap": "only after commit in indexed repo.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "topoteretes/cognee-integrations",
+    "pr_number": 793,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by siillee (Apache-2.0); verbatim comment not stored. Source: https://github.com/topoteretes/cognee-integrations/pull/793#discussion_r5032852502 at integrations/claude-code/scripts/session-start.py:165.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

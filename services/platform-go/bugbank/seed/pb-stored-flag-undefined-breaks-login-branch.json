@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stored-flag-undefined-breaks-login-branch",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "stored-flag-undefined-breaks-login-branch",
+  "category": "api-contract",
+  "trigger": "auto login flag missing from extension storage",
+  "guard_missing": "no default or nullish coalescing around read",
+  "root_cause": "Auto login flag missing from extension storage with no default or nullish coalescing around read.",
+  "example": "auto login stays undefined and breaks login check",
+  "fix_example": "Add default or nullish coalescing around read.",
+  "trap": "only first run without stored key.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NIAEFEUP/nitsig",
+    "pr_number": 130,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by thePeras (MIT); verbatim comment not stored. Source: https://github.com/NIAEFEUP/nitsig/pull/130#discussion_r1327950514 at content-scripts/src/modules/login.js:14.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

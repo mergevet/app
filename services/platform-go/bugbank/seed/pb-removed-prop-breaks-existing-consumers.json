@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-removed-prop-breaks-existing-consumers",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "removed-prop-breaks-existing-consumers",
+  "category": "ui-state",
+  "trigger": "deprecated content prop removed from component",
+  "guard_missing": "in-repo usages not updated in same pr",
+  "root_cause": "Deprecated content prop removed from component; in-repo usages not updated in same pr.",
+  "example": "banner stories fail type-check and build",
+  "fix_example": "Add guard: in-repo usages not updated in same pr.",
+  "trap": "only consumers still using removed prop.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pentaho/hv-uikit-react",
+    "pr_number": 5257,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/pentaho/hv-uikit-react/pull/5257#discussion_r3832509163 at packages/core/src/Banner/BannerContent/BannerContent.tsx:28.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

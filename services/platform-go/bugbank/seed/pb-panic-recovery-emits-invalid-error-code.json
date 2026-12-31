@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-panic-recovery-emits-invalid-error-code",
+  "bank": "production",
+  "language": "Go",
+  "class": "panic-recovery-emits-invalid-error-code",
+  "category": "error-handling",
+  "trigger": "panic recovery path answers rpcError with code zero",
+  "guard_missing": "no reuse of internal error code one or standard negative code",
+  "root_cause": "Panic recovery path answers rpcError with code zero with no reuse of internal error code one or standard negative code.",
+  "example": "clients see otherwise unused error code zero for internal panics",
+  "fix_example": "Add reuse of internal error code one or standard negative code.",
+  "trap": "recovery handler hardcodes zero instead of defaulting internal error code.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "filecoin-project/go-jsonrpc",
+    "pr_number": 148,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/filecoin-project/go-jsonrpc/pull/148#discussion_r3636360822 at handler.go:505.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

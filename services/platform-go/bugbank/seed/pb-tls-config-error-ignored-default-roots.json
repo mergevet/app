@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tls-config-error-ignored-default-roots",
+  "bank": "production",
+  "language": "Go",
+  "class": "tls-config-error-ignored-default-roots",
+  "category": "error-handling",
+  "trigger": "custom CA bundle unreadable or invalid",
+  "guard_missing": "buildProbeTLSConfig error ignored falling back default roots",
+  "root_cause": "Custom CA bundle unreadable or invalid; buildProbeTLSConfig error ignored falling back default roots.",
+  "example": "config error reported as generic TLS failure",
+  "fix_example": "Add guard: buildProbeTLSConfig error ignored falling back default roots.",
+  "trap": "only broken CA config.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "musher-dev/mush",
+    "pr_number": 87,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/musher-dev/mush/pull/87#discussion_r2887424372 at internal/client/probe.go:87.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

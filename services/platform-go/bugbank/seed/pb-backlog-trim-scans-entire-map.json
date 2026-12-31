@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-backlog-trim-scans-entire-map",
+  "bank": "production",
+  "language": "Go",
+  "class": "backlog-trim-scans-entire-map",
+  "category": "data-integrity",
+  "trigger": "retained map reaches 16384 entries",
+  "guard_missing": "expired entry deletion scans all retained entries",
+  "root_cause": "Retained map reaches 16384 entries; expired entry deletion scans all retained entries.",
+  "example": "20000 addPacket calls cause 59 million visits",
+  "fix_example": "Add guard: expired entry deletion scans all retained entries.",
+  "trap": "only oversized backlogs without buildreport.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pion/interceptor",
+    "pr_number": 520,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/pion/interceptor/pull/520#discussion_r4816172053 at pkg/ccfb/stream_log.go:73.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tuner-preset-ignores-active-band",
+  "bank": "production",
+  "language": "Python",
+  "class": "tuner-preset-ignores-active-band",
+  "category": "error-handling",
+  "trigger": "both dab and fm preset attributes keep values after band switch",
+  "guard_missing": "dabpreset chosen before checking active band",
+  "root_cause": "Both dab and fm preset attributes keep values after band switch; dabpreset chosen before checking active band.",
+  "example": "exposed preset attribute reports inactive band preset",
+  "fix_example": "Add guard: dabpreset chosen before checking active band.",
+  "trap": "only tuners with stale preset in both bands.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mvdwetering/yamaha_ynca",
+    "pr_number": 526,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/mvdwetering/yamaha_ynca/pull/526#discussion_r2899563153 at custom_components/yamaha_ynca/media_player.py:253.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

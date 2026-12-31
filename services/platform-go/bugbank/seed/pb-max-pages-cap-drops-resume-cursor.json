@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-max-pages-cap-drops-resume-cursor",
+  "bank": "production",
+  "language": "Python",
+  "class": "max-pages-cap-drops-resume-cursor",
+  "category": "resource-lifecycle",
+  "trigger": "MAX_PAGES reached returns partial result without persisting cursor",
+  "guard_missing": "no saved cursor or resumed reconciliation across runs",
+  "root_cause": "MAX_PAGES reached returns partial result without persisting cursor with no saved cursor or resumed reconciliation across runs.",
+  "example": "older activity silently missing after each capped run",
+  "fix_example": "Add saved cursor or resumed reconciliation across runs.",
+  "trap": "stopping at cap without recording continuation position.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AnthropicBots/hiero-bot-py",
+    "pr_number": 262,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by BHUVANSH855 (MIT); verbatim comment not stored. Source: https://github.com/AnthropicBots/hiero-bot-py/pull/262#discussion_r4935087300 at app/workflows/contribution_backfill.py:1.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

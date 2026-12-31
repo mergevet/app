@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pattern-rewrite-skips-nested-subgraphs-python",
+  "bank": "production",
+  "language": "Python",
+  "class": "pattern-rewrite-skips-nested-subgraphs",
+  "category": "error-handling",
+  "trigger": "quantizable pattern sits inside If or Loop body",
+  "guard_missing": "only main graph nodes traversed",
+  "root_cause": "Quantizable pattern sits inside If or Loop body; only main graph nodes traversed.",
+  "example": "control flow subgraph not k-quantized",
+  "fix_example": "Add guard: only main graph nodes traversed.",
+  "trap": "only nested graph nodes.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/Olive",
+    "pr_number": 2816,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/Olive/pull/2816#discussion_r5005656874 at olive/passes/onnx/graph_surgeries.py:3614. Merged near-duplicate pattern: Generalized pattern from public PR review comment by mddinbox (MIT); verbatim comment not stored. Source: https://github.com/microsoft/webui/pull/827#discussion_r5084003734 at crates/webui-handler/src/shards/planner.rs:308.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

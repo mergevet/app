@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-native-element-upgrade-bypasses-hydration-batch",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "native-element-upgrade-bypasses-hydration-batch",
+  "category": "ui-state",
+  "trigger": "route class registered with customElements define mid-load",
+  "guard_missing": "connectedCallback mounts outside Phase 2 batch",
+  "root_cause": "Route class registered with customElements define mid-load; connectedCallback mounts outside Phase 2 batch.",
+  "example": "hydratedCallback fires before sibling loader completes",
+  "fix_example": "Add guard: connectedCallback mounts outside Phase 2 batch.",
+  "trap": "only natively registered elements during hydration.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/webui",
+    "pr_number": 823,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mddinbox (MIT); verbatim comment not stored. Source: https://github.com/microsoft/webui/pull/823#discussion_r5071726255 at packages/webui-framework/src/element.ts:941.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

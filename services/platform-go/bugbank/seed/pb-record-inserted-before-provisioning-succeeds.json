@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-record-inserted-before-provisioning-succeeds",
+  "bank": "production",
+  "language": "Go",
+  "class": "record-inserted-before-provisioning-succeeds",
+  "category": "data-integrity",
+  "trigger": "cluster row inserted before creation steps succeed",
+  "guard_missing": "no rollback or ordering after SSH setup failure",
+  "root_cause": "Cluster row inserted before creation steps succeed with no rollback or ordering after SSH setup failure.",
+  "example": "failed provisioning leaves stale cluster record",
+  "fix_example": "Add rollback or ordering after SSH setup failure.",
+  "trap": "only when later provisioning step fails.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "argon-chat/k3sd",
+    "pr_number": 10,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/argon-chat/k3sd/pull/10#discussion_r2140680955 at pkg/cluster/create.go:34.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

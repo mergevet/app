@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-subscribe-hits-cancelled-entry-before-removal",
+  "bank": "production",
+  "language": "Rust",
+  "class": "subscribe-hits-cancelled-entry-before-removal",
+  "category": "concurrency",
+  "trigger": "subscribe arrives after last handle drops before async removal",
+  "guard_missing": "entry still attachable while cancellation pending",
+  "root_cause": "Subscribe arrives after last handle drops before async removal; entry still attachable while cancellation pending.",
+  "example": "new subscription attaches to cancelled reader task",
+  "fix_example": "Add guard: entry still attachable while cancellation pending.",
+  "trap": "only rapid resubscribe.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "joaquinbejar/deribit-mcp",
+    "pr_number": 73,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/joaquinbejar/deribit-mcp/pull/73#discussion_r3203057715 at src/resources/live.rs:103.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

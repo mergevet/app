@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-bind-address-used-as-request-destination",
+  "bank": "production",
+  "language": "Go",
+  "class": "bind-address-used-as-request-destination",
+  "category": "api-contract",
+  "trigger": "outbound request targets peer apiHost value",
+  "guard_missing": "apiHost is container listen address 0.0.0.0",
+  "root_cause": "Outbound request targets peer apiHost value; apiHost is container listen address 0.0.0.0.",
+  "example": "request loops back into cloud-api in same container",
+  "fix_example": "Add guard: apiHost is container listen address 0.0.0.0.",
+  "trap": "only in-cluster peer calls using apiHost.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kotalco/community-api",
+    "pr_number": 68,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mFarghaly (unknown); verbatim comment not stored. Source: https://github.com/kotalco/community-api/pull/68#discussion_r1118097171 at api/handlers/ipfs/ipfs_peer/ipfs_peer_handler.go:223.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

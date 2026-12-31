@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-malformed-bit-width-causes-huge-exponentiation",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "malformed-bit-width-causes-huge-exponentiation",
+  "category": "api-contract",
+  "trigger": "type string is uint0 or uint9999",
+  "guard_missing": "parsed bit width not validated within abi range",
+  "root_cause": "Type string is uint0 or uint9999; parsed bit width not validated within abi range.",
+  "example": "missing or huge bigint exponentiation on bad type",
+  "fix_example": "Add guard: parsed bit width not validated within abi range.",
+  "trap": "only malformed integer type strings.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aragon/gov-ui-kit",
+    "pr_number": 720,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/aragon/gov-ui-kit/pull/720#discussion_r3570799665 at src/modules/components/proposal/proposalActions/proposalActionsDecoder/proposalActionsDecoderUtils.ts:102.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

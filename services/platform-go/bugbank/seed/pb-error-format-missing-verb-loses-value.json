@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-error-format-missing-verb-loses-value",
+  "bank": "production",
+  "language": "Go",
+  "class": "error-format-missing-verb-loses-value",
+  "category": "error-handling",
+  "trigger": "rule resource name mismatch error created",
+  "guard_missing": "format string lacks verb while extra arg passed",
+  "root_cause": "Rule resource name mismatch error created; format string lacks verb while extra arg passed.",
+  "example": "error message shows EXTRA not resource name",
+  "fix_example": "Add guard: format string lacks verb while extra arg passed.",
+  "trap": "only fmt.Errorf strings missing a verb.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "vultisig/plugin",
+    "pr_number": 156,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/vultisig/plugin/pull/156#discussion_r2280125132 at plugin/fees/transaction.go:75. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/vultisig/plugin/pull/166#discussion_r2314731352 at plugin/fees/post_tx.go:47.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

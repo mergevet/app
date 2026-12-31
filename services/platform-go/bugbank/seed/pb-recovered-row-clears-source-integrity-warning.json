@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-recovered-row-clears-source-integrity-warning",
+  "bank": "production",
+  "language": "Rust",
+  "class": "recovered-row-clears-source-integrity-warning",
+  "category": "error-handling",
+  "trigger": "slack row recovered from record failing fixup check",
+  "guard_missing": "final cell clears parse errors unconditionally",
+  "root_cause": "Slack row recovered from record failing fixup check; final cell clears parse errors unconditionally.",
+  "example": "recovered rows appear clean despite fixup warning",
+  "fix_example": "Add guard: final cell clears parse errors unconditionally.",
+  "trap": "only recovered rows from damaged records.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Yamato-Security/juntei",
+    "pr_number": 54,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Shirofune-Security (NOASSERTION); verbatim comment not stored. Source: https://github.com/Yamato-Security/juntei/pull/54#discussion_r4429503544 at src/mft_csv.rs:1493.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

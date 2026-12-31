@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-raw-command-order-runs-before-cancels",
+  "bank": "production",
+  "language": "Rust",
+  "class": "raw-command-order-runs-before-cancels",
+  "category": "error-handling",
+  "trigger": "Submit appears before later Cancel or Replace command",
+  "guard_missing": "queue processed in raw order not lifecycle-first",
+  "root_cause": "Submit appears before later Cancel or Replace command; queue processed in raw order not lifecycle-first.",
+  "example": "submit fills against liquidity later cancel removes",
+  "fix_example": "Add guard: queue processed in raw order not lifecycle-first.",
+  "trap": "only queues mixing submits and cancels.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "joaquinbejar/IronCondor",
+    "pr_number": 112,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by joaquinbejar (MIT); verbatim comment not stored. Source: https://github.com/joaquinbejar/IronCondor/pull/112#discussion_r3610019824 at src/execution/realistic.rs:931.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

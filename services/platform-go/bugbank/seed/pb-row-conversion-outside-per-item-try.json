@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-row-conversion-outside-per-item-try",
+  "bank": "production",
+  "language": "Python",
+  "class": "row-conversion-outside-per-item-try",
+  "category": "concurrency",
+  "trigger": "one enabled job has bad json config",
+  "guard_missing": "row conversion happens before per job try block",
+  "root_cause": "One enabled job has bad json config; row conversion happens before per job try block.",
+  "example": "healthy spaces receive zero tasks every tick",
+  "fix_example": "Add guard: row conversion happens before per job try block.",
+  "trap": "only malformed job row present.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "antgroup/ai-vision",
+    "pr_number": 640,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by longbingljw (Apache-2.0); verbatim comment not stored. Source: https://github.com/antgroup/ai-vision/pull/640#discussion_r5085636065 at agentlens/src/agentlens/kernel/master/schedule_scanner.py:61.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

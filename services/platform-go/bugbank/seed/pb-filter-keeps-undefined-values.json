@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-filter-keeps-undefined-values",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "filter-keeps-undefined-values",
+  "category": "api-contract",
+  "trigger": "object values filtered only against empty string",
+  "guard_missing": "no null or undefined check in filter predicate",
+  "root_cause": "Object values filtered only against empty string with no null or undefined check in filter predicate.",
+  "example": "undefined coding platform handle passes filter to API",
+  "fix_example": "Add null or undefined check in filter predicate.",
+  "trap": "only empty-string values excluded.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "TutlyLabs/Tutly",
+    "pr_number": 60,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/TutlyLabs/Tutly/pull/60#discussion_r2147169962 at apps/api/src/router/codingPlatforms.ts:39.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-http-errors-swallowed-as-success",
+  "bank": "production",
+  "language": "Python",
+  "class": "http-errors-swallowed-as-success",
+  "category": "error-handling",
+  "trigger": "github api returns 403 or 5xx",
+  "guard_missing": "HTTPStatusError caught without status check",
+  "root_cause": "Github api returns 403 or 5xx; HTTPStatusError caught without status check.",
+  "example": "failed request silently treated as success",
+  "fix_example": "Add guard: HTTPStatusError caught without status check.",
+  "trap": "only non-404 http errors.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AnthropicBots/hiero-bot-py",
+    "pr_number": 228,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by BHUVANSH855 (MIT); verbatim comment not stored. Source: https://github.com/AnthropicBots/hiero-bot-py/pull/228#discussion_r4585898985 at app/github/client.py:1.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pointer-mutated-before-error-check",
+  "bank": "production",
+  "language": "Go",
+  "class": "pointer-mutated-before-error-check",
+  "category": "error-handling",
+  "trigger": "deploy mutates dl pointer before checking error",
+  "guard_missing": "field assignment happens regardless of error result",
+  "root_cause": "Deploy mutates dl pointer before checking error; field assignment happens regardless of error result.",
+  "example": "caller left with inconsistent deployment state",
+  "fix_example": "Add guard: field assignment happens regardless of error result.",
+  "trap": "only pointer mutation preceding error check.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "threefoldtecharchive/grid3_client_go",
+    "pr_number": 103,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by xmonader (unknown); verbatim comment not stored. Source: https://github.com/threefoldtecharchive/grid3_client_go/pull/103#discussion_r1105719500 at deployer/deployment_deployer.go:77.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

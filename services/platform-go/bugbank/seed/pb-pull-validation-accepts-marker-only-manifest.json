@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pull-validation-accepts-marker-only-manifest",
+  "bank": "production",
+  "language": "Go",
+  "class": "pull-validation-accepts-marker-only-manifest",
+  "category": "api-contract",
+  "trigger": "manifest has artifact marker but no runtime layers",
+  "guard_missing": "any one marker sufficient for validation",
+  "root_cause": "Manifest has artifact marker but no runtime layers; any one marker sufficient for validation.",
+  "example": "malformed marker-only image passes pull validation",
+  "fix_example": "Add guard: any one marker sufficient for validation.",
+  "trap": "only manifests missing runtime layers.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CMGS/cocoon",
+    "pr_number": 25,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by CMGS (MIT); verbatim comment not stored. Source: https://github.com/CMGS/cocoon/pull/25#discussion_r2828112673 at oci/pull.go:252.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

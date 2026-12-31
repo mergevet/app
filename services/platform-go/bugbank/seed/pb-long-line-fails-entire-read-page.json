@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-long-line-fails-entire-read-page",
+  "bank": "production",
+  "language": "Go",
+  "class": "long-line-fails-entire-read-page",
+  "category": "error-handling",
+  "trigger": "file contains a single line over 64 KiB",
+  "guard_missing": "read page fails when any line exceeds buffer size",
+  "root_cause": "File contains a single line over 64 KiB; read page fails when any line exceeds buffer size.",
+  "example": "minified file read errors for whole range",
+  "fix_example": "Read page fails when any line exceeds buffer size.",
+  "trap": "only files with oversized single line.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "signalfx/obstudio",
+    "pr_number": 436,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jgibbonsSplunk (Apache-2.0); verbatim comment not stored. Source: https://github.com/signalfx/obstudio/pull/436#discussion_r4954476173 at observer/internal/organizationrules/ci_skill_tools.go:241.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

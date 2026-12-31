@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-transient-lookup-error-deletes-pending-notice",
+  "bank": "production",
+  "language": "Python",
+  "class": "transient-lookup-error-deletes-pending-notice",
+  "category": "error-handling",
+  "trigger": "transient GitHub role lookup error",
+  "guard_missing": "unexpected errors treated as ineligible and notice deleted",
+  "root_cause": "Transient GitHub role lookup error; unexpected errors treated as ineligible and notice deleted.",
+  "example": "pending milestone notice lost permanently",
+  "fix_example": "Add guard: unexpected errors treated as ineligible and notice deleted.",
+  "trap": "only transient lookup failure.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AnthropicBots/hiero-bot-py",
+    "pr_number": 253,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by BHUVANSH855 (MIT); verbatim comment not stored. Source: https://github.com/AnthropicBots/hiero-bot-py/pull/253#discussion_r4738833372 at app/workflows/milestone_notices.py:80.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

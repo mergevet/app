@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-repeated-class-merge-keeps-stale-entries",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "repeated-class-merge-keeps-stale-entries",
+  "category": "data-integrity",
+  "trigger": "addBulkClassesToMetadataContainer called more than once",
+  "guard_missing": "classList array not cleared before appending",
+  "root_cause": "AddBulkClassesToMetadataContainer called more than once; classList array not cleared before appending.",
+  "example": "container accumulates stale classes across calls",
+  "fix_example": "Add guard: classList array not cleared before appending.",
+  "trap": "only helpers invoked multiple times.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cognitedata/gearbox.js",
+    "pr_number": 730,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by franrull (Apache-2.0); verbatim comment not stored. Source: https://github.com/cognitedata/gearbox.js/pull/730#discussion_r752334511 at src/components/SVGViewer/SVGViewer.tsx:508.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

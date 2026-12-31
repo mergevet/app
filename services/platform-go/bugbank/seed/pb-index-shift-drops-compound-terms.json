@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-index-shift-drops-compound-terms",
+  "bank": "production",
+  "language": "Rust",
+  "class": "index-shift-drops-compound-terms",
+  "category": "data-integrity",
+  "trigger": "approximation contains compound expression during index shift",
+  "guard_missing": "shift_index ignores non-cst non-var terms",
+  "root_cause": "Approximation contains compound expression during index shift; shift_index ignores non-cst non-var terms.",
+  "example": "static approximation corrupted after variable reindex",
+  "fix_example": "Add guard: shift_index ignores non-cst non-var terms.",
+  "trap": "only approximations with compound term kinds.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hopv/catalia",
+    "pr_number": 25,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/hopv/catalia/pull/25#discussion_r3008571813 at src/absadt/learn.rs:639.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

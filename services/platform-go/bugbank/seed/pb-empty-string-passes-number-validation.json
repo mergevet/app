@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-string-passes-number-validation",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "empty-string-passes-number-validation",
+  "category": "api-contract",
+  "trigger": "validateSignedNumber called with empty string",
+  "guard_missing": "current regex accepts empty string as valid",
+  "root_cause": "ValidateSignedNumber called with empty string; current regex accepts empty string as valid.",
+  "example": "empty input accepted as signed number",
+  "fix_example": "Add guard: current regex accepts empty string as valid.",
+  "trap": "only empty string input.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aragon/gov-ui-kit",
+    "pr_number": 720,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/aragon/gov-ui-kit/pull/720#discussion_r3570799699 at src/modules/components/proposal/proposalActions/proposalActionsDecoder/proposalActionsDecoderUtils.test.ts:240.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-budget-not-charged-for-empty-expansions",
+  "bank": "production",
+  "language": "Rust",
+  "class": "budget-not-charged-for-empty-expansions",
+  "category": "api-contract",
+  "trigger": "env vars recursively expand to empty strings",
+  "guard_missing": "expansion budget charges only emitted bytes",
+  "root_cause": "Env vars recursively expand to empty strings; expansion budget charges only emitted bytes.",
+  "example": "scan hangs on chained user env vars",
+  "fix_example": "Add guard: expansion budget charges only emitted bytes.",
+  "trap": "only chained empty expansions.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Yamato-Security/juntei",
+    "pr_number": 81,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Shirofune-Security (NOASSERTION); verbatim comment not stored. Source: https://github.com/Yamato-Security/juntei/pull/81#discussion_r4434052735 at src/persistence_sniper/resolver.rs:859.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

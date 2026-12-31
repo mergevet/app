@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-timeout-detaches-writer-without-cancel",
+  "bank": "production",
+  "language": "Rust",
+  "class": "timeout-detaches-writer-without-cancel",
+  "category": "resource-lifecycle",
+  "trigger": "writer drain deadline expires",
+  "guard_missing": "timeout on owned handle detaches instead of abort",
+  "root_cause": "Writer drain deadline expires; timeout on owned handle detaches instead of abort.",
+  "example": "slow relay leaves long outbound queue after drain",
+  "fix_example": "Add guard: timeout on owned handle detaches instead of abort.",
+  "trap": "only when relay trickles data.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "erskingardner/wok",
+    "pr_number": 237,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by erskingardner (AGPL-3.0); verbatim comment not stored. Source: https://github.com/erskingardner/wok/pull/237#discussion_r4381558544 at crates/wok-bench/src/clients.rs:3284.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

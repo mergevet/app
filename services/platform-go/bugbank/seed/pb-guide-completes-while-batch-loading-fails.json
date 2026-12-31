@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-guide-completes-while-batch-loading-fails",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "guide-completes-while-batch-loading-fails",
+  "category": "error-handling",
+  "trigger": "diagnose stats request returns 503 or is delayed",
+  "guard_missing": "finish enabled before batch loaded and errors ignored",
+  "root_cause": "Diagnose stats request returns 503 or is delayed; finish enabled before batch loaded and errors ignored.",
+  "example": "guide saves completed with blank cards",
+  "fix_example": "Add guard: finish enabled before batch loaded and errors ignored.",
+  "trap": "only quality board batch load failures.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "antgroup/ai-vision",
+    "pr_number": 601,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by webup (Apache-2.0); verbatim comment not stored. Source: https://github.com/antgroup/ai-vision/pull/601#discussion_r5071772583 at ai-vision/vfe/src/components/product-guide/ProductGuide.tsx:1037.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

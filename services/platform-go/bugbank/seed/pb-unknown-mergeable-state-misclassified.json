@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unknown-mergeable-state-misclassified",
+  "bank": "production",
+  "language": "Python",
+  "class": "unknown-mergeable-state-misclassified",
+  "category": "api-contract",
+  "trigger": "pr reports mergeable null with dirty state",
+  "guard_missing": "mergeable_state checked when mergeable is null",
+  "root_cause": "Pr reports mergeable null with dirty state; mergeable_state checked when mergeable is null.",
+  "example": "conflict label applied before mergeability resolved",
+  "fix_example": "Add guard: mergeable_state checked when mergeable is null.",
+  "trap": "only null mergeable with non-clean states.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AnthropicBots/hiero-bot-py",
+    "pr_number": 255,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by BHUVANSH855 (MIT); verbatim comment not stored. Source: https://github.com/AnthropicBots/hiero-bot-py/pull/255#discussion_r4790918130 at app/workflows/conflict_label.py:1.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

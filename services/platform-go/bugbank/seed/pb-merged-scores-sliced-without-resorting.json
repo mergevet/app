@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-merged-scores-sliced-without-resorting",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "merged-scores-sliced-without-resorting",
+  "category": "data-integrity",
+  "trigger": "local score is lower than leaderboard top scores",
+  "guard_missing": "local entries prepended then sliced unsorted",
+  "root_cause": "Local score is lower than leaderboard top scores; local entries prepended then sliced unsorted.",
+  "example": "trophy threshold lowered below real leaderboard top",
+  "fix_example": "Add guard: local entries prepended then sliced unsorted.",
+  "trap": "only when local scores exist below top.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "manix84/time-pilot",
+    "pr_number": 62,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/manix84/time-pilot/pull/62#discussion_r3277719519 at src/game/high-scores.ts:132.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

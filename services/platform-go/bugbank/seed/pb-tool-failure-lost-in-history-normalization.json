@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tool-failure-lost-in-history-normalization",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "tool-failure-lost-in-history-normalization",
+  "category": "error-handling",
+  "trigger": "tool call history records explicit failure outcome",
+  "guard_missing": "normalize keeps only unwrapped body discarding failure",
+  "root_cause": "Tool call history records explicit failure outcome; normalize keeps only unwrapped body discarding failure.",
+  "example": "failed tool call shown as success in history",
+  "fix_example": "Normalize keeps only unwrapped body discarding failure.",
+  "trap": "only tool history entries carrying explicit failure.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "antgroup/ai-vision",
+    "pr_number": 600,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by webup (Apache-2.0); verbatim comment not stored. Source: https://github.com/antgroup/ai-vision/pull/600#discussion_r5082901869 at ai-vision/vfe/src/components/traces-otel/traceProcess.ts:999.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

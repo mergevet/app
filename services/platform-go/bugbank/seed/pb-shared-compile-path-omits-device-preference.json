@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shared-compile-path-omits-device-preference",
+  "bank": "production",
+  "language": "Python",
+  "class": "shared-compile-path-omits-device-preference",
+  "category": "error-handling",
+  "trigger": "ORT exposes physical and virtual NPU devices",
+  "guard_missing": "weight-shared path lacks virtual device preference",
+  "root_cause": "ORT exposes physical and virtual NPU devices; weight-shared path lacks virtual device preference.",
+  "example": "compilation raises expected exactly one NPU error",
+  "fix_example": "Add guard: weight-shared path lacks virtual device preference.",
+  "trap": "only when both NPU devices present.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/Olive",
+    "pr_number": 2773,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/Olive/pull/2773#discussion_r4570172640 at olive/passes/onnx/context_binary.py:555.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

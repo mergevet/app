@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-symlink-creation-fails-on-windows-nonadmin",
+  "bank": "production",
+  "language": "Go",
+  "class": "symlink-creation-fails-on-windows-nonadmin",
+  "category": "security",
+  "trigger": "mush bundle load dir run on Windows",
+  "guard_missing": "os.Symlink used with no copy fallback",
+  "root_cause": "Mush bundle load dir run on Windows; os.Symlink used with no copy fallback.",
+  "example": "non-admin windows users cannot load bundle dir",
+  "fix_example": "Add guard: os.Symlink used with no copy fallback.",
+  "trap": "only windows without symlink privilege.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "musher-dev/mush",
+    "pr_number": 107,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/musher-dev/mush/pull/107#discussion_r2918333473 at internal/bundle/local.go:122.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

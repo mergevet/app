@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-slot-coalescing-reorders-cross-element-writes",
+  "bank": "production",
+  "language": "Rust",
+  "class": "slot-coalescing-reorders-cross-element-writes",
+  "category": "error-handling",
+  "trigger": "later same-key slot pulled before other element attrs",
+  "guard_missing": "coalesce refusal only checks same target",
+  "root_cause": "Later same-key slot pulled before other element attrs; coalesce refusal only checks same target.",
+  "example": "radio checked state computed before group name write",
+  "fix_example": "Add guard: coalesce refusal only checks same target.",
+  "trap": "only order-sensitive cross-element slot runs.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/webui",
+    "pr_number": 823,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mddinbox (MIT); verbatim comment not stored. Source: https://github.com/microsoft/webui/pull/823#discussion_r5073214574 at crates/webui-codegen-js/src/client/emit_block.rs:964.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zero-count-treated-as-missing",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "zero-count-treated-as-missing",
+  "category": "error-handling",
+  "trigger": "collector owns zero poaps",
+  "guard_missing": "truthiness check on numeric count instead of null check",
+  "root_cause": "Collector owns zero poaps; truthiness check on numeric count instead of null check.",
+  "example": "zero poap ownership reported as unknown",
+  "fix_example": "Add guard: truthiness check on numeric count instead of null check.",
+  "trap": "only zero numeric values.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "poap-xyz/poap-sdk",
+    "pr_number": 218,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by reobin (MIT); verbatim comment not stored. Source: https://github.com/poap-xyz/poap-sdk/pull/218#discussion_r2528445610 at src/poaps/domain/POAP.ts:124.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

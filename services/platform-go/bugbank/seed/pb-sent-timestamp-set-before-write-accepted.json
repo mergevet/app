@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sent-timestamp-set-before-write-accepted",
+  "bank": "production",
+  "language": "Rust",
+  "class": "sent-timestamp-set-before-write-accepted",
+  "category": "error-handling",
+  "trigger": "event queued before eose but written after eose",
+  "guard_missing": "sent stamped at enqueue not accepted write",
+  "root_cause": "Event queued before eose but written after; sent stamped at enqueue not accepted write.",
+  "example": "missed delivery check fails open",
+  "fix_example": "Stamp sent timestamp when write accepted, not at enqueue.",
+  "trap": "only backlog around eose.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "erskingardner/wok",
+    "pr_number": 237,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by erskingardner (AGPL-3.0); verbatim comment not stored. Source: https://github.com/erskingardner/wok/pull/237#discussion_r4381438969 at crates/wok-bench/src/clients.rs:2053.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

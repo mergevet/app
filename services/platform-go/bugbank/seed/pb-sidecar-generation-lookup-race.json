@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sidecar-generation-lookup-race",
+  "bank": "production",
+  "language": "Rust",
+  "class": "sidecar-generation-lookup-race",
+  "category": "concurrency",
+  "trigger": "channel acquired before permit registry updated",
+  "guard_missing": "generation checked before sidecar permit issued",
+  "root_cause": "Channel acquired before permit registry updated; generation checked before sidecar permit issued.",
+  "example": "fresh channel misclassified as stale generation",
+  "fix_example": "Add guard: generation checked before sidecar permit issued.",
+  "trap": "only first messages after permit.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SakanaAI/SakanaCode",
+    "pr_number": 140,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jinhyunchun (Apache-2.0); verbatim comment not stored. Source: https://github.com/SakanaAI/SakanaCode/pull/140#discussion_r5075248992 at core/src/tools/sidecar_host.rs:191.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

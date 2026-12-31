@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-prefix-condition-narrows-bot-detection",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "prefix-condition-narrows-bot-detection",
+  "category": "api-contract",
+  "trigger": "bot user agent hits non-v1 api route",
+  "guard_missing": "detection condition limited to api v1 prefix",
+  "root_cause": "Bot user agent hits non-v1 api route; detection condition limited to api v1 prefix.",
+  "example": "bot bypasses detection on /api routes",
+  "fix_example": "Add guard: detection condition limited to api v1 prefix.",
+  "trap": "only non-v1 api routes.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "polarnl/PolarLearn",
+    "pr_number": 165,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/polarnl/PolarLearn/pull/165#discussion_r2508326211 at src/proxy.ts:27.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ignored-config-stderr-misreads-symlinks",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "ignored-config-stderr-misreads-symlinks",
+  "category": "error-handling",
+  "trigger": "git config exits 1 with warning on stderr",
+  "guard_missing": "stderr not inspected before assuming symlinks true",
+  "root_cause": "Git config exits 1 with warning on stderr; stderr not inspected before assuming symlinks true.",
+  "example": "120000 placeholder treated as regular file",
+  "fix_example": "Add guard: stderr not inspected before assuming symlinks true.",
+  "trap": "only unreadable global config with warning.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/ds-dot",
+    "pr_number": 183,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/ds-dot/pull/183#discussion_r4811331212 at src/artifacts.ts:1006.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

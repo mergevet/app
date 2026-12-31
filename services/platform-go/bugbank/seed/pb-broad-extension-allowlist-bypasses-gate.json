@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-broad-extension-allowlist-bypasses-gate",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "broad-extension-allowlist-bypasses-gate",
+  "category": "api-contract",
+  "trigger": "request for arbitrary json path under proxy",
+  "guard_missing": "all json extensions exempted from auth gate",
+  "root_cause": "Request for arbitrary json path under proxy; all json extensions exempted from auth gate.",
+  "example": "any json path skips bot detection middleware",
+  "fix_example": "Add guard: all json extensions exempted from auth gate.",
+  "trap": "only static-file extension allowlist.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "polarnl/PolarLearn",
+    "pr_number": 181,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/polarnl/PolarLearn/pull/181#discussion_r2906820913 at src/proxy.ts:16.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "url-allowlist"
+    ]
+  }
+}

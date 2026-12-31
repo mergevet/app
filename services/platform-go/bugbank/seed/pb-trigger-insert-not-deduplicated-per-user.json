@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-trigger-insert-not-deduplicated-per-user",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "trigger-insert-not-deduplicated-per-user",
+  "category": "data-integrity",
+  "trigger": "same user triggers notification again within dedupe window",
+  "guard_missing": "insert runs without checking existing trigger row",
+  "root_cause": "Same user triggers notification again within dedupe window; insert runs without checking existing trigger row.",
+  "example": "digest lists duplicate trigger user and table grows unbounded",
+  "fix_example": "Add guard: insert runs without checking existing trigger row.",
+  "trap": "only repeated triggers by same user inside window.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ozziest/rawfeed.social",
+    "pr_number": 94,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/ozziest/rawfeed.social/pull/94#discussion_r3053705608 at src/services/notification.service.ts:77.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

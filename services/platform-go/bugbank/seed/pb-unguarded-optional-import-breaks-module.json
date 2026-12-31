@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unguarded-optional-import-breaks-module",
+  "bank": "production",
+  "language": "Python",
+  "class": "unguarded-optional-import-breaks-module",
+  "category": "api-contract",
+  "trigger": "installed diffusers version lacks ltx pipeline",
+  "guard_missing": "pipeline class imported without try except",
+  "root_cause": "Installed diffusers version lacks ltx pipeline; pipeline class imported without try except.",
+  "example": "entire node module fails to import",
+  "fix_example": "Add guard: pipeline class imported without try except.",
+  "trap": "only diffusers versions missing the class.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hybridindie/alloy",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/hybridindie/alloy/pull/49#discussion_r2638116144 at comfyui_custom_nodes/integrated_nodes.py:6.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

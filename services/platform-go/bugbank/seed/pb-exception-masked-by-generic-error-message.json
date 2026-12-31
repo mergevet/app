@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-exception-masked-by-generic-error-message",
+  "bank": "production",
+  "language": "Python",
+  "class": "exception-masked-by-generic-error-message",
+  "category": "error-handling",
+  "trigger": "opCode lookup raises ValueError from bug",
+  "guard_missing": "broad except logs message and raises unrelated error",
+  "root_cause": "OpCode lookup raises ValueError from bug; broad except logs message and raises unrelated error.",
+  "example": "original ValueError root cause lost in logs",
+  "fix_example": "Add guard: broad except logs message and raises unrelated error.",
+  "trap": "only failures inside guarded ussd parse.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pyhss/pyhss",
+    "pr_number": 302,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by osmith42 (AGPL-3.0); verbatim comment not stored. Source: https://github.com/pyhss/pyhss/pull/302#discussion_r2716504414 at lib/gsup/controller/ss.py:146.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

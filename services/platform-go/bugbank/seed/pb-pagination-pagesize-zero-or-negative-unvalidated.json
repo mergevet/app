@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pagination-pagesize-zero-or-negative-unvalidated",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "pagination-pagesize-zero-or-negative-unvalidated",
+  "category": "api-contract",
+  "trigger": "exported pagination meta helper divides total items by unvalidated pageSize",
+  "guard_missing": "no positive-integer validation before computing totalPages and flags",
+  "root_cause": "Exported pagination meta helper divides total items by unvalidated pageSize with no positive-integer validation before computing totalPages and flags.",
+  "example": "pageSize zero yields totalPages Infinity and wrong nav flags",
+  "fix_example": "Add positive-integer validation before computing totalPages and flags.",
+  "trap": "clamping negative pageSize while NaN still propagates.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Rick1330/collabsphere",
+    "pr_number": 1585,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Rick1330/collabsphere/pull/1585#discussion_r3137625049 at apps/api/src/common/pagination/pagination.ts:209.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

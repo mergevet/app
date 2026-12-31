@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-help-text-contradicts-load-failure-output",
+  "bank": "production",
+  "language": "Go",
+  "class": "help-text-contradicts-load-failure-output",
+  "category": "error-handling",
+  "trigger": "validate with json flag on missing workflow file",
+  "guard_missing": "help text promises stdout report for load failures",
+  "root_cause": "Validate with json flag on missing workflow file; help text promises stdout report for load failures.",
+  "example": "exit 1 with empty stdout and stderr error only",
+  "fix_example": "Add guard: help text promises stdout report for load failures.",
+  "trap": "only load failures under json flag.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "buchenberg/yaah",
+    "pr_number": 1640,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by buchenberg (NOASSERTION); verbatim comment not stored. Source: https://github.com/buchenberg/yaah/pull/1640#discussion_r4569991407 at cmd/yaah/workflow.go:36.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-json-timestamp-fields-missed-by-matching",
+  "bank": "production",
+  "language": "Rust",
+  "class": "json-timestamp-fields-missed-by-matching",
+  "category": "api-contract",
+  "trigger": "json record converted with timezone offset",
+  "guard_missing": "timestamp field matcher lacks json field names",
+  "root_cause": "Json record converted with timezone offset; timestamp field matcher lacks json field names.",
+  "example": "three registry timestamps stay utc in json output",
+  "fix_example": "Add guard: timestamp field matcher lacks json field names.",
+  "trap": "only json and jsonl field naming.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Yamato-Security/juntei",
+    "pr_number": 120,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Shirofune-Security (NOASSERTION); verbatim comment not stored. Source: https://github.com/Yamato-Security/juntei/pull/120#discussion_r4454381476 at src/auto_parse/timestamps.rs:79.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

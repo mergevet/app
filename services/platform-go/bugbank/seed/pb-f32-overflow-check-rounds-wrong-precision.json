@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-f32-overflow-check-rounds-wrong-precision",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "f32-overflow-check-rounds-wrong-precision",
+  "category": "api-contract",
+  "trigger": "decimal literal rounds to largest finite f32",
+  "guard_missing": "check uses fround of parsed f64 instead",
+  "root_cause": "Decimal literal rounds to largest finite f32; check uses fround of parsed f64 instead.",
+  "example": "valid f32 literal rejected as infinity",
+  "fix_example": "Check uses fround of parsed f64 instead.",
+  "trap": "only edge maximum f32 literals.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "creationix/encantis",
+    "pr_number": 358,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/creationix/encantis/pull/358#discussion_r4796054153 at packages/compiler/types.ts:883.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

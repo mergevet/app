@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-relative-expiry-dropped-for-single-candidate",
+  "bank": "production",
+  "language": "Rust",
+  "class": "relative-expiry-dropped-for-single-candidate",
+  "category": "error-handling",
+  "trigger": "Days expiration with single candidate quote",
+  "guard_missing": "single-candidate path ignores expiration when resolving",
+  "root_cause": "Days expiration with single candidate quote; single-candidate path ignores expiration when resolving.",
+  "example": "Days 30 leg opens only quote at wrong tenor",
+  "fix_example": "Add guard: single-candidate path ignores expiration when resolving.",
+  "trap": "only single candidate quotes.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "joaquinbejar/IronCondor",
+    "pr_number": 118,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by joaquinbejar (MIT); verbatim comment not stored. Source: https://github.com/joaquinbejar/IronCondor/pull/118#discussion_r3885868618 at src/engine/strategy.rs:1118.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-benchmark-parser-differs-from-relay-parser-rust",
+  "bank": "production",
+  "language": "Rust",
+  "class": "benchmark-parser-differs-from-relay-parser",
+  "category": "api-contract",
+  "trigger": "supplied corpus has duplicate object keys",
+  "guard_missing": "serde_json silently keeps last value",
+  "root_cause": "Supplied corpus has duplicate object keys; serde_json silently keeps last value.",
+  "example": "benchmark uses record relay parser rejects",
+  "fix_example": "Add guard: serde_json silently keeps last value.",
+  "trap": "only duplicate-key corpus lines.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "erskingardner/wok",
+    "pr_number": 265,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by erskingardner (AGPL-3.0); verbatim comment not stored. Source: https://github.com/erskingardner/wok/pull/265#discussion_r4386224723 at crates/wok-bench/src/db_write.rs:264. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/lance0/rustbgpd/pull/5508#discussion_r5086720321 at tests/soak/analyze-gate9-slice6-soak.py:119.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

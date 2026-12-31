@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-single-file-transform-never-starts",
+  "bank": "production",
+  "language": "Python",
+  "class": "single-file-transform-never-starts",
+  "category": "api-contract",
+  "trigger": "single file transformation submitted",
+  "guard_missing": "removed request block leaves no start path",
+  "root_cause": "Single file transformation submitted; removed request block leaves no start path.",
+  "example": "single file transform never begins",
+  "fix_example": "Add guard: removed request block leaves no start path.",
+  "trap": "only single file transform path.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ssl-hep/ServiceX_App",
+    "pr_number": 156,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by BenGalewsky (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/ssl-hep/ServiceX_App/pull/156#discussion_r792151747 at servicex/resources/transformation/submit.py:194.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

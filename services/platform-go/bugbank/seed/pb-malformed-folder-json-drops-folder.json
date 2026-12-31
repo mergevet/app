@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-malformed-folder-json-drops-folder",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "malformed-folder-json-drops-folder",
+  "category": "api-contract",
+  "trigger": "GCM folder JSON is null or missing string name",
+  "guard_missing": "parse step assumes object with string name field",
+  "root_cause": "GCM folder JSON is null or missing string name; parse step assumes object with string name field.",
+  "example": "null folder JSON throws TypeError and folder skipped",
+  "fix_example": "Parse step assumes object with string name field.",
+  "trap": "only malformed or legacy folder payloads.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Keeper-Security/secrets-manager",
+    "pr_number": 1315,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mgallego-keeper (MIT); verbatim comment not stored. Source: https://github.com/Keeper-Security/secrets-manager/pull/1315#discussion_r4700822765 at sdk/javascript/packages/core/src/keeper.ts:1408.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

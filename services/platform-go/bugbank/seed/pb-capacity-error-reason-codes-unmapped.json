@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-capacity-error-reason-codes-unmapped",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "capacity-error-reason-codes-unmapped",
+  "category": "error-handling",
+  "trigger": "list view returns 3040 candidate or cache limit",
+  "guard_missing": "error map lacks actual prepared list reason strings",
+  "root_cause": "List view returns 3040 candidate or cache limit; error map lacks actual prepared list reason strings.",
+  "example": "generic retry offered and retried unchanged query",
+  "fix_example": "Add guard: error map lacks actual prepared list reason strings.",
+  "trap": "only prepared list limit errors.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "antgroup/ai-vision",
+    "pr_number": 590,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by webup (Apache-2.0); verbatim comment not stored. Source: https://github.com/antgroup/ai-vision/pull/590#discussion_r5066050813 at ai-vision/vfe/src/lib/queryCapacityError.ts:138.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

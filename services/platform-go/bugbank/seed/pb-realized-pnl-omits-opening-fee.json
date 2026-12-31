@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-realized-pnl-omits-opening-fee",
+  "bank": "production",
+  "language": "Rust",
+  "class": "realized-pnl-omits-opening-fee",
+  "category": "resource-lifecycle",
+  "trigger": "closed trade where opening fee makes round trip negative",
+  "guard_missing": "P&L subtracts only closing fee",
+  "root_cause": "Closed trade where opening fee makes round trip negative; P&L subtracts only closing fee.",
+  "example": "losing round trip classified as winning trade",
+  "fix_example": "Add guard: P&L subtracts only closing fee.",
+  "trap": "only trades with non-zero opening fee.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "joaquinbejar/IronCondor",
+    "pr_number": 86,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by joaquinbejar (MIT); verbatim comment not stored. Source: https://github.com/joaquinbejar/IronCondor/pull/86#discussion_r3593852932 at src/engine/tradelog.rs:290.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

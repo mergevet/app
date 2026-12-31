@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-asset-name-renders-undefined",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "missing-asset-name-renders-undefined",
+  "category": "ui-state",
+  "trigger": "asset has no name field",
+  "guard_missing": "account option label built from undefined name",
+  "root_cause": "Asset has no name field; account option label built from undefined name.",
+  "example": "dropdown shows undefined for unnamed asset",
+  "fix_example": "Add guard: account option label built from undefined name.",
+  "trap": "only assets without a name.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "iron-fish/node-app",
+    "pr_number": 172,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dgca (unknown); verbatim comment not stored. Source: https://github.com/iron-fish/node-app/pull/172#discussion_r1105284247 at src/components/AccountsSelect.tsx:23.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

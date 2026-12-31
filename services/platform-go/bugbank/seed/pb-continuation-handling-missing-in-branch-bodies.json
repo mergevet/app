@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-continuation-handling-missing-in-branch-bodies",
+  "bank": "production",
+  "language": "Rust",
+  "class": "continuation-handling-missing-in-branch-bodies",
+  "category": "security",
+  "trigger": "continuation line inside authoring if body",
+  "guard_missing": "if body splitter not continuation aware",
+  "root_cause": "Continuation line inside authoring if body; if body splitter not continuation aware.",
+  "example": "valid multiline expression fails to parse",
+  "fix_example": "Add guard: if body splitter not continuation aware.",
+  "trap": "only branch bodies not module scope.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "LAPKB/pharmsol",
+    "pr_number": 394,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/LAPKB/pharmsol/pull/394#discussion_r4363282228 at pharmsol-dsl/src/authoring.rs:109.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

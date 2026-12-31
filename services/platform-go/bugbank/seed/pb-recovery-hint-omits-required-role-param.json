@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-recovery-hint-omits-required-role-param",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "recovery-hint-omits-required-role-param",
+  "category": "api-contract",
+  "trigger": "dispatch returns recovery hint for reserved review run",
+  "guard_missing": "hint omits role and task id params",
+  "root_cause": "Dispatch returns recovery hint for reserved review run; hint omits role and task id params.",
+  "example": "following hint fails start with role mismatch",
+  "fix_example": "Add guard: hint omits role and task id params.",
+  "trap": "only reserved review or rework runs.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/ds-dot",
+    "pr_number": 239,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/ds-dot/pull/239#discussion_r4950467644 at src/service.ts:5962. Merged near-duplicate pattern: Generalized pattern from public PR review comment by klarkxy (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/ds-dot/pull/239#discussion_r4951919394 at src/service.ts:5962.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

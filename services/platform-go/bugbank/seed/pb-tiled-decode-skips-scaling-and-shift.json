@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tiled-decode-skips-scaling-and-shift",
+  "bank": "production",
+  "language": "Python",
+  "class": "tiled-decode-skips-scaling-and-shift",
+  "category": "api-contract",
+  "trigger": "tiled VAE decode bypasses latent normalization",
+  "guard_missing": "scaling and shift factors not applied per tile",
+  "root_cause": "Tiled VAE decode bypasses latent normalization; scaling and shift factors not applied per tile.",
+  "example": "tiles decoded from raw latents show wrong colors",
+  "fix_example": "Add guard: scaling and shift factors not applied per tile.",
+  "trap": "only tiled decode path.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hybridindie/alloy",
+    "pr_number": 50,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/hybridindie/alloy/pull/50#discussion_r2638139085 at comfyui_custom_nodes/vae_nodes.py:334.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

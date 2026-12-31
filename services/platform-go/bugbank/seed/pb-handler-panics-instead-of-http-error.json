@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-handler-panics-instead-of-http-error",
+  "bank": "production",
+  "language": "Go",
+  "class": "handler-panics-instead-of-http-error",
+  "category": "error-handling",
+  "trigger": "validation endpoint encounters error",
+  "guard_missing": "panic used in http handler error path",
+  "root_cause": "Validation endpoint encounters error; panic used in http handler error path.",
+  "example": "server terminates and client sees dropped connection",
+  "fix_example": "Add guard: panic used in http handler error path.",
+  "trap": "only panicking handler error paths.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openmfp/extension-manager-operator",
+    "pr_number": 92,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by vertex451 (Apache-2.0); verbatim comment not stored. Source: https://github.com/openmfp/extension-manager-operator/pull/92#discussion_r1818811583 at internal/server/validate_endpoint.go:71.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

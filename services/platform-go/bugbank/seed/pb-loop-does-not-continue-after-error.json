@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-loop-does-not-continue-after-error",
+  "bank": "production",
+  "language": "Go",
+  "class": "loop-does-not-continue-after-error",
+  "category": "error-handling",
+  "trigger": "adapter iterates resources and one yields error",
+  "guard_missing": "error branch lacks continue before further processing",
+  "root_cause": "Adapter iterates resources and one yields error; error branch lacks continue before further processing.",
+  "example": "iteration breaks after resource error",
+  "fix_example": "Add guard: error branch lacks continue before further processing.",
+  "trap": "only error paths inside resource loop.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "googleinterns/knative-source-mongodb",
+    "pr_number": 42,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nachocano (Apache-2.0); verbatim comment not stored. Source: https://github.com/googleinterns/knative-source-mongodb/pull/42#discussion_r464516134 at pkg/adapter/adapter.go:130.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

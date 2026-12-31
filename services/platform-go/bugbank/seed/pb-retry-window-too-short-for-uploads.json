@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-window-too-short-for-uploads",
+  "bank": "production",
+  "language": "Rust",
+  "class": "retry-window-too-short-for-uploads",
+  "category": "error-handling",
+  "trigger": "outage slightly over two minutes during upload",
+  "guard_missing": "fixed retry budget totals 127 seconds",
+  "root_cause": "Outage slightly over two minutes during upload; fixed retry budget totals 127 seconds.",
+  "example": "hours long upload restarts from part one",
+  "fix_example": "Add guard: fixed retry budget totals 127 seconds.",
+  "trap": "only multi-minute outages.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "elephant-xyz/elephant-cli",
+    "pr_number": 396,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by AyaMoustafaFahmy (unknown); verbatim comment not stored. Source: https://github.com/elephant-xyz/elephant-cli/pull/396#discussion_r5090856176 at src/s3.rs:26.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shared-inherited-flag-mislabels-declared-value",
+  "bank": "production",
+  "language": "Go",
+  "class": "shared-inherited-flag-mislabels-declared-value",
+  "category": "api-contract",
+  "trigger": "host defines default world and step declares network",
+  "guard_missing": "inherited flag set from host default regardless of declared value",
+  "root_cause": "Host defines default world and step declares network; inherited flag set from host default regardless of declared value.",
+  "example": "declared deny_all shown starred as inherited default",
+  "fix_example": "Add guard: inherited flag set from host default regardless of declared value.",
+  "trap": "only steps declaring value while host has defaults.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "buchenberg/yaah",
+    "pr_number": 1640,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by buchenberg (NOASSERTION); verbatim comment not stored. Source: https://github.com/buchenberg/yaah/pull/1640#discussion_r4569986975 at cmd/yaah/workflow_dag.go:129.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

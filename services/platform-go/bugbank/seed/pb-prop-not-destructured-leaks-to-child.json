@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-prop-not-destructured-leaks-to-child",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "prop-not-destructured-leaks-to-child",
+  "category": "ui-state",
+  "trigger": "component receives classes prop",
+  "guard_missing": "classes not removed before prop spread",
+  "root_cause": "Component receives classes prop; classes not removed before prop spread.",
+  "example": "mui buttonbase receives foreign classes",
+  "fix_example": "Add guard: classes not removed before prop spread.",
+  "trap": "only callers passing classes.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "etn-ccis/blui-react-component-library",
+    "pr_number": 856,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by joebochill (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/etn-ccis/blui-react-component-library/pull/856#discussion_r1501154049 at components/src/core/Drawer/DrawerRailItem/DrawerRailItem.tsx:247.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

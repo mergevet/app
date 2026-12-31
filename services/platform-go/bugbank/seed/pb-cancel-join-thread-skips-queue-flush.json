@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cancel-join-thread-skips-queue-flush",
+  "bank": "production",
+  "language": "Python",
+  "class": "cancel-join-thread-skips-queue-flush",
+  "category": "concurrency",
+  "trigger": "queue cancel_join_thread called at shutdown before pending records flush",
+  "guard_missing": "no timeout-based join or drain ensuring queue operations complete",
+  "root_cause": "Queue cancel_join_thread called at shutdown before pending records flush with no timeout-based join or drain ensuring queue operations complete.",
+  "example": "active background threads persist and warnings appear at interpreter shutdown",
+  "fix_example": "Add timeout-based join or drain ensuring queue operations complete.",
+  "trap": "justifying cancel_join_thread to avoid blocking without draining queue.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hybridindie/alloy",
+    "pr_number": 19,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/hybridindie/alloy/pull/19#discussion_r2633066281 at src/alloy/logging.py:277.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

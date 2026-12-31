@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-first-unsat-short-circuits-before-sat",
+  "bank": "production",
+  "language": "Rust",
+  "class": "first-unsat-short-circuits-before-sat",
+  "category": "error-handling",
+  "trigger": "spacer returns unsat while eldarica still running",
+  "guard_missing": "recv returns immediately on any solver result",
+  "root_cause": "Spacer returns unsat while eldarica still running; recv returns immediately on any solver result.",
+  "example": "portfolio reports unsat though eldarica finds sat",
+  "fix_example": "Add guard: recv returns immediately on any solver result.",
+  "trap": "only parallel portfolio with multiple solvers.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hopv/catalia",
+    "pr_number": 23,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/hopv/catalia/pull/23#discussion_r2877792654 at src/absadt/chc_solver/mod.rs:161.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

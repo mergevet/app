@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-browse-lacks-entry-loaded-state-check",
+  "bank": "production",
+  "language": "Python",
+  "class": "browse-lacks-entry-loaded-state-check",
+  "category": "api-contract",
+  "trigger": "media browse arrives while config entry unloading",
+  "guard_missing": "browser does not check entry state LOADED",
+  "root_cause": "Media browse arrives while config entry unloading; browser does not check entry state LOADED.",
+  "example": "browse calls disconnected dvr during unload",
+  "fix_example": "Add guard: browser does not check entry state LOADED.",
+  "trap": "only unloaded or retrying entries.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "natekspencer/ha-vivint",
+    "pr_number": 235,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by natekspencer (MIT); verbatim comment not stored. Source: https://github.com/natekspencer/ha-vivint/pull/235#discussion_r4646184476 at custom_components/vivint/media_source.py:122.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

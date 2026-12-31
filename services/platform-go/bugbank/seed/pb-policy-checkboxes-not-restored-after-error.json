@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-policy-checkboxes-not-restored-after-error",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "policy-checkboxes-not-restored-after-error",
+  "category": "error-handling",
+  "trigger": "feed suggestion form re-renders with validation errors",
+  "guard_missing": "terms and policy checkboxes omit checked state",
+  "root_cause": "Feed suggestion form re-renders with validation errors; terms and policy checkboxes omit checked state.",
+  "example": "user must recheck all policies after error",
+  "fix_example": "Add guard: terms and policy checkboxes omit checked state.",
+  "trap": "only error re-render path.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ozziest/rawfeed.social",
+    "pr_number": 98,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/ozziest/rawfeed.social/pull/98#discussion_r3070007227 at src/views/rss/SuggestFeed.tsx:146.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

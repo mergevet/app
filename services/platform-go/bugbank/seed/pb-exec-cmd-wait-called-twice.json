@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-exec-cmd-wait-called-twice",
+  "bank": "production",
+  "language": "Go",
+  "class": "exec-cmd-wait-called-twice",
+  "category": "concurrency",
+  "trigger": "Setup goroutine and closePTY both call exec.Cmd.Wait on same command",
+  "guard_missing": "no single shared waiter channel for process exit",
+  "root_cause": "Setup goroutine and closePTY both call exec.Cmd.Wait on same command with no single shared waiter channel for process exit.",
+  "example": "second Wait errors and watcher goroutine races cmd set nil",
+  "fix_example": "Add single shared waiter channel for process exit.",
+  "trap": "centralizing exit notification without locking cmd field access.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "musher-dev/mush",
+    "pr_number": 111,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/musher-dev/mush/pull/111#discussion_r2924402291 at internal/harness/providers/claude/executor.go:170.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

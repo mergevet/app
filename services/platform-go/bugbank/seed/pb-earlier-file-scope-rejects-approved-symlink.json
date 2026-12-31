@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-earlier-file-scope-rejects-approved-symlink",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "earlier-file-scope-rejects-approved-symlink",
+  "category": "security",
+  "trigger": "approved snapshot contains symlink and earlier file scope exists",
+  "guard_missing": "link check runs against remaining file scope only",
+  "root_cause": "Approved snapshot contains symlink and earlier file scope exists; link check runs against remaining file scope only.",
+  "example": "closeout fails despite workspace matching approved snapshot",
+  "fix_example": "Add guard: link check runs against remaining file scope only.",
+  "trap": "only tasks combining file scope and exclusive writer.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/ds-dot",
+    "pr_number": 183,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/ds-dot/pull/183#discussion_r4811782606 at src/acceptance.ts:476.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

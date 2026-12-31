@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-double-service-registration-panics",
+  "bank": "production",
+  "language": "Go",
+  "class": "double-service-registration-panics",
+  "category": "error-handling",
+  "trigger": "manual RegisterServices kept beside RegisterModules",
+  "guard_missing": "services registered twice",
+  "root_cause": "Manual RegisterServices kept beside RegisterModules; services registered twice.",
+  "example": "panic at app initialization",
+  "fix_example": "Add guard: services registered twice.",
+  "trap": "only when manual call remains.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "desmos-labs/desmos",
+    "pr_number": 1244,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dadamu (Apache-2.0); verbatim comment not stored. Source: https://github.com/desmos-labs/desmos/pull/1244#discussion_r1333978616 at app/app.go:465.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-runtime-switch-loses-cancel-window",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "runtime-switch-loses-cancel-window",
+  "category": "api-contract",
+  "trigger": "user cancels runtime switch during stop phase",
+  "guard_missing": "cancellable not reopened before stopSpace",
+  "root_cause": "User cancels runtime switch during stop phase; cancellable not reopened before stopSpace.",
+  "example": "space stops with no way to abort switch",
+  "fix_example": "Add guard: cancellable not reopened before stopSpace.",
+  "trap": "only runtime upgrade switches after prepare.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-spaces",
+    "pr_number": 61,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (MIT); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-spaces/pull/61#discussion_r4904490946 at src/adapters/node/maintenance/workbench-maintenance/runtime.ts:98.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

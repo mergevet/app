@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-handshake-not-bounded-by-session-deadline",
+  "bank": "production",
+  "language": "Rust",
+  "class": "handshake-not-bounded-by-session-deadline",
+  "category": "api-contract",
+  "trigger": "ws handshake takes longer than remaining session",
+  "guard_missing": "successful handshake path never checks visit deadline",
+  "root_cause": "Ws handshake takes longer than remaining session; successful handshake path never checks visit deadline.",
+  "example": "delayed upgrade starts requests after session end",
+  "fix_example": "Add guard: successful handshake path never checks visit deadline.",
+  "trap": "only slow upgrades.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "erskingardner/wok",
+    "pr_number": 237,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by erskingardner (AGPL-3.0); verbatim comment not stored. Source: https://github.com/erskingardner/wok/pull/237#discussion_r4381357230 at crates/wok-bench/src/clients.rs:2067.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

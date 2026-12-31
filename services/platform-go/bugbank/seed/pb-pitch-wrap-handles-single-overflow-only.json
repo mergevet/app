@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pitch-wrap-handles-single-overflow-only",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "pitch-wrap-handles-single-overflow-only",
+  "category": "resource-lifecycle",
+  "trigger": "fast drag exceeds pi radian in one tick",
+  "guard_missing": "single reflection then clamp snaps to pole",
+  "root_cause": "Fast drag exceeds pi radian in one tick; single reflection then clamp snaps to pole.",
+  "example": "view snaps to near pole after flick",
+  "fix_example": "Add guard: single reflection then clamp snaps to pole.",
+  "trap": "only very fast vertical drags.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "arm64be/theia",
+    "pr_number": 56,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by zebster-cmd (MIT); verbatim comment not stored. Source: https://github.com/arm64be/theia/pull/56#discussion_r3142145007 at theia-panel/src/scene/Scene.ts:88. Merged near-duplicate pattern: Generalized pattern from public PR review comment by zebster-cmd (MIT); verbatim comment not stored. Source: https://github.com/arm64be/theia/pull/55#discussion_r3142100926 at theia-panel/src/scene/Scene.ts:92.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

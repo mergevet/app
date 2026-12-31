@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-exec-path-not-gated",
+  "bank": "production",
+  "language": "Go",
+  "class": "empty-exec-path-not-gated",
+  "category": "error-handling",
+  "trigger": "ExecutablePath fails leaving empty exec path",
+  "guard_missing": "apply path not gated on exec error",
+  "root_cause": "ExecutablePath fails leaving empty exec path; apply path not gated on exec error.",
+  "example": "repeated apply attempts with empty path",
+  "fix_example": "Apply path not gated on exec error.",
+  "trap": "only when executable path lookup fails.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "musher-dev/mush",
+    "pr_number": 94,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/musher-dev/mush/pull/94#discussion_r2898788620 at internal/update/agent.go:57. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/argon-chat/k3sd/pull/12#discussion_r2140747710 at cli/main.go:130.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

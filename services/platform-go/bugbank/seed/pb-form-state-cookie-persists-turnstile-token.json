@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-form-state-cookie-persists-turnstile-token",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "form-state-cookie-persists-turnstile-token",
+  "category": "ui-state",
+  "trigger": "form state saved to cookie with turnstile response",
+  "guard_missing": "whole body stored without omitting one-time token",
+  "root_cause": "Form state saved to cookie with turnstile response; whole body stored without omitting one-time token.",
+  "example": "cookie grows and token echoed to client later",
+  "fix_example": "Add guard: whole body stored without omitting one-time token.",
+  "trap": "only turnstile enabled forms.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ozziest/rawfeed.social",
+    "pr_number": 88,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/ozziest/rawfeed.social/pull/88#discussion_r3029962567 at src/routes/auth.tsx:129.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

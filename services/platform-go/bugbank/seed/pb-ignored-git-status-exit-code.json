@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ignored-git-status-exit-code",
+  "bank": "production",
+  "language": "Python",
+  "class": "ignored-git-status-exit-code",
+  "category": "error-handling",
+  "trigger": "git status exits non-zero in target directory",
+  "guard_missing": "return code ignored only stdout checked",
+  "root_cause": "Git status exits non-zero in target directory; return code ignored only stdout checked.",
+  "example": "sync proceeds on unknown repository state",
+  "fix_example": "Return code ignored only stdout checked.",
+  "trap": "only git command failures.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Jebel-Quant/rhiza-cli",
+    "pr_number": 547,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Jebel-Quant/rhiza-cli/pull/547#discussion_r3452490065 at src/rhiza/models/_git/context.py:67.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

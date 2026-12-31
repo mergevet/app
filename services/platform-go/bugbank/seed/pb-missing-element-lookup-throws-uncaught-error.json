@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-element-lookup-throws-uncaught-error",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "missing-element-lookup-throws-uncaught-error",
+  "category": "error-handling",
+  "trigger": "page lacks turnstile-submit element",
+  "guard_missing": "throws when querySelectorAll returns empty",
+  "root_cause": "Page lacks turnstile-submit element; throws when querySelectorAll returns empty.",
+  "example": "uncaught error breaks remaining page scripts",
+  "fix_example": "Add guard: throws when querySelectorAll returns empty.",
+  "trap": "only pages without submit element.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ozziest/rawfeed.social",
+    "pr_number": 88,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/ozziest/rawfeed.social/pull/88#discussion_r3029962657 at public/js/app.js:169.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

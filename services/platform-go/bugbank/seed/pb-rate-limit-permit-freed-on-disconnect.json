@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rate-limit-permit-freed-on-disconnect",
+  "bank": "production",
+  "language": "Rust",
+  "class": "rate-limit-permit-freed-on-disconnect",
+  "category": "concurrency",
+  "trigger": "semaphore permit owned by handler future dropped when client disconnects",
+  "guard_missing": "permit not moved into spawn_blocking closure covering actual build",
+  "root_cause": "Semaphore permit owned by handler future dropped when client disconnects; permit not moved into spawn_blocking closure covering actual build.",
+  "example": "repeated disconnects bypass build concurrency limit with unbounded work",
+  "fix_example": "Add guard: permit not moved into spawn_blocking closure covering actual build.",
+  "trap": "releasing permit on drop while detached blocking closure still running.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GOATNetwork/bitvm-node",
+    "pr_number": 534,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by eigmax (Apache-2.0); verbatim comment not stored. Source: https://github.com/GOATNetwork/bitvm-node/pull/534#discussion_r4559413360 at node/src/rpc_service/handler/bitvm_handler.rs:54.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

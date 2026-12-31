@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-form-select-not-restored-from-state",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "form-select-not-restored-from-state",
+  "category": "error-handling",
+  "trigger": "validation fails after choosing rejection reason",
+  "guard_missing": "select does not bind stored rejection reason",
+  "root_cause": "Validation fails after choosing rejection reason; select does not bind stored rejection reason.",
+  "example": "admin must reselect reason after retry",
+  "fix_example": "Add guard: select does not bind stored rejection reason.",
+  "trap": "only validation error path.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ozziest/rawfeed.social",
+    "pr_number": 98,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/ozziest/rawfeed.social/pull/98#discussion_r3070007283 at src/views/admin/RssSuggestionRejectForm.tsx:46. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/ozziest/rawfeed.social/pull/98#discussion_r3070007278 at src/views/admin/RssSuggestionAcceptForm.tsx:172.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ha-pair-delete-removes-registered-devices",
+  "bank": "production",
+  "language": "Go",
+  "class": "ha-pair-delete-removes-registered-devices",
+  "category": "resource-lifecycle",
+  "trigger": "terraform destroy deletes device ha pair",
+  "guard_missing": "plain delete used not force_break first",
+  "root_cause": "Terraform destroy deletes device ha pair; plain delete used not force_break first.",
+  "example": "standalone devices deleted from fmc inventory",
+  "fix_example": "Add guard: plain delete used not force_break first.",
+  "trap": "only destroying ha pairs with registered devices.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "netascode/terraform-provider-fmc",
+    "pr_number": 203,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by maciej-czak (MPL-2.0); verbatim comment not stored. Source: https://github.com/netascode/terraform-provider-fmc/pull/203#discussion_r1873382954 at internal/provider/resource_fmc_device_ha_pair.go:362.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

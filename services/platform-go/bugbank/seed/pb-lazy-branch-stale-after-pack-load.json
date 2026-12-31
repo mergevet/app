@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-lazy-branch-stale-after-pack-load",
+  "bank": "production",
+  "language": "Rust",
+  "class": "lazy-branch-stale-after-pack-load",
+  "category": "data-integrity",
+  "trigger": "SSR-open lazy if with two descent keys",
+  "guard_missing": "lazy extraction externalizes only target key",
+  "root_cause": "SSR-open lazy if with two descent keys; lazy extraction externalizes only target key.",
+  "example": "condition write before pack load leaves stale branch",
+  "fix_example": "Add guard: lazy extraction externalizes only target key.",
+  "trap": "only bitmask roots with two keys.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/webui",
+    "pr_number": 826,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mddinbox (MIT); verbatim comment not stored. Source: https://github.com/microsoft/webui/pull/826#discussion_r5080905185 at crates/webui-codegen-js/src/client/emit_block.rs:3997.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

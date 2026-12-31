@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-completed-animation-restarts-while-flag-true",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "completed-animation-restarts-while-flag-true",
+  "category": "error-handling",
+  "trigger": "animation ends visible false but active stays true",
+  "guard_missing": "render gate ignores visible flag and loop keeps running",
+  "root_cause": "Animation ends visible false but active stays true; render gate ignores visible flag and loop keeps running.",
+  "example": "duration elapses while parent active flag lingers",
+  "fix_example": "Add guard: render gate ignores visible flag and loop keeps running.",
+  "trap": "only the parent-flag teardown path.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Hack23/game",
+    "pr_number": 545,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/Hack23/game/pull/545#discussion_r3036708521 at src/components/ParticleExplosion.tsx:116.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-error-boundary-chunk-unavailable-offline",
+  "bank": "production",
+  "language": "Rust",
+  "class": "error-boundary-chunk-unavailable-offline",
+  "category": "error-handling",
+  "trigger": "boundary components moved to on-demand chunk not modulepreloaded by router",
+  "guard_missing": "no fallback rendering when dynamic boundary chunk load fails",
+  "root_cause": "Boundary components moved to on-demand chunk not modulepreloaded by router with no fallback rendering when dynamic boundary chunk load fails.",
+  "example": "offline user gets blank outlet because error element never defined",
+  "fix_example": "Add fallback rendering when dynamic boundary chunk load fails.",
+  "trap": "lazy loading pending boundaries while error boundary still depends on fetch.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/webui",
+    "pr_number": 823,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mddinbox (MIT); verbatim comment not stored. Source: https://github.com/microsoft/webui/pull/823#discussion_r5072760464 at crates/webui-codegen-js/src/client/graph.rs:146.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

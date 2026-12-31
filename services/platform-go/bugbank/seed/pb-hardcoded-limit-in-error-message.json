@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hardcoded-limit-in-error-message",
+  "bank": "production",
+  "language": "Rust",
+  "class": "hardcoded-limit-in-error-message",
+  "category": "error-handling",
+  "trigger": "config history decode failure below 64 MiB",
+  "guard_missing": "error text hardcodes 64 MiB ceiling",
+  "root_cause": "Config history decode failure below 64 MiB; error text hardcodes 64 MiB ceiling.",
+  "example": "4 MiB decoder failure claims 64 MiB limit",
+  "fix_example": "Add guard: error text hardcodes 64 MiB ceiling.",
+  "trap": "only clients with non-default limits.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lance0/rustbgpd",
+    "pr_number": 5533,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/lance0/rustbgpd/pull/5533#discussion_r5089518047 at crates/cli/src/error.rs:126.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

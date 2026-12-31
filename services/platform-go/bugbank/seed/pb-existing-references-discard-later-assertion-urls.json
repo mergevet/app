@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-existing-references-discard-later-assertion-urls",
+  "bank": "production",
+  "language": "Go",
+  "class": "existing-references-discard-later-assertion-urls",
+  "category": "data-integrity",
+  "trigger": "second kev assertion for same cve catalog",
+  "guard_missing": "branch overwrites instead of merging references",
+  "root_cause": "Second kev assertion for same cve catalog; branch overwrites instead of merging references.",
+  "example": "report url lost from merged kev notes",
+  "fix_example": "Add guard: branch overwrites instead of merging references.",
+  "trap": "only pairs with multiple assertions.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nais/v13s",
+    "pr_number": 519,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/nais/v13s/pull/519#discussion_r4413357283 at internal/sources/kev/source.go:75.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

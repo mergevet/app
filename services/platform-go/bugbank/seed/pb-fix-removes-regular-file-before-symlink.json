@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fix-removes-regular-file-before-symlink",
+  "bank": "production",
+  "language": "Go",
+  "class": "fix-removes-regular-file-before-symlink",
+  "category": "api-contract",
+  "trigger": "regular user file exists at virtiofsd link path",
+  "guard_missing": "doctor fix removes path without checking file type",
+  "root_cause": "Regular user file exists at virtiofsd link path; doctor fix removes path without checking file type.",
+  "example": "user-managed binary deleted then replaced",
+  "fix_example": "Add guard: doctor fix removes path without checking file type.",
+  "trap": "only non-symlink existing file.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CMGS/cocoon",
+    "pr_number": 30,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by CMGS (MIT); verbatim comment not stored. Source: https://github.com/CMGS/cocoon/pull/30#discussion_r2828684163 at cmd/cocoon/doctor.go:473.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stalled-write-leaks-socket-via-reader",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stalled-write-leaks-socket-via-reader",
+  "category": "resource-lifecycle",
+  "trigger": "peer stops reading so write stalls and zero window persists",
+  "guard_missing": "only write half dropped while reader blocked on read",
+  "root_cause": "Peer stops reading so write stalls and zero window persists; only write half dropped while reader blocked on read.",
+  "example": "stalled connection never closed and new socket dialed",
+  "fix_example": "Add guard: only write half dropped while reader blocked on read.",
+  "trap": "only peers with zero receive window during write.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "erskingardner/wok",
+    "pr_number": 237,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by erskingardner (AGPL-3.0); verbatim comment not stored. Source: https://github.com/erskingardner/wok/pull/237#discussion_r4381438959 at crates/wok-bench/src/clients.rs:1705.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

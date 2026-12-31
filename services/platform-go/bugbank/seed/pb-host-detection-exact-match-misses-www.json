@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-host-detection-exact-match-misses-www",
+  "bank": "production",
+  "language": "Python",
+  "class": "host-detection-exact-match-misses-www",
+  "category": "ui-state",
+  "trigger": "remote url uses www prefix or hosted subdomain",
+  "guard_missing": "switched to exact hostname equality",
+  "root_cause": "Remote url uses www prefix or hosted subdomain; switched to exact hostname equality.",
+  "example": "repository host not detected so init skips steps",
+  "fix_example": "Add guard: switched to exact hostname equality.",
+  "trap": "only www or subdomain urls.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Jebel-Quant/rhiza-cli",
+    "pr_number": 520,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Jebel-Quant/rhiza-cli/pull/520#discussion_r3371564488 at src/rhiza/commands/init.py:232.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-bootstrap-state-skips-initialization",
+  "bank": "production",
+  "language": "Go",
+  "class": "stale-bootstrap-state-skips-initialization",
+  "category": "data-integrity",
+  "trigger": "recreate path leaves previous bootstrap state file",
+  "guard_missing": "state not cleared before destroy and start",
+  "root_cause": "Recreate path leaves previous bootstrap state file; state not cleared before destroy and start.",
+  "example": "partial new VM skips required bootstrap",
+  "fix_example": "Add guard: state not cleared before destroy and start.",
+  "trap": "only failed recreation.",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sisimomo/aivm",
+    "pr_number": 21,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sisimomo/aivm/pull/21#discussion_r3296252575 at internal/lifecycle/service.go:674. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sisimomo/aivm/pull/21#discussion_r3296252560 at internal/lifecycle/service.go:607.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}
