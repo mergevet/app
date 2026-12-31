@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-capacity-check-after-decrement-toctou",
+  "bank": "production",
+  "language": "Rust",
+  "class": "capacity-check-after-decrement-toctou",
+  "category": "concurrency",
+  "trigger": "reservation decrements capacity before limit check runs",
+  "guard_missing": "check capacity under same lock before decrement",
+  "root_cause": "Reservation decrements capacity before limit check runs",
+  "example": "concurrent reserve exceeds control slot limit",
+  "fix_example": "Check capacity under same lock before decrement",
+  "trap": "capacity counter restored on check failure",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "apilots/talos",
+    "pr_number": 333,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by xuvyn (MIT); verbatim comment not stored. Source: https://github.com/apilots/talos/pull/333#discussion_r4988722603 at talos-rs/crates/agent/provider-acp/src/connection/routing.rs:188.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-outer-retry-hidden-from-attempt-limit",
+  "bank": "production",
+  "language": "Python",
+  "class": "outer-retry-hidden-from-attempt-limit",
+  "category": "error-handling",
+  "trigger": "second request issued outside the retry policy attempt count",
+  "guard_missing": "route all attempts through the single retry wrapper",
+  "root_cause": "Second request issued outside the retry policy attempt count",
+  "example": "max attempts one still sends two upstream requests",
+  "fix_example": "Route all attempts through the single retry wrapper",
+  "trap": "call site has no retry wrapper",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "andymai/stackchan-kai",
+    "pr_number": 714,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/andymai/stackchan-kai/pull/714#discussion_r5069279182 at sidecar/src/stackchan_sidecar/keep_alive.py:45.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

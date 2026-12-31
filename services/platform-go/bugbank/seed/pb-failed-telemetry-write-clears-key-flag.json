@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-telemetry-write-clears-key-flag",
+  "bank": "production",
+  "language": "Python",
+  "class": "failed-telemetry-write-clears-key-flag",
+  "category": "error-handling",
+  "trigger": "failed sink write still clears needs-key flag in emitter",
+  "guard_missing": "clear flag only after confirmed successful record write",
+  "root_cause": "Failed sink write still clears needs-key flag in emitter",
+  "example": "dropped replay record leaves playback entities stale indefinitely",
+  "fix_example": "Clear flag only after confirmed successful record write",
+  "trap": "emitter guarantees delivery or retries asynchronously",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lmwilki/civ6-mcp",
+    "pr_number": 62,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/lmwilki/civ6-mcp/pull/62#discussion_r5099587499 at src/civ_mcp/replay_capture.py:72.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

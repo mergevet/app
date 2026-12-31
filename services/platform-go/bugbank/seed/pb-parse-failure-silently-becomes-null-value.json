@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-parse-failure-silently-becomes-null-value",
+  "bank": "production",
+  "language": "Rust",
+  "class": "parse-failure-silently-becomes-null-value",
+  "category": "error-handling",
+  "trigger": "failed JSON parse falls back to null omitting required keys",
+  "guard_missing": "propagate parse error instead of defaulting to null",
+  "root_cause": "Failed JSON parse falls back to null omitting required keys",
+  "example": "malformed auth event silently produces incomplete auth chain",
+  "fix_example": "Propagate parse error instead of defaulting to null",
+  "trap": "missing content field legitimately represented as null",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "element-hq/neutrino",
+    "pr_number": 22,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/element-hq/neutrino/pull/22#discussion_r3267778384 at crates/neutrino-state/src/auth_events.rs:54.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

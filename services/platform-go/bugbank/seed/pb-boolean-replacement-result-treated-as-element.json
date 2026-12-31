@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-boolean-replacement-result-treated-as-element",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "boolean-replacement-result-treated-as-element",
+  "category": "error-handling",
+  "trigger": "replaceMessage returning false treated as replacement node hides message",
+  "guard_missing": "treat false empty string and zero as no replacement",
+  "root_cause": "ReplaceMessage returning false treated as replacement node hides message",
+  "example": "cut-card callback returns false for most messages rendering empty wrappers",
+  "fix_example": "Treat false empty string and zero as no replacement",
+  "trap": "callback contract documented returning null only",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "FiligranHQ/filigran-ui",
+    "pr_number": 504,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by fred-lr (Apache-2.0); verbatim comment not stored. Source: https://github.com/FiligranHQ/filigran-ui/pull/504#discussion_r4514761797 at packages/filigran-chatbot/src/components/ChatMessages.tsx:1282.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

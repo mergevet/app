@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-positive-weights-flip-augmentation-sign",
+  "bank": "production",
+  "language": "Python",
+  "class": "positive-weights-flip-augmentation-sign",
+  "category": "api-contract",
+  "trigger": "weights assumed positive omit maximization flip yielding wrong sign",
+  "guard_missing": "negate articulation weights according to maximization direction",
+  "root_cause": "Weights assumed positive omit maximization flip yielding wrong sign",
+  "example": "partial scalarization adds augmentation term with opposing sign",
+  "fix_example": "Negate articulation weights according to maximization direction",
+  "trap": "weights can be negative and flip already accounted",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "industrial-optimization-group/DESDEO",
+    "pr_number": 550,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gialmisi (MIT); verbatim comment not stored. Source: https://github.com/industrial-optimization-group/DESDEO/pull/550#discussion_r3496686503 at desdeo/tools/partial_scalarization.py:243.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

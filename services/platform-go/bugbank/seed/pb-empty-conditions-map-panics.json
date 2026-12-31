@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-conditions-map-panics",
+  "bank": "production",
+  "language": "Go",
+  "class": "empty-conditions-map-panics",
+  "category": "error-handling",
+  "trigger": "found conditions key with zero length indexed",
+  "guard_missing": "guard map length before indexing",
+  "root_cause": "Found conditions key with zero length indexed",
+  "example": "resource with empty conditions crashes",
+  "fix_example": "Guard map length before indexing",
+  "trap": "conditions list always nonempty",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "devtron-labs/kubelink",
+    "pr_number": 156,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by prakash100198 (MIT); verbatim comment not stored. Source: https://github.com/devtron-labs/kubelink/pull/156#discussion_r1662077748 at pkg/service/FluxService/helper.go:326.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-exact-refusal-match-misses-prefixes",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "exact-refusal-match-misses-prefixes",
+  "category": "concurrency",
+  "trigger": "throttler refusal matched by exact message equality",
+  "guard_missing": "match refusal message by prefix or code",
+  "root_cause": "Throttler refusal matched by exact message equality",
+  "example": "prefixed throttle message not recognized as retryable",
+  "fix_example": "Match refusal message by prefix or code",
+  "trap": "server message never changes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "FiligranHQ/filigran-ui",
+    "pr_number": 480,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by fred-lr (Apache-2.0); verbatim comment not stored. Source: https://github.com/FiligranHQ/filigran-ui/pull/480#discussion_r4443395681 at packages/filigran-chatbot/src/utils/refusal.ts:55.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

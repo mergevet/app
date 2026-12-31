@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-popup-dismissed-alongside-request-returns-true",
+  "bank": "production",
+  "language": "Python",
+  "class": "popup-dismissed-alongside-request-returns-true",
+  "category": "ui-state",
+  "trigger": "dismissing another popup returns true for accepted request",
+  "guard_missing": "match dismissal to specific pending request identity",
+  "root_cause": "Dismissing another popup returns true for accepted request",
+  "example": "dismissing unrelated popup approves end-turn request",
+  "fix_example": "Match dismissal to specific pending request identity",
+  "trap": "only one popup can be open at a time",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lmwilki/civ6-mcp",
+    "pr_number": 59,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/lmwilki/civ6-mcp/pull/59#discussion_r5099713651 at src/civ_mcp/end_turn.py:502.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

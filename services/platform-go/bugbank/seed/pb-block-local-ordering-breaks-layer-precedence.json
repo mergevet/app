@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-block-local-ordering-breaks-layer-precedence",
+  "bank": "production",
+  "language": "Rust",
+  "class": "block-local-ordering-breaks-layer-precedence",
+  "category": "api-contract",
+  "trigger": "ordering assumed globally holds only within compiled block",
+  "guard_missing": "compare layer specificity across all blocks",
+  "root_cause": "Ordering assumed globally holds only within compiled block",
+  "example": "later block overrides more specific rule",
+  "fix_example": "Compare layer specificity across all blocks",
+  "trap": "single compiled block",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "praxis-proxy/policy",
+    "pr_number": 458,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by szedan-rh (Apache-2.0); verbatim comment not stored. Source: https://github.com/praxis-proxy/policy/pull/458#discussion_r5065551357 at crates/ppe-apl-core/src/parser.rs:3460.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

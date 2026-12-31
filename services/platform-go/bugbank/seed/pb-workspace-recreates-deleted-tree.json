@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-workspace-recreates-deleted-tree",
+  "bank": "production",
+  "language": "Rust",
+  "class": "workspace-recreates-deleted-tree",
+  "category": "data-integrity",
+  "trigger": "workspace inside checkout recreates tree user deleted",
+  "guard_missing": "skip recreation when tree intentionally removed",
+  "root_cause": "Workspace inside checkout recreates tree user deleted",
+  "example": "deleted package tree restored on next workspace start",
+  "fix_example": "Skip recreation when tree intentionally removed",
+  "trap": "workspace root outside checkout",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bigduu/Bamboo-agent",
+    "pr_number": 4951,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bigduu (MIT); verbatim comment not stored. Source: https://github.com/bigduu/Bamboo-agent/pull/4951#discussion_r5065437325 at crates/engine/bamboo-engine/src/project_context.rs:822.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

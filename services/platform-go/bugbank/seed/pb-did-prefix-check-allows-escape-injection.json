@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-did-prefix-check-allows-escape-injection",
+  "bank": "production",
+  "language": "Rust",
+  "class": "did-prefix-check-allows-escape-injection",
+  "category": "security",
+  "trigger": "identifier prefix validated but control sequences accepted in value",
+  "guard_missing": "reject control characters in peer-supplied identifiers before display",
+  "root_cause": "Identifier prefix validated but control sequences accepted in value",
+  "example": "crafted did value injects terminal escape sequences into listener output",
+  "fix_example": "Reject control characters in peer-supplied identifiers before display",
+  "trap": "value only used internally never rendered to terminal",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "a2aproject/agentbridge",
+    "pr_number": 190,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/a2aproject/agentbridge/pull/190#discussion_r4891458231 at crates/agentbridge_cli/src/commands/register.rs:1033.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

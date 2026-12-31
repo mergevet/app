@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-duplicate-controllers-diverge-in-logic",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "duplicate-controllers-diverge-in-logic",
+  "category": "data-integrity",
+  "trigger": "two next-step controllers share logic updated in one only",
+  "guard_missing": "extract shared next steps logic",
+  "root_cause": "Two next-step controllers share logic updated in one only",
+  "example": "local dev flow missing scaffold fix",
+  "fix_example": "Extract shared next steps logic",
+  "trap": "only one controller tested",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/vscode-azureresourcegroups",
+    "pr_number": 2081,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/vscode-azureresourcegroups/pull/2081#discussion_r4790355699 at src/commands/copilotOnRails/registerCopilotOnRailsCommands.ts:145.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

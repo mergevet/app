@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-elasticsearch-https-scheme-rejected",
+  "bank": "production",
+  "language": "Python",
+  "class": "elasticsearch-https-scheme-rejected",
+  "category": "security",
+  "trigger": "https scheme configured for elasticsearch endpoint",
+  "guard_missing": "accept https scheme in connection configuration",
+  "root_cause": "Https scheme configured for elasticsearch endpoint",
+  "example": "existing https endpoint config now raises error",
+  "fix_example": "Accept https scheme in connection configuration",
+  "trap": "tests only use http scheme",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "WordPress/openverse",
+    "pr_number": 5677,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/WordPress/openverse/pull/5677#discussion_r4458433346 at api/api/utils/es_transport.py:59.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

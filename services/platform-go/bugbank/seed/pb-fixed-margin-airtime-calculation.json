@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fixed-margin-airtime-calculation",
+  "bank": "production",
+  "language": "Python",
+  "class": "fixed-margin-airtime-calculation",
+  "category": "data-integrity",
+  "trigger": "airtime assumes fixed one second margin",
+  "guard_missing": "compute margin from actual timing parameters",
+  "root_cause": "Airtime assumes fixed one second margin",
+  "example": "short timeout yields negative airtime",
+  "fix_example": "Compute margin from actual timing parameters",
+  "trap": "timeouts always larger than margin",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openhop-dev/openhop_core",
+    "pr_number": 28,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/openhop-dev/openhop_core/pull/28#discussion_r2653078238 at src/pymc_core/hardware/sx1262_wrapper.py:1034.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

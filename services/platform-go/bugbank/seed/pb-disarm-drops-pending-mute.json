@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-disarm-drops-pending-mute",
+  "bank": "production",
+  "language": "Rust",
+  "class": "disarm-drops-pending-mute",
+  "category": "resource-lifecycle",
+  "trigger": "disarm drops pending mute request",
+  "guard_missing": "withdraw pending mute on disarm",
+  "root_cause": "Disarm drops pending mute request",
+  "example": "cancelled session stays muted after disarm",
+  "fix_example": "Withdraw pending mute on disarm",
+  "trap": "no pending mute at disarm",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "getdictus/dictus-desktop",
+    "pr_number": 143,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Pivii (MIT); verbatim comment not stored. Source: https://github.com/getdictus/dictus-desktop/pull/143#discussion_r5054103082 at src-tauri/src/managers/audio.rs:759.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

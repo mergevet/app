@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-embedding-dimension-mismatch-across-model-components",
+  "bank": "production",
+  "language": "Python",
+  "class": "embedding-dimension-mismatch-across-model-components",
+  "category": "api-contract",
+  "trigger": "exported embeddings use model default dim not configured dim",
+  "guard_missing": "derive dimension from shared model config",
+  "root_cause": "Exported embeddings use model default dim not configured dim",
+  "example": "embedding dim mismatch rejects cross model load",
+  "fix_example": "Derive dimension from shared model config",
+  "trap": "both components use default dimension",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "RUCAIBox/RecBole3.0",
+    "pr_number": 8,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/RUCAIBox/RecBole3.0/pull/8#discussion_r3207846488 at src/recbole3/tools/generate_letter_cf_hstu.py:86.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

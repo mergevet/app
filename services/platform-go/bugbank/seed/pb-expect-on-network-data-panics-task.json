@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-expect-on-network-data-panics-task",
+  "bank": "production",
+  "language": "Rust",
+  "class": "expect-on-network-data-panics-task",
+  "category": "error-handling",
+  "trigger": "network-supplied data failure hits expect and panics scheduler",
+  "guard_missing": "handle parse error and drop invalid input without panic",
+  "root_cause": "Network-supplied data failure hits expect and panics scheduler",
+  "example": "malformed request crashes scheduler instead of being ignored",
+  "fix_example": "Handle parse error and drop invalid input without panic",
+  "trap": "expect guarded by prior validation invariant",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "do-2k25-28/Barenetes",
+    "pr_number": 59,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by RichardDorian (MIT); verbatim comment not stored. Source: https://github.com/do-2k25-28/Barenetes/pull/59#discussion_r3846259133 at scheduler/src/schedulers/basic.rs:14.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

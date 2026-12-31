@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-map-value-struct-types-not-validated",
+  "bank": "production",
+  "language": "Go",
+  "class": "map-value-struct-types-not-validated",
+  "category": "api-contract",
+  "trigger": "map decoded values skip descendant struct type validation",
+  "guard_missing": "validate nested struct fields inside map values against declared types",
+  "root_cause": "Map decoded values skip descendant struct type validation",
+  "example": "map default with nested label accepts wrong type silently",
+  "fix_example": "Validate nested struct fields inside map values against declared types",
+  "trap": "module schema validation already covers nested map descendants",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "spotify/confidence-resolver",
+    "pr_number": 700,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nicklasl (Apache-2.0); verbatim comment not stored. Source: https://github.com/spotify/confidence-resolver/pull/700#discussion_r4597358405 at openfeature-provider/go/confidence/value.go:162.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

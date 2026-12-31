@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tuple-variant-breaks-additive-field-compatibility",
+  "bank": "production",
+  "language": "Rust",
+  "class": "tuple-variant-breaks-additive-field-compatibility",
+  "category": "api-contract",
+  "trigger": "adding field before existing breaks struct pattern beyond",
+  "guard_missing": "append new fields after existing ones",
+  "root_cause": "Adding field before existing breaks struct pattern beyond",
+  "example": "earnings struct pattern no longer matches",
+  "fix_example": "Append new fields after existing ones",
+  "trap": "fields only constructed positionally by own code",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Verdenroz/finance-query",
+    "pr_number": 546,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Verdenroz (MIT); verbatim comment not stored. Source: https://github.com/Verdenroz/finance-query/pull/546#discussion_r4243097330 at src/models/calendar/market.rs:68.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

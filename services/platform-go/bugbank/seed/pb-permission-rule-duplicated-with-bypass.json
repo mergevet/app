@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-permission-rule-duplicated-with-bypass",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "permission-rule-duplicated-with-bypass",
+  "category": "security",
+  "trigger": "pinned layer treats missing user as allowed to see everything",
+  "guard_missing": "centralize permission check denying when user missing",
+  "root_cause": "Pinned layer treats missing user as allowed to see everything",
+  "example": "anonymous viewer sees stamp watermark and margin text in document",
+  "fix_example": "Centralize permission check denying when user missing",
+  "trap": "pinned layers only rendered after authentication gate",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shipmnts/editor-hub",
+    "pr_number": 41,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gourav-modi (unknown); verbatim comment not stored. Source: https://github.com/shipmnts/editor-hub/pull/41#discussion_r5095441755 at src/template-builder/config.tsx:479.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

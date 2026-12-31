@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-paging-loop-never-increments-page-variable",
+  "bank": "production",
+  "language": "Go",
+  "class": "paging-loop-never-increments-page-variable",
+  "category": "api-contract",
+  "trigger": "page variable never incremented inside pagination loop",
+  "guard_missing": "increment page counter each iteration and bound loop",
+  "root_cause": "Page variable never incremented inside pagination loop",
+  "example": "group sync repeats first page forever on multi-page tenant",
+  "fix_example": "Increment page counter each iteration and bound loop",
+  "trap": "page updated by API helper mutated concurrently",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mattermost/mattermost-plugin-identity-groups-sync",
+    "pr_number": 20,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/mattermost/mattermost-plugin-identity-groups-sync/pull/20#discussion_r2132933113 at server/groups/keycloak.go:970.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

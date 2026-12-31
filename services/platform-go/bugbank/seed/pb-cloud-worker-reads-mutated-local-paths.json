@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cloud-worker-reads-mutated-local-paths",
+  "bank": "production",
+  "language": "Python",
+  "class": "cloud-worker-reads-mutated-local-paths",
+  "category": "concurrency",
+  "trigger": "worker threads read local paths mutated by caller",
+  "guard_missing": "copy path values before dispatching workers",
+  "root_cause": "Worker threads read local paths mutated by caller",
+  "example": "cloud job uploads wrong file after path change",
+  "fix_example": "Copy path values before dispatching workers",
+  "trap": "paths immutable during dispatch",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jdilla1277/agentcad",
+    "pr_number": 245,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jdilla1277 (Apache-2.0); verbatim comment not stored. Source: https://github.com/jdilla1277/agentcad/pull/245#discussion_r4387052967 at src/agentcad/mcp/server.py:54.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

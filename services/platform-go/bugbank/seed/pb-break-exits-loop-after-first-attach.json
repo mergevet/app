@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-break-exits-loop-after-first-attach",
+  "bank": "production",
+  "language": "Go",
+  "class": "break-exits-loop-after-first-attach",
+  "category": "api-contract",
+  "trigger": "break exits loop on first attach skipping rest",
+  "guard_missing": "remove break or filter before loop",
+  "root_cause": "Break exits loop on first attach skipping rest",
+  "example": "second volume attach never processed",
+  "fix_example": "Remove break or filter before loop",
+  "trap": "single attach per loop",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "libopenstorage/cloudops",
+    "pr_number": 157,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nrevanna (Apache-2.0); verbatim comment not stored. Source: https://github.com/libopenstorage/cloudops/pull/157#discussion_r1425570493 at oracle/oracle.go:438.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

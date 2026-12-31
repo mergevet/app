@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-permission-mode-accepts-arbitrary-string-rust",
+  "bank": "production",
+  "language": "Rust",
+  "class": "permission-mode-accepts-arbitrary-string",
+  "category": "security",
+  "trigger": "permission mode accepted as arbitrary string",
+  "guard_missing": "validate permission mode against known values",
+  "root_cause": "Permission mode accepted as arbitrary string",
+  "example": "unknown mode falls back to unsafe default",
+  "fix_example": "Validate permission mode against known values",
+  "trap": "clients send only valid modes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "marcinbunsch/overseer",
+    "pr_number": 18,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/marcinbunsch/overseer/pull/18#discussion_r3652584954 at crates/overseer-http/src/api_v1/sessions.rs:52. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/marcinbunsch/overseer/pull/37#discussion_r3878220776 at src/renderer/stores/ConfigStore.ts:203.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

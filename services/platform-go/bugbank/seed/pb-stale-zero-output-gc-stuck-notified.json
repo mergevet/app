@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-zero-output-gc-stuck-notified",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stale-zero-output-gc-stuck-notified",
+  "category": "data-integrity",
+  "trigger": "stale zero output gc leaves shard stuck notified",
+  "guard_missing": "recheck pending state before publishing",
+  "root_cause": "Stale zero output gc leaves shard stuck notified",
+  "example": "shard remains notified without progress",
+  "fix_example": "Recheck pending state before publishing",
+  "trap": "single worker ordering",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pingcap/ticse",
+    "pr_number": 7466,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by coocood (Apache-2.0); verbatim comment not stored. Source: https://github.com/pingcap/ticse/pull/7466#discussion_r5028143859 at components/kvengine/src/compaction.rs:4365.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

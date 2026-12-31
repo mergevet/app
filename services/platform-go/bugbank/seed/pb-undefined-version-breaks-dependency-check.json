@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-undefined-version-breaks-dependency-check",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "undefined-version-breaks-dependency-check",
+  "category": "api-contract",
+  "trigger": "version undefined passed to dependency check",
+  "guard_missing": "validate version present before comparison",
+  "root_cause": "Version undefined passed to dependency check",
+  "example": "dependency check fails for missing version",
+  "fix_example": "Validate version present before comparison",
+  "trap": "version always resolved",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nearform/mira",
+    "pr_number": 134,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by frikille (NOASSERTION); verbatim comment not stored. Source: https://github.com/nearform/mira/pull/134#discussion_r509936999 at src/version.ts:35.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

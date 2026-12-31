@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-reused-exec-state-returns-stale-result",
+  "bank": "production",
+  "language": "Python",
+  "class": "reused-exec-state-returns-stale-result",
+  "category": "error-handling",
+  "trigger": "exec failure before guest command starts reused across invocations",
+  "guard_missing": "isolate per-invocation state and fail on exec error",
+  "root_cause": "Exec failure before guest command starts reused across invocations",
+  "example": "failed exec returns prior invocation output",
+  "fix_example": "Isolate per-invocation state and fail on exec error",
+  "trap": "guest command always starts",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "canonical/ubuntu-pro-client",
+    "pr_number": 3626,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/canonical/ubuntu-pro-client/pull/3626#discussion_r4224095095 at features/steps/lxd_guest.py:7.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

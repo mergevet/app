@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-setup-failure-not-rolled-back",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "setup-failure-not-rolled-back",
+  "category": "error-handling",
+  "trigger": "autopilot setup update rejects leaving config applied",
+  "guard_missing": "roll back prior config when setup fails",
+  "root_cause": "Autopilot setup update rejects leaving config applied",
+  "example": "failed setup leaves autopilot enabled",
+  "fix_example": "Roll back prior config when setup fails",
+  "trap": "setup always succeeds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/vscode-azureresourcegroups",
+    "pr_number": 1939,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nturinski (MIT); verbatim comment not stored. Source: https://github.com/microsoft/vscode-azureresourcegroups/pull/1939#discussion_r4591472738 at src/webviews/copilotOnRails/extension/autopilot.ts:297.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-host-normalization-bypassed",
+  "bank": "production",
+  "language": "Python",
+  "class": "host-normalization-bypassed",
+  "category": "security",
+  "trigger": "host normalization bypassed via trailing unicode or encoding",
+  "guard_missing": "normalize idna and trailing dots before allowlist",
+  "root_cause": "Host normalization bypassed via trailing unicode or encoding",
+  "example": "crafted host bypasses allowed host check",
+  "fix_example": "Normalize idna and trailing dots before allowlist",
+  "trap": "hosts ascii lowercase in tests",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hybroai/a2a-adapter",
+    "pr_number": 139,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kevinlu310 (Apache-2.0); verbatim comment not stored. Source: https://github.com/hybroai/a2a-adapter/pull/139#discussion_r4956349206 at a2a_adapter/integrations/openclaw.py:170.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python",
+      "url-allowlist"
+    ]
+  }
+}

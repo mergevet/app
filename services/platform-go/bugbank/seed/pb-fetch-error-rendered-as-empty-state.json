@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fetch-error-rendered-as-empty-state",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "fetch-error-rendered-as-empty-state",
+  "category": "error-handling",
+  "trigger": "releases fetch failure displays none yet empty state",
+  "guard_missing": "render error state separately from empty state",
+  "root_cause": "Releases fetch failure displays none yet empty state",
+  "example": "network failure looks like no releases exist",
+  "fix_example": "Render error state separately from empty state",
+  "trap": "empty and error paths tested separately",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "calkit/calkit-cloud",
+    "pr_number": 618,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/calkit/calkit-cloud/pull/618#discussion_r3471445707 at frontend/src/components/Releases/ArtifactReleasesPanel.tsx:157.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

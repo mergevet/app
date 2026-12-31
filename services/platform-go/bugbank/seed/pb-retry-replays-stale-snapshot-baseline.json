@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-replays-stale-snapshot-baseline",
+  "bank": "production",
+  "language": "Python",
+  "class": "retry-replays-stale-snapshot-baseline",
+  "category": "data-integrity",
+  "trigger": "automatic lua rerun after connection failure reuses advanced baseline",
+  "guard_missing": "make write replay idempotent or reset snapshot baseline",
+  "root_cause": "Automatic lua rerun after connection failure reuses advanced baseline",
+  "example": "lost response retry returns empty result after baseline moved",
+  "fix_example": "Make write replay idempotent or reset snapshot baseline",
+  "trap": "lua script is pure read with no state mutation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lmwilki/civ6-mcp",
+    "pr_number": 62,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/lmwilki/civ6-mcp/pull/62#discussion_r5099587443 at src/civ_mcp/replay_capture.py:97.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

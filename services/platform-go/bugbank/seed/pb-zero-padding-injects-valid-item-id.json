@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zero-padding-injects-valid-item-id",
+  "bank": "production",
+  "language": "Python",
+  "class": "zero-padding-injects-valid-item-id",
+  "category": "security",
+  "trigger": "short candidate list zero-padded although zero is valid item id",
+  "guard_missing": "mask padded positions during evaluation or forbid zero id",
+  "root_cause": "Short candidate list zero-padded although zero is valid item id",
+  "example": "recommendation evaluation scores item zero never actually recommended",
+  "fix_example": "Mask padded positions during evaluation or forbid zero id",
+  "trap": "item ids start at one so zero reserved sentinel",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "RUCAIBox/RecBole3.0",
+    "pr_number": 28,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/RUCAIBox/RecBole3.0/pull/28#discussion_r3406947072 at src/recbole3/model/agentcfpp/pipeline.py:113.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

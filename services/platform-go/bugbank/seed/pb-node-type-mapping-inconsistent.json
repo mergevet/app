@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-node-type-mapping-inconsistent",
+  "bank": "production",
+  "language": "Python",
+  "class": "node-type-mapping-inconsistent",
+  "category": "data-integrity",
+  "trigger": "node type mapping diverges from discovery responder",
+  "guard_missing": "share one node type mapping table",
+  "root_cause": "Node type mapping diverges from discovery responder",
+  "example": "repeater advertised with wrong type",
+  "fix_example": "Share one node type mapping table",
+  "trap": "mapping tested in one module only",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openhop-dev/openhop_core",
+    "pr_number": 19,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/openhop-dev/openhop_core/pull/19#discussion_r2569954148 at examples/discover_nodes.py:62.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

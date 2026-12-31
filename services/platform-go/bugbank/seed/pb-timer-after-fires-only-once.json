@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-timer-after-fires-only-once",
+  "bank": "production",
+  "language": "Rust",
+  "class": "timer-after-fires-only-once",
+  "category": "concurrency",
+  "trigger": "timer after callback fires only once",
+  "guard_missing": "reschedule or use repeating timer",
+  "root_cause": "Timer after callback fires only once",
+  "example": "periodic test relying on repeated firing fails",
+  "fix_example": "Reschedule or use repeating timer",
+  "trap": "timer used for one-shot delays only",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "fluvio-community/future-aio",
+    "pr_number": 258,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by morenol (Apache-2.0); verbatim comment not stored. Source: https://github.com/fluvio-community/future-aio/pull/258#discussion_r1595659747 at src/timer.rs:31.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

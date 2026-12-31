@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ownership-cycle-prevents-service-shutdown",
+  "bank": "production",
+  "language": "Rust",
+  "class": "ownership-cycle-prevents-service-shutdown",
+  "category": "resource-lifecycle",
+  "trigger": "shared slot strongly owns service constructed with slot clone",
+  "guard_missing": "make callback own weak or narrow handle back",
+  "root_cause": "Shared slot strongly owns service constructed with slot clone",
+  "example": "embedded runtime restart keeps coordinator alive",
+  "fix_example": "Make callback own weak or narrow handle back",
+  "trap": "slot cleared during shutdown before join",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "apilots/talos",
+    "pr_number": 322,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by xuvyn (MIT); verbatim comment not stored. Source: https://github.com/apilots/talos/pull/322#discussion_r4973496079 at talos-rs/crates/orchestration/service/src/turn/service.rs:58.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

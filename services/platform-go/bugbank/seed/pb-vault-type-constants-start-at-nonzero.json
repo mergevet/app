@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-vault-type-constants-start-at-nonzero",
+  "bank": "production",
+  "language": "Go",
+  "class": "vault-type-constants-start-at-nonzero",
+  "category": "api-contract",
+  "trigger": "enum constants start at one breaking stored zero values",
+  "guard_missing": "keep zero value as valid default type",
+  "root_cause": "Enum constants start at one breaking stored zero values",
+  "example": "existing vault entries fail type compatibility",
+  "fix_example": "Keep zero value as valid default type",
+  "trap": "all vault entries rewritten on upgrade",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aerium-network/aerium",
+    "pr_number": 10,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/aerium-network/aerium/pull/10#discussion_r2423940822 at wallet/vault/vault.go:62.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

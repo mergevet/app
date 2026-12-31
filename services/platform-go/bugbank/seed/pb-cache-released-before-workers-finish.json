@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cache-released-before-workers-finish",
+  "bank": "production",
+  "language": "Python",
+  "class": "cache-released-before-workers-finish",
+  "category": "resource-lifecycle",
+  "trigger": "task error triggers cleanup before sibling tasks complete",
+  "guard_missing": "await all participant tasks before releasing resources",
+  "root_cause": "Task error triggers cleanup before sibling tasks complete",
+  "example": "failing participant loses cache used by running peers",
+  "fix_example": "Await all participant tasks before releasing resources",
+  "trap": "gather cancels all tasks simultaneously",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "PrincetonUniversity/PsyNeuLink",
+    "pr_number": 3619,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by davidt0x (Apache-2.0); verbatim comment not stored. Source: https://github.com/PrincetonUniversity/PsyNeuLink/pull/3619#discussion_r4017528707 at psyneulink/core/compositions/hierarchical/distributedestep.py:211.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-conflict-parsing-misreported",
+  "bank": "production",
+  "language": "Rust",
+  "class": "empty-conflict-parsing-misreported",
+  "category": "api-contract",
+  "trigger": "empty merge tree parse output shown as conflict",
+  "guard_missing": "treat unparsable empty output as no conflicts",
+  "root_cause": "Empty merge tree parse output shown as conflict",
+  "example": "clean merge reported as conflicting",
+  "fix_example": "Treat unparsable empty output as no conflicts",
+  "trap": "conflicts always nonempty",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "marcinbunsch/overseer",
+    "pr_number": 6,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/marcinbunsch/overseer/pull/6#discussion_r2819372318 at crates/overseer-core/src/git/merge.rs:173.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

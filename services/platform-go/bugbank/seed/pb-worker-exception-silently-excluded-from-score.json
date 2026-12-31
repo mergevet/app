@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-worker-exception-silently-excluded-from-score",
+  "bank": "production",
+  "language": "Python",
+  "class": "worker-exception-silently-excluded-from-score",
+  "category": "error-handling",
+  "trigger": "failed worker question skipped without failing run or scoring zero",
+  "guard_missing": "raise or score zero when any worker failure occurs",
+  "root_cause": "Failed worker question skipped without failing run or scoring zero",
+  "example": "single round benchmark reports high score omitting failed question",
+  "fix_example": "Raise or score zero when any worker failure occurs",
+  "trap": "failures deliberately excluded and reported separately",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NVIDIA/auto-ontology-eval",
+    "pr_number": 78,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by liavnave (Apache-2.0); verbatim comment not stored. Source: https://github.com/NVIDIA/auto-ontology-eval/pull/78#discussion_r4665412327 at conversation/beam_benchmark/run.py:353.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

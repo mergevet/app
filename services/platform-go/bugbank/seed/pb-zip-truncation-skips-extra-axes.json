@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zip-truncation-skips-extra-axes",
+  "bank": "production",
+  "language": "Python",
+  "class": "zip-truncation-skips-extra-axes",
+  "category": "api-contract",
+  "trigger": "zip trims axes slice to fewer labels",
+  "guard_missing": "iterate all axes even without matching labels",
+  "root_cause": "Zip trims axes slice to fewer labels",
+  "example": "third axis remains unlabeled",
+  "fix_example": "Iterate all axes even without matching labels",
+  "trap": "label count matches axes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pyxem/kikuchipy",
+    "pr_number": 792,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/pyxem/kikuchipy/pull/792#discussion_r3290328386 at tests/test_draw/test_ebsd_detector_plots.py:272.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

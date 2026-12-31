@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unlabeled-interactions-treated-as-positive-memory",
+  "bank": "production",
+  "language": "Python",
+  "class": "unlabeled-interactions-treated-as-positive-memory",
+  "category": "data-integrity",
+  "trigger": "every history item appended as liked regardless label",
+  "guard_missing": "filter or label interactions by actual feedback",
+  "root_cause": "Every history item appended as liked regardless label",
+  "example": "disliked items enter initial memory as positive",
+  "fix_example": "Filter or label interactions by actual feedback",
+  "trap": "history contains only liked items",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "RUCAIBox/RecBole3.0",
+    "pr_number": 24,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/RUCAIBox/RecBole3.0/pull/24#discussion_r3374477340 at src/recbole3/model/starec/model.py:127.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

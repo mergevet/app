@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tuple-source-bindings-assume-source-file",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "tuple-source-bindings-assume-source-file",
+  "category": "api-contract",
+  "trigger": "tuple source binding assumes substituted node attached to source file",
+  "guard_missing": "handle synthetic nodes without source file",
+  "root_cause": "Tuple source binding assumes substituted node attached to source file",
+  "example": "generated type node crashes binding extraction",
+  "fix_example": "Handle synthetic nodes without source file",
+  "trap": "all nodes parsed from source files",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "michaldudak/typescript-api-extractor",
+    "pr_number": 142,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/michaldudak/typescript-api-extractor/pull/142#discussion_r3593939589 at src/parsers/typeResolvers/tupleTypeResolver.ts:234.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

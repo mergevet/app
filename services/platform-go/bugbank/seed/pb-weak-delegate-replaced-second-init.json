@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-weak-delegate-replaced-second-init",
+  "bank": "production",
+  "language": "Rust",
+  "class": "weak-delegate-replaced-second-init",
+  "category": "resource-lifecycle",
+  "trigger": "second initialization replaces weak delegate and old target deallocates",
+  "guard_missing": "make initialization idempotent and retain previous delegate",
+  "root_cause": "Second initialization replaces weak delegate and old target deallocates",
+  "example": "second window setup silently breaks notification click routing",
+  "fix_example": "Make initialization idempotent and retain previous delegate",
+  "trap": "initializer guaranteed called once per process",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "marcinbunsch/overseer",
+    "pr_number": 35,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/marcinbunsch/overseer/pull/35#discussion_r3712637982 at src-tauri/src/notifications_macos.rs:146.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-error-result-without-response-renders-empty",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "error-result-without-response-renders-empty",
+  "category": "error-handling",
+  "trigger": "error result has null response so page renders empty view",
+  "guard_missing": "check error field and show failure state instead rendering",
+  "root_cause": "Error result has null response so page renders empty view",
+  "example": "registry lookup failure displays blank server details page",
+  "fix_example": "Check error field and show failure state instead rendering",
+  "trap": "getServerDetails error always accompanied by response object",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "stacklok/toolhive-cloud-ui",
+    "pr_number": 474,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/stacklok/toolhive-cloud-ui/pull/474#discussion_r3066060947 at src/app/catalog/[repoName]/[serverName]/[version]/actions.ts:16.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

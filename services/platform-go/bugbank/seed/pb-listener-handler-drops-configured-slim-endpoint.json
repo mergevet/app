@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-listener-handler-drops-configured-slim-endpoint",
+  "bank": "production",
+  "language": "Rust",
+  "class": "listener-handler-drops-configured-slim-endpoint",
+  "category": "api-contract",
+  "trigger": "unicast listener constructs handler with slim None ignoring configured endpoint",
+  "guard_missing": "pass configured slim endpoint into unicast listener handler",
+  "root_cause": "Unicast listener constructs handler with slim None ignoring configured endpoint",
+  "example": "tasks over unicast route to localhost instead configured slim node",
+  "fix_example": "Pass configured slim endpoint into unicast listener handler",
+  "trap": "unicast listener intentionally uses default slim node",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "a2aproject/agentbridge",
+    "pr_number": 190,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/a2aproject/agentbridge/pull/190#discussion_r4886627770 at crates/agentbridge_cli/src/commands/register.rs:1068.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

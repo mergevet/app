@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-published-wav-left-to-temp-guard",
+  "bank": "production",
+  "language": "Rust",
+  "class": "published-wav-left-to-temp-guard",
+  "category": "resource-lifecycle",
+  "trigger": "temp file guard still owns wav after publish succeeds",
+  "guard_missing": "release temp guard ownership after publish",
+  "root_cause": "Temp file guard still owns wav after publish succeeds",
+  "example": "published recording deleted when guard drops",
+  "fix_example": "Release temp guard ownership after publish",
+  "trap": "guard only runs on early error paths",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "getdictus/dictus-desktop",
+    "pr_number": 143,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Pivii (MIT); verbatim comment not stored. Source: https://github.com/getdictus/dictus-desktop/pull/143#discussion_r5052454947 at src-tauri/src/actions.rs:335.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

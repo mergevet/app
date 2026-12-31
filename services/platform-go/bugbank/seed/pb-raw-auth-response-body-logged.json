@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-raw-auth-response-body-logged",
+  "bank": "production",
+  "language": "Python",
+  "class": "raw-auth-response-body-logged",
+  "category": "security",
+  "trigger": "logging raw token-endpoint response body exposes OAuth secrets",
+  "guard_missing": "log only status metadata or redacted truncated body",
+  "root_cause": "Logging raw token-endpoint response body exposes OAuth secrets",
+  "example": "token exchange logs response containing OAuth secret into logs",
+  "fix_example": "Log only status metadata or redacted truncated body",
+  "trap": "response body known free of credentials or redacted",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "calkit/calkit-cloud",
+    "pr_number": 652,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/calkit/calkit-cloud/pull/652#discussion_r3641665838 at backend/app/zotero.py:50.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python",
+      "token-redaction"
+    ]
+  }
+}

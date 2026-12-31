@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-negative-page-number-cast-wraps-token",
+  "bank": "production",
+  "language": "Rust",
+  "class": "negative-page-number-cast-wraps-token",
+  "category": "api-contract",
+  "trigger": "negative stored page number cast to unsigned produces huge token",
+  "guard_missing": "reject negative page with checked unsigned conversion",
+  "root_cause": "Negative stored page number cast to unsigned produces huge token",
+  "example": "corrupted negative page yields wrapped cursor breaking pagination",
+  "fix_example": "Reject negative page with checked unsigned conversion",
+  "trap": "page numbers constrained non-negative by schema",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "element-hq/neutrino",
+    "pr_number": 12,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/element-hq/neutrino/pull/12#discussion_r3266083694 at crates/neutrino-store-sqlite/src/store/events.rs:262. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/element-hq/neutrino/pull/12#discussion_r3266083670 at crates/neutrino-store-sqlite/src/store/events.rs:157.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

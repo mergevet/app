@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rolling-upgrade-pins-follower-log-gc",
+  "bank": "production",
+  "language": "Rust",
+  "class": "rolling-upgrade-pins-follower-log-gc",
+  "category": "resource-lifecycle",
+  "trigger": "ingest during rolling upgrade pins follower log gc",
+  "guard_missing": "handle old format ingest without pinning gc during upgrade",
+  "root_cause": "Ingest during rolling upgrade pins follower log gc",
+  "example": "follower log retained forever after rolling upgrade",
+  "fix_example": "Handle old format ingest without pinning gc during upgrade",
+  "trap": "homogeneous cluster versions",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pingcap/ticse",
+    "pr_number": 6930,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by hbisheng (Apache-2.0); verbatim comment not stored. Source: https://github.com/pingcap/ticse/pull/6930#discussion_r5011644724 at components/rfstore/src/store/raft_log_backup/exporting/state.rs:84.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-exception-message-drops-placeholders",
+  "bank": "production",
+  "language": "Python",
+  "class": "exception-message-drops-placeholders",
+  "category": "error-handling",
+  "trigger": "message formats only one of several placeholders",
+  "guard_missing": "format all placeholders in error message",
+  "root_cause": "Message formats only one of several placeholders",
+  "example": "error shows literal percent placeholders",
+  "fix_example": "Format all placeholders in error message",
+  "trap": "only one placeholder present",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openedx/edx-enterprise",
+    "pr_number": 2702,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/openedx/edx-enterprise/pull/2702#discussion_r4223533359 at enterprise/platform_support/enrollments/utils.py:111.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

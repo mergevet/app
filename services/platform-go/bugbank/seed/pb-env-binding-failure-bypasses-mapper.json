@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-env-binding-failure-bypasses-mapper",
+  "bank": "production",
+  "language": "Rust",
+  "class": "env-binding-failure-bypasses-mapper",
+  "category": "api-contract",
+  "trigger": "feature-off harness fails env parsing and bypasses mapper",
+  "guard_missing": "validate binding config before dispatch",
+  "root_cause": "Feature-off harness fails env parsing and bypasses mapper",
+  "example": "human binding env breaks feature disabled harness",
+  "fix_example": "Validate binding config before dispatch",
+  "trap": "env var only set when feature enabled",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "a2aproject/agentbridge",
+    "pr_number": 190,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/a2aproject/agentbridge/pull/190#discussion_r4886627859 at crates/agentbridge_cli/src/commands/delegate.rs:150.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

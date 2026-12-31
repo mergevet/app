@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unbounded-exit-request-blocks-claim-release",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unbounded-exit-request-blocks-claim-release",
+  "category": "resource-lifecycle",
+  "trigger": "exit path awaits request without timeout before releasing folder claim",
+  "guard_missing": "timeout request and release claim in finally regardless",
+  "root_cause": "Exit path awaits request without timeout before releasing folder claim",
+  "example": "hung romm server keeps folder claim locked after emulator exits",
+  "fix_example": "Timeout request and release claim in finally regardless",
+  "trap": "server always responds before emulator exit completes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rommapp/desktop",
+    "pr_number": 28,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/rommapp/desktop/pull/28#discussion_r4099753204 at src/main/standalone/probe.ts:110.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

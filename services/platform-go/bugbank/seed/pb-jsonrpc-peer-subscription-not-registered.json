@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-jsonrpc-peer-subscription-not-registered",
+  "bank": "production",
+  "language": "Go",
+  "class": "jsonrpc-peer-subscription-not-registered",
+  "category": "api-contract",
+  "trigger": "subscription for JSONRPC peer stored outside session manager map",
+  "guard_missing": "register peer subscription in session manager before notify broadcast",
+  "root_cause": "Subscription for JSONRPC peer stored outside session manager map",
+  "example": "notifications never reach JSONRPC peers because lookup map lacks entry",
+  "fix_example": "Register peer subscription in session manager before notify broadcast",
+  "trap": "notifyPeerSubs handles JSONRPC peers separately by design",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lbryio/herald.go",
+    "pr_number": 76,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by moodyjon (MIT); verbatim comment not stored. Source: https://github.com/lbryio/herald.go/pull/76#discussion_r1026987357 at server/jsonrpc_federation.go:36.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "protocol-spec"
+    ]
+  }
+}

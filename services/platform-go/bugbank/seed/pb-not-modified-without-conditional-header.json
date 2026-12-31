@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-not-modified-without-conditional-header",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "not-modified-without-conditional-header",
+  "category": "api-contract",
+  "trigger": "304 response handled as not modified without request condition",
+  "guard_missing": "treat unconditional 304 as error",
+  "root_cause": "304 response handled as not modified without request condition",
+  "example": "fresh fetch returns cached empty body",
+  "fix_example": "Treat unconditional 304 as error",
+  "trap": "server only sends 304 conditionally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "spotify/confidence-resolver",
+    "pr_number": 742,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nicklasl (Apache-2.0); verbatim comment not stored. Source: https://github.com/spotify/confidence-resolver/pull/742#discussion_r4824998201 at openfeature-provider/js/src/cdn/fetcher.ts:109.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

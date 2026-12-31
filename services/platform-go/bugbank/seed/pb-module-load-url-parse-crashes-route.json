@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-module-load-url-parse-crashes-route",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "module-load-url-parse-crashes-route",
+  "category": "api-contract",
+  "trigger": "invalid base url throws at module evaluation breaking whole route",
+  "guard_missing": "parse lazily inside handler and validate configuration",
+  "root_cause": "Invalid base url throws at module evaluation breaking whole route",
+  "example": "misconfigured auth url makes token refresh route fail to load",
+  "fix_example": "Parse lazily inside handler and validate configuration",
+  "trap": "environment url always validated at build time",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "stacklok/toolhive-cloud-ui",
+    "pr_number": 418,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/stacklok/toolhive-cloud-ui/pull/418#discussion_r2919076641 at src/app/api/auth/token-refresh/route.ts:7.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

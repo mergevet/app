@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unvalidated-name-in-cleanup-command-rust",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unvalidated-name-in-cleanup-command",
+  "category": "api-contract",
+  "trigger": "policy comparison includes key names so rows sharing reference reject",
+  "guard_missing": "compare only selecting attributes excluding credential identifiers",
+  "root_cause": "Policy comparison includes key names so rows sharing reference reject",
+  "example": "two tenants keys under one router reference cannot coexist",
+  "fix_example": "Compare only selecting attributes excluding credential identifiers",
+  "trap": "credentials deliberately scoped uniquely per reference",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "praxis-proxy/policy",
+    "pr_number": 483,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by araujof (Apache-2.0); verbatim comment not stored. Source: https://github.com/praxis-proxy/policy/pull/483#discussion_r5021005097 at crates/ppe-core/src/assertions/config.rs:131.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

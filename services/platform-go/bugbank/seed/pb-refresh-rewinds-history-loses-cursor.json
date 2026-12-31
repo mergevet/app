@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-refresh-rewinds-history-loses-cursor",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "refresh-rewinds-history-loses-cursor",
+  "category": "data-integrity",
+  "trigger": "same-generation empty or shorter page overwrites cached history",
+  "guard_missing": "cursor retained until an explicit clear is confirmed",
+  "root_cause": "Same-generation empty or shorter page overwrites cached history",
+  "example": "reconnect refresh replaces cached twenty with empty page rewinding cursor",
+  "fix_example": "Ensure the cursor is retained until an explicit clear is confirmed",
+  "trap": "new generation explicitly clears stale records",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "apilots/talos",
+    "pr_number": 350,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by xuvyn (MIT); verbatim comment not stored. Source: https://github.com/apilots/talos/pull/350#discussion_r5054147508 at talos-app/web/src/features/chat/session-history-pages.ts:55.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

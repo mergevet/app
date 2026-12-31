@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-scoring-path-skips-chat-template-tokenization",
+  "bank": "production",
+  "language": "Python",
+  "class": "scoring-path-skips-chat-template-tokenization",
+  "category": "api-contract",
+  "trigger": "scoring bypasses tokenizer chat template application",
+  "guard_missing": "apply chat template in scoring tokenization path",
+  "root_cause": "Scoring bypasses tokenizer chat template application",
+  "example": "scores computed on raw text differ from serving",
+  "fix_example": "Apply chat template in scoring tokenization path",
+  "trap": "inputs already template formatted",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "IINemo/lm-polygraph",
+    "pr_number": 466,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ArtemVazh (MIT); verbatim comment not stored. Source: https://github.com/IINemo/lm-polygraph/pull/466#discussion_r3904328332 at src/lm_polygraph/stat_calculators/energy.py:169.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-branch-name-silently-created",
+  "bank": "production",
+  "language": "Rust",
+  "class": "empty-branch-name-silently-created",
+  "category": "api-contract",
+  "trigger": "empty branch name accepted and created",
+  "guard_missing": "reject empty branch names before creation",
+  "root_cause": "Empty branch name accepted and created",
+  "example": "blank branch record created in repository",
+  "fix_example": "Reject empty branch names before creation",
+  "trap": "parser filters empty names already",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jdx/xx",
+    "pr_number": 172,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/jdx/xx/pull/172#discussion_r2749683131 at src/git.rs:919.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-apply-hijacks-machine-on-name-collision",
+  "bank": "production",
+  "language": "Go",
+  "class": "apply-hijacks-machine-on-name-collision",
+  "category": "security",
+  "trigger": "server side apply adopts existing machine with same name",
+  "guard_missing": "check ownership before forced apply",
+  "root_cause": "Server side apply adopts existing machine with same name",
+  "example": "unrelated machine hijacked by new template",
+  "fix_example": "Check ownership before forced apply",
+  "trap": "machine names unique",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "siderolabs/cluster-api-control-plane-provider-talos",
+    "pr_number": 284,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by smira (MPL-2.0); verbatim comment not stored. Source: https://github.com/siderolabs/cluster-api-control-plane-provider-talos/pull/284#discussion_r4436315780 at controllers/taloscontrolplane_controller.go:666.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

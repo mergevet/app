@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-broad-prefix-matches-unrelated-table-errors",
+  "bank": "production",
+  "language": "Python",
+  "class": "broad-prefix-matches-unrelated-table-errors",
+  "category": "error-handling",
+  "trigger": "error prefix also matches unrelated table errors",
+  "guard_missing": "match complete error code for missing table",
+  "root_cause": "Error prefix also matches unrelated table errors",
+  "example": "missing table error treated as absent object",
+  "fix_example": "Match complete error code for missing table",
+  "trap": "only one table error possible",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pysmo/aimbat",
+    "pr_number": 277,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/pysmo/aimbat/pull/277#discussion_r4038783861 at src/aimbat/db.py:99.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

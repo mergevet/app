@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-log-directory-not-created-before-open",
+  "bank": "production",
+  "language": "Python",
+  "class": "log-directory-not-created-before-open",
+  "category": "error-handling",
+  "trigger": "log directory used before existence is checked or created",
+  "guard_missing": "create directory before opening log file",
+  "root_cause": "Log directory used before existence is checked or created",
+  "example": "missing cmor log directory breaks run",
+  "fix_example": "Create directory before opening log file",
+  "trap": "directory created earlier by caller",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "E3SM-Project/e3sm_to_cmip",
+    "pr_number": 301,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/E3SM-Project/e3sm_to_cmip/pull/301#discussion_r2110388309 at e3sm_to_cmip/cmor_handlers/handler.py:313.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

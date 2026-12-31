@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-batch-throws-without-common-attributes",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "batch-throws-without-common-attributes",
+  "category": "error-handling",
+  "trigger": "batch with no common attributes throws",
+  "guard_missing": "allow empty common defaults in batch",
+  "root_cause": "Batch with no common attributes throws",
+  "example": "request with empty model batch throws",
+  "fix_example": "Allow empty common defaults in batch",
+  "trap": "common always populated",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "newrelic/newrelic-telemetry-sdk-node",
+    "pr_number": 48,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by michaelgoin (Apache-2.0); verbatim comment not stored. Source: https://github.com/newrelic/newrelic-telemetry-sdk-node/pull/48#discussion_r610795959 at src/telemetry/events/batch.ts:95.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

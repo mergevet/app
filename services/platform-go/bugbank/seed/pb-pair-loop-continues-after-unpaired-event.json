@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pair-loop-continues-after-unpaired-event",
+  "bank": "production",
+  "language": "Python",
+  "class": "pair-loop-continues-after-unpaired-event",
+  "category": "api-contract",
+  "trigger": "pairing loop continues after unpaired event",
+  "guard_missing": "stop pairing once partner cannot be found",
+  "root_cause": "Pairing loop continues after unpaired event",
+  "example": "later event mismatched with wrong partner",
+  "fix_example": "Stop pairing once partner cannot be found",
+  "trap": "all events have partners",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "opencivicdata/scrapers-us-municipal",
+    "pr_number": 245,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by hancush (MIT); verbatim comment not stored. Source: https://github.com/opencivicdata/scrapers-us-municipal/pull/245#discussion_r298254981 at lametro/events.py:94.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

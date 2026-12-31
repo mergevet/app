@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-per-write-timeout-outlives-task",
+  "bank": "production",
+  "language": "Rust",
+  "class": "per-write-timeout-outlives-task",
+  "category": "data-integrity",
+  "trigger": "per-write timeout permits write all to exceed task deadline",
+  "guard_missing": "enforce total deadline across all writes",
+  "root_cause": "Per-write timeout permits write all to exceed task deadline",
+  "example": "slow harness keeps write alive past task end",
+  "fix_example": "Enforce total deadline across all writes",
+  "trap": "harness drains writes faster than timeout",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "a2aproject/agentbridge",
+    "pr_number": 190,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/a2aproject/agentbridge/pull/190#discussion_r4891458165 at crates/agentbridge_cli/src/commands/harness_delegate.rs:634.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

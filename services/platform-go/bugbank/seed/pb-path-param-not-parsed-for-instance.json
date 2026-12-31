@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-path-param-not-parsed-for-instance",
+  "bank": "production",
+  "language": "Rust",
+  "class": "path-param-not-parsed-for-instance",
+  "category": "api-contract",
+  "trigger": "path parameter passed unchanged to strict id parser",
+  "guard_missing": "parse path segment before instance lookup",
+  "root_cause": "Path parameter passed unchanged to strict id parser",
+  "example": "valid request fails instance id parsing",
+  "fix_example": "Parse path segment before instance lookup",
+  "trap": "parameter already parsed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rustfs/mcp",
+    "pr_number": 119,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rustfs/mcp/pull/119#discussion_r4812420989 at src/server/mod.rs:8033.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

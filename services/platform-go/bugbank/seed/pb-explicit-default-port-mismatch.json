@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-explicit-default-port-mismatch",
+  "bank": "production",
+  "language": "Rust",
+  "class": "explicit-default-port-mismatch",
+  "category": "api-contract",
+  "trigger": "explicit default port differs in url port comparison",
+  "guard_missing": "normalize default ports before comparing origins",
+  "root_cause": "Explicit default port differs in url port comparison",
+  "example": "url with explicit 443 mismatched",
+  "fix_example": "Normalize default ports before comparing origins",
+  "trap": "urls omit default ports",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "linkerdog/rara",
+    "pr_number": 896,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/linkerdog/rara/pull/896#discussion_r4078977430 at src/llm/deepseek_anthropic.rs:68.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-default-client-skips-configured-transport",
+  "bank": "production",
+  "language": "Rust",
+  "class": "default-client-skips-configured-transport",
+  "category": "api-contract",
+  "trigger": "default client path ignores configured server transport",
+  "guard_missing": "apply server config to every client construction",
+  "root_cause": "Default client path ignores configured server transport",
+  "example": "configured tls settings unused in from_config path",
+  "fix_example": "Apply server config to every client construction",
+  "trap": "from_config only used with default settings",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "linkerdog/rara",
+    "pr_number": 888,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/linkerdog/rara/pull/888#discussion_r4053158861 at crates/rara-mcp-client/src/lib.rs:88.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

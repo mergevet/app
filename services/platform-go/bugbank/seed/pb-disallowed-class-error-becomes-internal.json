@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-disallowed-class-error-becomes-internal",
+  "bank": "production",
+  "language": "Python",
+  "class": "disallowed-class-error-becomes-internal",
+  "category": "error-handling",
+  "trigger": "permission rejection missing from re-raise tuple becomes internal error",
+  "guard_missing": "include CustomClassNotPermittedError in re-raise tuples everywhere",
+  "root_cause": "Permission rejection missing from re-raise tuple becomes internal error",
+  "example": "disallowed custom evaluator reported as internal server error",
+  "fix_example": "Include CustomClassNotPermittedError in re-raise tuples everywhere",
+  "trap": "all orchestrators share common retry handler wrapper",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GoogleCloudPlatform/evalbench",
+    "pr_number": 851,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by prernakakkar-google (Apache-2.0); verbatim comment not stored. Source: https://github.com/GoogleCloudPlatform/evalbench/pull/851#discussion_r5083676481 at evalbench/eval_service.py:1935.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

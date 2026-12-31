@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-wildcard-mask-misread-as-present",
+  "bank": "production",
+  "language": "Rust",
+  "class": "wildcard-mask-misread-as-present",
+  "category": "error-handling",
+  "trigger": "wildcard mask treated as proof material is configured",
+  "guard_missing": "track material presence separately from mask value",
+  "root_cause": "Wildcard mask treated as proof material is configured",
+  "example": "empty material accepted when wildcard mask given",
+  "fix_example": "Track material presence separately from mask value",
+  "trap": "material always set before mask check",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "andymai/stackchan-kai",
+    "pr_number": 703,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/andymai/stackchan-kai/pull/703#discussion_r5077448404 at crates/stackchan-net/src/config.rs:915.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

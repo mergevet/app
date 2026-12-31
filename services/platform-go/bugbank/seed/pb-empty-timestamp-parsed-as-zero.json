@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-timestamp-parsed-as-zero",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "empty-timestamp-parsed-as-zero",
+  "category": "api-contract",
+  "trigger": "empty timestamp string converted to zero epoch",
+  "guard_missing": "reject empty timestamp before numeric conversion",
+  "root_cause": "Empty timestamp string converted to zero epoch",
+  "example": "record dated nineteen seventy from blank field",
+  "fix_example": "Reject empty timestamp before numeric conversion",
+  "trap": "timestamps always present",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OriginProtocol/ousd.com",
+    "pr_number": 77,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shahthepro (unknown); verbatim comment not stored. Source: https://github.com/OriginProtocol/ousd.com/pull/77#discussion_r1114115201 at pages/proof-of-yield/[timestamp].tsx:27.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cookie-chunks-sorted-lexicographically",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "cookie-chunks-sorted-lexicographically",
+  "category": "security",
+  "trigger": "chunk names sorted with locale compare",
+  "guard_missing": "sort chunk indices numerically",
+  "root_cause": "Chunk names sorted with locale compare",
+  "example": "chunk ten placed before chunk two corrupts jwe",
+  "fix_example": "Sort chunk indices numerically",
+  "trap": "fewer than ten chunks",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "stacklok/toolhive-cloud-ui",
+    "pr_number": 409,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/stacklok/toolhive-cloud-ui/pull/409#discussion_r2911104941 at src/lib/auth/utils.ts:48.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

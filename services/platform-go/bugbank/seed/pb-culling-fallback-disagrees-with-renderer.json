@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-culling-fallback-disagrees-with-renderer",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "culling-fallback-disagrees-with-renderer",
+  "category": "ui-state",
+  "trigger": "culling fallback radius differs from renderer default size",
+  "guard_missing": "share one default size constant between both paths",
+  "root_cause": "Culling fallback radius differs from renderer default size",
+  "example": "self loop culled while still visible on screen",
+  "fix_example": "Share one default size constant between both paths",
+  "trap": "node size always explicitly set",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "FalkorDB/falkordb-canvas",
+    "pr_number": 89,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/FalkorDB/falkordb-canvas/pull/89#discussion_r3160954611 at src/canvas.ts:1147.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

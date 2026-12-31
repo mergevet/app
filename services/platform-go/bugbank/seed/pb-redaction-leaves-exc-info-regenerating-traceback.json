@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-redaction-leaves-exc-info-regenerating-traceback",
+  "bank": "production",
+  "language": "Python",
+  "class": "redaction-leaves-exc-info-regenerating-traceback",
+  "category": "security",
+  "trigger": "formatter checks exc_info before redacted exc_text and rebuilds",
+  "guard_missing": "clear exc_info or redact exception args before formatting",
+  "root_cause": "Formatter checks exc_info before redacted exc_text and rebuilds",
+  "example": "secret in exception message leaks through alternate JSON formatter",
+  "fix_example": "Clear exc_info or redact exception args before formatting",
+  "trap": "formatter always uses precomputed exc_text or clears exc_info",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "canonical/ubuntu-pro-client",
+    "pr_number": 3637,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/canonical/ubuntu-pro-client/pull/3637#discussion_r4419171168 at features/util.py:449.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python",
+      "token-redaction"
+    ]
+  }
+}

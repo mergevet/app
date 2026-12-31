@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-landmarks-file-written-during-analysis",
+  "bank": "production",
+  "language": "Python",
+  "class": "landmarks-file-written-during-analysis",
+  "category": "data-integrity",
+  "trigger": "analysis run regenerates landmarks file",
+  "guard_missing": "skip landmarks generation during analysis only",
+  "root_cause": "Analysis run regenerates landmarks file",
+  "example": "analysis overwrites shared landmarks cache",
+  "fix_example": "Skip landmarks generation during analysis only",
+  "trap": "tests always run generation mode",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tomazc/iCount",
+    "pr_number": 188,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tomazc (NOASSERTION); verbatim comment not stored. Source: https://github.com/tomazc/iCount/pull/188#discussion_r299582788 at iCount/analysis/rnamaps.py:253.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

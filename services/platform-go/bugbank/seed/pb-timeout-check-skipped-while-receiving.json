@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-timeout-check-skipped-while-receiving",
+  "bank": "production",
+  "language": "Rust",
+  "class": "timeout-check-skipped-while-receiving",
+  "category": "concurrency",
+  "trigger": "periodic timeout check skipped while peer keeps sending",
+  "guard_missing": "drive timeout checks independently of receive timeouts",
+  "root_cause": "Periodic timeout check skipped while peer keeps sending",
+  "example": "continuously sending peer suppresses abort deadline",
+  "fix_example": "Drive timeout checks independently of receive timeouts",
+  "trap": "peer stops sending before timeout expires",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "a2aproject/agentbridge",
+    "pr_number": 193,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by muscariello (Apache-2.0); verbatim comment not stored. Source: https://github.com/a2aproject/agentbridge/pull/193#discussion_r4914349970 at crates/agentbridge/src/concord/node.rs:237.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

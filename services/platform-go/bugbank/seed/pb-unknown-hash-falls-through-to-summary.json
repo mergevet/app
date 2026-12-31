@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unknown-hash-falls-through-to-summary",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unknown-hash-falls-through-to-summary",
+  "category": "api-contract",
+  "trigger": "unknown hash flag breaks out of per-word loop",
+  "guard_missing": "reject unknown hash flag before processing",
+  "root_cause": "Unknown hash flag breaks out of per-word loop",
+  "example": "invalid hash option ends as normal summary",
+  "fix_example": "Reject unknown hash flag before processing",
+  "trap": "flag choices validated by argument parser",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Erikgavs/brutecraber",
+    "pr_number": 7,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Erikgavs/brutecraber/pull/7#discussion_r2987771273 at src/main.rs:147.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

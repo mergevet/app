@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unguarded-audiocontext-construction-crashes",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unguarded-audiocontext-construction-crashes",
+  "category": "error-handling",
+  "trigger": "browser audio context created without feature check",
+  "guard_missing": "feature-detect audio context and handle resume errors",
+  "root_cause": "Browser audio context created without feature check",
+  "example": "node or webkit context throws during notification",
+  "fix_example": "Feature-detect audio context and handle resume errors",
+  "trap": "audio api guaranteed in target environment",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "marcinbunsch/overseer",
+    "pr_number": 13,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/marcinbunsch/overseer/pull/13#discussion_r3466943420 at src/renderer/services/notificationService.ts:13.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

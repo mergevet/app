@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-refresh-keeps-stale-expiry",
+  "bank": "production",
+  "language": "Rust",
+  "class": "failed-refresh-keeps-stale-expiry",
+  "category": "data-integrity",
+  "trigger": "failed refresh leaves cached session valid until old expiry",
+  "guard_missing": "recheck expiry after failed refresh",
+  "root_cause": "Failed refresh leaves cached session valid until old expiry",
+  "example": "expired session still used after refresh failure",
+  "fix_example": "Recheck expiry after failed refresh",
+  "trap": "refresh always succeeds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pingcap/ticse",
+    "pr_number": 7574,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by yongman (Apache-2.0); verbatim comment not stored. Source: https://github.com/pingcap/ticse/pull/7574#discussion_r5072255151 at components/cloud/aws/src/util.rs:453.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

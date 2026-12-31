@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-state-capture-after-await",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "stale-state-capture-after-await",
+  "category": "concurrency",
+  "trigger": "state captured before await used after await resolves",
+  "guard_missing": "read fresh state after await completes",
+  "root_cause": "State captured before await used after await resolves",
+  "example": "created group missing from sidebar after refresh",
+  "fix_example": "Read fresh state after await completes",
+  "trap": "state does not change across await",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "FiligranHQ/filigran-ui",
+    "pr_number": 506,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by fred-lr (Apache-2.0); verbatim comment not stored. Source: https://github.com/FiligranHQ/filigran-ui/pull/506#discussion_r4514762290 at packages/filigran-chatbot/src/components/ConversationSidebar.tsx:368.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

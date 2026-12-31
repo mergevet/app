@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-writable-leases-forge-delegate-peer",
+  "bank": "production",
+  "language": "Rust",
+  "class": "writable-leases-forge-delegate-peer",
+  "category": "security",
+  "trigger": "delegate resolver trusts lease file writable by harness",
+  "guard_missing": "verify lease ownership or sign peer identity",
+  "root_cause": "Delegate resolver trusts lease file writable by harness",
+  "example": "forged lease points listener at attacker slim node",
+  "fix_example": "Verify lease ownership or sign peer identity",
+  "trap": "lease directory not writable by harness",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "a2aproject/agentbridge",
+    "pr_number": 190,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/a2aproject/agentbridge/pull/190#discussion_r4874164135 at crates/agentbridge_cli/src/commands/harness_delegate.rs:370.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

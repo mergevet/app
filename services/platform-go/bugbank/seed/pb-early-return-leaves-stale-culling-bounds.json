@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-early-return-leaves-stale-culling-bounds",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "early-return-leaves-stale-culling-bounds",
+  "category": "data-integrity",
+  "trigger": "zero sized canvas returns without clearing previous culling bounds",
+  "guard_missing": "reset or recompute culling bounds when transform invalid",
+  "root_cause": "Zero sized canvas returns without clearing previous culling bounds",
+  "example": "collapsed canvas resumes with stale bounds hiding visible nodes",
+  "fix_example": "Reset or recompute culling bounds when transform invalid",
+  "trap": "stale bounds harmlessly conservative until next update",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "FalkorDB/falkordb-canvas",
+    "pr_number": 89,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/FalkorDB/falkordb-canvas/pull/89#discussion_r3160638998 at src/canvas.ts:1077.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

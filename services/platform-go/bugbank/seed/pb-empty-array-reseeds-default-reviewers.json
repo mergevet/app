@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-array-reseeds-default-reviewers",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "empty-array-reseeds-default-reviewers",
+  "category": "api-contract",
+  "trigger": "empty config array treated as unset and reseeded",
+  "guard_missing": "distinguish absent config from empty array",
+  "root_cause": "Empty config array treated as unset and reseeded",
+  "example": "user-cleared reviewer list restored on init",
+  "fix_example": "Distinguish absent config from empty array",
+  "trap": "config always non-empty",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "marcinbunsch/overseer",
+    "pr_number": 37,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/marcinbunsch/overseer/pull/37#discussion_r3878220740 at src/renderer/stores/GauntletStore.ts:72.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

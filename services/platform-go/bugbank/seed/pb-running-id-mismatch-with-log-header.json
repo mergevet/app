@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-running-id-mismatch-with-log-header",
+  "bank": "production",
+  "language": "Rust",
+  "class": "running-id-mismatch-with-log-header",
+  "category": "data-integrity",
+  "trigger": "running id taken from directory name differs from log header",
+  "guard_missing": "use one authoritative session id source",
+  "root_cause": "Running id taken from directory name differs from log header",
+  "example": "resumed session grouped under wrong id",
+  "fix_example": "Use one authoritative session id source",
+  "trap": "directory name equals header id",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nihen/ah",
+    "pr_number": 66,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/nihen/ah/pull/66#discussion_r4705320053 at src/agents/dsh.rs:658.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

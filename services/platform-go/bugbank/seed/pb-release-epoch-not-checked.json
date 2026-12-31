@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-release-epoch-not-checked",
+  "bank": "production",
+  "language": "Rust",
+  "class": "release-epoch-not-checked",
+  "category": "concurrency",
+  "trigger": "cancel epoch checked on press but not on release",
+  "guard_missing": "check epoch on release path before acting",
+  "root_cause": "Cancel epoch checked on press but not on release",
+  "example": "delayed push-to-talk release cancels wrong recording",
+  "fix_example": "Check epoch on release path before acting",
+  "trap": "release and press handled atomically same thread",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "getdictus/dictus-desktop",
+    "pr_number": 143,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Pivii (MIT); verbatim comment not stored. Source: https://github.com/getdictus/dictus-desktop/pull/143#discussion_r5052454951 at src-tauri/src/transcription_coordinator.rs:431.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

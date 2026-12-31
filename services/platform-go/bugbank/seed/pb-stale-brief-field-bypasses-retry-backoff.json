@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-brief-field-bypasses-retry-backoff",
+  "bank": "production",
+  "language": "Python",
+  "class": "stale-brief-field-bypasses-retry-backoff",
+  "category": "data-integrity",
+  "trigger": "reused field from previous brief survives failed gather",
+  "guard_missing": "reset or validate fields before reusing previous brief",
+  "root_cause": "Reused field from previous brief survives failed gather",
+  "example": "failed empire read skips retry backoff and mixes seeds",
+  "fix_example": "Reset or validate fields before reusing previous brief",
+  "trap": "brief object freshly built each attempt",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lmwilki/civ6-mcp",
+    "pr_number": 63,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/lmwilki/civ6-mcp/pull/63#discussion_r5100273056 at src/civ_mcp/copilot/daemon.py:234.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

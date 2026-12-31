@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-login-shell-failure-returns-empty-list",
+  "bank": "production",
+  "language": "Rust",
+  "class": "login-shell-failure-returns-empty-list",
+  "category": "error-handling",
+  "trigger": "command documented empty on any failure throws on some",
+  "guard_missing": "handle login shell failures consistently",
+  "root_cause": "Command documented empty on any failure throws on some",
+  "example": "failure propagates instead of empty list",
+  "fix_example": "Handle login shell failures consistently",
+  "trap": "login shell always succeeds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "marcinbunsch/overseer",
+    "pr_number": 14,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/marcinbunsch/overseer/pull/14#discussion_r3473305010 at src-tauri/src/git.rs:324.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

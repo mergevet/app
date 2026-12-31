@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cancel-checks-done-not-can-cancel",
+  "bank": "production",
+  "language": "Python",
+  "class": "cancel-checks-done-not-can-cancel",
+  "category": "concurrency",
+  "trigger": "cancel guards on done rather than can-cancel state",
+  "guard_missing": "check can cancel before requesting cancel",
+  "root_cause": "Cancel guards on done rather than can-cancel state",
+  "example": "cancel sent to already cancelling adapter",
+  "fix_example": "Check can cancel before requesting cancel",
+  "trap": "adapters only finished or idle",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hybroai/a2a-adapter",
+    "pr_number": 134,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kevinlu310 (Apache-2.0); verbatim comment not stored. Source: https://github.com/hybroai/a2a-adapter/pull/134#discussion_r4939987139 at a2a_adapter/integrations/omp.py:1464.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}
