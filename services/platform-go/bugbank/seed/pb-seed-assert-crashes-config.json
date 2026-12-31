@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-seed-assert-crashes-config",
+  "bank": "production",
+  "language": "Python",
+  "class": "seed-assert-crashes-config",
+  "category": "security",
+  "trigger": "existing config sets per dataset seed for deterministic loading",
+  "guard_missing": "support seeded rng instead asserting seed none",
+  "root_cause": "existing config sets per dataset seed for deterministic loading because support seeded rng instead asserting seed none",
+  "example": "config load crashes with assertion when seed configured",
+  "fix_example": "support seeded rng instead asserting seed none before the failure occurs",
+  "trap": "configs never specify dataset seed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kaist-ai-bio/kfold",
+    "pr_number": 309,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kaist-ai-bio/kfold/pull/309#discussion_r3224870692 at src/kfold/training/dataset/dataset.py:715.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

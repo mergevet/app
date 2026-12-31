@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-duplicate-parent-ids-bypass-validation",
+  "bank": "production",
+  "language": "Rust",
+  "class": "duplicate-parent-ids-bypass-validation",
+  "category": "api-contract",
+  "trigger": "duplicate host ids in one group merged silently during projection add",
+  "guard_missing": "reject repeated parent identifiers before adding entries",
+  "root_cause": "duplicate host ids in one group merged silently during projection add because reject repeated parent identifiers before adding entries",
+  "example": "two same-id hosts combine children contrary to fail-closed contract",
+  "fix_example": "reject repeated parent identifiers before adding entries before the failure occurs",
+  "trap": "duplicates intentionally merged and documented as additive",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "adachi6k/wsltop",
+    "pr_number": 40,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/adachi6k/wsltop/pull/40#discussion_r3996809534 at src/query_api.rs:104.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

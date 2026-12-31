@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-host-prefix-lookup-ignores-ip-decisions",
+  "bank": "production",
+  "language": "Python",
+  "class": "host-prefix-lookup-ignores-ip-decisions",
+  "category": "api-contract",
+  "trigger": "drop entry with thirty two prefix banned as ip decision",
+  "guard_missing": "include ip decisions when looking up banned status",
+  "root_cause": "drop entry with thirty two prefix banned as ip decision because include ip decisions when looking up banned status",
+  "example": "host entries appear unbanned and retries duplicate decisions",
+  "fix_example": "include ip decisions when looking up banned status before the failure occurs",
+  "trap": "host prefixes always stored as range decisions",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GilbN/geometrikks",
+    "pr_number": 400,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/GilbN/geometrikks/pull/400#discussion_r4438298253 at geometrikks/domain/security/controllers.py:493.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

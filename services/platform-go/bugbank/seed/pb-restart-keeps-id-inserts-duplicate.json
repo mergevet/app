@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-restart-keeps-id-inserts-duplicate",
+  "bank": "production",
+  "language": "Rust",
+  "class": "restart-keeps-id-inserts-duplicate",
+  "category": "resource-lifecycle",
+  "trigger": "client restart after mid cycle error timeout or idle close",
+  "guard_missing": "delete old row or reuse existing id on reconnect",
+  "root_cause": "client restart after mid cycle error timeout or idle close because delete old row or reuse existing id on reconnect",
+  "example": "second row inserted for same client id corrupting bookkeeping",
+  "fix_example": "delete old row or reuse existing id on reconnect before the failure occurs",
+  "trap": "restart always removes previous row",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cipherstash/proxy",
+    "pr_number": 512,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by cipherstash-agent (NOASSERTION); verbatim comment not stored. Source: https://github.com/cipherstash/proxy/pull/512#discussion_r4735251784 at packages/cipherstash-proxy-burn-in/src/client.rs:431.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

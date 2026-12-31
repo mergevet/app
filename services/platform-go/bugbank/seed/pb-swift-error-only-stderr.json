@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-swift-error-only-stderr",
+  "bank": "production",
+  "language": "Rust",
+  "class": "swift-error-only-stderr",
+  "category": "error-handling",
+  "trigger": "message shows stderr only ignoring stdout",
+  "guard_missing": "include stdout in error message when stderr empty",
+  "root_cause": "message shows stderr only ignoring stdout because include stdout in error message when stderr empty",
+  "example": "user sees exit status one with no reason",
+  "fix_example": "include stdout in error message when stderr empty before the failure occurs",
+  "trap": "error message includes stdout output",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "matinzd/paron",
+    "pr_number": 466,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by matinzd (MIT); verbatim comment not stored. Source: https://github.com/matinzd/paron/pull/466#discussion_r5104758397 at crates/paron/src/swift/mod.rs:113.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

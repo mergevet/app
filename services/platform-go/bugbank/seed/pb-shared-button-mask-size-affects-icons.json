@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shared-button-mask-size-affects-icons",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "shared-button-mask-size-affects-icons",
+  "category": "ui-state",
+  "trigger": "mask size changed from cover to contain in shared circle button",
+  "guard_missing": "scope mask change to intended icon or update all callers",
+  "root_cause": "scope mask change to intended icon or update all callers leaves mask size changed from cover to contain in shared",
+  "example": "every icon using shared circle button changes rendered size",
+  "fix_example": "scope mask change to intended icon or update all callers before the failure occurs",
+  "trap": "shared circle button only used by one icon",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "PelagusWallet/pelagus-extension",
+    "pr_number": 478,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/PelagusWallet/pelagus-extension/pull/478#discussion_r2766045938 at ui/components/Shared/SharedCircleButton.tsx:90.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

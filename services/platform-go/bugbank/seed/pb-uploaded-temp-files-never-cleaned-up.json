@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-uploaded-temp-files-never-cleaned-up",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "uploaded-temp-files-never-cleaned-up",
+  "category": "resource-lifecycle",
+  "trigger": "temp file written during upload never removed on success or failure",
+  "guard_missing": "remove temp directory in finally block",
+  "root_cause": "temp file written during upload never removed on success or failure because remove temp directory in finally block",
+  "example": "repeated imports fill disk with abandoned upload temp files",
+  "fix_example": "remove temp directory in finally block before the failure occurs",
+  "trap": "operating system temp cleaner removes files automatically",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lucasx001/password-management",
+    "pr_number": 18,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lucasx001 (unknown); verbatim comment not stored. Source: https://github.com/lucasx001/password-management/pull/18#discussion_r3111732403 at apps/ai-import-service/src/routes/import.routes.ts:133.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

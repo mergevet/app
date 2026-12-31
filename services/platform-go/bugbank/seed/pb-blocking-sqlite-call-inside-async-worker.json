@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-blocking-sqlite-call-inside-async-worker",
+  "bank": "production",
+  "language": "Rust",
+  "class": "blocking-sqlite-call-inside-async-worker",
+  "category": "concurrency",
+  "trigger": "synchronous sqlite execute blocks async runtime thread during busy wait",
+  "guard_missing": "run blocking database work on dedicated blocking thread",
+  "root_cause": "synchronous sqlite execute blocks async runtime thread during busy wait because run blocking database work on dedicated blocking thread",
+  "example": "sqlite contention stalls whole tokio worker for 150 seconds",
+  "fix_example": "run blocking database work on dedicated blocking thread before the failure occurs",
+  "trap": "runtime dedicated single-threaded with no other tasks",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "HeliosSoftware/hfs",
+    "pr_number": 946,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by smunini (MIT); verbatim comment not stored. Source: https://github.com/HeliosSoftware/hfs/pull/946#discussion_r3940741495 at crates/persistence/src/backends/sqlite/bulk_submit.rs:118.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

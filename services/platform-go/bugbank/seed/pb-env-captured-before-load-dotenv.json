@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-env-captured-before-load-dotenv",
+  "bank": "production",
+  "language": "Python",
+  "class": "env-captured-before-load-dotenv",
+  "category": "api-contract",
+  "trigger": "local deployment sets obo client id in dot env file",
+  "guard_missing": "read environment variables after loading dot env",
+  "root_cause": "local deployment sets obo client id in dot env file because read environment variables after loading dot env",
+  "example": "local obo auth settings ignored because captured at import",
+  "fix_example": "read environment variables after loading dot env before the failure occurs",
+  "trap": "dot env loaded before module imports",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/agentic-applications-for-unified-data-foundation-solution-accelerator",
+    "pr_number": 527,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/agentic-applications-for-unified-data-foundation-solution-accelerator/pull/527#discussion_r4103734373 at src/api/python/auth/auth_utils.py:27.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-enumerated-bigint-conversion-amplification",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "enumerated-bigint-conversion-amplification",
+  "category": "security",
+  "trigger": "untrusted certificate contains large enumerated value up to content limit",
+  "guard_missing": "reject oversized enumerated before converting bytes to bigint",
+  "root_cause": "untrusted certificate contains large enumerated value up to content limit because reject oversized enumerated before converting bytes to bigint",
+  "example": "untrusted input triggers large per byte string allocation and cpu",
+  "fix_example": "reject oversized enumerated before converting bytes to bigint before the failure occurs",
+  "trap": "enumeration values always small one byte integers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "PeculiarVentures/asn1-schema",
+    "pr_number": 212,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by microshine (unknown); verbatim comment not stored. Source: https://github.com/PeculiarVentures/asn1-schema/pull/212#discussion_r5001083549 at packages/schema/src/converters.ts:58.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

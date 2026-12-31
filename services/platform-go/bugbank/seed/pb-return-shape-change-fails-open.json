@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-return-shape-change-fails-open",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "return-shape-change-fails-open",
+  "category": "api-contract",
+  "trigger": "function returns original recipe instead of throwing when nothing changed",
+  "guard_missing": "update all callers to check changed flag",
+  "root_cause": "function returns original recipe instead of throwing when nothing changed because update all callers to check changed flag",
+  "example": "embedder ignores changed false and renders rejected recipe",
+  "fix_example": "update all callers to check changed flag before the failure occurs",
+  "trap": "function internal with all call sites updated",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Co-Messi/supercut",
+    "pr_number": 12,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Co-Messi (MIT); verbatim comment not stored. Source: https://github.com/Co-Messi/supercut/pull/12#discussion_r3915549629 at src/director/qc.ts:254.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-isupport-limit-boolean-cast-to-number",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "isupport-limit-boolean-cast-to-number",
+  "category": "api-contract",
+  "trigger": "server advertises hostlen equals two hundred",
+  "guard_missing": "read numeric isupport parameter instead of supports boolean",
+  "root_cause": "server advertises hostlen equals two hundred because read numeric isupport parameter instead of supports boolean",
+  "example": "host length budget becomes one byte truncating hostnames",
+  "fix_example": "read numeric isupport parameter instead of supports boolean before the failure occurs",
+  "trap": "supports returns numeric token value",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amiantos/lurker",
+    "pr_number": 1042,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/amiantos/lurker/pull/1042#discussion_r4181803599 at server/services/bouncer.ts:2956.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-clears-pending-without-applying-permissions",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "retry-clears-pending-without-applying-permissions",
+  "category": "data-integrity",
+  "trigger": "bulk edit disables downloads during plex outage",
+  "guard_missing": "verify permissions applied before clearing pending entry",
+  "root_cause": "bulk edit disables downloads during plex outage because verify permissions applied before clearing pending entry",
+  "example": "retry reports success while downloads still enabled server side",
+  "fix_example": "verify permissions applied before clearing pending entry before the failure occurs",
+  "trap": "sync users failure leaves state unchanged",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nickelsh1ts/streamarr",
+    "pr_number": 900,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/nickelsh1ts/streamarr/pull/900#discussion_r4505149870 at server/lib/plexAccessLost.ts:176.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

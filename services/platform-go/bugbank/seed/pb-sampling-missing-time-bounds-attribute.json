@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sampling-missing-time-bounds-attribute",
+  "bank": "production",
+  "language": "Python",
+  "class": "sampling-missing-time-bounds-attribute",
+  "category": "error-handling",
+  "trigger": "structure module has sampling object without time min max",
+  "guard_missing": "check required attributes and raise descriptive config error",
+  "root_cause": "structure module has sampling object without time min max because check required attributes and raise descriptive config error",
+  "example": "missing fields raise generic attribute error deep in logging",
+  "fix_example": "check required attributes and raise descriptive config error before the failure occurs",
+  "trap": "sampling objects always define time bounds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kaist-ai-bio/kfold",
+    "pr_number": 336,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kaist-ai-bio/kfold/pull/336#discussion_r3503895963 at src/kfold/training/utils/binned_loss_logging.py:41.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

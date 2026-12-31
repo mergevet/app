@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-int32-offset-overflow-large-slab",
+  "bank": "production",
+  "language": "Python",
+  "class": "int32-offset-overflow-large-slab",
+  "category": "data-integrity",
+  "trigger": "rank slab exceeds 8 gib so src offset wraps i32",
+  "guard_missing": "compute and pass offsets as 64 bit integers",
+  "root_cause": "rank slab exceeds 8 gib so src offset wraps i32 because compute and pass offsets as 64 bit integers",
+  "example": "large hidden size causes wrap and wrong memory copied",
+  "fix_example": "compute and pass offsets as 64 bit integers before the failure occurs",
+  "trap": "slab sizes always fit 32 bit offsets",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AMD-AGI/Primus-Turbo",
+    "pr_number": 855,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Xiaoming-AMD (NOASSERTION); verbatim comment not stored. Source: https://github.com/AMD-AGI/Primus-Turbo/pull/855#discussion_r5010744880 at primus_turbo/flydsl/mega/gfx1250/ep_intranode.py:304.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

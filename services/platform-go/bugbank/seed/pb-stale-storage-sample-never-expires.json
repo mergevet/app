@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-storage-sample-never-expires",
+  "bank": "production",
+  "language": "Go",
+  "class": "stale-storage-sample-never-expires",
+  "category": "data-integrity",
+  "trigger": "statfs error after earlier successful storage sample",
+  "guard_missing": "clear ready flag or age sample on refresh failure",
+  "root_cause": "statfs error after earlier successful storage sample because clear ready flag or age sample on refresh failure",
+  "example": "stale storage available value reported indefinitely",
+  "fix_example": "clear ready flag or age sample on refresh failure before the failure occurs",
+  "trap": "storage stat always succeeds after first sample",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "inclusionAI/sandboxd",
+    "pr_number": 163,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by iamWHTWD (Apache-2.0); verbatim comment not stored. Source: https://github.com/inclusionAI/sandboxd/pull/163#discussion_r5011304425 at pkg/resourcemanager/module.go:338.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-overwritten-row-not-detected-cache",
+  "bank": "production",
+  "language": "Go",
+  "class": "overwritten-row-not-detected-cache",
+  "category": "data-integrity",
+  "trigger": "row element overwritten in place then rows set called",
+  "guard_missing": "compare row contents or generation counter on set",
+  "root_cause": "row element overwritten in place then rows set called because compare row contents or generation counter on set",
+  "example": "trace cache misses in place row update showing stale rows",
+  "fix_example": "compare row contents or generation counter on set before the failure occurs",
+  "trap": "rows slice elements never mutated in place",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/doro",
+    "pr_number": 460,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by klarkxy (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/doro/pull/460#discussion_r5102872878 at desktop/trace.go:542.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "http-header-trust"
+    ]
+  }
+}

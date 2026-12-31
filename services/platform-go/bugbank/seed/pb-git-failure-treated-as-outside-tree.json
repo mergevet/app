@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-git-failure-treated-as-outside-tree",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "git-failure-treated-as-outside-tree",
+  "category": "error-handling",
+  "trigger": "git rev parse fails due dubious ownership or missing git",
+  "guard_missing": "distinguish outside work tree from command errors",
+  "root_cause": "git rev parse fails due dubious ownership or missing git because distinguish outside work tree from command errors",
+  "example": "build exits success with null commit and missing governance table",
+  "fix_example": "distinguish outside work tree from command errors before the failure occurs",
+  "trap": "only not a git repository returns exit code",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mbeacom/adrkit",
+    "pr_number": 292,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/mbeacom/adrkit/pull/292#discussion_r4238744857 at packages/portal/src/generate.ts:389.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

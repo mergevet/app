@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-startup-fetch-lacks-timeout-blocks-boot",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "startup-fetch-lacks-timeout-blocks-boot",
+  "category": "concurrency",
+  "trigger": "boot-time data fetch without timeout hangs when API unreachable",
+  "guard_missing": "wrap bootstrap fetch with timeout and warn fallback",
+  "root_cause": "boot-time data fetch without timeout hangs when API unreachable because wrap bootstrap fetch with timeout and warn fallback",
+  "example": "static API hanging blocks server start indefinitely",
+  "fix_example": "wrap bootstrap fetch with timeout and warn fallback before the failure occurs",
+  "trap": "fetch intentionally waits for required data before serving",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "piovium/genius-invokation",
+    "pr_number": 1261,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by xqm32 (AGPL-3.0); verbatim comment not stored. Source: https://github.com/piovium/genius-invokation/pull/1261#discussion_r5065983021 at packages/server/src/services/decks.ts:81.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-await-in-describe-skips-tests",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "await-in-describe-skips-tests",
+  "category": "concurrency",
+  "trigger": "await inside describe callback delays nested registration",
+  "guard_missing": "register nested describes synchronously or await outside",
+  "root_cause": "await inside describe callback delays nested registration because register nested describes synchronously or await outside",
+  "example": "nested tests never registered and silently skipped",
+  "fix_example": "register nested describes synchronously or await outside before the failure occurs",
+  "trap": "vitest awaits describe callbacks before collecting",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openwatersio/slackwater",
+    "pr_number": 487,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/openwatersio/slackwater/pull/487#discussion_r4444824961 at packages/slackwater/test/index.test.ts:116.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-recall-person-assumes-id-matches-name",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "recall-person-assumes-id-matches-name",
+  "category": "data-integrity",
+  "trigger": "household registry id differs from lowercased name",
+  "guard_missing": "resolve id through household registry before querying memories",
+  "root_cause": "household registry id differs from lowercased name because resolve id through household registry before querying memories",
+  "example": "recall person queries wrong namespace and misses stored memories",
+  "fix_example": "resolve id through household registry before querying memories before the failure occurs",
+  "trap": "registry id equals lowercased name",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "BrettKinny/dotty-stackchan",
+    "pr_number": 86,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/BrettKinny/dotty-stackchan/pull/86#discussion_r3287535682 at dotty-pi-ext/src/tools/recall_person.ts:65.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

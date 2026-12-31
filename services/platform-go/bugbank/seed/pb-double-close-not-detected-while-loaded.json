@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-double-close-not-detected-while-loaded",
+  "bank": "production",
+  "language": "Rust",
+  "class": "double-close-not-detected-while-loaded",
+  "category": "concurrency",
+  "trigger": "second close while library loaded not ignored",
+  "guard_missing": "detect double close while library still loaded",
+  "root_cause": "second close while library loaded not ignored because detect double close while library still loaded",
+  "example": "freed memory probed on second close of loaded copy",
+  "fix_example": "detect double close while library still loaded before the failure occurs",
+  "trap": "second close always ignored once library unloaded",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sidick/volamos",
+    "pr_number": 478,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sidick (Apache-2.0); verbatim comment not stored. Source: https://github.com/sidick/volamos/pull/478#discussion_r4740561773 at crates/volamos-core/src/dispatch.rs:2401.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

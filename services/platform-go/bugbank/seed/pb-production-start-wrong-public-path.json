@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-production-start-wrong-public-path",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "production-start-wrong-public-path",
+  "category": "api-contract",
+  "trigger": "start serves index from server public folder",
+  "guard_missing": "resolve built frontend dist path for production",
+  "root_cause": "start serves index from server public folder because resolve built frontend dist path for production",
+  "example": "production start fails outside docker missing index",
+  "fix_example": "resolve built frontend dist path for production before the failure occurs",
+  "trap": "frontend build writes into server public folder",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "piovium/genius-invokation",
+    "pr_number": 1129,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/piovium/genius-invokation/pull/1129#discussion_r4293398933 at packages/server/src/frontend.ts:50.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pending-rpc-never-settles",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "pending-rpc-never-settles",
+  "category": "concurrency",
+  "trigger": "game ends while rpc resolver pending",
+  "guard_missing": "reject pending rpc resolvers when game stops",
+  "root_cause": "game ends while rpc resolver pending because reject pending rpc resolvers when game stops",
+  "example": "awaited rpc promise never resolves",
+  "fix_example": "reject pending rpc resolvers when game stops before the failure occurs",
+  "trap": "game end cancels pending rpcs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "piovium/genius-invokation",
+    "pr_number": 1213,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/piovium/genius-invokation/pull/1213#discussion_r4905119557 at packages/server/src/rooms/player.ts:313.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

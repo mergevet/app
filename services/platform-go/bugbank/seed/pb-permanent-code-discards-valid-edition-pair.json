@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-permanent-code-discards-valid-edition-pair",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "permanent-code-discards-valid-edition-pair",
+  "category": "error-handling",
+  "trigger": "work split leaves valid edition paired with old work id",
+  "guard_missing": "retry or reconcile pair before discarding queued positions",
+  "root_cause": "work split leaves valid edition paired with old work id because retry or reconcile pair before discarding queued positions",
+  "example": "offline queued positions and sessions discarded though edition valid",
+  "fix_example": "retry or reconcile pair before discarding queued positions before the failure occurs",
+  "trap": "permanent refusal codes always invalidate edition",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "chmouel/liseur-sync",
+    "pr_number": 129,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/chmouel/liseur-sync/pull/129#discussion_r4799881592 at internal/webui/static/reader-session-upload.js:11.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

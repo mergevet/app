@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dismiss-five-alerts-clears-hidden",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "dismiss-five-alerts-clears-hidden",
+  "category": "ui-state",
+  "trigger": "dismiss submits every alert id for site",
+  "guard_missing": "only dismiss alerts currently shown",
+  "root_cause": "dismiss submits every alert id for site because only dismiss alerts currently shown",
+  "example": "unseen price or delisting alerts vanish silently",
+  "fix_example": "only dismiss alerts currently shown before the failure occurs",
+  "trap": "dismiss limited to displayed alerts",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 162,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/162#discussion_r5076424250 at plugins/dsh-newapi/src/client/main.tsx:549.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

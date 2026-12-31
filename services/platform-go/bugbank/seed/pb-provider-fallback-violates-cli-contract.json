@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-provider-fallback-violates-cli-contract",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "provider-fallback-violates-cli-contract",
+  "category": "security",
+  "trigger": "requested provider model unavailable triggers cross provider fallback",
+  "guard_missing": "fail when explicit provider model pair unavailable",
+  "root_cause": "requested provider model unavailable triggers cross provider fallback because fail when explicit provider model pair unavailable",
+  "example": "matching billed to provider credentials user did not choose",
+  "fix_example": "fail when explicit provider model pair unavailable before the failure occurs",
+  "trap": "fallback provider same as requested provider",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "review-bench/ReviewBench",
+    "pr_number": 36,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/review-bench/ReviewBench/pull/36#discussion_r4150986448 at scripts/eval/matcher.ts:111.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

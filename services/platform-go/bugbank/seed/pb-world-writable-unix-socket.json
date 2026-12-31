@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-world-writable-unix-socket",
+  "bank": "production",
+  "language": "Go",
+  "class": "world-writable-unix-socket",
+  "category": "security",
+  "trigger": "unix socket chmod world writable",
+  "guard_missing": "restrict socket to owner or group",
+  "root_cause": "unix socket chmod world writable because restrict socket to owner or group",
+  "example": "any local user can send requests and cause denial",
+  "fix_example": "restrict socket to owner or group before the failure occurs",
+  "trap": "socket permissions restricted to owner",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "spiffe/spire-identity-exchange",
+    "pr_number": 64,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/spiffe/spire-identity-exchange/pull/64#discussion_r3413985276 at cmd/spire-server-attestor-spiffe-workload-api/main.go:106.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

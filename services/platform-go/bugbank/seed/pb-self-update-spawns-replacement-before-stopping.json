@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-self-update-spawns-replacement-before-stopping",
+  "bank": "production",
+  "language": "Rust",
+  "class": "self-update-spawns-replacement-before-stopping",
+  "category": "concurrency",
+  "trigger": "update executes regenerated script spawning new binary before stopping current",
+  "guard_missing": "stop old instance or coordinate handoff and report failure",
+  "root_cause": "update executes regenerated script spawning new binary before stopping current because stop old instance or coordinate handoff and report failure",
+  "example": "new agent starts with port conflict failed update still returns success",
+  "fix_example": "stop old instance or coordinate handoff and report failure before the failure occurs",
+  "trap": "new process waits for old to exit by design",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "9SMTM6/shuthost",
+    "pr_number": 46,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-2.0); verbatim comment not stored. Source: https://github.com/9SMTM6/shuthost/pull/46#discussion_r3071892631 at host_agent/src/install/mod.rs:517.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

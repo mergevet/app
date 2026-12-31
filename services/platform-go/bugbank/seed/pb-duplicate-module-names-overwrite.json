@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-duplicate-module-names-overwrite",
+  "bank": "production",
+  "language": "Go",
+  "class": "duplicate-module-names-overwrite",
+  "category": "data-integrity",
+  "trigger": "duplicate module name overwrites file mapping",
+  "guard_missing": "reject duplicate module declarations",
+  "root_cause": "duplicate module name overwrites file mapping because reject duplicate module declarations",
+  "example": "second module silently wins and conversion reports success",
+  "fix_example": "reject duplicate module declarations before the failure occurs",
+  "trap": "duplicate module names rejected",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ymmt2005/goint",
+    "pr_number": 56,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/ymmt2005/goint/pull/56#discussion_r5102855756 at cmd/mutants-to-comments/convert.go:105.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

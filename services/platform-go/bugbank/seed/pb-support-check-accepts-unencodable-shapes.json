@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-support-check-accepts-unencodable-shapes",
+  "bank": "production",
+  "language": "Python",
+  "class": "support-check-accepts-unencodable-shapes",
+  "category": "api-contract",
+  "trigger": "batch 129 sequence 256 head 1 passes support check",
+  "guard_missing": "include scheduler batch limit in support predicate",
+  "root_cause": "batch 129 sequence 256 head 1 passes support check because include scheduler batch limit in support predicate",
+  "example": "automatic dispatch selects flydsl then raises scheduler error",
+  "fix_example": "include scheduler batch limit in support predicate before the failure occurs",
+  "trap": "all supported shapes encodable by persistent forward",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AMD-AGI/Primus-Turbo",
+    "pr_number": 708,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/AMD-AGI/Primus-Turbo/pull/708#discussion_r4714758255 at primus_turbo/pytorch/kernels/attention/attention_flydsl_gfx950_mla_impl.py:95.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

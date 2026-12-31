@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-export-args-silently-ignored",
+  "bank": "production",
+  "language": "Rust",
+  "class": "export-args-silently-ignored",
+  "category": "api-contract",
+  "trigger": "new export args passed without export-sdf flag",
+  "guard_missing": "require export_sdf feature when args supplied",
+  "root_cause": "new export args passed without export-sdf flag because require export_sdf feature when args supplied",
+  "example": "without export flag site simply opens no error",
+  "fix_example": "require export_sdf feature when args supplied before the failure occurs",
+  "trap": "clap rejects args from disabled features",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "open-rmf/rmf_site",
+    "pr_number": 437,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by aaronchongth (Apache-2.0); verbatim comment not stored. Source: https://github.com/open-rmf/rmf_site/pull/437#discussion_r4535386909 at crates/rmf_site_editor/src/lib.rs:108.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

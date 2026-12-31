@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-mcp-install-bypasses-device-task-queue",
+  "bank": "production",
+  "language": "Go",
+  "class": "mcp-install-bypasses-device-task-queue",
+  "category": "concurrency",
+  "trigger": "tool handler calls installer directly bypassing serialized queue and quota",
+  "guard_missing": "enqueue through same task queue and pending reservation",
+  "root_cause": "tool handler calls installer directly bypassing serialized queue and quota because enqueue through same task queue and pending reservation",
+  "example": "MCP and HTTP install run simultaneously overwriting same device files",
+  "fix_example": "enqueue through same task queue and pending reservation before the failure occurs",
+  "trap": "single-user tool where no other install path exists",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "uiautodev/uiautodev",
+    "pr_number": 263,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by codeskyblue-agent (NOASSERTION); verbatim comment not stored. Source: https://github.com/uiautodev/uiautodev/pull/263#discussion_r5095870811 at webserver/mcp.go:744.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "protocol-spec"
+    ]
+  }
+}

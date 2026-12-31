@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-interactivity-detection-misses-framework-event-handlers",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "interactivity-detection-misses-framework-event-handlers",
+  "category": "ui-state",
+  "trigger": "element classified non-interactive because handlers attached via addEventListener",
+  "guard_missing": "check framework delegation or treat unknown controls as active",
+  "root_cause": "element classified non-interactive because handlers attached via addEventListener because check framework delegation or treat unknown controls as active",
+  "example": "delete-action div treated passive and clicked during crawl",
+  "fix_example": "check framework delegation or treat unknown controls as active before the failure occurs",
+  "trap": "static markup where only inline onclick handlers used",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Co-Messi/supercut",
+    "pr_number": 11,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Co-Messi (MIT); verbatim comment not stored. Source: https://github.com/Co-Messi/supercut/pull/11#discussion_r3513717704 at src/director/inventory.ts:347.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

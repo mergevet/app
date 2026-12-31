@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-auth-errors-masked-as-not-ready",
+  "bank": "production",
+  "language": "Go",
+  "class": "auth-errors-masked-as-not-ready",
+  "category": "error-handling",
+  "trigger": "auth failure classified as device not ready",
+  "guard_missing": "only retry on not ready errors not auth errors",
+  "root_cause": "auth failure classified as device not ready because only retry on not ready errors not auth errors",
+  "example": "wrong api key masked as transient retry until timeout",
+  "fix_example": "only retry on not ready errors not auth errors before the failure occurs",
+  "trap": "auth errors surface immediately",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CiscoDevNet/terraform-provider-meraki",
+    "pr_number": 341,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by vozhyk- (MPL-2.0); verbatim comment not stored. Source: https://github.com/CiscoDevNet/terraform-provider-meraki/pull/341#discussion_r4874909173 at internal/provider/device_create_client.go:44.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-aios-schemas-not-shipped-in-wheel",
+  "bank": "production",
+  "language": "Python",
+  "class": "aios-schemas-not-shipped-in-wheel",
+  "category": "api-contract",
+  "trigger": "validate aios artifact called without spec root argument",
+  "guard_missing": "ship schema files or pass spec root during validation",
+  "root_cause": "validate aios artifact called without spec root argument because ship schema files or pass spec root during validation",
+  "example": "installed wheel fails validating every aios artifact",
+  "fix_example": "ship schema files or pass spec root during validation before the failure occurs",
+  "trap": "schemas always found in sibling checkout",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "DeepAgentLabs/agenticlens",
+    "pr_number": 80,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/DeepAgentLabs/agenticlens/pull/80#discussion_r4449368923 at src/agenticlens/integrity/execution.py:65.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

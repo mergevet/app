@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-release-short-circuit-ignores-other-leases",
+  "bank": "production",
+  "language": "Rust",
+  "class": "release-short-circuit-ignores-other-leases",
+  "category": "resource-lifecycle",
+  "trigger": "client releases one lease while other leases remain on online host",
+  "guard_missing": "compute desired state from full lease set before short circuit",
+  "root_cause": "compute desired state from full lease set before short circuit leaves client releases one lease while other leases remain",
+  "example": "response indicates offline though host must stay online",
+  "fix_example": "compute desired state from full lease set before short circuit before the failure occurs",
+  "trap": "only one lease ever exists per host",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "9SMTM6/shuthost",
+    "pr_number": 50,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-2.0); verbatim comment not stored. Source: https://github.com/9SMTM6/shuthost/pull/50#discussion_r3129167656 at coordinator/src/http/m2m/mod.rs:150.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

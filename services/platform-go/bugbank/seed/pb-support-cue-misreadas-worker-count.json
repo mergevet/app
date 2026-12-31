@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-support-cue-misreadas-worker-count",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "support-cue-misreadas-worker-count",
+  "category": "api-contract",
+  "trigger": "sound tech supporting two kudyapiists creates slots",
+  "guard_missing": "treat support as audience cue in slot parser",
+  "root_cause": "sound tech supporting two kudyapiists creates slots because treat support as audience cue in slot parser",
+  "example": "two worker slots offered for audience musicians",
+  "fix_example": "treat support as audience cue in slot parser before the failure occurs",
+  "trap": "support role always means performer",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eliza-research/thenetwork",
+    "pr_number": 29381,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by DasRasyo (MIT); verbatim comment not stored. Source: https://github.com/eliza-research/thenetwork/pull/29381#discussion_r5024574171 at packages/network/src/gigs.ts:107.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-reload-clears-error",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "stale-reload-clears-error",
+  "category": "ui-state",
+  "trigger": "reload treats superseded read as success and clears errors",
+  "guard_missing": "ignore stale read results in reload",
+  "root_cause": "reload treats superseded read as success and clears errors because ignore stale read results in reload",
+  "example": "error cleared while fresh poll also failed",
+  "fix_example": "ignore stale read results in reload before the failure occurs",
+  "trap": "superseded reads do not change state",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 162,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/162#discussion_r5076424200 at plugins/dsh-newapi/src/client/main.tsx:331.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

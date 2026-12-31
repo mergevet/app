@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-playing-cards-can-get-negative-edition",
+  "bank": "production",
+  "language": "Rust",
+  "class": "playing-cards-can-get-negative-edition",
+  "category": "ui-state",
+  "trigger": "playing card generated through edition lottery",
+  "guard_missing": "exclude negative edition for playing cards",
+  "root_cause": "playing card generated through edition lottery because exclude negative edition for playing cards",
+  "example": "invalid negative playing card edition created in shop",
+  "fix_example": "exclude negative edition for playing cards before the failure occurs",
+  "trap": "playing cards never receive negative edition",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "evanofslack/balatro-rs",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/evanofslack/balatro-rs/pull/49#discussion_r3708390791 at core/src/shop.rs:256.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mode-list-collector-steals-user-query",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "mode-list-collector-steals-user-query",
+  "category": "data-integrity",
+  "trigger": "user issues simultaneous mode ban query",
+  "guard_missing": "serialize mode queries for all askers not only reply client",
+  "root_cause": "user issues simultaneous mode ban query because serialize mode queries for all askers not only reply client",
+  "example": "collector consumes user mode reply and hangs modal",
+  "fix_example": "serialize mode queries for all askers not only reply client before the failure occurs",
+  "trap": "mode queries never overlap",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amiantos/lurker",
+    "pr_number": 978,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/amiantos/lurker/pull/978#discussion_r4087051085 at server/services/ircConnection.ts:4853.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

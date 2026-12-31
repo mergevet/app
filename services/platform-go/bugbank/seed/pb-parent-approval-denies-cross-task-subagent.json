@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-parent-approval-denies-cross-task-subagent",
+  "bank": "production",
+  "language": "Go",
+  "class": "parent-approval-denies-cross-task-subagent",
+  "category": "security",
+  "trigger": "parent window approval asks while subagent approval pending",
+  "guard_missing": "serialize parent and subagent approvals on same prompt semaphore",
+  "root_cause": "parent window approval asks while subagent approval pending because serialize parent and subagent approvals on same prompt semaphore",
+  "example": "parent approval silently denies pending cross task approval",
+  "fix_example": "serialize parent and subagent approvals on same prompt semaphore before the failure occurs",
+  "trap": "approval paths never run concurrently",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/doro",
+    "pr_number": 464,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/doro/pull/464#discussion_r5104646008 at internal/tui/approval.go:175.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

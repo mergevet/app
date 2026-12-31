@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-acme-endpoint-bypasses-login",
+  "bank": "production",
+  "language": "Go",
+  "class": "acme-endpoint-bypasses-login",
+  "category": "security",
+  "trigger": "acme endpoint bypasses hop server login mechanisms",
+  "guard_missing": "require authentication or load acme user keys before serving",
+  "root_cause": "acme endpoint bypasses hop server login mechanisms because require authentication or load acme user keys before serving",
+  "example": "anyone can retrieve keys through unprotected acme server",
+  "fix_example": "require authentication or load acme user keys before serving before the failure occurs",
+  "trap": "acme endpoints already require login",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hop-proto/hop-go",
+    "pr_number": 173,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by georgehosono (Apache-2.0); verbatim comment not stored. Source: https://github.com/hop-proto/hop-go/pull/173#discussion_r2176167977 at acme/client.go:65.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

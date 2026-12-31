@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unrelated-error-clears-pending-join",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unrelated-error-clears-pending-join",
+  "category": "concurrency",
+  "trigger": "send message error names channel while its join pending",
+  "guard_missing": "only clear join mark for errors answering the join",
+  "root_cause": "send message error names channel while its join pending because only clear join mark for errors answering the join",
+  "example": "failed message deletes join mark so join echo mishandled",
+  "fix_example": "only clear join mark for errors answering the join before the failure occurs",
+  "trap": "errors on channel always answer pending join",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amiantos/lurker",
+    "pr_number": 970,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/amiantos/lurker/pull/970#discussion_r4059132871 at server/services/ircConnection.ts:3507.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cyclic-macro-recursion-stack-overflow",
+  "bank": "production",
+  "language": "Rust",
+  "class": "cyclic-macro-recursion-stack-overflow",
+  "category": "error-handling",
+  "trigger": "cyclic macro graph reachable from issued conditional",
+  "guard_missing": "track visiting set when following macro references",
+  "root_cause": "cyclic macro graph reachable from issued conditional because track visiting set when following macro references",
+  "example": "migration hits infinite recursion and stack overflow",
+  "fix_example": "track visiting set when following macro references before the failure occurs",
+  "trap": "macro references never form cycles",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "citum/citum-core",
+    "pr_number": 1196,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/citum/citum-core/pull/1196#discussion_r3792157692 at crates/citum-migrate/src/options_extractor/dates.rs:267.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

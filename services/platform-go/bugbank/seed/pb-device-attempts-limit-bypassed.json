@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-device-attempts-limit-bypassed",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "device-attempts-limit-bypassed",
+  "category": "data-integrity",
+  "trigger": "stored row keeps initial zero attempts for deliver",
+  "guard_missing": "track attempts per device outside stored row",
+  "root_cause": "stored row keeps initial zero attempts for deliver because track attempts per device outside stored row",
+  "example": "silent device receives more commands than allowed limit",
+  "fix_example": "track attempts per device outside stored row before the failure occurs",
+  "trap": "attempts counted for every delivery",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "assettrackhq/routly",
+    "pr_number": 942,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by siarhei-ha (AGPL-3.0); verbatim comment not stored. Source: https://github.com/assettrackhq/routly/pull/942#discussion_r5088280487 at apps/server/src/domain/commands/templateRuns.ts:227.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

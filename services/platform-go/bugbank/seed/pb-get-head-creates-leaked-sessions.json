@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-get-head-creates-leaked-sessions",
+  "bank": "production",
+  "language": "Go",
+  "class": "get-head-creates-leaked-sessions",
+  "category": "security",
+  "trigger": "middleware creates session on get and head requests",
+  "guard_missing": "only create sessions for requests that subscribe",
+  "root_cause": "middleware creates session on get and head requests because only create sessions for requests that subscribe",
+  "example": "sweeper never reclaims sessions from random get requests",
+  "fix_example": "only create sessions for requests that subscribe before the failure occurs",
+  "trap": "get requests leave no persistent session",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "uiautodev/uiautodev",
+    "pr_number": 238,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by codeskyblue-agent (NOASSERTION); verbatim comment not stored. Source: https://github.com/uiautodev/uiautodev/pull/238#discussion_r5027272460 at webserver/legacy_device_redirect.go:53.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

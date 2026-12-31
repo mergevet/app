@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-equal-timestamp-events-wrong-newest",
+  "bank": "production",
+  "language": "Python",
+  "class": "equal-timestamp-events-wrong-newest",
+  "category": "data-integrity",
+  "trigger": "two destination events share maximum timestamp and stable sort keeps order",
+  "guard_missing": "select server newest event by id or explicit ordering",
+  "root_cause": "select server newest event by id or explicit ordering leaves two destination events share maximum timestamp and stable sort keeps",
+  "example": "heartbeats extend the other event while wrong one treated preserved",
+  "fix_example": "select server newest event by id or explicit ordering before the failure occurs",
+  "trap": "maximum timestamp is unique per bucket",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ActivityWatch/aw-client",
+    "pr_number": 196,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TimeToBuildBob (MPL-2.0); verbatim comment not stored. Source: https://github.com/ActivityWatch/aw-client/pull/196#discussion_r5083852958 at examples/merge_buckets.py:75.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

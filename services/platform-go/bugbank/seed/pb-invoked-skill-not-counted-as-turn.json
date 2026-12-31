@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-invoked-skill-not-counted-as-turn",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "invoked-skill-not-counted-as-turn",
+  "category": "security",
+  "trigger": "person invokes slash skill after conversation merge",
+  "guard_missing": "classify command name line and following skill body as person turn",
+  "root_cause": "person invokes slash skill after conversation merge because classify command name line and following skill body as person turn",
+  "example": "invoked skill content treated as machine reducing person turn count",
+  "fix_example": "classify command name line and following skill body as person turn before the failure occurs",
+  "trap": "command name lines always belong to machine",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "codecast-sh/codecast",
+    "pr_number": 523,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ashot (MIT); verbatim comment not stored. Source: https://github.com/codecast-sh/codecast/pull/523#discussion_r4938903196 at packages/convex/convex/messages.ts:1311.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

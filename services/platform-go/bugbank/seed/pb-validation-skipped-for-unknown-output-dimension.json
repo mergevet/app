@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-validation-skipped-for-unknown-output-dimension",
+  "bank": "production",
+  "language": "Python",
+  "class": "validation-skipped-for-unknown-output-dimension",
+  "category": "api-contract",
+  "trigger": "output validator skips checks when ndim is neither two nor three",
+  "guard_missing": "raise error for unsupported or missing ndim instead of pass",
+  "root_cause": "raise error for unsupported or missing ndim instead of pass leaves output validator skips checks when ndim is neither two",
+  "example": "pipeline failing to set ndim passes mesh validation silently",
+  "fix_example": "raise error for unsupported or missing ndim instead of pass before the failure occurs",
+  "trap": "only 2d and 3d outputs ever produced by pipeline",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "IDEALLab/EngiBench",
+    "pr_number": 240,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/IDEALLab/EngiBench/pull/240#discussion_r3015417917 at engibench/transforms/xeltofab/_validate.py:90.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

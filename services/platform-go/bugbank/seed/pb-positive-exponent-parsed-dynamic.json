@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-positive-exponent-parsed-dynamic",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "positive-exponent-parsed-dynamic",
+  "category": "api-contract",
+  "trigger": "top level plus split breaks signed exponent literals",
+  "guard_missing": "parse numbers before splitting on plus signs",
+  "root_cause": "top level plus split breaks signed exponent literals because parse numbers before splitting on plus signs",
+  "example": "fixed price with positive exponent shown dynamic",
+  "fix_example": "parse numbers before splitting on plus signs before the failure occurs",
+  "trap": "exponent signs stay part of number literal",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 164,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/164#discussion_r5076452951 at plugins/dsh-newapi/src/billing-expr.ts:137.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

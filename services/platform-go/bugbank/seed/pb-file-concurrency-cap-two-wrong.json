@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-file-concurrency-cap-two-wrong",
+  "bank": "production",
+  "language": "Rust",
+  "class": "file-concurrency-cap-two-wrong",
+  "category": "concurrency",
+  "trigger": "sqlite concurrency cap set to two extraction does not parallelise",
+  "guard_missing": "set sqlite file concurrency cap to one",
+  "root_cause": "sqlite concurrency cap set to two extraction does not parallelise because set sqlite file concurrency cap to one",
+  "example": "parallel extraction connections exceed sqlite cap contention",
+  "fix_example": "set sqlite file concurrency cap to one before the failure occurs",
+  "trap": "single connection cap matches sqlite limits",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "HeliosSoftware/hfs",
+    "pr_number": 946,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by smunini (MIT); verbatim comment not stored. Source: https://github.com/HeliosSoftware/hfs/pull/946#discussion_r3940741487 at crates/rest/src/config.rs:602.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

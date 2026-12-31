@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-second-unparsed-paste-unlocks-first-field",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "second-unparsed-paste-unlocks-first-field",
+  "category": "ui-state",
+  "trigger": "single unparsed ref tracks only last failed field",
+  "guard_missing": "track unparsed state per credential field",
+  "root_cause": "single unparsed ref tracks only last failed field because track unparsed state per credential field",
+  "example": "explanation text can overwrite saved credential",
+  "fix_example": "track unparsed state per credential field before the failure occurs",
+  "trap": "every field keeps its own guard",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 162,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/162#discussion_r5076424318 at plugins/dsh-zhihu/src/client-sync-credentials.tsx:304.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-misaligned-gradient-accepted-by-support",
+  "bank": "production",
+  "language": "Python",
+  "class": "misaligned-gradient-accepted-by-support",
+  "category": "data-integrity",
+  "trigger": "bf16 main grad starts one element into gradient bucket",
+  "guard_missing": "require sixteen byte alignment in mxfp8 stage support",
+  "root_cause": "bf16 main grad starts one element into gradient bucket because require sixteen byte alignment in mxfp8 stage support",
+  "example": "backward fails because mx gemm needs aligned output storage",
+  "fix_example": "require sixteen byte alignment in mxfp8 stage support before the failure occurs",
+  "trap": "gradients always start on sixteen byte boundaries",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AMD-AGI/Primus-Turbo",
+    "pr_number": 668,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/AMD-AGI/Primus-Turbo/pull/668#discussion_r4626745736 at primus_turbo/pytorch/ops/moe/fused_mega_moe.py:220.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

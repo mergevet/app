@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-optional-lmdb-import-breaks-package",
+  "bank": "production",
+  "language": "Python",
+  "class": "optional-lmdb-import-breaks-package",
+  "category": "api-contract",
+  "trigger": "environment without optional lmdb training dependency",
+  "guard_missing": "import lmdb lazily inside function needing it",
+  "root_cause": "environment without optional lmdb training dependency because import lmdb lazily inside function needing it",
+  "example": "importing kfold fails module not found for data pipelines",
+  "fix_example": "import lmdb lazily inside function needing it before the failure occurs",
+  "trap": "lmdb always installed for all users",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kaist-ai-bio/kfold",
+    "pr_number": 298,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kaist-ai-bio/kfold/pull/298#discussion_r3144047436 at src/kfold/data/utils/simulation/rieprody.py:12.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

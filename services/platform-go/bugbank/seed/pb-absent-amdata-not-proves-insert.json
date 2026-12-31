@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-absent-amdata-not-proves-insert",
+  "bank": "production",
+  "language": "Go",
+  "class": "absent-amdata-not-proves-insert",
+  "category": "data-integrity",
+  "trigger": "device group cleanup removed amdata but kept auth data",
+  "guard_missing": "track ownership of inserted credential instead existence check",
+  "root_cause": "device group cleanup removed amdata but kept auth data because track ownership of inserted credential instead existence check",
+  "example": "post upsert over retained credential mixes old authentication",
+  "fix_example": "track ownership of inserted credential instead existence check before the failure occurs",
+  "trap": "missing amdata means no existing credential",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "omec-project/webconsole",
+    "pr_number": 601,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/omec-project/webconsole/pull/601#discussion_r4298071036 at configapi/subscriber_helpers.go:95.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

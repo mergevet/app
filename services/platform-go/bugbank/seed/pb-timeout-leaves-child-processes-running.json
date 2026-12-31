@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-timeout-leaves-child-processes-running",
+  "bank": "production",
+  "language": "Rust",
+  "class": "timeout-leaves-child-processes-running",
+  "category": "resource-lifecycle",
+  "trigger": "powershell snapshot times out on windows hot path",
+  "guard_missing": "kill whole process tree or avoid timeout drop on reader join",
+  "root_cause": "powershell snapshot times out on windows hot path because kill whole process tree or avoid timeout drop on reader join",
+  "example": "stalled powershell leaves child processes behind on timeout",
+  "fix_example": "kill whole process tree or avoid timeout drop on reader join before the failure occurs",
+  "trap": "killing direct child terminates whole tree",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "adachi6k/wsltop",
+    "pr_number": 28,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/adachi6k/wsltop/pull/28#discussion_r3945671477 at src/windows.rs:112.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

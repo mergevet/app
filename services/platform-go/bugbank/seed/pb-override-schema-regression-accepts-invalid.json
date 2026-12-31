@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-override-schema-regression-accepts-invalid",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "override-schema-regression-accepts-invalid",
+  "category": "api-contract",
+  "trigger": "override schema validates string map values against unknown type",
+  "guard_missing": "keep recursive json schema validation for overrides",
+  "root_cause": "override schema validates string map values against unknown type because keep recursive json schema validation for overrides",
+  "example": "undefined nan and functions accepted as override values",
+  "fix_example": "keep recursive json schema validation for overrides before the failure occurs",
+  "trap": "unknown type rejects non-json values",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "piovium/genius-invokation",
+    "pr_number": 1261,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by xqm32 (AGPL-3.0); verbatim comment not stored. Source: https://github.com/piovium/genius-invokation/pull/1261#discussion_r5065983018 at packages/server/src/profiles/schema.ts:55.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

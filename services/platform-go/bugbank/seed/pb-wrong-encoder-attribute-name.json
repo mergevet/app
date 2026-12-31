@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-wrong-encoder-attribute-name",
+  "bank": "production",
+  "language": "Python",
+  "class": "wrong-encoder-attribute-name",
+  "category": "api-contract",
+  "trigger": "model inference tokenizes protein structure encoder",
+  "guard_missing": "use defined prot struct encoder attribute matching model",
+  "root_cause": "model inference tokenizes protein structure encoder because use defined prot struct encoder attribute matching model",
+  "example": "inference raises attribute error on nonexistent encoder name",
+  "fix_example": "use defined prot struct encoder attribute matching model before the failure occurs",
+  "trap": "attribute name matches model definition",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kaist-ai-bio/kfold",
+    "pr_number": 327,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kaist-ai-bio/kfold/pull/327#discussion_r3306810657 at src/kfold/model/model.py:254.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

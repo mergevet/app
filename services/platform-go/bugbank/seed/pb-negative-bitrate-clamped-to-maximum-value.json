@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-negative-bitrate-clamped-to-maximum-value",
+  "bank": "production",
+  "language": "Go",
+  "class": "negative-bitrate-clamped-to-maximum-value",
+  "category": "api-contract",
+  "trigger": "negative bitrate clamped to max int instead of rejected",
+  "guard_missing": "validate bitrate positive and range-check before conversion",
+  "root_cause": "negative bitrate clamped to max int instead of rejected because validate bitrate positive and range-check before conversion",
+  "example": "bitrate minus one becomes 2.1 Gbps guaranteed rate in config",
+  "fix_example": "validate bitrate positive and range-check before conversion before the failure occurs",
+  "trap": "negative sentinel intentionally means unlimited maximum",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "omec-project/webconsole",
+    "pr_number": 565,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/omec-project/webconsole/pull/565#discussion_r3961502690 at configapi/slice_helpers.go:156.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

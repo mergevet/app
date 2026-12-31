@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-ps-misclassified",
+  "bank": "production",
+  "language": "Go",
+  "class": "failed-ps-misclassified",
+  "category": "error-handling",
+  "trigger": "failed ps error hidden by joined error classification",
+  "guard_missing": "preserve ps failure as benchmark error",
+  "root_cause": "failed ps error hidden by joined error classification because preserve ps failure as benchmark error",
+  "example": "failed ps reported as timeout or refusal",
+  "fix_example": "preserve ps failure as benchmark error before the failure occurs",
+  "trap": "ps failures reported distinctly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ymmt2005/goint",
+    "pr_number": 10,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/ymmt2005/goint/pull/10#discussion_r5072697407 at benchmark/main.go:267.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

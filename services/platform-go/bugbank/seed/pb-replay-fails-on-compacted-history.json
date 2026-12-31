@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-replay-fails-on-compacted-history",
+  "bank": "production",
+  "language": "Rust",
+  "class": "replay-fails-on-compacted-history",
+  "category": "data-integrity",
+  "trigger": "accepted operation sequence at or below compaction floor",
+  "guard_missing": "handle compacted history during replay by loading retained boundary",
+  "root_cause": "accepted operation sequence at or below compaction floor because handle compacted history during replay by loading retained boundary",
+  "example": "replay returns compacted error instead of reconstructing stale outcome",
+  "fix_example": "handle compacted history during replay by loading retained boundary before the failure occurs",
+  "trap": "compacted history never replayed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Apibim-com/BeamCraft",
+    "pr_number": 183,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/Apibim-com/BeamCraft/pull/183#discussion_r4352623416 at apps/beamcraft-cli/src/assembly.rs:291.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

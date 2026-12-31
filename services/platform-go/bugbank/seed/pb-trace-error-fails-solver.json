@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-trace-error-fails-solver",
+  "bank": "production",
+  "language": "Rust",
+  "class": "trace-error-fails-solver",
+  "category": "error-handling",
+  "trigger": "trace subscriber error makes solver conversion fail",
+  "guard_missing": "ignore trace errors in solver conversion",
+  "root_cause": "trace subscriber error makes solver conversion fail because ignore trace errors in solver conversion",
+  "example": "enabling trace logs breaks solver build",
+  "fix_example": "ignore trace errors in solver conversion before the failure occurs",
+  "trap": "solver conversion independent of logging",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "huub-solver/huub",
+    "pr_number": 414,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Dekker1 (MPL-2.0); verbatim comment not stored. Source: https://github.com/huub-solver/huub/pull/414#discussion_r4344077606 at crates/huub/src/lower.rs:661.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

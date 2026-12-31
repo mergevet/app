@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-battery-runs-on-cancelled-pickings",
+  "bank": "production",
+  "language": "Python",
+  "class": "battery-runs-on-cancelled-pickings",
+  "category": "concurrency",
+  "trigger": "assert document battery runs on day pickings incl cancelled",
+  "guard_missing": "filter cancelled pickings consistently for all invariants",
+  "root_cause": "assert document battery runs on day pickings incl cancelled because filter cancelled pickings consistently for all invariants",
+  "example": "cancelled pickings trigger noisy false invariant failures",
+  "fix_example": "filter cancelled pickings consistently for all invariants before the failure occurs",
+  "trap": "battery only ever sees active pickings",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ingadhoc/stock",
+    "pr_number": 1012,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/ingadhoc/stock/pull/1012#discussion_r3865990716 at stock_ux/tests/invariants.py:197.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

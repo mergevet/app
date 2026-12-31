@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-gpu-admission-mismatch-incremental",
+  "bank": "production",
+  "language": "Go",
+  "class": "gpu-admission-mismatch-incremental",
+  "category": "resource-lifecycle",
+  "trigger": "incremental checkpoint mode changes gpu requirements",
+  "guard_missing": "advertise and admit gpu resources per checkpoint mode",
+  "root_cause": "incremental checkpoint mode changes gpu requirements because advertise and admit gpu resources per checkpoint mode",
+  "example": "node admits workload then fails gpu setup",
+  "fix_example": "advertise and admit gpu resources per checkpoint mode before the failure occurs",
+  "trap": "admission matches incremental mode needs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "inclusionAI/sandboxd",
+    "pr_number": 134,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by iamWHTWD (Apache-2.0); verbatim comment not stored. Source: https://github.com/inclusionAI/sandboxd/pull/134#discussion_r5070717349 at pkg/runtime/runsc/client.go:191.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

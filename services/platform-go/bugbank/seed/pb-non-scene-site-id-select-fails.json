@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-non-scene-site-id-select-fails",
+  "bank": "production",
+  "language": "Rust",
+  "class": "non-scene-site-id-select-fails",
+  "category": "api-contract",
+  "trigger": "site id lookup matches level or scenario entity",
+  "guard_missing": "only match selectable scene entities or map selection",
+  "root_cause": "site id lookup matches level or scenario entity because only match selectable scene entities or map selection",
+  "example": "select event fires but nothing becomes selected",
+  "fix_example": "only match selectable scene entities or map selection before the failure occurs",
+  "trap": "every entity with site id is selectable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "open-rmf/rmf_site",
+    "pr_number": 446,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by althea-tan (Apache-2.0); verbatim comment not stored. Source: https://github.com/open-rmf/rmf_site/pull/446#discussion_r4315716704 at crates/rmf_site_editor/src/widgets/inspector/mod.rs:358.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-checkredirect-overwrite-removes-limit",
+  "bank": "production",
+  "language": "Go",
+  "class": "checkredirect-overwrite-removes-limit",
+  "category": "security",
+  "trigger": "checkredirect overwritten even when original was nil",
+  "guard_missing": "preserve default redirect limit when unset",
+  "root_cause": "checkredirect overwritten even when original was nil because preserve default redirect limit when unset",
+  "example": "redirect chain becomes unlimited after client setup",
+  "fix_example": "preserve default redirect limit when unset before the failure occurs",
+  "trap": "nil checkredirect keeps default limit",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "spiffe/spire-identity-exchange",
+    "pr_number": 113,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/spiffe/spire-identity-exchange/pull/113#discussion_r4037994470 at pkg/validator/jwt/keyprovider.go:130.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

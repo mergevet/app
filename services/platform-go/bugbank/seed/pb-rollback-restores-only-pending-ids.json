@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rollback-restores-only-pending-ids",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "rollback-restores-only-pending-ids",
+  "category": "data-integrity",
+  "trigger": "user query fails after apply saved default toggle",
+  "guard_missing": "rollback affected users from new change not only prior pending",
+  "root_cause": "user query fails after apply saved default toggle because rollback affected users from new change not only prior pending",
+  "example": "cancelled update stays applied and retry skips reconciliation",
+  "fix_example": "rollback affected users from new change not only prior pending before the failure occurs",
+  "trap": "pending queue lists all affected users",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nickelsh1ts/streamarr",
+    "pr_number": 894,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/nickelsh1ts/streamarr/pull/894#discussion_r4503681882 at server/lib/plexSync.ts:529.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

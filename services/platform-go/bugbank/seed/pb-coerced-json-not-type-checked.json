@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-coerced-json-not-type-checked",
+  "bank": "production",
+  "language": "Python",
+  "class": "coerced-json-not-type-checked",
+  "category": "api-contract",
+  "trigger": "schema says array but json loads yields object",
+  "guard_missing": "verify parsed value matches declared schema type",
+  "root_cause": "schema says array but json loads yields object because verify parsed value matches declared schema type",
+  "example": "tool arguments violate schema reaching downstream errors",
+  "fix_example": "verify parsed value matches declared schema type before the failure occurs",
+  "trap": "json loads result always matches schema type",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gty111/gLLM",
+    "pr_number": 238,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/gty111/gLLM/pull/238#discussion_r3503153160 at gllm/entrypoints/tool_parsers.py:167.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

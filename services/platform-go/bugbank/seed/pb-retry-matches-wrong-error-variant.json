@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-matches-wrong-error-variant",
+  "bank": "production",
+  "language": "Rust",
+  "class": "retry-matches-wrong-error-variant",
+  "category": "concurrency",
+  "trigger": "blocking connect surfaces connection refused or timed out not wouldblock",
+  "guard_missing": "retry connection refused and timed out errors within bound",
+  "root_cause": "blocking connect surfaces connection refused or timed out not wouldblock because retry connection refused and timed out errors within bound",
+  "example": "startup race when server starting returns error instead retrying",
+  "fix_example": "retry connection refused and timed out errors within bound before the failure occurs",
+  "trap": "nonblocking connect used returning wouldblock",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "vincenzopalazzo/lampo.rs",
+    "pr_number": 584,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by vincenzopalazzo (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/vincenzopalazzo/lampo.rs/pull/584#discussion_r4330151744 at lampo-httpd/src/handler.rs:63.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

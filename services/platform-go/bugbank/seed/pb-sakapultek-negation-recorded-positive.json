@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sakapultek-negation-recorded-positive",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "sakapultek-negation-recorded-positive",
+  "category": "api-contract",
+  "trigger": "sakapultek feedback ke qas utz taj",
+  "guard_missing": "accept optional qas in negative rule before positive rules",
+  "root_cause": "sakapultek feedback ke qas utz taj because accept optional qas in negative rule before positive rules",
+  "example": "negative feedback recorded as positive sentiment",
+  "fix_example": "accept optional qas in negative rule before positive rules before the failure occurs",
+  "trap": "qas utz always positive without taj",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eliza-research/thenetwork",
+    "pr_number": 29005,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by DasRasyo (MIT); verbatim comment not stored. Source: https://github.com/eliza-research/thenetwork/pull/29005#discussion_r5016906428 at packages/network/src/classify.ts:1744.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

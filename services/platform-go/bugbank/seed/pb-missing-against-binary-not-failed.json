@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-against-binary-not-failed",
+  "bank": "production",
+  "language": "Go",
+  "class": "missing-against-binary-not-failed",
+  "category": "security",
+  "trigger": "missing executable against path becomes unknown answer",
+  "guard_missing": "fail check when against binary cannot launch",
+  "root_cause": "missing executable against path becomes unknown answer because fail check when against binary cannot launch",
+  "example": "balance counts wins against missing binary",
+  "fix_example": "fail check when against binary cannot launch before the failure occurs",
+  "trap": "missing against binary is hard error",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ymmt2005/goint",
+    "pr_number": 22,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/ymmt2005/goint/pull/22#discussion_r5085174126 at benchmark/against.go:57.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

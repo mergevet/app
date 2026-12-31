@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-module-stop-leaves-worker-running",
+  "bank": "production",
+  "language": "Go",
+  "class": "module-stop-leaves-worker-running",
+  "category": "resource-lifecycle",
+  "trigger": "module created with background context in production",
+  "guard_missing": "pass cancellable context or stop worker in module stop",
+  "root_cause": "module created with background context in production because pass cancellable context or stop worker in module stop",
+  "example": "gc chunk worker keeps running after module stopped",
+  "fix_example": "pass cancellable context or stop worker in module stop before the failure occurs",
+  "trap": "module stop terminates all background work",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "inclusionAI/sandboxd",
+    "pr_number": 157,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rcyw (Apache-2.0); verbatim comment not stored. Source: https://github.com/inclusionAI/sandboxd/pull/157#discussion_r4999574902 at pkg/imagemanager/distillfs/manager.go:1017.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

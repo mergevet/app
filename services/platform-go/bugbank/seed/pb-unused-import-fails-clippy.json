@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unused-import-fails-clippy",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unused-import-fails-clippy",
+  "category": "api-contract",
+  "trigger": "unused upstream manifest repo import",
+  "guard_missing": "remove unused import or use it",
+  "root_cause": "unused upstream manifest repo import because remove unused import or use it",
+  "example": "clippy warnings denied fail ci build",
+  "fix_example": "remove unused import or use it before the failure occurs",
+  "trap": "no unused imports remain",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wycats/bootc",
+    "pr_number": 120,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/wycats/bootc/pull/120#discussion_r2807733408 at bkt/src/commands/containerfile.rs:18. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/evanofslack/balatro-rs/pull/47#discussion_r3687557307 at core/src/rng.rs:489.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

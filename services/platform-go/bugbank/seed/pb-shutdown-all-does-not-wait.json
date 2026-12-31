@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shutdown-all-does-not-wait",
+  "bank": "production",
+  "language": "Go",
+  "class": "shutdown-all-does-not-wait",
+  "category": "concurrency",
+  "trigger": "force issued without waiting for graceful goroutines",
+  "guard_missing": "wait for serve loops to exit after forcing",
+  "root_cause": "force issued without waiting for graceful goroutines because wait for serve loops to exit after forcing",
+  "example": "serve loop still running after shutdown returns",
+  "fix_example": "wait for serve loops to exit after forcing before the failure occurs",
+  "trap": "shutdown waits for all loops to exit",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "spiffe/spire-identity-exchange",
+    "pr_number": 92,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/spiffe/spire-identity-exchange/pull/92#discussion_r3666782426 at internal/service/runner.go:339.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

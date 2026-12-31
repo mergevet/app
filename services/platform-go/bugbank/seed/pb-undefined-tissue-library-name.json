@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-undefined-tissue-library-name",
+  "bank": "production",
+  "language": "Python",
+  "class": "undefined-tissue-library-name",
+  "category": "api-contract",
+  "trigger": "adapter references uppercase tissue library constant",
+  "guard_missing": "use imported TissueLibrary camel case attribute",
+  "root_cause": "adapter references uppercase tissue library constant because use imported TissueLibrary camel case attribute",
+  "example": "updating settings raises name error undefined tissue library",
+  "fix_example": "use imported TissueLibrary camel case attribute before the failure occurs",
+  "trap": "module defines both casing names",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "IMSY-DKFZ/simpa",
+    "pr_number": 349,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/IMSY-DKFZ/simpa/pull/349#discussion_r2539242360 at simpa/core/device_digital_twins/pa_devices/ithera_msot_acuity.py:276. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/IMSY-DKFZ/simpa/pull/349#discussion_r2539242343 at simpa/core/device_digital_twins/pa_devices/ithera_msot_acuity.py:258. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/IMSY-DKFZ/simpa/pull/349#discussion_r2539242223 at simpa/core/device_digital_twins/pa_devices/ithera_msot_acuity.py:269.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

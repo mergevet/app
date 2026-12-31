@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-null-column-coerced-to-empty-string",
+  "bank": "production",
+  "language": "Rust",
+  "class": "null-column-coerced-to-empty-string",
+  "category": "data-integrity",
+  "trigger": "nullable column unwrapped default empty string in set and where",
+  "guard_missing": "keep option and emit null and is null predicates",
+  "root_cause": "nullable column unwrapped default empty string in set and where because keep option and emit null and is null predicates",
+  "example": "update with null key matches wrong row instead of failing",
+  "fix_example": "keep option and emit null and is null predicates before the failure occurs",
+  "trap": "columns declared not null in schema",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cipherstash/proxy",
+    "pr_number": 530,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by cipherstash-agent (NOASSERTION); verbatim comment not stored. Source: https://github.com/cipherstash/proxy/pull/530#discussion_r4793304632 at packages/cipherstash-proxy/src/cli/migrate/mod.rs:164.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

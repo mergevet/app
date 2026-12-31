@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-toc-replacement-drops-second-file",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "toc-replacement-drops-second-file",
+  "category": "data-integrity",
+  "trigger": "original toc covers two files replaced by headings from one",
+  "guard_missing": "compare distinct source files before replacing original toc",
+  "root_cause": "original toc covers two files replaced by headings from one because compare distinct source files before replacing original toc",
+  "example": "navigation to second file disappears after directory scan",
+  "fix_example": "compare distinct source files before replacing original toc before the failure occurs",
+  "trap": "toc entries always come from same file",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "chmouel/liseur-sync",
+    "pr_number": 128,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/chmouel/liseur-sync/pull/128#discussion_r4738722994 at internal/webui/static/reader-toc-headings.js:134.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

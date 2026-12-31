@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cancellation-check-reads-deleted-job-entry",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "cancellation-check-reads-deleted-job-entry",
+  "category": "resource-lifecycle",
+  "trigger": "job deleted from map then worker checks cancellation via map",
+  "guard_missing": "mark cancellation flag before deleting job entry",
+  "root_cause": "job deleted from map then worker checks cancellation via map because mark cancellation flag before deleting job entry",
+  "example": "cancelled import job keeps processing after map entry removed",
+  "fix_example": "mark cancellation flag before deleting job entry before the failure occurs",
+  "trap": "map entry retained until worker completion signal",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lucasx001/password-management",
+    "pr_number": 18,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lucasx001 (unknown); verbatim comment not stored. Source: https://github.com/lucasx001/password-management/pull/18#discussion_r3111732417 at apps/ai-import-service/src/routes/import.routes.ts:194.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-null-block-dereference-after-clearing-outpoints",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "null-block-dereference-after-clearing-outpoints",
+  "category": "error-handling",
+  "trigger": "latest block fetch returns null then non-null assertions throw mid-scan",
+  "guard_missing": "validate block exists before clearing outpoints or mutating state",
+  "root_cause": "latest block fetch returns null then non-null assertions throw mid-scan because validate block exists before clearing outpoints or mutating state",
+  "example": "rpc failure mid deep scan throws after outpoints cleared",
+  "fix_example": "validate block exists before clearing outpoints or mutating state before the failure occurs",
+  "trap": "getBlock guaranteed to return block by client contract",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "PelagusWallet/pelagus-extension",
+    "pr_number": 479,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/PelagusWallet/pelagus-extension/pull/479#discussion_r3013732037 at background/services/chain/index.ts:899.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "http-header-trust"
+    ]
+  }
+}

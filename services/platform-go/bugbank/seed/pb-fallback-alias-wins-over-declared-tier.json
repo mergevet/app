@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fallback-alias-wins-over-declared-tier",
+  "bank": "production",
+  "language": "Python",
+  "class": "fallback-alias-wins-over-declared-tier",
+  "category": "api-contract",
+  "trigger": "fallback alias matched before later declared tier",
+  "guard_missing": "prefer declared tier options before fallback aliases",
+  "root_cause": "fallback alias matched before later declared tier because prefer declared tier options before fallback aliases",
+  "example": "earlier alias overrides better matching declared tier",
+  "fix_example": "prefer declared tier options before fallback aliases before the failure occurs",
+  "trap": "declared tiers rank ahead of aliases",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Fei-Craft/Agent-Bridge",
+    "pr_number": 46,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (MIT); verbatim comment not stored. Source: https://github.com/Fei-Craft/Agent-Bridge/pull/46#discussion_r5067781735 at src/agent_bridge/adapters/acp.py:1616.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

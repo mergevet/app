@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-verbose-logs-unredacted-primary-keys",
+  "bank": "production",
+  "language": "Rust",
+  "class": "verbose-logs-unredacted-primary-keys",
+  "category": "security",
+  "trigger": "verbose flag enabled while migrating rows",
+  "guard_missing": "wrap primary key record values with redaction same as sql",
+  "root_cause": "verbose flag enabled while migrating rows because wrap primary key record values with redaction same as sql",
+  "example": "migrated row keys written unredacted at info level",
+  "fix_example": "wrap primary key record values with redaction same as sql before the failure occurs",
+  "trap": "verbose logging uses same redaction policy",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cipherstash/proxy",
+    "pr_number": 534,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by cipherstash-agent (NOASSERTION); verbatim comment not stored. Source: https://github.com/cipherstash/proxy/pull/534#discussion_r4777591250 at packages/cipherstash-proxy/src/cli/migrate/mod.rs:210.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

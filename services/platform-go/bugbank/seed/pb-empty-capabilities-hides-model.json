@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-capabilities-hides-model",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "empty-capabilities-hides-model",
+  "category": "api-contract",
+  "trigger": "empty override list skipped by non chat catalog",
+  "guard_missing": "treat empty override as explicit non chat model",
+  "root_cause": "empty override list skipped by non chat catalog because treat empty override as explicit non chat model",
+  "example": "model disappears from settings yet still routable",
+  "fix_example": "treat empty override as explicit non chat model before the failure occurs",
+  "trap": "catalog includes explicit empty capability models",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 163,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/163#discussion_r5076445005 at plugins/dsh-newapi/src/host/non-chat-catalog.ts:48.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-query-content-type-allows-svg",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "query-content-type-allows-svg",
+  "category": "security",
+  "trigger": "content type query accepts image svg with script",
+  "guard_missing": "whitelist safe types and force attachment disposition",
+  "root_cause": "content type query accepts image svg with script because whitelist safe types and force attachment disposition",
+  "example": "same origin script executes from uploaded svg",
+  "fix_example": "whitelist safe types and force attachment disposition before the failure occurs",
+  "trap": "svg attachments never render inline",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 163,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/163#discussion_r5076444810 at plugins/dsh-newapi/src/host/media-operations.ts:594.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "http-header-trust"
+    ]
+  }
+}

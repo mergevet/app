@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-baseline-zero-fakes-rise",
+  "bank": "production",
+  "language": "Go",
+  "class": "missing-baseline-zero-fakes-rise",
+  "category": "ui-state",
+  "trigger": "absent baseline report treats totals zero producing artificial escalation rise",
+  "guard_missing": "mark comparison undefined when either side empty",
+  "root_cause": "absent baseline report treats totals zero producing artificial escalation rise because mark comparison undefined when either side empty",
+  "example": "gate fails with no base report on non-fatal usage case",
+  "fix_example": "mark comparison undefined when either side empty before the failure occurs",
+  "trap": "zero baseline genuinely measured and meaningful",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ankit373/hydra",
+    "pr_number": 1366,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ankit373 (MIT); verbatim comment not stored. Source: https://github.com/ankit373/hydra/pull/1366#discussion_r4549107686 at ci/benchdiff/compare.go:146.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

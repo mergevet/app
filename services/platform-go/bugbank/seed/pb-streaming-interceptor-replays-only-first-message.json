@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-streaming-interceptor-replays-only-first-message",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "streaming-interceptor-replays-only-first-message",
+  "category": "api-contract",
+  "trigger": "transport wrapper assumes server-streaming reading only first message",
+  "guard_missing": "distinguish streaming kinds and pass client-streaming untouched",
+  "root_cause": "transport wrapper assumes server-streaming reading only first message because distinguish streaming kinds and pass client-streaming untouched",
+  "example": "client-streaming reduce call drops all messages after first",
+  "fix_example": "distinguish streaming kinds and pass client-streaming untouched before the failure occurs",
+  "trap": "only server-streaming methods used via transport",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "exowarexyz/monorepo",
+    "pr_number": 292,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by patrick-ogrady (Apache-2.0); verbatim comment not stored. Source: https://github.com/exowarexyz/monorepo/pull/292#discussion_r4834184379 at sdk/ts/src/client.ts:220.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

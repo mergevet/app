@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-regex-flags-missing-b-t-overrides",
+  "bank": "production",
+  "language": "Rust",
+  "class": "regex-flags-missing-b-t-overrides",
+  "category": "api-contract",
+  "trigger": "regex test uses explicit b or t flag overrides",
+  "guard_missing": "represent b and t flags in regex flags and parser",
+  "root_cause": "regex test uses explicit b or t flag overrides because represent b and t flags in regex flags and parser",
+  "example": "escaped and text overrides ignored for regex patterns",
+  "fix_example": "represent b and t flags in regex flags and parser before the failure occurs",
+  "trap": "regex arm supports all documented flags",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "EvilBit-Labs/libmagic-rs",
+    "pr_number": 527,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/EvilBit-Labs/libmagic-rs/pull/527#discussion_r4191234740 at src/evaluator/test_type.rs:84.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

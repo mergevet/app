@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-default-value-fails",
+  "bank": "production",
+  "language": "Python",
+  "class": "missing-default-value-fails",
+  "category": "data-integrity",
+  "trigger": "missing default value when upgrade not applied",
+  "guard_missing": "provide default value for new column",
+  "root_cause": "missing default value when upgrade not applied because provide default value for new column",
+  "example": "upgrade step not run crashes query",
+  "fix_example": "provide default value for new column before the failure occurs",
+  "trap": "column has default before upgrade",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "collective/sc.social.like",
+    "pr_number": 138,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by hvelarde (unknown); verbatim comment not stored. Source: https://github.com/collective/sc.social.like/pull/138#discussion_r139245289 at sc/social/like/browser/imagefallback.py:19.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

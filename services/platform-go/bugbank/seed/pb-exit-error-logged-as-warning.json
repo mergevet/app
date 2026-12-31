@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-exit-error-logged-as-warning",
+  "bank": "production",
+  "language": "Go",
+  "class": "exit-error-logged-as-warning",
+  "category": "error-handling",
+  "trigger": "exit status one printed with warning prefix",
+  "guard_missing": "log required misconfiguration as error",
+  "root_cause": "exit status one printed with warning prefix because log required misconfiguration as error",
+  "example": "failure logged as mere warning misleads operators",
+  "fix_example": "log required misconfiguration as error before the failure occurs",
+  "trap": "exit failures logged at error level",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "spiffe/spire-identity-exchange",
+    "pr_number": 87,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/spiffe/spire-identity-exchange/pull/87#discussion_r3538051535 at cmd/k8s-image-cred-spire-identity-exchange/main.go:90.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "token-redaction"
+    ]
+  }
+}

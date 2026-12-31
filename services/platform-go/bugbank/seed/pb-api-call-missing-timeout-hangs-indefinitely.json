@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-api-call-missing-timeout-hangs-indefinitely",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "api-call-missing-timeout-hangs-indefinitely",
+  "category": "concurrency",
+  "trigger": "model API request lacks timeout so network hang leaves promise pending",
+  "guard_missing": "wrap request with abort controller timeout",
+  "root_cause": "model API request lacks timeout so network hang leaves promise pending because wrap request with abort controller timeout",
+  "example": "hung network leaves import promise pending forever",
+  "fix_example": "wrap request with abort controller timeout before the failure occurs",
+  "trap": "SDK client configures default request timeout",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lucasx001/password-management",
+    "pr_number": 17,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lucasx001 (unknown); verbatim comment not stored. Source: https://github.com/lucasx001/password-management/pull/17#discussion_r3106769116 at apps/desktop/electron/import/anthropic.ts:68.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

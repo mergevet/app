@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pod-union-panic-on-field-access",
+  "bank": "production",
+  "language": "Rust",
+  "class": "pod-union-panic-on-field-access",
+  "category": "api-contract",
+  "trigger": "pod union field access on partially initialized value",
+  "guard_missing": "guard union variant before field access",
+  "root_cause": "pod union field access on partially initialized value because guard union variant before field access",
+  "example": "field access panics on uninitialized pod variant",
+  "fix_example": "guard union variant before field access before the failure occurs",
+  "trap": "pod union fields always valid",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "asterinas/vostd",
+    "pr_number": 1019,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rikosellic (MPL-2.0); verbatim comment not stored. Source: https://github.com/asterinas/vostd/pull/1019#discussion_r4998612380 at ostd/libs/ostd-pod/macros/src/pod_union.rs:1.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

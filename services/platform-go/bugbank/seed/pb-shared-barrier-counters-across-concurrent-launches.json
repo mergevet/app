@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shared-barrier-counters-across-concurrent-launches",
+  "bank": "production",
+  "language": "Python",
+  "class": "shared-barrier-counters-across-concurrent-launches",
+  "category": "concurrency",
+  "trigger": "concurrent split-K launches on different streams share arrival counters",
+  "guard_missing": "allocate per-launch zeroed counters or serialize launches",
+  "root_cause": "concurrent split-K launches on different streams share arrival counters because allocate per-launch zeroed counters or serialize launches",
+  "example": "parallel gemm and kv_wgrad launches corrupt gradients with timeout",
+  "fix_example": "allocate per-launch zeroed counters or serialize launches before the failure occurs",
+  "trap": "single stream runtime with strictly serialized kernels",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AMD-AGI/Primus-Turbo",
+    "pr_number": 674,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/AMD-AGI/Primus-Turbo/pull/674#discussion_r4637650457 at primus_turbo/flydsl/fused_collective_gemm/split_k_wgrad.py:70.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

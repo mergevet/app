@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-segment-shift-overflow-int32",
+  "bank": "production",
+  "language": "Python",
+  "class": "segment-shift-overflow-int32",
+  "category": "data-integrity",
+  "trigger": "segment slot count exceeds 4096 in packed int32 job",
+  "guard_missing": "check slot count or widen job field",
+  "root_cause": "segment slot count exceeds 4096 in packed int32 job because check slot count or widen job field",
+  "example": "segment at index 4096 encodes negative and its jobs skipped",
+  "fix_example": "check slot count or widen job field before the failure occurs",
+  "trap": "segment slots always below 4096",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AMD-AGI/Primus-Turbo",
+    "pr_number": 875,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Xiaoming-AMD (NOASSERTION); verbatim comment not stored. Source: https://github.com/AMD-AGI/Primus-Turbo/pull/875#discussion_r5010748059 at primus_turbo/jax/lax/attention_flydsl.py:234.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

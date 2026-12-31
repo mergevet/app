@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-far-leaf-outside-branch-range",
+  "bank": "production",
+  "language": "Go",
+  "class": "far-leaf-outside-branch-range",
+  "category": "data-integrity",
+  "trigger": "array len site lies at least 128 mib before module end leaf",
+  "guard_missing": "emit helper load for shared leaf beyond branch range",
+  "root_cause": "emit helper load for shared leaf beyond branch range leaves array len site lies at least 128 mib before module",
+  "example": "validated code image fails compilation for distant leaf",
+  "fix_example": "emit helper load for shared leaf beyond branch range before the failure occurs",
+  "trap": "all shared leaves reachable through branch",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wago-org/wago",
+    "pr_number": 980,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jtenner (MPL-2.0); verbatim comment not stored. Source: https://github.com/wago-org/wago/pull/980#discussion_r4328403590 at src/core/compiler/backend/railshot/arm64/compile.go:2330.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

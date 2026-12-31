@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-uk-zero-in-brackets-not-stripped",
+  "bank": "production",
+  "language": "Go",
+  "class": "uk-zero-in-brackets-not-stripped",
+  "category": "api-contract",
+  "trigger": "uk number written with zero in brackets after country code",
+  "guard_missing": "strip national trunk zero during normalization",
+  "root_cause": "uk number written with zero in brackets after country code because strip national trunk zero during normalization",
+  "example": "number becomes invalid plus four four zero two sequence",
+  "fix_example": "strip national trunk zero during normalization before the failure occurs",
+  "trap": "national zero always dialed internationally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "go-origo/origo",
+    "pr_number": 180,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by akiidjk (MIT); verbatim comment not stored. Source: https://github.com/go-origo/origo/pull/180#discussion_r5072202862 at sms/message.go:37.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

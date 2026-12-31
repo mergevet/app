@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-artifact-reload-drops-stack-policy",
+  "bank": "production",
+  "language": "Go",
+  "class": "artifact-reload-drops-stack-policy",
+  "category": "resource-lifecycle",
+  "trigger": "reload artifact replaces module without stack capacity",
+  "guard_missing": "reapply application stack policy after reload",
+  "root_cause": "reload artifact replaces module without stack capacity because reapply application stack policy after reload",
+  "example": "native stack capacity lost after artifact reload",
+  "fix_example": "reapply application stack policy after reload before the failure occurs",
+  "trap": "reload preserves stack policy",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wago-org/wago",
+    "pr_number": 719,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jtenner (MPL-2.0); verbatim comment not stored. Source: https://github.com/wago-org/wago/pull/719#discussion_r4230750186 at internal/profcapture/capture.go:621.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

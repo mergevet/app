@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-turn-oserror-misreported-as-ipc",
+  "bank": "production",
+  "language": "Python",
+  "class": "turn-oserror-misreported-as-ipc",
+  "category": "error-handling",
+  "trigger": "oserror during turn body reported as ipc failure",
+  "guard_missing": "distinguish transcript write errors from ipc errors",
+  "root_cause": "oserror during turn body reported as ipc failure because distinguish transcript write errors from ipc errors",
+  "example": "disk full error disguised as delivery failure",
+  "fix_example": "distinguish transcript write errors from ipc errors before the failure occurs",
+  "trap": "turn body errors keep original cause",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Fei-Craft/Agent-Bridge",
+    "pr_number": 48,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (MIT); verbatim comment not stored. Source: https://github.com/Fei-Craft/Agent-Bridge/pull/48#discussion_r5068026855 at src/agent_bridge/desktop_ipc.py:87.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

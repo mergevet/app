@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sql-no-rows-unmapped-not-found",
+  "bank": "production",
+  "language": "Go",
+  "class": "sql-no-rows-unmapped-not-found",
+  "category": "error-handling",
+  "trigger": "repository lookup returns raw sql no rows instead of storage not found",
+  "guard_missing": "map sql.ErrNoRows to ErrNotFound before generic error",
+  "root_cause": "repository lookup returns raw sql no rows instead of storage not found because map sql.ErrNoRows to ErrNotFound before generic error",
+  "example": "missing role surfaces internal error instead of not found",
+  "fix_example": "map sql.ErrNoRows to ErrNotFound before generic error before the failure occurs",
+  "trap": "callers treat any error identically",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "canonical/identity-platform-admin-ui",
+    "pr_number": 584,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by wood-push-melon (NOASSERTION); verbatim comment not stored. Source: https://github.com/canonical/identity-platform-admin-ui/pull/584#discussion_r2144018765 at pkg/roles/repository.go:45.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

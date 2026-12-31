@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-duplicate-singleton-header-only-first-read",
+  "bank": "production",
+  "language": "Go",
+  "class": "duplicate-singleton-header-only-first-read",
+  "category": "api-contract",
+  "trigger": "duplicate protocol version headers validated only via first value",
+  "guard_missing": "validate every value of singleton protocol headers",
+  "root_cause": "duplicate protocol version headers validated only via first value because validate every value of singleton protocol headers",
+  "example": "second conflicting protocol header silently ignored by server",
+  "fix_example": "validate every value of singleton protocol headers before the failure occurs",
+  "trap": "header explicitly defined as comma-joinable list",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "go-origo/origo",
+    "pr_number": 264,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by akiidjk (MIT); verbatim comment not stored. Source: https://github.com/go-origo/origo/pull/264#discussion_r5097459289 at mcp/stateless.go:157.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "protocol-spec"
+    ]
+  }
+}

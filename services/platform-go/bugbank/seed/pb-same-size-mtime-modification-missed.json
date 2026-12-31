@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-same-size-mtime-modification-missed",
+  "bank": "production",
+  "language": "Go",
+  "class": "same-size-mtime-modification-missed",
+  "category": "data-integrity",
+  "trigger": "drift check compares size and mtime only",
+  "guard_missing": "hash content or trust undo conflict state",
+  "root_cause": "drift check compares size and mtime only because hash content or trust undo conflict state",
+  "example": "external same size edit reported no drift yet undo fails",
+  "fix_example": "hash content or trust undo conflict state before the failure occurs",
+  "trap": "list changes agrees with undo conflict check",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/doro",
+    "pr_number": 461,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/doro/pull/461#discussion_r5102672909 at internal/filediff/tracker.go:1229.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

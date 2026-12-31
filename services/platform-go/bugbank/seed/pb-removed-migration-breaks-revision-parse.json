@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-removed-migration-breaks-revision-parse",
+  "bank": "production",
+  "language": "Go",
+  "class": "removed-migration-breaks-revision-parse",
+  "category": "data-integrity",
+  "trigger": "removed applied migration loses provider mapping",
+  "guard_missing": "keep mapping for removed applied migrations",
+  "root_cause": "removed applied migration loses provider mapping because keep mapping for removed applied migrations",
+  "example": "status and migrate fail parsing old revision",
+  "fix_example": "keep mapping for removed applied migrations before the failure occurs",
+  "trap": "applied migrations remain parseable after file removal",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "stokaro/ptah",
+    "pr_number": 6232,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/stokaro/ptah/pull/6232#discussion_r4613087337 at migration/migrator/migration_provider.go:475.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

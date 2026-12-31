@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stat-errors-silently-skip-config-check",
+  "bank": "production",
+  "language": "Go",
+  "class": "stat-errors-silently-skip-config-check",
+  "category": "error-handling",
+  "trigger": "stat working dir fails with permission or loop error",
+  "guard_missing": "only skip config check on not exist or not directory",
+  "root_cause": "stat working dir fails with permission or loop error because only skip config check on not exist or not directory",
+  "example": "access errors bypass fail closed workspace config protection",
+  "fix_example": "only skip config check on not exist or not directory before the failure occurs",
+  "trap": "stat only fails when path absent",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/doro",
+    "pr_number": 443,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by klarkxy (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/doro/pull/443#discussion_r5097304401 at internal/cli/modelconfig.go:846.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dotted-day-range-split-misparsed",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "dotted-day-range-split-misparsed",
+  "category": "api-contract",
+  "trigger": "availability text free weekday evenings except mon fri dot",
+  "guard_missing": "preserve periods inside recognized ranges during clause split",
+  "root_cause": "availability text free weekday evenings except mon fri dot because preserve periods inside recognized ranges during clause split",
+  "example": "dotted range split leaving six wrong wednesday hours",
+  "fix_example": "preserve periods inside recognized ranges during clause split before the failure occurs",
+  "trap": "abbreviated ranges never include dots",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eliza-research/thenetwork",
+    "pr_number": 29585,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by DasRasyo (MIT); verbatim comment not stored. Source: https://github.com/eliza-research/thenetwork/pull/29585#discussion_r5026948467 at packages/engine/src/spatialIndex.ts:157.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-v1-restore-skips-free-space-check",
+  "bank": "production",
+  "language": "Go",
+  "class": "v1-restore-skips-free-space-check",
+  "category": "error-handling",
+  "trigger": "restoring firecracker v1 archive without capacity check before extract",
+  "guard_missing": "run free space check on archive extraction path too",
+  "root_cause": "restoring firecracker v1 archive without capacity check before extract because run free space check on archive extraction path too",
+  "example": "small disk fills during v1 restore and sandbox startup fails midway",
+  "fix_example": "run free space check on archive extraction path too before the failure occurs",
+  "trap": "v1 archive extraction always uses reflink fallback",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "inclusionAI/sandboxd",
+    "pr_number": 163,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by iamWHTWD (Apache-2.0); verbatim comment not stored. Source: https://github.com/inclusionAI/sandboxd/pull/163#discussion_r5053388644 at pkg/runtime/firecracker/reflink.go:123.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

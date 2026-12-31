@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-reaction-sent-during-backoff-lost",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "reaction-sent-during-backoff-lost",
+  "category": "concurrency",
+  "trigger": "reaction sent while reconnect backoff in progress",
+  "guard_missing": "queue reaction until connection writable or reject it",
+  "root_cause": "reaction sent while reconnect backoff in progress because queue reaction until connection writable or reject it",
+  "example": "modal reports sent while reaction silently dropped",
+  "fix_example": "queue reaction until connection writable or reject it before the failure occurs",
+  "trap": "live connection always writable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amiantos/lurker",
+    "pr_number": 1017,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/amiantos/lurker/pull/1017#discussion_r4139185352 at server/services/bouncer.ts:2760.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

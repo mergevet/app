@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tool-description-stale-during-load",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "tool-description-stale-during-load",
+  "category": "concurrency",
+  "trigger": "defaults loaded flag set before file read completes",
+  "guard_missing": "set loaded after read and notify change",
+  "root_cause": "defaults loaded flag set before file read completes because set loaded after read and notify change",
+  "example": "tool description shows empty config on startup",
+  "fix_example": "set loaded after read and notify change before the failure occurs",
+  "trap": "descriptions refresh after defaults load",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 163,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/163#discussion_r5076444910 at plugins/dsh-newapi/src/host/media-operations.ts:150.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

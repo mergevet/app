@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-reply-draft-ignores-subject",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "reply-draft-ignores-subject",
+  "category": "ui-state",
+  "trigger": "draft create with in reply to email specifies subject",
+  "guard_missing": "copy caller subject into reply patch",
+  "root_cause": "draft create with in reply to email specifies subject because copy caller subject into reply patch",
+  "example": "caller subject silently replaced by original thread subject",
+  "fix_example": "copy caller subject into reply patch before the failure occurs",
+  "trap": "reply drafts always use original subject",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "marlinjai/email-mcp",
+    "pr_number": 21,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/marlinjai/email-mcp/pull/21#discussion_r4106949550 at src/providers/outlook/adapter.ts:232.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

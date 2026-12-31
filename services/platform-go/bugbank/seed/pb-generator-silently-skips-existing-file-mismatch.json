@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-generator-silently-skips-existing-file-mismatch",
+  "bank": "production",
+  "language": "Go",
+  "class": "generator-silently-skips-existing-file-mismatch",
+  "category": "data-integrity",
+  "trigger": "tests file exists with unrelated package and generator silently skips overwrite",
+  "guard_missing": "error when existing file conflicts with generated expectations",
+  "root_cause": "tests file exists with unrelated package and generator silently skips overwrite because error when existing file conflicts with generated expectations",
+  "example": "origo add auth leaves app without tests file silently",
+  "fix_example": "error when existing file conflicts with generated expectations before the failure occurs",
+  "trap": "existing files overwritten or reported through other channel",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "go-origo/origo",
+    "pr_number": 242,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by akiidjk (MIT); verbatim comment not stored. Source: https://github.com/go-origo/origo/pull/242#discussion_r5086210045 at internal/scaffold/add.go:571.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

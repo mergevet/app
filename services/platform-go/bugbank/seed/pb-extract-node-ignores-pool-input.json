@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-extract-node-ignores-pool-input",
+  "bank": "production",
+  "language": "Rust",
+  "class": "extract-node-ignores-pool-input",
+  "category": "api-contract",
+  "trigger": "extract media node requires rdb ref input but ignores it",
+  "guard_missing": "use supplied pool for restore media by id lookup",
+  "root_cause": "extract media node requires rdb ref input but ignores it because use supplied pool for restore media by id lookup",
+  "example": "node fails restoring media despite caller providing pool",
+  "fix_example": "use supplied pool for restore media by id lookup before the failure occurs",
+  "trap": "global pool always matches node input",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "FredYakumo/zihuan-next",
+    "pr_number": 19,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/FredYakumo/zihuan-next/pull/19#discussion_r3451320564 at ims_bot_adapter/src/extract_media_by_id.rs:47.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

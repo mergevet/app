@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-env-overrides-cli-log-level",
+  "bank": "production",
+  "language": "Rust",
+  "class": "env-overrides-cli-log-level",
+  "category": "api-contract",
+  "trigger": "environment variable overrides explicit command line log level",
+  "guard_missing": "give command line flags priority over environment defaults",
+  "root_cause": "environment variable overrides explicit command line log level because give command line flags priority over environment defaults",
+  "example": "user explicit flags ignored when environment variable set",
+  "fix_example": "give command line flags priority over environment defaults before the failure occurs",
+  "trap": "cli flags override environment variables",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "libkrun/krunkit",
+    "pr_number": 72,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nirs (Apache-2.0); verbatim comment not stored. Source: https://github.com/libkrun/krunkit/pull/72#discussion_r2320100574 at src/context.rs:50.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

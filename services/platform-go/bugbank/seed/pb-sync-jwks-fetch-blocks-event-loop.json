@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sync-jwks-fetch-blocks-event-loop",
+  "bank": "production",
+  "language": "Python",
+  "class": "sync-jwks-fetch-blocks-event-loop",
+  "category": "concurrency",
+  "trigger": "token validation misses cache and calls synchronous requests get",
+  "guard_missing": "use async http client or offload fetch from event loop",
+  "root_cause": "token validation misses cache and calls synchronous requests get because use async http client or offload fetch from event loop",
+  "example": "unknown kid request stalls unrelated async requests for seconds",
+  "fix_example": "use async http client or offload fetch from event loop before the failure occurs",
+  "trap": "cache misses happen only at startup",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/agentic-applications-for-unified-data-foundation-solution-accelerator",
+    "pr_number": 527,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/agentic-applications-for-unified-data-foundation-solution-accelerator/pull/527#discussion_r4106753376 at src/api/python/auth/auth_utils.py:69.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

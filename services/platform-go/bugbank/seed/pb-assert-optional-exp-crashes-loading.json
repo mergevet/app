@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-assert-optional-exp-crashes-loading",
+  "bank": "production",
+  "language": "Python",
+  "class": "assert-optional-exp-crashes-loading",
+  "category": "error-handling",
+  "trigger": "manifest omits optional experiment metadata for non distillation dataset",
+  "guard_missing": "handle missing exp metadata instead asserting",
+  "root_cause": "manifest omits optional experiment metadata for non distillation dataset because handle missing exp metadata instead asserting",
+  "example": "data loading crashes with assertion on optional field",
+  "fix_example": "handle missing exp metadata instead asserting before the failure occurs",
+  "trap": "every manifest always includes exp metadata",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kaist-ai-bio/kfold",
+    "pr_number": 309,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kaist-ai-bio/kfold/pull/309#discussion_r3224870720 at src/kfold/training/dataset/dataset.py:904.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

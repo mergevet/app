@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mesh-root-policy-missed-by-scan",
+  "bank": "production",
+  "language": "Go",
+  "class": "mesh-root-policy-missed-by-scan",
+  "category": "data-integrity",
+  "trigger": "matching exported rule exists in mesh config root namespace",
+  "guard_missing": "include mesh root namespace when scanning traffic policies",
+  "root_cause": "matching exported rule exists in mesh config root namespace because include mesh root namespace when scanning traffic policies",
+  "example": "root namespace policy ignored missing same namespace match",
+  "fix_example": "include mesh root namespace when scanning traffic policies before the failure occurs",
+  "trap": "traffic policies only exist in service namespace",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Azure/cetirun",
+    "pr_number": 846,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by AaronLiChen (MIT); verbatim comment not stored. Source: https://github.com/Azure/cetirun/pull/846#discussion_r5027137958 at app/cetirun-operator/internal/controller/hermes_webapp.go:139.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

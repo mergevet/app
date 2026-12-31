@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-enabled-group-missing-model-selected",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "enabled-group-missing-model-selected",
+  "category": "data-integrity",
+  "trigger": "preferred list adds all enabled groups before catalog groups",
+  "guard_missing": "prefer groups that list the model",
+  "root_cause": "preferred list adds all enabled groups before catalog groups because prefer groups that list the model",
+  "example": "media request sent to wrong group and fails",
+  "fix_example": "prefer groups that list the model before the failure occurs",
+  "trap": "group picked from groups offering model",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 163,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/163#discussion_r5076444936 at plugins/dsh-newapi/src/host/media-operations.ts:269.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

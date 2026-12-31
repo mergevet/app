@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-contact-bin-minus-one-empty-slice",
+  "bank": "production",
+  "language": "Python",
+  "class": "contact-bin-minus-one-empty-slice",
+  "category": "api-contract",
+  "trigger": "config distances place all boundaries above eight angstroms",
+  "guard_missing": "clamp contact bin or validate boundaries",
+  "root_cause": "config distances place all boundaries above eight angstroms because clamp contact bin or validate boundaries",
+  "example": "contact predictions all zero and target slice empty",
+  "fix_example": "clamp contact bin or validate boundaries before the failure occurs",
+  "trap": "at least one boundary below eight angstroms",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kaist-ai-bio/kfold",
+    "pr_number": 372,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kaist-ai-bio/kfold/pull/372#discussion_r3752530329 at src/kfold/model/modules/distogram_head.py:43.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

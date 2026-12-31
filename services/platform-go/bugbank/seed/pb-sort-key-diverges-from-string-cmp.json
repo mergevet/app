@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sort-key-diverges-from-string-cmp",
+  "bank": "production",
+  "language": "Rust",
+  "class": "sort-key-diverges-from-string-cmp",
+  "category": "api-contract",
+  "trigger": "no group sort path compares cached sort strings via string cmp",
+  "guard_missing": "use locale collation for cached key or drop cache claim",
+  "root_cause": "use locale collation for cached key or drop cache claim leaves no group sort path compares cached sort strings",
+  "example": "updated grouped bibliography order diverges from rendered order",
+  "fix_example": "use locale collation for cached key or drop cache claim before the failure occurs",
+  "trap": "string cmp matches locale collation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "citum/citum-core",
+    "pr_number": 1239,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/citum/citum-core/pull/1239#discussion_r3889683907 at crates/citum-engine/src/processor/disambiguation.rs:508.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

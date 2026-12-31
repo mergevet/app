@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dominating-definition-lost-on-conditional-branch",
+  "bank": "production",
+  "language": "Go",
+  "class": "dominating-definition-lost-on-conditional-branch",
+  "category": "data-integrity",
+  "trigger": "branch skips address-producing instruction while later uses register",
+  "guard_missing": "require dominating definition on every incoming control path",
+  "root_cause": "branch skips address-producing instruction while later uses register because require dominating definition on every incoming control path",
+  "example": "conditional branch returns wrong loaded value on ARM64",
+  "fix_example": "require dominating definition on every incoming control path before the failure occurs",
+  "trap": "address register defined unconditionally before branch",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wago-org/wago",
+    "pr_number": 1054,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jtenner (MPL-2.0); verbatim comment not stored. Source: https://github.com/wago-org/wago/pull/1054#discussion_r4608541665 at src/core/encoder/arm64/dominated_indexed_base.go:151.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

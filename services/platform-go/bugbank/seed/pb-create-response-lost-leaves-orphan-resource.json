@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-create-response-lost-leaves-orphan-resource",
+  "bank": "production",
+  "language": "Go",
+  "class": "create-response-lost-leaves-orphan-resource",
+  "category": "resource-lifecycle",
+  "trigger": "create succeeds server-side but id response lost leaving state unrecorded",
+  "guard_missing": "lookup by name or idempotency key before recreating",
+  "root_cause": "create succeeds server-side but id response lost leaving state unrecorded because lookup by name or idempotency key before recreating",
+  "example": "rerun after missing create response creates duplicate budget policies",
+  "fix_example": "lookup by name or idempotency key before recreating before the failure occurs",
+  "trap": "create API idempotent on client-supplied token",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OpenRouterTeam/terraform-provider-openrouter",
+    "pr_number": 1087,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lleadbet (MIT); verbatim comment not stored. Source: https://github.com/OpenRouterTeam/terraform-provider-openrouter/pull/1087#discussion_r4646887765 at internal/provider/guardrailpolicyaccountbudget_resource.go:229.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

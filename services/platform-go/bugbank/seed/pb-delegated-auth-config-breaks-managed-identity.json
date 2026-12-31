@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-delegated-auth-config-breaks-managed-identity",
+  "bank": "production",
+  "language": "Python",
+  "class": "delegated-auth-config-breaks-managed-identity",
+  "category": "security",
+  "trigger": "deployment sets use user access token false",
+  "guard_missing": "preserve application only auth path or validate delegated auth",
+  "root_cause": "deployment sets use user access token false because preserve application only auth path or validate delegated auth",
+  "example": "fabric sql requests fail when user token connection created under managed identity",
+  "fix_example": "preserve application only auth path or validate delegated auth before the failure occurs",
+  "trap": "all deployments enable user access tokens",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/agentic-applications-for-unified-data-foundation-solution-accelerator",
+    "pr_number": 549,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/agentic-applications-for-unified-data-foundation-solution-accelerator/pull/549#discussion_r4973231978 at infra/scripts/post-provision/04_create_agent.py:660.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

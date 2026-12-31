@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nul-byte-rewrites-channel-target",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "nul-byte-rewrites-channel-target",
+  "category": "security",
+  "trigger": "channel argument contains nul byte sequence",
+  "guard_missing": "reject nul bytes when parsing channel argument",
+  "root_cause": "channel argument contains nul byte sequence because reject nul bytes when parsing channel argument",
+  "example": "mode targets different channel after raw strips nul",
+  "fix_example": "reject nul bytes when parsing channel argument before the failure occurs",
+  "trap": "channel names never contain nul bytes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amiantos/lurker",
+    "pr_number": 978,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/amiantos/lurker/pull/978#discussion_r4087051152 at server/services/verbs/setChannelModes.ts:95.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

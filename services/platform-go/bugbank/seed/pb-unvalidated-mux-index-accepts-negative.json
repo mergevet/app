@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unvalidated-mux-index-accepts-negative",
+  "bank": "production",
+  "language": "Python",
+  "class": "unvalidated-mux-index-accepts-negative",
+  "category": "api-contract",
+  "trigger": "integer mux selector passed directly as list index without validation",
+  "guard_missing": "require exact non-negative integer or valid label",
+  "root_cause": "integer mux selector passed directly as list index without validation because require exact non-negative integer or valid label",
+  "example": "mux minus one silently operates on last physical output",
+  "fix_example": "require exact non-negative integer or valid label before the failure occurs",
+  "trap": "python negative list indexing intended convenience",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amachino/qubex",
+    "pr_number": 343,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by msk-ono (Apache-2.0); verbatim comment not stored. Source: https://github.com/amachino/qubex/pull/343#discussion_r3850207414 at src/qubex/experiment/experiment_context.py:1304.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

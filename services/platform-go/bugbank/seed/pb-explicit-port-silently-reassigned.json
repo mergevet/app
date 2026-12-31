@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-explicit-port-silently-reassigned",
+  "bank": "production",
+  "language": "Rust",
+  "class": "explicit-port-silently-reassigned",
+  "category": "api-contract",
+  "trigger": "busy explicit port silently replaced by next free",
+  "guard_missing": "fail when explicit port is in use",
+  "root_cause": "busy explicit port silently replaced by next free because fail when explicit port is in use",
+  "example": "caller's chosen port silently ignored",
+  "fix_example": "fail when explicit port is in use before the failure occurs",
+  "trap": "explicit port binding fails when busy",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "absmach/propeller",
+    "pr_number": 248,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by JeffMboya (Apache-2.0); verbatim comment not stored. Source: https://github.com/absmach/propeller/pull/248#discussion_r3498665313 at proplet/src/runtime/wasmtime_runtime.rs:953.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

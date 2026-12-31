@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-deployment-order-assumption-nil",
+  "bank": "production",
+  "language": "Go",
+  "class": "deployment-order-assumption-nil",
+  "category": "error-handling",
+  "trigger": "job uses LatestDeployment ordering and batch jobs have none",
+  "guard_missing": "use latest deployment method and guard nil deployment",
+  "root_cause": "job uses LatestDeployment ordering and batch jobs have none because use latest deployment method and guard nil deployment",
+  "example": "wrong deployment selected or panic for batch jobs",
+  "fix_example": "use latest deployment method and guard nil deployment before the failure occurs",
+  "trap": "every job has deployment history",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hashicorp/terraform-provider-nomad",
+    "pr_number": 585,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tgross (MPL-2.0); verbatim comment not stored. Source: https://github.com/hashicorp/terraform-provider-nomad/pull/585#discussion_r2942743980 at nomad/datasource_nomad_job.go:211.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

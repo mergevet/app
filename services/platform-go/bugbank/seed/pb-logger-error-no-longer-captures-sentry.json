@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-logger-error-no-longer-captures-sentry",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "logger-error-no-longer-captures-sentry",
+  "category": "resource-lifecycle",
+  "trigger": "application logs error with pino integration enabled only",
+  "guard_missing": "capture exceptions or mark root span failed like old logger",
+  "root_cause": "application logs error with pino integration enabled only because capture exceptions or mark root span failed like old logger",
+  "example": "errors logged via pino never create sentry issues",
+  "fix_example": "capture exceptions or mark root span failed like old logger before the failure occurs",
+  "trap": "pino integration captures every error log",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Statsify/statsify",
+    "pr_number": 1409,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ugcodrr (GPL-3.0); verbatim comment not stored. Source: https://github.com/Statsify/statsify/pull/1409#discussion_r5057222892 at packages/logger/src/sentry.ts:37.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cancelled-replace-value-reused",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "cancelled-replace-value-reused",
+  "category": "ui-state",
+  "trigger": "replace value not cleared when opening or cancelling",
+  "guard_missing": "reset replace input each time dialog opens",
+  "root_cause": "replace value not cleared when opening or cancelling because reset replace input each time dialog opens",
+  "example": "cancelled secret value overwrites next key slot",
+  "fix_example": "reset replace input each time dialog opens before the failure occurs",
+  "trap": "replace dialog always starts empty",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 162,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/162#discussion_r5076424041 at plugins/dsh-secret-manager/src/client-settings.tsx:410.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-undefined-histogram-silently-drops-data",
+  "bank": "production",
+  "language": "Go",
+  "class": "undefined-histogram-silently-drops-data",
+  "category": "error-handling",
+  "trigger": "script records float histogram code did not define",
+  "guard_missing": "return error or auto define histogram with boundaries",
+  "root_cause": "script records float histogram code did not define because return error or auto define histogram with boundaries",
+  "example": "metrics lost silently with only log and no script failure",
+  "fix_example": "return error or auto define histogram with boundaries before the failure occurs",
+  "trap": "every recorded histogram was defined first",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dsx-ai-factory/remediation-orchestrator",
+    "pr_number": 480,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by clary-ttn (Apache-2.0); verbatim comment not stored. Source: https://github.com/dsx-ai-factory/remediation-orchestrator/pull/480#discussion_r5077330787 at modules/metrics/metrics.go:722.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

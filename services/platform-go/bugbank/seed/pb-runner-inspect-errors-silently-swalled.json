@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-runner-inspect-errors-silently-swalled",
+  "bank": "production",
+  "language": "Python",
+  "class": "runner-inspect-errors-silently-swalled",
+  "category": "error-handling",
+  "trigger": "runner inspect fails due misspelled variable or denied socket",
+  "guard_missing": "report underlying inspect failure reason alongside bind error",
+  "root_cause": "runner inspect fails due misspelled variable or denied socket because report underlying inspect failure reason alongside bind error",
+  "example": "all jobs refused with misleading bind not shown message",
+  "fix_example": "report underlying inspect failure reason alongside bind error before the failure occurs",
+  "trap": "runner inspect always succeeds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "future-agi/agent-learning-kit",
+    "pr_number": 335,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by cdileep23 (Apache-2.0); verbatim comment not stored. Source: https://github.com/future-agi/agent-learning-kit/pull/335#discussion_r4957760417 at src/fi/alk/harness/compose_security.py:375.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

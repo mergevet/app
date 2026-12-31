@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-duplicate-subscription-breaks-cancel",
+  "bank": "production",
+  "language": "Go",
+  "class": "duplicate-subscription-breaks-cancel",
+  "category": "concurrency",
+  "trigger": "two checkouts open paid creating two pro subscriptions",
+  "guard_missing": "cancel all matching subscriptions or prevent duplicate checkout",
+  "root_cause": "two checkouts open paid creating two pro subscriptions because cancel all matching subscriptions or prevent duplicate checkout",
+  "example": "both cancel methods fail with ambiguous subscription message",
+  "fix_example": "cancel all matching subscriptions or prevent duplicate checkout before the failure occurs",
+  "trap": "only one active pro subscription ever exists",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "go-origo/origo",
+    "pr_number": 175,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by akiidjk (MIT); verbatim comment not stored. Source: https://github.com/go-origo/origo/pull/175#discussion_r5071997550 at billing/account.go:294.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

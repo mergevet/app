@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-instance-constructor-type-rejects-builtins",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "instance-constructor-type-rejects-builtins",
+  "category": "api-contract",
+  "trigger": "guard defined with platform constructor like URL or Blob",
+  "guard_missing": "type constructor as new signature not Function intersection",
+  "root_cause": "guard defined with platform constructor like URL or Blob because type constructor as new signature not Function intersection",
+  "example": "type error defining guard for standard web constructors",
+  "fix_example": "type constructor as new signature not Function intersection before the failure occurs",
+  "trap": "platform constructors implement function call methods",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "necoz-oss/is-kit",
+    "pr_number": 187,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/necoz-oss/is-kit/pull/187#discussion_r3252132597 at src/core/object.ts:25.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

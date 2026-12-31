@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-single-agent-mention-rejects-turn",
+  "bank": "production",
+  "language": "Go",
+  "class": "single-agent-mention-rejects-turn",
+  "category": "api-contract",
+  "trigger": "at identifier always treated as participant mention",
+  "guard_missing": "skip mention handling without other participants",
+  "root_cause": "at identifier always treated as participant mention because skip mention handling without other participants",
+  "example": "single agent at name question rejected entirely",
+  "fix_example": "skip mention handling without other participants before the failure occurs",
+  "trap": "mention parsing only applies with participants",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/doro",
+    "pr_number": 463,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/doro/pull/463#discussion_r5104516447 at internal/tui/input_mode.go:398.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

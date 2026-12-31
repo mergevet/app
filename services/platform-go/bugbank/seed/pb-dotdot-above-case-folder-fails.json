@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-dotdot-above-case-folder-fails",
+  "bank": "production",
+  "language": "Rust",
+  "class": "dotdot-above-case-folder-fails",
+  "category": "security",
+  "trigger": "dot dot escaping above first case folder finds no entry",
+  "guard_missing": "handle parent above first case folder",
+  "root_cause": "dot dot escaping above first case folder finds no entry because handle parent above first case folder",
+  "example": "path resolution fails for relative parent paths",
+  "fix_example": "handle parent above first case folder before the failure occurs",
+  "trap": "parent beyond first case folder resolves",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "matinzd/paron",
+    "pr_number": 463,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by matinzd (MIT); verbatim comment not stored. Source: https://github.com/matinzd/paron/pull/463#discussion_r5105083534 at crates/paron/src/swift_build/letter_case.rs:173.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust",
+      "http-header-trust"
+    ]
+  }
+}

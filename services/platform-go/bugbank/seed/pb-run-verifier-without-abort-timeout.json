@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-run-verifier-without-abort-timeout",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "run-verifier-without-abort-timeout",
+  "category": "concurrency",
+  "trigger": "verifier invoked without client abort signal or timeout",
+  "guard_missing": "forward abort signal and bound verifier execution",
+  "root_cause": "verifier invoked without client abort signal or timeout because forward abort signal and bound verifier execution",
+  "example": "client disconnect leaves verifier request running indefinitely",
+  "fix_example": "forward abort signal and bound verifier execution before the failure occurs",
+  "trap": "verifier always completes before client abort",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Antseed/antseed",
+    "pr_number": 713,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kotevcode (GPL-3.0); verbatim comment not stored. Source: https://github.com/Antseed/antseed/pull/713#discussion_r3514288130 at apps/cli/src/proxy/buyer-proxy.ts:1.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

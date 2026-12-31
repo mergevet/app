@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-panic-drops-join-set-skips-report",
+  "bank": "production",
+  "language": "Rust",
+  "class": "panic-drops-join-set-skips-report",
+  "category": "error-handling",
+  "trigger": "one rig panics when stdout closed during println",
+  "guard_missing": "catch rig panics and join all before writing report",
+  "root_cause": "one rig panics when stdout closed during println because catch rig panics and join all before writing report",
+  "example": "other rigs aborted and no report written on pipe close",
+  "fix_example": "catch rig panics and join all before writing report before the failure occurs",
+  "trap": "stdout never closed while printing",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cipherstash/proxy",
+    "pr_number": 512,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by cipherstash-agent (NOASSERTION); verbatim comment not stored. Source: https://github.com/cipherstash/proxy/pull/512#discussion_r4735251776 at packages/cipherstash-proxy-burn-in/src/image_rig.rs:253.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

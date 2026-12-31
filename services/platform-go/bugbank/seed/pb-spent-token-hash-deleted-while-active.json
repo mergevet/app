@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-spent-token-hash-deleted-while-active",
+  "bank": "production",
+  "language": "Go",
+  "class": "spent-token-hash-deleted-while-active",
+  "category": "data-integrity",
+  "trigger": "housekeeping deletes spent refresh hash while replacement live",
+  "guard_missing": "retain spent hashes until grant has no live tokens",
+  "root_cause": "housekeeping deletes spent refresh hash while replacement live because retain spent hashes until grant has no live tokens",
+  "example": "replayed old token returns not found instead revoking active grant",
+  "fix_example": "retain spent hashes until grant has no live tokens before the failure occurs",
+  "trap": "spent hashes no longer needed after rotation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "chmouel/liseur-sync",
+    "pr_number": 125,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/chmouel/liseur-sync/pull/125#discussion_r4651739661 at internal/store/sqlite/rollups.go:410.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

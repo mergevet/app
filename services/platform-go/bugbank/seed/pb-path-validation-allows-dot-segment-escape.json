@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-path-validation-allows-dot-segment-escape",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "path-validation-allows-dot-segment-escape",
+  "category": "security",
+  "trigger": "link path containing encoded dot segments accepted and resolved by URL parser",
+  "guard_missing": "reject dot segments after decoding before building links",
+  "root_cause": "reject dot segments after decoding before building links leaves link path containing encoded dot segments accepted and resolved by URL",
+  "example": "pagination link escapes trusted prefix to admin path",
+  "fix_example": "reject dot segments after decoding before building links before the failure occurs",
+  "trap": "paths canonicalized and constrained to same origin before use",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "PointOneLabs/Voltis-Framework",
+    "pr_number": 80,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by embluk (Apache-2.0); verbatim comment not stored. Source: https://github.com/PointOneLabs/Voltis-Framework/pull/80#discussion_r4007707833 at packages/voltis-framework/src/modules/Pagination/Links/PageLinkBuilder.ts:135.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-notification-read-failure-not-retried",
+  "bank": "production",
+  "language": "Go",
+  "class": "notification-read-failure-not-retried",
+  "category": "error-handling",
+  "trigger": "etcd read fails after consuming notification",
+  "guard_missing": "retry with cancelable backoff on read failure",
+  "root_cause": "etcd read fails after consuming notification because retry with cancelable backoff on read failure",
+  "example": "watch continues and config change stays unapplied",
+  "fix_example": "retry with cancelable backoff on read failure before the failure occurs",
+  "trap": "read failure retried until applied",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "takara9/marmot",
+    "pr_number": 865,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/takara9/marmot/pull/865#discussion_r4906220613 at pkg/marmotd/cluster-config-watch.go:104.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

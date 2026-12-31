@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-gel-layer-offset-without-gel-array",
+  "bank": "production",
+  "language": "Python",
+  "class": "gel-layer-offset-without-gel-array",
+  "category": "api-contract",
+  "trigger": "three dimensional mode applies gel layer height to element position",
+  "guard_missing": "add gel layer to property arrays like two dimensional path",
+  "root_cause": "add gel layer to property arrays like two dimensional path leaves three dimensional mode applies gel layer height to element",
+  "example": "pressure field misaligned because offset has no matching gel medium",
+  "fix_example": "add gel layer to property arrays like two dimensional path before the failure occurs",
+  "trap": "gel height only used when gel arrays exist",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "IMSY-DKFZ/simpa",
+    "pr_number": 435,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/IMSY-DKFZ/simpa/pull/435#discussion_r2631388168 at simpa/core/simulation_modules/acoustic_module/k_wave_adapter.py:330.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

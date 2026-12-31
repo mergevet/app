@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-participant-name-collision-reports-mounted",
+  "bank": "production",
+  "language": "Go",
+  "class": "participant-name-collision-reports-mounted",
+  "category": "api-contract",
+  "trigger": "invited participant name equals existing global property",
+  "guard_missing": "return error when handle not defined instead reporting mounted",
+  "root_cause": "invited participant name equals existing global property because return error when handle not defined instead reporting mounted",
+  "example": "invite succeeds with js_global true but handle unaddressable",
+  "fix_example": "return error when handle not defined instead reporting mounted before the failure occurs",
+  "trap": "globalThis never has participant-named properties",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/doro",
+    "pr_number": 463,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/doro/pull/463#discussion_r5104516463 at internal/window/participant.go:1546.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

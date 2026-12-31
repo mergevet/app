@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-memoized-rejected-promise-never-retried",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "memoized-rejected-promise-never-retried",
+  "category": "error-handling",
+  "trigger": "failed font bootstrap promise cached so subsequent calls reuse rejection",
+  "guard_missing": "reset cache on failure and surface error",
+  "root_cause": "failed font bootstrap promise cached so subsequent calls reuse rejection because reset cache on failure and surface error",
+  "example": "transient font fetch failure leaves app without fonts permanently",
+  "fix_example": "reset cache on failure and surface error before the failure occurs",
+  "trap": "initialization expected once and failure fatal by design",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "crystal-inc/crystal",
+    "pr_number": 24,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/crystal-inc/crystal/pull/24#discussion_r3293040875 at apps/web/src/features/editor/core/fonts/bootstrapCanvasKitFonts.ts:55.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

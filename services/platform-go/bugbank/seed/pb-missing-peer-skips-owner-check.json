@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-peer-skips-owner-check",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "missing-peer-skips-owner-check",
+  "category": "concurrency",
+  "trigger": "host route calls resource callback without peer",
+  "guard_missing": "reject requests lacking peer or aborted signal",
+  "root_cause": "host route calls resource callback without peer because reject requests lacking peer or aborted signal",
+  "example": "attachment served without owner check to unverified caller",
+  "fix_example": "reject requests lacking peer or aborted signal before the failure occurs",
+  "trap": "every resource request carries live peer",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 163,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/163#discussion_r5076444978 at plugins/dsh-newapi/src/host/media-operations.ts:591.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

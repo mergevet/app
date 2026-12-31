@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-explicit-model-keeps-stale-tier",
+  "bank": "production",
+  "language": "Python",
+  "class": "explicit-model-keeps-stale-tier",
+  "category": "api-contract",
+  "trigger": "explicit reselect without suffix keeps inferred tier",
+  "guard_missing": "clear inferred tier when unsuffixed model selected",
+  "root_cause": "explicit reselect without suffix keeps inferred tier because clear inferred tier when unsuffixed model selected",
+  "example": "session reports old tier until reload",
+  "fix_example": "clear inferred tier when unsuffixed model selected before the failure occurs",
+  "trap": "explicit model selection resets tier",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Fei-Craft/Agent-Bridge",
+    "pr_number": 46,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (MIT); verbatim comment not stored. Source: https://github.com/Fei-Craft/Agent-Bridge/pull/46#discussion_r5067781729 at src/agent_bridge/adapters/acp.py:1589.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

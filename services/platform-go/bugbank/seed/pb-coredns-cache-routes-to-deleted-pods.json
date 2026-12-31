@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-coredns-cache-routes-to-deleted-pods",
+  "bank": "production",
+  "language": "Go",
+  "class": "coredns-cache-routes-to-deleted-pods",
+  "category": "data-integrity",
+  "trigger": "coredns cache keeps terminated pod ip records",
+  "guard_missing": "lower cache ttl or avoid caching headless pod answers",
+  "root_cause": "coredns cache keeps terminated pod ip records because lower cache ttl or avoid caching headless pod answers",
+  "example": "grpc calls hit terminated pod ips for thirty seconds",
+  "fix_example": "lower cache ttl or avoid caching headless pod answers before the failure occurs",
+  "trap": "dns answers never outlive pod lifetime",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "tzonelabs.com",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (tzonelabs.com); verbatim page text not stored. Source: https://tzonelabs.com/coredns-cache-stale-grpc-headless-service-deploy/.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "go"
+    ]
+  }
+}

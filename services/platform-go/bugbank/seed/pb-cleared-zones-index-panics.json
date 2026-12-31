@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cleared-zones-index-panics",
+  "bank": "production",
+  "language": "Rust",
+  "class": "cleared-zones-index-panics",
+  "category": "api-contract",
+  "trigger": "zones public cleared then zone called by bus index",
+  "guard_missing": "validate bounds or get with error in zone helper",
+  "root_cause": "zones public cleared then zone called by bus index because validate bounds or get with error in zone helper",
+  "example": "public field modification causes panic indexing empty zones",
+  "fix_example": "validate bounds or get with error in zone helper before the failure occurs",
+  "trap": "zones private or always rebuilt before lookups",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eigenergy/tellegen",
+    "pr_number": 711,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by samtalki (MIT); verbatim comment not stored. Source: https://github.com/eigenergy/tellegen/pull/711#discussion_r5092320560 at crates/tellegen/src/mc_opf/bases.rs:107.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

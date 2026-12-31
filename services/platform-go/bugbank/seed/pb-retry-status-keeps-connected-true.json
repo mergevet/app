@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-status-keeps-connected-true",
+  "bank": "production",
+  "language": "Python",
+  "class": "retry-status-keeps-connected-true",
+  "category": "error-handling",
+  "trigger": "downed backend behind proxy returns 502 on retry status branch",
+  "guard_missing": "clear connected when retry status codes returned by proxy",
+  "root_cause": "downed backend behind proxy returns 502 on retry status branch because clear connected when retry status codes returned by proxy",
+  "example": "heartbeats keep committing during proxy outage unaware server gone",
+  "fix_example": "clear connected when retry status codes returned by proxy before the failure occurs",
+  "trap": "502 responses counted as server reachable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ActivityWatch/aw-client",
+    "pr_number": 127,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TimeToBuildBob (MPL-2.0); verbatim comment not stored. Source: https://github.com/ActivityWatch/aw-client/pull/127#discussion_r5048754478 at aw_client/client.py:383.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

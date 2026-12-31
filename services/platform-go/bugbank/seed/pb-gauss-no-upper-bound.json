@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-gauss-no-upper-bound",
+  "bank": "production",
+  "language": "Rust",
+  "class": "gauss-no-upper-bound",
+  "category": "api-contract",
+  "trigger": "gauss and experimental blending lack upper bounds",
+  "guard_missing": "clamp gauss sigma and experimental mix at maxima",
+  "root_cause": "gauss and experimental blending lack upper bounds because clamp gauss sigma and experimental mix at maxima",
+  "example": "gauss 1000 collapses 720p frame to two values",
+  "fix_example": "clamp gauss sigma and experimental mix at maxima before the failure occurs",
+  "trap": "gauss sigma stays finite and meaningful",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "runwayml/avtensor",
+    "pr_number": 36,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by RikHeijdens (Apache-2.0); verbatim comment not stored. Source: https://github.com/runwayml/avtensor/pull/36#discussion_r4552379234 at src/decoder/mod.rs:4743.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

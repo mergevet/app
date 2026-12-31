@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-exchange-declare-races-channel-swap",
+  "bank": "production",
+  "language": "Go",
+  "class": "exchange-declare-races-channel-swap",
+  "category": "concurrency",
+  "trigger": "exchange declare snapshots channel then escalates without lock",
+  "guard_missing": "hold lock or verify channel identity before saving declaration",
+  "root_cause": "exchange declare snapshots channel then escalates without lock because hold lock or verify channel identity before saving declaration",
+  "example": "exchange declared on soon closed channel missing after reconnect",
+  "fix_example": "hold lock or verify channel identity before saving declaration before the failure occurs",
+  "trap": "channel never swaps during exchange declare",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "multiversx/mx-chain-notifier-go",
+    "pr_number": 146,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/multiversx/mx-chain-notifier-go/pull/146#discussion_r3712945248 at rabbitmq/rabbitClient.go:103.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

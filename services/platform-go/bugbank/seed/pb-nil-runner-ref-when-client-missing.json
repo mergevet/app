@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nil-runner-ref-when-client-missing",
+  "bank": "production",
+  "language": "Go",
+  "class": "nil-runner-ref-when-client-missing",
+  "category": "error-handling",
+  "trigger": "building block runner client nil so planDefaultRunnerRef returns early",
+  "guard_missing": "always set runnerRef or reject integration without client",
+  "root_cause": "building block runner client nil so planDefaultRunnerRef returns early because always set runnerRef or reject integration without client",
+  "example": "integration sent with null runnerRef rejected by api",
+  "fix_example": "always set runnerRef or reject integration without client before the failure occurs",
+  "trap": "runner ref always populated by default planner",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "meshcloud/terraform-provider-meshstack",
+    "pr_number": 405,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tfelix (Apache-2.0); verbatim comment not stored. Source: https://github.com/meshcloud/terraform-provider-meshstack/pull/405#discussion_r4641599621 at internal/provider/integration_resource.go:104.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

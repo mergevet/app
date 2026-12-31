@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-temp-dir-leaked-on-validation-failure",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "temp-dir-leaked-on-validation-failure",
+  "category": "resource-lifecycle",
+  "trigger": "upload rejected at file extension check before processing",
+  "guard_missing": "clean temp directory on every early return path",
+  "root_cause": "upload rejected at file extension check before processing because clean temp directory on every early return path",
+  "example": "invalid upload leaves orphaned temp files on disk",
+  "fix_example": "clean temp directory on every early return path before the failure occurs",
+  "trap": "temp directory always cleaned in finally block",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lucasx001/password-management",
+    "pr_number": 18,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lucasx001 (unknown); verbatim comment not stored. Source: https://github.com/lucasx001/password-management/pull/18#discussion_r3142194420 at apps/ai-import-service/src/routes/import.routes.ts:96.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

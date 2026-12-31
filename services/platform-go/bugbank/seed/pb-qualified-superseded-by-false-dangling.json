@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-qualified-superseded-by-false-dangling",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "qualified-superseded-by-false-dangling",
+  "category": "security",
+  "trigger": "superseded by value carries same log qualifier as record",
+  "guard_missing": "strip matching log qualifier before dangling lookup",
+  "root_cause": "superseded by value carries same log qualifier as record because strip matching log qualifier before dangling lookup",
+  "example": "same log qualified superseded by reported as dangling error",
+  "fix_example": "strip matching log qualifier before dangling lookup before the failure occurs",
+  "trap": "cross log check applies to qualified ids",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mbeacom/adrkit",
+    "pr_number": 307,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/mbeacom/adrkit/pull/307#discussion_r4239302259 at packages/evaluator/src/rules/supersession-consistent.ts:73.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

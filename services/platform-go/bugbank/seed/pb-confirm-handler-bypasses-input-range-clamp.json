@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-confirm-handler-bypasses-input-range-clamp",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "confirm-handler-bypasses-input-range-clamp",
+  "category": "ui-state",
+  "trigger": "confirm reads raw input bypassing blur-time clamping validation",
+  "guard_missing": "validate and clamp values inside confirm handler",
+  "root_cause": "confirm reads raw input bypassing blur-time clamping validation because validate and clamp values inside confirm handler",
+  "example": "negative extra addresses accepted when confirm clicked without blur",
+  "fix_example": "validate and clamp values inside confirm handler before the failure occurs",
+  "trap": "input always blurs before confirmation button reachable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "PelagusWallet/pelagus-extension",
+    "pr_number": 479,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/PelagusWallet/pelagus-extension/pull/479#discussion_r3013731937 at ui/pages/Settings.tsx:507.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-normalization-mutates-caller-messages-in-place",
+  "bank": "production",
+  "language": "Python",
+  "class": "normalization-mutates-caller-messages-in-place",
+  "category": "data-integrity",
+  "trigger": "in-place normalization of content none also fills absent content keys",
+  "guard_missing": "build normalized copy leaving caller messages unchanged",
+  "root_cause": "in-place normalization of content none also fills absent content keys because build normalized copy leaving caller messages unchanged",
+  "example": "retry request logs show original messages with altered empty content",
+  "fix_example": "build normalized copy leaving caller messages unchanged before the failure occurs",
+  "trap": "caller always passes disposable freshly parsed messages",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gty111/gLLM",
+    "pr_number": 241,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/gty111/gLLM/pull/241#discussion_r3506240207 at gllm/model_runner.py:524.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

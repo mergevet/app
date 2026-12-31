@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-keysync-waits-for-second-update",
+  "bank": "production",
+  "language": "Go",
+  "class": "keysync-waits-for-second-update",
+  "category": "concurrency",
+  "trigger": "initial update drained before provider returned",
+  "guard_missing": "mark provider updated or wait differently",
+  "root_cause": "initial update drained before provider returned because mark provider updated or wait differently",
+  "example": "runner blocks waiting for second update that never comes",
+  "fix_example": "mark provider updated or wait differently before the failure occurs",
+  "trap": "provider already has initial update",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "spiffe/spire-identity-exchange",
+    "pr_number": 120,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/spiffe/spire-identity-exchange/pull/120#discussion_r4242576333 at pkg/validator/spiffe/validator.go:213.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unclean-kind-bypasses-redaction",
+  "bank": "production",
+  "language": "Python",
+  "class": "unclean-kind-bypasses-redaction",
+  "category": "data-integrity",
+  "trigger": "ledger note kind field uncleaned passed to append session",
+  "guard_missing": "clean kind field same as note before storing",
+  "root_cause": "ledger note kind field uncleaned passed to append session because clean kind field same as note before storing",
+  "example": "uncleaned kind leaks raw payload through platform bypass",
+  "fix_example": "clean kind field same as note before storing before the failure occurs",
+  "trap": "kind field never contains sensitive data",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "future-agi/agent-learning-kit",
+    "pr_number": 344,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by cdileep23 (Apache-2.0); verbatim comment not stored. Source: https://github.com/future-agi/agent-learning-kit/pull/344#discussion_r4913433754 at src/fi/alk/harness/hosted_chat_entrypoint.py:2022.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

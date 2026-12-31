@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-probability-numerator-multiply-overflows-u32",
+  "bank": "production",
+  "language": "Rust",
+  "class": "probability-numerator-multiply-overflows-u32",
+  "category": "data-integrity",
+  "trigger": "multiplying numerator by probability multiplier overflows 32-bit integer",
+  "guard_missing": "use saturating multiplication or wider integer type",
+  "root_cause": "multiplying numerator by probability multiplier overflows 32-bit integer because use saturating multiplication or wider integer type",
+  "example": "large attack multiplier wraps roll numerator changing hit chance",
+  "fix_example": "use saturating multiplication or wider integer type before the failure occurs",
+  "trap": "product bounded by smaller configured maxima",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "evanofslack/balatro-rs",
+    "pr_number": 47,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/evanofslack/balatro-rs/pull/47#discussion_r3687557277 at core/src/game.rs:407.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

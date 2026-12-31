@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-strict-sequence-holds-not-ready-steps",
+  "bank": "production",
+  "language": "Go",
+  "class": "strict-sequence-holds-not-ready-steps",
+  "category": "resource-lifecycle",
+  "trigger": "non ready branch comment names only walks",
+  "guard_missing": "hold or advance every not ready step consistently",
+  "root_cause": "non ready branch comment names only walks because hold or advance every not ready step consistently",
+  "example": "ready step waits behind cast until event fires",
+  "fix_example": "hold or advance every not ready step consistently before the failure occurs",
+  "trap": "all non ready steps handled by rule",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wowsims/forever",
+    "pr_number": 1856,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by 1337LutZ (MIT); verbatim comment not stored. Source: https://github.com/wowsims/forever/pull/1856#discussion_r5095316539 at sim/core/apl_actions_sequences.go:309.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

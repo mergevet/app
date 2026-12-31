@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-removed-module-breaks-strict-checkpoint",
+  "bank": "production",
+  "language": "Python",
+  "class": "removed-module-breaks-strict-checkpoint",
+  "category": "api-contract",
+  "trigger": "loading standard checkpoint with strict flag after encoder removal",
+  "guard_missing": "keep module or remap keys in load state dict",
+  "root_cause": "loading standard checkpoint with strict flag after encoder removal because keep module or remap keys in load state dict",
+  "example": "strict load fails on unexpected prot_struct_encoder keys",
+  "fix_example": "keep module or remap keys in load state dict before the failure occurs",
+  "trap": "old checkpoints are never loaded strictly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kaist-ai-bio/kfold",
+    "pr_number": 338,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kaist-ai-bio/kfold/pull/338#discussion_r3525035377 at src/kfold/model/model_light.py:18. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kaist-ai-bio/kfold/pull/371#discussion_r3750894377 at src/kfold/model/model_light.py:16.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

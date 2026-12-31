@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-leave-stub-runs-past-stub",
+  "bank": "production",
+  "language": "Rust",
+  "class": "leave-stub-runs-past-stub",
+  "category": "api-contract",
+  "trigger": "budget one runs stub trap then real instruction",
+  "guard_missing": "stop debug run when leaving stub",
+  "root_cause": "budget one runs stub trap then real instruction because stop debug run when leaving stub",
+  "example": "attach stopping on breakpoint executes one extra instruction",
+  "fix_example": "stop debug run when leaving stub before the failure occurs",
+  "trap": "budget counts every instruction including trap",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sidick/volamos",
+    "pr_number": 469,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sidick (Apache-2.0); verbatim comment not stored. Source: https://github.com/sidick/volamos/pull/469#discussion_r4740358338 at crates/volamos/src/gdbserver.rs:1220.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

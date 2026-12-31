@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-timeout-path-blocks-waiting-reader-threads",
+  "bank": "production",
+  "language": "Rust",
+  "class": "timeout-path-blocks-waiting-reader-threads",
+  "category": "concurrency",
+  "trigger": "timeout handler waits child and joins reader threads unbounded",
+  "guard_missing": "bound cleanup with secondary timeout or detach threads",
+  "root_cause": "timeout handler waits child and joins reader threads unbounded because bound cleanup with secondary timeout or detach threads",
+  "example": "termination delay holds command past documented timeout",
+  "fix_example": "bound cleanup with secondary timeout or detach threads before the failure occurs",
+  "trap": "terminated process guarantees immediate exit with closed pipes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "adachi6k/wsltop",
+    "pr_number": 28,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/adachi6k/wsltop/pull/28#discussion_r3968630979 at src/command_windows.rs:166.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

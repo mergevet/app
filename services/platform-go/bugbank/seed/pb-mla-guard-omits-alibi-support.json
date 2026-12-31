@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mla-guard-omits-alibi-support",
+  "bank": "production",
+  "language": "Python",
+  "class": "mla-guard-omits-alibi-support",
+  "category": "api-contract",
+  "trigger": "direct flash attn apply supplies alibi slopes or return softmax",
+  "guard_missing": "reject unsupported options in mla guard",
+  "root_cause": "direct flash attn apply supplies alibi slopes or return softmax because reject unsupported options in mla guard",
+  "example": "alibi silently ignored and softmax never returned",
+  "fix_example": "reject unsupported options in mla guard before the failure occurs",
+  "trap": "mla path supports alibi and softmax output",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AMD-AGI/Primus-Turbo",
+    "pr_number": 707,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/AMD-AGI/Primus-Turbo/pull/707#discussion_r4715890674 at primus_turbo/pytorch/ops/attention/flash_attn_interface.py:256.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

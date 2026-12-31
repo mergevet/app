@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-block-events-processed-during-network-switch",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "block-events-processed-during-network-switch",
+  "category": "resource-lifecycle",
+  "trigger": "network changed provider before moving existing websocket block listener",
+  "guard_missing": "unsubscribe old block listener before switching network providers",
+  "root_cause": "network changed provider before moving existing websocket block listener because unsubscribe old block listener before switching network providers",
+  "example": "in-flight block events from previous network processed as new network",
+  "fix_example": "unsubscribe old block listener before switching network providers before the failure occurs",
+  "trap": "listener always moved before provider switch",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "PelagusWallet/pelagus-extension",
+    "pr_number": 483,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/PelagusWallet/pelagus-extension/pull/483#discussion_r3568078637 at background/main.ts:1421.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

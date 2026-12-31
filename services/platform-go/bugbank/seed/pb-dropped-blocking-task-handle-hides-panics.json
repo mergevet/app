@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dropped-blocking-task-handle-hides-panics",
+  "bank": "production",
+  "language": "Rust",
+  "class": "dropped-blocking-task-handle-hides-panics",
+  "category": "concurrency",
+  "trigger": "blocking task handle dropped so panics unobserved and shutdown cannot await",
+  "guard_missing": "store handles in JoinSet drained at shutdown",
+  "root_cause": "blocking task handle dropped so panics unobserved and shutdown cannot await because store handles in JoinSet drained at shutdown",
+  "example": "notification task panic lost and shutdown races in-flight work",
+  "fix_example": "store handles in JoinSet drained at shutdown before the failure occurs",
+  "trap": "fire-and-forget tasks with no shutdown requirement",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "absmach/propeller",
+    "pr_number": 185,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rodneyosodo (Apache-2.0); verbatim comment not stored. Source: https://github.com/absmach/propeller/pull/185#discussion_r3180133946 at proplet/src/plugin/registry.rs:108.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

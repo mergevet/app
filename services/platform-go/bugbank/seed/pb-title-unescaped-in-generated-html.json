@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-title-unescaped-in-generated-html",
+  "bank": "production",
+  "language": "Python",
+  "class": "title-unescaped-in-generated-html",
+  "category": "security",
+  "trigger": "manifest title or dek contains ampersand or angle bracket",
+  "guard_missing": "html escape title and dek and escape closing script in json",
+  "root_cause": "html escape title and dek and escape closing script in json leaves manifest title or dek contains ampersand or angle",
+  "example": "page renders wrong text for titles with html characters",
+  "fix_example": "html escape title and dek and escape closing script in json before the failure occurs",
+  "trap": "titles never contain html special characters",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ankit373/hydra",
+    "pr_number": 1127,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ankit373 (MIT); verbatim comment not stored. Source: https://github.com/ankit373/hydra/pull/1127#discussion_r4549223082 at docs/blog/generate.py:44.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

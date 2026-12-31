@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-yaml-merge-keys-missed-in-visibility",
+  "bank": "production",
+  "language": "Go",
+  "class": "yaml-merge-keys-missed-in-visibility",
+  "category": "api-contract",
+  "trigger": "visibility list inherited through merge or alias key",
+  "guard_missing": "resolve merged and aliased yaml keys",
+  "root_cause": "visibility list inherited through merge or alias key because resolve merged and aliased yaml keys",
+  "example": "blank items silently disable visibility list",
+  "fix_example": "resolve merged and aliased yaml keys before the failure occurs",
+  "trap": "visibility checked on resolved yaml document",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "spiffe/spire-identity-exchange",
+    "pr_number": 125,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/spiffe/spire-identity-exchange/pull/125#discussion_r4991431485 at pkg/validator/github/validator.go:99.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

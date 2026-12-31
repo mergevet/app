@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-benchmark-skips-stations-hiding-violations",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "benchmark-skips-stations-hiding-violations",
+  "category": "data-integrity",
+  "trigger": "ratio subordinate lacks chart datum during benchmark loop",
+  "guard_missing": "fail explicitly instead of skipping station with continue",
+  "root_cause": "ratio subordinate lacks chart datum during benchmark loop because fail explicitly instead of skipping station with continue",
+  "example": "database wide check passes though useStation should throw for station",
+  "fix_example": "fail explicitly instead of skipping station with continue before the failure occurs",
+  "trap": "all stations always carry chart datum",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openwatersio/slackwater",
+    "pr_number": 367,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/openwatersio/slackwater/pull/367#discussion_r4198541132 at benchmarks/subordinate-datums.ts:18.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

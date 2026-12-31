@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unreadable-key-entries-hide-grants",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unreadable-key-entries-hide-grants",
+  "category": "security",
+  "trigger": "skipped unreadable key entries ignored in session check",
+  "guard_missing": "treat skipped entries as possibly granted",
+  "root_cause": "skipped unreadable key entries ignored in session check because treat skipped entries as possibly granted",
+  "example": "page claims no authorization while entry grants session",
+  "fix_example": "treat skipped entries as possibly granted before the failure occurs",
+  "trap": "unreadable entries block no authorization claim",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 162,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/162#discussion_r5076424286 at plugins/dsh-secret-manager/src/client-settings.tsx:424.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

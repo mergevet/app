@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-null-description-rejected-by-api",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "null-description-rejected-by-api",
+  "category": "api-contract",
+  "trigger": "agent create sends description null",
+  "guard_missing": "type description optional string and omit when unset",
+  "root_cause": "agent create sends description null because type description optional string and omit when unset",
+  "example": "api answers building field may not be null",
+  "fix_example": "type description optional string and omit when unset before the failure occurs",
+  "trap": "api accepts null description on create",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "makeplane/plane-node-sdk",
+    "pr_number": 76,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dheeru0198 (MIT); verbatim comment not stored. Source: https://github.com/makeplane/plane-node-sdk/pull/76#discussion_r5036141107 at src/models/v2/Agent.ts:109.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

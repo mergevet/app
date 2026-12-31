@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-reasoning-save-keeps-pending",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "failed-reasoning-save-keeps-pending",
+  "category": "data-integrity",
+  "trigger": "pending keeps failed reasoning after route add",
+  "guard_missing": "revert pending reasoning when preference write fails",
+  "root_cause": "pending keeps failed reasoning after route add because revert pending reasoning when preference write fails",
+  "example": "control shows unsaved level and ignores retry",
+  "fix_example": "revert pending reasoning when preference write fails before the failure occurs",
+  "trap": "failed reasoning write reverts pending state",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 162,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/162#discussion_r5076424168 at plugins/dsh-model-hub/src/client-cast.tsx:559.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

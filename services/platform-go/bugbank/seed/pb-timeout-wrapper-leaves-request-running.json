@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-timeout-wrapper-leaves-request-running",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "timeout-wrapper-leaves-request-running",
+  "category": "resource-lifecycle",
+  "trigger": "promise race rejects on timeout without cancelling model request",
+  "guard_missing": "abort underlying request and dispose session on timeout",
+  "root_cause": "promise race rejects on timeout without cancelling model request because abort underlying request and dispose session on timeout",
+  "example": "timed-out judge call keeps consuming tokens alongside next PR",
+  "fix_example": "abort underlying request and dispose session on timeout before the failure occurs",
+  "trap": "underlying client request cannot be cancelled by design",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "review-bench/ReviewBench",
+    "pr_number": 36,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/review-bench/ReviewBench/pull/36#discussion_r4150986428 at scripts/eval/judge-call.ts:27.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

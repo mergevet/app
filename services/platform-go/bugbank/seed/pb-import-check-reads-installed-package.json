@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-import-check-reads-installed-package",
+  "bank": "production",
+  "language": "Python",
+  "class": "import-check-reads-installed-package",
+  "category": "api-contract",
+  "trigger": "static import check resolves package dir from installed module",
+  "guard_missing": "check working tree source path instead imported location",
+  "root_cause": "static import check resolves package dir from installed module because check working tree source path instead imported location",
+  "example": "installed package passes check though source has circular import",
+  "fix_example": "check working tree source path instead imported location before the failure occurs",
+  "trap": "installed package equals working tree source",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "voyage-ai/voyageai-python",
+    "pr_number": 61,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jasonqiu95 (MIT); verbatim comment not stored. Source: https://github.com/voyage-ai/voyageai-python/pull/61#discussion_r3495756057 at tests/test_import_order.py:24.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

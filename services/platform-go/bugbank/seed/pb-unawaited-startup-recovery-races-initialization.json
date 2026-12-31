@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unawaited-startup-recovery-races-initialization",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unawaited-startup-recovery-races-initialization",
+  "category": "concurrency",
+  "trigger": "startup invokes async recovery without awaiting before transaction initialization",
+  "guard_missing": "await recovery with error handling before initialize steps",
+  "root_cause": "startup invokes async recovery without awaiting before transaction initialization because await recovery with error handling before initialize steps",
+  "example": "pending conversion recovery races transaction init at service start",
+  "fix_example": "await recovery with error handling before initialize steps before the failure occurs",
+  "trap": "recovery fire-and-forget intentionally independent of startup",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "PelagusWallet/pelagus-extension",
+    "pr_number": 479,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/PelagusWallet/pelagus-extension/pull/479#discussion_r3013731966 at background/services/transactions/index.ts:111.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

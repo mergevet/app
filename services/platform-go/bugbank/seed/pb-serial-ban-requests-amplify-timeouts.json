@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-serial-ban-requests-amplify-timeouts",
+  "bank": "production",
+  "language": "Python",
+  "class": "serial-ban-requests-amplify-timeouts",
+  "category": "concurrency",
+  "trigger": "thousand network ban run with crowdsec unreachable",
+  "guard_missing": "fetch batch or bound concurrent timeouts with short circuit",
+  "root_cause": "thousand network ban run with crowdsec unreachable because fetch batch or bound concurrent timeouts with short circuit",
+  "example": "single run stalls nearly thousand ten second timeouts",
+  "fix_example": "fetch batch or bound concurrent timeouts with short circuit before the failure occurs",
+  "trap": "each network ban fails fast independently",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GilbN/geometrikks",
+    "pr_number": 400,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/GilbN/geometrikks/pull/400#discussion_r4438298280 at geometrikks/domain/security/controllers.py:1137.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

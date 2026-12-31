@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-angle-rows-missing-scaling-factor",
+  "bank": "production",
+  "language": "Rust",
+  "class": "angle-rows-missing-scaling-factor",
+  "category": "data-integrity",
+  "trigger": "angle constraint rows are voltage products without divisor",
+  "guard_missing": "apply consistent product scaling to angle inequality rows",
+  "root_cause": "angle constraint rows are voltage products without divisor because apply consistent product scaling to angle inequality rows",
+  "example": "angle limits scaled wrong relative other rows",
+  "fix_example": "apply consistent product scaling to angle inequality rows before the failure occurs",
+  "trap": "all product rows are normalized limits",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eigenergy/tellegen",
+    "pr_number": 712,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by samtalki (MIT); verbatim comment not stored. Source: https://github.com/eigenergy/tellegen/pull/712#discussion_r5092320848 at crates/tellegen/src/mc_opf/scaling.rs:235.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

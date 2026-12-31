@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-upload-follows-swapped-link",
+  "bank": "production",
+  "language": "Rust",
+  "class": "upload-follows-swapped-link",
+  "category": "data-integrity",
+  "trigger": "upload opens key name without checking it is link",
+  "guard_missing": "check key name before upload opens target",
+  "root_cause": "upload opens key name without checking it is link because check key name before upload opens target",
+  "example": "upload reads through swapped symlink to other object",
+  "fix_example": "check key name before upload opens target before the failure occurs",
+  "trap": "upload rejects key that became a link",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "awslabs/aws-s3-transfer-manager-rs",
+    "pr_number": 245,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by vcjana (Apache-2.0); verbatim comment not stored. Source: https://github.com/awslabs/aws-s3-transfer-manager-rs/pull/245#discussion_r4806509843 at aws-sdk-s3-transfer-manager/src/operation/sync/walk/links.rs:65.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rank-tiebreak-uses-wrong-suit-order",
+  "bank": "production",
+  "language": "Rust",
+  "class": "rank-tiebreak-uses-wrong-suit-order",
+  "category": "data-integrity",
+  "trigger": "sort by rank ties broken by derived enum suit order",
+  "guard_missing": "use suit order helper for rank tie breaking",
+  "root_cause": "sort by rank ties broken by derived enum suit order because use suit order helper for rank tie breaking",
+  "example": "rank sorted hand orders suits differently than suit sort",
+  "fix_example": "use suit order helper for rank tie breaking before the failure occurs",
+  "trap": "enum order matches suit order helper",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "evanofslack/balatro-rs",
+    "pr_number": 19,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/evanofslack/balatro-rs/pull/19#discussion_r3457008246 at core/src/available.rs:137.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

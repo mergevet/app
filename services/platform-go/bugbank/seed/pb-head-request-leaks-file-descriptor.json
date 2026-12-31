@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-head-request-leaks-file-descriptor",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "head-request-leaks-file-descriptor",
+  "category": "resource-lifecycle",
+  "trigger": "head request to local media path opens read stream",
+  "guard_missing": "check head only before creating stream or destroy stream",
+  "root_cause": "head request to local media path opens read stream because check head only before creating stream or destroy stream",
+  "example": "repeated head requests exhaust file handles on server",
+  "fix_example": "check head only before creating stream or destroy stream before the failure occurs",
+  "trap": "head requests never reach local path branch",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 163,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/163#discussion_r5076444986 at plugins/dsh-newapi/src/host/media-operations.ts:632.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

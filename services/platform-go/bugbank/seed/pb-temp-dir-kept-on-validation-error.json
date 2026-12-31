@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-temp-dir-kept-on-validation-error",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "temp-dir-kept-on-validation-error",
+  "category": "resource-lifecycle",
+  "trigger": "request fails validation after files saved",
+  "guard_missing": "delete temp directory on every failure response",
+  "root_cause": "request fails validation after files saved because delete temp directory on every failure response",
+  "example": "orphan temporary directories accumulate after rejected uploads",
+  "fix_example": "delete temp directory on every failure response before the failure occurs",
+  "trap": "validation failures never save files first",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lucasx001/password-management",
+    "pr_number": 18,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lucasx001 (unknown); verbatim comment not stored. Source: https://github.com/lucasx001/password-management/pull/18#discussion_r3111729511 at apps/ai-import-service/src/routes/import.routes.ts:88.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

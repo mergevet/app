@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-early-return-skips-status-update",
+  "bank": "production",
+  "language": "Go",
+  "class": "early-return-skips-status-update",
+  "category": "error-handling",
+  "trigger": "early return exits syncStatus before status write",
+  "guard_missing": "requeue or update removed node status before exit",
+  "root_cause": "early return exits syncStatus before status write because requeue or update removed node status before exit",
+  "example": "removed node keeps stale uuid and status",
+  "fix_example": "requeue or update removed node status before exit before the failure occurs",
+  "trap": "early return requeues node for status update",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "simplyblock/simplyblock-operator",
+    "pr_number": 1327,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by geoffrey1330 (Apache-2.0); verbatim comment not stored. Source: https://github.com/simplyblock/simplyblock-operator/pull/1327#discussion_r5097508775 at operator/internal/controllers/node/storagenode_controller.go:1299.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

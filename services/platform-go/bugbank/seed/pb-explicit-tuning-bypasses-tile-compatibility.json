@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-explicit-tuning-bypasses-tile-compatibility",
+  "bank": "production",
+  "language": "Python",
+  "class": "explicit-tuning-bypasses-tile-compatibility",
+  "category": "api-contract",
+  "trigger": "explicit tuning level injected bypassing automatic lowering compatibility check",
+  "guard_missing": "decline incompatible keys using actual selected tile",
+  "root_cause": "explicit tuning level injected bypassing automatic lowering compatibility check because decline incompatible keys using actual selected tile",
+  "example": "NT call 4096x4096 raises ValueError with explicit lds_cosched three",
+  "fix_example": "decline incompatible keys using actual selected tile before the failure occurs",
+  "trap": "tuning key only valid for its keyed avg_m shape",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AMD-AGI/Primus-Turbo",
+    "pr_number": 685,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/AMD-AGI/Primus-Turbo/pull/685#discussion_r4676642353 at primus_turbo/flydsl/grouped_gemm/grouped_gemm_bf16_kernel_gfx1250.py:6262.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

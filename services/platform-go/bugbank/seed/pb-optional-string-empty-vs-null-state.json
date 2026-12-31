@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-optional-string-empty-vs-null-state",
+  "bank": "production",
+  "language": "Go",
+  "class": "optional-string-empty-vs-null-state",
+  "category": "api-contract",
+  "trigger": "binding rule description and selector optional unset",
+  "guard_missing": "handle empty string state difference from null sdkv2",
+  "root_cause": "binding rule description and selector optional unset because handle empty string state difference from null sdkv2",
+  "example": "plan diff or import mismatch for unset optional strings",
+  "fix_example": "handle empty string state difference from null sdkv2 before the failure occurs",
+  "trap": "unset optional strings always null in state",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hashicorp/terraform-provider-nomad",
+    "pr_number": 599,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by pkazmierczak (MPL-2.0); verbatim comment not stored. Source: https://github.com/hashicorp/terraform-provider-nomad/pull/599#discussion_r3268022852 at internal/framework/provider/acl/resource_acl_binding_rule.go:270.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

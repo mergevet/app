@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-global-version-not-stored-for-put",
+  "bank": "production",
+  "language": "Rust",
+  "class": "global-version-not-stored-for-put",
+  "category": "api-contract",
+  "trigger": "global version loaded from server kept only in worker",
+  "guard_missing": "store global version client side and send it with puts",
+  "root_cause": "global version loaded from server kept only in worker because store global version client side and send it with puts",
+  "example": "rewind fails with conflict exception after restart",
+  "fix_example": "store global version client side and send it with puts before the failure occurs",
+  "trap": "worker keeps global version alive",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "vincenzopalazzo/lampo.rs",
+    "pr_number": 584,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by vincenzopalazzo (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/vincenzopalazzo/lampo.rs/pull/584#discussion_r4330151710 at lampo-storage/lampo-vss/src/vss.rs:371.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

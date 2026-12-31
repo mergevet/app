@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-jsdoc-tag-comment-rejects-turn",
+  "bank": "production",
+  "language": "Go",
+  "class": "jsdoc-tag-comment-rejects-turn",
+  "category": "api-contract",
+  "trigger": "leading jsdoc tags parsed as participant mentions",
+  "guard_missing": "ignore unknown jsdoc tag words like known ones",
+  "root_cause": "leading jsdoc tags parsed as participant mentions because ignore unknown jsdoc tag words like known ones",
+  "example": "comment starting with at author errors whole turn",
+  "fix_example": "ignore unknown jsdoc tag words like known ones before the failure occurs",
+  "trap": "jsdoc tags pass through as plain text",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/doro",
+    "pr_number": 463,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/doro/pull/463#discussion_r5104204365 at internal/window/participant.go:673.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-args-exit-zero",
+  "bank": "production",
+  "language": "Go",
+  "class": "missing-args-exit-zero",
+  "category": "error-handling",
+  "trigger": "missing arguments prints usage and exits zero",
+  "guard_missing": "exit non zero on missing arguments",
+  "root_cause": "missing arguments prints usage and exits zero because exit non zero on missing arguments",
+  "example": "systemd treats bad invocation as clean exit",
+  "fix_example": "exit non zero on missing arguments before the failure occurs",
+  "trap": "missing arguments return failure status",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "spiffe/spire-identity-exchange",
+    "pr_number": 64,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/spiffe/spire-identity-exchange/pull/64#discussion_r3413985257 at cmd/spire-server-attestor-spiffe-workload-api/main.go:56.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

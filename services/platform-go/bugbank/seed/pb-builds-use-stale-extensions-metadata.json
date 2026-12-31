@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-builds-use-stale-extensions-metadata",
+  "bank": "production",
+  "language": "Go",
+  "class": "builds-use-stale-extensions-metadata",
+  "category": "api-contract",
+  "trigger": "metadata parsing adjusts extensions only on local copy",
+  "guard_missing": "update gem extensions used by needs build detection",
+  "root_cause": "metadata parsing adjusts extensions only on local copy because update gem extensions used by needs build detection",
+  "example": "native gem needs build skipped because stale extensions empty",
+  "fix_example": "update gem extensions used by needs build detection before the failure occurs",
+  "trap": "parsed metadata always updates original gem struct",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "contriboss/ore-light",
+    "pr_number": 61,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/contriboss/ore-light/pull/61#discussion_r2719674204 at cmd/ore/install.go:258.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

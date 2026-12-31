@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unused-variable-compile-failure",
+  "bank": "production",
+  "language": "Python",
+  "class": "unused-variable-compile-failure",
+  "category": "api-contract",
+  "trigger": "src base const unused when not tail shape",
+  "guard_missing": "omit declaration when unused or reference it",
+  "root_cause": "src base const unused when not tail shape because omit declaration when unused or reference it",
+  "example": "build fails with warnings as errors",
+  "fix_example": "omit declaration when unused or reference it before the failure occurs",
+  "trap": "every emitted variable is referenced",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jinzhezenggroup/generativeqc",
+    "pr_number": 3998,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by njzjz-bot (GPL-3.0); verbatim comment not stored. Source: https://github.com/jinzhezenggroup/generativeqc/pull/3998#discussion_r5064677107 at python/generativeqc_compiler/tensor/cpu_resident_emit.py:1077.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

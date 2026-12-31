@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-client-calls-missing-required-auth-header",
+  "bank": "production",
+  "language": "Python",
+  "class": "client-calls-missing-required-auth-header",
+  "category": "security",
+  "trigger": "security watcher posts admin endpoints without new token header",
+  "guard_missing": "apply shared admin header helper to every call site",
+  "root_cause": "security watcher posts admin endpoints without new token header because apply shared admin header helper to every call site",
+  "example": "sec watch capture audio returns unauthorized after enforcement enabled",
+  "fix_example": "apply shared admin header helper to every call site before the failure occurs",
+  "trap": "endpoints anonymous and enforcement only applies other routes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "BrettKinny/dotty-stackchan",
+    "pr_number": 152,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/BrettKinny/dotty-stackchan/pull/152#discussion_r3362198913 at bridge.py:176.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python",
+      "http-header-trust"
+    ]
+  }
+}

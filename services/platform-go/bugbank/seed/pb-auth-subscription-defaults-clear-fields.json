@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-auth-subscription-defaults-clear-fields",
+  "bank": "production",
+  "language": "Go",
+  "class": "auth-subscription-defaults-clear-fields",
+  "category": "api-contract",
+  "trigger": "openapi constructor sets defaults true and false optional flags",
+  "guard_missing": "omit unset optional auth fields from database set",
+  "root_cause": "openapi constructor sets defaults true and false optional flags because omit unset optional auth fields from database set",
+  "example": "auth update clears existing vector generation and akma settings",
+  "fix_example": "omit unset optional auth fields from database set before the failure occurs",
+  "trap": "constructors omit unset optional fields",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "omec-project/webconsole",
+    "pr_number": 601,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/omec-project/webconsole/pull/601#discussion_r4291745369 at configapi/api_subscriber_config.go:555. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/omec-project/webconsole/pull/601#discussion_r4291745418 at configapi/slice_helpers.go:767.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

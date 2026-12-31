@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zero-pull-blocks-hang",
+  "bank": "production",
+  "language": "Python",
+  "class": "zero-pull-blocks-hang",
+  "category": "concurrency",
+  "trigger": "num pull zero launches no pull blocks",
+  "guard_missing": "reject zero pull count before launching kernel",
+  "root_cause": "num pull zero launches no pull blocks because reject zero pull count before launching kernel",
+  "example": "blocks wait forever for ready flags watchdog traps",
+  "fix_example": "reject zero pull count before launching kernel before the failure occurs",
+  "trap": "every kernel launch includes a pull block",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AMD-AGI/Primus-Turbo",
+    "pr_number": 708,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/AMD-AGI/Primus-Turbo/pull/708#discussion_r4714758222 at primus_turbo/flydsl/mega_attn/a2a_attn_kernel.py:850.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

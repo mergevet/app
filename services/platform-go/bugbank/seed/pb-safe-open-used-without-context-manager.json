@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-safe-open-used-without-context-manager",
+  "bank": "production",
+  "language": "Python",
+  "class": "safe-open-used-without-context-manager",
+  "category": "resource-lifecycle",
+  "trigger": "safe_open called without entering context so handle never closed",
+  "guard_missing": "use with statement and close handles on pool close",
+  "root_cause": "safe_open called without entering context so handle never closed because use with statement and close handles on pool close",
+  "example": "MoE loader thread pool leaks file descriptors and mmaps",
+  "fix_example": "use with statement and close handles on pool close before the failure occurs",
+  "trap": "safe_open returns plain already-open lightweight handle",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gty111/gLLM",
+    "pr_number": 240,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/gty111/gLLM/pull/240#discussion_r3506154806 at gllm/model_loader.py:60.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

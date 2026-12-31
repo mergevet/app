@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-arg-reorder-breaks-object-path-lto",
+  "bank": "production",
+  "language": "Rust",
+  "class": "arg-reorder-breaks-object-path-lto",
+  "category": "api-contract",
+  "trigger": "linker args reordered treating option value as input file",
+  "guard_missing": "keep option value attached to its flag when sorting",
+  "root_cause": "linker args reordered treating option value as input file because keep option value attached to its flag when sorting",
+  "example": "duplicate link fails because object_path_lto value misparsed",
+  "fix_example": "keep option value attached to its flag when sorting before the failure occurs",
+  "trap": "values ending lto are always input files",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "matinzd/paron",
+    "pr_number": 460,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by matinzd (MIT); verbatim comment not stored. Source: https://github.com/matinzd/paron/pull/460#discussion_r5104809409 at crates/paron/src/standin/duplicates.rs:280.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

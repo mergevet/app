@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pagination-mode-forces-ignored-count-option",
+  "bank": "production",
+  "language": "Python",
+  "class": "pagination-mode-forces-ignored-count-option",
+  "category": "api-contract",
+  "trigger": "pagination mode forces count option ignoring documented user setting",
+  "guard_missing": "honor explicit option or reject conflicting pagination combination",
+  "root_cause": "pagination mode forces count option ignoring documented user setting because honor explicit option or reject conflicting pagination combination",
+  "example": "documented no_count false silently overridden forcing count disabled",
+  "fix_example": "honor explicit option or reject conflicting pagination combination before the failure occurs",
+  "trap": "internal flag with no public documentation or contract",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ansible-collections/servicenow.itsm",
+    "pr_number": 601,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Yaish25491 (GPL-3.0); verbatim comment not stored. Source: https://github.com/ansible-collections/servicenow.itsm/pull/601#discussion_r4840363480 at plugins/module_utils/snow.py:140.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

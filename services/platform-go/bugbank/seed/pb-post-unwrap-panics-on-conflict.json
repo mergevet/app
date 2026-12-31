@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-post-unwrap-panics-on-conflict",
+  "bank": "production",
+  "language": "Rust",
+  "class": "post-unwrap-panics-on-conflict",
+  "category": "error-handling",
+  "trigger": "define or reify helper triggers immediate propagation conflict",
+  "guard_missing": "return conflict result from helpers instead unwrapping post",
+  "root_cause": "define or reify helper triggers immediate propagation conflict because return conflict result from helpers instead unwrapping post",
+  "example": "library call panics on valid conflicting constraint",
+  "fix_example": "return conflict result from helpers instead unwrapping post before the failure occurs",
+  "trap": "post never reports conflict immediately",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "huub-solver/huub",
+    "pr_number": 319,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/huub-solver/huub/pull/319#discussion_r3232071335 at crates/huub/src/model/expressions.rs:555.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

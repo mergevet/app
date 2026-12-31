@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ephemeral-runs-during-atomic-write",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "ephemeral-runs-during-atomic-write",
+  "category": "concurrency",
+  "trigger": "async ephemeral runs during in-flight atomic transaction only dev warning",
+  "guard_missing": "fail fast or serialize ephemeral behind active atomic transaction",
+  "root_cause": "async ephemeral runs during in-flight atomic transaction only dev warning because fail fast or serialize ephemeral behind active atomic transaction",
+  "example": "production edit between atomic steps loses undo history silently",
+  "fix_example": "fail fast or serialize ephemeral behind active atomic transaction before the failure occurs",
+  "trap": "ephemeral and atomic transactions can safely interleave",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "crystal-inc/crystal",
+    "pr_number": 48,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/crystal-inc/crystal/pull/48#discussion_r3469871359 at packages/workspace/src/atomic/attachAtomic.ts:112.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-timeout-clock-starts-before-parsing-overhead",
+  "bank": "production",
+  "language": "Rust",
+  "class": "timeout-clock-starts-before-parsing-overhead",
+  "category": "concurrency",
+  "trigger": "outer timeout clock counts file metadata lookup before rule evaluation starts",
+  "guard_missing": "start timeout clock where each pass begins evaluation",
+  "root_cause": "outer timeout clock counts file metadata lookup before rule evaluation starts because start timeout clock where each pass begins evaluation",
+  "example": "slow filesystem lookup exhausts timeout leaving rules unevaluated",
+  "fix_example": "start timeout clock where each pass begins evaluation before the failure occurs",
+  "trap": "metadata lookup intentionally included in total budget",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "EvilBit-Labs/libmagic-rs",
+    "pr_number": 527,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/EvilBit-Labs/libmagic-rs/pull/527#discussion_r4191121285 at src/lib.rs:778.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

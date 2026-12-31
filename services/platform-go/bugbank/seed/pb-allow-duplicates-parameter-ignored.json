@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-allow-duplicates-parameter-ignored",
+  "bank": "production",
+  "language": "Rust",
+  "class": "allow-duplicates-parameter-ignored",
+  "category": "api-contract",
+  "trigger": "caller enables allow duplicates for shop generation",
+  "guard_missing": "honor flag bypassing exclusion lists",
+  "root_cause": "caller enables allow duplicates for shop generation because honor flag bypassing exclusion lists",
+  "example": "requested duplicates never generated despite parameter",
+  "fix_example": "honor flag bypassing exclusion lists before the failure occurs",
+  "trap": "shop generation never supports duplicates",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "evanofslack/balatro-rs",
+    "pr_number": 22,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/evanofslack/balatro-rs/pull/22#discussion_r3464527411 at core/src/shop.rs:118.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

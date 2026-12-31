@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-image-only-frames-skip-time-validation",
+  "bank": "production",
+  "language": "Python",
+  "class": "image-only-frames-skip-time-validation",
+  "category": "api-contract",
+  "trigger": "workflow with every frame an image field",
+  "guard_missing": "preserve original time codes when no surface frames exist",
+  "root_cause": "workflow with every frame an image field because preserve original time codes when no surface frames exist",
+  "example": "non decreasing time validation bypassed for image only frames",
+  "fix_example": "preserve original time codes when no surface frames exist before the failure occurs",
+  "trap": "image frames always include surface geometry",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Project-MONAI/monai-physio",
+    "pr_number": 232,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/Project-MONAI/monai-physio/pull/232#discussion_r5093792600 at src/monai_physio/workflow_convert_vtk_to_usd.py:582.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

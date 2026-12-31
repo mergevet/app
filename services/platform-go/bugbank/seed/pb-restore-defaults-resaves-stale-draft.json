@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-restore-defaults-resaves-stale-draft",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "restore-defaults-resaves-stale-draft",
+  "category": "ui-state",
+  "trigger": "restore defaults then change update timing before response",
+  "guard_missing": "use updated settings ref or cancel queued save",
+  "root_cause": "restore defaults then change update timing before response because use updated settings ref or cancel queued save",
+  "example": "old draft saved back with new revision after restore",
+  "fix_example": "use updated settings ref or cancel queued save before the failure occurs",
+  "trap": "restore default completes before any next action",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 162,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/162#discussion_r5076424086 at plugins/dsh-current-title/src/client.tsx:281.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

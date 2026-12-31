@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-misleading-watchdog-log-when-disabled",
+  "bank": "production",
+  "language": "Python",
+  "class": "misleading-watchdog-log-when-disabled",
+  "category": "concurrency",
+  "trigger": "arm safe mode enabled but watchdog interval zero or start fails",
+  "guard_missing": "log re assertion only after watchdog thread actually started",
+  "root_cause": "log re assertion only after watchdog thread actually started leaves arm safe mode enabled but watchdog interval zero or start",
+  "example": "logs claim periodic re assertion active when watchdog disabled",
+  "fix_example": "log re assertion only after watchdog thread actually started before the failure occurs",
+  "trap": "watchdog always starts when arm safe mode runs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NVIDIAGameWorks/toolkit-remix",
+    "pr_number": 12,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/NVIDIAGameWorks/toolkit-remix/pull/12#discussion_r3599545389 at source/extensions/lightspeed.trex.control.stagecraft/lightspeed/trex/control/stagecraft/setup.py:532.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

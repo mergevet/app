@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-browser-transport-missing-retained-ingest",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "browser-transport-missing-retained-ingest",
+  "category": "api-contract",
+  "trigger": "browser wasm transport consumed by retained case ingest",
+  "guard_missing": "implement ingest case retained or expose capability flag",
+  "root_cause": "browser wasm transport consumed by retained case ingest because implement ingest case retained or expose capability flag",
+  "example": "callers always fall back size limited json path",
+  "fix_example": "implement ingest case retained or expose capability flag before the failure occurs",
+  "trap": "browser transport implements all optional capabilities",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eigenergy/tellegen",
+    "pr_number": 749,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by samtalki (MIT); verbatim comment not stored. Source: https://github.com/eigenergy/tellegen/pull/749#discussion_r5047551859 at packages/engine/src/index.ts:4003.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

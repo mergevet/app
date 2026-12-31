@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-chevron-sign-normalization-removed",
+  "bank": "production",
+  "language": "Python",
+  "class": "chevron-sign-normalization-removed",
+  "category": "api-contract",
+  "trigger": "chevron transform with negative dominant peak",
+  "guard_missing": "restore dominant peak sign normalization before estimation",
+  "root_cause": "chevron transform with negative dominant peak because restore dominant peak sign normalization before estimation",
+  "example": "peak estimation returns wrong sign after normalization removed",
+  "fix_example": "restore dominant peak sign normalization before estimation before the failure occurs",
+  "trap": "transform sign always already positive",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amachino/qubex",
+    "pr_number": 287,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by msk-ono (Apache-2.0); verbatim comment not stored. Source: https://github.com/amachino/qubex/pull/287#discussion_r3331170289 at src/qubex/contrib/experiment/chevron_matched_transform.py:1257.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

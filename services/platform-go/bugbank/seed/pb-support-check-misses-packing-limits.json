@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-support-check-misses-packing-limits",
+  "bank": "production",
+  "language": "Python",
+  "class": "support-check-misses-packing-limits",
+  "category": "api-contract",
+  "trigger": "batch 129 exceeds persistent scheduler pack limit 128",
+  "guard_missing": "check packing bounds in support predicate before routing",
+  "root_cause": "batch 129 exceeds persistent scheduler pack limit 128 because check packing bounds in support predicate before routing",
+  "example": "automatic routing to flydsl fails at schedule assertion",
+  "fix_example": "check packing bounds in support predicate before routing before the failure occurs",
+  "trap": "persistent scheduler accepts any batch size",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AMD-AGI/Primus-Turbo",
+    "pr_number": 707,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/AMD-AGI/Primus-Turbo/pull/707#discussion_r4714563121 at primus_turbo/pytorch/kernels/attention/attention_flydsl_gfx950_mla_impl.py:90.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

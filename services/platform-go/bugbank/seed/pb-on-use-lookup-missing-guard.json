@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-on-use-lookup-missing-guard",
+  "bank": "production",
+  "language": "Go",
+  "class": "on-use-lookup-missing-guard",
+  "category": "error-handling",
+  "trigger": "third copy of on use lookup lacks nil guard",
+  "guard_missing": "share guarded on use lookup helper and guard all callers",
+  "root_cause": "third copy of on use lookup lacks nil guard because share guarded on use lookup helper and guard all callers",
+  "example": "missing item causes nil dereference on use",
+  "fix_example": "share guarded on use lookup helper and guard all callers before the failure occurs",
+  "trap": "every on use lookup checks nil",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wowsims/forever",
+    "pr_number": 1854,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by 1337LutZ (MIT); verbatim comment not stored. Source: https://github.com/wowsims/forever/pull/1854#discussion_r5095181131 at sim/shaman/item_totems.go:60.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

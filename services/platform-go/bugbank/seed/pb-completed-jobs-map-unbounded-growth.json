@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-completed-jobs-map-unbounded-growth",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "completed-jobs-map-unbounded-growth",
+  "category": "resource-lifecycle",
+  "trigger": "jobs stored in map never removed after completion",
+  "guard_missing": "purge completed jobs with ttl or history cap",
+  "root_cause": "jobs stored in map never removed after completion because purge completed jobs with ttl or history cap",
+  "example": "long running service memory grows with every import job",
+  "fix_example": "purge completed jobs with ttl or history cap before the failure occurs",
+  "trap": "jobs map bounded by active job count",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lucasx001/password-management",
+    "pr_number": 18,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lucasx001 (unknown); verbatim comment not stored. Source: https://github.com/lucasx001/password-management/pull/18#discussion_r3111732405 at apps/ai-import-service/src/services/job.service.ts:58. Merged near-duplicate pattern: Generalized pattern from public PR review comment by lucasx001 (unknown); verbatim comment not stored. Source: https://github.com/lucasx001/password-management/pull/18#discussion_r3111729461 at apps/ai-import-service/src/services/job.service.ts:6.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

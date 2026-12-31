@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-max-steps-one-returns-wrong-error",
+  "bank": "production",
+  "language": "Go",
+  "class": "max-steps-one-returns-wrong-error",
+  "category": "error-handling",
+  "trigger": "max steps one with output after invalid answer no tools called",
+  "guard_missing": "return output validation error not too many steps",
+  "root_cause": "max steps one with output after invalid answer no tools called because return output validation error not too many steps",
+  "example": "run that called no tool reports too many steps",
+  "fix_example": "return output validation error not too many steps before the failure occurs",
+  "trap": "correction attempt never consumes step count",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "go-origo/origo",
+    "pr_number": 224,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by akiidjk (MIT); verbatim comment not stored. Source: https://github.com/go-origo/origo/pull/224#discussion_r5083531127 at ai/loop.go:81.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

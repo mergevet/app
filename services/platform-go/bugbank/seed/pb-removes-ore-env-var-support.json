@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-removes-ore-env-var-support",
+  "bank": "production",
+  "language": "Go",
+  "class": "removes-ore-env-var-support",
+  "category": "api-contract",
+  "trigger": "existing user sets ore gemfile or vendor dir variable",
+  "guard_missing": "keep ore prefixed variables as deprecated aliases",
+  "root_cause": "existing user sets ore gemfile or vendor dir variable because keep ore prefixed variables as deprecated aliases",
+  "example": "existing setups ignore ore gemfile and use wrong gemfile",
+  "fix_example": "keep ore prefixed variables as deprecated aliases before the failure occurs",
+  "trap": "all users migrated to bundler prefix variables",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "contriboss/ore-light",
+    "pr_number": 56,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/contriboss/ore-light/pull/56#discussion_r2710309061 at internal/config/paths.go:157.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

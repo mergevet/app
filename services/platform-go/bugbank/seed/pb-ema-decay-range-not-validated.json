@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ema-decay-range-not-validated",
+  "bank": "production",
+  "language": "Python",
+  "class": "ema-decay-range-not-validated",
+  "category": "api-contract",
+  "trigger": "config sets ema decay outside zero to one",
+  "guard_missing": "restore validation range check for ema decay",
+  "root_cause": "config sets ema decay outside zero to one because restore validation range check for ema decay",
+  "example": "invalid decay silently corrupts ema weights during training",
+  "fix_example": "restore validation range check for ema decay before the failure occurs",
+  "trap": "decay always configured within valid range",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kaist-ai-bio/kfold",
+    "pr_number": 309,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kaist-ai-bio/kfold/pull/309#discussion_r3224870636 at src/kfold/training/optim/ema.py:23.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

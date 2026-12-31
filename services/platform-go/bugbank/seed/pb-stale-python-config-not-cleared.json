@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-python-config-not-cleared",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "stale-python-config-not-cleared",
+  "category": "data-integrity",
+  "trigger": "tool implementation switched back to node graph",
+  "guard_missing": "clear python config when implementation changes away from python",
+  "root_cause": "tool implementation switched back to node graph because clear python config when implementation changes away from python",
+  "example": "stale python settings serialized for node graph tool",
+  "fix_example": "clear python config when implementation changes away from python before the failure occurs",
+  "trap": "switching implementation resets configuration fields",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "FredYakumo/zihuan-next",
+    "pr_number": 27,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/FredYakumo/zihuan-next/pull/27#discussion_r3585826124 at webui/src/ui/dialogs/editors.ts:625.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

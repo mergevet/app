@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unrelated-retry-resubmits-cadence",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unrelated-retry-resubmits-cadence",
+  "category": "error-handling",
+  "trigger": "failed cadence kept across unrelated successful edits",
+  "guard_missing": "clear stale failed cadence when other writes succeed",
+  "root_cause": "failed cadence kept across unrelated successful edits because clear stale failed cadence when other writes succeed",
+  "example": "retry button resubmits previous failed cadence",
+  "fix_example": "clear stale failed cadence when other writes succeed before the failure occurs",
+  "trap": "retry only repeats the failed action",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 162,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/162#discussion_r5076424092 at plugins/dsh-current-title/src/client.tsx:323.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

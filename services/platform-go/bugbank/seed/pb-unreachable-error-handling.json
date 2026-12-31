@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unreachable-error-handling",
+  "bank": "production",
+  "language": "Go",
+  "class": "unreachable-error-handling",
+  "category": "error-handling",
+  "trigger": "second unmarshal error path unreachable after first failure",
+  "guard_missing": "remove or restructure dead error branch",
+  "root_cause": "second unmarshal error path unreachable after first failure because remove or restructure dead error branch",
+  "example": "branch can never run after earlier return",
+  "fix_example": "remove or restructure dead error branch before the failure occurs",
+  "trap": "dead code removed or reachable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "percona/pmm-dump",
+    "pr_number": 292,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ademidoff (Apache-2.0); verbatim comment not stored. Source: https://github.com/percona/pmm-dump/pull/292#discussion_r2382843886 at cmd/pmm-dump/util.go:208.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

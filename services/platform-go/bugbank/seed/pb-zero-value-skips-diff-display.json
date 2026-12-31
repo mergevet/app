@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zero-value-skips-diff-display",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "zero-value-skips-diff-display",
+  "category": "api-contract",
+  "trigger": "falsy check treats zero diff as no value",
+  "guard_missing": "test undefined instead truthiness for diff value",
+  "root_cause": "falsy check treats zero diff as no value because test undefined instead truthiness for diff value",
+  "example": "zero difference falls into direction display wrong",
+  "fix_example": "test undefined instead truthiness for diff value before the failure occurs",
+  "trap": "zero is falsy only for non numeric values",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "piovium/genius-invokation",
+    "pr_number": 712,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/piovium/genius-invokation/pull/712#discussion_r3293040151 at packages/web-ui-core/src/components/VariableDiff.tsx:52.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

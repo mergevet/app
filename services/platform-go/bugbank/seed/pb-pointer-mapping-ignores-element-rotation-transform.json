@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pointer-mapping-ignores-element-rotation-transform",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "pointer-mapping-ignores-element-rotation-transform",
+  "category": "ui-state",
+  "trigger": "position mapping uses bounding rect assuming axis-aligned scale-only transform",
+  "guard_missing": "invert full rotation transform when mapping screen coordinates",
+  "root_cause": "position mapping uses bounding rect assuming axis-aligned scale-only transform because invert full rotation transform when mapping screen coordinates",
+  "example": "caret placement wrong after editor host rotated by css",
+  "fix_example": "invert full rotation transform when mapping screen coordinates before the failure occurs",
+  "trap": "host element never transformed except uniform scale",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "crystal-inc/crystal",
+    "pr_number": 20,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/crystal-inc/crystal/pull/20#discussion_r3291279299 at packages/renderer/src/shapes/text/hitTest.ts:71.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

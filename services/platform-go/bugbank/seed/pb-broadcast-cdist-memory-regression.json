@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-broadcast-cdist-memory-regression",
+  "bank": "production",
+  "language": "Python",
+  "class": "broadcast-cdist-memory-regression",
+  "category": "data-integrity",
+  "trigger": "distance computation materializes pairwise three coordinate tensor",
+  "guard_missing": "keep fused kernel or chunk computation to limit memory",
+  "root_cause": "distance computation materializes pairwise three coordinate tensor because keep fused kernel or chunk computation to limit memory",
+  "example": "large structures allocate cubic broadcast tensor causing oom",
+  "fix_example": "keep fused kernel or chunk computation to limit memory before the failure occurs",
+  "trap": "pairwise distances always small enough to materialize",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kaist-ai-bio/kfold",
+    "pr_number": 308,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kaist-ai-bio/kfold/pull/308#discussion_r3223329107 at src/kfold/training/loss/confidence.py:19.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

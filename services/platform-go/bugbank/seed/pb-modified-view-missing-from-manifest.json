@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-modified-view-missing-from-manifest",
+  "bank": "production",
+  "language": "Python",
+  "class": "modified-view-missing-from-manifest",
+  "category": "api-contract",
+  "trigger": "module manifest data list omits modified picking views file",
+  "guard_missing": "add stock picking views xml to manifest data",
+  "root_cause": "module manifest data list omits modified picking views file because add stock picking views xml to manifest data",
+  "example": "view exception changes never loaded despite file edit",
+  "fix_example": "add stock picking views xml to manifest data before the failure occurs",
+  "trap": "manifest loads every modified view file",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ingadhoc/stock",
+    "pr_number": 829,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/ingadhoc/stock/pull/829#discussion_r3160026327 at stock_batch_picking_ux/__manifest__.py:38.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

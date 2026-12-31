@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-redirect-replay-drops-body-and-manual",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "redirect-replay-drops-body-and-manual",
+  "category": "security",
+  "trigger": "post endpoint answers with temporary redirect",
+  "guard_missing": "preserve body headers and manual redirect mode across hops",
+  "root_cause": "post endpoint answers with temporary redirect because preserve body headers and manual redirect mode across hops",
+  "example": "replayed post sends empty body and skips per hop checks",
+  "fix_example": "preserve body headers and manual redirect mode across hops before the failure occurs",
+  "trap": "endpoints never answer post with redirect",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 163,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/163#discussion_r5076444894 at plugins/dsh-newapi/src/host/media-client.ts:199.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "http-header-trust"
+    ]
+  }
+}

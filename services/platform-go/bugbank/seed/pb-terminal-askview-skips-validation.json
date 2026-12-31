@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-terminal-askview-skips-validation",
+  "bank": "production",
+  "language": "Go",
+  "class": "terminal-askview-skips-validation",
+  "category": "error-handling",
+  "trigger": "terminal host returns raw input without constraint checks",
+  "guard_missing": "validate min max required length like desktop host",
+  "root_cause": "terminal host returns raw input without constraint checks because validate min max required length like desktop host",
+  "example": "invalid values bypass view declared constraints",
+  "fix_example": "validate min max required length like desktop host before the failure occurs",
+  "trap": "terminal host enforces view constraints",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/doro",
+    "pr_number": 462,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/doro/pull/462#discussion_r5104184037 at internal/window/view.go:739.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

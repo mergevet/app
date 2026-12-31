@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-startup-probe-fails-without-prefix",
+  "bank": "production",
+  "language": "Rust",
+  "class": "startup-probe-fails-without-prefix",
+  "category": "api-contract",
+  "trigger": "no prefix configured with iam scoped to parameter features path",
+  "guard_missing": "place probe under configured feature prefix or make it optional",
+  "root_cause": "place probe under configured feature prefix or make it optional leaves no prefix configured with iam scoped to parameter features",
+  "example": "startup check gets access denied on root level probe",
+  "fix_example": "place probe under configured feature prefix or make it optional before the failure occurs",
+  "trap": "iam policy always allows root parameter path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "open-feature/rust-sdk-contrib",
+    "pr_number": 212,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jbovet (Apache-2.0); verbatim comment not stored. Source: https://github.com/open-feature/rust-sdk-contrib/pull/212#discussion_r5002625073 at crates/aws-ssm/src/provider.rs:126.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

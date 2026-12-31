@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-query-split-collapses-escaped-delimiter-sequences",
+  "bank": "production",
+  "language": "Python",
+  "class": "query-split-collapses-escaped-delimiter-sequences",
+  "category": "api-contract",
+  "trigger": "splitting query on delimiter discards empty components losing escapes",
+  "guard_missing": "preserve empty segments or distinguish escaped delimiters",
+  "root_cause": "splitting query on delimiter discards empty components losing escapes because preserve empty segments or distinguish escaped delimiters",
+  "example": "escaped caret in filter becomes different short_description value",
+  "fix_example": "preserve empty segments or distinguish escaped delimiters before the failure occurs",
+  "trap": "delimiter has no escaping semantics in format grammar",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ansible-collections/servicenow.itsm",
+    "pr_number": 601,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Yaish25491 (GPL-3.0); verbatim comment not stored. Source: https://github.com/ansible-collections/servicenow.itsm/pull/601#discussion_r4840353027 at plugins/module_utils/query.py:291.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

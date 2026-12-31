@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-directory-creation-tightens-ancestor-permissions",
+  "bank": "production",
+  "language": "Go",
+  "class": "directory-creation-tightens-ancestor-permissions",
+  "category": "security",
+  "trigger": "creating credentials subdirectory sets missing ancestor directories owner-only permissions",
+  "guard_missing": "create ancestors with traversable mode or only create leaf",
+  "root_cause": "creating credentials subdirectory sets missing ancestor directories owner-only permissions because create ancestors with traversable mode or only create leaf",
+  "example": "fresh state dir blocks runner user from reaching runs directory",
+  "fix_example": "create ancestors with traversable mode or only create leaf before the failure occurs",
+  "trap": "runner always runs as same user owning state directory",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Songmu/ghalet",
+    "pr_number": 27,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Songmu/ghalet/pull/27#discussion_r4324925289 at credentialstore/file.go:62.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "redirect-credential-leak"
+    ]
+  }
+}

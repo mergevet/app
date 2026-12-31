@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-final-scene-hold-time-excluded",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "final-scene-hold-time-excluded",
+  "category": "resource-lifecycle",
+  "trigger": "last scene capture continues frames during hold ms period",
+  "guard_missing": "extend judged scene window through hold duration",
+  "root_cause": "last scene capture continues frames during hold ms period because extend judged scene window through hold duration",
+  "example": "late failure during final hold never judged as failure",
+  "fix_example": "extend judged scene window through hold duration before the failure occurs",
+  "trap": "capture clock advances only on emitted events",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Co-Messi/supercut",
+    "pr_number": 9,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Co-Messi (MIT); verbatim comment not stored. Source: https://github.com/Co-Messi/supercut/pull/9#discussion_r3452293969 at src/director/qc.ts:134.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

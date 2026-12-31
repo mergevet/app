@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-parse-error-ignored",
+  "bank": "production",
+  "language": "Go",
+  "class": "parse-error-ignored",
+  "category": "error-handling",
+  "trigger": "parsefloat error not handled before formatting",
+  "guard_missing": "return or log error when parsing fails",
+  "root_cause": "parsefloat error not handled before formatting because return or log error when parsing fails",
+  "example": "invalid cell value formatted as zero",
+  "fix_example": "return or log error when parsing fails before the failure occurs",
+  "trap": "parse errors stop processing cell",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "usdigitalresponse/grants-ingest",
+    "pr_number": 194,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TylerHendrickson (Apache-2.0); verbatim comment not stored. Source: https://github.com/usdigitalresponse/grants-ingest/pull/194#discussion_r1271886214 at cmd/SplitFFISSpreadsheet/sheet.go:125.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

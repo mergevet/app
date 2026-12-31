@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dc-paths-reject-active-svc",
+  "bank": "production",
+  "language": "Rust",
+  "class": "dc-paths-reject-active-svc",
+  "category": "api-contract",
+  "trigger": "case has one in-service svc on dc power flow",
+  "guard_missing": "allow svc on dc paths or report only ac",
+  "root_cause": "case has one in-service svc on dc power flow because allow svc on dc paths or report only ac",
+  "example": "dc power flow and dc opf no longer solve after upgrade",
+  "fix_example": "allow svc on dc paths or report only ac before the failure occurs",
+  "trap": "svc devices never present in dc cases",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eigenergy/tellegen",
+    "pr_number": 300,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by MohamedNumair (MIT); verbatim comment not stored. Source: https://github.com/eigenergy/tellegen/pull/300#discussion_r4507949279 at crates/tellegen/src/model/mod.rs:374.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

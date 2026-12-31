@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-initial-load-error-never-cleared",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "initial-load-error-never-cleared",
+  "category": "ui-state",
+  "trigger": "first load failure error stays after polling succeeds",
+  "guard_missing": "clear initial load error on successful poll",
+  "root_cause": "first load failure error stays after polling succeeds because clear initial load error on successful poll",
+  "example": "failure banner shown after connection recovers",
+  "fix_example": "clear initial load error on successful poll before the failure occurs",
+  "trap": "error cleared when load succeeds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 162,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/162#discussion_r5076424210 at plugins/dsh-newapi/src/client/main.tsx:340.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

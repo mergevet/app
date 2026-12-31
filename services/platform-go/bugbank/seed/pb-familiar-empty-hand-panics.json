@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-familiar-empty-hand-panics",
+  "bank": "production",
+  "language": "Rust",
+  "class": "familiar-empty-hand-panics",
+  "category": "error-handling",
+  "trigger": "spectral familiar activated with empty available cards",
+  "guard_missing": "return error or skip when no card available",
+  "root_cause": "spectral familiar activated with empty available cards because return error or skip when no card available",
+  "example": "shop stage with empty hand panics picking random card",
+  "fix_example": "return error or skip when no card available before the failure occurs",
+  "trap": "available card list always non empty",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "evanofslack/balatro-rs",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/evanofslack/balatro-rs/pull/49#discussion_r3708390813 at core/src/spectral.rs:84.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

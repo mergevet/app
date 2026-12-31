@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stats-removes-rows-without-docker-details",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stats-removes-rows-without-docker-details",
+  "category": "data-integrity",
+  "trigger": "docker stats sample arrives while docker top pending or failing",
+  "guard_missing": "only remove matched wsl rows when docker details fresh",
+  "root_cause": "docker stats sample arrives while docker top pending or failing because only remove matched wsl rows when docker details fresh",
+  "example": "container with no cached details loses its process list",
+  "fix_example": "only remove matched wsl rows when docker details fresh before the failure occurs",
+  "trap": "stats and top samples always arrive together",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "adachi6k/wsltop",
+    "pr_number": 87,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/adachi6k/wsltop/pull/87#discussion_r4811989846 at src/docker.rs:63.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

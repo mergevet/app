@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shell-exit-code-ignored",
+  "bank": "production",
+  "language": "Go",
+  "class": "shell-exit-code-ignored",
+  "category": "error-handling",
+  "trigger": "run shell helper ignores remote shell exit code",
+  "guard_missing": "check remote exit status and propagate failure",
+  "root_cause": "run shell helper ignores remote shell exit code because check remote exit status and propagate failure",
+  "example": "failed settings put reported as success",
+  "fix_example": "check remote exit status and propagate failure before the failure occurs",
+  "trap": "shell helper reports non zero exit status",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "uiautodev/uiautodev",
+    "pr_number": 212,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by codeskyblue-agent (NOASSERTION); verbatim comment not stored. Source: https://github.com/uiautodev/uiautodev/pull/212#discussion_r4988237175 at webserver/device/android/android_device_settings.go:14.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

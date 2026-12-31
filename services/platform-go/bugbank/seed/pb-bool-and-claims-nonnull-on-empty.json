@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-bool-and-claims-nonnull-on-empty",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "bool-and-claims-nonnull-on-empty",
+  "category": "data-integrity",
+  "trigger": "ungrouped bool and over empty table or filter matching zero rows",
+  "guard_missing": "mark aggregates nullable or declare never null false",
+  "root_cause": "ungrouped bool and over empty table or filter matching zero rows because mark aggregates nullable or declare never null false",
+  "example": "sql null returned where schema promises non null boolean",
+  "fix_example": "mark aggregates nullable or declare never null false before the failure occurs",
+  "trap": "aggregates always receive at least one row",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "PointOneLabs/Voltis-Framework",
+    "pr_number": 79,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by embluk (Apache-2.0); verbatim comment not stored. Source: https://github.com/PointOneLabs/Voltis-Framework/pull/79#discussion_r3978544055 at packages/voltis-framework/src/modules/Database/Query/Helpers/boolAnd.ts:17.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

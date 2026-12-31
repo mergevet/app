@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-per-span-guard-allows-unsafe-caching",
+  "bank": "production",
+  "language": "Python",
+  "class": "per-span-guard-allows-unsafe-caching",
+  "category": "data-integrity",
+  "trigger": "one tool call has side effects while two other calls cacheable",
+  "guard_missing": "require every call of subject to be side effect free",
+  "root_cause": "require every call of subject to be side effect free leaves one tool call has side effects while two other",
+  "example": "whole tool caching recommended despite side effect call",
+  "fix_example": "require every call of subject to be side effect free before the failure occurs",
+  "trap": "any single cacheable span makes tool cacheable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "DeepAgentLabs/agenticlens",
+    "pr_number": 75,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/DeepAgentLabs/agenticlens/pull/75#discussion_r4431034305 at src/agenticlens/optimization/rules.py:704.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

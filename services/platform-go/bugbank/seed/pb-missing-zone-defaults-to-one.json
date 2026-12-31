@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-zone-defaults-to-one",
+  "bank": "production",
+  "language": "Rust",
+  "class": "missing-zone-defaults-to-one",
+  "category": "api-contract",
+  "trigger": "unit terminal has no zone during ivr scaling",
+  "guard_missing": "return error for unit in no zone like bus",
+  "root_cause": "unit terminal has no zone during ivr scaling because return error for unit in no zone like bus",
+  "example": "silently scales with one volt and one va instead error",
+  "fix_example": "return error for unit in no zone like bus before the failure occurs",
+  "trap": "every terminal has assigned zone",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eigenergy/tellegen",
+    "pr_number": 712,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by samtalki (MIT); verbatim comment not stored. Source: https://github.com/eigenergy/tellegen/pull/712#discussion_r5092320857 at crates/tellegen/src/mc_opf/scaling.rs:165.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

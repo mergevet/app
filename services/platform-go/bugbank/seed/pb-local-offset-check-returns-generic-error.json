@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-local-offset-check-returns-generic-error",
+  "bank": "production",
+  "language": "Rust",
+  "class": "local-offset-check-returns-generic-error",
+  "category": "error-handling",
+  "trigger": "client-side offset check reports precondition failed while server uses specific codes",
+  "guard_missing": "map local mismatch to same error codes as S3",
+  "root_cause": "map local mismatch to same error codes as S3 leaves client-side offset check reports precondition failed while server uses specific",
+  "example": "wrong append offset yields PreconditionFailed locally InvalidWriteOffset via S3",
+  "fix_example": "map local mismatch to same error codes as S3 before the failure occurs",
+  "trap": "error code not part of public contract",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "awslabs/aws-s3-transfer-manager-rs",
+    "pr_number": 278,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sbSteveK (Apache-2.0); verbatim comment not stored. Source: https://github.com/awslabs/aws-s3-transfer-manager-rs/pull/278#discussion_r4949595686 at crates/aws-s3-transfer/src/operation/upload/transfer.rs:2067.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-response-serialized-without-pagination-bound",
+  "bank": "production",
+  "language": "Python",
+  "class": "response-serialized-without-pagination-bound",
+  "category": "api-contract",
+  "trigger": "endpoint materializes all stored records into one unbounded response",
+  "guard_missing": "paginate and cap response size per request",
+  "root_cause": "endpoint materializes all stored records into one unbounded response because paginate and cap response size per request",
+  "example": "reader request loads every retained trace exhausting memory limit",
+  "fix_example": "paginate and cap response size per request before the failure occurs",
+  "trap": "collection bounded by schema and small fixed size",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "DeepAgentLabs/agenticlens",
+    "pr_number": 88,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/DeepAgentLabs/agenticlens/pull/88#discussion_r4472066633 at src/agenticlens/enterprise/http.py:99.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

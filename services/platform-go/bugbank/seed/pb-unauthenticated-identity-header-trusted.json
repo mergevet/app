@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-unauthenticated-identity-header-trusted",
+  "bank": "production",
+  "language": "Go",
+  "class": "unauthenticated-identity-header-trusted",
+  "category": "security",
+  "trigger": "handler trusts client-supplied user id header without verification",
+  "guard_missing": "verify signed session or trusted gateway before trusting header",
+  "root_cause": "handler trusts client-supplied user id header without verification because verify signed session or trusted gateway before trusting header",
+  "example": "any client sets X-User-Id to start another user's task",
+  "fix_example": "verify signed session or trusted gateway before trusting header before the failure occurs",
+  "trap": "header set only by gateway that strips client copies",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "absmach/propeller",
+    "pr_number": 185,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rodneyosodo (Apache-2.0); verbatim comment not stored. Source: https://github.com/absmach/propeller/pull/185#discussion_r3180133902 at manager/api/transport.go:391.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "http-header-trust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-wrong-response-type-checked",
+  "bank": "production",
+  "language": "Go",
+  "class": "wrong-response-type-checked",
+  "category": "error-handling",
+  "trigger": "empty response error type wrong for other sdk",
+  "guard_missing": "check EmptyResponse like other sdks",
+  "root_cause": "empty response error type wrong for other sdk because check EmptyResponse like other sdks",
+  "example": "empty response treated as unexpected error",
+  "fix_example": "check EmptyResponse like other sdks before the failure occurs",
+  "trap": "empty response handled as empty result",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "checkout/checkout-sdk-go",
+    "pr_number": 75,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by a-ibarra (MIT); verbatim comment not stored. Source: https://github.com/checkout/checkout-sdk-go/pull/75#discussion_r1205282806 at issuing/client_cards.go:100.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

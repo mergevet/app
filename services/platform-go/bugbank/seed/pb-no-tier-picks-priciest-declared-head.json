@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-no-tier-picks-priciest-declared-head",
+  "bank": "production",
+  "language": "Go",
+  "class": "no-tier-picks-priciest-declared-head",
+  "category": "api-contract",
+  "trigger": "default hydra request without tier or policy ceiling",
+  "guard_missing": "enforce cost ceiling or cheapest head when no tier set",
+  "root_cause": "default hydra request without tier or policy ceiling because enforce cost ceiling or cheapest head when no tier set",
+  "example": "request routed to highest declared head often priciest",
+  "fix_example": "enforce cost ceiling or cheapest head when no tier set before the failure occurs",
+  "trap": "declared heads cost ordered by tier",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ankit373/hydra",
+    "pr_number": 1333,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ankit373 (MIT); verbatim comment not stored. Source: https://github.com/ankit373/hydra/pull/1333#discussion_r4549275135 at internal/dispatch/dispatch.go:795.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-instruction-change-invalidates-replayed-thinking-blocks",
+  "bank": "production",
+  "language": "Go",
+  "class": "instruction-change-invalidates-replayed-thinking-blocks",
+  "category": "data-integrity",
+  "trigger": "instructions or tools edited between runs changes prefix of replayed blocks",
+  "guard_missing": "skip replay when system prompt or tools differ",
+  "root_cause": "instructions or tools edited between runs changes prefix of replayed blocks because skip replay when system prompt or tools differ",
+  "example": "editing agent instructions breaks stored conversation on next run",
+  "fix_example": "skip replay when system prompt or tools differ before the failure occurs",
+  "trap": "replayed blocks checked only within unchanged wire prefix",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "go-origo/origo",
+    "pr_number": 224,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by akiidjk (MIT); verbatim comment not stored. Source: https://github.com/go-origo/origo/pull/224#discussion_r5083531102 at ai/agent.go:98.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

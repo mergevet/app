@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-overwrite-check-ignores-disabled-scope",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "overwrite-check-ignores-disabled-scope",
+  "category": "api-contract",
+  "trigger": "definition checks run even with overwrite scope disabled",
+  "guard_missing": "skip checks for disabled overwrite scopes",
+  "root_cause": "definition checks run even with overwrite scope disabled because skip checks for disabled overwrite scopes",
+  "example": "import fails on unrelated newer character definitions",
+  "fix_example": "skip checks for disabled overwrite scopes before the failure occurs",
+  "trap": "disabled scope skips its validation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "piovium/genius-invokation",
+    "pr_number": 1197,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/piovium/genius-invokation/pull/1197#discussion_r4835751393 at packages/state-editor/src/inspector/DeckImportInspector.tsx:84.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

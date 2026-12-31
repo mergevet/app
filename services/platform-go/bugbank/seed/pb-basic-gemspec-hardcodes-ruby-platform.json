@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-basic-gemspec-hardcodes-ruby-platform",
+  "bank": "production",
+  "language": "Go",
+  "class": "basic-gemspec-hardcodes-ruby-platform",
+  "category": "api-contract",
+  "trigger": "yaml parse fails for platform specific gem",
+  "guard_missing": "emit stub gemspec with gem declared platform",
+  "root_cause": "yaml parse fails for platform specific gem because emit stub gemspec with gem declared platform",
+  "example": "fallback gemspec misrepresents platform reducing bundler parity",
+  "fix_example": "emit stub gemspec with gem declared platform before the failure occurs",
+  "trap": "basic gemspec only used for ruby platform gems",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "contriboss/ore-light",
+    "pr_number": 66,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/contriboss/ore-light/pull/66#discussion_r2724092380 at internal/geminstall/gemspec.go:253.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "http-header-trust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-inflight-conn-returns-to-retired-pool",
+  "bank": "production",
+  "language": "Go",
+  "class": "inflight-conn-returns-to-retired-pool",
+  "category": "resource-lifecycle",
+  "trigger": "connection in flight when transport retired",
+  "guard_missing": "close or drain connections when transport retired",
+  "root_cause": "connection in flight when transport retired because close or drain connections when transport retired",
+  "example": "request uses retired transport pool keeping router binding past window",
+  "fix_example": "close or drain connections when transport retired before the failure occurs",
+  "trap": "retired transport never receives connections",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "confidential-dot-ai/TEErminator",
+    "pr_number": 44,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by AnomalRoil (MIT); verbatim comment not stored. Source: https://github.com/confidential-dot-ai/TEErminator/pull/44#discussion_r4458664921 at internal/proxy/attested.go:170.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

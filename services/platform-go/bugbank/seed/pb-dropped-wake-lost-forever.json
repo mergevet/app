@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dropped-wake-lost-forever",
+  "bank": "production",
+  "language": "Go",
+  "class": "dropped-wake-lost-forever",
+  "category": "error-handling",
+  "trigger": "pod list fails dropping wake and predicate refuses same again",
+  "guard_missing": "cache or retry failed list wake until logged success",
+  "root_cause": "pod list fails dropping wake and predicate refuses same again because cache or retry failed list wake until logged success",
+  "example": "pod restart stays refused forever after transient list error",
+  "fix_example": "cache or retry failed list wake until logged success before the failure occurs",
+  "trap": "failed list error retries predicate on next event",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "simplyblock/simplyblock-operator",
+    "pr_number": 1349,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by geoffrey1330 (Apache-2.0); verbatim comment not stored. Source: https://github.com/simplyblock/simplyblock-operator/pull/1349#discussion_r5097449916 at operator/internal/controllers/node/podwatch.go:104.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

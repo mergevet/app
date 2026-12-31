@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rejected-send-poisons-send-queue",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "rejected-send-poisons-send-queue",
+  "category": "error-handling",
+  "trigger": "send promise rejects inside chain stored as queue head",
+  "guard_missing": "catch per send and keep queue tail resolved or recovered",
+  "root_cause": "send promise rejects inside chain stored as queue head because catch per send and keep queue tail resolved or recovered",
+  "example": "full fd table spawn error stops all later sends permanently",
+  "fix_example": "catch per send and keep queue tail resolved or recovered before the failure occurs",
+  "trap": "send never rejects after spawn succeeds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "newrelic-experimental/preflight",
+    "pr_number": 1621,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by adjohn (Apache-2.0); verbatim comment not stored. Source: https://github.com/newrelic-experimental/preflight/pull/1621#discussion_r5091944093 at src/platforms/opencode-adapter.ts:158.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

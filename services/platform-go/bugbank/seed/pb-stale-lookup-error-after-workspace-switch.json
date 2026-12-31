@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-lookup-error-after-workspace-switch",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stale-lookup-error-after-workspace-switch",
+  "category": "ui-state",
+  "trigger": "lookup error persists after switching workspace",
+  "guard_missing": "clear lookup error when workspace changes",
+  "root_cause": "lookup error persists after switching workspace because clear lookup error when workspace changes",
+  "example": "old site error shown on newly opened workspace",
+  "fix_example": "clear lookup error when workspace changes before the failure occurs",
+  "trap": "error only survives while same workspace open",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "open-rmf/rmf_site",
+    "pr_number": 446,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by althea-tan (Apache-2.0); verbatim comment not stored. Source: https://github.com/open-rmf/rmf_site/pull/446#discussion_r4450697064 at crates/rmf_site_editor/src/widgets/inspector/mod.rs:439.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

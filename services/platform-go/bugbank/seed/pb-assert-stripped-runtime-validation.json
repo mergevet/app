@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-assert-stripped-runtime-validation",
+  "bank": "production",
+  "language": "Python",
+  "class": "assert-stripped-runtime-validation",
+  "category": "api-contract",
+  "trigger": "unpack arity guard written as assert disappears under optimization",
+  "guard_missing": "use explicit conditional raise for input validation",
+  "root_cause": "unpack arity guard written as assert disappears under optimization because use explicit conditional raise for input validation",
+  "example": "python optimized mode silently accepts extra returned RNG state value",
+  "fix_example": "use explicit conditional raise for input validation before the failure occurs",
+  "trap": "assert only checks invariant not required in production",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AMD-AGI/Primus-Turbo",
+    "pr_number": 694,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/AMD-AGI/Primus-Turbo/pull/694#discussion_r4778202489 at primus_turbo/pytorch/kernels/attention/attention_aiter_impl.py:200.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

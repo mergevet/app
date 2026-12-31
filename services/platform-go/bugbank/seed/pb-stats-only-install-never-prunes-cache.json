@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stats-only-install-never-prunes-cache",
+  "bank": "production",
+  "language": "Go",
+  "class": "stats-only-install-never-prunes-cache",
+  "category": "resource-lifecycle",
+  "trigger": "stats only install accumulates cache entries for deleted transcripts",
+  "guard_missing": "prune parse cache in stats command too",
+  "root_cause": "stats only install accumulates cache entries for deleted transcripts because prune parse cache in stats command too",
+  "example": "stale cache keyed source and path reused for new file",
+  "fix_example": "prune parse cache in stats command too before the failure occurs",
+  "trap": "stats never reads existing cache entries",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "infracost/dram",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by owenrumney (Apache-2.0); verbatim comment not stored. Source: https://github.com/infracost/dram/pull/49#discussion_r5087371987 at internal/pipeline/stats.go:80.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

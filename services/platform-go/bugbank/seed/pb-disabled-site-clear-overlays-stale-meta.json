@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-disabled-site-clear-overlays-stale-meta",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "disabled-site-clear-overlays-stale-meta",
+  "category": "ui-state",
+  "trigger": "set model meta fallback overlays on merged meta",
+  "guard_missing": "recompute from raw gateway values after clear",
+  "root_cause": "set model meta fallback overlays on merged meta because recompute from raw gateway values after clear",
+  "example": "cleared overrides still shown as old capabilities",
+  "fix_example": "recompute from raw gateway values after clear before the failure occurs",
+  "trap": "cleared overrides disappear from catalog",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 162,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/162#discussion_r5076424281 at plugins/dsh-newapi/src/index.ts:957.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

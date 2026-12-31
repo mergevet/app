@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-global-json-search-depth-and-skip",
+  "bank": "production",
+  "language": "Go",
+  "class": "global-json-search-depth-and-skip",
+  "category": "api-contract",
+  "trigger": "global json exists deeper than four levels or nearer without mtp",
+  "guard_missing": "follow dotnet resolution until first global json found",
+  "root_cause": "global json exists deeper than four levels or nearer without mtp because follow dotnet resolution until first global json found",
+  "example": "deeply nested service misses configured mtp runner",
+  "fix_example": "follow dotnet resolution until first global json found before the failure occurs",
+  "trap": "global json always within four levels contents enabling mtp",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jongio/azd-app",
+    "pr_number": 689,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/jongio/azd-app/pull/689#discussion_r4546097072 at cli/src/internal/testing/dotnet_runner.go:145.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

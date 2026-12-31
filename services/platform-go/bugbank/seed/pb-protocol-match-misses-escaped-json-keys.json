@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-protocol-match-misses-escaped-json-keys",
+  "bank": "production",
+  "language": "Go",
+  "class": "protocol-match-misses-escaped-json-keys",
+  "category": "api-contract",
+  "trigger": "fast path matches raw JSON text so unicode-escaped keys bypass it",
+  "guard_missing": "decode JSON before inspecting protocol fields",
+  "root_cause": "fast path matches raw JSON text so unicode-escaped keys bypass it because decode JSON before inspecting protocol fields",
+  "example": "escaped _meta key rejected as wrong protocol version",
+  "fix_example": "decode JSON before inspecting protocol fields before the failure occurs",
+  "trap": "byte matching on input guaranteed canonicalized",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "go-origo/origo",
+    "pr_number": 264,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by akiidjk (MIT); verbatim comment not stored. Source: https://github.com/go-origo/origo/pull/264#discussion_r5097459283 at mcp/stateless.go:53.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "protocol-spec"
+    ]
+  }
+}

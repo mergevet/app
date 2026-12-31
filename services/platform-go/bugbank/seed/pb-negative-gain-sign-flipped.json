@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-negative-gain-sign-flipped",
+  "bank": "production",
+  "language": "Python",
+  "class": "negative-gain-sign-flipped",
+  "category": "api-contract",
+  "trigger": "gamma scale is negative and magnitude below epsilon",
+  "guard_missing": "clamp magnitude preserving sign instead mapping to positive epsilon",
+  "root_cause": "gamma scale is negative and magnitude below epsilon because clamp magnitude preserving sign instead mapping to positive epsilon",
+  "example": "negative gain becomes positive changing layer behavior",
+  "fix_example": "clamp magnitude preserving sign instead mapping to positive epsilon before the failure occurs",
+  "trap": "gamma scales always positive",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cern-nextgen/PQuantML",
+    "pr_number": 91,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dimdano (Apache-2.0); verbatim comment not stored. Source: https://github.com/cern-nextgen/PQuantML/pull/91#discussion_r4889549645 at src/pquant/core/torch/layers.py:1094.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

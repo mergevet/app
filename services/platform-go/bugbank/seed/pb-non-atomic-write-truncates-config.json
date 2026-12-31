@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-non-atomic-write-truncates-config",
+  "bank": "production",
+  "language": "Python",
+  "class": "non-atomic-write-truncates-config",
+  "category": "data-integrity",
+  "trigger": "direct open truncate write fails on full disk leaving partial json",
+  "guard_missing": "write temp file then atomic rename replace",
+  "root_cause": "direct open truncate write fails on full disk leaving partial json because write temp file then atomic rename replace",
+  "example": "full volume leaves openclaw.json cut invalid after model sync",
+  "fix_example": "write temp file then atomic rename replace before the failure occurs",
+  "trap": "filesystem guarantees writes complete or fail atomically",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Azure/cetirun",
+    "pr_number": 862,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Zhupku (MIT); verbatim comment not stored. Source: https://github.com/Azure/cetirun/pull/862#discussion_r5060277169 at app/cetirun-chart/configs/model-config-sync.py:256.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

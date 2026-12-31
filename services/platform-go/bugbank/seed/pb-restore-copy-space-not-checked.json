@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-restore-copy-space-not-checked",
+  "bank": "production",
+  "language": "Go",
+  "class": "restore-copy-space-not-checked",
+  "category": "data-integrity",
+  "trigger": "firecracker restore copy merges without free space check",
+  "guard_missing": "check free space before merging restore copy",
+  "root_cause": "firecracker restore copy merges without free space check because check free space before merging restore copy",
+  "example": "restore copy fails halfway filling disk",
+  "fix_example": "check free space before merging restore copy before the failure occurs",
+  "trap": "space checked before restore merge",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "inclusionAI/sandboxd",
+    "pr_number": 163,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rcyw (Apache-2.0); verbatim comment not stored. Source: https://github.com/inclusionAI/sandboxd/pull/163#discussion_r5053038360 at pkg/resourcemanager/module.go:333.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-gui-subagent-missing-host-capabilities",
+  "bank": "production",
+  "language": "Go",
+  "class": "gui-subagent-missing-host-capabilities",
+  "category": "api-contract",
+  "trigger": "desktop host bridge omits capability fields",
+  "guard_missing": "pass full host capability set when wiring bridge",
+  "root_cause": "desktop host bridge omits capability fields because pass full host capability set when wiring bridge",
+  "example": "gui subagent write and prompt tasks always fail",
+  "fix_example": "pass full host capability set when wiring bridge before the failure occurs",
+  "trap": "gui subagent receives every host capability",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/doro",
+    "pr_number": 463,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/doro/pull/463#discussion_r5104204298 at desktop/host.go:345.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

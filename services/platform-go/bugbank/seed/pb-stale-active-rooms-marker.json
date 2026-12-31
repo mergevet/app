@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-active-rooms-marker",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "stale-active-rooms-marker",
+  "category": "data-integrity",
+  "trigger": "room stops before active_rooms write completes",
+  "guard_missing": "write marker before starting room or check liveness",
+  "root_cause": "room stops before active_rooms write completes because write marker before starting room or check liveness",
+  "example": "redis keeps active_rooms entry for stopped room",
+  "fix_example": "write marker before starting room or check liveness before the failure occurs",
+  "trap": "room stops only after marker written",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "piovium/genius-invokation",
+    "pr_number": 832,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/piovium/genius-invokation/pull/832#discussion_r3685481856 at packages/server/src/rooms/rooms.service.ts:971.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-resubscribe-overwrites-unsubscribe-handle",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "resubscribe-overwrites-unsubscribe-handle",
+  "category": "resource-lifecycle",
+  "trigger": "resubscribe replaces unsubscribe handle without closing old subscription",
+  "guard_missing": "close previous subscription before installing replacement unsubscribe",
+  "root_cause": "resubscribe replaces unsubscribe handle without closing old subscription because close previous subscription before installing replacement unsubscribe",
+  "example": "retry timer starts second stream while first remains live",
+  "fix_example": "close previous subscription before installing replacement unsubscribe before the failure occurs",
+  "trap": "single subscription with teardown before replace",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "codecast-sh/codecast",
+    "pr_number": 542,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ashot (MIT); verbatim comment not stored. Source: https://github.com/codecast-sh/codecast/pull/542#discussion_r4959161234 at packages/cli/src/daemon.ts:34853.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-loader-binds-any-matching-export",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "loader-binds-any-matching-export",
+  "category": "api-contract",
+  "trigger": "module exports default plus helper objects with type and method",
+  "guard_missing": "resolve designated entry point instead scanning all exports",
+  "root_cause": "module exports default plus helper objects with type and method because resolve designated entry point instead scanning all exports",
+  "example": "loader executes wrong export from module namespace",
+  "fix_example": "resolve designated entry point instead scanning all exports before the failure occurs",
+  "trap": "modules always export one matching object",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Antseed/antseed",
+    "pr_number": 713,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kotevcode (GPL-3.0); verbatim comment not stored. Source: https://github.com/Antseed/antseed/pull/713#discussion_r3514288456 at apps/cli/src/plugins/loader.ts:1.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

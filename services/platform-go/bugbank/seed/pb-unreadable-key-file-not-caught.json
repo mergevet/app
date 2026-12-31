@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unreadable-key-file-not-caught",
+  "bank": "production",
+  "language": "Python",
+  "class": "unreadable-key-file-not-caught",
+  "category": "error-handling",
+  "trigger": "voyage api key path points to unreadable or missing file",
+  "guard_missing": "catch os errors from default api key lookup",
+  "root_cause": "voyage api key path points to unreadable or missing file because catch os errors from default api key lookup",
+  "example": "missing key file surfaces raw traceback instead client error",
+  "fix_example": "catch os errors from default api key lookup before the failure occurs",
+  "trap": "key path always readable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "voyage-ai/voyageai-python",
+    "pr_number": 59,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jasonqiu95 (MIT); verbatim comment not stored. Source: https://github.com/voyage-ai/voyageai-python/pull/59#discussion_r3495757736 at voyageai/_base.py:72.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

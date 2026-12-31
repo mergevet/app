@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-slack-ok-false-treated-as-success",
+  "bank": "production",
+  "language": "Go",
+  "class": "slack-ok-false-treated-as-success",
+  "category": "error-handling",
+  "trigger": "slack returns http 200 with ok false response",
+  "guard_missing": "inspect response body ok flag and handle errors",
+  "root_cause": "slack returns http 200 with ok false response because inspect response body ok flag and handle errors",
+  "example": "reaction failures like missing scope silently ignored",
+  "fix_example": "inspect response body ok flag and handle errors before the failure occurs",
+  "trap": "http 200 from slack always means success",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gastownhall/gascity-packs",
+    "pr_number": 21,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/gastownhall/gascity-packs/pull/21#discussion_r3277980383 at slack-pack/adapter/main.go:2063.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

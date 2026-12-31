@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-prkey-collision-accepts-wrong-pr",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "prkey-collision-accepts-wrong-pr",
+  "category": "api-contract",
+  "trigger": "pr key uses short head prefix without base",
+  "guard_missing": "validate full pr identity against golden set",
+  "root_cause": "pr key uses short head prefix without base because validate full pr identity against golden set",
+  "example": "colliding pr judged with wrong golden data",
+  "fix_example": "validate full pr identity against golden set before the failure occurs",
+  "trap": "pr keys uniquely identify each pr",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "review-bench/ReviewBench",
+    "pr_number": 36,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/review-bench/ReviewBench/pull/36#discussion_r4150986199 at scripts/eval/eval.ts:372.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-with-deleted-hides-not-found",
+  "bank": "production",
+  "language": "Go",
+  "class": "missing-with-deleted-hides-not-found",
+  "category": "error-handling",
+  "trigger": "fetching deleted database without with deleted query parameter",
+  "guard_missing": "treat deleted database error as not found and remove state",
+  "root_cause": "fetching deleted database without with deleted query parameter because treat deleted database error as not found and remove state",
+  "example": "deleted database never removed from terraform state causing errors",
+  "fix_example": "treat deleted database error as not found and remove state before the failure occurs",
+  "trap": "api always returns success for deleted resources",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aptible/terraform-provider-aptible",
+    "pr_number": 111,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by joshraker (unknown); verbatim comment not stored. Source: https://github.com/aptible/terraform-provider-aptible/pull/111#discussion_r1664564935 at aptible/resource_database.go:179.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

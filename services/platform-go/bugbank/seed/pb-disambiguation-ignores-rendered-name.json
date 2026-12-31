@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-disambiguation-ignores-rendered-name",
+  "bank": "production",
+  "language": "Rust",
+  "class": "disambiguation-ignores-rendered-name",
+  "category": "ui-state",
+  "trigger": "disambiguation keys compare raw family given slots not rendered names",
+  "guard_missing": "detect collisions on rendered form after given-name expansion",
+  "root_cause": "disambiguation keys compare raw family given slots not rendered names because detect collisions on rendered form after given-name expansion",
+  "example": "two Dora authors neither receive year suffix despite identical output",
+  "fix_example": "detect collisions on rendered form after given-name expansion before the failure occurs",
+  "trap": "authors distinguished even when rendered names identical",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "citum/citum-core",
+    "pr_number": 1355,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/citum/citum-core/pull/1355#discussion_r5077260204 at crates/citum-engine/src/values/contributor/names.rs:1158.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

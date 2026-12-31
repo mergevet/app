@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-watcher-skips-in-progress-queued-jobs",
+  "bank": "production",
+  "language": "Python",
+  "class": "watcher-skips-in-progress-queued-jobs",
+  "category": "concurrency",
+  "trigger": "workflow run in progress with remaining matrix jobs queued",
+  "guard_missing": "scan in progress runs for queued jobs too",
+  "root_cause": "workflow run in progress with remaining matrix jobs queued because scan in progress runs for queued jobs too",
+  "example": "multi platform starvation never triggers alert issue",
+  "fix_example": "scan in progress runs for queued jobs too before the failure occurs",
+  "trap": "queued jobs only exist in queued runs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Apibim-com/BeamCraft",
+    "pr_number": 408,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by axisrow (MPL-2.0); verbatim comment not stored. Source: https://github.com/Apibim-com/BeamCraft/pull/408#discussion_r4375070743 at tools/ci_queue_alert.py:71.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

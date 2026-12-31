@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-double-dash-flag-value-misparsed",
+  "bank": "production",
+  "language": "Go",
+  "class": "double-dash-flag-value-misparsed",
+  "category": "api-contract",
+  "trigger": "double dash value treated as flag terminator",
+  "guard_missing": "treat value after option as literal even double dash",
+  "root_cause": "double dash value treated as flag terminator because treat value after option as literal even double dash",
+  "example": "directory named double dash treated as check flag",
+  "fix_example": "treat value after option as literal even double dash before the failure occurs",
+  "trap": "option value consumed literally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ymmt2005/goint",
+    "pr_number": 5,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/ymmt2005/goint/pull/5#discussion_r5068002889 at cmd/goint/verify.go:154.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

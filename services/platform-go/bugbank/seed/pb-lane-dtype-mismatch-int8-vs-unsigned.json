@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-lane-dtype-mismatch-int8-vs-unsigned",
+  "bank": "production",
+  "language": "Python",
+  "class": "lane-dtype-mismatch-int8-vs-unsigned",
+  "category": "api-contract",
+  "trigger": "kernel reads lane codes int8 while default lane unsigned",
+  "guard_missing": "select signed lane dtype or configure default lane int8",
+  "root_cause": "kernel reads lane codes int8 while default lane unsigned because select signed lane dtype or configure default lane int8",
+  "example": "quantized logits misread as unsigned corrupting attention scores",
+  "fix_example": "select signed lane dtype or configure default lane int8 before the failure occurs",
+  "trap": "default lane dtype matches kernel expectation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cern-nextgen/PQuantML",
+    "pr_number": 91,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dimdano (Apache-2.0); verbatim comment not stored. Source: https://github.com/cern-nextgen/PQuantML/pull/91#discussion_r4889549570 at src/pquant/core/torch/hccs.py:317.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

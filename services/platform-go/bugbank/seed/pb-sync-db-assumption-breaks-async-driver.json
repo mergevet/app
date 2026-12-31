@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sync-db-assumption-breaks-async-driver",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "sync-db-assumption-breaks-async-driver",
+  "category": "concurrency",
+  "trigger": "migration assumes synchronous driver but mobile driver returns promises",
+  "guard_missing": "await migration promise or use driver-agnostic async interface",
+  "root_cause": "migration assumes synchronous driver but mobile driver returns promises because await migration promise or use driver-agnostic async interface",
+  "example": "expo-sqlite migration continues unawaited racing startup queries",
+  "fix_example": "await migration promise or use driver-agnostic async interface before the failure occurs",
+  "trap": "only better-sqlite3 synchronous driver is supported",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lucasx001/password-management",
+    "pr_number": 16,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lucasx001 (unknown); verbatim comment not stored. Source: https://github.com/lucasx001/password-management/pull/16#discussion_r3101097229 at packages/db/src/database.ts:149.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

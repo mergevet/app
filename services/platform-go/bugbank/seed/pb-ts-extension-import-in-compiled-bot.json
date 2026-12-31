@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ts-extension-import-in-compiled-bot",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "ts-extension-import-in-compiled-bot",
+  "category": "api-contract",
+  "trigger": "typescript module compiled to javascript leaves ts extension import",
+  "guard_missing": "use js extension in relative imports",
+  "root_cause": "typescript module compiled to javascript leaves ts extension import because use js extension in relative imports",
+  "example": "compiled support bot crashes on startup module not found",
+  "fix_example": "use js extension in relative imports before the failure occurs",
+  "trap": "swc rewrites ts extensions in output",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Statsify/statsify",
+    "pr_number": 1409,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ugcodrr (GPL-3.0); verbatim comment not stored. Source: https://github.com/Statsify/statsify/pull/1409#discussion_r5057220213 at apps/support-bot/src/index.ts:19.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

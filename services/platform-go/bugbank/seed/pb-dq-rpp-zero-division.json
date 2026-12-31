@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dq-rpp-zero-division",
+  "bank": "production",
+  "language": "Python",
+  "class": "dq-rpp-zero-division",
+  "category": "api-contract",
+  "trigger": "preflight accepts hq 32 hkv 1 sequence 256 batch 1",
+  "guard_missing": "reject shapes yielding zero dq rows per program in preflight",
+  "root_cause": "reject shapes yielding zero dq rows per program in preflight leaves preflight accepts hq 32 hkv 1 sequence 256 batch",
+  "example": "backward computes dq rpp zero then divides by zero",
+  "fix_example": "reject shapes yielding zero dq rows per program in preflight before the failure occurs",
+  "trap": "even gqa ratios always produce nonzero tiling",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AMD-AGI/Primus-Turbo",
+    "pr_number": 696,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/AMD-AGI/Primus-Turbo/pull/696#discussion_r4693533625 at primus_turbo/flydsl/attention/agkv/bwd.py:116.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

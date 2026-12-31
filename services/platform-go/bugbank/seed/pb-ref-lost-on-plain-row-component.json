@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ref-lost-on-plain-row-component",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "ref-lost-on-plain-row-component",
+  "category": "ui-state",
+  "trigger": "table row from ui table is plain function component",
+  "guard_missing": "forward ref or accept measure callback prop on row",
+  "root_cause": "table row from ui table is plain function component because forward ref or accept measure callback prop on row",
+  "example": "virtualizer never measures row heights breaking virtualization",
+  "fix_example": "forward ref or accept measure callback prop on row before the failure occurs",
+  "trap": "plain function components accept ref props",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GilbN/geometrikks",
+    "pr_number": 226,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/GilbN/geometrikks/pull/226#discussion_r3952563286 at resources/components/data/virtual-table.tsx:103.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

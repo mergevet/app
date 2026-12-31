@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-auth-failure-logged-on-health-probes",
+  "bank": "production",
+  "language": "Go",
+  "class": "auth-failure-logged-on-health-probes",
+  "category": "security",
+  "trigger": "global auth middleware runs on test metrics and spec routes",
+  "guard_missing": "skip auth failure logging for anonymous public paths",
+  "root_cause": "global auth middleware runs on test metrics and spec routes because skip auth failure logging for anonymous public paths",
+  "example": "probe traffic floods logs on every liveness failure",
+  "fix_example": "skip auth failure logging for anonymous public paths before the failure occurs",
+  "trap": "health probes always authenticated",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "RedHatInsights/quickstarts",
+    "pr_number": 470,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by karelhala (MIT); verbatim comment not stored. Source: https://github.com/RedHatInsights/quickstarts/pull/470#discussion_r3601811140 at pkg/middleware/identity.go:36.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ambiguous-rotation-error-retries-duplicate-rotation",
+  "bank": "production",
+  "language": "Go",
+  "class": "ambiguous-rotation-error-retries-duplicate-rotation",
+  "category": "data-integrity",
+  "trigger": "rotation saves credentials then returns error leaving old version",
+  "guard_missing": "record completed rotation or make retry idempotent",
+  "root_cause": "rotation saves credentials then returns error leaving old version because record completed rotation or make retry idempotent",
+  "example": "proxy timeout after secret save makes next apply rotate again",
+  "fix_example": "record completed rotation or make retry idempotent before the failure occurs",
+  "trap": "rotation atomic with audit and sync before save",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Infisical/terraform-provider-infisical",
+    "pr_number": 436,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by DimitrisStaratzis (MPL-2.0); verbatim comment not stored. Source: https://github.com/Infisical/terraform-provider-infisical/pull/436#discussion_r4965260355 at internal/provider/resource/secret_rotation/base_secret_rotation.go:474.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

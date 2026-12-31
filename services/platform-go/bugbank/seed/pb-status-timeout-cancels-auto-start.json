@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-status-timeout-cancels-auto-start",
+  "bank": "production",
+  "language": "Python",
+  "class": "status-timeout-cancels-auto-start",
+  "category": "concurrency",
+  "trigger": "auto print start after upload with printer silent fifteen seconds",
+  "guard_missing": "wait for print start timeout before cancelling status wait",
+  "root_cause": "auto print start after upload with printer silent fifteen seconds because wait for print start timeout before cancelling status wait",
+  "example": "status timeout cancels pending automatic print start",
+  "fix_example": "wait for print start timeout before cancelling status wait before the failure occurs",
+  "trap": "printer always answers status within fifteen seconds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "PrintMakerLab/mks-wifi-plugin",
+    "pr_number": 447,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Jeredian (AGPL-3.0); verbatim comment not stored. Source: https://github.com/PrintMakerLab/mks-wifi-plugin/pull/447#discussion_r5100801011 at MKSOutputDevice.py:749.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

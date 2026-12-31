@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-date-fallback-self-recursion-overflow",
+  "bank": "production",
+  "language": "Rust",
+  "class": "date-fallback-self-recursion-overflow",
+  "category": "api-contract",
+  "trigger": "fallback candidate deserializes as date issued with issued missing",
+  "guard_missing": "guard recursion depth or skip self referencing fallback",
+  "root_cause": "fallback candidate deserializes as date issued with issued missing because guard recursion depth or skip self referencing fallback",
+  "example": "render date fallback recurse until process stack overflow",
+  "fix_example": "guard recursion depth or skip self referencing fallback before the failure occurs",
+  "trap": "fallback candidates always contain issued date",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "citum/citum-core",
+    "pr_number": 1196,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/citum/citum-core/pull/1196#discussion_r3792157640 at crates/citum-engine/src/values/date.rs:1174.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

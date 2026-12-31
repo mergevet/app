@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-map-delete-during-range-skips-cleanup",
+  "bank": "production",
+  "language": "Go",
+  "class": "map-delete-during-range-skips-cleanup",
+  "category": "resource-lifecycle",
+  "trigger": "deleting current key during map iteration skips remaining cleanup entries",
+  "guard_missing": "collect keys first then delete outside iteration",
+  "root_cause": "deleting current key during map iteration skips remaining cleanup entries because collect keys first then delete outside iteration",
+  "example": "UDP entry stays configured and update barrier never released",
+  "fix_example": "collect keys first then delete outside iteration before the failure occurs",
+  "trap": "single-entry map or deletion of only matching key",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "inclusionAI/sandboxd",
+    "pr_number": 151,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tianyuzhou95 (Apache-2.0); verbatim comment not stored. Source: https://github.com/inclusionAI/sandboxd/pull/151#discussion_r5000418180 at pkg/networkmanager/networkacl/manager.go:1817.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

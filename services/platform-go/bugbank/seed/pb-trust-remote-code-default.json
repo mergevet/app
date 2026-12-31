@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-trust-remote-code-default",
+  "bank": "production",
+  "language": "Python",
+  "class": "trust-remote-code-default",
+  "category": "security",
+  "trigger": "trust remote code enabled by default no opt out",
+  "guard_missing": "default trust remote code off requiring explicit opt-in flag",
+  "root_cause": "trust remote code enabled by default no opt out because default trust remote code off requiring explicit opt-in flag",
+  "example": "loading model executes arbitrary remote code",
+  "fix_example": "default trust remote code off requiring explicit opt-in flag before the failure occurs",
+  "trap": "remote code requires explicit trust flag",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "voyage-ai/voyageai-python",
+    "pr_number": 59,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jasonqiu95 (MIT); verbatim comment not stored. Source: https://github.com/voyage-ai/voyageai-python/pull/59#discussion_r3415507304 at voyageai/local/model_registry.py:85.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

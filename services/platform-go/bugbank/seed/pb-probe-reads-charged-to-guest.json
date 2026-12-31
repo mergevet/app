@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-probe-reads-charged-to-guest",
+  "bank": "production",
+  "language": "Rust",
+  "class": "probe-reads-charged-to-guest",
+  "category": "security",
+  "trigger": "sanitizer charges library header probe reads to guest",
+  "guard_missing": "read library metadata outside guest accounting",
+  "root_cause": "sanitizer charges library header probe reads to guest because read library metadata outside guest accounting",
+  "example": "guest fault recorded for probing freed library pointers",
+  "fix_example": "read library metadata outside guest accounting before the failure occurs",
+  "trap": "metadata probes are not guest accesses",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sidick/volamos",
+    "pr_number": 478,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sidick (Apache-2.0); verbatim comment not stored. Source: https://github.com/sidick/volamos/pull/478#discussion_r4740561202 at crates/volamos-core/src/dispatch.rs:2420.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust",
+      "http-header-trust"
+    ]
+  }
+}

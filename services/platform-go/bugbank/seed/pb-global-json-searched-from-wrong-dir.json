@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-global-json-searched-from-wrong-dir",
+  "bank": "production",
+  "language": "Go",
+  "class": "global-json-searched-from-wrong-dir",
+  "category": "api-contract",
+  "trigger": "nested test directory has its own global json",
+  "guard_missing": "search global json from project dir where dotnet runs",
+  "root_cause": "nested test directory has its own global json because search global json from project dir where dotnet runs",
+  "example": "wrong test runner detected for nested test projects",
+  "fix_example": "search global json from project dir where dotnet runs before the failure occurs",
+  "trap": "global json always at repository root",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jongio/azd-app",
+    "pr_number": 689,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/jongio/azd-app/pull/689#discussion_r4546404847 at cli/src/internal/testing/dotnet_runner.go:171.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

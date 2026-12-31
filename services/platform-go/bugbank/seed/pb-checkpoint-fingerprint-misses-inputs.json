@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-checkpoint-fingerprint-misses-inputs",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "checkpoint-fingerprint-misses-inputs",
+  "category": "data-integrity",
+  "trigger": "fingerprint covers judge and prompts only",
+  "guard_missing": "hash candidate findings and golden files too",
+  "root_cause": "fingerprint covers judge and prompts only because hash candidate findings and golden files too",
+  "example": "changed inputs reuse silently loaded old results",
+  "fix_example": "hash candidate findings and golden files too before the failure occurs",
+  "trap": "fingerprint changes with every input file",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "review-bench/ReviewBench",
+    "pr_number": 36,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/review-bench/ReviewBench/pull/36#discussion_r4150986328 at scripts/eval/eval.ts:256.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

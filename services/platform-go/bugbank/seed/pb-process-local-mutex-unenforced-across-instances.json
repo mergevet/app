@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-process-local-mutex-unenforced-across-instances",
+  "bank": "production",
+  "language": "Go",
+  "class": "process-local-mutex-unenforced-across-instances",
+  "category": "concurrency",
+  "trigger": "two webconsole instances handle subscriber posts concurrently",
+  "guard_missing": "use database level lock or conditional write across instances",
+  "root_cause": "two webconsole instances handle subscriber posts concurrently because use database level lock or conditional write across instances",
+  "example": "second instance overwrites credentials between existence check and write",
+  "fix_example": "use database level lock or conditional write across instances before the failure occurs",
+  "trap": "single process always serves subscriber requests",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "omec-project/webconsole",
+    "pr_number": 601,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/omec-project/webconsole/pull/601#discussion_r4299279717 at configapi/subscriber_helpers.go:149.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

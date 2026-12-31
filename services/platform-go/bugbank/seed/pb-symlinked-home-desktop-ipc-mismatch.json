@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-symlinked-home-desktop-ipc-mismatch",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "symlinked-home-desktop-ipc-mismatch",
+  "category": "security",
+  "trigger": "python resolves home while node uses raw symlink path",
+  "guard_missing": "resolve home consistently on both sides",
+  "root_cause": "python resolves home while node uses raw symlink path because resolve home consistently on both sides",
+  "example": "connector never connects when home dir is symlink",
+  "fix_example": "resolve home consistently on both sides before the failure occurs",
+  "trap": "both sides use same resolved home path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Fei-Craft/Agent-Bridge",
+    "pr_number": 48,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (MIT); verbatim comment not stored. Source: https://github.com/Fei-Craft/Agent-Bridge/pull/48#discussion_r5068026846 at dsh-desktop-connector/index.js:26.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-max-uint32-check-off-by-one",
+  "bank": "production",
+  "language": "Go",
+  "class": "max-uint32-check-off-by-one",
+  "category": "api-contract",
+  "trigger": "extra value equals max uint32 boundary",
+  "guard_missing": "use greater than max uint32 matching comment or document limit",
+  "root_cause": "extra value equals max uint32 boundary because use greater than max uint32 matching comment or document limit",
+  "example": "valid boundary value rejected as exceeding maximum",
+  "fix_example": "use greater than max uint32 matching comment or document limit before the failure occurs",
+  "trap": "max uint32 minus one is intended maximum",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "babylonlabs-io/vigilante",
+    "pr_number": 495,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/babylonlabs-io/vigilante/pull/495#discussion_r2570269542 at btcstaking-tracker/stakingeventwatcher/expected_babylon_client.go:415.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

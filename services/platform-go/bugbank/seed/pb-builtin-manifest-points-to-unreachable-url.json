@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-builtin-manifest-points-to-unreachable-url",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "builtin-manifest-points-to-unreachable-url",
+  "category": "api-contract",
+  "trigger": "builtin sample manifest georgia font url",
+  "guard_missing": "point font to bundled or real reachable url",
+  "root_cause": "builtin sample manifest georgia font url because point font to bundled or real reachable url",
+  "example": "sample manifest georgia font always fails to load",
+  "fix_example": "point font to bundled or real reachable url before the failure occurs",
+  "trap": "manifest urls all point to bundled assets",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "crystal-inc/crystal",
+    "pr_number": 24,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/crystal-inc/crystal/pull/24#discussion_r3293593698 at packages/renderer/src/shapes/text/fonts/manifest.ts:123.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

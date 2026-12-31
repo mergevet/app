@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-max-bytes-reader-with-nil-writer",
+  "bank": "production",
+  "language": "Go",
+  "class": "max-bytes-reader-with-nil-writer",
+  "category": "error-handling",
+  "trigger": "max bytes reader passed nil writer so overflow yields no 413 response",
+  "guard_missing": "pass response writer or enforce limit in middleware",
+  "root_cause": "pass response writer or enforce limit in middleware leaves max bytes reader passed nil writer so overflow yields no 413",
+  "example": "oversized upload gets generic error without limit indication",
+  "fix_example": "pass response writer or enforce limit in middleware before the failure occurs",
+  "trap": "client already receives typed error through alternate path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "absmach/propeller",
+    "pr_number": 185,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rodneyosodo (Apache-2.0); verbatim comment not stored. Source: https://github.com/absmach/propeller/pull/185#discussion_r3180133894 at manager/api/transport.go:278.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

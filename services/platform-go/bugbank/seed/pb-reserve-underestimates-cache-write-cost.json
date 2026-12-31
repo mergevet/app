@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-reserve-underestimates-cache-write-cost",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "reserve-underestimates-cache-write-cost",
+  "category": "data-integrity",
+  "trigger": "anthropic request caches large prompt at double input price",
+  "guard_missing": "include cache write price in reserve estimate",
+  "root_cause": "anthropic request caches large prompt at double input price because include cache write price in reserve estimate",
+  "example": "reservation too small allowing overspend before settle",
+  "fix_example": "include cache write price in reserve estimate before the failure occurs",
+  "trap": "reserve equals final usage cost",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "agentrail-co/software-factory",
+    "pr_number": 394,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rajharsh81070 (Apache-2.0); verbatim comment not stored. Source: https://github.com/agentrail-co/software-factory/pull/394#discussion_r5072003239 at packages/model-proxy/src/prices.ts:74.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unawaited-async-cleanup-unhandled-rejection",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unawaited-async-cleanup-unhandled-rejection",
+  "category": "error-handling",
+  "trigger": "async cleanup promise invoked without await or catch",
+  "guard_missing": "await cleanup in queue or attach rejection handler",
+  "root_cause": "async cleanup promise invoked without await or catch because await cleanup in queue or attach rejection handler",
+  "example": "failed node cleanup surfaces unhandled rejection crashing app",
+  "fix_example": "await cleanup in queue or attach rejection handler before the failure occurs",
+  "trap": "operation guaranteed never rejecting by implementation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "crystal-inc/crystal",
+    "pr_number": 11,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/crystal-inc/crystal/pull/11#discussion_r3284998815 at apps/web/src/features/editor/core/stores/editing.ts:46. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/PelagusWallet/pelagus-extension/pull/488#discussion_r3840547333 at background/services/keyring/index.ts:185. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/PelagusWallet/pelagus-extension/pull/488#discussion_r3840547319 at background/services/keyring/index.ts:204.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

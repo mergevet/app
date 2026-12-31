@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-k-v-dtype-not-validated",
+  "bank": "production",
+  "language": "Python",
+  "class": "k-v-dtype-not-validated",
+  "category": "api-contract",
+  "trigger": "bf16 query with fp16 or fp32 keys values fused path",
+  "guard_missing": "validate dtype of all query key value inputs",
+  "root_cause": "bf16 query with fp16 or fp32 keys values fused path because validate dtype of all query key value inputs",
+  "example": "mixed dtype tensors copied raw bits corrupt attention",
+  "fix_example": "validate dtype of all query key value inputs before the failure occurs",
+  "trap": "k and v always same dtype as q",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AMD-AGI/Primus-Turbo",
+    "pr_number": 708,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/AMD-AGI/Primus-Turbo/pull/708#discussion_r4727239891 at primus_turbo/flydsl/mega_attn/a2a_attn_kernel.py:839.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

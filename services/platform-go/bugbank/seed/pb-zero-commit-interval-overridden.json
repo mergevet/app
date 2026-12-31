@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zero-commit-interval-overridden",
+  "bank": "production",
+  "language": "Python",
+  "class": "zero-commit-interval-overridden",
+  "category": "concurrency",
+  "trigger": "zero interval from config replaced by default",
+  "guard_missing": "honour zero interval meaning commit every heartbeat",
+  "root_cause": "zero interval from config replaced by default because honour zero interval meaning commit every heartbeat",
+  "example": "zero setting commits less often than configured",
+  "fix_example": "honour zero interval meaning commit every heartbeat before the failure occurs",
+  "trap": "zero interval kept as explicit value",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ActivityWatch/aw-client",
+    "pr_number": 127,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TimeToBuildBob (MPL-2.0); verbatim comment not stored. Source: https://github.com/ActivityWatch/aw-client/pull/127#discussion_r5048754489 at aw_client/client.py:495.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

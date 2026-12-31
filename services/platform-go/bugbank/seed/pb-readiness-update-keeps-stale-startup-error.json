@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-readiness-update-keeps-stale-startup-error",
+  "bank": "production",
+  "language": "Go",
+  "class": "readiness-update-keeps-stale-startup-error",
+  "category": "ui-state",
+  "trigger": "job still running sets ready true without clearing previous start error",
+  "guard_missing": "clear StartError whenever marking run ready",
+  "root_cause": "job still running sets ready true without clearing previous start error because clear StartError whenever marking run ready",
+  "example": "doctor keeps showing old startup timeout after runner became ready",
+  "fix_example": "clear StartError whenever marking run ready before the failure occurs",
+  "trap": "StartError retained intentionally for diagnostics history",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Songmu/ghalet",
+    "pr_number": 45,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Songmu/ghalet/pull/45#discussion_r4333150792 at daemon.go:680.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

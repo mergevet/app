@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unreadable-sdk-path-stops-search",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unreadable-sdk-path-stops-search",
+  "category": "error-handling",
+  "trigger": "sdk path exists but unreadable permission error",
+  "guard_missing": "treat unexpected errors as skip like before only not found stops",
+  "root_cause": "sdk path exists but unreadable permission error because treat unexpected errors as skip like before only not found stops",
+  "example": "previously skipped sdk path now aborts discovery",
+  "fix_example": "treat unexpected errors as skip like before only not found stops before the failure occurs",
+  "trap": "all sdk paths readable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "matinzd/paron",
+    "pr_number": 465,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by matinzd (MIT); verbatim comment not stored. Source: https://github.com/matinzd/paron/pull/465#discussion_r5104758127 at crates/paron/src/ios.rs:110.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

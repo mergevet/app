@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-replacement-destroys-before-checking-destination-collision",
+  "bank": "production",
+  "language": "Go",
+  "class": "replacement-destroys-before-checking-destination-collision",
+  "category": "resource-lifecycle",
+  "trigger": "destroy-before-create replacement clears current assignment before destination check",
+  "guard_missing": "validate destination ownership during plan before destroying existing",
+  "root_cause": "destroy-before-create replacement clears current assignment before destination check runs",
+  "example": "moving shadow key to occupied workspace loses current assignment",
+  "fix_example": "validate destination ownership during plan before destroying existing",
+  "trap": "provider always create-before-destroy for this resource",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OpenRouterTeam/terraform-provider-openrouter",
+    "pr_number": 1509,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jarrel-b (MIT); verbatim comment not stored. Source: https://github.com/OpenRouterTeam/terraform-provider-openrouter/pull/1509#discussion_r4983000908 at internal/provider/workspace_shadow_key_resource.go:47.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

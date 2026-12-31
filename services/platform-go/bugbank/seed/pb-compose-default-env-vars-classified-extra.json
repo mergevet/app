@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-compose-default-env-vars-classified-extra",
+  "bank": "production",
+  "language": "Rust",
+  "class": "compose-default-env-vars-classified-extra",
+  "category": "resource-lifecycle",
+  "trigger": "compose template defaults appear as non-core env vars in container",
+  "guard_missing": "exclude known compose template defaults from extra environment",
+  "root_cause": "compose template defaults appear as non-core env vars in container because exclude known compose template defaults from extra environment",
+  "example": "unchanged default vars reported as user extra env every run",
+  "fix_example": "exclude known compose template defaults from extra environment before the failure occurs",
+  "trap": "compose template defaults always core vars",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nearai/openclaw-nearai-worker",
+    "pr_number": 230,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/nearai/openclaw-nearai-worker/pull/230#discussion_r3380559854 at compose-api/src/compose.rs:1087.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

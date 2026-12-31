@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cancelled-download-not-recorded-attempt",
+  "bank": "production",
+  "language": "Python",
+  "class": "cancelled-download-not-recorded-attempt",
+  "category": "resource-lifecycle",
+  "trigger": "shutdown cancels feed download before timestamp commit",
+  "guard_missing": "persist attempt timestamp before starting download",
+  "root_cause": "shutdown cancels feed download before timestamp commit because persist attempt timestamp before starting download",
+  "example": "restart retries same feed download within the hour",
+  "fix_example": "persist attempt timestamp before starting download before the failure occurs",
+  "trap": "timestamps committed only after successful download",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GilbN/geometrikks",
+    "pr_number": 398,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/GilbN/geometrikks/pull/398#discussion_r4437325054 at geometrikks/domain/drop/refresh.py:101.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

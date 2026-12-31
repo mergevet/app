@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-clearing-head-loses-reset-ordering",
+  "bank": "production",
+  "language": "Go",
+  "class": "clearing-head-loses-reset-ordering",
+  "category": "data-integrity",
+  "trigger": "cleared field head deleted then stale writer merges",
+  "guard_missing": "retain timestamp tombstone for cleared field heads",
+  "root_cause": "cleared field head deleted then stale writer merges because retain timestamp tombstone for cleared field heads",
+  "example": "later clear undone by older source value or spurious conflict",
+  "fix_example": "retain timestamp tombstone for cleared field heads before the failure occurs",
+  "trap": "deleted head loses all ordering metadata",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "chmouel/liseur-sync",
+    "pr_number": 121,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/chmouel/liseur-sync/pull/121#discussion_r4639792349 at internal/store/sqlite/metadata.go:51.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

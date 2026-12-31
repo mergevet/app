@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-homebrew-install-missing-preview-receipt",
+  "bank": "production",
+  "language": "Python",
+  "class": "homebrew-install-missing-preview-receipt",
+  "category": "api-contract",
+  "trigger": "homebrew formula installs without preview receipts",
+  "guard_missing": "create preview receipts during formula install",
+  "root_cause": "homebrew formula installs without preview receipts because create preview receipts during formula install",
+  "example": "brew installation not marked frozen preview",
+  "fix_example": "create preview receipts during formula install before the failure occurs",
+  "trap": "brew install writes preview receipts",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GSA-TTS/agentic-coding-quickstart",
+    "pr_number": 780,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by btylerburton (CC0-1.0); verbatim comment not stored. Source: https://github.com/GSA-TTS/agentic-coding-quickstart/pull/780#discussion_r4894437008 at scripts/preview_routes.py:33.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-write-guard-injected-for-single-agent",
+  "bank": "production",
+  "language": "Go",
+  "class": "write-guard-injected-for-single-agent",
+  "category": "security",
+  "trigger": "interactive window enables scoped writes with no participants",
+  "guard_missing": "apply write guard only when scoped writes configured",
+  "root_cause": "interactive window enables scoped writes with no participants because apply write guard only when scoped writes configured",
+  "example": "every plain submission passes write guard path unexpectedly",
+  "fix_example": "apply write guard only when scoped writes configured before the failure occurs",
+  "trap": "write guard only active with invited participants",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/doro",
+    "pr_number": 463,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by klarkxy (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/doro/pull/463#discussion_r5104294976 at internal/window/submit.go:311.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-token-replace-restores-old-endpoint",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "token-replace-restores-old-endpoint",
+  "category": "data-integrity",
+  "trigger": "token flow writes back endpoint captured before verify",
+  "guard_missing": "only write endpoint if still unchanged since capture",
+  "root_cause": "token flow writes back endpoint captured before verify because only write endpoint if still unchanged since capture",
+  "example": "newly saved api address reverted by token flow",
+  "fix_example": "only write endpoint if still unchanged since capture before the failure occurs",
+  "trap": "token flow never overwrites newer saved endpoint",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 162,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/162#discussion_r5076424272 at plugins/dsh-newapi/src/index.ts:655.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

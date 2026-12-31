@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-undo-log-retains-rolled-back-closures",
+  "bank": "production",
+  "language": "Go",
+  "class": "undo-log-retains-rolled-back-closures",
+  "category": "data-integrity",
+  "trigger": "undo pops operations on rollback without clearing slot",
+  "guard_missing": "nil out popped slice entries before shrinking length",
+  "root_cause": "undo pops operations on rollback without clearing slot because nil out popped slice entries before shrinking length",
+  "example": "rolled back closures retained in memory until overwritten",
+  "fix_example": "nil out popped slice entries before shrinking length before the failure occurs",
+  "trap": "reslicing releases references in backing array",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kubernetes-sigs/scheduler-library",
+    "pr_number": 88,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mm4tt (Apache-2.0); verbatim comment not stored. Source: https://github.com/kubernetes-sigs/scheduler-library/pull/88#discussion_r4963653293 at pkg/upstreamsync/snapshot/snapshot.go:661.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

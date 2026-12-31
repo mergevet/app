@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-filter-escaping-adds-invalid-regex-escape",
+  "bank": "production",
+  "language": "Go",
+  "class": "filter-escaping-adds-invalid-regex-escape",
+  "category": "api-contract",
+  "trigger": "escaping filter value inserts backslash before pipe in string literal",
+  "guard_missing": "escape only quotes and backslashes valid for PromQL strings",
+  "root_cause": "escaping filter value inserts backslash before pipe in string literal because escape only quotes and backslashes valid for PromQL strings",
+  "example": "redis dashboard query fails to parse cmd regex containing escaped pipe",
+  "fix_example": "escape only quotes and backslashes valid for PromQL strings before the failure occurs",
+  "trap": "backend accepts backslash pipe escape in string literals",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "percona/pmm-dump",
+    "pr_number": 334,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by idoqo (Apache-2.0); verbatim comment not stored. Source: https://github.com/percona/pmm-dump/pull/334#discussion_r2525493829 at pkg/grafana/expr/vmquery.go:34.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-worklet-captures-stale-ref-value",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "worklet-captures-stale-ref-value",
+  "category": "concurrency",
+  "trigger": "toast generation guard read inside with spring worklet callback",
+  "guard_missing": "pass generation value into worklet closure at schedule time",
+  "root_cause": "toast generation guard read inside with spring worklet callback because pass generation value into worklet closure at schedule time",
+  "example": "dismissed toast animation reads stale generation and wrong guard",
+  "fix_example": "pass generation value into worklet closure at schedule time before the failure occurs",
+  "trap": "worklet ref reads live updated value",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "MetaMask/metamask-design-system",
+    "pr_number": 1776,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by georgewrmarshall (NOASSERTION); verbatim comment not stored. Source: https://github.com/MetaMask/metamask-design-system/pull/1776#discussion_r4862058355 at packages/design-system-react-native/src/components/Toast/Toaster.tsx:142.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

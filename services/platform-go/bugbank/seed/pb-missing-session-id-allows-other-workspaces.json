@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-missing-session-id-allows-other-workspaces",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "missing-session-id-allows-other-workspaces",
+  "category": "data-integrity",
+  "trigger": "agent drops session id in gateway call",
+  "guard_missing": "require session or derive from authenticated connection",
+  "root_cause": "agent drops session id in gateway call because require session or derive from authenticated connection",
+  "example": "agent reaches workspaces person belongs to but not intended",
+  "fix_example": "require session or derive from authenticated connection before the failure occurs",
+  "trap": "every call always asserts current session",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "codecast-sh/codecast",
+    "pr_number": 528,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ashot (MIT); verbatim comment not stored. Source: https://github.com/codecast-sh/codecast/pull/528#discussion_r4942141349 at packages/convex/convex/mcpGateway.ts:133.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "protocol-spec"
+    ]
+  }
+}

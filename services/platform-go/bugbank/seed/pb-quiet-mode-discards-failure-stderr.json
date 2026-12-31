@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-quiet-mode-discards-failure-stderr",
+  "bank": "production",
+  "language": "Go",
+  "class": "quiet-mode-discards-failure-stderr",
+  "category": "error-handling",
+  "trigger": "quiet mode sets stderr nil losing subprocess failure details",
+  "guard_missing": "capture stderr buffer and surface on failure",
+  "root_cause": "quiet mode sets stderr nil losing subprocess failure details because capture stderr buffer and surface on failure",
+  "example": "failed bundle command in quiet mode shows no diagnostic output",
+  "fix_example": "capture stderr buffer and surface on failure before the failure occurs",
+  "trap": "verbose mode always used in automation logs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "contriboss/ore-light",
+    "pr_number": 94,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/contriboss/ore-light/pull/94#discussion_r2814540756 at cmd/ore/commands/helpers.go:256.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

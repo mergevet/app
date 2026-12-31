@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-future-timestamp-accepted-replayable",
+  "bank": "production",
+  "language": "Go",
+  "class": "future-timestamp-accepted-replayable",
+  "category": "data-integrity",
+  "trigger": "client sends handshake tai time after current time",
+  "guard_missing": "reject timestamps from future in addition to old ones",
+  "root_cause": "client sends handshake tai time after current time because reject timestamps from future in addition to old ones",
+  "example": "negative age accepted allowing replayable packet forever",
+  "fix_example": "reject timestamps from future in addition to old ones before the failure occurs",
+  "trap": "client clocks never ahead of server",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hop-proto/hop-go",
+    "pr_number": 131,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by georgehosono (Apache-2.0); verbatim comment not stored. Source: https://github.com/hop-proto/hop-go/pull/131#discussion_r1805189577 at transport/hidden_handshake.go:206.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

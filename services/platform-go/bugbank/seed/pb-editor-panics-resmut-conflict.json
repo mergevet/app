@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-editor-panics-resmut-conflict",
+  "bank": "production",
+  "language": "Rust",
+  "class": "editor-panics-resmut-conflict",
+  "category": "concurrency",
+  "trigger": "two systems request same ResMut events resource",
+  "guard_missing": "split or order system access to events",
+  "root_cause": "two systems request same ResMut events resource because split or order system access to events",
+  "example": "editor panics at startup with B0002 conflict",
+  "fix_example": "split or order system access to events before the failure occurs",
+  "trap": "systems access events without conflict",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "open-rmf/rmf_site",
+    "pr_number": 446,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by althea-tan (Apache-2.0); verbatim comment not stored. Source: https://github.com/open-rmf/rmf_site/pull/446#discussion_r4315581600 at crates/rmf_site_editor/src/widgets/inspector/mod.rs:373.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-negation-rule-missing-jach",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "negation-rule-missing-jach",
+  "category": "api-contract",
+  "trigger": "negation rules omit optional jach word",
+  "guard_missing": "include optional jach in both negation rules",
+  "root_cause": "negation rules omit optional jach word because include optional jach in both negation rules",
+  "example": "negated maya replies classified positive",
+  "fix_example": "include optional jach in both negation rules before the failure occurs",
+  "trap": "negation handles optional jach",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eliza-research/thenetwork",
+    "pr_number": 29127,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by DasRasyo (MIT); verbatim comment not stored. Source: https://github.com/eliza-research/thenetwork/pull/29127#discussion_r5019757949 at packages/network/src/classify.ts:1738.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

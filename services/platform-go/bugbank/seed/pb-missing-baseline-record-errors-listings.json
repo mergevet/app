@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-baseline-record-errors-listings",
+  "bank": "production",
+  "language": "Python",
+  "class": "missing-baseline-record-errors-listings",
+  "category": "error-handling",
+  "trigger": "deleted baseline record raises during listing",
+  "guard_missing": "degrade gracefully when record missing or corrupt",
+  "root_cause": "deleted baseline record raises during listing because degrade gracefully when record missing or corrupt",
+  "example": "task and session listings fail entirely",
+  "fix_example": "degrade gracefully when record missing or corrupt before the failure occurs",
+  "trap": "missing baseline records handled gracefully",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Fei-Craft/Agent-Bridge",
+    "pr_number": 23,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (MIT); verbatim comment not stored. Source: https://github.com/Fei-Craft/Agent-Bridge/pull/23#discussion_r5067536874 at src/agent_bridge/registry.py:1123.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-local-node-provider-check-async-race",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "local-node-provider-check-async-race",
+  "category": "concurrency",
+  "trigger": "first call selecting local node triggers async availability check",
+  "guard_missing": "await local node check before returning provider lookup",
+  "root_cause": "first call selecting local node triggers async availability check because await local node check before returning provider lookup",
+  "example": "provider lookup misses pending local network and returns wrong provider",
+  "fix_example": "await local node check before returning provider lookup before the failure occurs",
+  "trap": "providers map pre-populated before check resolves",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "PelagusWallet/pelagus-extension",
+    "pr_number": 483,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/PelagusWallet/pelagus-extension/pull/483#discussion_r3568078622 at background/services/provider-factory/provider-factory.ts:194.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

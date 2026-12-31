@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-plugin-export-defaults-allow-all",
+  "bank": "production",
+  "language": "Go",
+  "class": "missing-plugin-export-defaults-allow-all",
+  "category": "api-contract",
+  "trigger": "plugin lacking authorization export passes validation and allows all operations",
+  "guard_missing": "reject plugin missing required export or fail closed",
+  "root_cause": "plugin lacking authorization export passes validation and allows all operations because reject plugin missing required export or fail closed",
+  "example": "misconfigured plugin without authorize export bypasses every permission check",
+  "fix_example": "reject plugin missing required export or fail closed before the failure occurs",
+  "trap": "export explicitly optional and documented as allow-all default",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "absmach/propeller",
+    "pr_number": 185,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rodneyosodo (Apache-2.0); verbatim comment not stored. Source: https://github.com/absmach/propeller/pull/185#discussion_r3159896962 at pkg/plugin/wasm.go:181. Merged near-duplicate pattern: Generalized pattern from public PR review comment by rodneyosodo (Apache-2.0); verbatim comment not stored. Source: https://github.com/absmach/propeller/pull/185#discussion_r3159962318 at pkg/plugin/wasm.go:195.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

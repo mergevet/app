@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-route-404-misread-as-assignment-gone",
+  "bank": "production",
+  "language": "Go",
+  "class": "route-404-misread-as-assignment-gone",
+  "category": "error-handling",
+  "trigger": "api returns 404 on resource route for reasons other than deletion",
+  "guard_missing": "verify resource existence before removing from state on 404",
+  "root_cause": "verify resource existence before removing from state on 404 leaves api returns 404 on resource route for reasons other",
+  "example": "resource dropped from state while still existing remotely",
+  "fix_example": "verify resource existence before removing from state on 404 before the failure occurs",
+  "trap": "404 on resource route always means deleted",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OpenRouterTeam/terraform-provider-openrouter",
+    "pr_number": 1245,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Cybourgeoisie (MIT); verbatim comment not stored. Source: https://github.com/OpenRouterTeam/terraform-provider-openrouter/pull/1245#discussion_r4785570733 at internal/provider/guardrailpolicyscimgroupassignment_resource.go:187.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}
