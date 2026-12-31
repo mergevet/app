@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import json
 import re
+
+from secret_redaction import redact_comprehensive
 from typing import Any
 
 MAX_POC_BODY_BYTES = 1_048_576
@@ -121,19 +123,19 @@ def validate_poc_request(value: Any) -> dict[str, Any]:
 
 def build_messages(req: dict[str, Any]) -> list[dict[str, str]]:
     parts = [
-        f"Claim: {req['title']}",
+        f"Claim: {redact_comprehensive(req['title'])}",
         f"File: {req['file']}:{req['line']}",
-        f"Evidence:\n{req['evidence']}",
-        f"Target file excerpt:\n{req['target_excerpt']}",
+        f"Evidence:\n{redact_comprehensive(req['evidence'])}",
+        f"Target file excerpt:\n{redact_comprehensive(req['target_excerpt'])}",
     ]
     if req["nearest_test"]:
-        parts.append(f"Nearest existing test (start from this):\n{req['nearest_test']}")
+        parts.append(f"Nearest existing test (start from this):\n{redact_comprehensive(req['nearest_test'])}")
     if req["context"]:
-        parts.append(f"Staged context (callers, guards, docs):\n{req['context']}")
+        parts.append(f"Staged context (callers, guards, docs):\n{redact_comprehensive(req['context'])}")
     if req["feedback"]:
         parts.append(
             "Your previous script failed validation or execution. Repair it; "
-            f"keep the same oracle unless the oracle itself was unreachable:\n{req['feedback']}"
+            f"keep the same oracle unless the oracle itself was unreachable:\n{redact_comprehensive(req['feedback'])}"
         )
     return [
         {"role": "system", "content": SYSTEM_PROMPT},

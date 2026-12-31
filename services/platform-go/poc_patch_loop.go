@@ -336,8 +336,14 @@ func (s *pocProverService) patchProveHandler() http.HandlerFunc {
 			s.writeUnavailable(w, "sandbox_unavailable", "E2B sandbox execution failed or is unavailable; verdict stays unproven")
 		}
 
+		// One PoC session across before/after so an LLM script pinned on
+		// the original code is the identical script rerun on the patch.
+		pocCtx := r.Context()
+		if sessionID, idErr := generatePocID(); idErr == nil {
+			pocCtx = withPocSession(pocCtx, sessionID)
+		}
 		// Fail-before: the exploit must reproduce on the original code.
-		before, err := s.runPocOnce(r.Context(), finding, originalFiles, req.Language)
+		before, err := s.runPocOnce(pocCtx, finding, originalFiles, req.Language)
 		if err != nil {
 			failClosed("before", err)
 			return
@@ -383,7 +389,7 @@ func (s *pocProverService) patchProveHandler() http.HandlerFunc {
 		var lastAttempt *pocPatchAttempt
 		for i := 0; i < iterations; i++ {
 			patchedFiles := mergePatchFiles(originalFiles, req.PatchIterations[i].Files)
-			after, runErr := s.runPocOnce(r.Context(), finding, patchedFiles, req.Language)
+			after, runErr := s.runPocOnce(pocCtx, finding, patchedFiles, req.Language)
 			if runErr != nil {
 				failClosed(fmt.Sprintf("after_%d", i+1), runErr)
 				return
