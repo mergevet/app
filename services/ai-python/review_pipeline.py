@@ -14,6 +14,7 @@ from typing import Any, Protocol
 from auth_postfinder import merge_auth_findings
 from bank_gate import apply_bank_gate
 from caller_context import attach_caller_context
+from channel_gate import apply_channel_gate
 from csv_postfinder import merge_csv_findings
 from extractor_postfinder import merge_extractor_findings
 from finding_quality import suppress_speculative_findings
@@ -559,7 +560,7 @@ class ReviewPipeline:
             merged = merge_redirect_findings(job, merged)
             merged = merge_extractor_findings(job, merged)
             merged = merge_guard_findings(job, merge_secret_findings(job, merged))
-            findings = _validate_candidates(merged)
+            findings = apply_channel_gate(job, _validate_candidates(merged))
         result: dict[str, Any] = {
             "job_id": job["job_id"],
             "status": status,
