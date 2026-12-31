@@ -1052,6 +1052,52 @@ class E2BSandboxBrokerTests(unittest.TestCase):
             else:
                 os.environ["VERIFORGE_E2B_PHP_TEMPLATE"] = prev_php_tpl
 
+    def test_prover_template_is_default_for_python_and_node(self) -> None:
+        # No explicit generic template: python/node runs use the prover
+        # template (pre-installed import closure + Go/Rust toolchains).
+        self.srv.template = None
+        prev = os.environ.pop("VERIFORGE_E2B_TEMPLATE", None)
+        prev_prover = os.environ.pop("VERIFORGE_E2B_PROVER_TEMPLATE", None)
+        try:
+            self.factory._builder = lambda: FakeSandbox(
+                result=FakeCommandResult(exit_code=0, stdout="ok\n", stderr="")
+            )
+            status, _ = request_unix(
+                self.socket_path,
+                "POST",
+                "/v1/run",
+                {
+                    "language": "python",
+                    "entrypoint": "run.py",
+                    "files": [{"path": "run.py", "content": "print(1)\n"}],
+                },
+            )
+            self.assertEqual(status, 200)
+            self.assertEqual(self.factory.calls[-1]["template"], runner.DEFAULT_PROVER_TEMPLATE)
+            os.environ["VERIFORGE_E2B_PROVER_TEMPLATE"] = "custom-prover-tpl"
+            status, _ = request_unix(
+                self.socket_path,
+                "POST",
+                "/v1/run",
+                {
+                    "language": "node",
+                    "entrypoint": "run.mjs",
+                    "files": [{"path": "run.mjs", "content": "console.log(1)\n"}],
+                },
+            )
+            self.assertEqual(status, 200)
+            self.assertEqual(self.factory.calls[-1]["template"], "custom-prover-tpl")
+        finally:
+            if prev is None:
+                os.environ.pop("VERIFORGE_E2B_TEMPLATE", None)
+            else:
+                os.environ["VERIFORGE_E2B_TEMPLATE"] = prev
+            if prev_prover is None:
+                os.environ.pop("VERIFORGE_E2B_PROVER_TEMPLATE", None)
+            else:
+                os.environ["VERIFORGE_E2B_PROVER_TEMPLATE"] = prev_prover
+
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,124 @@
+package main
+
+import (
+	"strings"
+	"testing"
+)
+
+func llmPocTestFinding() AuditFinding {
+	return AuditFinding{
+		File: "pkg/term_search.py", Line: 3,
+		Title: "Empty index no longer rejected", Evidence: "resolve() accepts empty",
+	}
+}
+
+func llmPocTestFiles() []ReviewContentItem {
+	return []ReviewContentItem{
+		{Path: "pkg/term_search.py", Content: "def resolve(index):\n    return index[0]\n"},
+		{Path: "pkg/test_term_search.py", Content: "from term_search import resolve\n\ndef test_resolve():\n    assert resolve([1]) == 1\n"},
+		{Path: "pkg/caller.py", Content: "from term_search import resolve\n\ndef main():\n    return resolve([])\n"},
+	}
+}
+
+func TestValidateLlmPocScriptRejectsInventedFlagAndTargetStub(t *testing.T) {
+	finding := llmPocTestFinding()
+	files := llmPocTestFiles()
+	good := "import term_search\nprint('POC_RESULT:PROVEN:boom')\nprint('POC_RESULT:NOT_PROVEN:ok')\n"
+	if _, err := validateLlmPocScript(good, finding, files); err != nil {
+		t.Fatalf("good script rejected: %v", err)
+	}
+	invented := good + "# run with --force-empty-index\n"
+	if _, err := validateLlmPocScript(invented, finding, files); err == nil ||
+		!strings.Contains(err.Error(), "invents flag") {
+		t.Fatalf("invented flag must be rejected, got %v", err)
+	}
+	stubbed := "import sys, types\nsys.modules['term_search'] = types.ModuleType('term_search')\n" + good
+	if _, err := validateLlmPocScript(stubbed, finding, files); err == nil ||
+		!strings.Contains(err.Error(), "stubs or mocks the target") {
+		t.Fatalf("target stub must be rejected, got %v", err)
+	}
+	sourceRead := "data = open('pkg/term_search.py').read()\n" + good
+	if _, err := validateLlmPocScript(sourceRead, finding, files); err == nil {
+		t.Fatal("source-text verdict must be rejected")
+	}
+}
+
+func TestValidateLlmPocScriptMarksStubAssisted(t *testing.T) {
+	finding := llmPocTestFinding()
+	script := "import sys, types\nsys.modules['requests'] = types.ModuleType('requests')\n" +
+		"import term_search\nprint('STUB_ASSISTED')\n" +
+		"print('POC_RESULT:PROVEN:boom')\nprint('POC_RESULT:NOT_PROVEN:ok')\n"
+	stubAssisted, err := validateLlmPocScript(script, finding, llmPocTestFiles())
+	if err != nil {
+		t.Fatalf("non-target stub should validate as stub-assisted: %v", err)
+	}
+	if !stubAssisted {
+		t.Fatal("expected stubAssisted=true so proof cannot alone make strict")
+	}
+}
+
+func TestDocumentedIntentCitation(t *testing.T) {
+	finding := llmPocTestFinding()
+	files := append(llmPocTestFiles(), ReviewContentItem{
+		Path:    "docs/adr-0007.md",
+		Content: "# ADR-0007\nEmpty index in term_search resolve is intentional by design.\n",
+	})
+	if got := documentedIntentCitation(finding, files); got != "docs/adr-0007.md:2" {
+		t.Fatalf("citation = %q, want docs/adr-0007.md:2", got)
+	}
+	if got := documentedIntentCitation(finding, llmPocTestFiles()); got != "" {
+		t.Fatalf("no intent docs must give empty citation, got %q", got)
+	}
+}
+
+func TestLlmPocWrapperNeverEmbedsFullCanaryInScript(t *testing.T) {
+	canary := "VF_POC_CANARY_0123456789abcdef"
+	wrapper := llmPocWrapperHarness(canary, "python", false)
+	if strings.Contains(wrapper, canary) {
+		t.Fatal("wrapper must split the canary")
+	}
+	if !strings.Contains(wrapper, "POC_RESULT:") || !strings.Contains(wrapper, "stub_assisted") {
+		t.Fatal("wrapper must map POC_RESULT and enforce stub-assisted downgrade")
+	}
+}
+
+func TestLlmPocNearestTestAndContext(t *testing.T) {
+	finding := llmPocTestFinding()
+	files := llmPocTestFiles()
+	if got := llmPocNearestTest(finding, files); !strings.Contains(got, "test_term_search.py") {
+		t.Fatalf("nearest test = %q", got)
+	}
+	if got := llmPocContext(finding, files); !strings.Contains(got, "caller.py") {
+		t.Fatalf("context missing caller: %q", got)
+	}
+}
+
+func TestPythonHarnessStagesImportClosureAndNamesMissingModule(t *testing.T) {
+	script := generatePythonPocHarness(llmPocTestFinding(), "VF_POC_CANARY_0123456789abcdef")
+	if !strings.Contains(script, "sys.path.insert") {
+		t.Fatal("python harness must stage repo root and target dir on sys.path")
+	}
+	if !strings.Contains(script, "module_import_error:{exc.name") {
+		t.Fatal("python harness must name the missing module")
+	}
+}
+
+func TestDocumentedIntentNegationDoesNotExempt(t *testing.T) {
+	finding := llmPocTestFinding()
+	files := append(llmPocTestFiles(), ReviewContentItem{
+		Path:    "docs/notes.md",
+		Content: "term_search accepting an empty index is not intentional and unintentional.\n",
+	})
+	if got := documentedIntentCitation(finding, files); got != "" {
+		t.Fatalf("negated intent must not exempt, got citation %q", got)
+	}
+}
+
+func TestValidateLlmPocScriptRejectsVariableSourceRead(t *testing.T) {
+	finding := llmPocTestFinding()
+	script := "p = 'pkg/term_search.py'\ndata = open(p).read()\n" +
+		"print('POC_RESULT:PROVEN:x')\nprint('POC_RESULT:NOT_PROVEN:y')\n"
+	if _, err := validateLlmPocScript(script, finding, llmPocTestFiles()); err == nil {
+		t.Fatal("variable-indirection source read must be rejected")
+	}
+}
