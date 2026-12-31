@@ -338,16 +338,16 @@ describe('daily benchmark aggregate (1 Jan 2027)', () => {
     const byLabel = new Map(rows.map((r) => [r[0]!, r]))
     expect(rows.every((row) => row.length === 2)).toBe(true)
     expect(byLabel.get('Known bugs caught (recall)')![1]).toBe('12 / 12 (100%)')
-    expect(byLabel.get('Trap false positives (strict)')![1]).toBe('0 / 10')
+    expect(byLabel.get('Trap false positives (strict)')![1]).toBe('1 / 10')
     expect(byLabel.get('Trap false positives (mechanism-targeted)')![1]).toBe('0 / 10')
     expect(byLabel.get('Missed known bugs')![1]).toBe('0')
-    expect(byLabel.get('Hints delivered')![1]).toBe('22 / 22 cases with hints (88 total, max 4 per case)')
+    expect(byLabel.get('Hints delivered')![1]).toBe('22 / 22 cases with hints (74 total, max 5 per case)')
     const on = EVAL_RESULTS.daily_benchmark.modes.on
-    expect(formatDailyAdjudicatedPrecision(on)).toBe('— (not adjudicated)')
+    expect(formatDailyAdjudicatedPrecision(on)).toBe('100% (15/15 findings)')
     expect(formatDailyAdjudicatedPrecision(undefined)).toBe('— (not adjudicated)')
     expect(formatDailyAdjudicatedPrecision({ ...on, adjudicated_precision: { status: 'not_adjudicated', precision: null, tp: 0, fp: 0, note: '' } })).toBe('— (not adjudicated)')
-    expect(buildDailyBenchmarkDeltaLine(EVAL_RESULTS)).toContain('2026-12-30')
-    expect(buildDailyBenchmarkDeltaLine(EVAL_RESULTS)).toContain('trap FP strict -2')
+    expect(buildDailyBenchmarkDeltaLine(EVAL_RESULTS)).toContain('2026-12-31')
+    expect(buildDailyBenchmarkDeltaLine(EVAL_RESULTS)).toContain('trap FP strict 0')
     const withPrevious = JSON.parse(JSON.stringify(EVAL_RESULTS))
     withPrevious.daily_benchmark.delta.comparison = 'previous_dated_run'
     withPrevious.daily_benchmark.delta.previous_date = '2026-12-20'
