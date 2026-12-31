@@ -48,7 +48,12 @@ Rules, all mandatory:
 4. Intent check: if staged comments/docs/ADR show the claimed behavior is a
    documented trade-off or intentional design, set intent_documented=true, cite
    file:line in intent_citation, and print NOT_PROVEN in the script.
-5. Never stub, mock, or monkeypatch the target module/function or anything on
+5. Never open/read any file as text in the driver (no open(...).read(),
+   read_text, readFileSync, or iteration over a file handle), not even to
+   check that a function exists: validators reject such scripts. Use
+   os.path.isfile for existence, and treat import/compile failure caused by
+   a missing claimed API as NOT_PROVEN. Write-mode temp files are allowed.
+   Never stub, mock, or monkeypatch the target module/function or anything on
    the call path under test. Stubs for unrelated external services only, and
    then the script must also print the line STUB_ASSISTED.
 6. The script prints exactly one verdict line:
