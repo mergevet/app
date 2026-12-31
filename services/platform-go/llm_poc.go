@@ -405,14 +405,38 @@ func (s *pocProverService) generateLlmPoc(ctx context.Context, finding AuditFind
 	if client == nil {
 		client = &http.Client{Timeout: llmPocGenerateLimit + 5*time.Second}
 	}
+	genStarted := time.Now()
 	resp, err := client.Do(req)
 	if err != nil {
 		return llmPocGenerateResponse{}, fmt.Errorf("llm poc generation transport: %w", err)
 	}
-	defer resp.Body.Close()
 	body, err := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
+	resp.Body.Close()
 	if err != nil {
 		return llmPocGenerateResponse{}, err
+	}
+	if resp.StatusCode == http.StatusServiceUnavailable && time.Since(genStarted) < 20*time.Second {
+		// Provider-side generation failures are intermittent; one retry
+		// inside the same attempt budget, then fail closed.
+		select {
+		case <-genCtx.Done():
+		case <-time.After(2 * time.Second):
+		}
+		req2, reqErr := http.NewRequestWithContext(genCtx, http.MethodPost, s.llmPocURL, bytes.NewReader(reqBody))
+		if reqErr != nil {
+			return llmPocGenerateResponse{}, fmt.Errorf("llm poc generation retry request: %w", reqErr)
+		}
+		req2.Header.Set("Content-Type", "application/json")
+		resp2, err2 := client.Do(req2)
+		if err2 != nil {
+			return llmPocGenerateResponse{}, fmt.Errorf("llm poc generation retry transport: %w", err2)
+		}
+		body, err = io.ReadAll(io.LimitReader(resp2.Body, 1<<20))
+		resp2.Body.Close()
+		if err != nil {
+			return llmPocGenerateResponse{}, fmt.Errorf("llm poc generation retry body: %w", err)
+		}
+		resp = resp2
 	}
 	if resp.StatusCode != http.StatusOK {
 		return llmPocGenerateResponse{}, fmt.Errorf("llm poc generation returned HTTP %d", resp.StatusCode)
