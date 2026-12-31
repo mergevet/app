@@ -109,8 +109,8 @@ learn from real dispositions. Only decided verdicts feed:
 
 - **Sandbox proof proven** (canary-verified `POST /v1/audits/{job_id}/prove`
   and `patch-prove` fail-before runs on the audited source, and
-  re-exploit-confirmed proven findings from the review proof gate,
-  `MERGEVET_AUDIT_PROOF_GATE=on`) records `accepted` with
+  differential-proven, re-exploit-confirmed findings from the review proof
+  gate, on by default) records `accepted` with
   `source: "proof_gate"`. Proven means the finding is a confirmed true
   positive; it is never recorded as `fixed`, because no code change has
   been observed (a verified patch exists only in a sandbox copy).

@@ -156,6 +156,10 @@ type persistedContentEntry struct {
 	// with them empty.
 	ContextFiles []ReviewContentItem `json:"context_files,omitempty"`
 	DiffContext  string              `json:"diff_context,omitempty"`
+	// BaseDiff is the internal unified diff for proof-gate differential
+	// base reconstruction. Not part of the job fingerprint (it is derived
+	// from the same diff as DiffContext/ChangedLines).
+	BaseDiff string `json:"base_diff,omitempty"`
 	// ChangedLines is the diff's added-line set for finding scope (see
 	// finding_scope.go). ChangedLinesSet distinguishes a deletion-only
 	// diff (empty set) from a job that had no diff.
@@ -357,6 +361,7 @@ func (s *fileLifecycleStore) load(o *Orchestrator) error {
 				stored = entry.Contents
 				job.ContextFiles = cloneContentsValue(entry.ContextFiles)
 				job.DiffContext = entry.DiffContext
+				job.baseDiff = entry.BaseDiff
 				job.changedLines = restoredChangedLines(entry.ChangedLines, entry.ChangedLinesSet)
 			} else {
 				if !hasLegacyContents || len(legacyContents) == 0 {
@@ -637,7 +642,7 @@ func (s *fileLifecycleStore) writeContentEntryLocked(storageID string, admission
 		return errors.New("contents admission ID is zero")
 	}
 	changedLines, changedLinesSet := persistedChangedLines(job.changedLines)
-	data, err := json.Marshal(persistedContentEntry{StorageID: storageID, AdmissionID: admissionID, Contents: cloneContentsValue(job.Contents), ContextFiles: cloneContentsValue(job.ContextFiles), DiffContext: job.DiffContext, ChangedLines: changedLines, ChangedLinesSet: changedLinesSet})
+	data, err := json.Marshal(persistedContentEntry{StorageID: storageID, AdmissionID: admissionID, Contents: cloneContentsValue(job.Contents), ContextFiles: cloneContentsValue(job.ContextFiles), DiffContext: job.DiffContext, BaseDiff: job.baseDiff, ChangedLines: changedLines, ChangedLinesSet: changedLinesSet})
 	if err != nil {
 		return fmt.Errorf("encode lifecycle contents entry: %w", err)
 	}

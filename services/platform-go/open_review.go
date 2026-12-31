@@ -205,12 +205,15 @@ type openReviewInput struct {
 	changedLines map[string]map[int]bool
 	contextFiles []ReviewContentItem
 	diffContext  string
-	files        []string
-	private      bool
-	truncated    bool
-	truncation   *openReviewTruncation
-	warnings     []string
-	identity     string
+	// baseDiff is the internal unified diff for proof-gate differential
+	// base reconstruction; never sent to the AI service.
+	baseDiff   string
+	files      []string
+	private    bool
+	truncated  bool
+	truncation *openReviewTruncation
+	warnings   []string
+	identity   string
 	// coverage is the stored chunk coverage from the job metadata (or the
 	// recording fallback); nil when no worker coverage has been stored.
 	coverage *openReviewCoverage
@@ -697,6 +700,7 @@ type diffFile struct {
 }
 
 type openDiffHunk struct {
+	oldStart     int
 	newStart     int
 	remainingOld int
 	remainingNew int
@@ -900,13 +904,14 @@ func parseUnifiedDiff(diff string) []diffFile {
 			if match == nil {
 				continue
 			}
+			oldStart, oldErr := strconv.Atoi(match[1])
 			start, err := strconv.Atoi(match[3])
 			oldCount := diffHunkCount(match[2])
 			newCount := diffHunkCount(match[4])
-			if err != nil || start < 0 || oldCount < 0 || newCount < 0 {
+			if err != nil || oldErr != nil || start < 0 || oldStart < 0 || oldCount < 0 || newCount < 0 {
 				continue
 			}
-			current.hunks = append(current.hunks, openDiffHunk{newStart: start, remainingOld: oldCount, remainingNew: newCount})
+			current.hunks = append(current.hunks, openDiffHunk{oldStart: oldStart, newStart: start, remainingOld: oldCount, remainingNew: newCount})
 			currentHunk = &current.hunks[len(current.hunks)-1]
 			if diffHunkComplete(currentHunk) {
 				currentHunk = nil
@@ -1255,6 +1260,115 @@ func buildDiffContext(files []diffFile) string {
 	return b.String()
 }
 
+// quoteDiffPath renders a diff header path, C-quoting it when it contains
+// characters git would quote (tab, newline, quote, backslash, control or
+// non-ASCII bytes) so a parse-render-parse round trip keeps the exact path.
+func quoteDiffPath(prefix, path string) string {
+	if path == "/dev/null" {
+		return prefix + path
+	}
+	needsQuote := false
+	for i := 0; i < len(path); i++ {
+		c := path[i]
+		if c < 0x20 || c == 0x7f || c >= 0x80 || c == '"' || c == '\\' {
+			needsQuote = true
+			break
+		}
+	}
+	if !needsQuote {
+		return prefix + path
+	}
+	return strconv.Quote(prefix + path)
+}
+
+// maxBaseDiffChars bounds the internal unified diff kept for proof-gate
+// base reconstruction. Files that do not fit whole are omitted; a finding
+// on an omitted file simply cannot establish its differential and
+// downgrades to advisory.
+const maxBaseDiffChars = 262144
+
+// buildBaseDiff renders the parsed diff files back as a unified diff for
+// internal differential proof (see audit_proof_gate.go). Unlike
+// buildDiffContext (the compact removals summary sent to the model), this
+// keeps full hunks so base files can be reconstructed by reverse-applying
+// them onto head content. It is never serialized to the AI service.
+func buildBaseDiff(files []diffFile) string {
+	var b strings.Builder
+	runes := 0
+	for _, f := range files {
+		if f.binary || len(f.hunks) == 0 {
+			continue
+		}
+		p := f.newPath
+		if f.deleted || p == "" {
+			p = f.oldPath
+		}
+		if !validGitHubFilePath(p) || isLockfilePath(p) {
+			continue
+		}
+		// A truncated hunk must not render as complete: omit the file so
+		// base reconstruction fails closed instead of proving against a
+		// partial baseline.
+		incomplete := false
+		for _, h := range f.hunks {
+			if h.remainingOld != 0 || h.remainingNew != 0 {
+				incomplete = true
+				break
+			}
+		}
+		if incomplete {
+			continue
+		}
+		var fb strings.Builder
+		oldPath, newPath := f.oldPath, f.newPath
+		if oldPath == "" {
+			oldPath = p
+		}
+		if newPath == "" {
+			newPath = p
+		}
+		fmt.Fprintf(&fb, "diff --git %s %s\n", quoteDiffPath("a/", oldPath), quoteDiffPath("b/", newPath))
+		if oldPath == "/dev/null" {
+			fb.WriteString("--- /dev/null\n")
+		} else {
+			fmt.Fprintf(&fb, "--- %s\n", quoteDiffPath("a/", oldPath))
+		}
+		if newPath == "/dev/null" {
+			fb.WriteString("+++ /dev/null\n")
+		} else {
+			fmt.Fprintf(&fb, "+++ %s\n", quoteDiffPath("b/", newPath))
+		}
+		for _, h := range f.hunks {
+			oldCount, newCount := 0, 0
+			for _, line := range h.lines {
+				switch {
+				case strings.HasPrefix(line, "\\"):
+				case strings.HasPrefix(line, "+"):
+					newCount++
+				case strings.HasPrefix(line, "-"):
+					oldCount++
+				default:
+					oldCount++
+					newCount++
+				}
+			}
+			fmt.Fprintf(&fb, "@@ -%d,%d +%d,%d @@\n", h.oldStart, oldCount, h.newStart, newCount)
+			for _, line := range h.lines {
+				fb.WriteString(line)
+				fb.WriteByte('\n')
+			}
+		}
+		chunk := fb.String()
+		chunkRunes := utf8.RuneCountInString(chunk)
+		if runes+chunkRunes > maxBaseDiffChars {
+			continue
+		}
+		b.WriteString(chunk)
+		runes += chunkRunes
+	}
+	return b.String()
+}
+
 func hasControlRune(s string) bool {
 	for _, r := range s {
 		if r < 32 || (r >= 0x7f && r <= 0x9f) || r == '\u2028' || r == '\u2029' {
@@ -1427,6 +1541,7 @@ func inputFromDiffWithContext(diff, mode string, fullFiles, contextFiles []Revie
 		changedLines: changedLinesFromDiffFiles(files),
 		contextFiles: filteredContext,
 		diffContext:  diffCtx,
+		baseDiff:     buildBaseDiff(files),
 		files:        paths,
 		truncated:    truncated,
 		truncation:   truncation,
@@ -1685,6 +1800,7 @@ func (c *githubOpenClient) inputFromPullRequestAtStableHead(ctx context.Context,
 		contents:       contents,
 		changedLines:   changedLinesFromDiffFiles(diffFiles),
 		diffContext:    buildDiffContext(diffFiles),
+		baseDiff:       buildBaseDiff(diffFiles),
 		files:          paths,
 		truncated:      truncated,
 		truncation:     truncation,
@@ -2326,6 +2442,7 @@ func openJobFor(input openReviewInput) (ReviewJob, string) {
 		Contents:     append([]ReviewContentItem(nil), input.contents...),
 		ContextFiles: append([]ReviewContentItem(nil), input.contextFiles...),
 		DiffContext:  input.diffContext,
+		baseDiff:     input.baseDiff,
 		changedLines: cloneChangedLines(input.changedLines),
 		contentKind:  bugbank.ContentKindSource,
 	}
