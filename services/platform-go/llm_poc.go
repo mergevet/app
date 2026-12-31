@@ -11,6 +11,7 @@ import (
 	"regexp"
 	"sort"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -70,6 +71,7 @@ func llmPocURLFromEnv() string {
 }
 
 type llmPocSession struct {
+	mu               sync.Mutex
 	script           string
 	language         string
 	oracle           string
@@ -165,7 +167,7 @@ func documentedIntentCitation(finding AuditFinding, files []ReviewContentItem) s
 	fnName := ""
 	if content, ok := auditFileContent(files, finding.File); ok {
 		lines := strings.Split(content, "\n")
-		for i := min(finding.Line, len(lines)) - 1; i >= 0; i-- {
+		for i := min(max(finding.Line, 1), len(lines)) - 1; i >= 0; i-- {
 			if name, found := auditFunctionNameAtLine(lines[i]); found {
 				fnName = name
 				break
@@ -255,11 +257,15 @@ func llmPocTargetExcerpt(finding AuditFinding, files []ReviewContentItem) string
 		return ""
 	}
 	lines := strings.Split(content, "\n")
-	start := finding.Line - 121
+	line := finding.Line
+	if line < 1 {
+		line = 1
+	}
+	start := line - 121
 	if start < 0 {
 		start = 0
 	}
-	end := finding.Line + 120
+	end := line + 120
 	if end > len(lines) {
 		end = len(lines)
 	}
@@ -460,6 +466,10 @@ func (s *pocProverService) runLlmPocOnce(ctx context.Context, finding AuditFindi
 		sessionID = id
 	}
 	sess := s.llmSession(sessionID)
+	// One session = one finding differential; serialize head/base/confirm
+	// so session state is never read or mutated concurrently.
+	sess.mu.Lock()
+	defer sess.mu.Unlock()
 	isHeadRun := !sess.headDone
 
 	if citation := documentedIntentCitation(finding, bundleFiles); citation != "" && isHeadRun {
