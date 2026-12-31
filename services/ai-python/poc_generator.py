@@ -191,23 +191,23 @@ def generate_poc(decoded: Any, adapter: Any) -> dict[str, Any]:
         if hasattr(adapter, "complete_chat_with_usage"):
             text, usage = adapter.complete_chat_with_usage(
                 build_messages(req),
-                max_tokens=4_000,
+                max_tokens=6_000,
                 temperature=0,
-                reasoning_effort="low",
+                reasoning_effort="medium",
                 timeout_seconds=55.0,
             )
         else:
             text = adapter.complete_chat(
                 build_messages(req),
-                max_tokens=4_000,
+                max_tokens=6_000,
                 temperature=0,
-                reasoning_effort="low",
+                reasoning_effort="medium",
                 timeout_seconds=55.0,
             )
     except TypeError:
         # Older adapter doubles without the timeout parameter.
         text = adapter.complete_chat(
-            build_messages(req), max_tokens=4_000, temperature=0, reasoning_effort="low"
+            build_messages(req), max_tokens=6_000, temperature=0, reasoning_effort="medium"
         )
     except Exception as exc:  # model transport/provider failure: fail closed
         raise PocModelError("poc_model_error", "PoC model call failed") from exc
