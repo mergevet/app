@@ -1034,28 +1034,28 @@ export function formatBenchmarkDateLabel(isoDate: string): string {
 export const LANDING_CALIBRATION_BENCHMARK = {
   stats: [
     {
-      label: 'Stable rounds',
-      value: '3 / 3',
-      caption: 'Three consecutive stable rounds, r25–r27, on 22 Dec 2026.',
-    },
-    {
       label: 'Known bugs caught',
-      value: '81 / 81',
+      value: '12 / 12',
       accent: true,
-      caption: '12 frozen-sample bugs and 15 bank-needed bugs caught in every round.',
+      caption: 'Frozen sample, chunk-per-file review with bank hints on, 1 Jan 2027.',
     },
     {
-      label: 'Clean-code cases flagged',
-      value: '2 / 75',
-      caption: 'Clean twins with at least one finding: frozen 2 / 30, bank-needed 0 / 45.',
+      label: 'Clean traps flagged',
+      value: '0 / 10',
+      caption: 'Clean-code traps with zero findings in the same run.',
     },
     {
-      label: 'Precision',
-      value: '91.3–100%',
-      caption: 'Precision on known-bug cases across both samples and all three rounds.',
+      label: 'Wall time, 22 cases',
+      value: '11.8s',
+      caption: 'Five parallel workers; median 2.0s per case.',
+    },
+    {
+      label: 'Model tokens',
+      value: '24,832',
+      caption: 'Total tokens for the full 22-case run, 14 findings.',
     },
   ] as readonly LandingProofStat[],
-  note: 'Internal frozen clean-twin sample v2.1 · Bug Patterns Bank on in every round · clean-code cases are counted separately from precision. These are internal-sample numbers, not real-world pull-request precision; external random-PR calibration is reported separately at /eval.',
+  note: 'Internal frozen fixture results · Bug Patterns Bank on · deterministic postfinders and channel gate in the production chain. These are internal-sample numbers, not real-world pull-request precision; external random-PR calibration is reported separately at /eval.',
 } as const
 
 export type LandingStoryBlock = Readonly<{
@@ -1589,7 +1589,7 @@ function buildBenchmarkProofBand(signal: AbortSignal, onNavigate?: (path: string
   const calibrationBlock = el('div', undefined, 'vf-daily-bench vf-calibration-bench')
   calibrationBlock.dataset.reveal = ''
   calibrationBlock.append(
-    el('h3', 'Internal calibration benchmark · 22 Dec 2026', 'vf-bench-subhead'),
+    el('h3', 'Internal frozen fixture benchmark · 1 Jan 2027', 'vf-bench-subhead'),
     buildBenchmarkStatsGrid(LANDING_CALIBRATION_BENCHMARK.stats, 'vf-daily-grid vf-calibration-grid'),
     el('p', LANDING_CALIBRATION_BENCHMARK.note, 'vf-daily-freeze'),
   )
