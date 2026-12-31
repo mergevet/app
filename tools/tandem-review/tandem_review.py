@@ -16,6 +16,8 @@ import re
 import shlex
 import subprocess
 import sys
+import urllib.error
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -297,6 +299,170 @@ def render_report(report):
     return "\n".join(lines)
 
 
+
+# --- Adjudication auto-feed -------------------------------------------------
+# Decided verdicts for outcome_candidate entries (MergeVet-only findings)
+# auto-feed the Outcome Bank through the operator-only loopback endpoint.
+# Pending entries never feed. CodeRabbit-only candidates are bank /
+# hard-negative candidates, not MergeVet finding outcomes, so feeding
+# them as outcomes would inflate acceptance metrics: adjudicating them
+# requires --no-feed and stays with the existing bank gates.
+DECIDED_VERDICTS = ("real", "fixed", "false_positive", "rejected")
+LANGUAGE_BY_EXT = {
+    ".go": "Go", ".rs": "Rust", ".ts": "TypeScript", ".tsx": "TypeScript",
+    ".js": "JavaScript", ".jsx": "JavaScript", ".mjs": "JavaScript",
+    ".py": "Python", ".php": "PHP", ".md": "Markdown", ".css": "CSS",
+    ".toml": "TOML", ".yaml": "YAML", ".yml": "YAML",
+}
+
+
+def finding_fingerprint(finding):
+    """Replicates outcomebank.HashFindingFingerprint("", file, line, title).
+
+    Job-independent so the same finding dedupes across runs. Only the
+    hash leaves this tool; file/title text is never sent or stored.
+    """
+    canonical = "\x00".join([
+        "", str(finding.get("file") or "").strip(),
+        str(finding.get("line") or 0),
+        str(finding.get("title") or "").strip(),
+    ])
+    return hashlib.sha256(
+        ("veriforge:finding:v1:" + canonical).encode()).hexdigest()
+
+
+def language_for_file(file):
+    return LANGUAGE_BY_EXT.get(Path(str(file or "")).suffix.lower(), "Other")
+
+
+def load_queue(queue_path):
+    entries = []
+    for line in Path(queue_path).read_text().splitlines():
+        if line.strip():
+            entries.append(json.loads(line))
+    return entries
+
+
+def save_queue(queue_path, entries):
+    queue_path = Path(queue_path)
+    tmp = queue_path.with_suffix(queue_path.suffix + ".tmp")
+    tmp.write_text("".join(json.dumps(e) + "\n" for e in entries))
+    tmp.replace(queue_path)
+
+
+def post_adjudication(api_url, payload, token, timeout=15):
+    req = urllib.request.Request(
+        api_url.rstrip("/") + "/v1/internal/outcomes/tandem-adjudication",
+        data=json.dumps(payload).encode(),
+        headers={"Content-Type": "application/json",
+                 "X-Admin-Issue-Token": token},
+        method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode())
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode(errors="replace")[:300]
+        raise RuntimeError(f"auto-feed POST failed HTTP {exc.code}: {detail}")
+
+
+def adjudicate(queue_path, candidate_id, verdict, api_url=None, token=None,
+               category="", pattern_ids=None, feed=True, poster=None):
+    """Adjudicate one queue entry; feed decided outcome verdicts.
+
+    Returns the updated entry. Raises ValueError for undecided verdicts,
+    unknown candidates, and outcome-feeding non-outcome candidates.
+    The queue file is rewritten only after a successful feed (or with
+    feed=False), so a failed POST leaves the entry pending.
+    """
+    verdict = str(verdict or "").strip().lower()
+    if verdict not in DECIDED_VERDICTS:
+        raise ValueError(
+            f"verdict must be decided {DECIDED_VERDICTS}; "
+            "pending entries never feed the outcome bank")
+    entries = load_queue(queue_path)
+    entry = next((e for e in entries
+                  if e.get("candidate_id") == candidate_id), None)
+    if entry is None:
+        raise ValueError(f"candidate {candidate_id} not found in {queue_path}")
+    if feed and entry.get("kind") != "outcome_candidate":
+        raise ValueError(
+            f"candidate kind {entry.get('kind')!r} is not an outcome "
+            "candidate; CodeRabbit-only misses feed the bank/hard-negative "
+            "gates, not the outcome bank (use --no-feed to adjudicate "
+            "without outcome auto-feed)")
+    result = None
+    if feed:
+        finding = entry.get("finding") or {}
+        payload = {
+            "candidate_id": candidate_id,
+            "verdict": verdict,
+            "finding_fingerprint": finding_fingerprint(finding),
+            "category": category or "uncategorized",
+            "language": language_for_file(finding.get("file")),
+            "pattern_ids": list(pattern_ids or []),
+        }
+        poster = poster or post_adjudication
+        result = poster(api_url or "http://127.0.0.1:8080", payload, token or "")
+    entry["status"] = "adjudicated"
+    entry["verdict"] = verdict
+    entry["adjudicated_at"] = datetime.now(timezone.utc).isoformat()
+    if result is not None:
+        entry["outcome_feed"] = {
+            "outcome_id": result.get("id"),
+            "outcome": result.get("outcome"),
+            "recorded": result.get("recorded"),
+            "updated": result.get("updated"),
+        }
+    save_queue(queue_path, entries)
+    return entry
+
+
+def adjudicate_main(argv):
+    ap = argparse.ArgumentParser(
+        description="Adjudicate one tandem queue entry and auto-feed "
+                    "decided outcome verdicts to the Outcome Bank.")
+    ap.add_argument("--queue", default=".tandem/queue.jsonl")
+    ap.add_argument("--candidate-id", required=True)
+    ap.add_argument("--verdict", required=True,
+                    choices=list(DECIDED_VERDICTS),
+                    help="real=confirmed genuine (accepted), fixed, "
+                         "false_positive, rejected")
+    ap.add_argument("--api-url", default=os.environ.get(
+        "MERGEVET_API_URL", "http://127.0.0.1:8080"),
+        help="loopback platform base URL (operator-only endpoint)")
+    ap.add_argument("--token-file", help="mode-600 admin token file "
+                    "(default: MERGEVET_ADMIN_TOKEN / "
+                    "VERIFORGE_ADMIN_ISSUE_TOKEN env)")
+    ap.add_argument("--category", default="")
+    ap.add_argument("--pattern-id", action="append", default=[])
+    ap.add_argument("--no-feed", action="store_true",
+                    help="mark adjudicated without outcome auto-feed "
+                         "(required for bank/hard-negative candidates)")
+    args = ap.parse_args(argv)
+    token = (os.environ.get("MERGEVET_ADMIN_TOKEN")
+             or os.environ.get("VERIFORGE_ADMIN_ISSUE_TOKEN") or "")
+    if args.token_file:
+        token = Path(args.token_file).read_text().strip()
+    if not args.no_feed and not token:
+        print("adjudicate: admin token required (env or --token-file); "
+              "entry left pending", file=sys.stderr)
+        return 2
+    try:
+        entry = adjudicate(args.queue, args.candidate_id, args.verdict,
+                           api_url=args.api_url, token=token,
+                           category=args.category,
+                           pattern_ids=args.pattern_id,
+                           feed=not args.no_feed)
+    except (ValueError, RuntimeError, OSError) as exc:
+        print(f"adjudicate: {exc}", file=sys.stderr)
+        return 1
+    print(json.dumps({"candidate_id": entry["candidate_id"],
+                      "status": entry["status"],
+                      "verdict": entry["verdict"],
+                      "outcome_feed": entry.get("outcome_feed")}, indent=2))
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--repo", default=".")
@@ -387,4 +553,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "adjudicate":
+        sys.exit(adjudicate_main(sys.argv[2:]))
     sys.exit(main())
