@@ -161,9 +161,9 @@ var (
 	llmPocGoRunDriverRe = regexp.MustCompile(`(?i)go[\"']?\s*,?\s*[\"']?run[\"']?\s*,?\s*[\"']([^'"\s,]*\.go)['"]|\bgo\s+run\s+([^\s'";]*\.go)`)
 	// Shell redirection writing a .go file: `> driver.go`.
 	llmPocGoRedirectWriteRe = regexp.MustCompile(`>\s*['"]?([^\s'"]*\.go)`)
-	// Any quoted .go path; used to catch driver filenames hidden behind
-	// a variable (name = "driver.go"; open(name, "w")).
-	llmPocGoQuotedPathRe = regexp.MustCompile(`['"]([^'"\n]*\.go)['"]`)
+	// A .go path assigned to a variable (name = "driver.go"); rejected
+	// only when that variable is later used as a write destination.
+	llmPocGoAssignPathRe = regexp.MustCompile(`(?m)^\s*(?:const\s+|let\s+|var\s+)?([A-Za-z_]\w*)\s*=\s*['"]([^'"\n]*\.go)['"]`)
 	llmPocIntentPhrases  = []string{"intentional", "by design", "trade-off", "tradeoff", "adr-"}
 	llmPocToolchainFlags = map[string]bool{
 		"--edition": true, "--crate-type": true, "--out-dir": true, "--test": true,
@@ -304,12 +304,16 @@ func validateLlmPocScript(script string, finding AuditFinding, files []ReviewCon
 				stagedGo[filepath.Base(f.Path)] = true
 			}
 		}
-		for _, m := range llmPocGoQuotedPathRe.FindAllStringSubmatch(script, -1) {
-			driverBase := filepath.Base(strings.Trim(m[1], "'\""))
+		for _, m := range llmPocGoAssignPathRe.FindAllStringSubmatch(script, -1) {
+			driverBase := filepath.Base(strings.Trim(m[2], "'\""))
 			if strings.HasSuffix(driverBase, "_test.go") || stagedGo[driverBase] {
 				continue
 			}
-			return false, fmt.Errorf("script references a non-test Go file %s that is not staged and clashes with the target package; write veriforge_poc_driver_test.go in the target directory with the target package clause (package main included) and run go test -v -run ^TestVeriforgePocDriver$ on that directory instead", driverBase)
+			useRe := regexp.MustCompile(`(?i)(?:write_text|writefile(?:sync)?|open|path)\s*\(\s*` + regexp.QuoteMeta(m[1]) + `\b`)
+			if !useRe.MatchString(script) {
+				continue
+			}
+			return false, fmt.Errorf("script writes a non-test Go driver %s that clashes with the target package; write veriforge_poc_driver_test.go in the target directory with the target package clause (package main included) and run go test -v -run ^TestVeriforgePocDriver$ on that directory instead", driverBase)
 		}
 		for _, re := range []*regexp.Regexp{llmPocGoDriverWriteRe, llmPocGoRunDriverRe, llmPocGoRedirectWriteRe} {
 			for _, m := range re.FindAllStringSubmatch(script, -1) {
@@ -636,6 +640,10 @@ func (s *pocProverService) runLlmPocOnce(ctx context.Context, finding AuditFindi
 			if gen.Usage != nil {
 				sess.totalTokens += gen.Usage.TotalTokens
 			}
+			sess.generator = gen.Generator
+			if sess.generator != "fallback" {
+				sess.generator = "primary"
+			}
 			if sess.oracle != "" && gen.Oracle != sess.oracle {
 				feedback = "Oracle changed across repair attempts; keep the locked oracle exactly: " + sess.oracle
 				continue
@@ -660,10 +668,6 @@ func (s *pocProverService) runLlmPocOnce(ctx context.Context, finding AuditFindi
 			sess.script = gen.Script
 			sess.language = gen.Language
 			sess.stubAssisted = stubAssisted
-			sess.generator = gen.Generator
-			if sess.generator != "fallback" {
-				sess.generator = "primary"
-			}
 		}
 
 		canary, err := generatePocCanary()
