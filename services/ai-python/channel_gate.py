@@ -10,9 +10,8 @@ full job contents + context_files (the caller already supplies repo
 context), not only the flagged excerpt. A finding refuted by a guard that
 is present in that context is dropped.
 
-Step 3 (differential proof) already runs downstream in the platform proof
-gate (sandbox-proven before a medium+ finding is reported as a bug), so it
-is not duplicated here.
+Step 3 (differential proof ticket) runs in proof_ticket.py after this
+gate, alongside the downstream platform proof gate.
 
 Fail-open: malformed input returns findings unchanged.
 """
@@ -62,14 +61,16 @@ def _advisory_reason(finding: Mapping[str, Any]) -> str | None:
     title = str(finding.get("title") or "")
     evidence = str(finding.get("evidence") or "")
     text = f"{title}\n{evidence}"
-    if _STRONG_HARM.search(text):
-        return None
     if _MESSAGE_ONLY.search(title):
         return "error-message wording only"
     if _FAIL_SAFE.search(text):
         return "fail-safe over-notification, no exposure claimed"
-    if re.search(r"infinity|nan\b|label|display|shown as", text, re.I) and _DISPLAY_ONLY.search(text):
+    if re.search(r"infinity|nan\b|label|display|shown as|division by zero|divide by zero", text, re.I) and _DISPLAY_ONLY.search(text):
+        if re.search(r"crash|exception|throw", title, re.I):
+            return None
         return "display-only numeric harm, no crash/state"
+    if _STRONG_HARM.search(text):
+        return None
     return None
 
 
@@ -92,7 +93,7 @@ def _refuted_by_guard(finding: Mapping[str, Any], context: str) -> bool:
     # rationale in the same context suppresses length-leak claims.
     if re.search(r"length.{0,30}leak|leak.{0,30}length", title, re.I):
         if "timingSafeEqual" in context and re.search(
-            r"length (?:is )?not (?:a )?secret|length is public|sent in the clear",
+            r"lengths?(?:,?\s+(?:which|that)\s+(?:is|are))?\s+(?:is\s+|are\s+)?not\s+(?:a\s+)?secret|lengths? (?:is|are) public|(?:send|sent)[^.]{0,40}length in the clear|length in the clear",
             context,
             re.I,
         ):

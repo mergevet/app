@@ -16,12 +16,15 @@ from bank_gate import apply_bank_gate
 from caller_context import attach_caller_context
 from channel_gate import apply_channel_gate
 from csv_postfinder import merge_csv_findings
+from eviction_postfinder import merge_eviction_findings
 from extractor_postfinder import merge_extractor_findings
 from finding_quality import suppress_speculative_findings
 from guard_postfinder import merge_guard_findings
+from length_leak_postfinder import merge_length_leak_findings
 from markdown_postfinder import merge_markdown_findings
 from normalize_postfinder import merge_normalize_findings
 from path_postfinder import merge_path_findings
+from proof_ticket import apply_proof_ticket
 from redirect_postfinder import merge_redirect_findings
 from secret_postfinder import merge_secret_findings
 from secret_redaction import (
@@ -560,7 +563,10 @@ class ReviewPipeline:
             merged = merge_redirect_findings(job, merged)
             merged = merge_extractor_findings(job, merged)
             merged = merge_guard_findings(job, merge_secret_findings(job, merged))
-            findings = apply_channel_gate(job, _validate_candidates(merged))
+            merged = merge_length_leak_findings(job, merge_eviction_findings(job, merged))
+            findings = apply_proof_ticket(
+                job, apply_channel_gate(job, _validate_candidates(merged))
+            )
         result: dict[str, Any] = {
             "job_id": job["job_id"],
             "status": status,
