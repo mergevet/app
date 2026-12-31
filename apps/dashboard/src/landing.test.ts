@@ -1054,12 +1054,12 @@ describe('true zero-code SaaS product homepage', () => {
       expect(dailyBlock).toHaveLength(1)
       const calibrationBlock = findStubElements(main, (node) => (node.getAttribute('class') ?? node.className ?? '').includes('vf-calibration-bench'))
       expect(calibrationBlock).toHaveLength(1)
-      expect(mainText).toContain('Internal calibration benchmark · 22 Dec 2026')
-      expect(mainText).toContain('3 / 3')
-      expect(mainText).toContain('81 / 81')
-      expect(mainText).toContain('2 / 75')
-      expect(mainText).toContain('91.3–100%')
-      expect(mainText).toContain('Bug Patterns Bank on in every round')
+      expect(mainText).toContain('Internal frozen fixture benchmark · 1 Jan 2027')
+      expect(mainText).toContain('12 / 12')
+      expect(mainText).toContain('0 / 10')
+      expect(mainText).toContain('11.8s')
+      expect(mainText).toContain('24,832')
+      expect(mainText).toContain('Bug Patterns Bank on')
       expect(mainText).not.toContain('Bank off')
       expect(mainText).not.toContain('Daily benchmark')
       expect(mainText).not.toContain('Dated result JSON')
@@ -1629,13 +1629,13 @@ describe('status page freshness and FAQ fragment navigation', () => {
 describe('landing calibration benchmark', () => {
   it('publishes the stable clean-twin rounds with bank-on definitions', () => {
     expect(LANDING_CALIBRATION_BENCHMARK.stats.map((stat) => stat.value)).toEqual([
-      '3 / 3',
-      '81 / 81',
-      '2 / 75',
-      '91.3–100%',
+      '12 / 12',
+      '0 / 10',
+      '11.8s',
+      '24,832',
     ])
-    expect(LANDING_CALIBRATION_BENCHMARK.note).toContain('Bug Patterns Bank on in every round')
-    expect(LANDING_CALIBRATION_BENCHMARK.note).toContain('counted separately from precision')
+    expect(LANDING_CALIBRATION_BENCHMARK.note).toContain('Bug Patterns Bank on')
+    expect(LANDING_CALIBRATION_BENCHMARK.note).toContain('not real-world pull-request precision')
     expect(LANDING_CALIBRATION_BENCHMARK.note).toContain('/eval')
     expect(landingCss).toMatch(/\.vf-daily-grid\s*\{[^}]*grid-template-columns:\s*repeat\(3,/s)
     expect(landingCss).toMatch(/\.vf-calibration-grid\s*\{[^}]*grid-template-columns:\s*repeat\(4,/s)

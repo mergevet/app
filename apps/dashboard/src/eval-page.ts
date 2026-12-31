@@ -853,7 +853,7 @@ export function mountEvalPage(
     el('h2', `Daily benchmark — bank ON, ${dailyLabel}`),
     el(
       'p',
-      `A frozen ${daily.freeze.sample_count}-case sample (${dailyCounts.class.buggy} known bugs and ${dailyCounts.class.trap} clean-code traps; ${dailyCounts.kind.bug} bug, ${dailyCounts.kind.security} security, ${dailyCounts.kind.trap} trap) runs through the configured reviewer once on the same date in the bank-ON product configuration, with Bug Pattern hints delivered. Single run per case — these are point measurements, not averaged scores.`,
+      `A frozen ${daily.freeze.sample_count}-case sample (${dailyCounts.class.buggy} known bugs and ${dailyCounts.class.trap} clean-code traps; ${dailyCounts.kind.bug} bug, ${dailyCounts.kind.security} security, ${dailyCounts.kind.trap} trap) runs chunk-per-file through the production reviewer chain in the bank-ON product configuration, with Bug Pattern hints delivered from the diff excerpt, deterministic postfinders, and the channel gate; five parallel workers finished all 22 cases in 11.79s wall time. Single run per case — these are internal-sample point measurements, not averaged scores and not real-world pull-request precision.`,
       'vf-landing-lead',
     ),
   )

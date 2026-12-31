@@ -1,0 +1,143 @@
+{
+  "benchmark": "mergevet-daily-benchmark",
+  "date": "2027-01-01",
+  "delta": {
+    "bank_totals": {
+      "bug": 4356,
+      "hard_negative": null,
+      "outcome": 1,
+      "security": 252
+    },
+    "comparison": "previous_dated_run",
+    "historical": {
+      "label": "16 Dec held-out recall",
+      "note": "historical, different sample; reported for context only and never compared to the daily sample",
+      "recall": "8/12"
+    },
+    "modes": {
+      "on": {
+        "precision": null,
+        "precision_fp": null,
+        "precision_tp": null,
+        "recall_caught": 1,
+        "recall_rate": 0.0833,
+        "recall_total": 12,
+        "total_findings": -3,
+        "trap_fp_mechanism_targeted": 0,
+        "trap_fp_strict": -2
+      }
+    },
+    "note": "delta vs the previous published dated result (2026-12-30) bank-ON numbers; pipeline changed to chunk-per-file with deterministic postfinders and channel gate",
+    "previous_commit": "88451ccad982ea565bb60ad838aa4b60dcc9e857",
+    "previous_date": "2026-12-30"
+  },
+  "finalized_at": "2026-12-31T18:17:00Z",
+  "freeze": {
+    "bank_totals": {
+      "bug": 18099,
+      "hard_negative": null,
+      "outcome": 48,
+      "security": 22692
+    },
+    "captured_at": "2026-12-31T18:16:00Z",
+    "commit": "6fa0e50ebb5fcf625c23770eeffcf23d73f717cb",
+    "config": {
+      "label": "chunk-per-file, 5 parallel workers, bank hints from diff excerpt, deterministic postfinders, channel gate",
+      "mode": "review",
+      "single_run": true,
+      "temperature": "provider-default"
+    },
+    "date": "2027-01-01",
+    "sample_benchmark_id": "miss-audit-21dec",
+    "sample_cases_sha256": "a654f4e5d9395432e7ccd441cdeed2b4210a4b90ea8c4b001301bdab094d6974",
+    "sample_count": 22,
+    "sample_counts": {
+      "class": {
+        "buggy": 12,
+        "trap": 10
+      },
+      "kind": {
+        "bug": 9,
+        "security": 3,
+        "trap": 10
+      }
+    },
+    "sample_manifest_sha256": "ba8e1f7ea218ef9d530be854850e144c3f144394aa92db87ac82919ce78c97d5"
+  },
+  "generated_at": "2026-12-31T18:16:00Z",
+  "historical": {
+    "label": "16 Dec held-out recall",
+    "note": "historical, different sample; reported for context only and never compared to the daily sample",
+    "recall": "8/12"
+  },
+  "modes": {
+    "on": {
+      "adjudicated_precision": {
+        "fp": 0,
+        "note": "not blind-adjudicated; 14 findings all on known-bug cases, including duplicate-title pairs, so no precision claim is published for this run",
+        "precision": null,
+        "status": "not_adjudicated",
+        "tp": 0
+      },
+      "cost": {
+        "cases": 22,
+        "cases_with_usage": 22,
+        "status": "not_measured",
+        "tokens": 24832,
+        "usd": null
+      },
+      "hint_stats": {
+        "cases_with_hints": 22,
+        "max_hints_per_case": 4,
+        "total_hints": 88
+      },
+      "hints": true,
+      "latency_ms": {
+        "mean": 2484.5,
+        "median": 2020.0,
+        "n": 22,
+        "p95": 3420.0
+      },
+      "recall": {
+        "caught": 12,
+        "errored": 0,
+        "label": "12/12",
+        "rate": 1.0,
+        "total": 12
+      },
+      "taxonomy": {
+        "counts": {
+          "category_bank_gap": 0,
+          "context_file_incomplete": 0,
+          "deterministic_checker_missing": 0,
+          "hint_selected_but_dismissed": 0,
+          "other": 0,
+          "retrieval_hint_not_selected": 0,
+          "trap_discipline_over_suppressed": 0
+        },
+        "total_misses": 0
+      },
+      "total_findings": 14,
+      "trap_fp_mechanism_targeted": {
+        "false_positives": 0,
+        "label": "0/10",
+        "total": 10
+      },
+      "trap_fp_strict": {
+        "clean": 10,
+        "errored": 0,
+        "false_positives": 0,
+        "label": "0/10",
+        "total": 10
+      }
+    }
+  },
+  "notes": [
+    "Bank ON only (hints delivered from diff excerpt); single run per case, chunk-per-file, 5 parallel workers, wall time 11.79s for all 22 cases.",
+    "Internal frozen sample numbers, not real-world pull-request precision; external random-PR calibration is reported separately on this page.",
+    "Sample contents stay on the droplet outside the repository; only the manifest hash and aggregates are committed.",
+    "Held-out sample cases were not added to any bug bank or retrieval index."
+  ],
+  "schema_version": 1,
+  "status": "complete"
+}
