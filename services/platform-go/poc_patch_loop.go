@@ -182,7 +182,7 @@ func (s *pocProverService) runPocOnce(ctx context.Context, finding AuditFinding,
 	// PoC fallback then runs the identical script across the
 	// head/base/confirm differential; proven/unproven template outcomes
 	// stay decisive and never pay the model cost.
-	if verdict == PocVerdictInconclusive {
+	if verdict == PocVerdictInconclusive || s.llmSessionHasScript(ctx) {
 		if llmOutcome, ok := s.runLlmPocOnce(ctx, finding, bundleFiles, outcome); ok {
 			return llmOutcome, nil
 		}

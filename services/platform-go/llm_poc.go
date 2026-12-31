@@ -177,6 +177,22 @@ func documentedIntentCitation(finding AuditFinding, files []ReviewContentItem) s
 	for _, f := range files {
 		for i, line := range strings.Split(f.Content, "\n") {
 			lower := strings.ToLower(line)
+			// Negated intent ("not intentional", "unintentional") is the
+			// opposite of a documented trade-off; never exempt on it.
+			negated := false
+			for _, neg := range []string{
+				"unintentional", "not intentional", "not by design",
+				"never intentional", "no longer intentional", "isn't intentional",
+				"is not a trade-off", "not a tradeoff", "not a trade-off",
+			} {
+				if strings.Contains(lower, neg) {
+					negated = true
+					break
+				}
+			}
+			if negated {
+				continue
+			}
 			phrase := false
 			for _, p := range llmPocIntentPhrases {
 				if strings.Contains(lower, p) {
@@ -231,18 +247,14 @@ func validateLlmPocScript(script string, finding AuditFinding, files []ReviewCon
 			return false, fmt.Errorf("script stubs or mocks the target under test")
 		}
 	}
-	// Never decide the verdict by reading the target source as text.
+	// Never decide the verdict by reading source as text, including via a
+	// variable holding the target path. Drivers observe runtime behavior
+	// through imports/subprocess capture instead of file reads.
 	for _, pattern := range []string{
-		"open(\"" + finding.File, "open('" + finding.File,
-		"read_text", "readfilesync(\"" + finding.File, "readfilesync('" + finding.File,
-		"readfile(\"" + finding.File, "readfile('" + finding.File,
+		"read_text", "readfilesync", "readfile(", ".read()", "read_bytes",
 	} {
-		if strings.Contains(lower, strings.ToLower(pattern)) &&
-			(strings.Contains(lower, strings.ToLower(base)) || pattern == "read_text") {
-			if pattern == "read_text" && !strings.Contains(lower, strings.ToLower(base)) {
-				continue
-			}
-			return false, fmt.Errorf("script reads the target source as text instead of observing runtime behavior")
+		if strings.Contains(lower, pattern) {
+			return false, fmt.Errorf("script reads files as text instead of observing runtime behavior; use imports or subprocess capture")
 		}
 	}
 	stubAssisted := strings.Contains(script, "STUB_ASSISTED") ||
@@ -428,6 +440,9 @@ except subprocess.TimeoutExpired as exc:
 print(out[-8000:])
 if err:
     print(err[-4000:], file=sys.stderr)
+if proc.returncode != 0:
+    print("VERIFORGE_POC_VERDICT:INCONCLUSIVE:llm_poc_driver_crash")
+    sys.exit(20)
 verdict = None
 detail = ""
 for line in out.splitlines():
@@ -451,6 +466,26 @@ if verdict == "INCONCLUSIVE":
 print("VERIFORGE_POC_VERDICT:INCONCLUSIVE:llm_poc_no_verdict")
 sys.exit(20)
 `, string(cfgJSON))
+}
+
+// llmSessionHasScript reports whether this proof session already pinned an
+// LLM script on the head run. Base/confirm must then run that identical
+// script even when the template probe is decisive on those files, so the
+// differential never mixes proof modes.
+func (s *pocProverService) llmSessionHasScript(ctx context.Context) bool {
+	id := pocSessionID(ctx)
+	if id == "" {
+		return false
+	}
+	s.pocSessionsMu.Lock()
+	sess, ok := s.pocSessions[id]
+	s.pocSessionsMu.Unlock()
+	if !ok {
+		return false
+	}
+	sess.mu.Lock()
+	defer sess.mu.Unlock()
+	return sess.script != ""
 }
 
 func (s *pocProverService) runLlmPocOnce(ctx context.Context, finding AuditFinding, bundleFiles []ReviewContentItem, templateOutcome pocRunOutcome) (pocRunOutcome, bool) {
@@ -478,7 +513,7 @@ func (s *pocProverService) runLlmPocOnce(ctx context.Context, finding AuditFindi
 		out.summary.Verdict = PocVerdictUnproven
 		out.summary.VerdictReason = "documented_intent: staged docs/comments mark this behavior as an intentional trade-off (" + citation + ")"
 		out.summary.ExecutionMode = "llm_poc_intent_check"
-		out.probeCompleted = true
+		out.probeCompleted = false
 		return out, true
 	}
 
@@ -575,7 +610,8 @@ func (s *pocProverService) runLlmPocOnce(ctx context.Context, finding AuditFindi
 		// (no verdict / driver crash), never to chase a NOT_PROVEN.
 		scriptFailure := verdict == PocVerdictInconclusive &&
 			(strings.Contains(sbxResp.Stdout, "llm_poc_no_verdict") ||
-				strings.Contains(sbxResp.Stdout, "llm_poc_driver_timeout"))
+				strings.Contains(sbxResp.Stdout, "llm_poc_driver_timeout") ||
+				strings.Contains(sbxResp.Stdout, "llm_poc_driver_crash"))
 		if isHeadRun && scriptFailure && sess.attempts < maxLlmPocAttempts {
 			feedback = "Script produced no verdict. Stdout tail:\n" +
 				truncateUTF8Runes(sbxResp.Stdout, 1500, "...") + "\nStderr tail:\n" +
