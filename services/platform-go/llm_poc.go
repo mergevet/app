@@ -423,16 +423,20 @@ func (s *pocProverService) generateLlmPoc(ctx context.Context, finding AuditFind
 		case <-time.After(2 * time.Second):
 		}
 		req2, reqErr := http.NewRequestWithContext(genCtx, http.MethodPost, s.llmPocURL, bytes.NewReader(reqBody))
-		if reqErr == nil {
-			req2.Header.Set("Content-Type", "application/json")
-			if resp2, err2 := client.Do(req2); err2 == nil {
-				body, err = io.ReadAll(io.LimitReader(resp2.Body, 1<<20))
-				resp2.Body.Close()
-				if err == nil {
-					resp = resp2
-				}
-			}
+		if reqErr != nil {
+			return llmPocGenerateResponse{}, fmt.Errorf("llm poc generation retry request: %w", reqErr)
 		}
+		req2.Header.Set("Content-Type", "application/json")
+		resp2, err2 := client.Do(req2)
+		if err2 != nil {
+			return llmPocGenerateResponse{}, fmt.Errorf("llm poc generation retry transport: %w", err2)
+		}
+		body, err = io.ReadAll(io.LimitReader(resp2.Body, 1<<20))
+		resp2.Body.Close()
+		if err != nil {
+			return llmPocGenerateResponse{}, fmt.Errorf("llm poc generation retry body: %w", err)
+		}
+		resp = resp2
 	}
 	if resp.StatusCode != http.StatusOK {
 		return llmPocGenerateResponse{}, fmt.Errorf("llm poc generation returned HTTP %d", resp.StatusCode)
