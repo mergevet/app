@@ -1260,6 +1260,27 @@ func buildDiffContext(files []diffFile) string {
 	return b.String()
 }
 
+// quoteDiffPath renders a diff header path, C-quoting it when it contains
+// characters git would quote (tab, newline, quote, backslash, control or
+// non-ASCII bytes) so a parse-render-parse round trip keeps the exact path.
+func quoteDiffPath(prefix, path string) string {
+	if path == "/dev/null" {
+		return prefix + path
+	}
+	needsQuote := false
+	for i := 0; i < len(path); i++ {
+		c := path[i]
+		if c < 0x20 || c == 0x7f || c >= 0x80 || c == '"' || c == '\\' {
+			needsQuote = true
+			break
+		}
+	}
+	if !needsQuote {
+		return prefix + path
+	}
+	return strconv.Quote(prefix + path)
+}
+
 // maxBaseDiffChars bounds the internal unified diff kept for proof-gate
 // base reconstruction. Files that do not fit whole are omitted; a finding
 // on an omitted file simply cannot establish its differential and
@@ -1285,6 +1306,19 @@ func buildBaseDiff(files []diffFile) string {
 		if !validGitHubFilePath(p) || isLockfilePath(p) {
 			continue
 		}
+		// A truncated hunk must not render as complete: omit the file so
+		// base reconstruction fails closed instead of proving against a
+		// partial baseline.
+		incomplete := false
+		for _, h := range f.hunks {
+			if h.remainingOld != 0 || h.remainingNew != 0 {
+				incomplete = true
+				break
+			}
+		}
+		if incomplete {
+			continue
+		}
 		var fb strings.Builder
 		oldPath, newPath := f.oldPath, f.newPath
 		if oldPath == "" {
@@ -1293,16 +1327,16 @@ func buildBaseDiff(files []diffFile) string {
 		if newPath == "" {
 			newPath = p
 		}
-		fmt.Fprintf(&fb, "diff --git a/%s b/%s\n", oldPath, newPath)
+		fmt.Fprintf(&fb, "diff --git %s %s\n", quoteDiffPath("a/", oldPath), quoteDiffPath("b/", newPath))
 		if oldPath == "/dev/null" {
 			fb.WriteString("--- /dev/null\n")
 		} else {
-			fmt.Fprintf(&fb, "--- a/%s\n", oldPath)
+			fmt.Fprintf(&fb, "--- %s\n", quoteDiffPath("a/", oldPath))
 		}
 		if newPath == "/dev/null" {
 			fb.WriteString("+++ /dev/null\n")
 		} else {
-			fmt.Fprintf(&fb, "+++ b/%s\n", newPath)
+			fmt.Fprintf(&fb, "+++ %s\n", quoteDiffPath("b/", newPath))
 		}
 		for _, h := range f.hunks {
 			oldCount, newCount := 0, 0

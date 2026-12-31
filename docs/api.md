@@ -382,11 +382,11 @@ injected into the prompt.
 The `MERGEVET_AUDIT_PROOF_GATE` sandbox proof gate is on by default (only an
 explicit `0`/`false`/`no`/`off` disables it). Each gated
 finding (severity `medium` or higher, `scope` other than `hardening` or
-`audit`) carries an optional `proof_gate` object in results and durable open
+`audit`, including unscoped findings) carries an optional `proof_gate` object in results and durable open
 recordings; when the gate is off or did not evaluate the finding the field is
 absent. Fields: `status` (`proven`, `unproven`, `inconclusive`, `error`,
-`timeout`), `verdict`, `action` (`kept`, `downgraded_to_hardening`,
-`downgraded_to_hardening`), `confirmed` (true only after differential proof —
+`timeout`), `verdict`, `action` (`kept` or `downgraded_to_hardening`),
+`confirmed` (true only after differential proof —
 PoC reproduces on head files, not on reconstructed base files — plus a fresh
 second sandbox re-exploit confirmation with a new per-run canary), `reason`,
 `language`, `duration_ms`, `differential` (status `passed`/`failed`/

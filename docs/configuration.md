@@ -215,8 +215,9 @@ the derived deadline is 2490 seconds.
 
 The sandbox PoC proof gate is **on by default** (only an explicit
 `0`/`false`/`no`/`off` disables it). It evaluates medium, high and critical PR
-review findings (`scope: changed`) in the coding sandbox before they are shown
-as bug findings. A finding stays a strict PR finding only with differential
+review findings (medium+ and not already `hardening`/`audit` scoped; changed
+and unscoped findings alike) in the coding sandbox before they are shown as
+bug findings. A finding stays a strict PR finding only with differential
 proof: the PoC reproduces on the head files, does not reproduce on the base
 files reconstructed by reverse-applying the finding file's diff hunks, and a
 fresh second sandbox re-exploit run confirms the head reproduction. Everything
@@ -224,8 +225,8 @@ else — unproven, inconclusive, sandbox errors, timeouts, an exhausted gate
 deadline, a PoC that also reproduces on base (pre-existing), or a base version
 that cannot be reconstructed — moves the finding to `hardening` (advisory) with
 the gate status recorded in `proof_gate`. No eligible finding fails open into
-the strict channel. Low and info findings, and findings outside `changed`
-scope, are never evaluated.
+the strict channel. Low and info findings, and already-`hardening`/`audit`
+scoped findings, are never evaluated.
 
 | Variable | Required | Default | Purpose |
 | --- | --- | --- | --- |
