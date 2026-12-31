@@ -63,3 +63,75 @@ class ClassifyTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AdjudicateTest(unittest.TestCase):
+    def _queue(self, tmp, kind="outcome_candidate"):
+        queue = Path(tmp) / "queue.jsonl"
+        entry = {
+            "candidate_id": "0123456789abcdef", "kind": kind,
+            "status": "pending_adjudication",
+            "finding": {"file": "a.go", "line": 10,
+                        "title": "nil deref on empty input",
+                        "severity": "high", "source": "mergevet"},
+        }
+        queue.write_text(json.dumps(entry) + "\n")
+        return queue
+
+    def test_pending_verdict_never_feeds(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            queue = self._queue(tmp)
+            with self.assertRaises(ValueError):
+                tr.adjudicate(queue, "0123456789abcdef",
+                              "pending_adjudication",
+                              poster=lambda *a: self.fail("must not post"))
+            entry = json.loads(queue.read_text().splitlines()[0])
+            self.assertEqual(entry["status"], "pending_adjudication")
+
+    def test_decided_verdict_feeds_and_marks_adjudicated(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            queue = self._queue(tmp)
+            calls = []
+
+            def poster(url, payload, token):
+                calls.append((url, payload, token))
+                return {"id": "out-abc", "outcome": "accepted",
+                        "recorded": True, "updated": False}
+
+            entry = tr.adjudicate(queue, "0123456789abcdef", "real",
+                                  api_url="http://127.0.0.1:8080",
+                                  token="secret-token", poster=poster)
+            self.assertEqual(entry["status"], "adjudicated")
+            self.assertEqual(entry["verdict"], "real")
+            self.assertEqual(len(calls), 1)
+            payload = calls[0][1]
+            self.assertEqual(payload["candidate_id"], "0123456789abcdef")
+            self.assertEqual(payload["language"], "Go")
+            # Only the fingerprint hash is sent, never finding text.
+            self.assertNotIn("title", payload)
+            self.assertEqual(len(payload["finding_fingerprint"]), 64)
+            saved = json.loads(queue.read_text().splitlines()[0])
+            self.assertEqual(saved["outcome_feed"]["outcome_id"], "out-abc")
+
+    def test_coderabbit_only_candidate_refuses_outcome_feed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            queue = self._queue(tmp, kind="bank_pattern_candidate")
+            with self.assertRaises(ValueError):
+                tr.adjudicate(queue, "0123456789abcdef", "real",
+                              poster=lambda *a: self.fail("must not post"))
+            entry = tr.adjudicate(queue, "0123456789abcdef", "real",
+                                  feed=False)
+            self.assertEqual(entry["status"], "adjudicated")
+
+    def test_failed_post_leaves_entry_pending(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            queue = self._queue(tmp)
+
+            def poster(url, payload, token):
+                raise RuntimeError("boom")
+
+            with self.assertRaises(RuntimeError):
+                tr.adjudicate(queue, "0123456789abcdef", "fixed",
+                              poster=poster)
+            entry = json.loads(queue.read_text().splitlines()[0])
+            self.assertEqual(entry["status"], "pending_adjudication")
