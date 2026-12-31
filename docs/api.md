@@ -390,7 +390,14 @@ absent. Fields: `status` (`proven`, `unproven`, `inconclusive`, `error`,
 PoC reproduces on head files, not on reconstructed base files — plus a fresh
 second sandbox re-exploit confirmation with a new per-run canary), `reason`,
 `language`, `duration_ms`, `differential` (status `passed`/`failed`/
-`inconclusive`, head/base verdicts, evidence ref, duration), `confirmation`
+`inconclusive`, head/base verdicts, evidence ref, duration), `repo_guard`
+(status `refuted`/`not_refuted`/`no_context`/`disabled`, retrieved
+caller/callee/test counts, runtime, and verified file:line citations when
+refuted), `static_differential` (status
+`strict`/`advisory`/`inconclusive`/`not_applicable`/`disabled` plus head-only
+deterministic diagnostics; `status` is `static_proven` and `confirmed` stays
+false on this path, so outcome-bank auto-feed remains PoC-only),
+`confirmation`
 (method, verdict, status, evidence ref, duration),
 `asset_graph` (nodes for file, function, endpoint and auth-flow touched, with
 `evidence_ref`, plus edges), `exploration_graph` (tried, proven and failed

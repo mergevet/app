@@ -28,6 +28,13 @@ import (
 //     scope (advisory), with the gate status recorded on the finding. No
 //     eligible finding fails open into the strict channel.
 //
+// Two deterministic stages run before the sandbox PoC (both default ON,
+// explicit 0/false/no/off disables): repo guard retrieval
+// (MERGEVET_REPO_GUARD) downgrades claims contradicted by cited staged
+// context, and the static differential (MERGEVET_STATIC_DIFFERENTIAL)
+// keeps a finding strict without a PoC only when a deterministic tool
+// diagnostic appears on head changed lines and not on base.
+//
 // Every gated finding carries dual-graph metadata (asset graph and
 // exploration graph) in its JSON representation.
 
@@ -146,19 +153,21 @@ type AuditProofDifferential struct {
 
 // AuditProofGate is stored on a gated ReviewFinding under "proof_gate".
 type AuditProofGate struct {
-	Flag             string                  `json:"flag"`
-	Status           string                  `json:"status"`  // proven, unproven, inconclusive, error, timeout
-	Verdict          string                  `json:"verdict"` // proven, unproven, inconclusive
-	Action           string                  `json:"action"`  // kept, downgraded_to_hardening
-	Confirmed        bool                    `json:"confirmed"`
-	Reason           string                  `json:"reason,omitempty"`
-	Language         string                  `json:"language,omitempty"`
-	DurationMS       int64                   `json:"duration_ms"`
-	Differential     *AuditProofDifferential `json:"differential,omitempty"`
-	Confirmation     *AuditProofConfirmation `json:"confirmation,omitempty"`
-	AssetGraph       AuditAssetGraph         `json:"asset_graph"`
-	ExplorationGraph []AuditExplorationNode  `json:"exploration_graph"`
-	SuggestedPatch   *AuditSuggestedPatch    `json:"suggested_patch,omitempty"`
+	Flag             string                    `json:"flag"`
+	Status           string                    `json:"status"`  // proven, unproven, inconclusive, error, timeout
+	Verdict          string                    `json:"verdict"` // proven, unproven, inconclusive
+	Action           string                    `json:"action"`  // kept, downgraded_to_hardening
+	Confirmed        bool                      `json:"confirmed"`
+	Reason           string                    `json:"reason,omitempty"`
+	Language         string                    `json:"language,omitempty"`
+	DurationMS       int64                     `json:"duration_ms"`
+	Differential     *AuditProofDifferential   `json:"differential,omitempty"`
+	RepoGuard        *RepoGuardResult          `json:"repo_guard,omitempty"`
+	StaticDiff       *StaticDifferentialResult `json:"static_differential,omitempty"`
+	Confirmation     *AuditProofConfirmation   `json:"confirmation,omitempty"`
+	AssetGraph       AuditAssetGraph           `json:"asset_graph"`
+	ExplorationGraph []AuditExplorationNode    `json:"exploration_graph"`
+	SuggestedPatch   *AuditSuggestedPatch      `json:"suggested_patch,omitempty"`
 }
 
 // auditProofRunOutcome is one sandbox PoC execution result.
@@ -201,6 +210,9 @@ type auditProofGate struct {
 	runner         auditProofRunner
 	confirmer      auditProofConfirmer
 	patchSuggester auditPatchSuggester
+	staticRunner   staticSandboxRunner
+	repoGuard      bool
+	staticDiff     bool
 	timeout        time.Duration
 	runTimeout     time.Duration
 	concurrency    int
@@ -292,13 +304,17 @@ func newAuditProofGateFromEnv() *auditProofGate {
 	if !auditProofGateEnabledFromEnv() {
 		return nil
 	}
-	runner := &sandboxAuditProofRunner{prover: newPocProverService(nil)}
+	prover := newPocProverService(nil)
+	runner := &sandboxAuditProofRunner{prover: prover}
 	return &auditProofGate{
-		runner:      runner,
-		confirmer:   &freshSandboxAuditProofConfirmer{runner: runner},
-		timeout:     auditProofDurationFromEnv(auditProofGateTimeoutEnv, defaultAuditProofGateTimeout),
-		runTimeout:  auditProofDurationFromEnv(auditProofGateRunTimeoutEnv, defaultAuditProofGateRunTimeout),
-		concurrency: auditProofConcurrencyFromEnv(),
+		runner:       runner,
+		confirmer:    &freshSandboxAuditProofConfirmer{runner: runner},
+		staticRunner: &sandboxStaticRunner{prover: prover},
+		repoGuard:    repoGuardEnabledFromEnv(),
+		staticDiff:   staticDifferentialEnabledFromEnv(),
+		timeout:      auditProofDurationFromEnv(auditProofGateTimeoutEnv, defaultAuditProofGateTimeout),
+		runTimeout:   auditProofDurationFromEnv(auditProofGateRunTimeoutEnv, defaultAuditProofGateRunTimeout),
+		concurrency:  auditProofConcurrencyFromEnv(),
 	}
 }
 
@@ -518,6 +534,84 @@ func (g *auditProofGate) evaluate(ctx context.Context, finding ReviewFinding, fi
 		meta.Reason = auditProofDetail(reason)
 		finding.Scope = findingScopeHardening
 		return finding, meta
+	}
+
+	// Stage 1: repo guard retrieval. A claim contradicted by cited,
+	// deterministically verified staged context downgrades to advisory
+	// before any sandbox work.
+	if g.repoGuard {
+		guard := evaluateRepoGuard(finding, files)
+		meta.RepoGuard = &guard
+		if guard.Status == repoGuardStatusRefuted {
+			meta.ExplorationGraph = append(meta.ExplorationGraph, AuditExplorationNode{
+				Step:        len(meta.ExplorationGraph) + 1,
+				Kind:        "failed",
+				Action:      "repo_guard_refutation",
+				Status:      repoGuardStatusRefuted,
+				EvidenceRef: "guard://" + guard.Citations[0].Rule,
+				Detail:      auditProofDetail(guard.Reason),
+			})
+			return downgrade("refuted_by_repo_guard", PocVerdictUnproven,
+				"repo guard retrieval refuted the claim with cited context ("+guard.Citations[0].Rule+"): "+guard.Reason+"; downgraded to hardening (advisory)")
+		}
+	} else {
+		meta.RepoGuard = &RepoGuardResult{Status: repoGuardStatusDisabled}
+	}
+
+	// Stage 2: static differential. Deterministic head-only tool
+	// evidence on a changed line at the finding location keeps the
+	// finding strict without a sandbox PoC; anything else continues to
+	// the PoC differential below (fail-closed).
+	if g.staticDiff {
+		staticCtx, cancelStatic := context.WithTimeout(ctx, runTimeout)
+		static := evaluateStaticDifferential(staticCtx, g.staticRunner, finding, files, diff)
+		cancelStatic()
+		meta.StaticDiff = &static
+		if static.Status == staticStatusStrict {
+			meta.Status = "static_proven"
+			meta.Verdict = PocVerdictProven
+			meta.Action = auditProofActionKept
+			meta.Confirmed = false
+			meta.Reason = static.Reason
+			meta.Differential = &AuditProofDifferential{
+				Status:      auditProofDifferentialPassed,
+				HeadVerdict: PocVerdictProven,
+				BaseVerdict: PocVerdictUnproven,
+				Reason:      auditProofDetail(static.Reason),
+				EvidenceRef: "static://" + static.Diagnostics[0].Tool,
+				DurationMS:  static.DurationMS,
+			}
+			meta.Confirmation = &AuditProofConfirmation{
+				Method:      "static_differential",
+				Verdict:     PocVerdictProven,
+				Status:      staticStatusStrict,
+				Reason:      auditProofDetail(static.Reason),
+				EvidenceRef: "static://" + static.Diagnostics[0].Tool,
+				DurationMS:  static.DurationMS,
+			}
+			meta.ExplorationGraph = append(meta.ExplorationGraph, AuditExplorationNode{
+				Step:        len(meta.ExplorationGraph) + 1,
+				Kind:        "proven",
+				Action:      "static_differential",
+				Status:      staticStatusStrict,
+				EvidenceRef: "static://" + static.Diagnostics[0].Tool,
+				Detail:      auditProofDetail(static.Reason),
+				DurationMS:  static.DurationMS,
+			})
+			g.attachSuggestedPatch(ctx, &finding, &meta, files, index)
+			return finding, meta
+		}
+		meta.ExplorationGraph = append(meta.ExplorationGraph, AuditExplorationNode{
+			Step:        len(meta.ExplorationGraph) + 1,
+			Kind:        "tried",
+			Action:      "static_differential",
+			Status:      static.Status,
+			EvidenceRef: "static://differential",
+			Detail:      auditProofDetail(static.Reason),
+			DurationMS:  static.DurationMS,
+		})
+	} else {
+		meta.StaticDiff = &StaticDifferentialResult{Status: staticStatusDisabled}
 	}
 
 	runCtx, cancel := context.WithTimeout(ctx, runTimeout)

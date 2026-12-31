@@ -234,6 +234,8 @@ scoped findings, are never evaluated.
 | `MERGEVET_AUDIT_PROOF_GATE_TIMEOUT` | No | `120s` | Hard total deadline for evaluating all eligible findings in one review job; unfinished findings downgrade to `hardening` with status `timeout` |
 | `MERGEVET_AUDIT_PROOF_GATE_RUN_TIMEOUT` | No | `30s` | Per-sandbox-run timeout (head PoC, base differential PoC, re-exploit confirmation and patch retest each get this budget) |
 | `MERGEVET_AUDIT_PROOF_GATE_CONCURRENCY` | No | `4` | Maximum sandbox runs in parallel for one review job (clamped to 1–16) |
+| `MERGEVET_REPO_GUARD` | No | `on` | Repo guard retrieval before proof: downgrades findings contradicted by cited staged context (callers/callees/tests/runtime); on by default, only `0`, `false`, `no` or `off` disable it |
+| `MERGEVET_STATIC_DIFFERENTIAL` | No | `on` | Static differential before proof: deterministic head-only tool diagnostics (syntax/compile, undefined name, unused Go import, committed secret, existing tests head-vs-base) on changed lines keep a finding strict without a sandbox PoC; on by default, only `0`, `false`, `no` or `off` disable it |
 
 ## Security gateway (`services/security-rust`)
 
