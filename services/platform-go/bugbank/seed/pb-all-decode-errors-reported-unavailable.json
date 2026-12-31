@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-all-decode-errors-reported-unavailable",
+  "bank": "production",
+  "language": "Rust",
+  "class": "all-decode-errors-reported-unavailable",
+  "category": "error-handling",
+  "trigger": "decode error mapped to unavailable hiding invalid input",
+  "guard_missing": "map decode errors to invalid argument status",
+  "root_cause": "Decode error mapped to unavailable hiding invalid input",
+  "example": "malformed request reported as server unavailable",
+  "fix_example": "Map decode errors to invalid argument status",
+  "trap": "decode errors never reach handler in tests",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "do-2k25-28/Barenetes",
+    "pr_number": 60,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by c-r-lewis (MIT); verbatim comment not stored. Source: https://github.com/do-2k25-28/Barenetes/pull/60#discussion_r3856930232 at api/src/store.rs:111.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

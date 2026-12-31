@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-fallback-counted-as-successful-fetch",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stale-fallback-counted-as-successful-fetch",
+  "category": "data-integrity",
+  "trigger": "network failure returns stale cached value counted as success",
+  "guard_missing": "signal stale or failure outcome separately so cutoff trips",
+  "root_cause": "Network failure returns stale cached value counted as success",
+  "example": "offline walk treats every stale artist as fresh success",
+  "fix_example": "Signal stale or failure outcome separately so cutoff trips",
+  "trap": "stale value indistinguishable from fresh but harmless offline",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "radiosilence/koan",
+    "pr_number": 2115,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by radiosilence (AGPL-3.0); verbatim comment not stored. Source: https://github.com/radiosilence/koan/pull/2115#discussion_r4470201409 at crates/koan-core/src/artist_info.rs:559.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

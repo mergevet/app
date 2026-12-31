@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ended-flag-never-cleared-drops-response",
+  "bank": "production",
+  "language": "Rust",
+  "class": "ended-flag-never-cleared-drops-response",
+  "category": "data-integrity",
+  "trigger": "ended flag persists after task end and discards later responses",
+  "guard_missing": "clear ended state when new task starts",
+  "root_cause": "Ended flag persists after task end and discards later responses",
+  "example": "response to next task dropped after task ended",
+  "fix_example": "Clear ended state when new task starts",
+  "trap": "one task per harness process",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "a2aproject/agentbridge",
+    "pr_number": 214,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by muscariello (Apache-2.0); verbatim comment not stored. Source: https://github.com/a2aproject/agentbridge/pull/214#discussion_r4918975868 at crates/agentbridge_cli/src/commands/harness_delegate.rs:658.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

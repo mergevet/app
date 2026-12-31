@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-query-omits-fields-processor-needs",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "query-omits-fields-processor-needs",
+  "category": "api-contract",
+  "trigger": "query omits credential fields processor expects",
+  "guard_missing": "select all credential fields processed downstream",
+  "root_cause": "Query omits credential fields processor expects",
+  "example": "processed credentials miss fields from query",
+  "fix_example": "Select all credential fields processed downstream",
+  "trap": "processor handles optional fields",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "web3bio/web3bio-profile-api",
+    "pr_number": 368,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/web3bio/web3bio-profile-api/pull/368#discussion_r2792422459 at utils/query.ts:42.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

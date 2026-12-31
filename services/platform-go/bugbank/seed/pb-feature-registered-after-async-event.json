@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-feature-registered-after-async-event",
+  "bank": "production",
+  "language": "Rust",
+  "class": "feature-registered-after-async-event",
+  "category": "concurrency",
+  "trigger": "feature registered only after async event fires",
+  "guard_missing": "register feature synchronously before use",
+  "root_cause": "Feature registered only after async event fires",
+  "example": "library toggle unavailable between click and event",
+  "fix_example": "Register feature synchronously before use",
+  "trap": "event fires before interaction",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "radiosilence/koan",
+    "pr_number": 2128,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by radiosilence (AGPL-3.0); verbatim comment not stored. Source: https://github.com/radiosilence/koan/pull/2128#discussion_r4479102794 at crates/koan-gui/src/settings/model.rs:699.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

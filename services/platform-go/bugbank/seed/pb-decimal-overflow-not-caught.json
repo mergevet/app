@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-decimal-overflow-not-caught",
+  "bank": "production",
+  "language": "Python",
+  "class": "decimal-overflow-not-caught",
+  "category": "error-handling",
+  "trigger": "decimal overflow from convex hull not caught",
+  "guard_missing": "catch decimal overflow and return domain error",
+  "root_cause": "Decimal overflow from convex hull not caught",
+  "example": "huge decimal coordinate crashes hull computation",
+  "fix_example": "Catch decimal overflow and return domain error",
+  "trap": "coordinates within default decimal range",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cleder/pygeoif",
+    "pr_number": 455,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by cleder (LGPL-2.1); verbatim comment not stored. Source: https://github.com/cleder/pygeoif/pull/455#discussion_r5069156494 at pygeoif/functions.py:241.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

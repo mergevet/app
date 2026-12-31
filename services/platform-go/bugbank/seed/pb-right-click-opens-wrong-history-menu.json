@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-right-click-opens-wrong-history-menu",
+  "bank": "production",
+  "language": "Rust",
+  "class": "right-click-opens-wrong-history-menu",
+  "category": "ui-state",
+  "trigger": "right click on artist opens history context menu",
+  "guard_missing": "scope context menu to containing view",
+  "root_cause": "Right click on artist opens history context menu",
+  "example": "wrong menu actions delete wrong entry",
+  "fix_example": "Scope context menu to containing view",
+  "trap": "single view context tested",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "radiosilence/koan",
+    "pr_number": 2299,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by radiosilence (AGPL-3.0); verbatim comment not stored. Source: https://github.com/radiosilence/koan/pull/2299#discussion_r4671734696 at crates/koan-gui/src/library/rows.rs:197.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

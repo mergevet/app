@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cancel-leaves-inflight-request-running",
+  "bank": "production",
+  "language": "Python",
+  "class": "cancel-leaves-inflight-request-running",
+  "category": "concurrency",
+  "trigger": "cancel returns without awaiting cancelled in-flight request",
+  "guard_missing": "await cancelled task before returning from cancel",
+  "root_cause": "Cancel returns without awaiting cancelled in-flight request",
+  "example": "second cancel overlaps still-running request",
+  "fix_example": "Await cancelled task before returning from cancel",
+  "trap": "cancel called only after request completes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hybroai/a2a-adapter",
+    "pr_number": 134,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kevinlu310 (Apache-2.0); verbatim comment not stored. Source: https://github.com/hybroai/a2a-adapter/pull/134#discussion_r4939987123 at a2a_adapter/integrations/pi.py:987.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-snapshot-cursor-bypasses-rejected-cursor-check",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "snapshot-cursor-bypasses-rejected-cursor-check",
+  "category": "data-integrity",
+  "trigger": "active turn snapshot returns previously rejected cursor bypassing validation",
+  "guard_missing": "validate snapshot cursor against rejected-cursor set before use",
+  "root_cause": "Active turn snapshot returns previously rejected cursor bypassing validation",
+  "example": "recovery reuses rejected event id from snapshot then loops",
+  "fix_example": "Validate snapshot cursor against rejected-cursor set before use",
+  "trap": "snapshot cursor never rejected or validated before use",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "apilots/talos",
+    "pr_number": 350,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by xuvyn (MIT); verbatim comment not stored. Source: https://github.com/apilots/talos/pull/350#discussion_r5054219529 at talos-app/web/src/features/chat/timeline-recovery.ts:89.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

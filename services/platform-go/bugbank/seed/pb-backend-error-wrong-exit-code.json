@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-backend-error-wrong-exit-code",
+  "bank": "production",
+  "language": "Go",
+  "class": "backend-error-wrong-exit-code",
+  "category": "error-handling",
+  "trigger": "non-404 lookup failure returned with exit code meant for missing job",
+  "guard_missing": "map server errors to documented error exit code",
+  "root_cause": "Non-404 lookup failure returned with exit code meant for missing job",
+  "example": "forbidden response exits as if job not found",
+  "fix_example": "Map server errors to documented error exit code",
+  "trap": "only not-found reachable in tests",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CircleCI-Public/circleci-cli",
+    "pr_number": 1987,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by alexandrahsu-eng (MIT); verbatim comment not stored. Source: https://github.com/CircleCI-Public/circleci-cli/pull/1987#discussion_r4569798388 at internal/artifacts/artifacts.go:70.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

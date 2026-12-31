@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-escaping-less-than-breaks-css-ranges",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "escaping-less-than-breaks-css-ranges",
+  "category": "ui-state",
+  "trigger": "every less-than escaped breaking valid media range syntax",
+  "guard_missing": "escape only sequence starters not range operators",
+  "root_cause": "Every less-than escaped breaking valid media range syntax",
+  "example": "media width range query becomes invalid css",
+  "fix_example": "Escape only sequence starters not range operators",
+  "trap": "input is plain text never css",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/vscode-azureresourcegroups",
+    "pr_number": 2009,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/vscode-azureresourcegroups/pull/2009#discussion_r4468711264 at src/webviews/copilotOnRails/views/utils/preparePreviewHtml.ts:96.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

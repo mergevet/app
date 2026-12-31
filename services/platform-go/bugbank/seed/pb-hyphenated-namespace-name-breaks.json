@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hyphenated-namespace-name-breaks",
+  "bank": "production",
+  "language": "Rust",
+  "class": "hyphenated-namespace-name-breaks",
+  "category": "api-contract",
+  "trigger": "namespace containing hyphen breaks name parsing",
+  "guard_missing": "allow hyphens in namespace name handling",
+  "root_cause": "Namespace containing hyphen breaks name parsing",
+  "example": "valid hyphenated namespace fails discovery",
+  "fix_example": "Allow hyphens in namespace name handling",
+  "trap": "test namespaces simple identifiers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "do-2k25-28/Barenetes",
+    "pr_number": 56,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kilian-nagel (MIT); verbatim comment not stored. Source: https://github.com/do-2k25-28/Barenetes/pull/56#discussion_r3847335948 at agent/src/kubelet.rs:254.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

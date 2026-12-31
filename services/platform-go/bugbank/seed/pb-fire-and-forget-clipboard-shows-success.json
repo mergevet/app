@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fire-and-forget-clipboard-shows-success",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "fire-and-forget-clipboard-shows-success",
+  "category": "concurrency",
+  "trigger": "async clipboard write failure not awaited before toast",
+  "guard_missing": "await clipboard call and show error on rejection",
+  "root_cause": "Async clipboard write failure not awaited before toast",
+  "example": "blocked clipboard still reports copy success",
+  "fix_example": "Await clipboard call and show error on rejection",
+  "trap": "clipboard api guaranteed in secure context",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "calkit/calkit-cloud",
+    "pr_number": 634,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/calkit/calkit-cloud/pull/634#discussion_r3546531513 at frontend/src/components/Projects/InviteLinks.tsx:278. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sillsdev/web-xforge/pull/4117#discussion_r4042676356 at src/SIL.XForge.Scripture/ClientApp/src/app/shared/user-feedback/user-feedback.component.ts:37.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

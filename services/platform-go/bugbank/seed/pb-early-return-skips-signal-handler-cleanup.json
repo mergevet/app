@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-early-return-skips-signal-handler-cleanup",
+  "bank": "production",
+  "language": "Go",
+  "class": "early-return-skips-signal-handler-cleanup",
+  "category": "resource-lifecycle",
+  "trigger": "cancellation branch returns before stopping registered signal handlers",
+  "guard_missing": "defer stop immediately after registering signal handlers",
+  "root_cause": "Cancellation branch returns before stopping registered signal handlers",
+  "example": "cancelled wallet recovery leaves signal handlers registered leaking",
+  "fix_example": "Defer stop immediately after registering signal handlers",
+  "trap": "process exits immediately after branch so handlers harmless",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aerium-network/aerium",
+    "pr_number": 11,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/aerium-network/aerium/pull/11#discussion_r2425942014 at cmd/wallet/recover.go:43.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

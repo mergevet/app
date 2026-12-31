@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-error-message-reports-wrong-config-field",
+  "bank": "production",
+  "language": "Python",
+  "class": "error-message-reports-wrong-config-field",
+  "category": "error-handling",
+  "trigger": "error text names configured scheduler instead requested explicit type",
+  "guard_missing": "include the actual scheduler_type argument in error message",
+  "root_cause": "Error text names configured scheduler instead requested explicit type",
+  "example": "misconfiguration error points at wrong learning rate scheduler setting",
+  "fix_example": "Include the actual scheduler_type argument in error message",
+  "trap": "explicit type always equals config field when used",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "RUCAIBox/RecBole3.0",
+    "pr_number": 20,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/RUCAIBox/RecBole3.0/pull/20#discussion_r3397236596 at src/recbole3/model/etegrec/trainer.py:469.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

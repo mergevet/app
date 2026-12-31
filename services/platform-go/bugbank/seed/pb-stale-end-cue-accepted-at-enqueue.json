@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-end-cue-accepted-at-enqueue",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stale-end-cue-accepted-at-enqueue",
+  "category": "data-integrity",
+  "trigger": "end cue validated late when worker runs",
+  "guard_missing": "validate cue at enqueue time",
+  "root_cause": "End cue validated late when worker runs",
+  "example": "stale end cue cuts off newer recording",
+  "fix_example": "Validate cue at enqueue time",
+  "trap": "single recording active at time",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "getdictus/dictus-desktop",
+    "pr_number": 143,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Pivii (MIT); verbatim comment not stored. Source: https://github.com/getdictus/dictus-desktop/pull/143#discussion_r5054103089 at src-tauri/src/actions.rs:298.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

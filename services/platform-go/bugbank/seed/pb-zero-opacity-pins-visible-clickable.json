@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zero-opacity-pins-visible-clickable",
+  "bank": "production",
+  "language": "Python",
+  "class": "zero-opacity-pins-visible-clickable",
+  "category": "ui-state",
+  "trigger": "overlay pins at zero opacity still visible and clickable",
+  "guard_missing": "hide pins with zero opacity from rendering and hits",
+  "root_cause": "Overlay pins at zero opacity still visible and clickable",
+  "example": "invisible saved comment blocks map clicks",
+  "fix_example": "Hide pins with zero opacity from rendering and hits",
+  "trap": "opacity always above zero",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jdilla1277/agentcad",
+    "pr_number": 337,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jdilla1277 (Apache-2.0); verbatim comment not stored. Source: https://github.com/jdilla1277/agentcad/pull/337#discussion_r4884942265 at src/agentcad/commands/view.py:2295.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

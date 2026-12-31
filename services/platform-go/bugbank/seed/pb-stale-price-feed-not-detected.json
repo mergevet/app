@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-price-feed-not-detected",
+  "bank": "production",
+  "language": "Python",
+  "class": "stale-price-feed-not-detected",
+  "category": "data-integrity",
+  "trigger": "stale feed stays tradable until status changes",
+  "guard_missing": "detect staleness using freshness timestamp",
+  "root_cause": "Stale feed stays tradable until status changes",
+  "example": "old price still used as live quote",
+  "fix_example": "Detect staleness using freshness timestamp",
+  "trap": "status always updated on staleness",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pyth-network/pyth-observer",
+    "pr_number": 46,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ali-behjati (NOASSERTION); verbatim comment not stored. Source: https://github.com/pyth-network/pyth-observer/pull/46#discussion_r1063510662 at pyth_observer/check/price_feed.py:69.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

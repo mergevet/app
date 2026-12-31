@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ogg-container-magic-misdetects-codec",
+  "bank": "production",
+  "language": "Go",
+  "class": "ogg-container-magic-misdetects-codec",
+  "category": "api-contract",
+  "trigger": "codec detected from container magic only",
+  "guard_missing": "inspect codec inside ogg container",
+  "root_cause": "Codec detected from container magic only",
+  "example": "ogg flac treated as wrong format",
+  "fix_example": "Inspect codec inside ogg container",
+  "trap": "files only opus in ogg",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "BrOrlandi/whatsapp-mcp-local",
+    "pr_number": 16,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by BrOrlandi (MIT); verbatim comment not stored. Source: https://github.com/BrOrlandi/whatsapp-mcp-local/pull/16#discussion_r4673192093 at internal/mcp/handlers.go:821.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

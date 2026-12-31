@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stop-returns-while-writer-alive",
+  "bank": "production",
+  "language": "Python",
+  "class": "stop-returns-while-writer-alive",
+  "category": "data-integrity",
+  "trigger": "drain timeout expires while background writer still mutating state",
+  "guard_missing": "wait for writer stop or report failure to caller",
+  "root_cause": "Drain timeout expires while background writer still mutating state",
+  "example": "stop returns success while writer still publishes files",
+  "fix_example": "Wait for writer stop or report failure to caller",
+  "trap": "writer finish synchronous before stop returns",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "acq4/acq4",
+    "pr_number": 599,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/acq4/acq4/pull/599#discussion_r4354608455 at acq4/util/multipatch_log_writer.py:222.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

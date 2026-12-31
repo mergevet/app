@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-electron-resumable-interruption-ignored",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "electron-resumable-interruption-ignored",
+  "category": "error-handling",
+  "trigger": "interrupted status reported without error so resume skipped",
+  "guard_missing": "handle interrupted state in download completion",
+  "root_cause": "Interrupted status reported without error so resume skipped",
+  "example": "resumable interruption treated as success",
+  "fix_example": "Handle interrupted state in download completion",
+  "trap": "interruptions reported via error channel",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rommapp/desktop",
+    "pr_number": 61,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/rommapp/desktop/pull/61#discussion_r4552028330 at src/main/page-downloads.ts:53.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

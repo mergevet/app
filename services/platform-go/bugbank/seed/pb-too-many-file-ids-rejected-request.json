@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-too-many-file-ids-rejected-request",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "too-many-file-ids-rejected-request",
+  "category": "api-contract",
+  "trigger": "request with over ten thousand file ids rejected",
+  "guard_missing": "chunk file id validation",
+  "root_cause": "Request with over ten thousand file ids rejected",
+  "example": "valid large request rejected entirely",
+  "fix_example": "Chunk file id validation",
+  "trap": "requests have few file ids",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rommapp/desktop",
+    "pr_number": 65,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/rommapp/desktop/pull/65#discussion_r4559496990 at src/main/installs/plan.ts:33.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

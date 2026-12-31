@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-filter-map-silently-drops-invalid-arguments",
+  "bank": "production",
+  "language": "Rust",
+  "class": "filter-map-silently-drops-invalid-arguments",
+  "category": "error-handling",
+  "trigger": "non-numeric argument filtered out shifting remaining positional arguments",
+  "guard_missing": "reject unparseable argument with clear error instead of dropping",
+  "root_cause": "Non-numeric argument filtered out shifting remaining positional arguments",
+  "example": "add command receives wrong operand count after invalid token dropped",
+  "fix_example": "Reject unparseable argument with clear error instead of dropping",
+  "trap": "extra arguments intentionally ignored by CLI contract",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "WasmEdge/wasmedge-rust-sdk",
+    "pr_number": 138,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/WasmEdge/wasmedge-rust-sdk/pull/138#discussion_r2778496991 at examples/run_wasm.rs:78. Merged near-duplicate pattern: Generalized pattern from public PR review comment by c-r-lewis (MIT); verbatim comment not stored. Source: https://github.com/do-2k25-28/Barenetes/pull/60#discussion_r3856921526 at api/src/store.rs:200.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

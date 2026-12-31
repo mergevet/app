@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-prefix-discarded-when-bucket-empty",
+  "bank": "production",
+  "language": "Rust",
+  "class": "prefix-discarded-when-bucket-empty",
+  "category": "api-contract",
+  "trigger": "nonempty prefix dropped when bucket omitted",
+  "guard_missing": "reject or combine prefix with empty bucket",
+  "root_cause": "Nonempty prefix dropped when bucket omitted",
+  "example": "filtered listing silently ignores prefix",
+  "fix_example": "Reject or combine prefix with empty bucket",
+  "trap": "bucket always provided",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rustfs/mcp",
+    "pr_number": 117,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rustfs/mcp/pull/117#discussion_r4812132397 at src/server/mod.rs:7617.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

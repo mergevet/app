@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tls-errors-misclassified-as-retryable",
+  "bank": "production",
+  "language": "Go",
+  "class": "tls-errors-misclassified-as-retryable",
+  "category": "error-handling",
+  "trigger": "url.Error satisfies net.Error so certificate failure treated retryable",
+  "guard_missing": "inspect wrapped error cause and exclude TLS failures",
+  "root_cause": "Url.Error satisfies net.Error so certificate failure treated retryable",
+  "example": "certificate mismatch tells operator to rerun put again pointlessly",
+  "fix_example": "Inspect wrapped error cause and exclude TLS failures",
+  "trap": "all transport errors safe to retry because put idempotent",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Runware/runware-cli",
+    "pr_number": 255,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by danmrichards (MIT); verbatim comment not stored. Source: https://github.com/Runware/runware-cli/pull/255#discussion_r5003143765 at internal/volumes/put/run.go:241.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

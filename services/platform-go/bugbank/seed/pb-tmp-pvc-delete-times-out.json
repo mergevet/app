@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tmp-pvc-delete-times-out",
+  "bank": "production",
+  "language": "Go",
+  "class": "tmp-pvc-delete-times-out",
+  "category": "concurrency",
+  "trigger": "deleting two pvcs exceeds function timeout",
+  "guard_missing": "delete pvcs concurrently or extend timeout",
+  "root_cause": "Deleting two pvcs exceeds function timeout",
+  "example": "two pvc cleanup times out",
+  "fix_example": "Delete pvcs concurrently or extend timeout",
+  "trap": "single pvc per test",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "replicatedhq/pvmigrate",
+    "pr_number": 139,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ricardomaraschini (Apache-2.0); verbatim comment not stored. Source: https://github.com/replicatedhq/pvmigrate/pull/139#discussion_r1044292414 at pkg/preflight/validate.go:297.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

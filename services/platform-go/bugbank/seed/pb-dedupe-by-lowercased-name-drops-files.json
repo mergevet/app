@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dedupe-by-lowercased-name-drops-files",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "dedupe-by-lowercased-name-drops-files",
+  "category": "data-integrity",
+  "trigger": "dedupe lowercased file names collapses distinct case files",
+  "guard_missing": "dedupe by full path preserving case",
+  "root_cause": "Dedupe lowercased file names collapses distinct case files",
+  "example": "level file lost from listing",
+  "fix_example": "Dedupe by full path preserving case",
+  "trap": "filenames all distinct lowercase",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rommapp/desktop",
+    "pr_number": 58,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/rommapp/desktop/pull/58#discussion_r4518887454 at src/main/discs/sync.ts:110.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

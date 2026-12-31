@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unreachable-warning-hides-recoverable-source-error",
+  "bank": "production",
+  "language": "Go",
+  "class": "unreachable-warning-hides-recoverable-source-error",
+  "category": "error-handling",
+  "trigger": "file source load failure reported as impossible warning",
+  "guard_missing": "return wrapped error for recoverable load failure",
+  "root_cause": "File source load failure reported as impossible warning",
+  "example": "permission error logged as should never happen",
+  "fix_example": "Return wrapped error for recoverable load failure",
+  "trap": "file sources always local readable files",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "JM-Lemmi/ical-relay",
+    "pr_number": 281,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by JM-Lemmi (AGPL-3.0); verbatim comment not stored. Source: https://github.com/JM-Lemmi/ical-relay/pull/281#discussion_r1914731530 at cmd/ical-relay/profiles.go:77.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sidecar-open-failure-skips-cleanup",
+  "bank": "production",
+  "language": "Python",
+  "class": "sidecar-open-failure-skips-cleanup",
+  "category": "resource-lifecycle",
+  "trigger": "sidecar init raises after event log already opened",
+  "guard_missing": "clean up opened log when start fails",
+  "root_cause": "Sidecar init raises after event log already opened",
+  "example": "failed start leaves event log file open",
+  "fix_example": "Clean up opened log when start fails",
+  "trap": "sidecar opened before any other resource",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "acq4/acq4",
+    "pr_number": 599,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/acq4/acq4/pull/599#discussion_r4354608431 at acq4/util/multipatch_log_recorder.py:119.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

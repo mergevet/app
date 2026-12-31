@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sleep-loop-blocks-graceful-shutdown",
+  "bank": "production",
+  "language": "Python",
+  "class": "sleep-loop-blocks-graceful-shutdown",
+  "category": "resource-lifecycle",
+  "trigger": "server loop sleeps one hour ignoring shutdown signal",
+  "guard_missing": "wait on shutdown event instead of long sleep loop",
+  "root_cause": "Server loop sleeps one hour ignoring shutdown signal",
+  "example": "stop request waits an hour because loop cannot observe cancellation",
+  "fix_example": "Wait on shutdown event instead of long sleep loop",
+  "trap": "loop sleeps short intervals checking stop flag",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pyth-network/pyth-observer",
+    "pr_number": 90,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/pyth-network/pyth-observer/pull/90#discussion_r2398956724 at pyth_observer/health_server.py:28.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

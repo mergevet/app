@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-chunk-listener-not-recorded",
+  "bank": "production",
+  "language": "Python",
+  "class": "failed-chunk-listener-not-recorded",
+  "category": "error-handling",
+  "trigger": "failed chunk listener disabled without recording error",
+  "guard_missing": "add failed listener error to partial result errors",
+  "root_cause": "Failed chunk listener disabled without recording error",
+  "example": "chunk failure silently missing from task errors",
+  "fix_example": "Add failed listener error to partial result errors",
+  "trap": "listener failure raises elsewhere",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "acq4/acq4",
+    "pr_number": 652,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/acq4/acq4/pull/652#discussion_r4759273744 at acq4/devices/NiDAQ/nidaq.py:290.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ended-job-without-executions-treated-queued",
+  "bank": "production",
+  "language": "Go",
+  "class": "ended-job-without-executions-treated-queued",
+  "category": "api-contract",
+  "trigger": "ended job with zero executions polled as if still queued",
+  "guard_missing": "check terminal phase before waiting for executions",
+  "root_cause": "Ended job with zero executions polled as if still queued",
+  "example": "cancelled queued job rerun waits full timeout then claims running",
+  "fix_example": "Check terminal phase before waiting for executions",
+  "trap": "ended jobs always have at least one execution record",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CircleCI-Public/circleci-cli",
+    "pr_number": 2001,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by alexandrahsu-eng (MIT); verbatim comment not stored. Source: https://github.com/CircleCI-Public/circleci-cli/pull/2001#discussion_r4604024440 at internal/jobssh/jobssh.go:237.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

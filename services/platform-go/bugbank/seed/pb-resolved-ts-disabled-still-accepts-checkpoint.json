@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-resolved-ts-disabled-still-accepts-checkpoint",
+  "bank": "production",
+  "language": "Rust",
+  "class": "resolved-ts-disabled-still-accepts-checkpoint",
+  "category": "data-integrity",
+  "trigger": "resolved ts disabled while cdc enabled on upgraded follower",
+  "guard_missing": "reject old checkpoints when resolved ts disabled",
+  "root_cause": "Resolved ts disabled while cdc enabled on upgraded follower",
+  "example": "follower accepts stale checkpoint after upgrade",
+  "fix_example": "Reject old checkpoints when resolved ts disabled",
+  "trap": "feature toggles always consistent",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pingcap/ticse",
+    "pr_number": 7445,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by BusyJay (Apache-2.0); verbatim comment not stored. Source: https://github.com/pingcap/ticse/pull/7445#discussion_r5108574951 at components/cloud_server/src/tikv_server.rs:1030.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-early-gate-return-hardcodes-failure-status",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "early-gate-return-hardcodes-failure-status",
+  "category": "error-handling",
+  "trigger": "early return hardcodes schema invalid status for valid inputs",
+  "guard_missing": "continue to real classification path after config gates",
+  "root_cause": "Early return hardcodes schema invalid status for valid inputs",
+  "example": "valid crabtrap input always reported payload schema invalid",
+  "fix_example": "Continue to real classification path after config gates",
+  "trap": "stub function intentionally unreleased behind disabled flag",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "racecraft-lab/paddock-prototype",
+    "pr_number": 92,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/racecraft-lab/paddock-prototype/pull/92#discussion_r3471085176 at src/lib/crabtrap-adapter.ts:88.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

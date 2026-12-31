@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hidden-nested-resource-missing-from-groups",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "hidden-nested-resource-missing-from-groups",
+  "category": "api-contract",
+  "trigger": "resource marked hidden when grouped wins match then omitted",
+  "guard_missing": "hide from groups only after parent group retained",
+  "root_cause": "Resource marked hidden when grouped wins match then omitted",
+  "example": "nested resource disappears under type grouping",
+  "fix_example": "Hide from groups only after parent group retained",
+  "trap": "hidden resources have no visible parent",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/vscode-azureresourcegroups",
+    "pr_number": 1991,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/vscode-azureresourcegroups/pull/1991#discussion_r4395446901 at src/tree/azure/SubscriptionItem.ts:56.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

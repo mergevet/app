@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-list-tools-runs-without-timeout",
+  "bank": "production",
+  "language": "Rust",
+  "class": "list-tools-runs-without-timeout",
+  "category": "concurrency",
+  "trigger": "list tools call outside configured timeout",
+  "guard_missing": "wrap every server call with timeout",
+  "root_cause": "List tools call outside configured timeout",
+  "example": "unresponsive server hangs tool listing",
+  "fix_example": "Wrap every server call with timeout",
+  "trap": "list tools answers instantly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "linkerdog/rara",
+    "pr_number": 888,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/linkerdog/rara/pull/888#discussion_r4053158890 at crates/rara-mcp-client/src/lib.rs:98.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

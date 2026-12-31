@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cache-purge-url-mismatch",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "cache-purge-url-mismatch",
+  "category": "data-integrity",
+  "trigger": "purge key built from base url different from stored key",
+  "guard_missing": "share cache key builder between write and purge",
+  "root_cause": "Purge key built from base url different from stored key",
+  "example": "purge misses cached entries under alternate url",
+  "fix_example": "Share cache key builder between write and purge",
+  "trap": "single base url configured",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "web3bio/web3bio-profile-api",
+    "pr_number": 399,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/web3bio/web3bio-profile-api/pull/399#discussion_r3278061065 at app/api/refresh/[id]/route.ts:58.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

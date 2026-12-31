@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hardcoded-link-lib-bypasses-override",
+  "bank": "production",
+  "language": "Rust",
+  "class": "hardcoded-link-lib-bypasses-override",
+  "category": "api-contract",
+  "trigger": "fmt static library found but build script hard-codes dylib link",
+  "guard_missing": "honor library override when fmt library exists",
+  "root_cause": "Fmt static library found but build script hard-codes dylib link",
+  "example": "vendored static fmt ignored in favor of system dylib",
+  "fix_example": "Honor library override when fmt library exists",
+  "trap": "pkg-config override always set",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "WasmEdge/wasmedge-rust-sdk",
+    "pr_number": 138,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/WasmEdge/wasmedge-rust-sdk/pull/138#discussion_r2778496978 at crates/wasmedge-sys/build.rs:108.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

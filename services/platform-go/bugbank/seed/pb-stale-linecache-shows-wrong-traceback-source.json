@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-linecache-shows-wrong-traceback-source",
+  "bank": "production",
+  "language": "Python",
+  "class": "stale-linecache-shows-wrong-traceback-source",
+  "category": "data-integrity",
+  "trigger": "reloading edited module leaves cached linecache entry for traceback",
+  "guard_missing": "invalidate linecache entry when reloading module source",
+  "root_cause": "Reloading edited module leaves cached linecache entry for traceback",
+  "example": "same-size edited helper reports old source in traceback",
+  "fix_example": "Invalidate linecache entry when reloading module source",
+  "trap": "module never reloaded or source unchanged",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jdilla1277/agentcad",
+    "pr_number": 287,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jdilla1277 (Apache-2.0); verbatim comment not stored. Source: https://github.com/jdilla1277/agentcad/pull/287#discussion_r4542364430 at src/agentcad/project_imports.py:60.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

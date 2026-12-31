@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shared-fade-cannot-meet-criteria",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "shared-fade-cannot-meet-criteria",
+  "category": "api-contract",
+  "trigger": "shared fade too short to cover required fade duration",
+  "guard_missing": "derive fade duration from criteria",
+  "root_cause": "Shared fade too short to cover required fade duration",
+  "example": "acceptance fade test fails",
+  "fix_example": "Derive fade duration from criteria",
+  "trap": "fade checked only for non-shared path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "getdictus/dictus-desktop",
+    "pr_number": 140,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Pivii (MIT); verbatim comment not stored. Source: https://github.com/getdictus/dictus-desktop/pull/140#discussion_r5045299974 at src/overlay/RecordingOverlay.tsx:388.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

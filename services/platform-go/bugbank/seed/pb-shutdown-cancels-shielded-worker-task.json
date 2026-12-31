@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shutdown-cancels-shielded-worker-task",
+  "bank": "production",
+  "language": "Python",
+  "class": "shutdown-cancels-shielded-worker-task",
+  "category": "resource-lifecycle",
+  "trigger": "loop shutdown cancels shielded task during synchronous worker",
+  "guard_missing": "release turn state after worker actually completes",
+  "root_cause": "Loop shutdown cancels shielded task during synchronous worker",
+  "example": "mount turn freed while worker still running",
+  "fix_example": "Release turn state after worker actually completes",
+  "trap": "worker finishes before loop shutdown begins",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/agent-framework",
+    "pr_number": 10967,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/agent-framework/pull/10967#discussion_r5099086928 at python/packages/monty/agent_framework_monty/_execute_code_tool.py:229.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

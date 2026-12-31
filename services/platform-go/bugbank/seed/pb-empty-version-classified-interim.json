@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-version-classified-interim",
+  "bank": "production",
+  "language": "Python",
+  "class": "empty-version-classified-interim",
+  "category": "api-contract",
+  "trigger": "empty version falls back to interim line",
+  "guard_missing": "treat missing version as invalid or different line",
+  "root_cause": "Empty version falls back to interim line",
+  "example": "row without version misclassified as interim",
+  "fix_example": "Treat missing version as invalid or different line",
+  "trap": "version always present in input",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "canonical/ubuntu-pro-client",
+    "pr_number": 3666,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/canonical/ubuntu-pro-client/pull/3666#discussion_r4791522309 at features/tools/suite/releases.py:88.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

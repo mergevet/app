@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-blocking-cloud-poll-blocks-event-loop",
+  "bank": "production",
+  "language": "Python",
+  "class": "blocking-cloud-poll-blocks-event-loop",
+  "category": "concurrency",
+  "trigger": "synchronous cloud polling runs directly on event loop",
+  "guard_missing": "dispatch blocking tool work to worker thread",
+  "root_cause": "Synchronous cloud polling runs directly on event loop",
+  "example": "no-section-flip without section argument enables sectioning",
+  "fix_example": "Dispatch blocking tool work to worker thread",
+  "trap": "tool handlers async and offload blocking calls",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jdilla1277/agentcad",
+    "pr_number": 245,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jdilla1277 (Apache-2.0); verbatim comment not stored. Source: https://github.com/jdilla1277/agentcad/pull/245#discussion_r4376765519 at src/agentcad/mcp/server.py:42.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

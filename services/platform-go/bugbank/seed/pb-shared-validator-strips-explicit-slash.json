@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shared-validator-strips-explicit-slash",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "shared-validator-strips-explicit-slash",
+  "category": "api-contract",
+  "trigger": "validator strips trailing slash from explicit root url",
+  "guard_missing": "preserve url path when slash is significant",
+  "root_cause": "Validator strips trailing slash from explicit root url",
+  "example": "root path url normalized to different endpoint",
+  "fix_example": "Preserve url path when slash is significant",
+  "trap": "urls never end with bare slash",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "drasi-project/drasi-server",
+    "pr_number": 205,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/drasi-project/drasi-server/pull/205#discussion_r4058489142 at dev-tools/react/src/client/resources.ts:34.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

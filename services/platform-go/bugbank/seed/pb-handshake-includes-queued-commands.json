@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-handshake-includes-queued-commands",
+  "bank": "production",
+  "language": "Python",
+  "class": "handshake-includes-queued-commands",
+  "category": "api-contract",
+  "trigger": "handshake command list includes broker queued commands",
+  "guard_missing": "filter queue-aware commands in handshake too",
+  "root_cause": "Handshake command list includes broker queued commands",
+  "example": "stale queued command executed at handshake",
+  "fix_example": "Filter queue-aware commands in handshake too",
+  "trap": "queue empty at handshake in tests",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lmwilki/civ6-mcp",
+    "pr_number": 61,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/lmwilki/civ6-mcp/pull/61#discussion_r5099740515 at src/civ_mcp/connection.py:84.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python",
+      "protocol-spec"
+    ]
+  }
+}

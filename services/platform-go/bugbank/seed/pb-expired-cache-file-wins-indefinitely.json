@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-expired-cache-file-wins-indefinitely",
+  "bank": "production",
+  "language": "Rust",
+  "class": "expired-cache-file-wins-indefinitely",
+  "category": "data-integrity",
+  "trigger": "deserializable cache ignores ttl on every non-session read",
+  "guard_missing": "enforce freshness ttl before trusting cached snapshot",
+  "root_cause": "Deserializable cache ignores ttl on every non-session read",
+  "example": "upgraded adapter keeps using stale model choices",
+  "fix_example": "Enforce freshness ttl before trusting cached snapshot",
+  "trap": "cache bypassed for volatile settings reads",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "apilots/talos",
+    "pr_number": 330,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by xuvyn (MIT); verbatim comment not stored. Source: https://github.com/apilots/talos/pull/330#discussion_r4988215726 at talos-rs/crates/agent/provider-acp/src/lib.rs:292.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

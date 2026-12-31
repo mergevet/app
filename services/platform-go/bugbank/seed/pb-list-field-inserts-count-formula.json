@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-list-field-inserts-count-formula",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "list-field-inserts-count-formula",
+  "category": "ui-state",
+  "trigger": "list field picked inserts count formula instead of list",
+  "guard_missing": "share single pick handler using correct expression",
+  "root_cause": "List field picked inserts count formula instead of list",
+  "example": "count expression inserted where list value expected",
+  "fix_example": "Share single pick handler using correct expression",
+  "trap": "scalar fields only tested",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shipmnts/editor-hub",
+    "pr_number": 41,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gourav-modi (unknown); verbatim comment not stored. Source: https://github.com/shipmnts/editor-hub/pull/41#discussion_r5095441764 at src/template-builder/fields.tsx:461.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

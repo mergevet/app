@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pool-omitted-requires-pool-param",
+  "bank": "production",
+  "language": "Rust",
+  "class": "pool-omitted-requires-pool-param",
+  "category": "api-contract",
+  "trigger": "omitted pool documented to query all rejected",
+  "guard_missing": "handle missing pool as all pools",
+  "root_cause": "Omitted pool documented to query all rejected",
+  "example": "status query without pool returns error",
+  "fix_example": "Handle missing pool as all pools",
+  "trap": "pool always specified",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rustfs/mcp",
+    "pr_number": 117,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rustfs/mcp/pull/117#discussion_r4812132531 at src/server/mod.rs:9566.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

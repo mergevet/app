@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hardcoded-user-path-in-script",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "hardcoded-user-path-in-script",
+  "category": "api-contract",
+  "trigger": "script defaults to user-specific absolute database path",
+  "guard_missing": "derive paths from environment or command arguments",
+  "root_cause": "Script defaults to user-specific absolute database path",
+  "example": "running harness on another machine opens wrong or missing database",
+  "fix_example": "Derive paths from environment or command arguments",
+  "trap": "path patched by deployment environment variable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "racecraft-lab/paddock-prototype",
+    "pr_number": 73,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/racecraft-lab/paddock-prototype/pull/73#discussion_r3345408379 at scripts/spec-013d/hal-target-uat.cjs:10.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

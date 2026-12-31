@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-settings-silently-dropped-on-resave",
+  "bank": "production",
+  "language": "Python",
+  "class": "settings-silently-dropped-on-resave",
+  "category": "error-handling",
+  "trigger": "resave drops active bessel or pointwise settings",
+  "guard_missing": "serialize all active filter settings when saving",
+  "root_cause": "Resave drops active bessel or pointwise settings",
+  "example": "butterworth settings disappear after protocol resave",
+  "fix_example": "Serialize all active filter settings when saving",
+  "trap": "only default settings exercised",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "acq4/acq4",
+    "pr_number": 652,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/acq4/acq4/pull/652#discussion_r4759273453 at acq4/devices/NiDAQ/taskGUI.py:51.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-origin-header-bypasses-role-check",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "origin-header-bypasses-role-check",
+  "category": "security",
+  "trigger": "role check bypassed by spoofed origin referer headers",
+  "guard_missing": "enforce auth server side not origin",
+  "root_cause": "Role check bypassed by spoofed origin referer headers",
+  "example": "forged origin passes wallet role check",
+  "fix_example": "Enforce auth server side not origin",
+  "trap": "browsers set origin automatically",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "web3bio/web3bio-profile-api",
+    "pr_number": 378,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/web3bio/web3bio-profile-api/pull/378#discussion_r2950439584 at worker.js:116.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "http-header-trust"
+    ]
+  }
+}

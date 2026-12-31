@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-request-controls-serialized-independently",
+  "bank": "production",
+  "language": "Rust",
+  "class": "request-controls-serialized-independently",
+  "category": "api-contract",
+  "trigger": "request controls serialized separately producing invalid config",
+  "guard_missing": "serialize controls together with mutual validation",
+  "root_cause": "Request controls serialized separately producing invalid config",
+  "example": "valid combined config rejected by api",
+  "fix_example": "Serialize controls together with mutual validation",
+  "trap": "only one control set at time",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "linkerdog/rara",
+    "pr_number": 896,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/linkerdog/rara/pull/896#discussion_r4078977450 at src/llm/deepseek_anthropic.rs:198.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

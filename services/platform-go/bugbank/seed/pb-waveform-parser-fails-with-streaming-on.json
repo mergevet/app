@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-waveform-parser-fails-with-streaming-on",
+  "bank": "production",
+  "language": "Python",
+  "class": "waveform-parser-fails-with-streaming-on",
+  "category": "api-contract",
+  "trigger": "binary waveform parser assumes streaming disabled",
+  "guard_missing": "support streaming mode in parser",
+  "root_cause": "Binary waveform parser assumes streaming disabled",
+  "example": "streaming scope capture fails to parse",
+  "fix_example": "Support streaming mode in parser",
+  "trap": "tests only run with streaming off",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "labrad/servers",
+    "pr_number": 377,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by brooksfoxen (unknown); verbatim comment not stored. Source: https://github.com/labrad/servers/pull/377#discussion_r83484573 at oscilloscope/agilent.py:170.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

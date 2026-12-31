@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-merge-drops-server-cursor",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "merge-drops-server-cursor",
+  "category": "data-integrity",
+  "trigger": "initial merge of cached tail with server page overwrites cursor",
+  "guard_missing": "preserve server nextCursor when merging disjoint page ranges",
+  "root_cause": "Initial merge of cached tail with server page overwrites cursor",
+  "example": "cached terminal item plus first page yields null cursor hiding gap",
+  "fix_example": "Preserve server nextCursor when merging disjoint page ranges",
+  "trap": "cache empty so server page replaces history directly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "apilots/talos",
+    "pr_number": 350,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by xuvyn (MIT); verbatim comment not stored. Source: https://github.com/apilots/talos/pull/350#discussion_r5054219534 at talos-app/web/src/features/chat/session-history-pages.ts:28. Merged near-duplicate pattern: Generalized pattern from public PR review comment by xuvyn (MIT); verbatim comment not stored. Source: https://github.com/apilots/talos/pull/350#discussion_r5054147519 at talos-app/web/src/features/chat/hooks/useSessionTimelineEvents.ts:254.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

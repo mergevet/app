@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-es-concurrency-bypasses-db-pool",
+  "bank": "production",
+  "language": "Python",
+  "class": "es-concurrency-bypasses-db-pool",
+  "category": "concurrency",
+  "trigger": "concurrency limited on pool while other queries bypass the limit",
+  "guard_missing": "route all elasticsearch calls through bounded pool",
+  "root_cause": "Concurrency limited on pool while other queries bypass the limit",
+  "example": "related media queries exceed configured concurrency",
+  "fix_example": "Route all elasticsearch calls through bounded pool",
+  "trap": "only one query path exercised in load test",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "WordPress/openverse",
+    "pr_number": 5677,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/WordPress/openverse/pull/5677#discussion_r4458273730 at api/conf/settings/elasticsearch.py:42.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

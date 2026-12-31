@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-payment-term-incompatible-with-cash-rounding",
+  "bank": "production",
+  "language": "Python",
+  "class": "payment-term-incompatible-with-cash-rounding",
+  "category": "data-integrity",
+  "trigger": "payment term selected on invoice with automatic cash rounding",
+  "guard_missing": "call super compute and only recompute dates and extra amounts",
+  "root_cause": "Payment term selected on invoice with automatic cash rounding",
+  "example": "selecting payment term fails with not compatible error",
+  "fix_example": "Call super compute and only recompute dates and extra amounts",
+  "trap": "invoices without cash rounding rule",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OCA/account-payment",
+    "pr_number": 987,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by cristina-hidalgo-tecnativa (AGPL-3.0); verbatim comment not stored. Source: https://github.com/OCA/account-payment/pull/987#discussion_r4421858793 at account_payment_term_extension/models/account_payment_term.py:91.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

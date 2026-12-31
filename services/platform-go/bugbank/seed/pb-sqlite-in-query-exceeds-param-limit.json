@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sqlite-in-query-exceeds-param-limit",
+  "bank": "production",
+  "language": "Rust",
+  "class": "sqlite-in-query-exceeds-param-limit",
+  "category": "api-contract",
+  "trigger": "single in query exceeds sqlite parameter limit",
+  "guard_missing": "chunk queries to stay under bind limit",
+  "root_cause": "Single in query exceeds sqlite parameter limit",
+  "example": "large id batch fails query",
+  "fix_example": "Chunk queries to stay under bind limit",
+  "trap": "id batches small in tests",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "element-hq/neutrino",
+    "pr_number": 12,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/element-hq/neutrino/pull/12#discussion_r3266960876 at crates/neutrino-store-sqlite/src/store/events.rs:115.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

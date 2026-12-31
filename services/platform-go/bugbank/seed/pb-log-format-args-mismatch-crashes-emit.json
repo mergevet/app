@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-log-format-args-mismatch-crashes-emit",
+  "bank": "production",
+  "language": "Python",
+  "class": "log-format-args-mismatch-crashes-emit",
+  "category": "error-handling",
+  "trigger": "exception object passed to integer format specifier breaks logging emit",
+  "guard_missing": "order logging arguments to match format placeholders",
+  "root_cause": "Exception object passed to integer format specifier breaks logging emit",
+  "example": "long poll failure log raises format type error losing error report",
+  "fix_example": "Order logging arguments to match format placeholders",
+  "trap": "logging configured to catch and ignore format errors",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "PelionIoT/mbed-cloud-sdk-python",
+    "pr_number": 323,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by alexl0gan (Apache-2.0); verbatim comment not stored. Source: https://github.com/PelionIoT/mbed-cloud-sdk-python/pull/323#discussion_r259922709 at src/mbed_cloud/connect/notifications.py:241.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

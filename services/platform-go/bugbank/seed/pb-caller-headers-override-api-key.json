@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-caller-headers-override-api-key",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "caller-headers-override-api-key",
+  "category": "security",
+  "trigger": "caller supplied headers spread after api key",
+  "guard_missing": "prevent caller headers overriding auth key",
+  "root_cause": "Caller supplied headers spread after api key",
+  "example": "custom api key header replaces server key",
+  "fix_example": "Prevent caller headers overriding auth key",
+  "trap": "callers never pass auth headers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "web3bio/web3bio-profile-api",
+    "pr_number": 380,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/web3bio/web3bio-profile-api/pull/380#discussion_r2985449712 at utils/test-utils.ts:11.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "http-header-trust"
+    ]
+  }
+}

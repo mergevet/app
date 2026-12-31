@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stalled-handoff-recorded-as-successful-evidence",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "stalled-handoff-recorded-as-successful-evidence",
+  "category": "data-integrity",
+  "trigger": "stalled remediation handoff still writes successful triage outcome artifact",
+  "guard_missing": "record success only after successor handoff completes",
+  "root_cause": "Stalled remediation handoff still writes successful triage outcome artifact",
+  "example": "missing assignee freezes pilot evidence claiming triage success",
+  "fix_example": "Record success only after successor handoff completes",
+  "trap": "triage outcome describes classification not handoff completion",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "racecraft-lab/paddock-prototype",
+    "pr_number": 43,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by fgabelmannjr (MIT); verbatim comment not stored. Source: https://github.com/racecraft-lab/paddock-prototype/pull/43#discussion_r3251351248 at src/lib/task-dispatch.ts:312.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

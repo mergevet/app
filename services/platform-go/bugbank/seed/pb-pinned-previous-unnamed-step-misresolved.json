@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pinned-previous-unnamed-step-misresolved",
+  "bank": "production",
+  "language": "Python",
+  "class": "pinned-previous-unnamed-step-misresolved",
+  "category": "api-contract",
+  "trigger": "previous pin on unnamed step resolves across revisions",
+  "guard_missing": "key pins by step identity not index",
+  "root_cause": "Previous pin on unnamed step resolves across revisions",
+  "example": "previous pin attaches to wrong revision step",
+  "fix_example": "Key pins by step identity not index",
+  "trap": "steps named and stable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jdilla1277/agentcad",
+    "pr_number": 337,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jdilla1277 (Apache-2.0); verbatim comment not stored. Source: https://github.com/jdilla1277/agentcad/pull/337#discussion_r4884942259 at src/agentcad/commands/view.py:1683.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sentinel-none-key-check-mismatch",
+  "bank": "production",
+  "language": "Python",
+  "class": "sentinel-none-key-check-mismatch",
+  "category": "api-contract",
+  "trigger": "None key existence checked in ideal or nadir",
+  "guard_missing": "use proper membership test for unset sentinel",
+  "root_cause": "None key existence checked in ideal or nadir",
+  "example": "problem with missing ideal key misclassified",
+  "fix_example": "Use proper membership test for unset sentinel",
+  "trap": "ideal values always keys",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "industrial-optimization-group/DESDEO",
+    "pr_number": 550,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gialmisi (MIT); verbatim comment not stored. Source: https://github.com/industrial-optimization-group/DESDEO/pull/550#discussion_r3496909272 at desdeo/mcdm/cumulus.py:586.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

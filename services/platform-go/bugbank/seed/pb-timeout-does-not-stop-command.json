@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-timeout-does-not-stop-command",
+  "bank": "production",
+  "language": "Python",
+  "class": "timeout-does-not-stop-command",
+  "category": "concurrency",
+  "trigger": "request silence timeout returns without stopping running command",
+  "guard_missing": "cancel underlying command when request abandoned",
+  "root_cause": "Request silence timeout returns without stopping running command",
+  "example": "abandoned game command blocks next client action",
+  "fix_example": "Cancel underlying command when request abandoned",
+  "trap": "command stops itself after timeout internally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lmwilki/civ6-mcp",
+    "pr_number": 61,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/lmwilki/civ6-mcp/pull/61#discussion_r5099585145 at src/civ_mcp/tuner_broker.py:283.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

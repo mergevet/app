@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-per-word-validation-repeats-error",
+  "bank": "production",
+  "language": "Rust",
+  "class": "per-word-validation-repeats-error",
+  "category": "api-contract",
+  "trigger": "hash type validated inside per-word loop",
+  "guard_missing": "validate hash type once before iterating words",
+  "root_cause": "Hash type validated inside per-word loop",
+  "example": "error message repeated for every word candidate",
+  "fix_example": "Validate hash type once before iterating words",
+  "trap": "wordlist contains only one word",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Erikgavs/brutecraber",
+    "pr_number": 19,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Erikgavs/brutecraber/pull/19#discussion_r2996644429 at src/cracker.rs:220.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

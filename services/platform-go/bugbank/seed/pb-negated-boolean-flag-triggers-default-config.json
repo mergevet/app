@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-negated-boolean-flag-triggers-default-config",
+  "bank": "production",
+  "language": "Python",
+  "class": "negated-boolean-flag-triggers-default-config",
+  "category": "api-contract",
+  "trigger": "supplying a negated CLI flag alone enables sectioning with defaults",
+  "guard_missing": "separate flag presence from enabled state and reset config",
+  "root_cause": "Supplying a negated CLI flag alone enables sectioning with defaults",
+  "example": "no-section-flip without section argument enables sectioning",
+  "fix_example": "Separate flag presence from enabled state and reset config",
+  "trap": "options replaced atomically from parsed defaults per call",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jdilla1277/agentcad",
+    "pr_number": 338,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jdilla1277 (Apache-2.0); verbatim comment not stored. Source: https://github.com/jdilla1277/agentcad/pull/338#discussion_r4899456418 at src/agentcad/viewer_config.py:443.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

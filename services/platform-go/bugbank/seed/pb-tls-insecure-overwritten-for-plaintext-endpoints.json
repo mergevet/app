@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-tls-insecure-overwritten-for-plaintext-endpoints",
+  "bank": "production",
+  "language": "Rust",
+  "class": "tls-insecure-overwritten-for-plaintext-endpoints",
+  "category": "security",
+  "trigger": "tls assignment overwrites insecure setting on plaintext endpoint",
+  "guard_missing": "set insecure only once from final tls config",
+  "root_cause": "Tls assignment overwrites insecure setting on plaintext endpoint",
+  "example": "plaintext endpoint marked invalid tls state",
+  "fix_example": "Set insecure only once from final tls config",
+  "trap": "tls helper only called for https endpoints",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "a2aproject/agentbridge",
+    "pr_number": 243,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by muscariello (Apache-2.0); verbatim comment not stored. Source: https://github.com/a2aproject/agentbridge/pull/243#discussion_r4975626441 at crates/agentbridge_transport_slim/src/client_access.rs:162.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust",
+      "cleartext-transport"
+    ]
+  }
+}

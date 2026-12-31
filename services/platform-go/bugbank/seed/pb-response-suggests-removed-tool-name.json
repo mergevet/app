@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-response-suggests-removed-tool-name",
+  "bank": "production",
+  "language": "Rust",
+  "class": "response-suggests-removed-tool-name",
+  "category": "api-contract",
+  "trigger": "suggested next steps reference tool removed from registry",
+  "guard_missing": "derive suggestions from registered tools or drop stale names",
+  "root_cause": "Suggested next steps reference tool removed from registry",
+  "example": "client follows suggested tool name that no longer exists",
+  "fix_example": "Derive suggestions from registered tools or drop stale names",
+  "trap": "tool still registered under another name",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "goldspanlabs/optopsy-mcp",
+    "pr_number": 177,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/goldspanlabs/optopsy-mcp/pull/177#discussion_r3038115095 at src/tools/backtest.rs:190.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

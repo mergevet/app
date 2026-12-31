@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-review-fetch-effect-misses-toggle-dep",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "review-fetch-effect-misses-toggle-dep",
+  "category": "ui-state",
+  "trigger": "fetch effect not rerun when toggle changes",
+  "guard_missing": "include toggle in effect dependencies",
+  "root_cause": "Fetch effect not rerun when toggle changes",
+  "example": "toggling review prs shows stale empty list",
+  "fix_example": "Include toggle in effect dependencies",
+  "trap": "toggle fixed at mount",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "marcinbunsch/overseer",
+    "pr_number": 14,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/marcinbunsch/overseer/pull/14#discussion_r3473305035 at src/renderer/components/projects/NewWorkspaceDialog.tsx:91.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

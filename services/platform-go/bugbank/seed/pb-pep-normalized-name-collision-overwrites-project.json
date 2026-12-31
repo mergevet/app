@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pep-normalized-name-collision-overwrites-project",
+  "bank": "production",
+  "language": "Rust",
+  "class": "pep-normalized-name-collision-overwrites-project",
+  "category": "data-integrity",
+  "trigger": "normalized package keys make distinct project names overwrite each other",
+  "guard_missing": "preserve original project names or handle collisions explicitly",
+  "root_cause": "Normalized package keys make distinct project names overwrite each other",
+  "example": "later package insert drops earlier project from extended set",
+  "fix_example": "Preserve original project names or handle collisions explicitly",
+  "trap": "pep normalization one-to-one for all internal names",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "titon/plugins",
+    "pr_number": 119,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/titon/plugins/pull/119#discussion_r2902645859 at toolchains/python/src/tier2.rs:44.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

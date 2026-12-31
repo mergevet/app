@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-resolver-returns-nil-context-on-match",
+  "bank": "production",
+  "language": "Go",
+  "class": "resolver-returns-nil-context-on-match",
+  "category": "error-handling",
+  "trigger": "resolver returns nil context when entry matches",
+  "guard_missing": "return non-nil context from resolver match",
+  "root_cause": "Resolver returns nil context when entry matches",
+  "example": "matched entry causes nil context panic",
+  "fix_example": "Return non-nil context from resolver match",
+  "trap": "resolver always returns a default context",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Chatterino/api",
+    "pr_number": 365,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by leon-richardt (MIT); verbatim comment not stored. Source: https://github.com/Chatterino/api/pull/365#discussion_r998009449 at internal/resolvers/imgur/resolver.go:44.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

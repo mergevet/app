@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-vm-shared-folder-allows-root-write",
+  "bank": "production",
+  "language": "Python",
+  "class": "vm-shared-folder-allows-root-write",
+  "category": "security",
+  "trigger": "vm account controls folder where root process runs",
+  "guard_missing": "isolate root-run directory from untrusted ownership",
+  "root_cause": "Vm account controls folder where root process runs",
+  "example": "second run executes root inside attacker folder",
+  "fix_example": "Isolate root-run directory from untrusted ownership",
+  "trap": "folder recreated fresh each run",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "atomicinnovation/accelerator",
+    "pr_number": 398,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tobyclemson (MIT); verbatim comment not stored. Source: https://github.com/atomicinnovation/accelerator/pull/398#discussion_r5102286993 at tasks/mac_vm/steps/u4_programs.py:116.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-conversion-fails-on-unmapped-groupkind",
+  "bank": "production",
+  "language": "Go",
+  "class": "conversion-fails-on-unmapped-groupkind",
+  "category": "api-contract",
+  "trigger": "convert from fails whole conversion when groupkind unmapped",
+  "guard_missing": "tolerate unmapped infrastructure group kind",
+  "root_cause": "Convert from fails whole conversion when groupkind unmapped",
+  "example": "conversion error for custom infra template",
+  "fix_example": "Tolerate unmapped infrastructure group kind",
+  "trap": "all kinds mapped",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "siderolabs/cluster-api-control-plane-provider-talos",
+    "pr_number": 284,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by smira (MPL-2.0); verbatim comment not stored. Source: https://github.com/siderolabs/cluster-api-control-plane-provider-talos/pull/284#discussion_r4436315794 at api/v1alpha3/conversion.go:96.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

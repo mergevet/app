@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-vm-job-failure-misreported-as-none",
+  "bank": "production",
+  "language": "Python",
+  "class": "vm-job-failure-misreported-as-none",
+  "category": "error-handling",
+  "trigger": "failed mac vm job reported as no failing candidate tasks",
+  "guard_missing": "propagate job failure status to report",
+  "root_cause": "Failed mac vm job reported as no failing candidate tasks",
+  "example": "crashing vm test shows zero failures",
+  "fix_example": "Propagate job failure status to report",
+  "trap": "job exit status checked by caller",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "atomicinnovation/accelerator",
+    "pr_number": 397,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tobyclemson (MIT); verbatim comment not stored. Source: https://github.com/atomicinnovation/accelerator/pull/397#discussion_r5102477420 at tasks/shared/ci_timing/figure_gathering.py:92.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

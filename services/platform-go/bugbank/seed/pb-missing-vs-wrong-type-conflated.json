@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-vs-wrong-type-conflated",
+  "bank": "production",
+  "language": "Rust",
+  "class": "missing-vs-wrong-type-conflated",
+  "category": "error-handling",
+  "trigger": "missing numeric field conflated with wrong type error",
+  "guard_missing": "distinguish missing from wrong type messages",
+  "root_cause": "Missing numeric field conflated with wrong type error",
+  "example": "absent timestamp reports wrong type error",
+  "fix_example": "Distinguish missing from wrong type messages",
+  "trap": "fields always present in tests",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "element-hq/neutrino",
+    "pr_number": 19,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/element-hq/neutrino/pull/19#discussion_r3266968490 at crates/neutrino-state/src/validate.rs:68.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

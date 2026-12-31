@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-parallel-auth-fetch-session-race",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "parallel-auth-fetch-session-race",
+  "category": "concurrency",
+  "trigger": "parallel registry and server fetches trigger session auth concurrently",
+  "guard_missing": "serialize authenticated client creation",
+  "root_cause": "Parallel registry and server fetches trigger session auth concurrently",
+  "example": "concurrent fetches refresh session twice",
+  "fix_example": "Serialize authenticated client creation",
+  "trap": "session already authenticated",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "stacklok/toolhive-cloud-ui",
+    "pr_number": 305,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/stacklok/toolhive-cloud-ui/pull/305#discussion_r2794395533 at src/app/catalog/page.tsx:13.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

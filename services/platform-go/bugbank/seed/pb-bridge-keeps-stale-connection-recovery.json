@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-bridge-keeps-stale-connection-recovery",
+  "bank": "production",
+  "language": "Python",
+  "class": "bridge-keeps-stale-connection-recovery",
+  "category": "data-integrity",
+  "trigger": "selecting bridge leaves previous connection recovery enabled",
+  "guard_missing": "disable prior connection loss recovery on switch",
+  "root_cause": "Selecting bridge leaves previous connection recovery enabled",
+  "example": "stale recovery reconnect triggers under bridge mode",
+  "fix_example": "Disable prior connection loss recovery on switch",
+  "trap": "recovery only tested standalone",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lmwilki/civ6-mcp",
+    "pr_number": 65,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/lmwilki/civ6-mcp/pull/65#discussion_r5100657696 at src/civ_mcp/server.py:381.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

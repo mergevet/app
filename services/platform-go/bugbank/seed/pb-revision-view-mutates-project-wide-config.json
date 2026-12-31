@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-revision-view-mutates-project-wide-config",
+  "bank": "production",
+  "language": "Python",
+  "class": "revision-view-mutates-project-wide-config",
+  "category": "ui-state",
+  "trigger": "opening retained revision writes project-wide viewer config side effects",
+  "guard_missing": "scope retained-revision config to temporary session copy",
+  "root_cause": "Opening retained revision writes project-wide viewer config side effects",
+  "example": "inspecting old revision disables comments for live project viewer",
+  "fix_example": "Scope retained-revision config to temporary session copy",
+  "trap": "retained view explicitly expected to update shared configuration",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jdilla1277/agentcad",
+    "pr_number": 336,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jdilla1277 (Apache-2.0); verbatim comment not stored. Source: https://github.com/jdilla1277/agentcad/pull/336#discussion_r4884221026 at src/agentcad/commands/view.py:4373.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

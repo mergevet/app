@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-callback-invoked-holding-lock-deadlocks-python",
+  "bank": "production",
+  "language": "Python",
+  "class": "callback-invoked-holding-lock-deadlocks",
+  "category": "concurrency",
+  "trigger": "gui completion callback runs while lock held",
+  "guard_missing": "invoke callbacks outside lock",
+  "root_cause": "Gui completion callback runs while lock held",
+  "example": "completion callback starting move deadlocks stage",
+  "fix_example": "Invoke callbacks outside lock",
+  "trap": "callbacks never call back into object",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "acq4/acq4",
+    "pr_number": 683,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/acq4/acq4/pull/683#discussion_r4700095711 at acq4/devices/MockStage.py:298. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Pivii (MIT); verbatim comment not stored. Source: https://github.com/getdictus/dictus-desktop/pull/143#discussion_r5052454930 at src-tauri/src/managers/audio.rs:660.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

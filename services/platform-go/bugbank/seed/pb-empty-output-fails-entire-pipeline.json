@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-output-fails-entire-pipeline",
+  "bank": "production",
+  "language": "Rust",
+  "class": "empty-output-fails-entire-pipeline",
+  "category": "error-handling",
+  "trigger": "empty output returned as error halting pipeline",
+  "guard_missing": "return empty output on no results",
+  "root_cause": "Empty output returned as error halting pipeline",
+  "example": "no matches abort whole task pipeline",
+  "fix_example": "Return empty output on no results",
+  "trap": "output always nonempty",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "titon/plugins",
+    "pr_number": 152,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by milesj (MIT); verbatim comment not stored. Source: https://github.com/titon/plugins/pull/152#discussion_r3461727370 at toolchains/ruby/src/tier2.rs:137.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

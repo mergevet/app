@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-parse-format-silently-accepts-unknown-values",
+  "bank": "production",
+  "language": "Python",
+  "class": "parse-format-silently-accepts-unknown-values",
+  "category": "api-contract",
+  "trigger": "unknown coordinate format accepted unchanged",
+  "guard_missing": "reject or warn on unrecognized format values",
+  "root_cause": "Unknown coordinate format accepted unchanged",
+  "example": "typo format silently treated as valid",
+  "fix_example": "Reject or warn on unrecognized format values",
+  "trap": "format always one of known values",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pyxem/kikuchipy",
+    "pr_number": 793,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/pyxem/kikuchipy/pull/793#discussion_r3293455411 at src/kikuchipy/detectors/_convert_detector_coordinates.py:47.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

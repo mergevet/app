@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-admin-status-leaks-filtered-resource-names",
+  "bank": "production",
+  "language": "Rust",
+  "class": "admin-status-leaks-filtered-resource-names",
+  "category": "security",
+  "trigger": "status endpoint lists bucket names despite allowed-buckets restriction",
+  "guard_missing": "filter admin status output by configured allowed bucket list",
+  "root_cause": "Status endpoint lists bucket names despite allowed-buckets restriction",
+  "example": "restricted server exposes forbidden bucket names through rekey status",
+  "fix_example": "Filter admin status output by configured allowed bucket list",
+  "trap": "admin tools exempt from bucket restriction by design",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rustfs/mcp",
+    "pr_number": 139,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rustfs/mcp/pull/139#discussion_r4828450490 at src/server/guard.rs:262.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

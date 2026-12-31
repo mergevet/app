@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-build-mutates-skip-parsing-singleton",
+  "bank": "production",
+  "language": "Python",
+  "class": "build-mutates-skip-parsing-singleton",
+  "category": "api-contract",
+  "trigger": "build mutates process-wide skip parsing singleton",
+  "guard_missing": "scope parsing flag per build context",
+  "root_cause": "Build mutates process-wide skip parsing singleton",
+  "example": "auto allocated build disables parsing for whole process",
+  "fix_example": "Scope parsing flag per build context",
+  "trap": "one build per process",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/agent-framework",
+    "pr_number": 10945,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/agent-framework/pull/10945#discussion_r5094459249 at python/packages/core/agent_framework/_workflows/_checkpoint_encoding.py:300.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

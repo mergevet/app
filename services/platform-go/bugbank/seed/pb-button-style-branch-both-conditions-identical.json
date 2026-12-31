@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-button-style-branch-both-conditions-identical",
+  "bank": "production",
+  "language": "Python",
+  "class": "button-style-branch-both-conditions-identical",
+  "category": "ui-state",
+  "trigger": "two feedback conditions both map to same button style",
+  "guard_missing": "compare against positive value in first branch",
+  "root_cause": "Two feedback conditions both map to same button style",
+  "example": "thumbs-up button never highlighted on positive feedback",
+  "fix_example": "Compare against positive value in first branch",
+  "trap": "both branches intentionally collapse to same appearance",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "andrewm4894/anomstack",
+    "pr_number": 198,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/andrewm4894/anomstack/pull/198#discussion_r2258294964 at dashboard/routes/batch.py:837.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}
