@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-eligibility-check-ignores-path",
+  "bank": "production",
+  "language": "Rust",
+  "class": "eligibility-check-ignores-path",
+  "category": "security",
+  "trigger": "host check discards configured url path",
+  "guard_missing": "include configured path in request target",
+  "root_cause": "Host check discards configured url path",
+  "example": "request sent to fixed path ignoring config",
+  "fix_example": "Include configured path in request target",
+  "trap": "configured paths always default",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "linkerdog/rara",
+    "pr_number": 896,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/linkerdog/rara/pull/896#discussion_r4078422746 at src/llm/deepseek_anthropic.rs:96.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

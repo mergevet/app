@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-malformed-salted-hash-lines-silently-skipped",
+  "bank": "production",
+  "language": "Rust",
+  "class": "malformed-salted-hash-lines-silently-skipped",
+  "category": "error-handling",
+  "trigger": "unparsable salted hash lines skipped without message",
+  "guard_missing": "report malformed hash lines as errors",
+  "root_cause": "Unparsable salted hash lines skipped without message",
+  "example": "corrupted salt entry ignored during cracking",
+  "fix_example": "Report malformed hash lines as errors",
+  "trap": "input lines prevalidated",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Erikgavs/brutecraber",
+    "pr_number": 16,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Erikgavs/brutecraber/pull/16#discussion_r2994341672 at src/cracker.rs:116.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-flush-timeout-cancels-final-result",
+  "bank": "production",
+  "language": "Rust",
+  "class": "flush-timeout-cancels-final-result",
+  "category": "concurrency",
+  "trigger": "flush timeout shorter than broadcast timeout cancels final result",
+  "guard_missing": "derive flush timeout from broadcast timeout",
+  "root_cause": "Flush timeout shorter than broadcast timeout cancels final result",
+  "example": "slow broadcast result lost before flush completes",
+  "fix_example": "Derive flush timeout from broadcast timeout",
+  "trap": "broadcast completes faster than flush timeout",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "a2aproject/agentbridge",
+    "pr_number": 193,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by muscariello (Apache-2.0); verbatim comment not stored. Source: https://github.com/a2aproject/agentbridge/pull/193#discussion_r4914349980 at crates/agentbridge_cli/src/commands/concord_channel.rs:209.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

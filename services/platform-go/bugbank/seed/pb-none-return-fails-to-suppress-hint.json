@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-none-return-fails-to-suppress-hint",
+  "bank": "production",
+  "language": "Python",
+  "class": "none-return-fails-to-suppress-hint",
+  "category": "error-handling",
+  "trigger": "returning none from hook fails to suppress hint",
+  "guard_missing": "suppress hint through explicit flag not none return",
+  "root_cause": "Returning none from hook fails to suppress hint",
+  "example": "candidate hint still shown after user dismissal",
+  "fix_example": "Suppress hint through explicit flag not none return",
+  "trap": "hint only checked on cold cache",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "canonical/ubuntu-pro-client",
+    "pr_number": 3526,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/canonical/ubuntu-pro-client/pull/3526#discussion_r4297584964 at uaclient/apt.py:346.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

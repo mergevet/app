@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-no-timeout-path-drops-timeout-wrapper",
+  "bank": "production",
+  "language": "Rust",
+  "class": "no-timeout-path-drops-timeout-wrapper",
+  "category": "concurrency",
+  "trigger": "no-timeout request helper skips default timeout",
+  "guard_missing": "apply default timeout unless explicitly disabled",
+  "root_cause": "No-timeout request helper skips default timeout",
+  "example": "request hangs without configured timeout",
+  "fix_example": "Apply default timeout unless explicitly disabled",
+  "trap": "server responds quickly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "enviodev/hypersync-client-rust",
+    "pr_number": 98,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by JonoPrest (MPL-2.0); verbatim comment not stored. Source: https://github.com/enviodev/hypersync-client-rust/pull/98#discussion_r2603175585 at hypersync-client/src/lib.rs:131.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

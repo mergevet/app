@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-huge-decimal-exponents-expand-memory",
+  "bank": "production",
+  "language": "Python",
+  "class": "huge-decimal-exponents-expand-memory",
+  "category": "resource-lifecycle",
+  "trigger": "huge decimal exponents expanded into full integers",
+  "guard_missing": "bound exponent before expansion",
+  "root_cause": "Huge decimal exponents expanded into full integers",
+  "example": "tiny exponent decimal exhausts memory",
+  "fix_example": "Bound exponent before expansion",
+  "trap": "exponents within normal range",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cleder/pygeoif",
+    "pr_number": 455,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by cleder (LGPL-2.1); verbatim comment not stored. Source: https://github.com/cleder/pygeoif/pull/455#discussion_r5069156484 at pygeoif/functions.py:146.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

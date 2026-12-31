@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-removed-target-feature-still-used",
+  "bank": "production",
+  "language": "Python",
+  "class": "removed-target-feature-still-used",
+  "category": "api-contract",
+  "trigger": "code references feature removed from targets config",
+  "guard_missing": "update references when removing target feature",
+  "root_cause": "Code references feature removed from targets config",
+  "example": "build fails or skips removed feature target",
+  "fix_example": "Update references when removing target feature",
+  "trap": "config regenerated before tests",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "canonical/ubuntu-pro-client",
+    "pr_number": 3660,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/canonical/ubuntu-pro-client/pull/3660#discussion_r4741419165 at features/tools/tests/test_targets.py:176.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

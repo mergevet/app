@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-value-replacement-before-pattern-redaction",
+  "bank": "production",
+  "language": "Python",
+  "class": "value-replacement-before-pattern-redaction",
+  "category": "security",
+  "trigger": "replacing flagged env values first corrupts URLs and labels",
+  "guard_missing": "apply pattern redaction before literal value substitution",
+  "root_cause": "Replacing flagged env values first corrupts URLs and labels",
+  "example": "PWD slash value turns every path separator into redacted",
+  "fix_example": "Apply pattern redaction before literal value substitution",
+  "trap": "env values never substrings of common separators due filtering",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GoogleCloudPlatform/evalbench",
+    "pr_number": 846,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by prernakakkar-google (Apache-2.0); verbatim comment not stored. Source: https://github.com/GoogleCloudPlatform/evalbench/pull/846#discussion_r5073320928 at evalbench/generators/models/agent_cli.py:96.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python",
+      "token-redaction"
+    ]
+  }
+}

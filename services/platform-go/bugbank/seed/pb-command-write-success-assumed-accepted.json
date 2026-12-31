@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-command-write-success-assumed-accepted",
+  "bank": "production",
+  "language": "Rust",
+  "class": "command-write-success-assumed-accepted",
+  "category": "data-integrity",
+  "trigger": "fire-and-forget command write treated as device acknowledgment",
+  "guard_missing": "confirm register state or retry unconfirmed release",
+  "root_cause": "Fire-and-forget command write treated as device acknowledgment",
+  "example": "missed servo release recorded off without retry",
+  "fix_example": "Confirm register state or retry unconfirmed release",
+  "trap": "write status responses enabled and checked inline",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "andymai/stackchan-kai",
+    "pr_number": 703,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/andymai/stackchan-kai/pull/703#discussion_r5077448324 at crates/stackchan-firmware/src/head.rs:334.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

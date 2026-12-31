@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-icon-only-toggle-renders-wrong-glyph",
+  "bank": "production",
+  "language": "Rust",
+  "class": "icon-only-toggle-renders-wrong-glyph",
+  "category": "ui-state",
+  "trigger": "toggles set on button lacking icon",
+  "guard_missing": "require icon when toggle pressed state rendered",
+  "root_cause": "Toggles set on button lacking icon",
+  "example": "pressed glyph replaces button content",
+  "fix_example": "Require icon when toggle pressed state rendered",
+  "trap": "buttons always have icons",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "radiosilence/koan",
+    "pr_number": 2364,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by radiosilence (AGPL-3.0); verbatim comment not stored. Source: https://github.com/radiosilence/koan/pull/2364#discussion_r4709451258 at koan-kit-web/src/button.rs:670.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

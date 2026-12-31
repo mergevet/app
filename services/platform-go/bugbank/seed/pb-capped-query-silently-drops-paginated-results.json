@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-capped-query-silently-drops-paginated-results",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "capped-query-silently-drops-paginated-results",
+  "category": "api-contract",
+  "trigger": "hard limit applied ignoring nextCursor silently truncates catalog list",
+  "guard_missing": "follow nextCursor or surface truncation to caller",
+  "root_cause": "Hard limit applied ignoring nextCursor silently truncates catalog list",
+  "example": "catalog list returns partial servers while more pages exist",
+  "fix_example": "Follow nextCursor or surface truncation to caller",
+  "trap": "endpoint documented as single capped page only",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "stacklok/toolhive-cloud-ui",
+    "pr_number": 361,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/stacklok/toolhive-cloud-ui/pull/361#discussion_r2865147596 at src/app/catalog/actions.ts:54.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

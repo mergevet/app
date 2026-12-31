@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-conflicting-cli-modes-silently-ignore-one",
+  "bank": "production",
+  "language": "Rust",
+  "class": "conflicting-cli-modes-silently-ignore-one",
+  "category": "error-handling",
+  "trigger": "benchmark and detect-hash flags passed together",
+  "guard_missing": "reject mutually exclusive flags with clear error",
+  "root_cause": "Benchmark and detect-hash flags passed together",
+  "example": "benchmark mode silently overrides detect-hash",
+  "fix_example": "Reject mutually exclusive flags with clear error",
+  "trap": "flags only passed one at time in tests",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Erikgavs/brutecraber",
+    "pr_number": 61,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Erikgavs/brutecraber/pull/61#discussion_r3226033397 at src/main.rs:51.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

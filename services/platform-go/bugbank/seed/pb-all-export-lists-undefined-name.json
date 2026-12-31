@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-all-export-lists-undefined-name",
+  "bank": "production",
+  "language": "Python",
+  "class": "all-export-lists-undefined-name",
+  "category": "error-handling",
+  "trigger": "export list names class missing from module",
+  "guard_missing": "import or remove missing name from export list",
+  "root_cause": "Export list names class missing from module",
+  "example": "star import raises attribute error",
+  "fix_example": "Import or remove missing name from export list",
+  "trap": "module imported without star import",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "RUCAIBox/RecBole3.0",
+    "pr_number": 21,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/RUCAIBox/RecBole3.0/pull/21#discussion_r3397193015 at src/recbole3/model/__init__.py:57.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-line-comment-inside-jsx-tag",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "line-comment-inside-jsx-tag",
+  "category": "api-contract",
+  "trigger": "line comment placed inside JSX opening tag",
+  "guard_missing": "use JSX comment syntax inside tags",
+  "root_cause": "Line comment placed inside JSX opening tag",
+  "example": "build fails on comment inside opening element",
+  "fix_example": "Use JSX comment syntax inside tags",
+  "trap": "comment linting only checks js files",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dxe/adb",
+    "pr_number": 528,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/dxe/adb/pull/528#discussion_r4090010280 at frontend-v2/src/app/(authed)/events/suggestion-list.tsx:45.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

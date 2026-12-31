@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-assert-used-for-runtime-input-validation",
+  "bank": "production",
+  "language": "Python",
+  "class": "assert-used-for-runtime-input-validation",
+  "category": "ui-state",
+  "trigger": "optimized python disables assert check allowing invalid input silently",
+  "guard_missing": "raise ValueError instead of assert for input validation",
+  "root_cause": "Optimized python disables assert check allowing invalid input silently",
+  "example": "python minus O skips keypoint length check causing obscure downstream error",
+  "fix_example": "Raise ValueError instead of assert for input validation",
+  "trap": "application never run with optimized python flag",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sign-language-processing/pose",
+    "pr_number": 191,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/sign-language-processing/pose/pull/191#discussion_r2753331408 at src/python/pose_format/utils/alphapose.py:268.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

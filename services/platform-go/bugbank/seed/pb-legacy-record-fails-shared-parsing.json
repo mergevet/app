@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-legacy-record-fails-shared-parsing",
+  "bank": "production",
+  "language": "Rust",
+  "class": "legacy-record-fails-shared-parsing",
+  "category": "api-contract",
+  "trigger": "legacy record fails parsing in a second path too",
+  "guard_missing": "handle legacy record format in shared helper",
+  "root_cause": "Legacy record fails parsing in a second path too",
+  "example": "old records dropped from results",
+  "fix_example": "Handle legacy record format in shared helper",
+  "trap": "tests use current format",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "do-2k25-28/Barenetes",
+    "pr_number": 44,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Gmateo81 (MIT); verbatim comment not stored. Source: https://github.com/do-2k25-28/Barenetes/pull/44#discussion_r3860494064 at cni/src/network/workload.rs:48.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

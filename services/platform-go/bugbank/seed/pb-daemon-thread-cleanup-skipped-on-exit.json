@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-daemon-thread-cleanup-skipped-on-exit",
+  "bank": "production",
+  "language": "Python",
+  "class": "daemon-thread-cleanup-skipped-on-exit",
+  "category": "resource-lifecycle",
+  "trigger": "process exits after SIGTERM without running daemon thread cleanup",
+  "guard_missing": "register cleanup handler to stop and delete VMs on exit",
+  "root_cause": "Process exits after SIGTERM without running daemon thread cleanup",
+  "example": "normal keeper stop leaves VM running with unlimited lifetime",
+  "fix_example": "Register cleanup handler to stop and delete VMs on exit",
+  "trap": "VMs managed externally and survive keeper by design",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "atomicinnovation/accelerator",
+    "pr_number": 398,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tobyclemson (MIT); verbatim comment not stored. Source: https://github.com/atomicinnovation/accelerator/pull/398#discussion_r5102286974 at tasks/mac_vm/keeper.py:451.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

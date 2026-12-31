@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-lookup-without-timeout",
+  "bank": "production",
+  "language": "Go",
+  "class": "lookup-without-timeout",
+  "category": "concurrency",
+  "trigger": "lookup invoked without timeout used elsewhere",
+  "guard_missing": "apply shared timeout to lookup call",
+  "root_cause": "Lookup invoked without timeout used elsewhere",
+  "example": "slow lookup hangs check indefinitely",
+  "fix_example": "Apply shared timeout to lookup call",
+  "trap": "lookup responds instantly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "EFForg/starttls-backend",
+    "pr_number": 153,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Snawoot (NOASSERTION); verbatim comment not stored. Source: https://github.com/EFForg/starttls-backend/pull/153#discussion_r260496297 at checker/mta_sts.go:44.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

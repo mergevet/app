@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-persistence-uses-global-engine-ignoring-session",
+  "bank": "production",
+  "language": "Python",
+  "class": "persistence-uses-global-engine-ignoring-session",
+  "category": "data-integrity",
+  "trigger": "update writes through global engine instead caller supplied session",
+  "guard_missing": "use engine from plotted object or session argument",
+  "root_cause": "Update writes through global engine instead caller supplied session",
+  "example": "plot from custom database persists edit into default database",
+  "fix_example": "Use engine from plotted object or session argument",
+  "trap": "only one global engine exists per process",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pysmo/aimbat",
+    "pr_number": 278,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/pysmo/aimbat/pull/278#discussion_r4088124185 at src/aimbat/plot/_iccs.py:78.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

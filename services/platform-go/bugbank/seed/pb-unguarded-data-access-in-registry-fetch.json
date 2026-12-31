@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unguarded-data-access-in-registry-fetch",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unguarded-data-access-in-registry-fetch",
+  "category": "error-handling",
+  "trigger": "registries data accessed without null guard",
+  "guard_missing": "check response data before reading registry list",
+  "root_cause": "Registries data accessed without null guard",
+  "example": "failed registry fetch crashes page render",
+  "fix_example": "Check response data before reading registry list",
+  "trap": "data always present in mocks",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "stacklok/toolhive-cloud-ui",
+    "pr_number": 305,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/stacklok/toolhive-cloud-ui/pull/305#discussion_r2794395386 at src/app/catalog/actions.ts:22.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

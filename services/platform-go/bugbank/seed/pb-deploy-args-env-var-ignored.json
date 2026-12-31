@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-deploy-args-env-var-ignored",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "deploy-args-env-var-ignored",
+  "category": "api-contract",
+  "trigger": "deploy args environment variable overridden when file set",
+  "guard_missing": "merge or reject conflicting deploy arg sources",
+  "root_cause": "Deploy args environment variable overridden when file set",
+  "example": "documented args variable silently ignored",
+  "fix_example": "Merge or reject conflicting deploy arg sources",
+  "trap": "only one source ever set",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "spotify/confidence-resolver",
+    "pr_number": 618,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by fabriziodemaria (Apache-2.0); verbatim comment not stored. Source: https://github.com/spotify/confidence-resolver/pull/618#discussion_r4144670363 at confidence-cloudflare-resolver/deployer/memory-preflight.mjs:50.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

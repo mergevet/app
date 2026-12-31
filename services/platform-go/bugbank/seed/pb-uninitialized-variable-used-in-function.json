@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-uninitialized-variable-used-in-function",
+  "bank": "production",
+  "language": "Python",
+  "class": "uninitialized-variable-used-in-function",
+  "category": "error-handling",
+  "trigger": "function reads variable never initialized",
+  "guard_missing": "initialize tip and remove unused state",
+  "root_cause": "Function reads variable never initialized",
+  "example": "function returns undefined tip",
+  "fix_example": "Initialize tip and remove unused state",
+  "trap": "caller passes value by closure",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mxcube/mxcubeqt",
+    "pr_number": 447,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rhfogh (LGPL-3.0); verbatim comment not stored. Source: https://github.com/mxcube/mxcubeqt/pull/447#discussion_r1310160791 at mxcubeqt/bricks/desy/value_state_brick.py:74.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

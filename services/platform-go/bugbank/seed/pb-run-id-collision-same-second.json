@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-run-id-collision-same-second",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "run-id-collision-same-second",
+  "category": "data-integrity",
+  "trigger": "run id truncated to second level collides",
+  "guard_missing": "add unique suffix to run id",
+  "root_cause": "Run id truncated to second level collides",
+  "example": "concurrent runs overwrite same id",
+  "fix_example": "Add unique suffix to run id",
+  "trap": "runs started minutes apart",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "racecraft-lab/paddock-prototype",
+    "pr_number": 73,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/racecraft-lab/paddock-prototype/pull/73#discussion_r3345408401 at scripts/spec-013d/hal-target-uat.cjs:12.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

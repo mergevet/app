@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sign-bug-for-maximized-objectives",
+  "bank": "production",
+  "language": "Python",
+  "class": "sign-bug-for-maximized-objectives",
+  "category": "data-integrity",
+  "trigger": "minimization sign applied to maximized objectives",
+  "guard_missing": "apply sign based on objective direction",
+  "root_cause": "Minimization sign applied to maximized objectives",
+  "example": "maximized objective optimized wrong direction",
+  "fix_example": "Apply sign based on objective direction",
+  "trap": "all objectives minimized",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "industrial-optimization-group/DESDEO",
+    "pr_number": 550,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gialmisi (MIT); verbatim comment not stored. Source: https://github.com/industrial-optimization-group/DESDEO/pull/550#discussion_r3496675264 at desdeo/tools/partial_scalarization.py:309.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

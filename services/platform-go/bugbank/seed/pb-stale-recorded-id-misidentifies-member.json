@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-recorded-id-misidentifies-member",
+  "bank": "production",
+  "language": "Go",
+  "class": "stale-recorded-id-misidentifies-member",
+  "category": "data-integrity",
+  "trigger": "stale recorded id reports known absence though matching member exists",
+  "guard_missing": "fall back to hostname matching when recorded id not found",
+  "root_cause": "Stale recorded id reports known absence though matching member exists",
+  "example": "etcd leaving machine with stale annotation removed from cluster wrongly",
+  "fix_example": "Fall back to hostname matching when recorded id not found",
+  "trap": "recorded ids always match current etcd member list",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "siderolabs/cluster-api-control-plane-provider-talos",
+    "pr_number": 289,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by smira (MPL-2.0); verbatim comment not stored. Source: https://github.com/siderolabs/cluster-api-control-plane-provider-talos/pull/289#discussion_r4538403197 at controllers/etcd.go:657.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

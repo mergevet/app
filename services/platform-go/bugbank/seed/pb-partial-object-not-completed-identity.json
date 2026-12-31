@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-partial-object-not-completed-identity",
+  "bank": "production",
+  "language": "Python",
+  "class": "partial-object-not-completed-identity",
+  "category": "error-handling",
+  "trigger": "final frames failing prefix check return different result object",
+  "guard_missing": "complete same partial result object on all exits",
+  "root_cause": "Final frames failing prefix check return different result object",
+  "example": "callers holding partial result never get completion signal",
+  "fix_example": "Complete same partial result object on all exits",
+  "trap": "success path always returns same object",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "acq4/acq4",
+    "pr_number": 652,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/acq4/acq4/pull/652#discussion_r4759273682 at acq4/devices/Camera/Camera.py:779.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

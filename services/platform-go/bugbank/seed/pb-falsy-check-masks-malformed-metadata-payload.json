@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-falsy-check-masks-malformed-metadata-payload",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "falsy-check-masks-malformed-metadata-payload",
+  "category": "api-contract",
+  "trigger": "falsy metadata values treated absent skipping schema validation",
+  "guard_missing": "only treat null or undefined as missing check schema",
+  "root_cause": "Falsy metadata values treated absent skipping schema validation",
+  "example": "empty string metadata bypasses validation then crashes consumer",
+  "fix_example": "Only treat null or undefined as missing check schema",
+  "trap": "metadata schema only permits truthy values",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "stacklok/toolhive-cloud-ui",
+    "pr_number": 427,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/stacklok/toolhive-cloud-ui/pull/427#discussion_r2939617773 at src/lib/schemas/server-meta.ts:35.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

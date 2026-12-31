@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-to-fixed-misrounds-downward-values",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "to-fixed-misrounds-downward-values",
+  "category": "data-integrity",
+  "trigger": "to fixed rounds down values near boundary",
+  "guard_missing": "round with epsilon or exact decimal arithmetic",
+  "root_cause": "To fixed rounds down values near boundary",
+  "example": "value near two displayed as one point nine",
+  "fix_example": "Round with epsilon or exact decimal arithmetic",
+  "trap": "values tested away from boundaries",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "vsc-eco/vsc-node",
+    "pr_number": 36,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Geo52rey (GPL-3.0); verbatim comment not stored. Source: https://github.com/vsc-eco/vsc-node/pull/36#discussion_r1628544339 at src/services/new/witness/electionManager.ts:319.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

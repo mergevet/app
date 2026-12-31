@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-positive-part-count-without-parts-rejected",
+  "bank": "production",
+  "language": "Rust",
+  "class": "positive-part-count-without-parts-rejected",
+  "category": "data-integrity",
+  "trigger": "positive parts count with omitted part entries rejected as corrupt",
+  "guard_missing": "accept omitted part listing when parts count reported positive",
+  "root_cause": "Positive parts count with omitted part entries rejected as corrupt",
+  "example": "valid multipart object fails listing because part entries omitted",
+  "fix_example": "Accept omitted part listing when parts count reported positive",
+  "trap": "parts count always matches enumerated part entries",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rustfs/mcp",
+    "pr_number": 148,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rustfs/mcp/pull/148#discussion_r4829961615 at src/s3_client/object_attributes.rs:280.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

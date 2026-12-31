@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-distance-logits-fed-to-log-softmax",
+  "bank": "production",
+  "language": "Python",
+  "class": "distance-logits-fed-to-log-softmax",
+  "category": "data-integrity",
+  "trigger": "distances passed to log softmax as similarity logits",
+  "guard_missing": "negate distances before softmax normalization",
+  "root_cause": "Distances passed to log softmax as similarity logits",
+  "example": "closest codebook entry gets lowest probability",
+  "fix_example": "Negate distances before softmax normalization",
+  "trap": "quantizer returns already negated values",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "RUCAIBox/RecBole3.0",
+    "pr_number": 20,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/RUCAIBox/RecBole3.0/pull/20#discussion_r3397236534 at src/recbole3/model/etegrec/model.py:257.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

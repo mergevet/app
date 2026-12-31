@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-worker-enrollment-offered-on-selfhosted",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "worker-enrollment-offered-on-selfhosted",
+  "category": "security",
+  "trigger": "worker enrollment offered on self-hosted server origins",
+  "guard_missing": "gate enrollment on hosted control plane origin",
+  "root_cause": "Worker enrollment offered on self-hosted server origins",
+  "example": "self-hosted users see unusable enrollment flow",
+  "fix_example": "Gate enrollment on hosted control plane origin",
+  "trap": "enrollment only tested on hosted origin",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "apilots/talos",
+    "pr_number": 297,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by xuvyn (MIT); verbatim comment not stored. Source: https://github.com/apilots/talos/pull/297#discussion_r4927260837 at talos-app/web/src/features/computers/ComputerConnectHelp.tsx:31.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

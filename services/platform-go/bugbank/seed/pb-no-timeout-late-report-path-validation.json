@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-no-timeout-late-report-path-validation",
+  "bank": "production",
+  "language": "Rust",
+  "class": "no-timeout-late-report-path-validation",
+  "category": "concurrency",
+  "trigger": "accord run lacks timeout and validates report path only afterward",
+  "guard_missing": "add run timeout and validate report path before work",
+  "root_cause": "Accord run lacks timeout and validates report path only afterward",
+  "example": "stuck specialist hangs accord forever and bad report path discards result",
+  "fix_example": "Add run timeout and validate report path before work",
+  "trap": "specialists externally bounded and report path prechecked",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "a2aproject/agentbridge",
+    "pr_number": 196,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by muscariello (Apache-2.0); verbatim comment not stored. Source: https://github.com/a2aproject/agentbridge/pull/196#discussion_r4914351731 at crates/agentbridge_cli/src/commands/accord.rs:98.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

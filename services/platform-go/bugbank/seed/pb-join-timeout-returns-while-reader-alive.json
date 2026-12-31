@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-join-timeout-returns-while-reader-alive",
+  "bank": "production",
+  "language": "Python",
+  "class": "join-timeout-returns-while-reader-alive",
+  "category": "concurrency",
+  "trigger": "read handler exceeds join timeout while thread cleared",
+  "guard_missing": "keep thread reference until reader actually exits",
+  "root_cause": "Read handler exceeds join timeout while thread cleared",
+  "example": "timed out reader continues after next run started",
+  "fix_example": "Keep thread reference until reader actually exits",
+  "trap": "handlers always return within timeout",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "acq4/acq4",
+    "pr_number": 652,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/acq4/acq4/pull/652#discussion_r4759273525 at acq4/drivers/nidaq/SuperTask.py:405.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

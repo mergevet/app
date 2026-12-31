@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-advert-flag-value-conflicts",
+  "bank": "production",
+  "language": "Python",
+  "class": "advert-flag-value-conflicts",
+  "category": "api-contract",
+  "trigger": "flag constant conflicts with new interpretation",
+  "guard_missing": "assign distinct bit for new meaning",
+  "root_cause": "Flag constant conflicts with new interpretation",
+  "example": "room server advert misinterpreted by clients",
+  "fix_example": "Assign distinct bit for new meaning",
+  "trap": "only one interpretation deployed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openhop-dev/openhop_core",
+    "pr_number": 23,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/openhop-dev/openhop_core/pull/23#discussion_r2603503941 at src/pymc_core/protocol/constants.py:66.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

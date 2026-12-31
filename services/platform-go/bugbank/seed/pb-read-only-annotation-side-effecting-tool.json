@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-read-only-annotation-side-effecting-tool",
+  "bank": "production",
+  "language": "Python",
+  "class": "read-only-annotation-side-effecting-tool",
+  "category": "api-contract",
+  "trigger": "tool declared read-only writes checkpoint files during validation",
+  "guard_missing": "classify side-effecting tool as write or separate pure path",
+  "root_cause": "Tool declared read-only writes checkpoint files during validation",
+  "example": "client trusts read-only hint and calls tool that modifies project files",
+  "fix_example": "Classify side-effecting tool as write or separate pure path",
+  "trap": "writes confined to ephemeral temp directory",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jdilla1277/agentcad",
+    "pr_number": 341,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jdilla1277 (Apache-2.0); verbatim comment not stored. Source: https://github.com/jdilla1277/agentcad/pull/341#discussion_r4976441894 at src/agentcad/mcp/server.py:1306.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

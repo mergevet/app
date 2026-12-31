@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-network-blip-panics-kills-connection",
+  "bank": "production",
+  "language": "Rust",
+  "class": "network-blip-panics-kills-connection",
+  "category": "error-handling",
+  "trigger": "network blip or deadline error causes panic",
+  "guard_missing": "return error for transient network failures",
+  "root_cause": "Network blip or deadline error causes panic",
+  "example": "brief outage crashes active connection",
+  "fix_example": "Return error for transient network failures",
+  "trap": "network errors handled upstream",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "do-2k25-28/Barenetes",
+    "pr_number": 60,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by c-r-lewis (MIT); verbatim comment not stored. Source: https://github.com/do-2k25-28/Barenetes/pull/60#discussion_r3854922984 at api/src/store.rs:125.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

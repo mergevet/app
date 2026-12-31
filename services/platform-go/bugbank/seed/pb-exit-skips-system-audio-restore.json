@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-exit-skips-system-audio-restore",
+  "bank": "production",
+  "language": "Rust",
+  "class": "exit-skips-system-audio-restore",
+  "category": "error-handling",
+  "trigger": "detached worker exits without restoring system audio",
+  "guard_missing": "restore system audio before quit completes",
+  "root_cause": "Detached worker exits without restoring system audio",
+  "example": "system audio left muted after app exit",
+  "fix_example": "Restore system audio before quit completes",
+  "trap": "worker joined before quit returns",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "getdictus/dictus-desktop",
+    "pr_number": 143,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Pivii (MIT); verbatim comment not stored. Source: https://github.com/getdictus/dictus-desktop/pull/143#discussion_r5052966887 at src-tauri/src/managers/audio.rs:543.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

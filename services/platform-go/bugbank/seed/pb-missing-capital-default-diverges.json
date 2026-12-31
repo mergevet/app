@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-capital-default-diverges",
+  "bank": "production",
+  "language": "Rust",
+  "class": "missing-capital-default-diverges",
+  "category": "error-handling",
+  "trigger": "missing capital defaults zero unlike scripting engine value",
+  "guard_missing": "use same default as scripting engine",
+  "root_cause": "Missing capital defaults zero unlike scripting engine value",
+  "example": "sweep results diverge from engine defaults",
+  "fix_example": "Use same default as scripting engine",
+  "trap": "capital always provided in params",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "goldspanlabs/optopsy-mcp",
+    "pr_number": 179,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/goldspanlabs/optopsy-mcp/pull/179#discussion_r3040856031 at src/application/sweeps.rs:180.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

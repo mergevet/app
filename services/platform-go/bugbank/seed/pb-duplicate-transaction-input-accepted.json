@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-duplicate-transaction-input-accepted",
+  "bank": "production",
+  "language": "Go",
+  "class": "duplicate-transaction-input-accepted",
+  "category": "data-integrity",
+  "trigger": "transaction with existing input accepted again",
+  "guard_missing": "reject duplicate input in transaction",
+  "root_cause": "Transaction with existing input accepted again",
+  "example": "same input referenced twice in transaction",
+  "fix_example": "Reject duplicate input in transaction",
+  "trap": "inputs always unique",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ubclaunchpad/cumulus",
+    "pr_number": 127,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jordanschalm (MIT); verbatim comment not stored. Source: https://github.com/ubclaunchpad/cumulus/pull/127#discussion_r132848303 at pool/pool.go:53.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

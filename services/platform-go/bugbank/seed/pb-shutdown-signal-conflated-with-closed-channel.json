@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shutdown-signal-conflated-with-closed-channel",
+  "bank": "production",
+  "language": "Go",
+  "class": "shutdown-signal-conflated-with-closed-channel",
+  "category": "resource-lifecycle",
+  "trigger": "closed shutdown channel misread as active signal",
+  "guard_missing": "distinguish channel close from sent value",
+  "root_cause": "Closed shutdown channel misread as active signal",
+  "example": "shutdown channel close triggers wrong state handling",
+  "fix_example": "Distinguish channel close from sent value",
+  "trap": "channel only used with sends",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lbryio/herald.go",
+    "pr_number": 64,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by moodyjon (MIT); verbatim comment not stored. Source: https://github.com/lbryio/herald.go/pull/64#discussion_r981479539 at db/db.go:679.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

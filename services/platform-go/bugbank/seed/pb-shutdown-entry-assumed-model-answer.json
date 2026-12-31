@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shutdown-entry-assumed-model-answer",
+  "bank": "production",
+  "language": "Rust",
+  "class": "shutdown-entry-assumed-model-answer",
+  "category": "data-integrity",
+  "trigger": "session shutdown alone treated as evidence model answered",
+  "guard_missing": "require actual reply entry before counting model",
+  "root_cause": "Session shutdown alone treated as evidence model answered",
+  "example": "log with only shutdown counts unanswered model",
+  "fix_example": "Require actual reply entry before counting model",
+  "trap": "shutdown always follows a reply",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nihen/ah",
+    "pr_number": 50,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/nihen/ah/pull/50#discussion_r4286961235 at src/agents/copilot.rs:305.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

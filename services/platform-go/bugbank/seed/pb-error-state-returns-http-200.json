@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-error-state-returns-http-200",
+  "bank": "production",
+  "language": "Rust",
+  "class": "error-state-returns-http-200",
+  "category": "error-handling",
+  "trigger": "cluster action returns ok though node state reports error",
+  "guard_missing": "propagate node error state in response",
+  "root_cause": "Cluster action returns ok though node state reports error",
+  "example": "failed action appears successful to client",
+  "fix_example": "Propagate node error state in response",
+  "trap": "nodes always succeed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rustfs/mcp",
+    "pr_number": 142,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rustfs/mcp/pull/142#discussion_r4828483269 at src/server/mod.rs:11623.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

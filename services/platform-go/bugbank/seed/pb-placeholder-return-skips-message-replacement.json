@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-placeholder-return-skips-message-replacement",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "placeholder-return-skips-message-replacement",
+  "category": "error-handling",
+  "trigger": "empty streaming message returns placeholder before host replacement hook",
+  "guard_missing": "run replacement checks before empty placeholder branch",
+  "root_cause": "Empty streaming message returns placeholder before host replacement hook",
+  "example": "host cannot hide empty thinking bubble until text arrives",
+  "fix_example": "Run replacement checks before empty placeholder branch",
+  "trap": "placeholder intentionally bypasses replacement callbacks",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "FiligranHQ/filigran-ui",
+    "pr_number": 504,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/FiligranHQ/filigran-ui/pull/504#discussion_r4514842311 at packages/filigran-chatbot/src/components/ChatMessages.tsx:1281. Merged near-duplicate pattern: Generalized pattern from public PR review comment by fred-lr (Apache-2.0); verbatim comment not stored. Source: https://github.com/FiligranHQ/filigran-ui/pull/504#discussion_r4514761806 at packages/filigran-chatbot/src/components/ChatMessages.tsx:1280.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

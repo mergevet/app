@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stack-derived-page-desyncs-cursor",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "stack-derived-page-desyncs-cursor",
+  "category": "ui-state",
+  "trigger": "page number from stack length contradicts cursor after browser navigation",
+  "guard_missing": "derive page number from cursor or synchronize on history events",
+  "root_cause": "Page number from stack length contradicts cursor after browser navigation",
+  "example": "deep link with cursor shows page one while fetching later page",
+  "fix_example": "Derive page number from cursor or synchronize on history events",
+  "trap": "stack always rebuilt from URL cursor on navigation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "stacklok/toolhive-cloud-ui",
+    "pr_number": 383,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/stacklok/toolhive-cloud-ui/pull/383#discussion_r2890226896 at src/app/catalog/hooks/use-catalog-filters.ts:106.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

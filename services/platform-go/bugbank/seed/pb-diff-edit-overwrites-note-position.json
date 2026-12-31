@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-diff-edit-overwrites-note-position",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "diff-edit-overwrites-note-position",
+  "category": "data-integrity",
+  "trigger": "editing note via diff view overwrites stored span",
+  "guard_missing": "preserve original note span when editing",
+  "root_cause": "Editing note via diff view overwrites stored span",
+  "example": "note moves to wrong line after edit",
+  "fix_example": "Preserve original note span when editing",
+  "trap": "notes always created in diff view",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "marcinbunsch/overseer",
+    "pr_number": 20,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/marcinbunsch/overseer/pull/20#discussion_r3664286984 at src/renderer/stores/PlanReviewStore.ts:217.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

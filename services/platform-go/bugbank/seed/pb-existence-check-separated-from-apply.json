@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-existence-check-separated-from-apply",
+  "bank": "production",
+  "language": "Go",
+  "class": "existence-check-separated-from-apply",
+  "category": "concurrency",
+  "trigger": "existence check and forced ownership apply separated by clone",
+  "guard_missing": "combine check and apply atomically",
+  "root_cause": "Existence check and forced ownership apply separated by clone",
+  "example": "concurrent create races forced ownership",
+  "fix_example": "Combine check and apply atomically",
+  "trap": "single controller writer",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "siderolabs/cluster-api-control-plane-provider-talos",
+    "pr_number": 284,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by smira (MPL-2.0); verbatim comment not stored. Source: https://github.com/siderolabs/cluster-api-control-plane-provider-talos/pull/284#discussion_r4443525046 at controllers/taloscontrolplane_controller.go:583.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-channel-close-reported-as-clean-exit",
+  "bank": "production",
+  "language": "Rust",
+  "class": "channel-close-reported-as-clean-exit",
+  "category": "error-handling",
+  "trigger": "closing event channel without exit event reports success code",
+  "guard_missing": "emit distinct unknown code when exit event missing",
+  "root_cause": "Closing event channel without exit event reports success code",
+  "example": "crashed agent process appears to have exited successfully",
+  "fix_example": "Emit distinct unknown code when exit event missing",
+  "trap": "channel always closes after explicit exit event",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "marcinbunsch/overseer",
+    "pr_number": 6,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/marcinbunsch/overseer/pull/6#discussion_r2819302469 at src-tauri/src/agents/opencode.rs:205.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

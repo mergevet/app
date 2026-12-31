@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-continue-on-error-panics-on-disconnect",
+  "bank": "production",
+  "language": "Rust",
+  "class": "continue-on-error-panics-on-disconnect",
+  "category": "error-handling",
+  "trigger": "loop continues on send error after client disconnect",
+  "guard_missing": "break on error before writing to closed connection",
+  "root_cause": "Loop continues on send error after client disconnect",
+  "example": "disconnected client triggers panic in loop",
+  "fix_example": "Break on error before writing to closed connection",
+  "trap": "client stays connected in tests",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "spinframework/spin-rust-sdk",
+    "pr_number": 156,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by fibonacci1729 (Apache-2.0); verbatim comment not stored. Source: https://github.com/spinframework/spin-rust-sdk/pull/156#discussion_r3538530629 at examples/mysql/src/lib.rs:133.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-env-unset-fails-open-to-development",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "env-unset-fails-open-to-development",
+  "category": "security",
+  "trigger": "security check permits access unless node env explicitly development",
+  "guard_missing": "require explicit opt-out instead defaulting to insecure in production",
+  "root_cause": "Security check permits access unless node env explicitly development",
+  "example": "unset node env leaves development escape hatch enabled in build",
+  "fix_example": "Require explicit opt-out instead defaulting to insecure in production",
+  "trap": "node env always set to production at runtime",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "3x071c/lsg-remix",
+    "pr_number": 164,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by 3x071c (AGPL-3.0); verbatim comment not stored. Source: https://github.com/3x071c/lsg-remix/pull/164#discussion_r830678104 at app/auth/auth.ts:24.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

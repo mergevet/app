@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-resume-action-lost-on-state-compaction",
+  "bank": "production",
+  "language": "Python",
+  "class": "resume-action-lost-on-state-compaction",
+  "category": "data-integrity",
+  "trigger": "state compaction drops resume action field",
+  "guard_missing": "carry resume action through compaction",
+  "root_cause": "State compaction drops resume action field",
+  "example": "interrupted job cannot resume after state rewrite",
+  "fix_example": "Carry resume action through compaction",
+  "trap": "compaction only tested on fresh state",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jdilla1277/agentcad",
+    "pr_number": 265,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jdilla1277 (Apache-2.0); verbatim comment not stored. Source: https://github.com/jdilla1277/agentcad/pull/265#discussion_r4467759135 at src/agentcad/inspection_jobs.py:257.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

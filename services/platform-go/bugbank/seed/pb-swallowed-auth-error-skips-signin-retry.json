@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-swallowed-auth-error-skips-signin-retry",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "swallowed-auth-error-skips-signin-retry",
+  "category": "error-handling",
+  "trigger": "tenant resolver returns empty list swallowing NotSignedIn error",
+  "guard_missing": "propagate tenant NotSignedIn to trigger interactive sign-in recovery",
+  "root_cause": "Tenant resolver returns empty list swallowing NotSignedIn error",
+  "example": "deep link to new tenant reports subscription unavailable until manual signin",
+  "fix_example": "Propagate tenant NotSignedIn to trigger interactive sign-in recovery",
+  "trap": "background refresh intentionally non-interactive and errors ignored",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/vscode-azureresourcegroups",
+    "pr_number": 1991,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by alexweininger (MIT); verbatim comment not stored. Source: https://github.com/microsoft/vscode-azureresourcegroups/pull/1991#discussion_r4391595968 at src/utils/subscriptionsForReveal.ts:29.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

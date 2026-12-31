@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sandboxed-flag-enables-unrelated-internal-sandbox",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "sandboxed-flag-enables-unrelated-internal-sandbox",
+  "category": "api-contract",
+  "trigger": "one sandbox flag also switches unrelated internal sandbox mode",
+  "guard_missing": "separate flags for outer and internal sandbox",
+  "root_cause": "One sandbox flag also switches unrelated internal sandbox mode",
+  "example": "seatbelt sandbox setting activates codex internal sandbox",
+  "fix_example": "Separate flags for outer and internal sandbox",
+  "trap": "modes intentionally coupled in config schema",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "marcinbunsch/overseer",
+    "pr_number": 38,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/marcinbunsch/overseer/pull/38#discussion_r3886795572 at src/renderer/services/codex.ts:249.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-prediction-errors-scored-as-wrong",
+  "bank": "production",
+  "language": "Python",
+  "class": "prediction-errors-scored-as-wrong",
+  "category": "error-handling",
+  "trigger": "prediction execution error fails instead of scoring",
+  "guard_missing": "mirror official scorer error handling",
+  "root_cause": "Prediction execution error fails instead of scoring",
+  "example": "valid submission marked failed on one error",
+  "fix_example": "Mirror official scorer error handling",
+  "trap": "predictions always succeed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NVIDIA/auto-ontology-eval",
+    "pr_number": 19,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by liavnave (Apache-2.0); verbatim comment not stored. Source: https://github.com/NVIDIA/auto-ontology-eval/pull/19#discussion_r4121671294 at ontology_sql_eval/gym/exec_match.py:374.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

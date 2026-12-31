@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nested-symlink-skipped-but-complete-true",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "nested-symlink-skipped-but-complete-true",
+  "category": "resource-lifecycle",
+  "trigger": "nested symlinks skipped while tree marked complete",
+  "guard_missing": "mark incomplete or include nested symlinks",
+  "root_cause": "Nested symlinks skipped while tree marked complete",
+  "example": "regular file behind symlink omitted from game",
+  "fix_example": "Mark incomplete or include nested symlinks",
+  "trap": "no nested symlinks",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rommapp/desktop",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/rommapp/desktop/pull/49#discussion_r4447555521 at src/main/standalone/saves.ts:82.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

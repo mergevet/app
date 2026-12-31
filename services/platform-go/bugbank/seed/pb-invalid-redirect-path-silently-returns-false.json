@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-invalid-redirect-path-silently-returns-false",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "invalid-redirect-path-silently-returns-false",
+  "category": "error-handling",
+  "trigger": "existing redirect path failing validation returns false silently",
+  "guard_missing": "distinguish invalid redirect from absent path",
+  "root_cause": "Existing redirect path failing validation returns false silently",
+  "example": "malformed redirect quietly ignored",
+  "fix_example": "Distinguish invalid redirect from absent path",
+  "trap": "valid paths only tested",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "autokitteh/web-platform",
+    "pr_number": 1509,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by RonenMars (Apache-2.0); verbatim comment not stored. Source: https://github.com/autokitteh/web-platform/pull/1509#discussion_r2643414662 at src/components/templates/descopeMiddleware.tsx:139.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

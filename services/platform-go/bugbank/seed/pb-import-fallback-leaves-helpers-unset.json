@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-import-fallback-leaves-helpers-unset",
+  "bank": "production",
+  "language": "Python",
+  "class": "import-fallback-leaves-helpers-unset",
+  "category": "error-handling",
+  "trigger": "optional import fallback leaves helpers none",
+  "guard_missing": "provide working fallback or fail fast",
+  "root_cause": "Optional import fallback leaves helpers none",
+  "example": "helper call crashes after optional import failure",
+  "fix_example": "Provide working fallback or fail fast",
+  "trap": "optional dependency always installed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openedx/edx-enterprise",
+    "pr_number": 2697,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rgopalrao-sonata-png (AGPL-3.0); verbatim comment not stored. Source: https://github.com/openedx/edx-enterprise/pull/2697#discussion_r4081361236 at enterprise/overrides/branding.py:62.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

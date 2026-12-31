@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-object-spread-on-null-config-throws",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "object-spread-on-null-config-throws",
+  "category": "error-handling",
+  "trigger": "spread merge of null option value throws at runtime",
+  "guard_missing": "treat null or non-object options as unset before merge",
+  "root_cause": "Spread merge of null option value throws at runtime",
+  "example": "consumer passes largeGraph null to unset config and canvas throws",
+  "fix_example": "Treat null or non-object options as unset before merge",
+  "trap": "type declarations forbid null and runtime validated",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "FalkorDB/falkordb-canvas",
+    "pr_number": 89,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/FalkorDB/falkordb-canvas/pull/89#discussion_r3160954652 at src/canvas.ts:238.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

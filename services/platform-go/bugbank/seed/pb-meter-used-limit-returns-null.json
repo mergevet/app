@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-meter-used-limit-returns-null",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "meter-used-limit-returns-null",
+  "category": "api-contract",
+  "trigger": "valid meter reporting used and limit returns null display",
+  "guard_missing": "render meter when both used and limit present",
+  "root_cause": "Valid meter reporting used and limit returns null display",
+  "example": "quota meter hidden despite valid seventy five",
+  "fix_example": "Render meter when both used and limit present",
+  "trap": "meters only report single value",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "apilots/talos",
+    "pr_number": 330,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by xuvyn (MIT); verbatim comment not stored. Source: https://github.com/apilots/talos/pull/330#discussion_r4987757992 at talos-app/web/src/features/settings/components/AgentProviderDetailsPanel.tsx:68.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-softened-constraint-reuses-original-symbol",
+  "bank": "production",
+  "language": "Python",
+  "class": "softened-constraint-reuses-original-symbol",
+  "category": "data-integrity",
+  "trigger": "softened constraint keeps original symbol name",
+  "guard_missing": "rename softened constraint symbol distinctly",
+  "root_cause": "Softened constraint keeps original symbol name",
+  "example": "append-only migration collides with existing symbol",
+  "fix_example": "Rename softened constraint symbol distinctly",
+  "trap": "symbol names unique per constraint version",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "industrial-optimization-group/DESDEO",
+    "pr_number": 550,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gialmisi (MIT); verbatim comment not stored. Source: https://github.com/industrial-optimization-group/DESDEO/pull/550#discussion_r3496836456 at desdeo/problem/utils.py:339.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

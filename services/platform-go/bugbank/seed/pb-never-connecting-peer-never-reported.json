@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-never-connecting-peer-never-reported",
+  "bank": "production",
+  "language": "Rust",
+  "class": "never-connecting-peer-never-reported",
+  "category": "error-handling",
+  "trigger": "peer that never connects produces no failure report",
+  "guard_missing": "report missing peer after timeout",
+  "root_cause": "Peer that never connects produces no failure report",
+  "example": "dead peer silently omitted from failures",
+  "fix_example": "Report missing peer after timeout",
+  "trap": "peers always connect in tests",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "input-output-hk/acropolis",
+    "pr_number": 940,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by pgrange (Apache-2.0); verbatim comment not stored. Source: https://github.com/input-output-hk/acropolis/pull/940#discussion_r4511854673 at modules/peer_network_interface/src/connection.rs:335.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

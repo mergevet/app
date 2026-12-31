@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-consumed-cancellation-returns-empty-result",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "consumed-cancellation-returns-empty-result",
+  "category": "concurrency",
+  "trigger": "cancelled root subscription read turns into empty child list",
+  "guard_missing": "propagate cancellation distinctly from empty resource tree",
+  "root_cause": "Cancelled root subscription read turns into empty child list",
+  "example": "cancelled tenant load reports resource could not be found",
+  "fix_example": "Propagate cancellation distinctly from empty resource tree",
+  "trap": "empty list and cancellation intentionally same outcome",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/vscode-azureresourcegroups",
+    "pr_number": 1991,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/vscode-azureresourcegroups/pull/1991#discussion_r4384299513 at src/tree/azure/AzureResourceTreeDataProvider.ts:179.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

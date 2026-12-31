@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-load-clears-newer-stopped-flag",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "stale-load-clears-newer-stopped-flag",
+  "category": "concurrency",
+  "trigger": "late load response from previous conversation clears stop flag",
+  "guard_missing": "ignore responses not owning current request identity",
+  "root_cause": "Late load response from previous conversation clears stop flag",
+  "example": "leaving conversation then returning resumes stopped pagination unexpectedly",
+  "fix_example": "Ignore responses not owning current request identity",
+  "trap": "loads serialized per conversation id and never overlap",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "FiligranHQ/filigran-ui",
+    "pr_number": 478,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by fred-lr (Apache-2.0); verbatim comment not stored. Source: https://github.com/FiligranHQ/filigran-ui/pull/478#discussion_r4441954641 at packages/filigran-chatbot/src/components/ChatMessages.tsx:1092. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/calkit/calkit-cloud/pull/626#discussion_r3351846782 at frontend/src/components/Common/PdfDocumentViewer.tsx:654.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

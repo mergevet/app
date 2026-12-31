@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-optional-channel-await-hangs-forever",
+  "bank": "production",
+  "language": "Rust",
+  "class": "optional-channel-await-hangs-forever",
+  "category": "concurrency",
+  "trigger": "acknowledge awaits pending future when channel not installed yet",
+  "guard_missing": "return error or wait on installed channel not pending",
+  "root_cause": "Acknowledge awaits pending future when channel not installed yet",
+  "example": "caller acknowledging before attach hangs task forever silently",
+  "fix_example": "Return error or wait on installed channel not pending",
+  "trap": "function only called after channel always installed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "apilots/talos",
+    "pr_number": 333,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by xuvyn (MIT); verbatim comment not stored. Source: https://github.com/apilots/talos/pull/333#discussion_r4988722600 at talos-rs/crates/agent/provider-acp/src/connection/prompt.rs:210.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

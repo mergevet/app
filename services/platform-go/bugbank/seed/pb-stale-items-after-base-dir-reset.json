@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-items-after-base-dir-reset",
+  "bank": "production",
+  "language": "Python",
+  "class": "stale-items-after-base-dir-reset",
+  "category": "data-integrity",
+  "trigger": "clearing base dir handle leaves old items accessible",
+  "guard_missing": "clear item list when base directory resets",
+  "root_cause": "Clearing base dir handle leaves old items accessible",
+  "example": "delayed notification raises attribute error on cleared handle",
+  "fix_example": "Clear item list when base directory resets",
+  "trap": "items always cleared before reset",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "acq4/acq4",
+    "pr_number": 675,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/acq4/acq4/pull/675#discussion_r4700099772 at acq4/util/DirTreeWidget/DirTreeWidget.py:220.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

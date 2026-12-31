@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-temporary-transaction-option-mutated-permanently",
+  "bank": "production",
+  "language": "Go",
+  "class": "temporary-transaction-option-mutated-permanently",
+  "category": "data-integrity",
+  "trigger": "setting no-send inside retry leaks into later transaction use",
+  "guard_missing": "copy options per attempt or restore flag after retry",
+  "root_cause": "Setting no-send inside retry leaks into later transaction use",
+  "example": "later scheduled call silently fails to send transaction",
+  "fix_example": "Copy options per attempt or restore flag after retry",
+  "trap": "txOpts fresh per callback invocation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "smartcontractkit/timelock-worker",
+    "pr_number": 165,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/smartcontractkit/timelock-worker/pull/165#discussion_r2544491508 at pkg/timelock/operations_evm.go:177.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

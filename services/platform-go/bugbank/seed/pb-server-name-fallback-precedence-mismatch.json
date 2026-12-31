@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-server-name-fallback-precedence-mismatch",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "server-name-fallback-precedence-mismatch",
+  "category": "api-contract",
+  "trigger": "dropdown receives title while lookup expects normalized name",
+  "guard_missing": "use one canonical server name resolver",
+  "root_cause": "Dropdown receives title while lookup expects normalized name",
+  "example": "dropdown lookup fails on server with title",
+  "fix_example": "Use one canonical server name resolver",
+  "trap": "servers have no titles",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "stacklok/toolhive-cloud-ui",
+    "pr_number": 406,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/stacklok/toolhive-cloud-ui/pull/406#discussion_r2906387719 at src/app/catalog/components/server-card.tsx:64.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

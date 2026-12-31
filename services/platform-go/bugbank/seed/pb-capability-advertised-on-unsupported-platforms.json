@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-capability-advertised-on-unsupported-platforms",
+  "bank": "production",
+  "language": "Rust",
+  "class": "capability-advertised-on-unsupported-platforms",
+  "category": "api-contract",
+  "trigger": "health capability reported on platforms where detection returns empty",
+  "guard_missing": "gate capability advertisement on supported platform check",
+  "root_cause": "Health capability reported on platforms where detection returns empty",
+  "example": "macOS users see running status never detected by Linux-only probe",
+  "fix_example": "Gate capability advertisement on supported platform check",
+  "trap": "detection intentionally returns no holders on other platforms",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nihen/ah",
+    "pr_number": 66,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/nihen/ah/pull/66#discussion_r4705319987 at src/agents/cursor.rs:343.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

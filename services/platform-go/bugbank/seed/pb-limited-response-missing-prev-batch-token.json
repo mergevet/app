@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-limited-response-missing-prev-batch-token",
+  "bank": "production",
+  "language": "Rust",
+  "class": "limited-response-missing-prev-batch-token",
+  "category": "api-contract",
+  "trigger": "truncated delta response marked limited lacks prev_batch backfill token",
+  "guard_missing": "populate prev_batch whenever limited flag is set",
+  "root_cause": "Truncated delta response marked limited lacks prev_batch backfill token",
+  "example": "client cannot recover dropped events after limited sync response",
+  "fix_example": "Populate prev_batch whenever limited flag is set",
+  "trap": "limited flag never set or client does not backfill",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "element-hq/neutrino",
+    "pr_number": 7,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/element-hq/neutrino/pull/7#discussion_r3275160860 at crates/neutrino-http/src/sliding_sync/build.rs:515.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

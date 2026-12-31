@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-non-threadsafe-global-observer-ready",
+  "bank": "production",
+  "language": "Python",
+  "class": "non-threadsafe-global-observer-ready",
+  "category": "concurrency",
+  "trigger": "global ready flag shared across threads without synchronization",
+  "guard_missing": "replace global flag with async event or lock",
+  "root_cause": "Global ready flag shared across threads without synchronization",
+  "example": "worker reads stale ready state across threads",
+  "fix_example": "Replace global flag with async event or lock",
+  "trap": "single event loop thread only",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pyth-network/pyth-observer",
+    "pr_number": 90,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/pyth-network/pyth-observer/pull/90#discussion_r2398764039 at pyth_observer/health_server.py:5.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

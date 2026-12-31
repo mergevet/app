@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-error-converted-to-placeholder-invalid-item",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "error-converted-to-placeholder-invalid-item",
+  "category": "error-handling",
+  "trigger": "ordinary tree item error replaced with invalid item placeholder",
+  "guard_missing": "propagate errors instead of masking as placeholder",
+  "root_cause": "Ordinary tree item error replaced with invalid item placeholder",
+  "example": "reveal completes with error item hiding file failure",
+  "fix_example": "Propagate errors instead of masking as placeholder",
+  "trap": "placeholder intended only for cancellation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/vscode-azureresourcegroups",
+    "pr_number": 1991,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/vscode-azureresourcegroups/pull/1991#discussion_r4384299459 at src/tree/ResourceTreeDataProviderBase.ts:109.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

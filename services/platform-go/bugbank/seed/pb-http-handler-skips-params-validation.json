@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-http-handler-skips-params-validation",
+  "bank": "production",
+  "language": "Rust",
+  "class": "http-handler-skips-params-validation",
+  "category": "api-contract",
+  "trigger": "HTTP pipeline handler builds params without calling shared validation",
+  "guard_missing": "invoke tool parameter validation on HTTP request path",
+  "root_cause": "HTTP pipeline handler builds params without calling shared validation",
+  "example": "API request with huge permutations accepted while MCP tool rejects",
+  "fix_example": "Invoke tool parameter validation on HTTP request path",
+  "trap": "HTTP path uses validated deserialization or same validator",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "goldspanlabs/optopsy-mcp",
+    "pr_number": 177,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/goldspanlabs/optopsy-mcp/pull/177#discussion_r3040155482 at src/server/handlers/pipeline.rs:89. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/goldspanlabs/optopsy-mcp/pull/177#discussion_r3040195896 at src/server/handlers/pipeline.rs:89.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

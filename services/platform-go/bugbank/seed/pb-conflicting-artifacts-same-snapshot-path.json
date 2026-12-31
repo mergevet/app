@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-conflicting-artifacts-same-snapshot-path",
+  "bank": "production",
+  "language": "Python",
+  "class": "conflicting-artifacts-same-snapshot-path",
+  "category": "data-integrity",
+  "trigger": "two different artifacts share snapshot path accepted",
+  "guard_missing": "reject conflicting identities at same path",
+  "root_cause": "Two different artifacts share snapshot path accepted",
+  "example": "snapshot path returns wrong artifact content",
+  "fix_example": "Reject conflicting identities at same path",
+  "trap": "artifact identities always unique per path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jdilla1277/agentcad",
+    "pr_number": 248,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jdilla1277 (Apache-2.0); verbatim comment not stored. Source: https://github.com/jdilla1277/agentcad/pull/248#discussion_r4389263681 at src/agentcad/change_contract.py:449.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

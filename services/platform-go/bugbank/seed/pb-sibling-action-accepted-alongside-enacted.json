@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sibling-action-accepted-alongside-enacted",
+  "bank": "production",
+  "language": "Rust",
+  "class": "sibling-action-accepted-alongside-enacted",
+  "category": "data-integrity",
+  "trigger": "sibling action accepted together with enacted one",
+  "guard_missing": "reject conflicting sibling actions",
+  "root_cause": "Sibling action accepted together with enacted one",
+  "example": "duplicate sibling actions both accepted",
+  "fix_example": "Reject conflicting sibling actions",
+  "trap": "single action per batch",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "input-output-hk/acropolis",
+    "pr_number": 937,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by pgrange (Apache-2.0); verbatim comment not stored. Source: https://github.com/input-output-hk/acropolis/pull/937#discussion_r4515123357 at modules/governance_state/src/conway_voting.rs:876.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

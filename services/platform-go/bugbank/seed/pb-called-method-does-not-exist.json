@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-called-method-does-not-exist",
+  "bank": "production",
+  "language": "Python",
+  "class": "called-method-does-not-exist",
+  "category": "error-handling",
+  "trigger": "code calls method absent from object type",
+  "guard_missing": "call existing accessor or add method",
+  "root_cause": "Code calls method absent from object type",
+  "example": "second failure crashes after first fix",
+  "fix_example": "Call existing accessor or add method",
+  "trap": "branch unreachable before fix",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "industrial-optimization-group/DESDEO",
+    "pr_number": 550,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gialmisi (MIT); verbatim comment not stored. Source: https://github.com/industrial-optimization-group/DESDEO/pull/550#discussion_r3496878590 at desdeo/mcdm/cumulus.py:369.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

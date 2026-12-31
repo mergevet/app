@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-template-labels-only-applied-at-creation",
+  "bank": "production",
+  "language": "Go",
+  "class": "template-labels-only-applied-at-creation",
+  "category": "data-integrity",
+  "trigger": "label edits only reach objects cloned at creation",
+  "guard_missing": "propagate template label changes to existing objects",
+  "root_cause": "Label edits only reach objects cloned at creation",
+  "example": "relabeled template does not update machines",
+  "fix_example": "Propagate template label changes to existing objects",
+  "trap": "labels never change after create",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "siderolabs/cluster-api-control-plane-provider-talos",
+    "pr_number": 284,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by smira (MPL-2.0); verbatim comment not stored. Source: https://github.com/siderolabs/cluster-api-control-plane-provider-talos/pull/284#discussion_r4456893511 at controllers/taloscontrolplane_controller.go:619.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

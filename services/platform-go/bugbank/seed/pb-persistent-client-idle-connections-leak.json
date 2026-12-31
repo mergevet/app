@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-persistent-client-idle-connections-leak",
+  "bank": "production",
+  "language": "Go",
+  "class": "persistent-client-idle-connections-leak",
+  "category": "resource-lifecycle",
+  "trigger": "shared http client not closed after use",
+  "guard_missing": "close idle connections through deferred cleanup",
+  "root_cause": "Shared http client not closed after use",
+  "example": "keep-alive connections leak after handler returns",
+  "fix_example": "Close idle connections through deferred cleanup",
+  "trap": "client is process-wide and reused intentionally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ooni/orchestra",
+    "pr_number": 88,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bassosimone (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/ooni/orchestra/pull/88#discussion_r430365862 at orchestrate/orchestrate/handler/test_lists.go:230.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

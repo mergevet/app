@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dynamic-import-fails-outside-tauri",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "dynamic-import-fails-outside-tauri",
+  "category": "error-handling",
+  "trigger": "dynamic import of tauri notification fails outside tauri",
+  "guard_missing": "guard notification import behind tauri availability",
+  "root_cause": "Dynamic import of tauri notification fails outside tauri",
+  "example": "web build rejects notification import",
+  "fix_example": "Guard notification import behind tauri availability",
+  "trap": "only tauri build tested",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "marcinbunsch/overseer",
+    "pr_number": 13,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/marcinbunsch/overseer/pull/13#discussion_r3466943328 at src/renderer/stores/ChatStore.ts:1102.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

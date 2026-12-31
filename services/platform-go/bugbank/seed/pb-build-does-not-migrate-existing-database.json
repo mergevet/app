@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-build-does-not-migrate-existing-database",
+  "bank": "production",
+  "language": "Go",
+  "class": "build-does-not-migrate-existing-database",
+  "category": "data-integrity",
+  "trigger": "new build never migrates existing db to certificate level",
+  "guard_missing": "run migration for existing databases",
+  "root_cause": "New build never migrates existing db to certificate level",
+  "example": "upgraded install fails certificate validation",
+  "fix_example": "Run migration for existing databases",
+  "trap": "fresh database in tests",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hyperledger/fabric-ca",
+    "pr_number": 528,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tock-ibm (Apache-2.0); verbatim comment not stored. Source: https://github.com/hyperledger/fabric-ca/pull/528#discussion_r4787680581 at lib/metadata/version.go:82.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

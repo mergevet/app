@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-absorbed-cancel-lost-after-inline-download",
+  "bank": "production",
+  "language": "Python",
+  "class": "absorbed-cancel-lost-after-inline-download",
+  "category": "concurrency",
+  "trigger": "cancellation landing as connection opens is absorbed and workflow continues",
+  "guard_missing": "check task cancelling count after await and re-raise",
+  "root_cause": "Cancellation landing as connection opens is absorbed and workflow continues",
+  "example": "user cancel lost half the time on Python 3.11 during download",
+  "fix_example": "Check task cancelling count after await and re-raise",
+  "trap": "cancellation explicitly ignored or shielded during download",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hybroai/a2a-adapter",
+    "pr_number": 150,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kevinlu310 (Apache-2.0); verbatim comment not stored. Source: https://github.com/hybroai/a2a-adapter/pull/150#discussion_r5041211001 at a2a_adapter/integrations/n8n.py:520.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

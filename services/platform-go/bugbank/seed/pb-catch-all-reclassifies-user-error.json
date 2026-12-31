@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-catch-all-reclassifies-user-error",
+  "bank": "production",
+  "language": "Python",
+  "class": "catch-all-reclassifies-user-error",
+  "category": "error-handling",
+  "trigger": "catch-all converts user permission rejection into internal error response",
+  "guard_missing": "re-raise typed user errors before catch-all handling",
+  "root_cause": "Catch-all converts user permission rejection into internal error response",
+  "example": "disallowed evaluator error returned as internal with error traceback",
+  "fix_example": "Re-raise typed user errors before catch-all handling",
+  "trap": "catch-all only sees unexpected exceptions not typed rejections",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GoogleCloudPlatform/evalbench",
+    "pr_number": 851,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by prernakakkar-google (Apache-2.0); verbatim comment not stored. Source: https://github.com/GoogleCloudPlatform/evalbench/pull/851#discussion_r5082594908 at evalbench/eval_service.py:1976.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

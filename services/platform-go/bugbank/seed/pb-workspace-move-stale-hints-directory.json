@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-workspace-move-stale-hints-directory",
+  "bank": "production",
+  "language": "Rust",
+  "class": "workspace-move-stale-hints-directory",
+  "category": "data-integrity",
+  "trigger": "moving workspace leaves hints directory at old path",
+  "guard_missing": "store hints relative to resolved workspace",
+  "root_cause": "Moving workspace leaves hints directory at old path",
+  "example": "renamed workspace reads stale hints path",
+  "fix_example": "Store hints relative to resolved workspace",
+  "trap": "workspace path constant",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/ox-tools",
+    "pr_number": 558,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/ox-tools/pull/558#discussion_r5100332471 at crates/cargo-gamma-lib/src/exec/workspace/hints_lock.rs:64.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

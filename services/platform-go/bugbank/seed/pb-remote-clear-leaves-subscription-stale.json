@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-remote-clear-leaves-subscription-stale",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "remote-clear-leaves-subscription-stale",
+  "category": "data-integrity",
+  "trigger": "remote clear retains subscription state for old generation",
+  "guard_missing": "reset subscription generation on remote clear",
+  "root_cause": "Remote clear retains subscription state for old generation",
+  "example": "cleared session cannot receive events after new generation",
+  "fix_example": "Reset subscription generation on remote clear",
+  "trap": "generation only changes on reconnect",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "apilots/talos",
+    "pr_number": 350,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by xuvyn (MIT); verbatim comment not stored. Source: https://github.com/apilots/talos/pull/350#discussion_r5054070380 at talos-app/web/src/features/chat/hooks/useSessionTimelineEvents.ts:133. Merged near-duplicate pattern: Generalized pattern from public PR review comment by xuvyn (MIT); verbatim comment not stored. Source: https://github.com/apilots/talos/pull/350#discussion_r5054219525 at talos-app/web/src/features/chat/timeline-recovery.ts:54.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

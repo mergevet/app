@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-none-identity-conflates-unauthenticated-peer",
+  "bank": "production",
+  "language": "Rust",
+  "class": "none-identity-conflates-unauthenticated-peer",
+  "category": "security",
+  "trigger": "missing peer identity represented as none same as plaintext",
+  "guard_missing": "distinguish transport mode from missing certificate identity",
+  "root_cause": "Missing peer identity represented as none same as plaintext",
+  "example": "mtls peer without cn treated as anonymous plaintext",
+  "fix_example": "Distinguish transport mode from missing certificate identity",
+  "trap": "both modes use distinct identity types already",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "do-2k25-28/Barenetes",
+    "pr_number": 108,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by GhadiSaab (MIT); verbatim comment not stored. Source: https://github.com/do-2k25-28/Barenetes/pull/108#discussion_r3924702987 at api/src/tls_identity.rs:42.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

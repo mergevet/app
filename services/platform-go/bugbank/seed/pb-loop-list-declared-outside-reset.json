@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-loop-list-declared-outside-reset",
+  "bank": "production",
+  "language": "Python",
+  "class": "loop-list-declared-outside-reset",
+  "category": "data-integrity",
+  "trigger": "list declared outside loop reinitialized inside",
+  "guard_missing": "declare list inside loop scope",
+  "root_cause": "List declared outside loop reinitialized inside",
+  "example": "states accumulate across iterations",
+  "fix_example": "Declare list inside loop scope",
+  "trap": "single loop iteration",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pyth-network/pyth-observer",
+    "pr_number": 91,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/pyth-network/pyth-observer/pull/91#discussion_r2399180467 at pyth_observer/__init__.py:84.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

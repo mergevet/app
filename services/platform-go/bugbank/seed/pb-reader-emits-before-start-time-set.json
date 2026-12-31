@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-reader-emits-before-start-time-set",
+  "bank": "production",
+  "language": "Python",
+  "class": "reader-emits-before-start-time-set",
+  "category": "concurrency",
+  "trigger": "daq reader emits events before start time assigned",
+  "guard_missing": "assign start time before starting reader devices",
+  "root_cause": "Daq reader emits events before start time assigned",
+  "example": "emitted events show wrong start timestamp",
+  "fix_example": "Assign start time before starting reader devices",
+  "trap": "readers only start after execute finishes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "acq4/acq4",
+    "pr_number": 652,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/acq4/acq4/pull/652#discussion_r4759273610 at acq4/Manager.py:1406.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-persist-backtest-failure-misclassified",
+  "bank": "production",
+  "language": "Rust",
+  "class": "persist-backtest-failure-misclassified",
+  "category": "data-integrity",
+  "trigger": "persist backtest fails for non-db reasons treated as db error",
+  "guard_missing": "distinguish insert errors from other persistence failures",
+  "root_cause": "Persist backtest fails for non-db reasons treated as db error",
+  "example": "symbol mismatch reported as database failure",
+  "fix_example": "Distinguish insert errors from other persistence failures",
+  "trap": "persistence fails only on insert",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "goldspanlabs/optopsy-mcp",
+    "pr_number": 179,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/goldspanlabs/optopsy-mcp/pull/179#discussion_r3040783782 at src/server/handlers/tasks.rs:209.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

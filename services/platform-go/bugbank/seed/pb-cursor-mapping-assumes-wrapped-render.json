@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cursor-mapping-assumes-wrapped-render",
+  "bank": "production",
+  "language": "Rust",
+  "class": "cursor-mapping-assumes-wrapped-render",
+  "category": "ui-state",
+  "trigger": "wrapped cursor mapping applied to editor rendered as unwrapped paragraph",
+  "guard_missing": "match cursor mapping to clipped rendering or wrap the paragraph",
+  "root_cause": "Wrapped cursor mapping applied to editor rendered as unwrapped paragraph",
+  "example": "long API key text places cursor in blank second row",
+  "fix_example": "Match cursor mapping to clipped rendering or wrap the paragraph",
+  "trap": "editors render wrapped layout matching cursor mapping",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "linkerdog/rara",
+    "pr_number": 935,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/linkerdog/rara/pull/935#discussion_r4165784218 at src/tui/render/bottom_pane/composer.rs:270.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-figure-space-treated-as-breakable",
+  "bank": "production",
+  "language": "Rust",
+  "class": "figure-space-treated-as-breakable",
+  "category": "api-contract",
+  "trigger": "figure space classified as disposable word separator",
+  "guard_missing": "exclude non-breaking spaces from breakable predicate",
+  "root_cause": "Figure space classified as disposable word separator",
+  "example": "number with figure space split across lines wrongly",
+  "fix_example": "Exclude non-breaking spaces from breakable predicate",
+  "trap": "tests only ascii spaces",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "linkerdog/rara",
+    "pr_number": 936,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/linkerdog/rara/pull/936#discussion_r4171686749 at src/tui/text_wrap.rs:40.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

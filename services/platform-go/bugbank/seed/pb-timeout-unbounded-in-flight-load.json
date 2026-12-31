@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-timeout-unbounded-in-flight-load",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "timeout-unbounded-in-flight-load",
+  "category": "concurrency",
+  "trigger": "in-flight load ignores timeout so caller waits beyond deadline",
+  "guard_missing": "race active load against timeout and recover in background",
+  "root_cause": "In-flight load ignores timeout so caller waits beyond deadline",
+  "example": "slow module server stalls initialization five seconds past one second timeout",
+  "fix_example": "Race active load against timeout and recover in background",
+  "trap": "loads complete synchronously within timeout budget",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "spotify/confidence-resolver",
+    "pr_number": 742,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nicklasl (Apache-2.0); verbatim comment not stored. Source: https://github.com/spotify/confidence-resolver/pull/742#discussion_r4822582731 at openfeature-provider/js/src/engine/engine.ts:156.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

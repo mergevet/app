@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-none-stored-where-bytes-expected",
+  "bank": "production",
+  "language": "Python",
+  "class": "none-stored-where-bytes-expected",
+  "category": "data-integrity",
+  "trigger": "code stores none in dict annotated bytes",
+  "guard_missing": "use optional value type or skip storing none",
+  "root_cause": "Code stores none in dict annotated bytes",
+  "example": "consumer decoding none raises error",
+  "fix_example": "Use optional value type or skip storing none",
+  "trap": "none branch never exercised",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openhop-dev/openhop_core",
+    "pr_number": 68,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/openhop-dev/openhop_core/pull/68#discussion_r3234715815 at src/pymc_core/hardware/usb_radio.py:136.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

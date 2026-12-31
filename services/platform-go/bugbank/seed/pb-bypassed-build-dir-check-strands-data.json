@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-bypassed-build-dir-check-strands-data",
+  "bank": "production",
+  "language": "Python",
+  "class": "bypassed-build-dir-check-strands-data",
+  "category": "api-contract",
+  "trigger": "one entry path skips build-dir override recovery used elsewhere",
+  "guard_missing": "route all commands through shared build-dir validation helper",
+  "root_cause": "One entry path skips build-dir override recovery used elsewhere",
+  "example": "viewer writes project into rogue build root stranding human comments",
+  "fix_example": "Route all commands through shared build-dir validation helper",
+  "trap": "path only reads and never creates project state",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jdilla1277/agentcad",
+    "pr_number": 335,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jdilla1277 (Apache-2.0); verbatim comment not stored. Source: https://github.com/jdilla1277/agentcad/pull/335#discussion_r4840048351 at src/agentcad/canonical_viewer.py:49.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

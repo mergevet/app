@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-float-ttl-panics-on-invalid-duration",
+  "bank": "production",
+  "language": "Rust",
+  "class": "float-ttl-panics-on-invalid-duration",
+  "category": "error-handling",
+  "trigger": "default ttl float only checked positive then converted",
+  "guard_missing": "validate finite range before duration conversion",
+  "root_cause": "Default ttl float only checked positive then converted",
+  "example": "huge ttl value panics at startup",
+  "fix_example": "Validate finite range before duration conversion",
+  "trap": "ttl always small finite",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pkvartsianyi/spatio",
+    "pr_number": 22,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/pkvartsianyi/spatio/pull/22#discussion_r2444685531 at src/types.rs:122.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}
