@@ -122,3 +122,12 @@ func TestValidateLlmPocScriptRejectsVariableSourceRead(t *testing.T) {
 		t.Fatal("variable-indirection source read must be rejected")
 	}
 }
+
+func TestValidateLlmPocScriptAllowsWriteModeTempFiles(t *testing.T) {
+	finding := llmPocTestFinding()
+	script := "import os, term_search\nopen(os.path.join('/tmp', 'x.txt'), 'w').write('hi')\n" +
+		"print('POC_RESULT:PROVEN:x')\nprint('POC_RESULT:NOT_PROVEN:y')\n"
+	if _, err := validateLlmPocScript(script, finding, llmPocTestFiles()); err != nil {
+		t.Fatalf("write-mode temp file must validate: %v", err)
+	}
+}
