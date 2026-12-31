@@ -43,13 +43,17 @@ _STRONG_HARM = re.compile(
 )
 
 
-def _context_text(job: Mapping[str, Any]) -> str:
+def _context_text(job: Mapping[str, Any], finding: Mapping[str, Any]) -> str:
+    # Match guards to the flagged file, not unrelated job text.
+    path = finding.get("file")
     parts: list[str] = []
     for key in ("contents", "context_files"):
         items = job.get(key)
         if isinstance(items, (list, tuple)):
             for item in items:
                 if isinstance(item, Mapping) and isinstance(item.get("content"), str):
+                    if path and item.get("path") not in (path, None):
+                        continue
                     parts.append(item["content"])
     return "\n".join(parts)
 
@@ -58,11 +62,13 @@ def _advisory_reason(finding: Mapping[str, Any]) -> str | None:
     title = str(finding.get("title") or "")
     evidence = str(finding.get("evidence") or "")
     text = f"{title}\n{evidence}"
+    if _STRONG_HARM.search(text):
+        return None
     if _MESSAGE_ONLY.search(title):
         return "error-message wording only"
     if _FAIL_SAFE.search(text):
         return "fail-safe over-notification, no exposure claimed"
-    if _DISPLAY_ONLY.search(text) and not _STRONG_HARM.search(text):
+    if re.search(r"infinity|nan\b|label|display|shown as", text, re.I) and _DISPLAY_ONLY.search(text):
         return "display-only numeric harm, no crash/state"
     return None
 
@@ -72,9 +78,6 @@ def _refuted_by_guard(finding: Mapping[str, Any], context: str) -> bool:
         return False
     title = str(finding.get("title") or "")
     evidence = str(finding.get("evidence") or "")
-    m = re.search(r"^(\w+) removed but still referenced", title)
-    if m and m.group(1) not in context:
-        return True
     if "skips verification" in title and re.search(
         r"lifecycle|accountProfile|matchesActive|sameImport", evidence + context
     ):
@@ -101,7 +104,7 @@ def apply_channel_gate(
     job: Mapping[str, Any], findings: list[dict[str, Any]]
 ) -> list[dict[str, Any]]:
     try:
-        context = _context_text(job)
+        context = ""
         kept: list[dict[str, Any]] = []
         for finding in findings:
             if not isinstance(finding, Mapping):
@@ -109,7 +112,7 @@ def apply_channel_gate(
                 continue
             if _advisory_reason(finding) is not None:
                 continue
-            if _refuted_by_guard(finding, context):
+            if _refuted_by_guard(finding, _context_text(job, finding)):
                 continue
             kept.append(dict(finding))
         return kept
