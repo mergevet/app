@@ -21,6 +21,12 @@ from coding_agent import (
     InvalidCodingRequest,
     run_coding_turn,
 )
+from poc_generator import (
+    MAX_POC_BODY_BYTES,
+    InvalidPocRequest,
+    PocModelError,
+    generate_poc,
+)
 from model_adapter import (
     DEFAULT_TIMEOUT_SECONDS,
     _mergevet_env,
@@ -334,6 +340,9 @@ class Handler(BaseHTTPRequestHandler):
             if self.path == "/v1/code":
                 self._handle_code()
                 return
+            if self.path == "/v1/poc":
+                self._handle_poc()
+                return
             if self.path != "/v1/analyze":
                 self.send_json(HTTPStatus.NOT_FOUND, {"error": "not found"})
                 return
@@ -360,7 +369,7 @@ class Handler(BaseHTTPRequestHandler):
     def _sentry_request_tags(self) -> dict[str, str]:
         method = self.command if self.command in ("GET", "POST") else "OTHER"
         path = (self.path or "").split("?", 1)[0]
-        route = path if path in ("/healthz", "/v1/analyze", "/v1/code") else "unmatched"
+        route = path if path in ("/healthz", "/v1/analyze", "/v1/code", "/v1/poc") else "unmatched"
         return {"http.method": method, "http.route": route}
 
     def _handle_code(self) -> None:
@@ -377,6 +386,24 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(HTTPStatus.BAD_REQUEST, {"error": "invalid_coding_request", "message": "invalid coding request"})
             return
         except CodingModelError as exc:
+            self.send_json(exc.status, {"error": exc.code, "message": exc.message})
+            return
+        self.send_json(HTTPStatus.OK, result)
+
+    def _handle_poc(self) -> None:
+        try:
+            decoded = self._read_json_body(MAX_POC_BODY_BYTES)
+            if decoded is _REQUEST_TOO_LARGE:
+                return
+            adapter, _fallback = _coding_adapters()
+            result = generate_poc(decoded, adapter)
+        except InvalidPocRequest as exc:
+            self.send_json(HTTPStatus.BAD_REQUEST, {"error": "invalid_poc_request", "message": str(exc)})
+            return
+        except (UnicodeDecodeError, json.JSONDecodeError, RecursionError, ValueError):
+            self.send_json(HTTPStatus.BAD_REQUEST, {"error": "invalid_poc_request", "message": "invalid poc request"})
+            return
+        except PocModelError as exc:
             self.send_json(exc.status, {"error": exc.code, "message": exc.message})
             return
         self.send_json(HTTPStatus.OK, result)

@@ -407,7 +407,14 @@ When a patch candidate exists it is applied in a sandbox copy of the files and
 the PoC is rerun, recording `retest.status` (`passed`, `failed`,
 `inconclusive` or `not_run`). No patch generator is wired in production yet, so
 `suggested_patch.status` is `not_generated` with a note; patches are never
-auto-merged. Only differential-proven and re-exploit-confirmed findings keep
+auto-merged. Logic bugs the deterministic template probes cannot reach fall
+back to an LLM-written PoC (`MERGEVET_LLM_POC`, on by default): the harm
+oracle is locked before execution, only reachable inputs from staged
+callers/entry points are allowed, invented flags/APIs and stubs of the call
+path under test are rejected, documented trade-offs are not bugs, repair is
+capped at 3 attempts, and the identical script must reproduce on head, not
+on base, and again in a fresh confirmation sandbox. A stub-assisted proof
+never keeps a finding strict on its own. Only differential-proven and re-exploit-confirmed findings keep
 their strict scope; unproven, inconclusive, errored, timed-out and
 base-also-reproduces findings all change `scope` to `hardening` (advisory).
 No eligible finding fails open.
@@ -685,8 +692,11 @@ written to the host/container filesystem:
 - **E2B cloud sandbox execution:** Every run creates a fresh E2B sandbox with
   `allow_internet_access=False`, bounded lifecycle timeout
   (`MERGEVET_E2B_LIFECYCLE_SECONDS`, default 90 s, clamped 30–300 s), optional
-  template (`MERGEVET_E2B_TEMPLATE`, default E2B base template providing
-  Python 3.11 and Node 20 standard libraries), and metadata
+  template (Python/Node runs default to the `veriforge-prover` template,
+  `MERGEVET_E2B_PROVER_TEMPLATE`, pre-installing the common import closure
+  such as pandas/jsonschema plus Go and Rust toolchains because sandbox
+  runs have no internet to install dependencies at proof time; PHP runs use
+  `veriforge-php`; `MERGEVET_E2B_TEMPLATE` overrides both), and metadata
   `{"app": "mergevet-coding"}`. Sandboxes are never reused across runs and are
   always destroyed (`kill()`) in a `finally` block after the run.
 - **Broker isolation & credentials:** The broker holds `E2B_API_KEY`

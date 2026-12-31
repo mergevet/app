@@ -36,7 +36,7 @@ MAX_FILE_CHARS = 100_000
 MAX_TOTAL_CHARS = 400_000
 MAX_PATH_CHARS = 512
 
-DEFAULT_TIMEOUT_SECONDS = 10
+DEFAULT_TIMEOUT_SECONDS = 30
 DEFAULT_LIFECYCLE_SECONDS = 90
 MIN_LIFECYCLE_SECONDS = 30
 MAX_LIFECYCLE_SECONDS = 300
@@ -47,6 +47,7 @@ REQUEST_SOCKET_TIMEOUT = 60.0
 
 VALID_LANGUAGES = frozenset({"python", "node", "php"})
 DEFAULT_PHP_TEMPLATE = "veriforge-php"
+DEFAULT_PROVER_TEMPLATE = "veriforge-prover"
 PATH_ALLOWED_RE = re.compile(r"^[A-Za-z0-9._/-]+$")
 
 SANDBOX_CMD_ENVS = {
@@ -747,6 +748,7 @@ class SandboxUnixHTTPServer(socketserver.ThreadingMixIn, socketserver.UnixStream
         api_key: str | None = None,
         template: str | None = None,
         php_template: str | None = None,
+        prover_template: str | None = None,
         lifecycle_seconds: int | None = None,
         sandbox_factory: SandboxFactory | None = None,
     ) -> None:
@@ -758,6 +760,7 @@ class SandboxUnixHTTPServer(socketserver.ThreadingMixIn, socketserver.UnixStream
         self.api_key = api_key
         self.template = template
         self.php_template = php_template
+        self.prover_template = prover_template
         self.lifecycle_seconds = lifecycle_seconds
         self.sandbox_factory = sandbox_factory
 
@@ -786,10 +789,21 @@ class SandboxUnixHTTPServer(socketserver.ThreadingMixIn, socketserver.UnixStream
             val = os.getenv("VERIFORGE_E2B_PHP_TEMPLATE", "").strip()
             return val or DEFAULT_PHP_TEMPLATE
         if self.template is not None:
+            # Explicit generic override (including empty = base image).
             val = self.template.strip()
             return val or None
         val = os.getenv("VERIFORGE_E2B_TEMPLATE", "").strip()
-        return val or None
+        if val:
+            return val
+        # Default: the prover template carries the pre-installed import
+        # closure (pandas/jsonschema class deps) plus Go/Rust toolchains,
+        # because sandbox runs have no outbound internet to install at
+        # proof time.
+        if self.prover_template is not None:
+            val = self.prover_template.strip()
+            return val or DEFAULT_PROVER_TEMPLATE
+        val = os.getenv("VERIFORGE_E2B_PROVER_TEMPLATE", "").strip()
+        return val or DEFAULT_PROVER_TEMPLATE
 
     def resolve_lifecycle_seconds(self) -> int:
         if self.lifecycle_seconds is not None:

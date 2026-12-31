@@ -166,7 +166,7 @@ func (s *pocProverService) runPocOnce(ctx context.Context, finding AuditFinding,
 		exitVal = *sbxResp.ExitCode
 	}
 	evHash := sha256Hex(fmt.Sprintf("veriforge:poc-evidence:v1:%s\x00%d\x00%s\x00%s", verdict, exitVal, redactedStdout, redactedStderr))
-	return pocRunOutcome{probeCompleted: probeCompleted, summary: pocPatchRunSummary{
+	outcome := pocRunOutcome{probeCompleted: probeCompleted, summary: pocPatchRunSummary{
 		Verdict:       verdict,
 		VerdictReason: reason,
 		MarkerMatched: markerMatched,
@@ -176,7 +176,18 @@ func (s *pocProverService) runPocOnce(ctx context.Context, finding AuditFinding,
 		ExitCode:      sbxResp.ExitCode,
 		TimedOut:      sbxResp.TimedOut,
 		DurationMs:    sbxResp.DurationMs,
-	}}, nil
+	}}
+	// Logic bugs the template probes cannot reach end inconclusive
+	// (no matching probe, missing import, unsupported runtime). The LLM
+	// PoC fallback then runs the identical script across the
+	// head/base/confirm differential; proven/unproven template outcomes
+	// stay decisive and never pay the model cost.
+	if verdict == PocVerdictInconclusive {
+		if llmOutcome, ok := s.runLlmPocOnce(ctx, finding, bundleFiles, outcome); ok {
+			return llmOutcome, nil
+		}
+	}
+	return outcome, nil
 }
 
 type pocTargetError struct{ err error }

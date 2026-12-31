@@ -220,6 +220,7 @@ services:
       MERGEVET_AUDIT_PROOF_GATE_CONCURRENCY: "${MERGEVET_AUDIT_PROOF_GATE_CONCURRENCY:-4}"
       MERGEVET_REPO_GUARD: "${MERGEVET_REPO_GUARD:-on}"
       MERGEVET_STATIC_DIFFERENTIAL: "${MERGEVET_STATIC_DIFFERENTIAL:-on}"
+      MERGEVET_LLM_POC: "${MERGEVET_LLM_POC:-on}"
       # Installable GitHub App webhook (stateless HMAC + installation token).
       # Empty defaults keep staging bootable unconfigured (returns 503).
       VERIFORGE_GITHUB_APP_ID: "${VERIFORGE_GITHUB_APP_ID:-}"
@@ -400,6 +401,7 @@ services:
       E2B_API_KEY: "${E2B_API_KEY:-}"
       VERIFORGE_E2B_TEMPLATE: "${VERIFORGE_E2B_TEMPLATE:-}"
       VERIFORGE_E2B_PHP_TEMPLATE: "${VERIFORGE_E2B_PHP_TEMPLATE:-veriforge-php}"
+      VERIFORGE_E2B_PROVER_TEMPLATE: "${VERIFORGE_E2B_PROVER_TEMPLATE:-veriforge-prover}"
     # Broker needs outbound HTTPS egress to reach the E2B API; user code runs
     # inside E2B cloud sandboxes with allow_internet_access=False.
     networks: [egress_net]

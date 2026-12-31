@@ -236,6 +236,7 @@ scoped findings, are never evaluated.
 | `MERGEVET_AUDIT_PROOF_GATE_CONCURRENCY` | No | `4` | Maximum sandbox runs in parallel for one review job (clamped to 1–16) |
 | `MERGEVET_REPO_GUARD` | No | `on` | Repo guard retrieval before proof: downgrades findings contradicted by cited staged context (callers/callees/tests/runtime); on by default, only `0`, `false`, `no` or `off` disable it |
 | `MERGEVET_STATIC_DIFFERENTIAL` | No | `on` | Static differential before proof: deterministic head-only tool diagnostics (syntax/compile, undefined name, unused Go import, committed secret, existing tests head-vs-base) on changed lines keep a finding strict without a sandbox PoC; on by default, only `0`, `false`, `no` or `off` disable it |
+| `MERGEVET_LLM_POC` | No | `on` | LLM PoC fallback for logic bugs the template probes cannot reach: oracle locked before execution, reachable inputs only, invented flags and target stubs rejected, up to 3 repair attempts, identical script across head/base/confirm differential, stub-assisted proof never strict alone; on by default, only `0`, `false`, `no` or `off` disable it |
 
 ## Security gateway (`services/security-rust`)
 
