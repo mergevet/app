@@ -9,10 +9,23 @@ base, and a fresh confirmation run, and only that differential decides.
 from __future__ import annotations
 
 import json
+import logging
+import os
 import re
-
-from secret_redaction import redact_comprehensive
+from collections.abc import Mapping
 from typing import Any
+
+from review_pipeline import ModelAdapterError, is_fallback_eligible_error
+from secret_redaction import redact_comprehensive
+
+LOGGER = logging.getLogger("veriforge.ai.poc")
+
+# Bounded generation budget: one primary call plus at most one fallback
+# call per generation attempt, each with its own timeout cap. Repair
+# attempts stay capped by the platform (<=3), so total generation calls
+# per finding are bounded and a slow primary cannot starve the fallback.
+POC_PRIMARY_TIMEOUT_SECONDS = 45.0
+POC_FALLBACK_TIMEOUT_SECONDS = 45.0
 
 MAX_POC_BODY_BYTES = 1_048_576
 MAX_SCRIPT_CHARS = 30_000
@@ -26,7 +39,7 @@ The sandbox has no internet. Available: Python 3.11 with pandas/numpy/jsonschema
 pyyaml/requests/httpx/pydantic/pytest, Node 20, Go 1.23, Rust stable (rustc/cargo),
 PHP 8.2. Write ONE self-contained driver script in Python 3 (preferred) or Node.js;
 for Go/Rust/PHP targets the driver compiles/runs the real staged file with the real
-toolchain (go run / go test, rustc, php) and checks the observed behavior.
+toolchain (go test, rustc, php) and checks the observed behavior.
 
 Return ONLY a JSON object, no fences, with exactly these keys:
 {"oracle": "...", "intent_documented": false, "intent_citation": "",
@@ -72,7 +85,23 @@ Rules, all mandatory:
    after printing the verdict.
 7. For refactor/rename claims, prefer a property differential: run the same
    input set through the staged entry point and assert the invariant the
-   claim says is broken, instead of a single hand-picked example."""
+   claim says is broken, instead of a single hand-picked example.
+8. Go targets: NEVER write a non-test .go driver file and never add a second
+   func main: a driver .go file in the target directory clashes with the
+   target package (duplicate main / mixed packages), especially when the
+   target is package main. Instead the Python driver writes ONE test file
+   named veriforge_poc_driver_test.go INTO the target file's directory,
+   with the exact same package clause as the target file (package main
+   included), containing func TestVeriforgePocDriver(t *testing.T) that
+   calls the real function/entry point, prints the POC_RESULT verdict line
+   with fmt.Println, and returns without t.Fatal before printing. Run it
+   with: go test -v -run ^TestVeriforgePocDriver$ ./<target-dir>
+   (use GO111MODULE=off and the target directory as working directory when
+   no go.mod is staged). Prefix every helper identifier in the test file
+   with veriforgePoc so nothing collides with staged declarations. Do not
+   copy, rename, stub, or modify the target file. If compilation fails
+   only because the claimed symbol does not exist in this version, print
+   NOT_PROVEN; other compile failures are INCONCLUSIVE."""
 
 
 class InvalidPocRequest(ValueError):
@@ -182,37 +211,114 @@ def parse_poc_response(text: str) -> dict[str, Any]:
     }
 
 
-def generate_poc(decoded: Any, adapter: Any) -> dict[str, Any]:
+def poc_fallback_enabled(environ: Mapping[str, str] | None = None) -> bool:
+    """PoC generation fallback is on unless explicitly disabled.
+
+    The fallback model itself comes from the existing reviewer fallback
+    configuration (build_fallback_adapter_from_env); this flag only lets
+    an operator turn the PoC-generation use of it off.
+    """
+    env = os.environ if environ is None else environ
+    raw = env.get("MERGEVET_LLM_POC_FALLBACK", env.get("VERIFORGE_LLM_POC_FALLBACK", ""))
+    return raw.strip().lower() not in ("0", "false", "no", "off")
+
+
+def _describe_adapter_error(exc: BaseException) -> str:
+    if isinstance(exc, ModelAdapterError):
+        if exc.http_status is not None:
+            return f"http_{exc.http_status}"
+        return exc.code
+    return type(exc).__name__
+
+
+def _call_adapter(adapter: Any, messages: list[dict[str, str]], timeout_seconds: float):
+    try:
+        if hasattr(adapter, "complete_chat_with_usage"):
+            return adapter.complete_chat_with_usage(
+                messages,
+                max_tokens=6_000,
+                temperature=0,
+                reasoning_effort="medium",
+                timeout_seconds=timeout_seconds,
+            )
+        return (
+            adapter.complete_chat(
+                messages,
+                max_tokens=6_000,
+                temperature=0,
+                reasoning_effort="medium",
+                timeout_seconds=timeout_seconds,
+            ),
+            None,
+        )
+    except TypeError:
+        # Older adapter doubles without the timeout parameter.
+        return (
+            adapter.complete_chat(
+                messages, max_tokens=6_000, temperature=0, reasoning_effort="medium"
+            ),
+            None,
+        )
+
+
+def generate_poc(
+    decoded: Any,
+    adapter: Any,
+    fallback_adapter: Any = None,
+    environ: Mapping[str, str] | None = None,
+) -> dict[str, Any]:
     req = validate_poc_request(decoded)
     if adapter is None:
         raise PocModelError("poc_model_unavailable", "PoC model is not configured")
-    usage = None
+    messages = build_messages(req)
+    generator = "primary"
+    fallback_reason = ""
+    active = adapter
     try:
-        if hasattr(adapter, "complete_chat_with_usage"):
-            text, usage = adapter.complete_chat_with_usage(
-                build_messages(req),
-                max_tokens=6_000,
-                temperature=0,
-                reasoning_effort="medium",
-                timeout_seconds=55.0,
-            )
-        else:
-            text = adapter.complete_chat(
-                build_messages(req),
-                max_tokens=6_000,
-                temperature=0,
-                reasoning_effort="medium",
-                timeout_seconds=55.0,
-            )
-    except TypeError:
-        # Older adapter doubles without the timeout parameter.
-        text = adapter.complete_chat(
-            build_messages(req), max_tokens=6_000, temperature=0, reasoning_effort="medium"
+        text, usage = _call_adapter(adapter, messages, POC_PRIMARY_TIMEOUT_SECONDS)
+    except ModelAdapterError as exc:
+        # Provider timeout/400/429/5xx: one bounded retry of the identical
+        # generation prompt on the configured fallback model. Auth/config
+        # errors never fall back: a second model cannot fix those and
+        # silently switching would hide a misconfiguration.
+        if (
+            fallback_adapter is None
+            or fallback_adapter is adapter
+            or not poc_fallback_enabled(environ)
+            or not is_fallback_eligible_error(exc)
+        ):
+            raise PocModelError(
+                "poc_model_error",
+                f"PoC model call failed ({_describe_adapter_error(exc)})",
+            ) from exc
+        LOGGER.info(
+            "poc generation primary model failed (%s); trying fallback model",
+            _describe_adapter_error(exc),
         )
+        try:
+            text, usage = _call_adapter(
+                fallback_adapter, messages, POC_FALLBACK_TIMEOUT_SECONDS
+            )
+        except Exception as fallback_exc:
+            raise PocModelError(
+                "poc_model_error",
+                "PoC model call failed "
+                f"(primary {_describe_adapter_error(exc)}; "
+                f"fallback {_describe_adapter_error(fallback_exc)})",
+            ) from fallback_exc
+        generator = "fallback"
+        fallback_reason = f"primary_{_describe_adapter_error(exc)}"
+        active = fallback_adapter
     except Exception as exc:  # model transport/provider failure: fail closed
         raise PocModelError("poc_model_error", "PoC model call failed") from exc
     result = parse_poc_response(text)
     result["attempt"] = req["attempt"]
+    result["generator"] = generator
+    # Internal metadata for the platform/logs; the platform records only
+    # the generator role in proof reasons, never the model name publicly.
+    result["model"] = str(getattr(active, "model_name", "") or "")
+    if fallback_reason:
+        result["fallback_reason"] = fallback_reason
     if isinstance(usage, dict):
         result["usage"] = {
             "prompt_tokens": int(usage.get("prompt_tokens") or 0),
