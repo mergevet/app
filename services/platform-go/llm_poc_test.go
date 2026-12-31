@@ -102,3 +102,23 @@ func TestPythonHarnessStagesImportClosureAndNamesMissingModule(t *testing.T) {
 		t.Fatal("python harness must name the missing module")
 	}
 }
+
+func TestDocumentedIntentNegationDoesNotExempt(t *testing.T) {
+	finding := llmPocTestFinding()
+	files := append(llmPocTestFiles(), ReviewContentItem{
+		Path:    "docs/notes.md",
+		Content: "term_search accepting an empty index is not intentional and unintentional.\n",
+	})
+	if got := documentedIntentCitation(finding, files); got != "" {
+		t.Fatalf("negated intent must not exempt, got citation %q", got)
+	}
+}
+
+func TestValidateLlmPocScriptRejectsVariableSourceRead(t *testing.T) {
+	finding := llmPocTestFinding()
+	script := "p = 'pkg/term_search.py'\ndata = open(p).read()\n" +
+		"print('POC_RESULT:PROVEN:x')\nprint('POC_RESULT:NOT_PROVEN:y')\n"
+	if _, err := validateLlmPocScript(script, finding, llmPocTestFiles()); err == nil {
+		t.Fatal("variable-indirection source read must be rejected")
+	}
+}
