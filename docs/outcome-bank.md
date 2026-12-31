@@ -24,7 +24,7 @@ Outcome records **never store source code, diffs, file paths, finding prose, raw
 | `language` | enum | `Go \| Rust \| TypeScript \| JavaScript \| Python \| PHP \| Gno \| Markdown \| CSS \| TOML \| YAML \| Other` |
 | `actor_hash` | string | 64-char lowercase hex SHA-256 |
 | `timestamp` | string | RFC 3339 UTC timestamp |
-| `source` | enum | `github_app \| github_app_inferred \| cli \| mcp \| dashboard \| api \| external \| seed_dogfood` |
+| `source` | enum | `github_app \| github_app_inferred \| cli \| mcp \| dashboard \| api \| external \| seed_dogfood \| proof_gate \| tandem_adjudication` |
 
 Repeated submissions for the same `(finding_fingerprint, actor_hash)` update the existing outcome in place rather than inflating aggregate counts.
 
@@ -100,6 +100,42 @@ distinguishable from explicit developer dispositions (`github_app`,
 `cli`, `mcp`, `dashboard`, `api`) and the dogfood seed
 (`seed_dogfood`) in `by_source` aggregates, and the public API rejects
 caller-submitted `github_app_inferred` sources.
+
+#### Decided-verdict auto-feed (`proof_gate`, `tandem_adjudication`)
+
+Decided verdicts from the sandbox proof gate and tandem
+MergeVet/CodeRabbit adjudication auto-feed the bank so pattern weights
+learn from real dispositions. Only decided verdicts feed:
+
+- **Sandbox proof proven** (canary-verified `POST /v1/audits/{job_id}/prove`
+  and `patch-prove` fail-before runs on the audited source, and
+  re-exploit-confirmed proven findings from the review proof gate,
+  `MERGEVET_AUDIT_PROOF_GATE=on`) records `accepted` with
+  `source: "proof_gate"`. Proven means the finding is a confirmed true
+  positive; it is never recorded as `fixed`, because no code change has
+  been observed (a verified patch exists only in a sandbox copy).
+- **Proof unproven/inconclusive never feeds.** A PoC that did not
+  reproduce may be a false positive or merely a weak harness; recording
+  `false_positive` would fabricate a disposition. Those findings remain
+  adjudicable and are already recorded as hard negatives.
+- **Tandem adjudication**: `tools/tandem-review/tandem_review.py
+  adjudicate --candidate-id <id> --verdict <real|fixed|false_positive|rejected>`
+  feeds a decided verdict for a MergeVet-only `outcome_candidate` queue
+  entry (`real` maps to `accepted`) through the operator-only loopback
+  endpoint `POST /v1/internal/outcomes/tandem-adjudication` (admin
+  token required, 404-blocked in the dashboard nginx). Entries still
+  `pending_adjudication` never feed, and CodeRabbit-only candidates
+  (bank/hard-negative candidates, not MergeVet finding outcomes) refuse
+  outcome auto-feed. Only the finding fingerprint hash is sent; finding
+  text and code never leave the operator machine.
+
+Auto-feed records are metadata-only and dedupe on
+`(finding_fingerprint, actor_hash)` with a job-independent fingerprint,
+so re-proofs, re-reviews, and re-adjudications update one record
+instead of inflating totals. Auto-feed sources (`github_app_inferred`,
+`proof_gate`, `tandem_adjudication`) never overwrite an explicit
+developer disposition for the same finding, and the public API rejects
+caller-submitted auto-feed sources.
 
 ### `GET /v1/open/outcome-stats` (Public, Aggregate-Only)
 

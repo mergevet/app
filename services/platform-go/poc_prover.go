@@ -115,6 +115,7 @@ type pocProverService struct {
 	audits        *auditService
 	hardNegatives *hardNegativeBankService
 	trajectories  *trajectoryBankService
+	outcomes      *outcomeBankService
 	sandboxSocket string
 	sandboxClient *http.Client
 	slots         chan struct{}
@@ -132,6 +133,12 @@ func (s *pocProverService) setHardNegatives(hardNegatives *hardNegativeBankServi
 func (s *pocProverService) setTrajectories(trajectories *trajectoryBankService) {
 	if s != nil {
 		s.trajectories = trajectories
+	}
+}
+
+func (s *pocProverService) setOutcomes(outcomes *outcomeBankService) {
+	if s != nil {
+		s.outcomes = outcomes
 	}
 }
 
@@ -464,6 +471,15 @@ func (s *pocProverService) proveHandler() http.HandlerFunc {
 		// original finding.
 		if s.hardNegatives != nil && len(req.Files) == 0 {
 			s.hardNegatives.recordFromPoc(jobID, rec.Repository, finding, verdict, hardNegativeSourcePocProver)
+		}
+
+		// A proven verdict on the audited source is a decided true
+		// positive and auto-feeds the Outcome Bank as accepted.
+		// Unproven/inconclusive verdicts never feed (see
+		// outcomebank.MapProofVerdict). Caller-supplied replacement
+		// files describe different code, so they never feed either.
+		if s.outcomes != nil && len(req.Files) == 0 && markerMatched {
+			s.outcomes.recordProofOutcome(rec.Repository, finding, verdict)
 		}
 
 		redactedFullStdout := redactSecretsInText(sbxResp.Stdout)

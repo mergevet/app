@@ -44,6 +44,13 @@ const (
 	SourceAPI               Source = "api"
 	SourceExternal          Source = "external"
 	SourceSeedDogfood       Source = "seed_dogfood"
+	// SourceProofGate marks outcomes auto-fed from a decided sandbox
+	// proof verdict (proven only; see MapProofVerdict).
+	SourceProofGate Source = "proof_gate"
+	// SourceTandemAdjudication marks outcomes auto-fed from an operator
+	// adjudication of a tandem MergeVet/CodeRabbit queue entry (decided
+	// verdicts only; pending entries never feed).
+	SourceTandemAdjudication Source = "tandem_adjudication"
 )
 
 var (
@@ -63,14 +70,16 @@ var ValidOutcomes = map[Outcome]bool{
 
 // ValidSources is the closed set of allowed outcome sources.
 var ValidSources = map[Source]bool{
-	SourceGitHubApp:         true,
-	SourceGitHubAppInferred: true,
-	SourceCLI:               true,
-	SourceMCP:               true,
-	SourceDashboard:         true,
-	SourceAPI:               true,
-	SourceExternal:          true,
-	SourceSeedDogfood:       true,
+	SourceGitHubApp:          true,
+	SourceGitHubAppInferred:  true,
+	SourceCLI:                true,
+	SourceMCP:                true,
+	SourceDashboard:          true,
+	SourceAPI:                true,
+	SourceExternal:           true,
+	SourceSeedDogfood:        true,
+	SourceProofGate:          true,
+	SourceTandemAdjudication: true,
 }
 
 // ValidCategories mirrors the fixed Bug Patterns Bank curation taxonomy plus

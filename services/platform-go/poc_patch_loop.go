@@ -406,6 +406,13 @@ func (s *pocProverService) patchProveHandler() http.HandlerFunc {
 			result.VerdictReason = "Exploit still reproduced on every patched sandbox copy within the iteration cap; the patch is not verified"
 		}
 
+		// The fail-before run proved the finding on the audited
+		// source: a decided true positive. The verified patch exists
+		// only in a sandbox copy, so this feeds accepted, not fixed.
+		if auditedSource && s.outcomes != nil && before.summary.MarkerMatched {
+			s.outcomes.recordProofOutcome(rec.Repository, finding, before.summary.Verdict)
+		}
+
 		if auditedSource && s.trajectories != nil && lastAttempt != nil {
 			label := trajectories.LabelPatchFailed
 			if verified {

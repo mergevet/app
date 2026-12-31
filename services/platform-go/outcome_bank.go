@@ -376,7 +376,7 @@ func (s *outcomeBankService) submitHandlerWithMode(externalOnly bool) http.Handl
 		}
 		if strings.TrimSpace(req.Source) != "" {
 			parsedSrc, srcOK := outcomebank.NormalizeSource(req.Source)
-			if !srcOK || parsedSrc == outcomebank.SourceSeedDogfood || parsedSrc == outcomebank.SourceGitHubApp || parsedSrc == outcomebank.SourceGitHubAppInferred || (externalOnly && parsedSrc != outcomebank.SourceExternal) {
+			if !srcOK || parsedSrc == outcomebank.SourceSeedDogfood || parsedSrc == outcomebank.SourceGitHubApp || parsedSrc == outcomebank.SourceGitHubAppInferred || parsedSrc == outcomebank.SourceProofGate || parsedSrc == outcomebank.SourceTandemAdjudication || (externalOnly && parsedSrc != outcomebank.SourceExternal) {
 				writeError(w, http.StatusBadRequest, "invalid_source", "source must be one of api, cli, mcp, dashboard, or external")
 				return
 			}

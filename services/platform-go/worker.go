@@ -480,6 +480,12 @@ func (w *reviewWorker) runClaimed(ctx context.Context, claimed claimedJob) {
 	// downgrades unproven ones to hardening, failing open on timeout/error.
 	if w.auditGate != nil {
 		outcome.findings = w.auditGate.apply(ctx, claimed.job, outcome.findings)
+		// Confirmed-proven gate verdicts are decided true positives
+		// and auto-feed the Outcome Bank (accepted). Unproven and
+		// inconclusive verdicts never feed. Dedupe by finding
+		// fingerprint + repository actor makes re-reviews and
+		// persistence retries idempotent. Fail-open.
+		recordProofGateOutcomes(w.outcomeStore, claimed.job.Repository, outcome.findings)
 	}
 	citations := outcome.citations
 	if err := w.orchestrator.finishClaimed(claimed, StateCompleted, outcome.findings, outcome.modelStatus, outcome.model, outcome.coverage, &citations, outcome.bugBank); err != nil {
