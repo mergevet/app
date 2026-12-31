@@ -17,6 +17,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 	"unicode/utf8"
 )
@@ -118,6 +119,10 @@ type pocProverService struct {
 	outcomes      *outcomeBankService
 	sandboxSocket string
 	sandboxClient *http.Client
+	llmPocURL     string
+	llmClient     *http.Client
+	pocSessionsMu sync.Mutex
+	pocSessions   map[string]*llmPocSession
 	slots         chan struct{}
 	limiter       *ipRateLimiter
 	allowlist     *ipAllowlist
@@ -169,6 +174,9 @@ func newPocProverService(audits *auditService) *pocProverService {
 		audits:        audits,
 		sandboxSocket: socketPath,
 		sandboxClient: client,
+		llmPocURL:     llmPocURLFromEnv(),
+		llmClient:     &http.Client{Timeout: llmPocGenerateLimit + 5*time.Second},
+		pocSessions:   map[string]*llmPocSession{},
 		slots:         make(chan struct{}, maxPocProveConcurrency),
 		limiter:       newIPRateLimiter(limit, window),
 		allowlist:     openRateAllowlistFromEnv(),
@@ -666,17 +674,33 @@ func buildPocSandboxPayload(
 		script = generateGenericInconclusiveHarness(finding)
 	}
 
+	stagedFiles, stageErr := stageSandboxFiles(entrypoint, script, finding, bundleFiles, nil)
+	if stageErr != nil {
+		return "", "", "", "", nil, stageErr
+	}
+	return lang, entrypoint, execMode, script, stagedFiles, nil
+}
+
+// stageSandboxFiles builds the E2B file list respecting sandbox-runner caps
+// (50 files, 100k/file, 400k total, no secret-like filenames). The finding's
+// target file is always prioritized so it is never dropped; extra harness
+// files (e.g. the LLM PoC script) are staged right after the entrypoint.
+func stageSandboxFiles(entrypoint, script string, finding AuditFinding, bundleFiles []ReviewContentItem, extra []codingFileInput) ([]codingFileInput, error) {
 	scriptChars := utf8.RuneCountInString(script)
 	if scriptChars > maxCodingFileChars {
-		return "", "", "", "", nil, errors.New("generated PoC script exceeds sandbox per-file cap")
+		return nil, errors.New("generated PoC script exceeds sandbox per-file cap")
 	}
-
-	// Build E2B file list respecting sandbox-runner caps (50 files, 100k/file,
-	// 400k total, no secret-like filenames). Always prioritize the finding's
-	// target file first so it is never dropped.
-	out := make([]codingFileInput, 0, min(len(bundleFiles)+1, maxCodingFiles))
+	out := make([]codingFileInput, 0, min(len(bundleFiles)+1+len(extra), maxCodingFiles))
 	out = append(out, codingFileInput{Path: entrypoint, Content: script})
 	totalChars := scriptChars
+	for _, e := range extra {
+		chars := utf8.RuneCountInString(e.Content)
+		if chars > maxCodingFileChars || totalChars+chars > maxCodingTotalChars {
+			return nil, errors.New("extra harness file exceeds sandbox caps")
+		}
+		out = append(out, e)
+		totalChars += chars
+	}
 
 	ordered := make([]ReviewContentItem, 0, len(bundleFiles))
 	for _, f := range bundleFiles {
@@ -693,6 +717,16 @@ func buildPocSandboxPayload(
 			break
 		}
 		if f.Path == entrypoint || isSecretLikeCodingPath(f.Path) {
+			continue
+		}
+		duplicate := false
+		for _, e := range extra {
+			if f.Path == e.Path {
+				duplicate = true
+				break
+			}
+		}
+		if duplicate {
 			continue
 		}
 		if validateCodingPath(f.Path, "file path") != nil {
@@ -716,9 +750,9 @@ func buildPocSandboxPayload(
 		}
 	}
 	if !hasTarget {
-		return "", "", "", "", nil, fmt.Errorf("target file %q could not be staged into the sandbox workspace", sanitizeForLog(finding.File))
+		return nil, fmt.Errorf("target file %q could not be staged into the sandbox workspace", sanitizeForLog(finding.File))
 	}
-	return lang, entrypoint, execMode, script, out, nil
+	return out, nil
 }
 
 func generateGenericInconclusiveHarness(finding AuditFinding) string {
@@ -764,10 +798,20 @@ def _run_poc():
     title_l = (cfg["title"] + " " + cfg["evidence"]).lower()
 
     # Load the actual Python module in isolation inside the E2B sandbox.
+    # Stage the import closure: repo root and the target's directory on
+    # sys.path so sibling/package imports resolve like they do in the repo.
+    for _p in (str(pathlib.Path.cwd()), str(target.resolve().parent)):
+        if _p not in sys.path:
+            sys.path.insert(0, _p)
     spec = importlib.util.spec_from_file_location("vf_target_mod", str(target))
     mod = importlib.util.module_from_spec(spec)
+    sys.modules["vf_target_mod"] = mod
     try:
         spec.loader.exec_module(mod)
+    except ModuleNotFoundError as exc:
+        print(f"Module import raised ModuleNotFoundError: {exc}")
+        print(f"VERIFORGE_POC_VERDICT:INCONCLUSIVE:module_import_error:{exc.name or 'unknown'}")
+        sys.exit(20)
     except Exception as exc:
         print(f"Module import raised {type(exc).__name__}: {exc}")
         print("VERIFORGE_POC_VERDICT:INCONCLUSIVE:module_import_error")
@@ -878,8 +922,9 @@ let mod;
 try {
   mod = await import(pathToFileURL(path.resolve(CFG.file)).href);
 } catch (err) {
-  console.log('Module load error:', err?.name || String(err));
-  console.log('VERIFORGE_POC_VERDICT:INCONCLUSIVE:module_import_error');
+  console.log('Module load error:', err?.name || String(err), err?.message || '');
+  const missing = /Cannot find (?:module|package) '([^']+)'/.exec(err?.message || '');
+  console.log('VERIFORGE_POC_VERDICT:INCONCLUSIVE:module_import_error' + (missing ? ':' + missing[1] : ''));
   process.exit(20);
 }
 

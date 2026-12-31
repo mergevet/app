@@ -166,7 +166,7 @@ func (s *pocProverService) runPocOnce(ctx context.Context, finding AuditFinding,
 		exitVal = *sbxResp.ExitCode
 	}
 	evHash := sha256Hex(fmt.Sprintf("veriforge:poc-evidence:v1:%s\x00%d\x00%s\x00%s", verdict, exitVal, redactedStdout, redactedStderr))
-	return pocRunOutcome{probeCompleted: probeCompleted, summary: pocPatchRunSummary{
+	outcome := pocRunOutcome{probeCompleted: probeCompleted, summary: pocPatchRunSummary{
 		Verdict:       verdict,
 		VerdictReason: reason,
 		MarkerMatched: markerMatched,
@@ -176,7 +176,18 @@ func (s *pocProverService) runPocOnce(ctx context.Context, finding AuditFinding,
 		ExitCode:      sbxResp.ExitCode,
 		TimedOut:      sbxResp.TimedOut,
 		DurationMs:    sbxResp.DurationMs,
-	}}, nil
+	}}
+	// Logic bugs the template probes cannot reach end inconclusive
+	// (no matching probe, missing import, unsupported runtime). The LLM
+	// PoC fallback then runs the identical script across the
+	// head/base/confirm differential; proven/unproven template outcomes
+	// stay decisive and never pay the model cost.
+	if verdict == PocVerdictInconclusive || s.llmSessionHasScript(ctx) {
+		if llmOutcome, ok := s.runLlmPocOnce(ctx, finding, bundleFiles, outcome); ok {
+			return llmOutcome, nil
+		}
+	}
+	return outcome, nil
 }
 
 type pocTargetError struct{ err error }
@@ -325,8 +336,14 @@ func (s *pocProverService) patchProveHandler() http.HandlerFunc {
 			s.writeUnavailable(w, "sandbox_unavailable", "E2B sandbox execution failed or is unavailable; verdict stays unproven")
 		}
 
+		// One PoC session across before/after so an LLM script pinned on
+		// the original code is the identical script rerun on the patch.
+		pocCtx := r.Context()
+		if sessionID, idErr := generatePocID(); idErr == nil {
+			pocCtx = withPocSession(pocCtx, sessionID)
+		}
 		// Fail-before: the exploit must reproduce on the original code.
-		before, err := s.runPocOnce(r.Context(), finding, originalFiles, req.Language)
+		before, err := s.runPocOnce(pocCtx, finding, originalFiles, req.Language)
 		if err != nil {
 			failClosed("before", err)
 			return
@@ -372,7 +389,7 @@ func (s *pocProverService) patchProveHandler() http.HandlerFunc {
 		var lastAttempt *pocPatchAttempt
 		for i := 0; i < iterations; i++ {
 			patchedFiles := mergePatchFiles(originalFiles, req.PatchIterations[i].Files)
-			after, runErr := s.runPocOnce(r.Context(), finding, patchedFiles, req.Language)
+			after, runErr := s.runPocOnce(pocCtx, finding, patchedFiles, req.Language)
 			if runErr != nil {
 				failClosed(fmt.Sprintf("after_%d", i+1), runErr)
 				return

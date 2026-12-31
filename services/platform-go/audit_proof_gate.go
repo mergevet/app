@@ -614,7 +614,19 @@ func (g *auditProofGate) evaluate(ctx context.Context, finding ReviewFinding, fi
 		meta.StaticDiff = &StaticDifferentialResult{Status: staticStatusDisabled}
 	}
 
-	runCtx, cancel := context.WithTimeout(ctx, runTimeout)
+	// Primary run may include LLM PoC generation (oracle + up to 3 repair
+	// attempts) before the sandbox differential; give it a larger budget
+	// inside the gate total. Base/confirm reuse the identical script and
+	// stay on the per-run sandbox timeout. The session ID pins the
+	// identical script across head/base/confirm.
+	primaryTimeout := runTimeout
+	if llmPocEnabledFromEnv() && primaryTimeout < 90*time.Second {
+		if real, ok := g.runner.(*sandboxAuditProofRunner); ok && real.prover != nil && real.prover.llmPocURL != "" {
+			primaryTimeout = 90 * time.Second
+		}
+	}
+	sessionCtx := withPocSession(ctx, proofID)
+	runCtx, cancel := context.WithTimeout(sessionCtx, primaryTimeout)
 	primary, primaryErr := g.runner.RunProof(runCtx, auditFinding, files, "")
 	cancel()
 	if primaryErr != nil {
@@ -668,7 +680,7 @@ func (g *auditProofGate) evaluate(ctx context.Context, finding ReviewFinding, fi
 		return downgrade(PocVerdictInconclusive, PocVerdictInconclusive, reason)
 	}
 	baseStarted := time.Now()
-	baseCtx, cancelBase := context.WithTimeout(ctx, runTimeout)
+	baseCtx, cancelBase := context.WithTimeout(withPocSession(ctx, proofID), runTimeout)
 	base, baseRunErr := g.runner.RunProof(baseCtx, auditFinding, baseFiles, meta.Language)
 	cancelBase()
 	if base.DurationMS == 0 {
@@ -737,7 +749,7 @@ func (g *auditProofGate) evaluate(ctx context.Context, finding ReviewFinding, fi
 		return g.confirmationDowngrade(finding, meta, confirmErr, ctx, proofID, 0)
 	}
 	confirmStarted := time.Now()
-	confirmCtx, cancelConfirm := context.WithTimeout(ctx, runTimeout)
+	confirmCtx, cancelConfirm := context.WithTimeout(withPocSession(ctx, proofID), runTimeout)
 	confirm, confirmErr := g.confirmer.Confirm(confirmCtx, auditFinding, files, "", primary)
 	cancelConfirm()
 	if confirm.DurationMS == 0 {

@@ -1,0 +1,645 @@
+package main
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"fmt"
+	"io"
+	"net/http"
+	"path/filepath"
+	"regexp"
+	"sort"
+	"strings"
+	"sync"
+	"time"
+)
+
+// LLM PoC fallback for logic bugs the deterministic template probes cannot
+// reach. The model only writes a script plus a harm oracle locked before
+// execution; the identical script is rerun on head, reconstructed base,
+// and a fresh confirmation sandbox, and only that differential decides.
+// A stub-assisted proof never makes a finding strict on its own.
+
+const (
+	llmPocFlagEnv       = "MERGEVET_LLM_POC"
+	llmPocURLEnv        = "MERGEVET_LLM_POC_URL"
+	llmPocScriptPath    = "__veriforge_llm_poc__"
+	maxLlmPocAttempts   = 3
+	maxLlmPocSessions   = 256
+	llmPocSessionTTL    = 15 * time.Minute
+	llmPocGenerateLimit = 65 * time.Second
+)
+
+type pocSessionContextKey struct{}
+
+func withPocSession(ctx context.Context, sessionID string) context.Context {
+	if strings.TrimSpace(sessionID) == "" {
+		return ctx
+	}
+	return context.WithValue(ctx, pocSessionContextKey{}, sessionID)
+}
+
+func pocSessionID(ctx context.Context) string {
+	if v, ok := ctx.Value(pocSessionContextKey{}).(string); ok {
+		return v
+	}
+	return ""
+}
+
+func llmPocEnabledFromEnv() bool {
+	switch strings.ToLower(strings.TrimSpace(mergevetGetenv(llmPocFlagEnv))) {
+	case "0", "false", "no", "off":
+		return false
+	default:
+		return true
+	}
+}
+
+func llmPocURLFromEnv() string {
+	if raw := strings.TrimSpace(mergevetGetenv(llmPocURLEnv)); raw != "" {
+		return raw
+	}
+	analyze := strings.TrimSpace(mergevetGetenv("VERIFORGE_AI_ANALYZE_URL"))
+	if analyze == "" {
+		analyze = "http://ai:8090/v1/analyze"
+	}
+	if strings.HasSuffix(analyze, "/v1/analyze") {
+		return strings.TrimSuffix(analyze, "/v1/analyze") + "/v1/poc"
+	}
+	return strings.TrimRight(analyze, "/") + "/poc"
+}
+
+type llmPocSession struct {
+	mu               sync.Mutex
+	script           string
+	language         string
+	oracle           string
+	oracleHash       string
+	attempts         int
+	totalTokens      int
+	stubAssisted     bool
+	intentDocumented bool
+	intentCitation   string
+	headDone         bool
+	createdAt        time.Time
+}
+
+type llmPocGenerateRequest struct {
+	Title         string `json:"title"`
+	Evidence      string `json:"evidence"`
+	File          string `json:"file"`
+	Line          int    `json:"line"`
+	TargetExcerpt string `json:"target_excerpt"`
+	Context       string `json:"context"`
+	NearestTest   string `json:"nearest_test"`
+	Feedback      string `json:"feedback"`
+	Attempt       int    `json:"attempt"`
+}
+
+type llmPocGenerateResponse struct {
+	Oracle           string `json:"oracle"`
+	IntentDocumented bool   `json:"intent_documented"`
+	IntentCitation   string `json:"intent_citation"`
+	Language         string `json:"language"`
+	Script           string `json:"script"`
+	Attempt          int    `json:"attempt"`
+	Usage            *struct {
+		PromptTokens     int `json:"prompt_tokens"`
+		CompletionTokens int `json:"completion_tokens"`
+		TotalTokens      int `json:"total_tokens"`
+	} `json:"usage"`
+}
+
+func (s *pocProverService) llmSession(id string) *llmPocSession {
+	s.pocSessionsMu.Lock()
+	defer s.pocSessionsMu.Unlock()
+	if s.pocSessions == nil {
+		s.pocSessions = map[string]*llmPocSession{}
+	}
+	now := time.Now()
+	for key, sess := range s.pocSessions {
+		if now.Sub(sess.createdAt) > llmPocSessionTTL {
+			delete(s.pocSessions, key)
+		}
+	}
+	if sess, ok := s.pocSessions[id]; ok {
+		return sess
+	}
+	if len(s.pocSessions) >= maxLlmPocSessions {
+		// Evict the oldest session; a missing session only loses the
+		// identical-script differential and fails closed to advisory.
+		oldestKey := ""
+		var oldest time.Time
+		for key, sess := range s.pocSessions {
+			if oldestKey == "" || sess.createdAt.Before(oldest) {
+				oldestKey, oldest = key, sess.createdAt
+			}
+		}
+		delete(s.pocSessions, oldestKey)
+	}
+	sess := &llmPocSession{createdAt: now}
+	s.pocSessions[id] = sess
+	return sess
+}
+
+var (
+	llmPocFlagRe         = regexp.MustCompile(`--[a-z][a-z0-9-]*`)
+	llmPocIntentPhrases  = []string{"intentional", "by design", "trade-off", "tradeoff", "adr-"}
+	llmPocToolchainFlags = map[string]bool{
+		"--edition": true, "--crate-type": true, "--out-dir": true, "--test": true,
+		"--nocapture": true, "--release": true, "--offline": true, "--locked": true,
+		"--manifest-path": true, "--package": true, "--bin": true, "--lib": true,
+		"--target": true, "--verbose": true, "--quiet": true, "--color": true,
+		"--version": true, "--help": true, "--cfg": true, "--extern": true,
+		"--emit": true, "--cap-lints": true, "--allow": true, "--deny": true,
+		"--frozen": true, "--workspace": true, "--all-targets": true,
+	}
+)
+
+// documentedIntentCitation returns a file:line citation when staged
+// comments/docs explicitly mark the claimed behavior as a documented
+// trade-off for this target/function. Narrow by design: phrase plus a
+// mention of the target file or the function at the finding line.
+func documentedIntentCitation(finding AuditFinding, files []ReviewContentItem) string {
+	base := filepath.Base(finding.File)
+	stem := strings.TrimSuffix(base, filepath.Ext(base))
+	fnName := ""
+	if content, ok := auditFileContent(files, finding.File); ok {
+		lines := strings.Split(content, "\n")
+		for i := min(max(finding.Line, 1), len(lines)) - 1; i >= 0; i-- {
+			if name, found := auditFunctionNameAtLine(lines[i]); found {
+				fnName = name
+				break
+			}
+		}
+	}
+	for _, f := range files {
+		for i, line := range strings.Split(f.Content, "\n") {
+			lower := strings.ToLower(line)
+			// Negated intent ("not intentional", "unintentional") is the
+			// opposite of a documented trade-off; never exempt on it.
+			negated := false
+			for _, neg := range []string{
+				"unintentional", "not intentional", "not by design",
+				"never intentional", "no longer intentional", "isn't intentional",
+				"is not a trade-off", "not a tradeoff", "not a trade-off",
+			} {
+				if strings.Contains(lower, neg) {
+					negated = true
+					break
+				}
+			}
+			if negated {
+				continue
+			}
+			phrase := false
+			for _, p := range llmPocIntentPhrases {
+				if strings.Contains(lower, p) {
+					phrase = true
+					break
+				}
+			}
+			if !phrase {
+				continue
+			}
+			// Scope to the claimed function when known, so a documented
+			// module does not exempt every finding inside it.
+			mentioned := false
+			if fnName != "" {
+				mentioned = strings.Contains(line, fnName)
+			} else {
+				mentioned = strings.Contains(line, base) || (stem != "" && strings.Contains(line, stem))
+			}
+			if mentioned {
+				return fmt.Sprintf("%s:%d", f.Path, i+1)
+			}
+		}
+	}
+	return ""
+}
+
+// validateLlmPocScript enforces reachable-input and no-stub-the-target
+// rules deterministically. It returns (stubAssisted, error).
+func validateLlmPocScript(script string, finding AuditFinding, files []ReviewContentItem) (bool, error) {
+	base := filepath.Base(finding.File)
+	stem := strings.TrimSuffix(base, filepath.Ext(base))
+	if !strings.Contains(script, "POC_RESULT:PROVEN") || !strings.Contains(script, "POC_RESULT:NOT_PROVEN") {
+		return false, fmt.Errorf("script must contain both PROVEN and NOT_PROVEN verdict branches")
+	}
+	if !strings.Contains(script, finding.File) && !strings.Contains(script, base) &&
+		(stem == "" || !strings.Contains(script, stem)) {
+		return false, fmt.Errorf("script does not reference the target file %s", finding.File)
+	}
+	staged := finding.Title + "\n" + finding.Evidence
+	for _, f := range files {
+		staged += "\n" + f.Content
+	}
+	for _, flag := range llmPocFlagRe.FindAllString(script, -1) {
+		if llmPocToolchainFlags[flag] {
+			continue
+		}
+		if !strings.Contains(staged, flag) {
+			return false, fmt.Errorf("script invents flag %s that does not exist in the staged files", flag)
+		}
+	}
+	lower := strings.ToLower(script)
+	// Never stub/mock the call path under test, including package-qualified
+	// targets and imported mock aliases.
+	if stem != "" {
+		targetMockRe := regexp.MustCompile(`(?i)(mock\.patch|patch|monkeypatch\.setattr|jest\.mock|sys\.modules\[)\s*\(?[^\n)]*` + regexp.QuoteMeta(strings.ToLower(stem)))
+		if targetMockRe.MatchString(script) {
+			return false, fmt.Errorf("script stubs or mocks the target under test")
+		}
+	}
+	if strings.Contains(lower, "jest.mock(") {
+		return false, fmt.Errorf("script stubs or mocks the target under test")
+	}
+	// Never decide the verdict by reading source as text, including via a
+	// variable holding the target path. Drivers observe runtime behavior
+	// through imports/subprocess capture instead of file reads.
+	for _, pattern := range []string{
+		"read_text", "readfilesync", "readfile(", ".read()", "read_bytes",
+		"join(open(", "list(open(", "for line in open(",
+	} {
+		if strings.Contains(lower, pattern) {
+			return false, fmt.Errorf("script reads files as text instead of observing runtime behavior; use imports or subprocess capture")
+		}
+	}
+	if openRe := regexp.MustCompile(`(?i)\bopen\s*\(`); openRe.MatchString(script) {
+		writeOpenRe := regexp.MustCompile(`(?i)\bopen\s*\([^)]*['"][wa]`)
+		if len(openRe.FindAllString(script, -1)) > len(writeOpenRe.FindAllString(script, -1)) {
+			return false, fmt.Errorf("script opens files for reading instead of observing runtime behavior; use imports or subprocess capture")
+		}
+	}
+	stubAssisted := strings.Contains(script, "STUB_ASSISTED") ||
+		strings.Contains(lower, "sys.modules[") || strings.Contains(lower, "types.moduletype") ||
+		strings.Contains(lower, "unittest.mock") || strings.Contains(lower, "from unittest import") ||
+		strings.Contains(lower, "mock.patch") || strings.Contains(lower, "magicmock")
+	return stubAssisted, nil
+}
+
+func llmPocTargetExcerpt(finding AuditFinding, files []ReviewContentItem) string {
+	content, ok := auditFileContent(files, finding.File)
+	if !ok {
+		return ""
+	}
+	lines := strings.Split(content, "\n")
+	line := finding.Line
+	if line < 1 {
+		line = 1
+	}
+	start := line - 121
+	if start < 0 {
+		start = 0
+	}
+	end := line + 120
+	if end > len(lines) {
+		end = len(lines)
+	}
+	if start > end {
+		start = end
+	}
+	return truncateUTF8Runes(strings.Join(lines[start:end], "\n"), 24000, "\n...[truncated]")
+}
+
+func isTestPath(path string) bool {
+	lower := strings.ToLower(path)
+	base := filepath.Base(lower)
+	return strings.Contains(lower, "/test") || strings.HasPrefix(base, "test_") ||
+		strings.HasSuffix(base, "_test.go") || strings.HasSuffix(base, "_test.py") ||
+		strings.Contains(base, ".test.") || strings.Contains(base, "_spec.")
+}
+
+func llmPocNearestTest(finding AuditFinding, files []ReviewContentItem) string {
+	base := filepath.Base(finding.File)
+	stem := strings.TrimSuffix(base, filepath.Ext(base))
+	dir := filepath.Dir(finding.File)
+	bestScore := -1
+	best := ""
+	for _, f := range files {
+		if f.Path == finding.File || !isTestPath(f.Path) {
+			continue
+		}
+		score := 0
+		if stem != "" && strings.Contains(filepath.Base(f.Path), stem) {
+			score += 4
+		}
+		if filepath.Dir(f.Path) == dir {
+			score += 2
+		}
+		if strings.Contains(f.Content, stem) {
+			score += 1
+		}
+		if score > bestScore {
+			bestScore, best = score, f.Path+"\n"+f.Content
+		}
+	}
+	if bestScore < 0 {
+		return ""
+	}
+	return truncateUTF8Runes(best, 24000, "\n...[truncated]")
+}
+
+func llmPocContext(finding AuditFinding, files []ReviewContentItem) string {
+	base := filepath.Base(finding.File)
+	stem := strings.TrimSuffix(base, filepath.Ext(base))
+	type scored struct {
+		score int
+		item  ReviewContentItem
+	}
+	var items []scored
+	for _, f := range files {
+		if f.Path == finding.File {
+			continue
+		}
+		score := 0
+		if stem != "" && strings.Contains(f.Content, stem) {
+			score += 3
+		}
+		if isTestPath(f.Path) {
+			score += 2
+		}
+		if strings.HasSuffix(strings.ToLower(f.Path), ".md") {
+			score += 1
+		}
+		items = append(items, scored{score, f})
+	}
+	sort.SliceStable(items, func(i, j int) bool { return items[i].score > items[j].score })
+	var b strings.Builder
+	for _, it := range items {
+		if b.Len() >= 60000 {
+			break
+		}
+		b.WriteString("=== " + it.item.Path + " ===\n")
+		b.WriteString(truncateUTF8Runes(it.item.Content, 12000, "\n...[truncated]"))
+		b.WriteString("\n")
+	}
+	_ = base
+	return truncateUTF8Runes(b.String(), 60000, "\n...[truncated]")
+}
+
+func (s *pocProverService) generateLlmPoc(ctx context.Context, finding AuditFinding, files []ReviewContentItem, feedback string, attempt int) (llmPocGenerateResponse, error) {
+	reqBody, err := json.Marshal(llmPocGenerateRequest{
+		Title:         redactSecretsInText(finding.Title),
+		Evidence:      redactSecretsInText(truncateUTF8Runes(finding.Evidence, 4000, "...")),
+		File:          finding.File,
+		Line:          finding.Line,
+		TargetExcerpt: maskMultilineCredentials(llmPocTargetExcerpt(finding, files)),
+		Context:       maskMultilineCredentials(llmPocContext(finding, files)),
+		NearestTest:   maskMultilineCredentials(llmPocNearestTest(finding, files)),
+		Feedback:      redactSecretsInText(truncateUTF8Runes(feedback, 4000, "...")),
+		Attempt:       attempt,
+	})
+	if err != nil {
+		return llmPocGenerateResponse{}, err
+	}
+	genCtx, cancel := context.WithTimeout(ctx, llmPocGenerateLimit)
+	defer cancel()
+	req, err := http.NewRequestWithContext(genCtx, http.MethodPost, s.llmPocURL, bytes.NewReader(reqBody))
+	if err != nil {
+		return llmPocGenerateResponse{}, err
+	}
+	req.Header.Set("Content-Type", "application/json")
+	client := s.llmClient
+	if client == nil {
+		client = &http.Client{Timeout: llmPocGenerateLimit + 5*time.Second}
+	}
+	resp, err := client.Do(req)
+	if err != nil {
+		return llmPocGenerateResponse{}, fmt.Errorf("llm poc generation transport: %w", err)
+	}
+	defer resp.Body.Close()
+	body, err := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
+	if err != nil {
+		return llmPocGenerateResponse{}, err
+	}
+	if resp.StatusCode != http.StatusOK {
+		return llmPocGenerateResponse{}, fmt.Errorf("llm poc generation returned HTTP %d", resp.StatusCode)
+	}
+	var out llmPocGenerateResponse
+	if err := json.Unmarshal(body, &out); err != nil {
+		return llmPocGenerateResponse{}, fmt.Errorf("decode llm poc generation: %w", err)
+	}
+	if strings.TrimSpace(out.Script) == "" || strings.TrimSpace(out.Oracle) == "" {
+		return llmPocGenerateResponse{}, fmt.Errorf("llm poc generation returned empty script or oracle")
+	}
+	if out.Language != "node" {
+		out.Language = "python"
+	}
+	return out, nil
+}
+
+// llmPocWrapperHarness is the deterministic canary wrapper. The LLM script
+// never sees the canary; it only prints POC_RESULT, and the wrapper maps
+// that to the verified per-run verdict line.
+func llmPocWrapperHarness(canary, driverLanguage string, stubAssisted bool) string {
+	half := len(canary) / 2
+	cfgJSON, _ := json.Marshal(map[string]any{
+		"c_a": canary[:half], "c_b": canary[half:],
+		"driver": driverLanguage, "stub": stubAssisted,
+	})
+	return fmt.Sprintf(`import json, pathlib, subprocess, sys
+cfg = json.loads(%q)
+expected = cfg["c_a"] + cfg["c_b"]
+script = pathlib.Path("__veriforge_llm_poc__.py" if cfg["driver"] == "python" else "__veriforge_llm_poc__.mjs")
+cmd = [sys.executable, str(script)] if cfg["driver"] == "python" else ["node", str(script)]
+try:
+    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=25)
+    out, err = proc.stdout or "", proc.stderr or ""
+except subprocess.TimeoutExpired as exc:
+    out = (exc.stdout or b"").decode() if isinstance(exc.stdout, bytes) else (exc.stdout or "")
+    err = "driver timeout"
+    print(out[-4000:])
+    print("VERIFORGE_POC_VERDICT:INCONCLUSIVE:llm_poc_driver_timeout")
+    sys.exit(20)
+print(out[-8000:])
+if err:
+    print(err[-4000:], file=sys.stderr)
+if proc.returncode != 0:
+    print("VERIFORGE_POC_VERDICT:INCONCLUSIVE:llm_poc_driver_crash")
+    sys.exit(20)
+verdict = None
+detail = ""
+for line in out.splitlines():
+    line = line.strip()
+    if line.startswith("POC_RESULT:"):
+        parts = line.split(":", 2)
+        if len(parts) == 3:
+            verdict, detail = parts[1], parts[2][:180]
+if cfg["stub"] or "STUB_ASSISTED" in out:
+    print("VERIFORGE_POC_VERDICT:INCONCLUSIVE:stub_assisted_requires_unstubbed_confirm")
+    sys.exit(20)
+if verdict == "PROVEN":
+    print("VERIFORGE_POC_VERDICT:PROVEN:" + expected)
+    sys.exit(0)
+if verdict == "NOT_PROVEN":
+    print("VERIFORGE_POC_VERDICT:UNPROVEN:llm_poc_not_proven:" + detail.replace(" ", "_"))
+    sys.exit(10)
+if verdict == "INCONCLUSIVE":
+    print("VERIFORGE_POC_VERDICT:INCONCLUSIVE:llm_poc_inconclusive:" + detail.replace(" ", "_"))
+    sys.exit(20)
+print("VERIFORGE_POC_VERDICT:INCONCLUSIVE:llm_poc_no_verdict")
+sys.exit(20)
+`, string(cfgJSON))
+}
+
+// llmSessionHasScript reports whether this proof session already pinned an
+// LLM script on the head run. Base/confirm must then run that identical
+// script even when the template probe is decisive on those files, so the
+// differential never mixes proof modes.
+func (s *pocProverService) llmSessionHasScript(ctx context.Context) bool {
+	id := pocSessionID(ctx)
+	if id == "" {
+		return false
+	}
+	s.pocSessionsMu.Lock()
+	sess, ok := s.pocSessions[id]
+	s.pocSessionsMu.Unlock()
+	if !ok {
+		return false
+	}
+	sess.mu.Lock()
+	defer sess.mu.Unlock()
+	return sess.script != ""
+}
+
+func (s *pocProverService) runLlmPocOnce(ctx context.Context, finding AuditFinding, bundleFiles []ReviewContentItem, templateOutcome pocRunOutcome) (pocRunOutcome, bool) {
+	if !llmPocEnabledFromEnv() || s.llmPocURL == "" {
+		return templateOutcome, false
+	}
+	sessionID := pocSessionID(ctx)
+	if sessionID == "" {
+		id, err := generatePocID()
+		if err != nil {
+			return templateOutcome, false
+		}
+		sessionID = id
+	}
+	sess := s.llmSession(sessionID)
+	// One session = one finding differential; serialize head/base/confirm
+	// so session state is never read or mutated concurrently.
+	sess.mu.Lock()
+	defer sess.mu.Unlock()
+	isHeadRun := !sess.headDone
+
+	if citation := documentedIntentCitation(finding, bundleFiles); citation != "" && isHeadRun {
+		sess.headDone = true
+		out := templateOutcome
+		out.summary.Verdict = PocVerdictUnproven
+		out.summary.VerdictReason = "documented_intent: staged docs/comments mark this behavior as an intentional trade-off (" + citation + ")"
+		out.summary.ExecutionMode = "llm_poc_intent_check"
+		out.probeCompleted = false
+		return out, true
+	}
+
+	feedback := ""
+	for {
+		if sess.script == "" {
+			if sess.attempts >= maxLlmPocAttempts {
+				sess.headDone = true
+				out := templateOutcome
+				out.summary.VerdictReason = templateOutcome.summary.VerdictReason +
+					fmt.Sprintf("; llm_poc exhausted %d attempts (oracle_sha256=%s tokens=%d)", sess.attempts, sess.oracleHash, sess.totalTokens)
+				return out, true
+			}
+			sess.attempts++
+			gen, err := s.generateLlmPoc(ctx, finding, bundleFiles, feedback, sess.attempts)
+			if err != nil {
+				// Generation failure fails closed to the template outcome.
+				sess.headDone = true
+				out := templateOutcome
+				out.summary.VerdictReason = templateOutcome.summary.VerdictReason +
+					"; llm_poc generation unavailable (" + redactSecretsInText(truncateUTF8Runes(err.Error(), 120, "...")) + ")"
+				return out, true
+			}
+			if gen.Usage != nil {
+				sess.totalTokens += gen.Usage.TotalTokens
+			}
+			if sess.oracle != "" && gen.Oracle != sess.oracle {
+				feedback = "Oracle changed across repair attempts; keep the locked oracle exactly: " + sess.oracle
+				continue
+			}
+			sess.oracle = gen.Oracle
+			sess.oracleHash = sha256Hex(gen.Oracle)[:16]
+			if gen.IntentDocumented {
+				sess.headDone = true
+				out := templateOutcome
+				out.summary.Verdict = PocVerdictUnproven
+				out.summary.VerdictReason = "documented_intent: generator cited staged trade-off (" +
+					firstNonEmpty(gen.IntentCitation, "no citation") + "); oracle_sha256=" + sess.oracleHash
+				out.summary.ExecutionMode = "llm_poc_intent_check"
+				out.probeCompleted = true
+				return out, true
+			}
+			stubAssisted, verr := validateLlmPocScript(gen.Script, finding, bundleFiles)
+			if verr != nil {
+				feedback = "Validation rejected the script: " + verr.Error()
+				continue
+			}
+			sess.script = gen.Script
+			sess.language = gen.Language
+			sess.stubAssisted = stubAssisted
+		}
+
+		canary, err := generatePocCanary()
+		if err != nil {
+			return templateOutcome, false
+		}
+		scriptPath := llmPocScriptPath + ".py"
+		if sess.language == "node" {
+			scriptPath = llmPocScriptPath + ".mjs"
+		}
+		wrapper := llmPocWrapperHarness(canary, sess.language, sess.stubAssisted)
+		sandboxFiles, stageErr := stageSandboxFiles(pocPythonEntrypoint, wrapper, finding, bundleFiles,
+			[]codingFileInput{{Path: scriptPath, Content: sess.script}})
+		if stageErr != nil {
+			sess.headDone = true
+			return templateOutcome, false
+		}
+		sbxResp, _, sbxErr := s.executeInE2BSandbox(ctx, "python", pocPythonEntrypoint, sandboxFiles)
+		if sbxErr != nil {
+			sess.headDone = true
+			out := templateOutcome
+			out.summary.VerdictReason = templateOutcome.summary.VerdictReason + "; llm_poc sandbox unavailable"
+			return out, true
+		}
+		verdict, reason, markerMatched := evaluatePocSandboxOutcome(sbxResp, canary)
+		probeCompleted := pocVerdictLineRe.MatchString(sbxResp.Stdout)
+		redactedStdout := truncateUTF8Runes(redactSecretsInText(sbxResp.Stdout), maxPocOutputChars, "\n...[truncated]")
+		redactedStderr := truncateUTF8Runes(redactSecretsInText(sbxResp.Stderr), maxPocOutputChars, "\n...[truncated]")
+		exitVal := -1
+		if sbxResp.ExitCode != nil {
+			exitVal = *sbxResp.ExitCode
+		}
+		evHash := sha256Hex(fmt.Sprintf("veriforge:llm-poc-evidence:v1:%s\x00%d\x00%s\x00%s", verdict, exitVal, redactedStdout, redactedStderr))
+		reason = reason + fmt.Sprintf("; llm_poc oracle_sha256=%s attempts=%d tokens=%d", sess.oracleHash, sess.attempts, sess.totalTokens)
+		out := pocRunOutcome{probeCompleted: probeCompleted, summary: pocPatchRunSummary{
+			Verdict:       verdict,
+			VerdictReason: reason,
+			MarkerMatched: markerMatched,
+			EvidenceHash:  evHash,
+			Language:      sess.language,
+			ExecutionMode: "llm_poc_differential",
+			ExitCode:      sbxResp.ExitCode,
+			TimedOut:      sbxResp.TimedOut,
+			DurationMs:    sbxResp.DurationMs,
+		}}
+
+		// Repair only on the head run and only for script-shaped failures
+		// (no verdict / driver crash), never to chase a NOT_PROVEN.
+		scriptFailure := verdict == PocVerdictInconclusive &&
+			(strings.Contains(sbxResp.Stdout, "llm_poc_no_verdict") ||
+				strings.Contains(sbxResp.Stdout, "llm_poc_driver_timeout") ||
+				strings.Contains(sbxResp.Stdout, "llm_poc_driver_crash"))
+		if isHeadRun && scriptFailure && sess.attempts < maxLlmPocAttempts {
+			feedback = "Script produced no verdict. Stdout tail:\n" +
+				truncateUTF8Runes(sbxResp.Stdout, 1500, "...") + "\nStderr tail:\n" +
+				truncateUTF8Runes(sbxResp.Stderr, 1500, "...")
+			sess.script = ""
+			continue
+		}
+		sess.headDone = true
+		return out, true
+	}
+}

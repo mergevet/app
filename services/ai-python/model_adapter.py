@@ -1974,14 +1974,19 @@ class EmberModelAdapter:
         )
         return findings
 
-    def complete_chat(
+    def complete_chat(self, messages, **kwargs) -> str:
+        text, _usage = self.complete_chat_with_usage(messages, **kwargs)
+        return text
+
+    def complete_chat_with_usage(
         self,
         messages: list[dict[str, str]],
         *,
         max_tokens: int = MAX_TOKENS,
         temperature: float = 0,
         reasoning_effort: str | None = None,
-    ) -> str:
+        timeout_seconds: float | None = None,
+    ) -> tuple[str, dict[str, Any] | None]:
         """Send chat-completion messages using the same origin, redirect, and timeout guards as review()."""
         if not isinstance(messages, list) or not messages:
             raise ModelAdapterError("invalid_input", "messages must be a non-empty list", retryable=False)
@@ -2008,10 +2013,13 @@ class EmberModelAdapter:
         }
         if effort is not None:
             payload["reasoning_effort"] = effort
+        budget = self.config.timeout_seconds + 30.0
+        if timeout_seconds is not None and timeout_seconds > 0:
+            budget = min(budget, float(timeout_seconds))
         envelope, _ = self._post_chat(
             payload,
             log_label="chat completion",
-            deadline=started + self.config.timeout_seconds + 30.0,
+            deadline=started + budget,
         )
         content = _message_content(envelope)
         LOGGER.info(
@@ -2020,7 +2028,7 @@ class EmberModelAdapter:
             int((time.monotonic() - started) * 1000),
             effort or "default",
         )
-        return content
+        return content, _usage_metrics(envelope)
 
 
 def build_adapter_from_env(environ: Mapping[str, str] | None = None) -> EmberModelAdapter | None:
