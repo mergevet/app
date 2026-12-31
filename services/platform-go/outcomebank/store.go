@@ -264,11 +264,14 @@ func (s *Store) Record(rec OutcomeRecord) (OutcomeRecord, bool, error) {
 		return cloneRecord(rec), true, nil
 	}
 
-	// An inferred outcome must never overwrite an explicit developer
+	// An auto-fed outcome (inferred fix, sandbox proof, tandem
+	// adjudication) must never overwrite an explicit developer
 	// disposition for the same finding: explicit evidence outranks
-	// inference, checked and applied under the same lock as the write.
-	if rec.Source == SourceGitHubAppInferred {
-		if idx, exists := s.byDedupeKey[key]; exists && s.records[idx].Source != SourceGitHubAppInferred {
+	// machine/operator inference, checked and applied under the same
+	// lock as the write. Auto-feed records may update each other, so
+	// re-adjudication and re-proof stay deduped to one record.
+	if IsAutoFeedSource(rec.Source) {
+		if idx, exists := s.byDedupeKey[key]; exists && !IsAutoFeedSource(s.records[idx].Source) {
 			return cloneRecord(s.records[idx]), false, nil
 		}
 	}

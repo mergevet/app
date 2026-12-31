@@ -1351,6 +1351,7 @@ func newHandlerWithOrchestratorUsersOutcomesAndRetriever(o *Orchestrator, author
 	pocProver := newPocProverService(auditSvc)
 	pocProver.setHardNegatives(hardNegatives)
 	pocProver.setTrajectories(trajectoryBank)
+	pocProver.setOutcomes(outcomeBank)
 	githubApp := newGitHubAppServiceFromEnv(openReviews)
 	githubApp.setOutcomeBank(outcomeBank)
 	userAccounts.setGitHubApp(githubApp)
@@ -1396,6 +1397,10 @@ func newHandlerWithOrchestratorUsersOutcomesAndRetriever(o *Orchestrator, author
 	mux.HandleFunc("GET /v1/internal/trajectories/export.jsonl", trajectoryBank.exportHandler())
 	mux.HandleFunc("POST /v1/outcomes", outcomeBank.submitHandler())
 	mux.HandleFunc("POST /v1/outcomes/external", outcomeBank.externalSubmitHandler())
+	// Operator-only tandem adjudication auto-feed: loopback + admin
+	// token, never proxied by the dashboard nginx (see
+	// outcome_autofeed.go).
+	mux.HandleFunc("POST /v1/internal/outcomes/tandem-adjudication", outcomeBank.tandemAdjudicationHandler())
 	mux.HandleFunc("POST /v1/audits", auditSvc.submitHandler())
 	mux.HandleFunc("POST /v1/audits/dedupe", advisoryDedupe.dedupeHandler())
 	mux.HandleFunc("GET /v1/audits/{job_id}", auditSvc.statusHandler())
