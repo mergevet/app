@@ -267,7 +267,7 @@ func validateLlmPocScript(script string, finding AuditFinding, files []ReviewCon
 		}
 	}
 	if openRe := regexp.MustCompile(`(?i)\bopen\s*\(`); openRe.MatchString(script) {
-		writeOpenRe := regexp.MustCompile(`(?i)\bopen\s*\([^)]*['"][wa]`)
+		writeOpenRe := regexp.MustCompile(`(?im)\bopen\s*\(.*['"][wa]['"]\s*\)`)
 		if len(openRe.FindAllString(script, -1)) > len(writeOpenRe.FindAllString(script, -1)) {
 			return false, fmt.Errorf("script opens files for reading instead of observing runtime behavior; use imports or subprocess capture")
 		}
