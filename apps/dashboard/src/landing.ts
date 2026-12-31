@@ -1037,25 +1037,25 @@ export const LANDING_CALIBRATION_BENCHMARK = {
       label: 'Known bugs caught',
       value: '12 / 12',
       accent: true,
-      caption: 'Frozen sample, chunk-per-file review with bank hints on, 1 Jan 2027.',
+      caption: 'Frozen sample, bank hints on, 1 Jan 2027.',
     },
     {
       label: 'Clean traps flagged',
-      value: '0 / 10',
-      caption: 'Clean-code traps with zero findings in the same run.',
+      value: '1 / 10',
+      caption: 'One clean trap drew a finding in the same run.',
     },
     {
       label: 'Wall time, 22 cases',
-      value: '11.8s',
-      caption: 'Five parallel workers; median 2.0s per case.',
+      value: '126s',
+      caption: 'Sequential harness run; median 3.1s per case.',
     },
     {
       label: 'Model tokens',
-      value: '24,832',
-      caption: 'Total tokens for the full 22-case run, 14 findings.',
+      value: '399,418',
+      caption: 'Total tokens for the full 22-case run, 15 findings.',
     },
   ] as readonly LandingProofStat[],
-  note: 'Internal frozen fixture results · Bug Patterns Bank on · deterministic postfinders and channel gate in the production chain. These are internal-sample numbers, not real-world pull-request precision; external random-PR calibration is reported separately at /eval.',
+  note: 'Internal frozen fixture results · Bug Patterns Bank on · every finding adjudicated (15/15 true positives). These are internal-sample numbers, not real-world pull-request precision; external random-PR calibration is reported separately at /eval.',
 } as const
 
 export type LandingStoryBlock = Readonly<{
