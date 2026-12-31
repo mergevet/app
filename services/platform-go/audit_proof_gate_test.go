@@ -870,3 +870,32 @@ func TestReconstructBaseFiles(t *testing.T) {
 		}
 	}
 }
+
+func TestBuildBaseDiffSkipsTruncatedHunksAndQuotesPaths(t *testing.T) {
+	truncated := parseUnifiedDiff("diff --git a/app.py b/app.py\n--- a/app.py\n+++ b/app.py\n@@ -1,3 +1,4 @@\n import os\n")
+	if got := buildBaseDiff(truncated); got != "" {
+		t.Fatalf("truncated hunk must not render as a complete base diff: %q", got)
+	}
+	quoted := []diffFile{{
+		oldPath: "src/a\tb.py",
+		newPath: "src/a\tb.py",
+		hunks: []openDiffHunk{{
+			oldStart: 1, newStart: 1,
+			lines: []string{" x = 1", "-y = 2", "+y = 3"},
+		}},
+	}}
+	rendered := buildBaseDiff(quoted)
+	reparsed := parseUnifiedDiff(rendered)
+	if len(reparsed) != 1 || reparsed[0].newPath != "src/a\tb.py" || reparsed[0].oldPath != "src/a\tb.py" {
+		t.Fatalf("quoted path round trip failed: rendered=%q reparsed=%#v", rendered, reparsed)
+	}
+	// The rendered diff reconstructs the base of the quoted-path file.
+	files := []ReviewContentItem{{Path: "src/a\tb.py", Content: "x = 1\ny = 3\n"}}
+	base, err := reconstructBaseFiles(files, ReviewFinding{File: "src/a\tb.py", Line: 2}, rendered)
+	if err != nil {
+		t.Fatalf("reconstruct quoted path: %v", err)
+	}
+	if base[0].Content != "x = 1\ny = 2\n" {
+		t.Fatalf("quoted path base = %q", base[0].Content)
+	}
+}

@@ -573,9 +573,13 @@ func (g *auditProofGate) evaluate(ctx context.Context, finding ReviewFinding, fi
 		})
 		return downgrade(PocVerdictInconclusive, PocVerdictInconclusive, reason)
 	}
+	baseStarted := time.Now()
 	baseCtx, cancelBase := context.WithTimeout(ctx, runTimeout)
 	base, baseRunErr := g.runner.RunProof(baseCtx, auditFinding, baseFiles, meta.Language)
 	cancelBase()
+	if base.DurationMS == 0 {
+		base.DurationMS = time.Since(baseStarted).Milliseconds()
+	}
 	if baseRunErr != nil {
 		status := auditProofStatusForError(baseRunErr, ctx)
 		reason := auditProofDetail(auditProofReasonForError(baseRunErr, status))
@@ -638,9 +642,13 @@ func (g *auditProofGate) evaluate(ctx context.Context, finding ReviewFinding, fi
 		confirmErr := errors.New("re-exploit confirmation is not configured")
 		return g.confirmationDowngrade(finding, meta, confirmErr, ctx, proofID, 0)
 	}
+	confirmStarted := time.Now()
 	confirmCtx, cancelConfirm := context.WithTimeout(ctx, runTimeout)
 	confirm, confirmErr := g.confirmer.Confirm(confirmCtx, auditFinding, files, "", primary)
 	cancelConfirm()
+	if confirm.DurationMS == 0 {
+		confirm.DurationMS = time.Since(confirmStarted).Milliseconds()
+	}
 	if confirmErr != nil {
 		return g.confirmationDowngrade(finding, meta, confirmErr, ctx, proofID, confirm.DurationMS)
 	}
