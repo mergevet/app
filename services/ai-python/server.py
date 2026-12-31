@@ -395,8 +395,8 @@ class Handler(BaseHTTPRequestHandler):
             decoded = self._read_json_body(MAX_POC_BODY_BYTES)
             if decoded is _REQUEST_TOO_LARGE:
                 return
-            adapter, _fallback = _coding_adapters()
-            result = generate_poc(decoded, adapter)
+            adapter, fallback = _coding_adapters()
+            result = generate_poc(decoded, adapter, fallback_adapter=fallback)
         except InvalidPocRequest as exc:
             self.send_json(HTTPStatus.BAD_REQUEST, {"error": "invalid_poc_request", "message": str(exc)})
             return

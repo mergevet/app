@@ -7,18 +7,38 @@ from poc_generator import (
     build_messages,
     generate_poc,
     parse_poc_response,
+    poc_fallback_enabled,
     validate_poc_request,
 )
+from review_pipeline import ModelAdapterError
 
 
 class FakeAdapter:
-    def __init__(self, text):
+    def __init__(self, text, model_name="primary-model"):
         self.text = text
+        self.model_name = model_name
         self.calls = []
 
     def complete_chat(self, messages, **kwargs):
         self.calls.append((messages, kwargs))
         return self.text
+
+
+class UsageAdapter(FakeAdapter):
+    def complete_chat_with_usage(self, messages, **kwargs):
+        self.calls.append((messages, kwargs))
+        return self.text, {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15}
+
+
+class FailingAdapter:
+    def __init__(self, exc, model_name="primary-model"):
+        self.exc = exc
+        self.model_name = model_name
+        self.calls = []
+
+    def complete_chat_with_usage(self, messages, **kwargs):
+        self.calls.append((messages, kwargs))
+        raise self.exc
 
 
 GOOD = json.dumps(
@@ -72,11 +92,93 @@ class PocGeneratorTests(unittest.TestCase):
         adapter = FakeAdapter(GOOD)
         result = generate_poc({"title": "boom", "file": "a.py"}, adapter)
         self.assertEqual(result["attempt"], 1)
-        self.assertEqual(adapter.calls[0][1]["timeout_seconds"], 55.0)
+        self.assertEqual(adapter.calls[0][1]["timeout_seconds"], 45.0)
 
     def test_generate_without_adapter_fails_closed(self):
         with self.assertRaises(PocModelError):
             generate_poc({"title": "boom", "file": "a.py"}, None)
+
+    def test_prompt_go_driver_uses_test_file_not_main_driver(self):
+        req = validate_poc_request({"title": "boom", "file": "main.go", "line": 3})
+        system = build_messages(req)[0]["content"]
+        self.assertIn("veriforge_poc_driver_test.go", system)
+        self.assertIn("package main", system)
+        self.assertIn("NEVER write a non-test .go driver", system)
+
+    def test_fallback_on_provider_errors_records_generator_and_usage(self):
+        for exc in (
+            ModelAdapterError("model_error", "failed", http_status=400),
+            ModelAdapterError("model_error", "failed", http_status=429),
+            ModelAdapterError("model_error", "failed", http_status=503),
+            ModelAdapterError("model_timeout", "timed out"),
+            ModelAdapterError("model_timeout", "timed out", http_status=504),
+        ):
+            with self.subTest(exc=exc.code, status=exc.http_status):
+                fallback = UsageAdapter(GOOD, model_name="fallback-model")
+                result = generate_poc(
+                    {"title": "boom", "file": "a.py"},
+                    FailingAdapter(exc),
+                    fallback_adapter=fallback,
+                    environ={},
+                )
+                self.assertEqual(result["generator"], "fallback")
+                self.assertEqual(result["model"], "fallback-model")
+                self.assertIn("primary_", result["fallback_reason"])
+                self.assertEqual(result["usage"]["total_tokens"], 15)
+                self.assertEqual(len(fallback.calls), 1)
+                self.assertEqual(fallback.calls[0][1]["timeout_seconds"], 45.0)
+
+    def test_no_fallback_on_auth_error_or_success(self):
+        fallback = FakeAdapter(GOOD, model_name="fallback-model")
+        with self.assertRaises(PocModelError):
+            generate_poc(
+                {"title": "boom", "file": "a.py"},
+                FailingAdapter(
+                    ModelAdapterError("model_error", "unauthorized", http_status=401)
+                ),
+                fallback_adapter=fallback,
+                environ={},
+            )
+        self.assertEqual(fallback.calls, [])
+        result = generate_poc(
+            {"title": "boom", "file": "a.py"},
+            FakeAdapter(GOOD),
+            fallback_adapter=fallback,
+            environ={},
+        )
+        self.assertEqual(result["generator"], "primary")
+        self.assertEqual(fallback.calls, [])
+
+    def test_fallback_failure_fails_closed_with_both_statuses(self):
+        with self.assertRaises(PocModelError) as ctx:
+            generate_poc(
+                {"title": "boom", "file": "a.py"},
+                FailingAdapter(
+                    ModelAdapterError("model_error", "failed", http_status=503)
+                ),
+                fallback_adapter=FailingAdapter(
+                    ModelAdapterError("model_error", "failed", http_status=429),
+                    model_name="fallback-model",
+                ),
+                environ={},
+            )
+        self.assertIn("primary http_503", str(ctx.exception))
+        self.assertIn("fallback http_429", str(ctx.exception))
+
+    def test_fallback_disabled_by_env(self):
+        self.assertTrue(poc_fallback_enabled({}))
+        self.assertFalse(poc_fallback_enabled({"MERGEVET_LLM_POC_FALLBACK": "0"}))
+        fallback = FakeAdapter(GOOD, model_name="fallback-model")
+        with self.assertRaises(PocModelError):
+            generate_poc(
+                {"title": "boom", "file": "a.py"},
+                FailingAdapter(
+                    ModelAdapterError("model_error", "failed", http_status=503)
+                ),
+                fallback_adapter=fallback,
+                environ={"MERGEVET_LLM_POC_FALLBACK": "off"},
+            )
+        self.assertEqual(fallback.calls, [])
 
 
 if __name__ == "__main__":
