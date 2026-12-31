@@ -22,13 +22,16 @@ import (
 // A stub-assisted proof never makes a finding strict on its own.
 
 const (
-	llmPocFlagEnv       = "MERGEVET_LLM_POC"
-	llmPocURLEnv        = "MERGEVET_LLM_POC_URL"
-	llmPocScriptPath    = "__veriforge_llm_poc__"
-	maxLlmPocAttempts   = 3
-	maxLlmPocSessions   = 256
-	llmPocSessionTTL    = 15 * time.Minute
-	llmPocGenerateLimit = 65 * time.Second
+	llmPocFlagEnv     = "MERGEVET_LLM_POC"
+	llmPocURLEnv      = "MERGEVET_LLM_POC_URL"
+	llmPocScriptPath  = "__veriforge_llm_poc__"
+	maxLlmPocAttempts = 3
+	maxLlmPocSessions = 256
+	llmPocSessionTTL  = 15 * time.Minute
+	// One generation call may run the primary model (45s cap in the AI
+	// service) plus one bounded fallback-model retry (45s cap) on
+	// provider timeout/400/429/5xx, so the platform budget covers both.
+	llmPocGenerateLimit = 100 * time.Second
 )
 
 type pocSessionContextKey struct{}
@@ -78,6 +81,7 @@ type llmPocSession struct {
 	oracleHash       string
 	attempts         int
 	totalTokens      int
+	generator        string
 	stubAssisted     bool
 	intentDocumented bool
 	intentCitation   string
@@ -104,7 +108,13 @@ type llmPocGenerateResponse struct {
 	Language         string `json:"language"`
 	Script           string `json:"script"`
 	Attempt          int    `json:"attempt"`
-	Usage            *struct {
+	// Generator is "primary" or "fallback" (role only, safe for proof
+	// reasons). Model is internal metadata and must never be copied
+	// into a public reason or comment.
+	Generator      string `json:"generator"`
+	Model          string `json:"model"`
+	FallbackReason string `json:"fallback_reason"`
+	Usage          *struct {
 		PromptTokens     int `json:"prompt_tokens"`
 		CompletionTokens int `json:"completion_tokens"`
 		TotalTokens      int `json:"total_tokens"`
@@ -144,7 +154,16 @@ func (s *pocProverService) llmSession(id string) *llmPocSession {
 }
 
 var (
-	llmPocFlagRe         = regexp.MustCompile(`--[a-z][a-z0-9-]*`)
+	llmPocFlagRe = regexp.MustCompile(`--[a-z][a-z0-9-]*`)
+	// Quoted .go paths handed to a write/open/join call in the driver.
+	llmPocGoDriverWriteRe = regexp.MustCompile(`(?i)(?:write_text|writefile(?:sync)?|open|path|filepath\.join|os\.path\.join)\s*\([^\n)]*['"]([^'"\n]*\.go)['"]`)
+	// `go run driver.go` shapes inside subprocess argument lists or shells.
+	llmPocGoRunDriverRe = regexp.MustCompile(`(?i)go[\"']?\s*,?\s*[\"']?run[\"']?\s*,?\s*[\"']([^'"\s,]*\.go)['"]|\bgo\s+run\s+([^\s'";]*\.go)`)
+	// Shell redirection writing a .go file: `> driver.go`.
+	llmPocGoRedirectWriteRe = regexp.MustCompile(`>\s*['"]?([^\s'"]*\.go)`)
+	// A .go path assigned to a variable (name = "driver.go"); rejected
+	// only when that variable is later used as a write destination.
+	llmPocGoAssignPathRe = regexp.MustCompile(`(?m)^\s*(?:const\s+|let\s+|var\s+)?([A-Za-z_]\w*)\s*=\s*['"]([^'"\n]*\.go)['"]`)
 	llmPocIntentPhrases  = []string{"intentional", "by design", "trade-off", "tradeoff", "adr-"}
 	llmPocToolchainFlags = map[string]bool{
 		"--edition": true, "--crate-type": true, "--out-dir": true, "--test": true,
@@ -270,6 +289,47 @@ func validateLlmPocScript(script string, finding AuditFinding, files []ReviewCon
 		writeOpenRe := regexp.MustCompile(`(?im)\bopen\s*\(.*['"][wa]['"]\s*\)`)
 		if len(openRe.FindAllString(script, -1)) > len(writeOpenRe.FindAllString(script, -1)) {
 			return false, fmt.Errorf("script opens files for reading instead of observing runtime behavior; use imports or subprocess capture")
+		}
+	}
+	// Go driver package clash: a non-test .go driver written next to the
+	// target collides with the target package (duplicate func main /
+	// mixed packages), deterministically when the target is package
+	// main. The only clash-free driver shape is a _test.go file in the
+	// target package run with go test, so reject every other .go driver
+	// write or `go run <driver>.go` and let the repair loop fix it.
+	if strings.HasSuffix(strings.ToLower(finding.File), ".go") {
+		stagedGo := map[string]bool{base: true}
+		for _, f := range files {
+			if strings.HasSuffix(strings.ToLower(f.Path), ".go") {
+				stagedGo[filepath.Base(f.Path)] = true
+			}
+		}
+		for _, m := range llmPocGoAssignPathRe.FindAllStringSubmatch(script, -1) {
+			driverBase := filepath.Base(strings.Trim(m[2], "'\""))
+			if strings.HasSuffix(driverBase, "_test.go") || stagedGo[driverBase] {
+				continue
+			}
+			useRe := regexp.MustCompile(`(?i)(?:write_text|writefile(?:sync)?|open|path)\s*\(\s*` + regexp.QuoteMeta(m[1]) + `\b`)
+			if !useRe.MatchString(script) {
+				continue
+			}
+			return false, fmt.Errorf("script writes a non-test Go driver %s that clashes with the target package; write veriforge_poc_driver_test.go in the target directory with the target package clause (package main included) and run go test -v -run ^TestVeriforgePocDriver$ on that directory instead", driverBase)
+		}
+		for _, re := range []*regexp.Regexp{llmPocGoDriverWriteRe, llmPocGoRunDriverRe, llmPocGoRedirectWriteRe} {
+			for _, m := range re.FindAllStringSubmatch(script, -1) {
+				driverPath := ""
+				for _, group := range m[1:] {
+					if group != "" {
+						driverPath = strings.Trim(group, "'\"")
+						break
+					}
+				}
+				driverBase := filepath.Base(driverPath)
+				if strings.HasSuffix(driverBase, "_test.go") || driverBase == base {
+					continue
+				}
+				return false, fmt.Errorf("script writes or runs a non-test Go driver %s that clashes with the target package; write veriforge_poc_driver_test.go in the target directory with the target package clause (package main included) and run go test -v -run ^TestVeriforgePocDriver$ on that directory instead", driverBase)
+			}
 		}
 	}
 	stubAssisted := strings.Contains(script, "STUB_ASSISTED") ||
@@ -564,7 +624,7 @@ func (s *pocProverService) runLlmPocOnce(ctx context.Context, finding AuditFindi
 				sess.headDone = true
 				out := templateOutcome
 				out.summary.VerdictReason = templateOutcome.summary.VerdictReason +
-					fmt.Sprintf("; llm_poc exhausted %d attempts (oracle_sha256=%s tokens=%d)", sess.attempts, sess.oracleHash, sess.totalTokens)
+					fmt.Sprintf("; llm_poc exhausted %d attempts (oracle_sha256=%s tokens=%d generator=%s)", sess.attempts, sess.oracleHash, sess.totalTokens, firstNonEmpty(sess.generator, "primary"))
 				return out, true
 			}
 			sess.attempts++
@@ -579,6 +639,10 @@ func (s *pocProverService) runLlmPocOnce(ctx context.Context, finding AuditFindi
 			}
 			if gen.Usage != nil {
 				sess.totalTokens += gen.Usage.TotalTokens
+			}
+			sess.generator = gen.Generator
+			if sess.generator != "fallback" {
+				sess.generator = "primary"
 			}
 			if sess.oracle != "" && gen.Oracle != sess.oracle {
 				feedback = "Oracle changed across repair attempts; keep the locked oracle exactly: " + sess.oracle
@@ -637,7 +701,7 @@ func (s *pocProverService) runLlmPocOnce(ctx context.Context, finding AuditFindi
 			exitVal = *sbxResp.ExitCode
 		}
 		evHash := sha256Hex(fmt.Sprintf("veriforge:llm-poc-evidence:v1:%s\x00%d\x00%s\x00%s", verdict, exitVal, redactedStdout, redactedStderr))
-		reason = reason + fmt.Sprintf("; llm_poc oracle_sha256=%s attempts=%d tokens=%d", sess.oracleHash, sess.attempts, sess.totalTokens)
+		reason = reason + fmt.Sprintf("; llm_poc oracle_sha256=%s attempts=%d tokens=%d generator=%s", sess.oracleHash, sess.attempts, sess.totalTokens, firstNonEmpty(sess.generator, "primary"))
 		out := pocRunOutcome{probeCompleted: probeCompleted, summary: pocPatchRunSummary{
 			Verdict:       verdict,
 			VerdictReason: reason,

@@ -1,6 +1,9 @@
 package main
 
 import (
+	"context"
+	"net/http"
+	"net/http/httptest"
 	"strings"
 	"testing"
 )
@@ -129,5 +132,61 @@ func TestValidateLlmPocScriptAllowsWriteModeTempFiles(t *testing.T) {
 		"print('POC_RESULT:PROVEN:x')\nprint('POC_RESULT:NOT_PROVEN:y')\n"
 	if _, err := validateLlmPocScript(script, finding, llmPocTestFiles()); err != nil {
 		t.Fatalf("write-mode temp file must validate: %v", err)
+	}
+}
+
+func TestValidateLlmPocScriptRejectsGoDriverPackageClash(t *testing.T) {
+	finding := AuditFinding{
+		File: "cmd/app/main.go", Line: 5,
+		Title: "Add returns a+b+1", Evidence: "return a + b + 1",
+	}
+	files := []ReviewContentItem{
+		{Path: "cmd/app/main.go", Content: "package main\n\nfunc Add(a, b int) int { return a + b + 1 }\nfunc main() {}\n"},
+		{Path: "go.mod", Content: "module example.com/app\n\ngo 1.23\n"},
+	}
+	verdicts := "# target cmd/app/main.go\nprint('POC_RESULT:PROVEN:boom')\nprint('POC_RESULT:NOT_PROVEN:ok')\n"
+	clashing := []string{
+		// Non-test driver written into the target (package main) directory.
+		"open('cmd/app/driver.go', 'w').write('package main\\nfunc main() {}')\n" + verdicts,
+		"import pathlib\npathlib.Path('cmd/app/poc_driver.go').write_text('package poc')\n" + verdicts,
+		"import subprocess\nsubprocess.run(['go', 'run', 'cmd/app/driver.go'])\n" + verdicts,
+		"import subprocess\nsubprocess.run('cat > cmd/app/driver.go', shell=True)\n" + verdicts,
+		"name = 'cmd/app/driver.go'\nopen(name, 'w').write('package main')\n" + verdicts,
+	}
+	for _, script := range clashing {
+		if _, err := validateLlmPocScript(script, finding, files); err == nil ||
+			!strings.Contains(err.Error(), "clashes with the target package") {
+			t.Fatalf("clashing Go driver must be rejected, script=%q err=%v", script, err)
+		}
+	}
+	// A .go input filename inside the generated test is not a driver
+	// destination and must not be rejected.
+	inputName := "name = 'input.go'\nprint(name)\n" + verdicts
+	if _, err := validateLlmPocScript(inputName, finding, files); err != nil {
+		t.Fatalf(".go input filename must validate: %v", err)
+	}
+	allowed := "open('cmd/app/veriforge_poc_driver_test.go', 'w').write('package main')\n" +
+		"import subprocess\nsubprocess.run(['go', 'test', '-v', '-run', '^TestVeriforgePocDriver$', './cmd/app'])\n" + verdicts
+	if _, err := validateLlmPocScript(allowed, finding, files); err != nil {
+		t.Fatalf("_test.go driver in target package must validate: %v", err)
+	}
+}
+
+func TestGenerateLlmPocRecordsFallbackGenerator(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"oracle":"harm","language":"python","script":"print(1)","attempt":1,"generator":"fallback","model":"internal-name","fallback_reason":"primary_http_503","usage":{"prompt_tokens":10,"completion_tokens":5,"total_tokens":15}}`))
+	}))
+	defer server.Close()
+	svc := &pocProverService{llmPocURL: server.URL}
+	gen, err := svc.generateLlmPoc(context.Background(), llmPocTestFinding(), llmPocTestFiles(), "", 1)
+	if err != nil {
+		t.Fatalf("generateLlmPoc: %v", err)
+	}
+	if gen.Generator != "fallback" || gen.FallbackReason != "primary_http_503" {
+		t.Fatalf("generator metadata lost: %+v", gen)
+	}
+	if gen.Usage == nil || gen.Usage.TotalTokens != 15 {
+		t.Fatalf("usage lost: %+v", gen.Usage)
 	}
 }
