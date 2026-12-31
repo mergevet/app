@@ -159,6 +159,12 @@ func TestValidateLlmPocScriptRejectsGoDriverPackageClash(t *testing.T) {
 			t.Fatalf("clashing Go driver must be rejected, script=%q err=%v", script, err)
 		}
 	}
+	// A .go input filename inside the generated test is not a driver
+	// destination and must not be rejected.
+	inputName := "name = 'input.go'\nprint(name)\n" + verdicts
+	if _, err := validateLlmPocScript(inputName, finding, files); err != nil {
+		t.Fatalf(".go input filename must validate: %v", err)
+	}
 	allowed := "open('cmd/app/veriforge_poc_driver_test.go', 'w').write('package main')\n" +
 		"import subprocess\nsubprocess.run(['go', 'test', '-v', '-run', '^TestVeriforgePocDriver$', './cmd/app'])\n" + verdicts
 	if _, err := validateLlmPocScript(allowed, finding, files); err != nil {
