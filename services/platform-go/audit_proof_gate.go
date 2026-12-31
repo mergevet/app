@@ -12,19 +12,21 @@ import (
 
 // Audit proof gate for mergevet review findings.
 //
-// MERGEVET_AUDIT_PROOF_GATE (default OFF) makes medium+ PR review findings
-// pass a sandbox PoC proof gate before they stay labelled as review
-// findings. The gate is selective and fail-open:
+// MERGEVET_AUDIT_PROOF_GATE (default ON; only an explicit 0/false/no/off
+// disables it) makes medium+ PR review findings pass a sandbox PoC proof
+// gate before they stay labelled as review findings. The gate is selective
+// and fail-closed to advisory:
 //
 //   - low/info findings and already-hardening/audit-scoped findings are
 //     never touched;
-//   - a finding whose PoC does not reproduce (verdict unproven) is
-//     downgraded to hardening scope;
-//   - timeouts, sandbox errors and inconclusive probes fail open: the
-//     finding stays exactly as the current review produced it, with the
-//     gate status recorded on the finding;
-//   - a proven primary run must be confirmed by an independent fresh
-//     sandbox re-exploit run before it is labelled proven.
+//   - a finding stays a strict PR finding only when its PoC reproduces on
+//     the head files, does NOT reproduce on the reconstructed base files
+//     (differential proof that the change introduced the defect), and a
+//     fresh sandbox re-exploit run confirms the head reproduction;
+//   - unproven, inconclusive, errored, timed-out, sandbox-unavailable and
+//     base-also-reproduces outcomes all downgrade the finding to hardening
+//     scope (advisory), with the gate status recorded on the finding. No
+//     eligible finding fails open into the strict channel.
 //
 // Every gated finding carries dual-graph metadata (asset graph and
 // exploration graph) in its JSON representation.
@@ -35,8 +37,8 @@ const (
 	auditProofGateRunTimeoutEnv  = "MERGEVET_AUDIT_PROOF_GATE_RUN_TIMEOUT"
 	auditProofGateConcurrencyEnv = "MERGEVET_AUDIT_PROOF_GATE_CONCURRENCY"
 
-	defaultAuditProofGateTimeout     = 20 * time.Second
-	defaultAuditProofGateRunTimeout  = 8 * time.Second
+	defaultAuditProofGateTimeout     = 120 * time.Second
+	defaultAuditProofGateRunTimeout  = 30 * time.Second
 	defaultAuditProofGateConcurrency = 4
 	maxAuditProofGateConcurrency     = 16
 	maxAuditProofGateAssetScanLines  = 80
@@ -52,7 +54,10 @@ const (
 
 	auditProofActionKept       = "kept"
 	auditProofActionDowngraded = "downgraded_to_hardening"
-	auditProofActionFailOpen   = "fail_open"
+
+	auditProofDifferentialPassed       = "passed"
+	auditProofDifferentialFailed       = "failed"
+	auditProofDifferentialInconclusive = "inconclusive"
 
 	auditProofConfirmMethodFreshSandbox = "fresh_sandbox_reexploit"
 )
@@ -127,16 +132,29 @@ type AuditSuggestedPatch struct {
 	Retest      *AuditPatchRetest `json:"retest,omitempty"`
 }
 
+// AuditProofDifferential records the base-versus-head differential proof:
+// the PoC must reproduce on head files and not on reconstructed base files.
+type AuditProofDifferential struct {
+	Status      string `json:"status"` // passed, failed, inconclusive
+	HeadVerdict string `json:"head_verdict"`
+	BaseVerdict string `json:"base_verdict"`
+	BaseStatus  string `json:"base_status,omitempty"`
+	Reason      string `json:"reason,omitempty"`
+	EvidenceRef string `json:"evidence_ref,omitempty"`
+	DurationMS  int64  `json:"duration_ms"`
+}
+
 // AuditProofGate is stored on a gated ReviewFinding under "proof_gate".
 type AuditProofGate struct {
 	Flag             string                  `json:"flag"`
 	Status           string                  `json:"status"`  // proven, unproven, inconclusive, error, timeout
 	Verdict          string                  `json:"verdict"` // proven, unproven, inconclusive
-	Action           string                  `json:"action"`  // kept, downgraded_to_hardening, fail_open
+	Action           string                  `json:"action"`  // kept, downgraded_to_hardening
 	Confirmed        bool                    `json:"confirmed"`
 	Reason           string                  `json:"reason,omitempty"`
 	Language         string                  `json:"language,omitempty"`
 	DurationMS       int64                   `json:"duration_ms"`
+	Differential     *AuditProofDifferential `json:"differential,omitempty"`
 	Confirmation     *AuditProofConfirmation `json:"confirmation,omitempty"`
 	AssetGraph       AuditAssetGraph         `json:"asset_graph"`
 	ExplorationGraph []AuditExplorationNode  `json:"exploration_graph"`
@@ -227,12 +245,15 @@ func (c *freshSandboxAuditProofConfirmer) Confirm(ctx context.Context, finding A
 	return c.runner.RunProof(ctx, finding, files, language)
 }
 
+// auditProofGateEnabledFromEnv reports whether the proof gate runs. It is
+// ON by default: an unset or empty value enables it, and only an explicit
+// 0/false/no/off disables it.
 func auditProofGateEnabledFromEnv() bool {
 	switch strings.ToLower(strings.TrimSpace(mergevetGetenv(auditProofGateFlagEnv))) {
-	case "1", "true", "yes", "on":
-		return true
-	default:
+	case "0", "false", "no", "off":
 		return false
+	default:
+		return true
 	}
 }
 
@@ -265,7 +286,8 @@ func auditProofConcurrencyFromEnv() int {
 	return n
 }
 
-// newAuditProofGateFromEnv returns nil when the flag is OFF (no-op gate).
+// newAuditProofGateFromEnv returns nil only when the gate is explicitly
+// disabled (0/false/no/off); unset means the default-on gate runs.
 func newAuditProofGateFromEnv() *auditProofGate {
 	if !auditProofGateEnabledFromEnv() {
 		return nil
@@ -357,9 +379,11 @@ func auditProofFindingForSandbox(finding ReviewFinding, index int) AuditFinding 
 	}
 }
 
-// applyProofGate runs the gate over every eligible finding in parallel with
-// a hard total deadline. Ineligible findings and all findings when the flag
-// is OFF are returned unchanged.
+// apply runs the gate over every eligible finding in parallel with a hard
+// total deadline. Ineligible findings, and all findings when the gate is
+// explicitly disabled (nil gate), are returned unchanged. Eligible findings
+// that do not reach differential-proven + confirmed are downgraded to
+// hardening (advisory), including on timeout and error.
 func (g *auditProofGate) apply(ctx context.Context, job ReviewJob, findings []ReviewFinding) []ReviewFinding {
 	if g == nil || g.runner == nil {
 		return findings
@@ -377,6 +401,10 @@ func (g *auditProofGate) apply(ctx context.Context, job ReviewJob, findings []Re
 	out := make([]ReviewFinding, len(findings))
 	copy(out, findings)
 	files := auditProofFiles(job)
+	diff := job.baseDiff
+	if strings.TrimSpace(diff) == "" {
+		diff = job.DiffContext
+	}
 
 	totalTimeout := g.effectiveTimeout()
 	gateCtx, cancel := context.WithTimeout(ctx, totalTimeout)
@@ -400,7 +428,7 @@ func (g *auditProofGate) apply(ctx context.Context, job ReviewJob, findings []Re
 			case <-gateCtx.Done():
 				return
 			}
-			finding, meta := g.evaluate(gateCtx, original, files, idx)
+			finding, meta := g.evaluate(gateCtx, original, files, diff, idx)
 			meta.DurationMS = time.Since(started).Milliseconds()
 			finding.ProofGate = &meta
 			results <- gateOutcome{index: idx, finding: finding}
@@ -424,8 +452,9 @@ func (g *auditProofGate) apply(ctx context.Context, job ReviewJob, findings []Re
 	case <-gateCtx.Done():
 	}
 
-	// Hard deadline reached: collect whatever finished in time, then fail
-	// open for the rest without waiting on stragglers.
+	// Hard deadline reached: collect whatever finished in time, then
+	// downgrade the rest to advisory without waiting on stragglers. A
+	// finding that could not be proven in time never stays strict.
 drain:
 	for {
 		select {
@@ -443,9 +472,9 @@ drain:
 			Flag:       auditProofGateFlagEnv,
 			Status:     auditProofStatusTimeout,
 			Verdict:    PocVerdictInconclusive,
-			Action:     auditProofActionFailOpen,
+			Action:     auditProofActionDowngraded,
 			Confirmed:  false,
-			Reason:     "proof gate hard timeout reached before the sandbox probe completed; finding kept as-is",
+			Reason:     "proof gate hard timeout reached before the sandbox probe completed; downgraded to hardening (advisory)",
 			DurationMS: time.Since(started).Milliseconds(),
 			AssetGraph: buildAuditAssetGraph(findings[idx], files),
 			ExplorationGraph: []AuditExplorationNode{{
@@ -459,13 +488,20 @@ drain:
 			}},
 		}
 		f := findings[idx]
+		f.Scope = findingScopeHardening
 		f.ProofGate = &meta
 		out[idx] = f
 	}
 	return out
 }
 
-func (g *auditProofGate) evaluate(ctx context.Context, finding ReviewFinding, files []ReviewContentItem, index int) (ReviewFinding, AuditProofGate) {
+// evaluate runs the differential proof for one eligible finding, in cost
+// order: head PoC first (unproven/inconclusive/error downgrades immediately,
+// skipping the base and confirmation runs), then the base PoC on files
+// reconstructed by reverse-applying the finding file's diff hunks, then a
+// fresh-sandbox confirmation on head. Only head-proven + base-unproven +
+// confirm-proven stays strict; every other outcome downgrades to hardening.
+func (g *auditProofGate) evaluate(ctx context.Context, finding ReviewFinding, files []ReviewContentItem, diff string, index int) (ReviewFinding, AuditProofGate) {
 	meta := AuditProofGate{
 		Flag:             auditProofGateFlagEnv,
 		AssetGraph:       buildAuditAssetGraph(finding, files),
@@ -474,12 +510,21 @@ func (g *auditProofGate) evaluate(ctx context.Context, finding ReviewFinding, fi
 	auditFinding := auditProofFindingForSandbox(finding, index)
 	proofID := generateAuditProofID(index)
 	runTimeout := g.effectiveRunTimeout()
+	downgrade := func(status, verdict, reason string) (ReviewFinding, AuditProofGate) {
+		meta.Status = status
+		meta.Verdict = verdict
+		meta.Action = auditProofActionDowngraded
+		meta.Confirmed = false
+		meta.Reason = auditProofDetail(reason)
+		finding.Scope = findingScopeHardening
+		return finding, meta
+	}
 
 	runCtx, cancel := context.WithTimeout(ctx, runTimeout)
 	primary, primaryErr := g.runner.RunProof(runCtx, auditFinding, files, "")
 	cancel()
 	if primaryErr != nil {
-		return g.failOpen(finding, meta, primaryErr, ctx, "sandbox_poc_primary", auditProofEvidenceRef(proofID, "primary", ""))
+		return g.downgradeForError(finding, meta, primaryErr, ctx, "sandbox_poc_primary", auditProofEvidenceRef(proofID, "primary", ""))
 	}
 	meta.Language = primary.Language
 	primaryStatus := classifyAuditProofOutcome(primary)
@@ -496,35 +541,108 @@ func (g *auditProofGate) evaluate(ctx context.Context, finding ReviewFinding, fi
 
 	switch primaryStatus {
 	case PocVerdictUnproven:
-		meta.Status = PocVerdictUnproven
-		meta.Verdict = PocVerdictUnproven
-		meta.Action = auditProofActionDowngraded
-		meta.Confirmed = false
-		meta.Reason = auditProofDetail(firstNonEmpty(primary.Reason, "sandbox PoC did not reproduce the finding"))
-		finding.Scope = findingScopeHardening
-		return finding, meta
+		return downgrade(PocVerdictUnproven, PocVerdictUnproven,
+			firstNonEmpty(primary.Reason, "sandbox PoC did not reproduce the finding on head files; downgraded to hardening"))
 	case PocVerdictProven:
-		// confirmed below
+		// differential base run below
 	default:
-		meta.Status = primaryStatus
-		meta.Verdict = PocVerdictInconclusive
-		meta.Action = auditProofActionFailOpen
-		meta.Confirmed = false
-		meta.Reason = auditProofDetail(firstNonEmpty(primary.Reason, "sandbox PoC was inconclusive; finding kept as-is"))
-		return finding, meta
+		return downgrade(primaryStatus, PocVerdictInconclusive,
+			firstNonEmpty(primary.Reason, "sandbox PoC on head files was inconclusive; downgraded to hardening (advisory)"))
+	}
+
+	// Differential: reconstruct the base version of the finding's file and
+	// rerun the same PoC. A defect that also reproduces on base is
+	// pre-existing, not introduced by this change.
+	baseFiles, baseErr := reconstructBaseFiles(files, finding, diff)
+	if baseErr != nil {
+		reason := "head PoC reproduced but the base differential could not be established (" + baseErr.Error() + "); downgraded to hardening (advisory)"
+		meta.Differential = &AuditProofDifferential{
+			Status:      auditProofDifferentialInconclusive,
+			HeadVerdict: PocVerdictProven,
+			BaseVerdict: PocVerdictInconclusive,
+			Reason:      auditProofDetail(baseErr.Error()),
+			EvidenceRef: auditProofEvidenceRef(proofID, "base", ""),
+		}
+		meta.ExplorationGraph = append(meta.ExplorationGraph, AuditExplorationNode{
+			Step:        len(meta.ExplorationGraph) + 1,
+			Kind:        "tried",
+			Action:      "sandbox_poc_base",
+			Status:      PocVerdictInconclusive,
+			EvidenceRef: auditProofEvidenceRef(proofID, "base", ""),
+			Detail:      auditProofDetail(baseErr.Error()),
+		})
+		return downgrade(PocVerdictInconclusive, PocVerdictInconclusive, reason)
+	}
+	baseCtx, cancelBase := context.WithTimeout(ctx, runTimeout)
+	base, baseRunErr := g.runner.RunProof(baseCtx, auditFinding, baseFiles, meta.Language)
+	cancelBase()
+	if baseRunErr != nil {
+		status := auditProofStatusForError(baseRunErr, ctx)
+		reason := auditProofDetail(auditProofReasonForError(baseRunErr, status))
+		meta.Differential = &AuditProofDifferential{
+			Status:      auditProofDifferentialInconclusive,
+			HeadVerdict: PocVerdictProven,
+			BaseVerdict: PocVerdictInconclusive,
+			BaseStatus:  status,
+			Reason:      reason,
+			EvidenceRef: auditProofEvidenceRef(proofID, "base", ""),
+			DurationMS:  base.DurationMS,
+		}
+		meta.ExplorationGraph = append(meta.ExplorationGraph, AuditExplorationNode{
+			Step:        len(meta.ExplorationGraph) + 1,
+			Kind:        "tried",
+			Action:      "sandbox_poc_base",
+			Status:      status,
+			EvidenceRef: auditProofEvidenceRef(proofID, "base", ""),
+			Detail:      reason,
+			DurationMS:  base.DurationMS,
+		})
+		return downgrade(status, PocVerdictInconclusive,
+			"head PoC reproduced but the base differential run "+status+"; downgraded to hardening (advisory)")
+	}
+	baseStatus := classifyAuditProofOutcome(base)
+	baseRef := auditProofEvidenceRef(proofID, "base", base.EvidenceHash)
+	meta.Differential = &AuditProofDifferential{
+		HeadVerdict: PocVerdictProven,
+		BaseVerdict: auditProofVerdictForStatus(baseStatus),
+		BaseStatus:  baseStatus,
+		Reason:      auditProofDetail(base.Reason),
+		EvidenceRef: baseRef,
+		DurationMS:  base.DurationMS,
+	}
+	meta.ExplorationGraph = append(meta.ExplorationGraph, AuditExplorationNode{
+		Step:        len(meta.ExplorationGraph) + 1,
+		Kind:        auditProofExplorationKind(baseStatus),
+		Action:      "sandbox_poc_base",
+		Status:      baseStatus,
+		EvidenceRef: baseRef,
+		Detail:      auditProofDetail(base.Reason),
+		DurationMS:  base.DurationMS,
+	})
+	switch baseStatus {
+	case PocVerdictProven:
+		meta.Differential.Status = auditProofDifferentialFailed
+		return downgrade(PocVerdictUnproven, PocVerdictUnproven,
+			"sandbox PoC reproduces on both head and base files; pre-existing behavior not introduced by this change; downgraded to hardening")
+	case PocVerdictUnproven:
+		meta.Differential.Status = auditProofDifferentialPassed
+	default:
+		meta.Differential.Status = auditProofDifferentialInconclusive
+		return downgrade(baseStatus, PocVerdictInconclusive,
+			firstNonEmpty(base.Reason, "base differential PoC was inconclusive; downgraded to hardening (advisory)"))
 	}
 
 	// Independent re-exploit confirmation: a fresh sandbox execution with a
 	// new per-run canary is required before the proven label is applied.
 	if g.confirmer == nil {
 		confirmErr := errors.New("re-exploit confirmation is not configured")
-		return g.confirmationFailOpen(finding, meta, confirmErr, ctx, proofID, 0)
+		return g.confirmationDowngrade(finding, meta, confirmErr, ctx, proofID, 0)
 	}
 	confirmCtx, cancelConfirm := context.WithTimeout(ctx, runTimeout)
 	confirm, confirmErr := g.confirmer.Confirm(confirmCtx, auditFinding, files, "", primary)
 	cancelConfirm()
 	if confirmErr != nil {
-		return g.confirmationFailOpen(finding, meta, confirmErr, ctx, proofID, confirm.DurationMS)
+		return g.confirmationDowngrade(finding, meta, confirmErr, ctx, proofID, confirm.DurationMS)
 	}
 	confirmStatus := classifyAuditProofOutcome(confirm)
 	confirmRef := auditProofEvidenceRef(proofID, "confirm", confirm.EvidenceHash)
@@ -552,28 +670,19 @@ func (g *auditProofGate) evaluate(ctx context.Context, finding ReviewFinding, fi
 		meta.Verdict = PocVerdictProven
 		meta.Action = auditProofActionKept
 		meta.Confirmed = true
-		meta.Reason = "sandbox PoC reproduced the finding and a fresh re-exploit run confirmed it"
+		meta.Reason = "sandbox PoC reproduced the finding on head files, did not reproduce on reconstructed base files, and a fresh re-exploit run confirmed it"
 		g.attachSuggestedPatch(ctx, &finding, &meta, files, index)
 		return finding, meta
 	case PocVerdictUnproven:
-		meta.Status = PocVerdictUnproven
-		meta.Verdict = PocVerdictUnproven
-		meta.Action = auditProofActionDowngraded
-		meta.Confirmed = false
-		meta.Reason = "primary sandbox PoC reproduced the finding but the fresh re-exploit confirmation did not; downgraded to hardening"
-		finding.Scope = findingScopeHardening
-		return finding, meta
+		return downgrade(PocVerdictUnproven, PocVerdictUnproven,
+			"head sandbox PoC reproduced the finding and base did not, but the fresh re-exploit confirmation did not; downgraded to hardening")
 	default:
-		meta.Status = confirmStatus
-		meta.Verdict = PocVerdictInconclusive
-		meta.Action = auditProofActionFailOpen
-		meta.Confirmed = false
-		meta.Reason = auditProofDetail(firstNonEmpty(confirm.Reason, "re-exploit confirmation was inconclusive; finding kept as-is"))
-		return finding, meta
+		return downgrade(confirmStatus, PocVerdictInconclusive,
+			firstNonEmpty(confirm.Reason, "re-exploit confirmation was inconclusive; downgraded to hardening (advisory)"))
 	}
 }
 
-func (g *auditProofGate) confirmationFailOpen(finding ReviewFinding, meta AuditProofGate, err error, parent context.Context, proofID string, durationMS int64) (ReviewFinding, AuditProofGate) {
+func (g *auditProofGate) confirmationDowngrade(finding ReviewFinding, meta AuditProofGate, err error, parent context.Context, proofID string, durationMS int64) (ReviewFinding, AuditProofGate) {
 	status := auditProofStatusForError(err, parent)
 	reason := auditProofDetail(auditProofReasonForError(err, status))
 	meta.Confirmation = &AuditProofConfirmation{
@@ -595,18 +704,19 @@ func (g *auditProofGate) confirmationFailOpen(finding ReviewFinding, meta AuditP
 	})
 	meta.Status = status
 	meta.Verdict = PocVerdictInconclusive
-	meta.Action = auditProofActionFailOpen
+	meta.Action = auditProofActionDowngraded
 	meta.Confirmed = false
-	meta.Reason = "primary sandbox PoC reproduced the finding but re-exploit confirmation " + status + "; finding kept as-is"
+	meta.Reason = "head sandbox PoC reproduced the finding and base did not, but re-exploit confirmation " + status + "; downgraded to hardening (advisory)"
+	finding.Scope = findingScopeHardening
 	return finding, meta
 }
 
-func (g *auditProofGate) failOpen(finding ReviewFinding, meta AuditProofGate, err error, parent context.Context, action, evidenceRef string) (ReviewFinding, AuditProofGate) {
+func (g *auditProofGate) downgradeForError(finding ReviewFinding, meta AuditProofGate, err error, parent context.Context, action, evidenceRef string) (ReviewFinding, AuditProofGate) {
 	status := auditProofStatusForError(err, parent)
 	reason := auditProofDetail(auditProofReasonForError(err, status))
 	meta.Status = status
 	meta.Verdict = PocVerdictInconclusive
-	meta.Action = auditProofActionFailOpen
+	meta.Action = auditProofActionDowngraded
 	meta.Confirmed = false
 	meta.Reason = reason
 	meta.ExplorationGraph = append(meta.ExplorationGraph, AuditExplorationNode{
@@ -618,6 +728,7 @@ func (g *auditProofGate) failOpen(finding ReviewFinding, meta AuditProofGate, er
 		Detail:      reason,
 		DurationMS:  0,
 	})
+	finding.Scope = findingScopeHardening
 	return finding, meta
 }
 
@@ -670,15 +781,15 @@ func auditProofStatusForError(err error, parent context.Context) string {
 
 func auditProofReasonForError(err error, status string) string {
 	if err == nil {
-		return "sandbox proof failed without an error detail; finding kept as-is"
+		return "sandbox proof failed without an error detail; downgraded to hardening (advisory)"
 	}
 	if errors.Is(err, errAuditProofSandboxUnavailable) {
-		return "sandbox PoC proof runner is not configured; finding kept as-is (fail-open)"
+		return "sandbox PoC proof runner is not configured; downgraded to hardening (advisory)"
 	}
 	if status == auditProofStatusTimeout {
-		return "sandbox PoC proof timed out; finding kept as-is (fail-open): " + err.Error()
+		return "sandbox PoC proof timed out; downgraded to hardening (advisory): " + err.Error()
 	}
-	return "sandbox PoC proof error; finding kept as-is (fail-open): " + err.Error()
+	return "sandbox PoC proof error; downgraded to hardening (advisory): " + err.Error()
 }
 
 func auditProofDetail(text string) string {
@@ -808,6 +919,188 @@ func (g *auditProofGate) retestPatch(ctx context.Context, auditFinding AuditFind
 		retest.Status = "inconclusive"
 	}
 	return retest
+}
+
+// ---- base reconstruction for differential proof ----
+
+// reconstructBaseFiles returns the staged file set with the finding's file
+// replaced by its base version, reconstructed by reverse-applying that
+// file's hunks from the unified diff onto the head content. Other files are
+// unchanged. A file added by the change is removed for the base run. Any
+// missing or unparseable diff, missing head content, or hunk that does not
+// match the head content is an error: the differential is inconclusive and
+// the finding downgrades to advisory (fail-closed).
+func reconstructBaseFiles(files []ReviewContentItem, finding ReviewFinding, diff string) ([]ReviewContentItem, error) {
+	if strings.TrimSpace(diff) == "" {
+		return nil, errors.New("diff context missing; base version cannot be reconstructed")
+	}
+	parsed := parseUnifiedDiff(diff)
+	if len(parsed) == 0 {
+		return nil, errors.New("diff context is not a unified diff; base version cannot be reconstructed")
+	}
+	df, ok := diffFileForFinding(parsed, finding.File)
+	if !ok {
+		return nil, fmt.Errorf("finding file %q not present in diff context", finding.File)
+	}
+	if df.binary {
+		return nil, errors.New("finding file is binary in the diff; base version cannot be reconstructed")
+	}
+	if df.deleted {
+		return nil, errors.New("finding file is deleted by the diff; no head version to prove against")
+	}
+	headIdx := -1
+	for i, f := range files {
+		if f.Path == finding.File || f.Path == df.newPath {
+			headIdx = i
+			break
+		}
+	}
+	if headIdx < 0 {
+		base := finding.File
+		if j := strings.LastIndex(base, "/"); j >= 0 {
+			base = base[j+1:]
+		}
+		matches := 0
+		for i, f := range files {
+			name := f.Path
+			if j := strings.LastIndex(name, "/"); j >= 0 {
+				name = name[j+1:]
+			}
+			if name == base {
+				headIdx = i
+				matches++
+			}
+		}
+		if matches != 1 {
+			return nil, fmt.Errorf("head content for finding file %q is not staged", finding.File)
+		}
+	}
+	out := append([]ReviewContentItem(nil), files...)
+	if df.oldPath == "/dev/null" {
+		// File added by this change: the base run stages everything else.
+		return append(out[:headIdx], out[headIdx+1:]...), nil
+	}
+	if len(df.hunks) == 0 {
+		return nil, errors.New("diff carries no hunks for the finding file; base version cannot be reconstructed")
+	}
+	baseContent, err := reverseApplyDiffHunks(files[headIdx].Content, df)
+	if err != nil {
+		return nil, err
+	}
+	out[headIdx].Content = baseContent
+	return out, nil
+}
+
+func diffFileForFinding(parsed []diffFile, path string) (diffFile, bool) {
+	for _, df := range parsed {
+		if df.newPath == path {
+			return df, true
+		}
+	}
+	base := path
+	if j := strings.LastIndex(base, "/"); j >= 0 {
+		base = base[j+1:]
+	}
+	var found *diffFile
+	matches := 0
+	for i := range parsed {
+		name := parsed[i].newPath
+		if j := strings.LastIndex(name, "/"); j >= 0 {
+			name = name[j+1:]
+		}
+		if name == base && base != "" {
+			found = &parsed[i]
+			matches++
+		}
+	}
+	if matches == 1 {
+		return *found, true
+	}
+	return diffFile{}, false
+}
+
+// reverseApplyDiffHunks rebuilds base content from head content by replacing
+// each hunk's new-side lines (context + added) with its old-side lines
+// (context + removed). Head content may be a windowed excerpt, so a hunk is
+// located first at its declared new-start position and otherwise by unique
+// exact segment match; an unmatched or ambiguous hunk is an error.
+func reverseApplyDiffHunks(head string, df diffFile) (string, error) {
+	lines := strings.Split(head, "\n")
+	type splice struct {
+		start  int
+		newLen int
+		old    []string
+	}
+	splices := make([]splice, 0, len(df.hunks))
+	for _, hunk := range df.hunks {
+		if hunk.remainingOld != 0 || hunk.remainingNew != 0 {
+			return "", errors.New("diff hunk is truncated; base version cannot be reconstructed")
+		}
+		var newSide, oldSide []string
+		for _, line := range hunk.lines {
+			switch {
+			case strings.HasPrefix(line, "\\"):
+				// No-newline marker: no content on either side.
+			case strings.HasPrefix(line, "+"):
+				newSide = append(newSide, line[1:])
+			case strings.HasPrefix(line, "-"):
+				oldSide = append(oldSide, line[1:])
+			case strings.HasPrefix(line, " "):
+				newSide = append(newSide, line[1:])
+				oldSide = append(oldSide, line[1:])
+			default:
+				// Blank context emitted without its leading space.
+				newSide = append(newSide, line)
+				oldSide = append(oldSide, line)
+			}
+		}
+		start := -1
+		declared := hunk.newStart - 1
+		if len(newSide) == 0 {
+			declared = hunk.newStart
+		}
+		if segmentMatchesAt(lines, newSide, declared) {
+			start = declared
+		} else {
+			matches := 0
+			for i := 0; i+len(newSide) <= len(lines); i++ {
+				if segmentMatchesAt(lines, newSide, i) {
+					start = i
+					matches++
+				}
+			}
+			if matches != 1 {
+				return "", errors.New("diff hunk does not match the staged head content; base version cannot be reconstructed")
+			}
+		}
+		splices = append(splices, splice{start: start, newLen: len(newSide), old: oldSide})
+	}
+	// Apply from last to first so earlier offsets stay valid; overlapping
+	// splices mean the head excerpt cannot be trusted as a base source.
+	for i := len(splices) - 1; i >= 0; i-- {
+		sp := splices[i]
+		if i+1 < len(splices) && sp.start+sp.newLen > splices[i+1].start {
+			return "", errors.New("diff hunks overlap in the staged head content; base version cannot be reconstructed")
+		}
+		next := make([]string, 0, len(lines)-sp.newLen+len(sp.old))
+		next = append(next, lines[:sp.start]...)
+		next = append(next, sp.old...)
+		next = append(next, lines[sp.start+sp.newLen:]...)
+		lines = next
+	}
+	return strings.Join(lines, "\n"), nil
+}
+
+func segmentMatchesAt(lines, segment []string, start int) bool {
+	if start < 0 || start+len(segment) > len(lines) {
+		return false
+	}
+	for i, want := range segment {
+		if lines[start+i] != want {
+			return false
+		}
+	}
+	return true
 }
 
 // ---- asset graph extraction ----
