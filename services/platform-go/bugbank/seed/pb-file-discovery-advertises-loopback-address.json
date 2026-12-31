@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-file-discovery-advertises-loopback-address",
+  "bank": "production",
+  "language": "Python",
+  "class": "file-discovery-advertises-loopback-address",
+  "category": "api-contract",
+  "trigger": "directory reference endpoint fails host probe falling back to loopback",
+  "guard_missing": "distinguish file discovery mode before host probing",
+  "root_cause": "directory reference endpoint fails host probe falling back to loopback because distinguish file discovery mode before host probing",
+  "example": "multi-node file discovery advertises 127.0.0.1 breaking peer connections",
+  "fix_example": "distinguish file discovery mode before host probing before the failure occurs",
+  "trap": "file discovery always single-node same host deployment",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gty111/gLLM",
+    "pr_number": 216,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/gty111/gLLM/pull/216#discussion_r3353264253 at gllm/disagg/discovery.py:156.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

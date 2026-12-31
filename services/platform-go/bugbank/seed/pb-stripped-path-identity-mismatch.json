@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stripped-path-identity-mismatch",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "stripped-path-identity-mismatch",
+  "category": "api-contract",
+  "trigger": "markdown link path contains control stripped characters",
+  "guard_missing": "keep raw path for identity and stripped only for display",
+  "root_cause": "markdown link path contains control stripped characters because keep raw path for identity and stripped only for display",
+  "example": "link resolves to different record file after stripping",
+  "fix_example": "keep raw path for identity and stripped only for display before the failure occurs",
+  "trap": "stripped path equal original file identity",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mbeacom/adrkit",
+    "pr_number": 292,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/mbeacom/adrkit/pull/292#discussion_r4238744826 at packages/portal/src/data/markdown.ts:977.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

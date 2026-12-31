@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nil-slice-sentinel-ambiguous",
+  "bank": "production",
+  "language": "Go",
+  "class": "nil-slice-sentinel-ambiguous",
+  "category": "api-contract",
+  "trigger": "nil extension slice means both absent metadata and unavailable data",
+  "guard_missing": "distinguish missing key with explicit status type",
+  "root_cause": "nil extension slice means both absent metadata and unavailable data because distinguish missing key with explicit status type",
+  "example": "gem without extensions key triggers filesystem fallback false positives",
+  "fix_example": "distinguish missing key with explicit status type before the failure occurs",
+  "trap": "nil only occurs for unavailable metadata never parsed absence",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "contriboss/ore-light",
+    "pr_number": 61,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/contriboss/ore-light/pull/61#discussion_r2719674156 at internal/extensions/detect.go:48.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

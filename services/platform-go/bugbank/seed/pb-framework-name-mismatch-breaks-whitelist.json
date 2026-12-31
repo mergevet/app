@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-framework-name-mismatch-breaks-whitelist",
+  "bank": "production",
+  "language": "Rust",
+  "class": "framework-name-mismatch-breaks-whitelist",
+  "category": "api-contract",
+  "trigger": "framework name hard coded different from public agent name",
+  "guard_missing": "share one canonical framework name constant",
+  "root_cause": "framework name hard coded different from public agent name because share one canonical framework name constant",
+  "example": "meta query reviewer exception fails for exposed agent name",
+  "fix_example": "share one canonical framework name constant before the failure occurs",
+  "trap": "hard coded name equals published agent name",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "FredYakumo/zihuan-next",
+    "pr_number": 25,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/FredYakumo/zihuan-next/pull/25#discussion_r3491501011 at zihuan_service/src/agent/qq_chat/claimed.rs:1383.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-particle-display-silently-replaced",
+  "bank": "production",
+  "language": "Python",
+  "class": "particle-display-silently-replaced",
+  "category": "ui-state",
+  "trigger": "caller selects particles display mode for displacement source",
+  "guard_missing": "reject incompatible display mode instead silently using arrows",
+  "root_cause": "caller selects particles display mode for displacement source because reject incompatible display mode instead silently using arrows",
+  "example": "explicit particle choice yields arrows output with no error",
+  "fix_example": "reject incompatible display mode instead silently using arrows before the failure occurs",
+  "trap": "every display mode valid for all field types",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Project-MONAI/monai-physio",
+    "pr_number": 232,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/Project-MONAI/monai-physio/pull/232#discussion_r5093792646 at src/monai_physio/convert_fields_to_usd.py:176.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

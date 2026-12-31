@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fresh-start-replays-stop-intent",
+  "bank": "production",
+  "language": "Go",
+  "class": "fresh-start-replays-stop-intent",
+  "category": "concurrency",
+  "trigger": "store metadata loads previous stop status",
+  "guard_missing": "clear stop intent when starting fresh attempt",
+  "root_cause": "store metadata loads previous stop status because clear stop intent when starting fresh attempt",
+  "example": "new start immediately stops from old intent",
+  "fix_example": "clear stop intent when starting fresh attempt before the failure occurs",
+  "trap": "fresh start clears old stop status",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "inclusionAI/sandboxd",
+    "pr_number": 177,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by iamWHTWD (Apache-2.0); verbatim comment not stored. Source: https://github.com/inclusionAI/sandboxd/pull/177#discussion_r5053262441 at pkg/sandbox/manager.go:460.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

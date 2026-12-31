@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-version-comparison-failure-keeps-stale-flag",
+  "bank": "production",
+  "language": "Rust",
+  "class": "version-comparison-failure-keeps-stale-flag",
+  "category": "data-integrity",
+  "trigger": "comparison returns none leaving previous update notification state unchanged",
+  "guard_missing": "clear latest_release when comparison fails",
+  "root_cause": "comparison returns none leaving previous update notification state unchanged because clear latest_release when comparison fails",
+  "example": "unparseable latest tag leaves update banner shown forever",
+  "fix_example": "clear latest_release when comparison fails before the failure occurs",
+  "trap": "comparison failure keeps previous state intentionally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "9SMTM6/shuthost",
+    "pr_number": 56,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-2.0); verbatim comment not stored. Source: https://github.com/9SMTM6/shuthost/pull/56#discussion_r3323555476 at coordinator/src/app/update_check.rs:40.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

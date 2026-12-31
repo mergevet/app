@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-invalid-timeout-accepted-until-runtime-validation",
+  "bank": "production",
+  "language": "Rust",
+  "class": "invalid-timeout-accepted-until-runtime-validation",
+  "category": "api-contract",
+  "trigger": "zero timeout accepted when building tool definition then rejected later",
+  "guard_missing": "validate timeout range while building configuration",
+  "root_cause": "zero timeout accepted when building tool definition then rejected later because validate timeout range while building configuration",
+  "example": "agent config with timeout zero fails only when tool first runs",
+  "fix_example": "validate timeout range while building configuration before the failure occurs",
+  "trap": "runtime validation intentionally deferred to allow dynamic config",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "FredYakumo/zihuan-next",
+    "pr_number": 28,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/FredYakumo/zihuan-next/pull/28#discussion_r3585929062 at zihuan_service/src/agent/tool_definitions.rs:101.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

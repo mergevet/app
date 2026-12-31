@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rollback-loses-key-after-manifest-consumed",
+  "bank": "production",
+  "language": "Go",
+  "class": "rollback-loses-key-after-manifest-consumed",
+  "category": "data-integrity",
+  "trigger": "credential rollback deletes new cred then setup discards pem without resume state",
+  "guard_missing": "persist resume metadata or key backup before transaction rollback",
+  "root_cause": "persist resume metadata or key backup before transaction rollback leaves credential rollback deletes new cred then setup discards pem",
+  "example": "daemon-reload failure loses newly created App only key",
+  "fix_example": "persist resume metadata or key backup before transaction rollback before the failure occurs",
+  "trap": "manifest reusable after failed setup attempt",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Songmu/ghalet",
+    "pr_number": 31,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Songmu/ghalet/pull/31#discussion_r4327093630 at appsetup/setup.go:67.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

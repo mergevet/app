@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-schema-missing-new-option",
+  "bank": "production",
+  "language": "Go",
+  "class": "schema-missing-new-option",
+  "category": "api-contract",
+  "trigger": "registered optimization option absent from schema",
+  "guard_missing": "regenerate schema for new option",
+  "root_cause": "registered optimization option absent from schema because regenerate schema for new option",
+  "example": "schema rejects configuration using new option",
+  "fix_example": "regenerate schema for new option before the failure occurs",
+  "trap": "schema lists every registered option",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wago-org/wago",
+    "pr_number": 943,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jtenner (MPL-2.0); verbatim comment not stored. Source: https://github.com/wago-org/wago/pull/943#discussion_r4243104276 at src/core/compiler/optimization/catalog.go:425.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

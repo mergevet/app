@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zero-consumable-slots-sell-underflow",
+  "bank": "production",
+  "language": "Rust",
+  "class": "zero-consumable-slots-sell-underflow",
+  "category": "error-handling",
+  "trigger": "config sets consumable slots to zero",
+  "guard_missing": "guard empty list before subtracting one for max index",
+  "root_cause": "config sets consumable slots to zero because guard empty list before subtracting one for max index",
+  "example": "selling consumable panics underflow at zero slots",
+  "fix_example": "guard empty list before subtracting one for max index before the failure occurs",
+  "trap": "at least one consumable slot always configured",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "evanofslack/balatro-rs",
+    "pr_number": 16,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/evanofslack/balatro-rs/pull/16#discussion_r3453049443 at core/src/space.rs:181. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/evanofslack/balatro-rs/pull/16#discussion_r3453049396 at core/src/space.rs:173.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

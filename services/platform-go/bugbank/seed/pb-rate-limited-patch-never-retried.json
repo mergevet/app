@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-rate-limited-patch-never-retried",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "rate-limited-patch-never-retried",
+  "category": "error-handling",
+  "trigger": "patch answered with 429 retry after header",
+  "guard_missing": "schedule retry honoring retry after and reconcile errors",
+  "root_cause": "patch answered with 429 retry after header because schedule retry honoring retry after and reconcile errors",
+  "example": "issue stays edited locally never pushed after rate limit",
+  "fix_example": "schedule retry honoring retry after and reconcile errors before the failure occurs",
+  "trap": "patch requests always succeed first try",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "codecast-sh/codecast",
+    "pr_number": 526,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ashot (MIT); verbatim comment not stored. Source: https://github.com/codecast-sh/codecast/pull/526#discussion_r4942124135 at packages/convex/convex/issueSync.ts:885.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "http-header-trust"
+    ]
+  }
+}

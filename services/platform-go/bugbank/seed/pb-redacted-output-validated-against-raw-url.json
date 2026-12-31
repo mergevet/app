@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-redacted-output-validated-against-raw-url",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "redacted-output-validated-against-raw-url",
+  "category": "security",
+  "trigger": "model returns redacted URL compared against unredacted page URL",
+  "guard_missing": "normalize both values before equality validation or compare structure",
+  "root_cause": "model returns redacted URL compared against unredacted page URL because normalize both values before equality validation or compare structure",
+  "example": "recipe URL with redacted token rejected despite valid page URL",
+  "fix_example": "normalize both values before equality validation or compare structure before the failure occurs",
+  "trap": "both sides redacted before equality comparison",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Co-Messi/supercut",
+    "pr_number": 11,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Co-Messi (MIT); verbatim comment not stored. Source: https://github.com/Co-Messi/supercut/pull/11#discussion_r3513717689 at src/director/script.ts:114.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "token-redaction"
+    ]
+  }
+}

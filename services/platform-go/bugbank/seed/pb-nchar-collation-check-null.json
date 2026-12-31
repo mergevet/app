@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nchar-collation-check-null",
+  "bank": "production",
+  "language": "Go",
+  "class": "nchar-collation-check-null",
+  "category": "data-integrity",
+  "trigger": "national char check reads current collate field",
+  "guard_missing": "use effective collate field for catalog comparison",
+  "root_cause": "national char check reads current collate field because use effective collate field for catalog comparison",
+  "example": "national character column misdetected as changed",
+  "fix_example": "use effective collate field for catalog comparison before the failure occurs",
+  "trap": "current collate populated for every column",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "stokaro/ptah",
+    "pr_number": 6238,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/stokaro/ptah/pull/6238#discussion_r4612919905 at internal/dbschema/mysql/reader.go:568.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-structured-clone-fails-on-yjs-types",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "structured-clone-fails-on-yjs-types",
+  "category": "api-contract",
+  "trigger": "node snapshot uses structuredClone on nodes holding Yjs documents",
+  "guard_missing": "deep-copy only plain fields and share or rebuild Yjs types",
+  "root_cause": "node snapshot uses structuredClone on nodes holding Yjs documents because deep-copy only plain fields and share or rebuild Yjs types",
+  "example": "duplicating text node crashes with DataCloneError from Y.XmlFragment",
+  "fix_example": "deep-copy only plain fields and share or rebuild Yjs types before the failure occurs",
+  "trap": "all node state guaranteed structured-cloneable plain json",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "crystal-inc/crystal",
+    "pr_number": 78,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/crystal-inc/crystal/pull/78#discussion_r3711939844 at packages/engine/src/operations/duplicateNodes.ts:77. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/crystal-inc/crystal/pull/78#discussion_r3711940044 at packages/renderer/src/interactions/gestures/NodeDragInteraction/AltDragDuplicator.ts:116. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/crystal-inc/crystal/pull/78#discussion_r3711939968 at packages/renderer/src/interactions/gestures/NodeDragInteraction/DuplicateOnDrag.ts:46.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

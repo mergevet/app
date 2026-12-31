@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-spawn-failure-treated-as-unsafe-target",
+  "bank": "production",
+  "language": "Go",
+  "class": "spawn-failure-treated-as-unsafe-target",
+  "category": "error-handling",
+  "trigger": "shell start error during access check marks target permanently unsafe",
+  "guard_missing": "distinguish spawn failures from genuine access failures and retry",
+  "root_cause": "shell start error during access check marks target permanently unsafe because distinguish spawn failures from genuine access failures and retry",
+  "example": "temporary EMFILE permanently faults target instead of retrying preparation",
+  "fix_example": "distinguish spawn failures from genuine access failures and retry before the failure occurs",
+  "trap": "all check.Run errors indicate genuine unsafe target",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Songmu/ghalet",
+    "pr_number": 45,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Songmu/ghalet/pull/45#discussion_r4333004052 at daemon.go:1040.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

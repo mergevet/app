@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-non-boolean-targeting-values-stringified",
+  "bank": "production",
+  "language": "Rust",
+  "class": "non-boolean-targeting-values-stringified",
+  "category": "api-contract",
+  "trigger": "targeting rule returns number array or object",
+  "guard_missing": "convert only boolean primitives or return evaluation error",
+  "root_cause": "targeting rule returns number array or object because convert only boolean primitives or return evaluation error",
+  "example": "invalid targeting return treated as json string result",
+  "fix_example": "convert only boolean primitives or return evaluation error before the failure occurs",
+  "trap": "spec allows any json type from targeting rules",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "open-feature/rust-sdk-contrib",
+    "pr_number": 202,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by erenatas (Apache-2.0); verbatim comment not stored. Source: https://github.com/open-feature/rust-sdk-contrib/pull/202#discussion_r4861824802 at crates/flagd-evaluation-engine/src/targeting/mod.rs:131.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-null-avatar-rejected-by-validation",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "null-avatar-rejected-by-validation",
+  "category": "api-contract",
+  "trigger": "guest client sends null avatar url on room create",
+  "guard_missing": "accept null avatar url in validation schema",
+  "root_cause": "guest client sends null avatar url on room create because accept null avatar url in validation schema",
+  "example": "guest cannot join or create rooms with default null avatar",
+  "fix_example": "accept null avatar url in validation schema before the failure occurs",
+  "trap": "avatar url always non null string",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "piovium/genius-invokation",
+    "pr_number": 1130,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/piovium/genius-invokation/pull/1130#discussion_r4307709049 at packages/server/src/rooms/rooms.controller.ts:52.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

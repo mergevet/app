@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-partial-key-rotation-not-idempotent",
+  "bank": "production",
+  "language": "Rust",
+  "class": "partial-key-rotation-not-idempotent",
+  "category": "data-integrity",
+  "trigger": "new version created then promote fails leaving retries rejected",
+  "guard_missing": "treat newer last version as promotable making rotation idempotent",
+  "root_cause": "new version created then promote fails leaving retries rejected because treat newer last version as promotable making rotation idempotent",
+  "example": "retry after failed promote stuck failing inspect before retrying forever",
+  "fix_example": "treat newer last version as promotable making rotation idempotent before the failure occurs",
+  "trap": "promotion failure rolls back new version atomically",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cloudflare/azul",
+    "pr_number": 325,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lukevalenta (NOASSERTION); verbatim comment not stored. Source: https://github.com/cloudflare/azul/pull/325#discussion_r4447143635 at crates/mirror_worker/src/key_service_rotation.rs:60.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

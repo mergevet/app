@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cancelled-task-rewritten-completed",
+  "bank": "production",
+  "language": "Go",
+  "class": "cancelled-task-rewritten-completed",
+  "category": "error-handling",
+  "trigger": "cancel races with normal finish success path",
+  "guard_missing": "check terminal status before finishing success",
+  "root_cause": "cancel races with normal finish success path because check terminal status before finishing success",
+  "example": "cancelled task reports completed while retaining cancel error",
+  "fix_example": "check terminal status before finishing success before the failure occurs",
+  "trap": "finish success never runs after cancel",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/doro",
+    "pr_number": 463,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/doro/pull/463#discussion_r5104204338 at internal/subagent/manager.go:1320.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

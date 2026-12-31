@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-coloured-intervals-overflow-large-fit",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "coloured-intervals-overflow-large-fit",
+  "category": "data-integrity",
+  "trigger": "confidence conversion squares large finite coefficients",
+  "guard_missing": "scale coefficients before squaring or clamp inputs",
+  "root_cause": "confidence conversion squares large finite coefficients because scale coefficients before squaring or clamp inputs",
+  "example": "overflow yields zero or NaN confidence for valid fits",
+  "fix_example": "scale coefficients before squaring or clamp inputs before the failure occurs",
+  "trap": "squared coefficients always stay finite",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openwatersio/slackwater",
+    "pr_number": 627,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/openwatersio/slackwater/pull/627#discussion_r4846212349 at packages/engine/src/fit.ts:452.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

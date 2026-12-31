@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-disambiguation-checks-wrong-template-mode",
+  "bank": "production",
+  "language": "Rust",
+  "class": "disambiguation-checks-wrong-template-mode",
+  "category": "api-contract",
+  "trigger": "citation position renders subsequent template using short style",
+  "guard_missing": "inspect templates for resolved position not only base mode",
+  "root_cause": "citation position renders subsequent template using short style because inspect templates for resolved position not only base mode",
+  "example": "two surnames sharing short name keep wrong year suffix",
+  "fix_example": "inspect templates for resolved position not only base mode before the failure occurs",
+  "trap": "base and subsequent templates share style",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "citum/citum-core",
+    "pr_number": 1340,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/citum/citum-core/pull/1340#discussion_r4874814224 at crates/citum-engine/src/processor/disambiguation.rs:561.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

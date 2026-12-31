@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-misleading-update-progress-messages",
+  "bank": "production",
+  "language": "Go",
+  "class": "misleading-update-progress-messages",
+  "category": "ui-state",
+  "trigger": "update prints verifying extracting and replacing messages",
+  "guard_missing": "move messages before each corresponding operation",
+  "root_cause": "update prints verifying extracting and replacing messages because move messages before each corresponding operation",
+  "example": "log claims steps completed after they already happened",
+  "fix_example": "move messages before each corresponding operation before the failure occurs",
+  "trap": "progress messages always emitted before work",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "contriboss/ore-light",
+    "pr_number": 54,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/contriboss/ore-light/pull/54#discussion_r2709732730 at cmd/ore/commands/selfupdate.go:117.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

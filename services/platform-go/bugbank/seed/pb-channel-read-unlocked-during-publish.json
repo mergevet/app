@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-channel-read-unlocked-during-publish",
+  "bank": "production",
+  "language": "Go",
+  "class": "channel-read-unlocked-during-publish",
+  "category": "concurrency",
+  "trigger": "publish reads channel field without lock while reconnect swaps under lock",
+  "guard_missing": "snapshot channel under mutex and use local copy",
+  "root_cause": "publish reads channel field without lock while reconnect swaps under lock because snapshot channel under mutex and use local copy",
+  "example": "concurrent reconnect races publish causing send on closed channel",
+  "fix_example": "snapshot channel under mutex and use local copy before the failure occurs",
+  "trap": "channel pointer immutable after construction",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "multiversx/mx-chain-notifier-go",
+    "pr_number": 145,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/multiversx/mx-chain-notifier-go/pull/145#discussion_r3691219762 at rabbitmq/rabbitClient.go:152.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

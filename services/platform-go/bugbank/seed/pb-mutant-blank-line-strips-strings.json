@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mutant-blank-line-strips-strings",
+  "bank": "production",
+  "language": "Go",
+  "class": "mutant-blank-line-strips-strings",
+  "category": "api-contract",
+  "trigger": "mutant comment triggers line cleanup loop",
+  "guard_missing": "only strip blank lines outside string literals",
+  "root_cause": "mutant comment triggers line cleanup loop because only strip blank lines outside string literals",
+  "example": "distinct multiline literals compare identical as mutants",
+  "fix_example": "only strip blank lines outside string literals before the failure occurs",
+  "trap": "string literal contents stay untouched",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ymmt2005/goint",
+    "pr_number": 54,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/ymmt2005/goint/pull/54#discussion_r5102573734 at internal/suite/suite.go:305.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

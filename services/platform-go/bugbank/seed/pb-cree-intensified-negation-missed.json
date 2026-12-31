@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cree-intensified-negation-missed",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "cree-intensified-negation-missed",
+  "category": "api-contract",
+  "trigger": "feedback is intensified cree negation with mistahi",
+  "guard_missing": "allow optional mistahi before negative rewrite",
+  "root_cause": "feedback is intensified cree negation with mistahi because allow optional mistahi before negative rewrite",
+  "example": "negative feedback recorded with positive sentiment",
+  "fix_example": "allow optional mistahi before negative rewrite before the failure occurs",
+  "trap": "cree negation never uses intensifier",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eliza-research/thenetwork",
+    "pr_number": 29689,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by DasRasyo (MIT); verbatim comment not stored. Source: https://github.com/eliza-research/thenetwork/pull/29689#discussion_r5028246257 at packages/network/src/classify.ts:1814.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

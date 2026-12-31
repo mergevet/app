@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-conversion-timeout-not-cleared",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "conversion-timeout-not-cleared",
+  "category": "resource-lifecycle",
+  "trigger": "service stopped while conversion monitor timeout pending",
+  "guard_missing": "clear timeout in cleanup and mark resolved true",
+  "root_cause": "service stopped while conversion monitor timeout pending because clear timeout in cleanup and mark resolved true",
+  "example": "timeout callback fires after shutdown running cleanup on stale state",
+  "fix_example": "clear timeout in cleanup and mark resolved true before the failure occurs",
+  "trap": "timeout always fires before service stops",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "PelagusWallet/pelagus-extension",
+    "pr_number": 479,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/PelagusWallet/pelagus-extension/pull/479#discussion_r3047739004 at background/services/transactions/index.ts:1559.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

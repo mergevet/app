@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nontransactional-write-partial-key-overwrites-newer",
+  "bank": "production",
+  "language": "Go",
+  "class": "nontransactional-write-partial-key-overwrites-newer",
+  "category": "data-integrity",
+  "trigger": "update keyed only by subscriber id while previous timed-out write pending",
+  "guard_missing": "transactional conditional update with version or full key",
+  "root_cause": "update keyed only by subscriber id while previous timed-out write pending because transactional conditional update with version or full key",
+  "example": "delayed failed provisioning write overwrites newly provisioned credentials",
+  "fix_example": "transactional conditional update with version or full key before the failure occurs",
+  "trap": "all writes serialized through single transaction",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "omec-project/webconsole",
+    "pr_number": 601,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/omec-project/webconsole/pull/601#discussion_r4299508112 at configapi/subscriber_helpers.go:96.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

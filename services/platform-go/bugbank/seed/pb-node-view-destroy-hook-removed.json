@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-node-view-destroy-hook-removed",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "node-view-destroy-hook-removed",
+  "category": "resource-lifecycle",
+  "trigger": "custom node view unmounted after cleanup effect removed",
+  "guard_missing": "restore cleanup calling destroy on custom node views",
+  "root_cause": "custom node view unmounted after cleanup effect removed because restore cleanup calling destroy on custom node views",
+  "example": "node views leak resources because destroy never invoked",
+  "fix_example": "restore cleanup calling destroy on custom node views before the failure occurs",
+  "trap": "custom node views have no cleanup needs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "handlewithcarecollective/react-prosemirror",
+    "pr_number": 151,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tilgovi (MIT); verbatim comment not stored. Source: https://github.com/handlewithcarecollective/react-prosemirror/pull/151#discussion_r2414796745 at src/hooks/useNodeViewDescriptor.ts:214.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

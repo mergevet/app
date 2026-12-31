@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-channel-double-free-interleaving",
+  "bank": "production",
+  "language": "Go",
+  "class": "channel-double-free-interleaving",
+  "category": "concurrency",
+  "trigger": "concurrent send receive hit rare interleaving",
+  "guard_missing": "track channel state so each message frees once",
+  "root_cause": "concurrent send receive hit rare interleaving because track channel state so each message frees once",
+  "example": "double free occurs causing undefined behaviour",
+  "fix_example": "track channel state so each message frees once before the failure occurs",
+  "trap": "channel frees exactly once per message",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "materialize.com",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (materialize.com); verbatim page text not stored. Source: https://materialize.com/blog/rust-concurrency-bug-unbounded-channels/.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "go"
+    ]
+  }
+}

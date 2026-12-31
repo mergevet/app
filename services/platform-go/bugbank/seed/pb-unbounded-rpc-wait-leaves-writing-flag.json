@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unbounded-rpc-wait-leaves-writing-flag",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unbounded-rpc-wait-leaves-writing-flag",
+  "category": "concurrency",
+  "trigger": "host rpc without deadline never settles keeping lock flag set",
+  "guard_missing": "bound rpc call with timeout and reset flag in finally",
+  "root_cause": "bound rpc call with timeout and reset flag in finally leaves host rpc without deadline never settles keeping lock flag",
+  "example": "stuck host rpc leaves board writing true until extension restart",
+  "fix_example": "bound rpc call with timeout and reset flag in finally before the failure occurs",
+  "trap": "host rpc guaranteed to settle by platform contract",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mbeacom/adrkit",
+    "pr_number": 279,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/mbeacom/adrkit/pull/279#discussion_r4235614245 at packages/adapters/agent-plugin/extensions/adrkit/board-review-write.mjs:421.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

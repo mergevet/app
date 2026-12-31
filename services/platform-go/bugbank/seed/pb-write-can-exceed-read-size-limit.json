@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-write-can-exceed-read-size-limit",
+  "bank": "production",
+  "language": "Go",
+  "class": "write-can-exceed-read-size-limit",
+  "category": "resource-lifecycle",
+  "trigger": "large managed document grows past one mib after append",
+  "guard_missing": "enforce size limit on serialized output before writing",
+  "root_cause": "large managed document grows past one mib after append because enforce size limit on serialized output before writing",
+  "example": "written managed file rejected by read managed as too large",
+  "fix_example": "enforce size limit on serialized output before writing before the failure occurs",
+  "trap": "writes and reads share one size limit",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Songmu/ghalet",
+    "pr_number": 68,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Songmu/ghalet/pull/68#discussion_r4335747861 at config/managed.go:160.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "http-header-trust"
+    ]
+  }
+}

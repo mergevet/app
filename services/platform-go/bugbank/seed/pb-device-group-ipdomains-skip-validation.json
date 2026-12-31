@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-device-group-ipdomains-skip-validation",
+  "bank": "production",
+  "language": "Go",
+  "class": "device-group-ipdomains-skip-validation",
+  "category": "data-integrity",
+  "trigger": "device group without expanded ip domains not validated in sync",
+  "guard_missing": "validate such groups on concurrent update too",
+  "root_cause": "device group without expanded ip domains not validated in sync because validate such groups on concurrent update too",
+  "example": "mismatched subscribers attached because group skipped check",
+  "fix_example": "validate such groups on concurrent update too before the failure occurs",
+  "trap": "all device groups reach processDeviceGroup",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "omec-project/webconsole",
+    "pr_number": 574,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/omec-project/webconsole/pull/574#discussion_r4041803320 at configapi/slice_helpers.go:393.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

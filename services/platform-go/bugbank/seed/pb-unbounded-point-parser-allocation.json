@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unbounded-point-parser-allocation",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unbounded-point-parser-allocation",
+  "category": "api-contract",
+  "trigger": "single contour point with huge comma separated components",
+  "guard_missing": "bound token count while parsing before collecting vector",
+  "root_cause": "single contour point with huge comma separated components because bound token count while parsing before collecting vector",
+  "example": "oversized point bypasses contour cap exhausting memory",
+  "fix_example": "bound token count while parsing before collecting vector before the failure occurs",
+  "trap": "point cap also bounds component collection size",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Apibim-com/BeamCraft",
+    "pr_number": 174,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/Apibim-com/BeamCraft/pull/174#discussion_r4349461442 at apps/beamcraft-cli/src/plate_cmd.rs:558.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

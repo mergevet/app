@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-detaching-empty-paragraph-drops-text-override",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "detaching-empty-paragraph-drops-text-override",
+  "category": "api-contract",
+  "trigger": "detach node from empty paragraph without text node",
+  "guard_missing": "insert override text at first empty text block position",
+  "root_cause": "detach node from empty paragraph without text node because insert override text at first empty text block position",
+  "example": "non empty text override lost on empty base label",
+  "fix_example": "insert override text at first empty text block position before the failure occurs",
+  "trap": "empty paragraphs always contain text nodes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "crystal-inc/crystal",
+    "pr_number": 83,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/crystal-inc/crystal/pull/83#discussion_r3745237882 at packages/engine/src/nodes/text/plainText.ts:29.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

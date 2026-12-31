@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-takeover-report-lists-older-side-effects",
+  "bank": "production",
+  "language": "Go",
+  "class": "takeover-report-lists-older-side-effects",
+  "category": "concurrency",
+  "trigger": "side effect collection ignores start sequence",
+  "guard_missing": "filter writes and changes by start sequence",
+  "root_cause": "side effect collection ignores start sequence because filter writes and changes by start sequence",
+  "example": "takeover report lists writes from earlier turns",
+  "fix_example": "filter writes and changes by start sequence before the failure occurs",
+  "trap": "report only shows effects after start point",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/doro",
+    "pr_number": 463,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/doro/pull/463#discussion_r5104204355 at internal/window/borrow.go:217.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

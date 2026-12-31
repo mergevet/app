@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-invalid-model-identifier",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "invalid-model-identifier",
+  "category": "api-contract",
+  "trigger": "anthropic client requests model name claude opus four five",
+  "guard_missing": "use valid current model identifier",
+  "root_cause": "anthropic client requests model name claude opus four five because use valid current model identifier",
+  "example": "every request rejected as unknown model name",
+  "fix_example": "use valid current model identifier before the failure occurs",
+  "trap": "model alias resolves to current model",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lucasx001/password-management",
+    "pr_number": 17,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lucasx001 (unknown); verbatim comment not stored. Source: https://github.com/lucasx001/password-management/pull/17#discussion_r3106717980 at apps/desktop/electron/import/anthropic.ts:112. Merged near-duplicate pattern: Generalized pattern from public PR review comment by lucasx001 (unknown); verbatim comment not stored. Source: https://github.com/lucasx001/password-management/pull/17#discussion_r3106714816 at apps/desktop/electron/import/anthropic.ts:131.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

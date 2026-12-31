@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-remote-snapshot-samples-per-distro",
+  "bank": "production",
+  "language": "Rust",
+  "class": "remote-snapshot-samples-per-distro",
+  "category": "api-contract",
+  "trigger": "remote snapshot function used for primary and additional distros",
+  "guard_missing": "append counter commands only for primary distro",
+  "root_cause": "remote snapshot function used for primary and additional distros because append counter commands only for primary distro",
+  "example": "shared counters sampled once per distro violating sampled once contract",
+  "fix_example": "append counter commands only for primary distro before the failure occurs",
+  "trap": "additional distros never use remote snapshot path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "adachi6k/wsltop",
+    "pr_number": 47,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/adachi6k/wsltop/pull/47#discussion_r3998644144 at src/multiwsl.rs:45.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-identity-flag-set-for-every-reply",
+  "bank": "production",
+  "language": "Rust",
+  "class": "identity-flag-set-for-every-reply",
+  "category": "security",
+  "trigger": "model identity context attached to all replies not only identity questions",
+  "guard_missing": "set flag only when request asks about model identity",
+  "root_cause": "set flag only when request asks about model identity leaves model identity context attached to all replies not only identity",
+  "example": "normal reply flagged as identity response bypassing leak detection",
+  "fix_example": "set flag only when request asks about model identity before the failure occurs",
+  "trap": "all replies reviewed under identity policy by design",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "FredYakumo/zihuan-next",
+    "pr_number": 25,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/FredYakumo/zihuan-next/pull/25#discussion_r3491500981 at zihuan_service/src/agent/qq_chat/claimed.rs:1131.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-long-cut-check-raises-traceback",
+  "bank": "production",
+  "language": "Python",
+  "class": "long-cut-check-raises-traceback",
+  "category": "error-handling",
+  "trigger": "stock move with long cut triggers check constraint",
+  "guard_missing": "guard condition against missing values or fix check logic",
+  "root_cause": "stock move with long cut triggers check constraint because guard condition against missing values or fix check logic",
+  "example": "validation raises traceback instead of user error",
+  "fix_example": "guard condition against missing values or fix check logic before the failure occurs",
+  "trap": "long cut fields always defined on stock move",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "avanzosc/mrp-addons",
+    "pr_number": 162,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by anajuaristi (AGPL-3.0); verbatim comment not stored. Source: https://github.com/avanzosc/mrp-addons/pull/162#discussion_r882399715 at mrp_cut/models/stock_move.py:71.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

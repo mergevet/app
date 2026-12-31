@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-queued-action-late-context-resolution",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "queued-action-late-context-resolution",
+  "category": "concurrency",
+  "trigger": "queued action resolves active graph when callback executes after page switch",
+  "guard_missing": "capture owning scene at enqueue time and use it",
+  "root_cause": "capture owning scene at enqueue time and use it leaves queued action resolves active graph when callback executes after page",
+  "example": "page switch while detach queued removes ids from wrong page",
+  "fix_example": "capture owning scene at enqueue time and use it before the failure occurs",
+  "trap": "actions always execute synchronously within enqueuing page",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "crystal-inc/crystal",
+    "pr_number": 83,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/crystal-inc/crystal/pull/83#discussion_r3745237965 at packages/client/product/src/features/editor/core/operations/component-nodes/detachInstance.ts:82. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/crystal-inc/crystal/pull/83#discussion_r3745237923 at packages/client/product/src/features/editor/core/operations/component-nodes/resetInstance.ts:130.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

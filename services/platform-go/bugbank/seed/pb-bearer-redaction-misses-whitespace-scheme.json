@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-bearer-redaction-misses-whitespace-scheme",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "bearer-redaction-misses-whitespace-scheme",
+  "category": "security",
+  "trigger": "redaction matches bearer colon or equals but misses space separator",
+  "guard_missing": "match bearer scheme followed by whitespace and token",
+  "root_cause": "redaction matches bearer colon or equals but misses space separator because match bearer scheme followed by whitespace and token",
+  "example": "Authorization Bearer token sent unredacted into model prompt",
+  "fix_example": "match bearer scheme followed by whitespace and token before the failure occurs",
+  "trap": "token after colon or equals already redacted",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Co-Messi/supercut",
+    "pr_number": 10,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Co-Messi (MIT); verbatim comment not stored. Source: https://github.com/Co-Messi/supercut/pull/10#discussion_r3510205474 at src/security/redaction.ts:27.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "token-redaction"
+    ]
+  }
+}

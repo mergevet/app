@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-editing-parent-while-iterating",
+  "bank": "production",
+  "language": "Go",
+  "class": "editing-parent-while-iterating",
+  "category": "data-integrity",
+  "trigger": "manifest parent structure edited during iteration",
+  "guard_missing": "copy or index loop before modifying parent",
+  "root_cause": "manifest parent structure edited during iteration because copy or index loop before modifying parent",
+  "example": "iteration over mutated structure misbehaves",
+  "fix_example": "copy or index loop before modifying parent before the failure occurs",
+  "trap": "parent edited only after iteration",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gardener/docforge",
+    "pr_number": 483,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by klocke-io (Apache-2.0); verbatim comment not stored. Source: https://github.com/gardener/docforge/pull/483#discussion_r3613458087 at pkg/manifest/manifest.go:295.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pusher-count-leaves-rows-unwritten",
+  "bank": "production",
+  "language": "Python",
+  "class": "pusher-count-leaves-rows-unwritten",
+  "category": "api-contract",
+  "trigger": "num push at least num cus so every block becomes pusher",
+  "guard_missing": "handle all pusher and zero pusher cases explicitly",
+  "root_cause": "num push at least num cus so every block becomes pusher because handle all pusher and zero pusher cases explicitly",
+  "example": "rows and flags never written causing tiles wait forever",
+  "fix_example": "handle all pusher and zero pusher cases explicitly before the failure occurs",
+  "trap": "num push always below num cus and nonzero",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AMD-AGI/Primus-Turbo",
+    "pr_number": 673,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/AMD-AGI/Primus-Turbo/pull/673#discussion_r4636687814 at primus_turbo/flydsl/fused_collective_gemm/ag_gemm_kernel.py:479.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

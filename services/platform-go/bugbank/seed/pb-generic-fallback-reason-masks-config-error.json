@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-generic-fallback-reason-masks-config-error",
+  "bank": "production",
+  "language": "Python",
+  "class": "generic-fallback-reason-masks-config-error",
+  "category": "error-handling",
+  "trigger": "capture import raises configuration value error inside broad handler",
+  "guard_missing": "classify import errors separately to preserve specific reason",
+  "root_cause": "capture import raises configuration value error inside broad handler because classify import errors separately to preserve specific reason",
+  "example": "operator cannot distinguish missing config from malformed mapping",
+  "fix_example": "classify import errors separately to preserve specific reason before the failure occurs",
+  "trap": "all import exceptions mean invalid mapping",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "DeepAgentLabs/agenticlens",
+    "pr_number": 80,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/DeepAgentLabs/agenticlens/pull/80#discussion_r4449368961 at src/agenticlens/integrity/execution.py:222.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unconditional-assignment-overwrites-found-signature",
+  "bank": "production",
+  "language": "Go",
+  "class": "unconditional-assignment-overwrites-found-signature",
+  "category": "error-handling",
+  "trigger": "assignment after loop overwrites signature found inside matching loop",
+  "guard_missing": "assign only when no matching signature found or break",
+  "root_cause": "assignment after loop overwrites signature found inside matching loop because assign only when no matching signature found or break",
+  "example": "every multisig delegation signature becomes nil after scan",
+  "fix_example": "assign only when no matching signature found or break before the failure occurs",
+  "trap": "assignment intentionally clears stale entries after loop",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "babylonlabs-io/vigilante",
+    "pr_number": 487,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/babylonlabs-io/vigilante/pull/487#discussion_r2508989267 at btcstaking-tracker/btcslasher/slasher_utils.go:506.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-settings-shown-without-warning",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "stale-settings-shown-without-warning",
+  "category": "data-integrity",
+  "trigger": "cached settings shown then refresh read fails",
+  "guard_missing": "surface read error while keeping cached editable values",
+  "root_cause": "cached settings shown then refresh read fails because surface read error while keeping cached editable values",
+  "example": "user edits stale settings with no failure indication",
+  "fix_example": "surface read error while keeping cached editable values before the failure occurs",
+  "trap": "refresh failure leaves previous data valid",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 162,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/162#discussion_r5076424298 at plugins/dsh-session-manager/src/settings-panel.tsx:175.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

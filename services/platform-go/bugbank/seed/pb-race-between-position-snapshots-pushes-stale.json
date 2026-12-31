@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-race-between-position-snapshots-pushes-stale",
+  "bank": "production",
+  "language": "Go",
+  "class": "race-between-position-snapshots-pushes-stale",
+  "category": "data-integrity",
+  "trigger": "new position appended between positions and work readings",
+  "guard_missing": "read positions and readings atomically or revalidate seq",
+  "root_cause": "new position appended between positions and work readings because read positions and readings atomically or revalidate seq",
+  "example": "stale progress pushed with mismatched sequence accepted",
+  "fix_example": "read positions and readings atomically or revalidate seq before the failure occurs",
+  "trap": "position list immutable during sync exchange",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "chmouel/liseur-sync",
+    "pr_number": 117,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/chmouel/liseur-sync/pull/117#discussion_r4583131969 at internal/audiobookshelf/service.go:409.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

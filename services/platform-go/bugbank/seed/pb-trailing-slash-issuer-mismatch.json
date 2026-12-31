@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-trailing-slash-issuer-mismatch",
+  "bank": "production",
+  "language": "Python",
+  "class": "trailing-slash-issuer-mismatch",
+  "category": "api-contract",
+  "trigger": "oidc issuer configured with legal trailing slash",
+  "guard_missing": "normalize trailing slash before comparing discovery issuer",
+  "root_cause": "oidc issuer configured with legal trailing slash because normalize trailing slash before comparing discovery issuer",
+  "example": "discovery issuer comparison fails and login rejects valid provider",
+  "fix_example": "normalize trailing slash before comparing discovery issuer before the failure occurs",
+  "trap": "oidc issuers never include trailing slash",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GilbN/geometrikks",
+    "pr_number": 255,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/GilbN/geometrikks/pull/255#discussion_r4050591733 at geometrikks/config/settings.py:799.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

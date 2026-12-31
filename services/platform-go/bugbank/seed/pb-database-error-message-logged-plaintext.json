@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-database-error-message-logged-plaintext",
+  "bank": "production",
+  "language": "Rust",
+  "class": "database-error-message-logged-plaintext",
+  "category": "security",
+  "trigger": "postgres error message quotes invalid input value",
+  "guard_missing": "redact error message or log only error code",
+  "root_cause": "postgres error message quotes invalid input value because redact error message or log only error code",
+  "example": "sensitive value like ssn appears plaintext in logs",
+  "fix_example": "redact error message or log only error code before the failure occurs",
+  "trap": "database errors never include user input values",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cipherstash/proxy",
+    "pr_number": 530,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by cipherstash-agent (NOASSERTION); verbatim comment not stored. Source: https://github.com/cipherstash/proxy/pull/530#discussion_r4793304612 at packages/cipherstash-proxy/src/postgresql/backend.rs:390.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust",
+      "cleartext-transport"
+    ]
+  }
+}

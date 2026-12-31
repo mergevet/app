@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-default-fields-eagerly-expanded",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "default-fields-eagerly-expanded",
+  "category": "api-contract",
+  "trigger": "class valued default field uses effective optional flag",
+  "guard_missing": "choose inner schema from declared optional not effective flag",
+  "root_cause": "class valued default field uses effective optional flag because choose inner schema from declared optional not effective flag",
+  "example": "recursive class default schema expands eagerly changing behavior",
+  "fix_example": "choose inner schema from declared optional not effective flag before the failure occurs",
+  "trap": "default fields always behave like optional fields",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "PeculiarVentures/asn1-schema",
+    "pr_number": 234,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by microshine (unknown); verbatim comment not stored. Source: https://github.com/PeculiarVentures/asn1-schema/pull/234#discussion_r5084913967 at packages/schema/src/schema.ts:101.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cpu-library-flags-assumed-set",
+  "bank": "production",
+  "language": "Rust",
+  "class": "cpu-library-flags-assumed-set",
+  "category": "api-contract",
+  "trigger": "relies on cpu library setting aff68881 flags itself",
+  "guard_missing": "verify or set clock flags for every cpu library",
+  "root_cause": "relies on cpu library setting aff68881 flags itself because verify or set clock flags for every cpu library",
+  "example": "library with wrong flags runs with wrong math settings",
+  "fix_example": "verify or set clock flags for every cpu library before the failure occurs",
+  "trap": "every cpu library sets its aff flags",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sidick/volamos",
+    "pr_number": 557,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sidick (Apache-2.0); verbatim comment not stored. Source: https://github.com/sidick/volamos/pull/557#discussion_r4868481831 at crates/volamos/src/main.rs:2296.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

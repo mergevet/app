@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-pre-cut-body-cloned",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stale-pre-cut-body-cloned",
+  "category": "data-integrity",
+  "trigger": "a13 cut on canonical element with p11 instances",
+  "guard_missing": "clone fresh canonical body instead of base decode",
+  "root_cause": "a13 cut on canonical element with p11 instances because clone fresh canonical body instead of base decode",
+  "example": "instances authored with pre cut mesh and wrong quantities",
+  "fix_example": "clone fresh canonical body instead of base decode before the failure occurs",
+  "trap": "instances source fresh post cut body",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Apibim-com/BeamCraft",
+    "pr_number": 734,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by axisrow (MPL-2.0); verbatim comment not stored. Source: https://github.com/Apibim-com/BeamCraft/pull/734#discussion_r4413300147 at apps/beamcraft-cli/src/cut.rs:1319.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

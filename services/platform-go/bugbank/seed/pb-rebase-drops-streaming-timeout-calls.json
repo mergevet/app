@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rebase-drops-streaming-timeout-calls",
+  "bank": "production",
+  "language": "Rust",
+  "class": "rebase-drops-streaming-timeout-calls",
+  "category": "data-integrity",
+  "trigger": "branch cut before range many and reduce many merged main",
+  "guard_missing": "rebase preserving with streaming timeout calls added on main",
+  "root_cause": "branch cut before range many and reduce many merged main because rebase preserving with streaming timeout calls added on main",
+  "example": "reads returning large operations lose server timeout bound",
+  "fix_example": "rebase preserving with streaming timeout calls added on main before the failure occurs",
+  "trap": "main streaming timeout calls removed intentionally here",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "exowarexyz/monorepo",
+    "pr_number": 292,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by patrick-ogrady (Apache-2.0); verbatim comment not stored. Source: https://github.com/exowarexyz/monorepo/pull/292#discussion_r4834184357 at sdk/rs/src/lib.rs:3867.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

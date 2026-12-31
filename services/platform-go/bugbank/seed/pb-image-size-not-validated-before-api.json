@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-image-size-not-validated-before-api",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "image-size-not-validated-before-api",
+  "category": "ui-state",
+  "trigger": "large image content sent to model without size check",
+  "guard_missing": "validate image dimensions and size before sending request",
+  "root_cause": "large image content sent to model without size check because validate image dimensions and size before sending request",
+  "example": "oversized image causes api error or excessive token use",
+  "fix_example": "validate image dimensions and size before sending request before the failure occurs",
+  "trap": "image inputs always within api limits",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lucasx001/password-management",
+    "pr_number": 17,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lucasx001 (unknown); verbatim comment not stored. Source: https://github.com/lucasx001/password-management/pull/17#discussion_r3106724792 at apps/desktop/electron/import/anthropic.ts:178.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

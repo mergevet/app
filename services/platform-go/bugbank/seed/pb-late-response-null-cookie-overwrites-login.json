@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-late-response-null-cookie-overwrites-login",
+  "bank": "production",
+  "language": "Python",
+  "class": "late-response-null-cookie-overwrites-login",
+  "category": "security",
+  "trigger": "concurrent rotation leaves session None and response sends deletion cookie",
+  "guard_missing": "skip deletion cookie when session already rotated",
+  "root_cause": "concurrent rotation leaves session None and response sends deletion cookie because skip deletion cookie when session already rotated",
+  "example": "late response erases fresh login cookie causing apparent logout",
+  "fix_example": "skip deletion cookie when session already rotated before the failure occurs",
+  "trap": "session deletion always intentional explicit logout",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GilbN/geometrikks",
+    "pr_number": 251,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/GilbN/geometrikks/pull/251#discussion_r4041244233 at geometrikks/server/auth.py:288.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

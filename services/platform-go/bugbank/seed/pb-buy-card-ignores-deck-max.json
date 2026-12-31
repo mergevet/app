@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-buy-card-ignores-deck-max",
+  "bank": "production",
+  "language": "Rust",
+  "class": "buy-card-ignores-deck-max",
+  "category": "ui-state",
+  "trigger": "caller repeatedly issues buy playing card action",
+  "guard_missing": "enforce deck max in buy playing card method",
+  "root_cause": "caller repeatedly issues buy playing card action because enforce deck max in buy playing card method",
+  "example": "deck exceeds maximum breaking game invariants",
+  "fix_example": "enforce deck max in buy playing card method before the failure occurs",
+  "trap": "deck max enforced outside action method",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "evanofslack/balatro-rs",
+    "pr_number": 45,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/evanofslack/balatro-rs/pull/45#discussion_r3716995368 at core/src/game.rs:996.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

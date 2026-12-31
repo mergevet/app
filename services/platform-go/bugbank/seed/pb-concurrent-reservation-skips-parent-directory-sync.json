@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-concurrent-reservation-skips-parent-directory-sync",
+  "bank": "production",
+  "language": "Go",
+  "class": "concurrent-reservation-skips-parent-directory-sync",
+  "category": "data-integrity",
+  "trigger": "second reservation finds directory present and skips durability sync",
+  "guard_missing": "sync parent directory before exposing reservation completion",
+  "root_cause": "second reservation finds directory present and skips durability sync because sync parent directory before exposing reservation completion",
+  "example": "later reservation launches before tar state durable after crash",
+  "fix_example": "sync parent directory before exposing reservation completion before the failure occurs",
+  "trap": "single-process startup with no concurrent reservations",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Songmu/ghalet",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Songmu/ghalet/pull/49#discussion_r4333138270 at daemon.go:1272.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

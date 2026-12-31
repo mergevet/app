@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-merge-moves-relaxes-cancel-key",
+  "bank": "production",
+  "language": "Python",
+  "class": "merge-moves-relaxes-cancel-key",
+  "category": "data-integrity",
+  "trigger": "merge moves override sets cancel from order with delete flag",
+  "guard_missing": "keep negative move key strict for merge generated cancels",
+  "root_cause": "merge moves override sets cancel from order with delete flag because keep negative move key strict for merge generated cancels",
+  "example": "merged moves bypass net quantity cancellation key rule",
+  "fix_example": "keep negative move key strict for merge generated cancels before the failure occurs",
+  "trap": "merge moves never cancel from order",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ingadhoc/stock",
+    "pr_number": 981,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/ingadhoc/stock/pull/981#discussion_r3660766491 at stock_ux/models/stock_move.py:63.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

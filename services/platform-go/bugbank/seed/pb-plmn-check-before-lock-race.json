@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-plmn-check-before-lock-race",
+  "bank": "production",
+  "language": "Go",
+  "class": "plmn-check-before-lock-race",
+  "category": "concurrency",
+  "trigger": "plmn decision made before acquiring write lock and persisting",
+  "guard_missing": "recheck plmn under lock before device group sync",
+  "root_cause": "plmn decision made before acquiring write lock and persisting because recheck plmn under lock before device group sync",
+  "example": "concurrent update passes early check then fails authoritative check",
+  "fix_example": "recheck plmn under lock before device group sync before the failure occurs",
+  "trap": "plmn immutable once slice exists",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "omec-project/webconsole",
+    "pr_number": 574,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/omec-project/webconsole/pull/574#discussion_r4041427861 at configapi/slice_helpers.go:80.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

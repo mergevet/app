@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-first-turn-string-split-into-chars",
+  "bank": "production",
+  "language": "Python",
+  "class": "first-turn-string-split-into-chars",
+  "category": "api-contract",
+  "trigger": "first turn request input is plain string",
+  "guard_missing": "store string input as single user message not char list",
+  "root_cause": "first turn request input is plain string because store string input as single user message not char list",
+  "example": "my name is zhang san becomes messages for each character",
+  "fix_example": "store string input as single user message not char list before the failure occurs",
+  "trap": "string inputs always pre split into items",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gty111/gLLM",
+    "pr_number": 278,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gty111 (Apache-2.0); verbatim comment not stored. Source: https://github.com/gty111/gLLM/pull/278#discussion_r4052372096 at gllm/entrypoints/api_server.py:364.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

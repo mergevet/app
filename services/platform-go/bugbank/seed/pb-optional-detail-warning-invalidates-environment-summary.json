@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-optional-detail-warning-invalidates-environment-summary",
+  "bank": "production",
+  "language": "Rust",
+  "class": "optional-detail-warning-invalidates-environment-summary",
+  "category": "error-handling",
+  "trigger": "optional detail command failure turns valid environment totals unavailable",
+  "guard_missing": "keep summary valid ignoring optional detail warnings",
+  "root_cause": "optional detail command failure turns valid environment totals unavailable because keep summary valid ignoring optional detail warnings",
+  "example": "docker top failure makes valid cpu memory rows unknown",
+  "fix_example": "keep summary valid ignoring optional detail warnings before the failure occurs",
+  "trap": "all warnings equally fatal to summary availability",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "adachi6k/wsltop",
+    "pr_number": 44,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/adachi6k/wsltop/pull/44#discussion_r3996996735 at src/monitor.rs:208.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

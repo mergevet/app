@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-coverage-mode-inspected-all-projects",
+  "bank": "production",
+  "language": "Go",
+  "class": "coverage-mode-inspected-all-projects",
+  "category": "api-contract",
+  "trigger": "first test project uses vstest while later project enables mtp",
+  "guard_missing": "inspect only first project when choosing coverage arguments",
+  "root_cause": "first test project uses vstest while later project enables mtp because inspect only first project when choosing coverage arguments",
+  "example": "coverage flags emitted for mtp reach vstest run and fail",
+  "fix_example": "inspect only first project when choosing coverage arguments before the failure occurs",
+  "trap": "all test projects share same runner mode",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jongio/azd-app",
+    "pr_number": 689,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/jongio/azd-app/pull/689#discussion_r4546097044 at cli/src/internal/testing/dotnet_runner.go:129.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

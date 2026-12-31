@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-commit-not-awaited-returns-empty-ids",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "commit-not-awaited-returns-empty-ids",
+  "category": "concurrency",
+  "trigger": "duplicate drag checks new ids right after commit call",
+  "guard_missing": "await commit promise before reading created ids",
+  "root_cause": "duplicate drag checks new ids right after commit call because await commit promise before reading created ids",
+  "example": "duplicate logic sees empty id list and skips work",
+  "fix_example": "await commit promise before reading created ids before the failure occurs",
+  "trap": "commit completes synchronously before returning",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "crystal-inc/crystal",
+    "pr_number": 13,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/crystal-inc/crystal/pull/13#discussion_r3284922657 at packages/renderer/src/interactions/gestures/NodeDragInteraction/DuplicateOnDrag.ts:38.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tier-request-uses-weaker-head",
+  "bank": "production",
+  "language": "Go",
+  "class": "tier-request-uses-weaker-head",
+  "category": "api-contract",
+  "trigger": "tier n requested on machine with no head at n",
+  "guard_missing": "reject tier request when no head meets tier",
+  "root_cause": "tier n requested on machine with no head at n because reject tier request when no head meets tier",
+  "example": "weaker head answer stored under its tier hiding tier miss",
+  "fix_example": "reject tier request when no head meets tier before the failure occurs",
+  "trap": "every machine has a head at requested tier",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ankit373/hydra",
+    "pr_number": 1178,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ankit373 (MIT); verbatim comment not stored. Source: https://github.com/ankit373/hydra/pull/1178#discussion_r4549255187 at internal/cache/store.go:421.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

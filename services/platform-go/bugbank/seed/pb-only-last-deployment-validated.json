@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-only-last-deployment-validated",
+  "bank": "production",
+  "language": "Python",
+  "class": "only-last-deployment-validated",
+  "category": "data-integrity",
+  "trigger": "earlier decision 1 backend entry selected by gateway",
+  "guard_missing": "validate every decision deployment entry not only last",
+  "root_cause": "earlier decision 1 backend entry selected by gateway because validate every decision deployment entry not only last",
+  "example": "earlier backend chosen without price or input limit",
+  "fix_example": "validate every decision deployment entry not only last before the failure occurs",
+  "trap": "only one decision deployment exists",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Azure/cetirun",
+    "pr_number": 691,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by feiskyer (MIT); verbatim comment not stored. Source: https://github.com/Azure/cetirun/pull/691#discussion_r5072163449 at scripts/cetirun_platform_deploy.py:1553.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

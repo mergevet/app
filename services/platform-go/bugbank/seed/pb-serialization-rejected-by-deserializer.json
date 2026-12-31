@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-serialization-rejected-by-deserializer",
+  "bank": "production",
+  "language": "Rust",
+  "class": "serialization-rejected-by-deserializer",
+  "category": "api-contract",
+  "trigger": "empty legacy name fields both skipped producing empty object failing schema",
+  "guard_missing": "preserve placeholder when both name parts empty",
+  "root_cause": "empty legacy name fields both skipped producing empty object failing schema because preserve placeholder when both name parts empty",
+  "example": "bibliography readable before save becomes unreadable after reload",
+  "fix_example": "preserve placeholder when both name parts empty before the failure occurs",
+  "trap": "at least one name part guaranteed non-empty",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "citum/citum-core",
+    "pr_number": 1355,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/citum/citum-core/pull/1355#discussion_r5077260246 at crates/citum-schema-data/src/reference/contributor.rs:92.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-proxy-nil-deletes-before-drive-pods",
+  "bank": "production",
+  "language": "Go",
+  "class": "proxy-nil-deletes-before-drive-pods",
+  "category": "error-handling",
+  "trigger": "draining proxy returns nil before drive pods terminate",
+  "guard_missing": "keep holding until drive pods gone preserving proxy last order",
+  "root_cause": "draining proxy returns nil before drive pods terminate because keep holding until drive pods gone preserving proxy last order",
+  "example": "proxy pod deleted for image update while drives still active",
+  "fix_example": "keep holding until drive pods gone preserving proxy last order before the failure occurs",
+  "trap": "drive pods always finish before proxy",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "weka/weka-operator",
+    "pr_number": 3145,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/weka/weka-operator/pull/3145#discussion_r5088002254 at internal/controllers/wekacontainer/funcs_drain.go:108.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

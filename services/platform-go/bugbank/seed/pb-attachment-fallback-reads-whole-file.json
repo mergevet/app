@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-attachment-fallback-reads-whole-file",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "attachment-fallback-reads-whole-file",
+  "category": "resource-lifecycle",
+  "trigger": "hostpath fallback buffers whole file ignores range",
+  "guard_missing": "stream file and honour range and head requests",
+  "root_cause": "hostpath fallback buffers whole file ignores range because stream file and honour range and head requests",
+  "example": "video seek downloads entire file to memory",
+  "fix_example": "stream file and honour range and head requests before the failure occurs",
+  "trap": "fallback supports range and head requests",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 163,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/163#discussion_r5076444995 at plugins/dsh-newapi/src/host/media-operations.ts:654.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

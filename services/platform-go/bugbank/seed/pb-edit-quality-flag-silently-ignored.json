@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-edit-quality-flag-silently-ignored",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "edit-quality-flag-silently-ignored",
+  "category": "ui-state",
+  "trigger": "quality parsed but not passed to image edit",
+  "guard_missing": "forward quality option into edit input",
+  "root_cause": "quality parsed but not passed to image edit because forward quality option into edit input",
+  "example": "quality flag silently uses upstream default",
+  "fix_example": "forward quality option into edit input before the failure occurs",
+  "trap": "edit command sends requested quality",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 163,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/163#discussion_r5076444863 at plugins/dsh-newapi/src/host/media-capabilities.ts:311.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

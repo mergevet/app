@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-scratch-allocation-clobbers-unowned-pinned-local",
+  "bank": "production",
+  "language": "Go",
+  "class": "scratch-allocation-clobbers-unowned-pinned-local",
+  "category": "data-integrity",
+  "trigger": "allocator reuses pinned local register holding live temporary",
+  "guard_missing": "mark temporaries as register users before reuse",
+  "root_cause": "allocator reuses pinned local register holding live temporary because mark temporaries as register users before reuse",
+  "example": "byte reduction fast path reads clobbered register wrong result",
+  "fix_example": "mark temporaries as register users before reuse before the failure occurs",
+  "trap": "temporaries owned and tracked by allocator",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wago-org/wago",
+    "pr_number": 1044,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jtenner (MPL-2.0); verbatim comment not stored. Source: https://github.com/wago-org/wago/pull/1044#discussion_r4436259332 at src/core/compiler/backend/railshot/amd64/byte_reduce_loop.go:136.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

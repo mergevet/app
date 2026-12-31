@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-omitted-config-keys-crash-client-init",
+  "bank": "production",
+  "language": "Python",
+  "class": "omitted-config-keys-crash-client-init",
+  "category": "api-contract",
+  "trigger": "instance config absent and environment host variables unset",
+  "guard_missing": "keep placeholder keys or validate before constructing client",
+  "root_cause": "instance config absent and environment host variables unset because keep placeholder keys or validate before constructing client",
+  "example": "raw type error missing host instead intended configuration error",
+  "fix_example": "keep placeholder keys or validate before constructing client before the failure occurs",
+  "trap": "client always receives all instance keys",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ansible-collections/servicenow.itsm",
+    "pr_number": 570,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ronger4 (GPL-3.0); verbatim comment not stored. Source: https://github.com/ansible-collections/servicenow.itsm/pull/570#discussion_r3758539967 at plugins/module_utils/instance_config.py:101.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

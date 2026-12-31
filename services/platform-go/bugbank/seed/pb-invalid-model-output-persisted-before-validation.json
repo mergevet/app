@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-invalid-model-output-persisted-before-validation",
+  "bank": "production",
+  "language": "Go",
+  "class": "invalid-model-output-persisted-before-validation",
+  "category": "data-integrity",
+  "trigger": "model output saved before validation then retry appends correction",
+  "guard_missing": "validate response before persisting and save only accepted message",
+  "root_cause": "model output saved before validation then retry appends correction because validate response before persisting and save only accepted message",
+  "example": "invalid JSON assistant message stored then correction appended after it",
+  "fix_example": "validate response before persisting and save only accepted message before the failure occurs",
+  "trap": "persisted output intentionally raw for audit before validation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "go-origo/origo",
+    "pr_number": 265,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by akiidjk (MIT); verbatim comment not stored. Source: https://github.com/go-origo/origo/pull/265#discussion_r5097459695 at ai/loop.go:90.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

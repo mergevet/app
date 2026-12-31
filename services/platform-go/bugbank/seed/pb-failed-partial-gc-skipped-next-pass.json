@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-partial-gc-skipped-next-pass",
+  "bank": "production",
+  "language": "Go",
+  "class": "failed-partial-gc-skipped-next-pass",
+  "category": "data-integrity",
+  "trigger": "gc commits batches then times out below eighty percent threshold",
+  "guard_missing": "record partial gc progress so next pass retries remaining work",
+  "root_cause": "record partial gc progress so next pass retries remaining work leaves gc commits batches then times out below eighty percent",
+  "example": "disk stays above target forever after one failed gc pass",
+  "fix_example": "record partial gc progress so next pass retries remaining work before the failure occurs",
+  "trap": "gc below trigger threshold always completed fully",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "inclusionAI/sandboxd",
+    "pr_number": 157,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rcyw (Apache-2.0); verbatim comment not stored. Source: https://github.com/inclusionAI/sandboxd/pull/157#discussion_r4999574886 at pkg/imagemanager/distillfs/manager.go:993.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

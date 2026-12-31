@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-sample-resets-source-log-flag",
+  "bank": "production",
+  "language": "Python",
+  "class": "empty-sample-resets-source-log-flag",
+  "category": "data-integrity",
+  "trigger": "empty batch disables send_logs and parse later never restores",
+  "guard_missing": "preserve source config across empty batches",
+  "root_cause": "empty batch disables send_logs and parse later never restores because preserve source config across empty batches",
+  "example": "valid access log lines produce no objects after empty sample",
+  "fix_example": "preserve source config across empty batches before the failure occurs",
+  "trap": "source disabled permanently once sample empty",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GilbN/geometrikks",
+    "pr_number": 287,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/GilbN/geometrikks/pull/287#discussion_r4178457904 at geometrikks/services/ingestion/service.py:365.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

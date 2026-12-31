@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-host-cpu-count-change-misnormalizes-delta",
+  "bank": "production",
+  "language": "Rust",
+  "class": "host-cpu-count-change-misnormalizes-delta",
+  "category": "data-integrity",
+  "trigger": "host cpu count changes between two snapshots",
+  "guard_missing": "retain cpu count captured with primary before snapshot",
+  "root_cause": "host cpu count changes between two snapshots because retain cpu count captured with primary before snapshot",
+  "example": "first event after cpu count change gets wrong normalized delta",
+  "fix_example": "retain cpu count captured with primary before snapshot before the failure occurs",
+  "trap": "host cpu count constant during sample pair",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "adachi6k/wsltop",
+    "pr_number": 47,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/adachi6k/wsltop/pull/47#discussion_r3998644167 at src/stream.rs:578.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-wrong-number-fallback-revokes-non-refusal",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "wrong-number-fallback-revokes-non-refusal",
+  "category": "error-handling",
+  "trigger": "message says guys never text me back or dont blame him",
+  "guard_missing": "require complete contact refusal in wrong number fallback",
+  "root_cause": "message says guys never text me back or dont blame him because require complete contact refusal in wrong number fallback",
+  "example": "non refusal messages revoke consent in fcc fallback",
+  "fix_example": "require complete contact refusal in wrong number fallback before the failure occurs",
+  "trap": "fallback matches same clauses as core",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eliza-research/thenetwork",
+    "pr_number": 28849,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by DasRasyo (MIT); verbatim comment not stored. Source: https://github.com/eliza-research/thenetwork/pull/28849#discussion_r5013963011 at packages/network/src/transport/tcpa-consent.ts:123.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

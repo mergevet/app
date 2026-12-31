@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-partial-feed-staleness-hidden-by-credit",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "partial-feed-staleness-hidden-by-credit",
+  "category": "data-integrity",
+  "trigger": "asn drop stale eight days while other feeds refreshed daily",
+  "guard_missing": "show staleness per feed not newest across all feeds",
+  "root_cause": "asn drop stale eight days while other feeds refreshed daily because show staleness per feed not newest across all feeds",
+  "example": "old asn drop data displayed as updated today without warning",
+  "fix_example": "show staleness per feed not newest across all feeds before the failure occurs",
+  "trap": "all feeds always refresh together",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GilbN/geometrikks",
+    "pr_number": 398,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/GilbN/geometrikks/pull/398#discussion_r4437325073 at resources/components/analytics/traffic-origin-card.tsx:121.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

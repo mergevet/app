@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shared-busy-key-unlocks-concurrent-ops",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "shared-busy-key-unlocks-concurrent-ops",
+  "category": "concurrency",
+  "trigger": "single busy key shared by concurrent page actions",
+  "guard_missing": "track busy state per operation key",
+  "root_cause": "single busy key shared by concurrent page actions because track busy state per operation key",
+  "example": "second action unlocks first allowing duplicate submit",
+  "fix_example": "track busy state per operation key before the failure occurs",
+  "trap": "each operation keeps independent lock",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 162,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/162#discussion_r5076424234 at plugins/dsh-newapi/src/client/main.tsx:390.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

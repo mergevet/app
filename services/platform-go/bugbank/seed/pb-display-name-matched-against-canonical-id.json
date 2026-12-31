@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-display-name-matched-against-canonical-id",
+  "bank": "production",
+  "language": "Python",
+  "class": "display-name-matched-against-canonical-id",
+  "category": "api-contract",
+  "trigger": "response display name lowercased compared with canonical registry id",
+  "guard_missing": "map display names to ids via registry lookup",
+  "root_cause": "response display name lowercased compared with canonical registry id because map display names to ids via registry lookup",
+  "example": "VLM returns display name not matching id so identity dropped",
+  "fix_example": "map display names to ids via registry lookup before the failure occurs",
+  "trap": "display names guaranteed equal lowercase person ids",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "BrettKinny/dotty-stackchan",
+    "pr_number": 102,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/BrettKinny/dotty-stackchan/pull/102#discussion_r3292579860 at dotty-behaviour/vision/room_view.py:167.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

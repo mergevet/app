@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-universal-slice-object-indexing-fails",
+  "bank": "production",
+  "language": "Rust",
+  "class": "universal-slice-object-indexing-fails",
+  "category": "api-contract",
+  "trigger": "universal library slices place object file at different index",
+  "guard_missing": "locate object file within matching slice or across slices",
+  "root_cause": "universal library slices place object file at different index because locate object file within matching slice or across slices",
+  "example": "link again finds no objects and link fails",
+  "fix_example": "locate object file within matching slice or across slices before the failure occurs",
+  "trap": "object file offsets identical across slices",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "matinzd/paron",
+    "pr_number": 460,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by matinzd (MIT); verbatim comment not stored. Source: https://github.com/matinzd/paron/pull/460#discussion_r5104591731 at crates/paron/src/standin/duplicates.rs:289.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

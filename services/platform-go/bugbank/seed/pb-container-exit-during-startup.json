@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-container-exit-during-startup",
+  "bank": "production",
+  "language": "Rust",
+  "class": "container-exit-during-startup",
+  "category": "error-handling",
+  "trigger": "container exits before host_url available",
+  "guard_missing": "fail fast when container exits during startup",
+  "root_cause": "container exits before host_url available because fail fast when container exits during startup",
+  "example": "get_host_port_ipv4 returns early or hangs",
+  "fix_example": "fail fast when container exits during startup before the failure occurs",
+  "trap": "container stays running during startup",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "prometheus-community/prometheus.rs",
+    "pr_number": 116,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bwplotka (Apache-2.0); verbatim comment not stored. Source: https://github.com/prometheus-community/prometheus.rs/pull/116#discussion_r5088416489 at distributed/e2e/src/cluster.rs:264.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust",
+      "url-allowlist"
+    ]
+  }
+}

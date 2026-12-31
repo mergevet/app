@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-profile-check-bypassed-on-typed-run",
+  "bank": "production",
+  "language": "Python",
+  "class": "profile-check-bypassed-on-typed-run",
+  "category": "api-contract",
+  "trigger": "typed run advisory phase runs before prepare locked check",
+  "guard_missing": "validate recorded opencode profile in typed advisory phase too",
+  "root_cause": "typed run advisory phase runs before prepare locked check because validate recorded opencode profile in typed advisory phase too",
+  "example": "invalid recorded profile reaches advisory phase without validation",
+  "fix_example": "validate recorded opencode profile in typed advisory phase too before the failure occurs",
+  "trap": "typed run always passes through prepare check",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GSA-TTS/agentic-coding-quickstart",
+    "pr_number": 731,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by btylerburton (CC0-1.0); verbatim comment not stored. Source: https://github.com/GSA-TTS/agentic-coding-quickstart/pull/731#discussion_r4921351883 at py-acq/src/acq_py/commands/lifecycle.py:1860.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-approval-lease-window-overwrite",
+  "bank": "production",
+  "language": "Go",
+  "class": "approval-lease-window-overwrite",
+  "category": "concurrency",
+  "trigger": "write lands between approval check and lease acquire",
+  "guard_missing": "acquire lease atomically with approval validation",
+  "root_cause": "write lands between approval check and lease acquire because acquire lease atomically with approval validation",
+  "example": "concurrent write silently overwritten after approval",
+  "fix_example": "acquire lease atomically with approval validation before the failure occurs",
+  "trap": "approval and lease acquisition are atomic",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/doro",
+    "pr_number": 463,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/doro/pull/463#discussion_r5104204318 at internal/fsbackend/ops_write.go:152.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

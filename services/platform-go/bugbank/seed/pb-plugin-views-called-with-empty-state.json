@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-plugin-views-called-with-empty-state",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "plugin-views-called-with-empty-state",
+  "category": "resource-lifecycle",
+  "trigger": "plugin view initialization after override removal",
+  "guard_missing": "defer plugin view calls until first rendered state",
+  "root_cause": "plugin view initialization after override removal because defer plugin view calls until first rendered state",
+  "example": "plugins receive empty editor state before rendering",
+  "fix_example": "defer plugin view calls until first rendered state before the failure occurs",
+  "trap": "plugin views tolerate empty state during startup",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "handlewithcarecollective/react-prosemirror",
+    "pr_number": 104,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by smoores-dev (MIT); verbatim comment not stored. Source: https://github.com/handlewithcarecollective/react-prosemirror/pull/104#discussion_r2308869407 at src/hooks/useEditor.ts:162.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

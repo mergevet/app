@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-archetype-checked-instead-of-race",
+  "bank": "production",
+  "language": "Python",
+  "class": "archetype-checked-instead-of-race",
+  "category": "concurrency",
+  "trigger": "appearance description checks archetype in race condition",
+  "guard_missing": "check character race field in first condition",
+  "root_cause": "appearance description checks archetype in race condition because check character race field in first condition",
+  "example": "race not revealed when archetype matches condition",
+  "fix_example": "check character race field in first condition before the failure occurs",
+  "trap": "archetype and race always equivalent",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "evennia/ainneve",
+    "pr_number": 96,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by j-f1 (unknown); verbatim comment not stored. Source: https://github.com/evennia/ainneve/pull/96#discussion_r128851962 at typeclasses/characters.py:114.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-multi-shard-tokens-omitted",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "multi-shard-tokens-omitted",
+  "category": "data-integrity",
+  "trigger": "token list contains tokens on multiple shards",
+  "guard_missing": "group tokens by shard and query each shard",
+  "root_cause": "token list contains tokens on multiple shards because group tokens by shard and query each shard",
+  "example": "tokens from shards other than first never show balances",
+  "fix_example": "group tokens by shard and query each shard before the failure occurs",
+  "trap": "all tokens in list share first token shard",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "PelagusWallet/pelagus-extension",
+    "pr_number": 478,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/PelagusWallet/pelagus-extension/pull/478#discussion_r2766195138 at background/lib/erc20.ts:178.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

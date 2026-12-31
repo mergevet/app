@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-prototype-named-id-loses-saved-state",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "prototype-named-id-loses-saved-state",
+  "category": "data-integrity",
+  "trigger": "node id equal to reserved prototype property stored in plain object",
+  "guard_missing": "use Map or null-prototype object keyed by id",
+  "root_cause": "node id equal to reserved prototype property stored in plain object because use Map or null-prototype object keyed by id",
+  "example": "restore of node named __proto__ returns changed values",
+  "fix_example": "use Map or null-prototype object keyed by id before the failure occurs",
+  "trap": "ids validated to reject reserved object property names",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "crewship-ai/crewship",
+    "pr_number": 4443,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Srbino (Apache-2.0); verbatim comment not stored. Source: https://github.com/crewship-ai/crewship/pull/4443#discussion_r4406041071 at internal/design/engine.mjs:50.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "protocol-spec"
+    ]
+  }
+}

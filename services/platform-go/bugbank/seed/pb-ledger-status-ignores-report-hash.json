@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ledger-status-ignores-report-hash",
+  "bank": "production",
+  "language": "Python",
+  "class": "ledger-status-ignores-report-hash",
+  "category": "security",
+  "trigger": "report regenerated keeping same stable opportunity id",
+  "guard_missing": "filter ledger history by report sha256 when reading status",
+  "root_cause": "report regenerated keeping same stable opportunity id because filter ledger history by report sha256 when reading status",
+  "example": "stale accepted decision reported for changed recommendation",
+  "fix_example": "filter ledger history by report sha256 when reading status before the failure occurs",
+  "trap": "opportunity id uniquely identifies report content",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "DeepAgentLabs/agenticlens",
+    "pr_number": 75,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/DeepAgentLabs/agenticlens/pull/75#discussion_r4431034312 at src/agenticlens/optimization/tracking.py:58.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-large-integer-expressions-rejected",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "large-integer-expressions-rejected",
+  "category": "api-contract",
+  "trigger": "exact integer above two to fifty three written in exponent form",
+  "guard_missing": "preserve bigint parsing for large decimal and exponent strings",
+  "root_cause": "preserve bigint parsing for large decimal and exponent strings leaves exact integer above two to fifty three written in exponent",
+  "example": "valid large asn integer now throws syntax error",
+  "fix_example": "preserve bigint parsing for large decimal and exponent strings before the failure occurs",
+  "trap": "numbers above two to fifty three always rejected",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "PeculiarVentures/asn1-schema",
+    "pr_number": 190,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by donskov (unknown); verbatim comment not stored. Source: https://github.com/PeculiarVentures/asn1-schema/pull/190#discussion_r4586860889 at packages/schema/src/converters.ts:44.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

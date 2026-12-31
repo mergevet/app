@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-clipboard-unavailable-reports-copied",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "clipboard-unavailable-reports-copied",
+  "category": "error-handling",
+  "trigger": "navigator clipboard undefined in insecure browser context",
+  "guard_missing": "check clipboard availability and surface failure",
+  "root_cause": "navigator clipboard undefined in insecure browser context because check clipboard availability and surface failure",
+  "example": "clicking copy over lan http shows copied though clipboard unchanged",
+  "fix_example": "check clipboard availability and surface failure before the failure occurs",
+  "trap": "clipboard api always available in browsers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 163,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/163#discussion_r5076444829 at plugins/dsh-newapi/src/client/media-cards.tsx:205.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "cleartext-transport"
+    ]
+  }
+}

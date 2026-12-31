@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-newline-injection-in-recommendation-output",
+  "bank": "production",
+  "language": "Go",
+  "class": "newline-injection-in-recommendation-output",
+  "category": "security",
+  "trigger": "signal evidence contains newline rendered through Raw Text",
+  "guard_missing": "strip or escape newlines using one-line helper for evidence",
+  "root_cause": "signal evidence contains newline rendered through Raw Text because strip or escape newlines using one-line helper for evidence",
+  "example": "crafted signal value forges extra recommendation line in report",
+  "fix_example": "strip or escape newlines using one-line helper for evidence before the failure occurs",
+  "trap": "signal evidence never contains newline characters",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "infracost/dram",
+    "pr_number": 23,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by liamg (Apache-2.0); verbatim comment not stored. Source: https://github.com/infracost/dram/pull/23#discussion_r4981052319 at internal/render/recommendations.go:116.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

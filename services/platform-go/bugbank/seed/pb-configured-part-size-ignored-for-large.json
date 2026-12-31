@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-configured-part-size-ignored-for-large",
+  "bank": "production",
+  "language": "Rust",
+  "class": "configured-part-size-ignored-for-large",
+  "category": "api-contract",
+  "trigger": "upload worker raises part size for large objects",
+  "guard_missing": "check configured part size against actual worker value",
+  "root_cause": "upload worker raises part size for large objects because check configured part size against actual worker value",
+  "example": "configured part size check misses raised sizes",
+  "fix_example": "check configured part size against actual worker value before the failure occurs",
+  "trap": "validation uses effective upload part size",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "awslabs/aws-s3-transfer-manager-rs",
+    "pr_number": 255,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by aajtodd (Apache-2.0); verbatim comment not stored. Source: https://github.com/awslabs/aws-s3-transfer-manager-rs/pull/255#discussion_r4644557699 at crates/aws-s3-transfer/src/config.rs:420.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

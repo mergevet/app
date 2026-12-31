@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-env-key-equals-bypasses-managed-check",
+  "bank": "production",
+  "language": "Rust",
+  "class": "env-key-equals-bypasses-managed-check",
+  "category": "api-contract",
+  "trigger": "extra env key contains equals sign",
+  "guard_missing": "reject equals in extra env keys or validate parsed key",
+  "root_cause": "extra env key contains equals sign because reject equals in extra env keys or validate parsed key",
+  "example": "caller injects managed environment variable through extra env",
+  "fix_example": "reject equals in extra env keys or validate parsed key before the failure occurs",
+  "trap": "extra env keys never contain equals",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nearai/openclaw-nearai-worker",
+    "pr_number": 252,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/nearai/openclaw-nearai-worker/pull/252#discussion_r3798422465 at compose-api/src/main.rs:2838.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

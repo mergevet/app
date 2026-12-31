@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-work-complaint-misclassified-counterpart",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "work-complaint-misclassified-counterpart",
+  "category": "concurrency",
+  "trigger": "chorti phrase patnar kux about work subject",
+  "guard_missing": "guard work subject before counterpart sentiment row",
+  "root_cause": "chorti phrase patnar kux about work subject because guard work subject before counterpart sentiment row",
+  "example": "complaint about work recorded as negative counterpart",
+  "fix_example": "guard work subject before counterpart sentiment row before the failure occurs",
+  "trap": "kux always refers to counterpart",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eliza-research/thenetwork",
+    "pr_number": 29142,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by DasRasyo (MIT); verbatim comment not stored. Source: https://github.com/eliza-research/thenetwork/pull/29142#discussion_r5020194994 at packages/network/src/classify.ts:1745.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

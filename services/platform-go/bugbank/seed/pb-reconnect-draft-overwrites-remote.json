@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-reconnect-draft-overwrites-remote",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "reconnect-draft-overwrites-remote",
+  "category": "ui-state",
+  "trigger": "reconnect read accepts remote version with local draft",
+  "guard_missing": "compare draft base version before saving",
+  "root_cause": "reconnect read accepts remote version with local draft because compare draft base version before saving",
+  "example": "local draft overwrites other client changes silently",
+  "fix_example": "compare draft base version before saving before the failure occurs",
+  "trap": "draft conflict detected after reconnect",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 162,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/162#discussion_r5076424072 at plugins/dsh-current-title/src/client.tsx:94.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

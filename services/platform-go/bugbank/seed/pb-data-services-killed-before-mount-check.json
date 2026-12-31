@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-data-services-killed-before-mount-check",
+  "bank": "production",
+  "language": "Go",
+  "class": "data-services-killed-before-mount-check",
+  "category": "api-contract",
+  "trigger": "data services deletion sends sigterm before mount check",
+  "guard_missing": "wait for mounts before terminating data services container",
+  "root_cause": "data services deletion sends sigterm before mount check because wait for mounts before terminating data services container",
+  "example": "active mounts corrupted by early sigterm",
+  "fix_example": "wait for mounts before terminating data services container before the failure occurs",
+  "trap": "data services stop after mounts released",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "weka/weka-operator",
+    "pr_number": 3145,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/weka/weka-operator/pull/3145#discussion_r5086600129 at internal/controllers/wekacontainer/funcs_drain.go:139.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sticky-action-bar-scroll-padding-short",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "sticky-action-bar-scroll-padding-short",
+  "category": "ui-state",
+  "trigger": "scroll padding hardcoded for single row action bar",
+  "guard_missing": "reserve space matching wrapped action bar height",
+  "root_cause": "scroll padding hardcoded for single row action bar because reserve space matching wrapped action bar height",
+  "example": "focused control hidden under wrapped action bar",
+  "fix_example": "reserve space matching wrapped action bar height before the failure occurs",
+  "trap": "scroll padding covers tallest action bar",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 168,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/168#discussion_r5090212290 at plugins/dsh-deep-view/src/styles.ts:236.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

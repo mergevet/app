@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-contradictory-verifier-flags-accepted",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "contradictory-verifier-flags-accepted",
+  "category": "api-contract",
+  "trigger": "require verifier and no verifier flags supplied together",
+  "guard_missing": "reject conflicting verifier options at argument parsing",
+  "root_cause": "require verifier and no verifier flags supplied together because reject conflicting verifier options at argument parsing",
+  "example": "require verifier true while verifier false silently accepted",
+  "fix_example": "reject conflicting verifier options at argument parsing before the failure occurs",
+  "trap": "flags never contradict each other",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Antseed/antseed",
+    "pr_number": 713,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kotevcode (GPL-3.0); verbatim comment not stored. Source: https://github.com/Antseed/antseed/pull/713#discussion_r3514288344 at apps/cli/src/cli/commands/buyer/start.ts:1.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-word-accepts-nonzero-base-rev",
+  "bank": "production",
+  "language": "Go",
+  "class": "missing-word-accepts-nonzero-base-rev",
+  "category": "api-contract",
+  "trigger": "live write for missing word supplies positive base rev",
+  "guard_missing": "reject nonzero base rev when word absent",
+  "root_cause": "live write for missing word supplies positive base rev because reject nonzero base rev when word absent",
+  "example": "failed edit silently creates revision one instead error",
+  "fix_example": "reject nonzero base rev when word absent before the failure occurs",
+  "trap": "nonexistent word always returns conflict",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "chmouel/liseur-sync",
+    "pr_number": 122,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/chmouel/liseur-sync/pull/122#discussion_r4648479483 at internal/store/sqlite/vocabulary.go:217.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

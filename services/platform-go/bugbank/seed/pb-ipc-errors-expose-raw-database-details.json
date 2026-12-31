@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ipc-errors-expose-raw-database-details",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "ipc-errors-expose-raw-database-details",
+  "category": "error-handling",
+  "trigger": "database operation throws inside ipc handler without try catch",
+  "guard_missing": "wrap database calls and return sanitized error messages",
+  "root_cause": "database operation throws inside ipc handler without try catch because wrap database calls and return sanitized error messages",
+  "example": "thrown sqlite error serialized raw to renderer window",
+  "fix_example": "wrap database calls and return sanitized error messages before the failure occurs",
+  "trap": "electron ipc errors never cross process boundary",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lucasx001/password-management",
+    "pr_number": 16,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lucasx001 (unknown); verbatim comment not stored. Source: https://github.com/lucasx001/password-management/pull/16#discussion_r3101325461 at apps/desktop/electron/main.ts:190.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-copy-race-during-delete-prompt",
+  "bank": "production",
+  "language": "Python",
+  "class": "stale-copy-race-during-delete-prompt",
+  "category": "data-integrity",
+  "trigger": "source watcher writes after still written check before delete prompt",
+  "guard_missing": "recheck source before copying after prompt resolves",
+  "root_cause": "source watcher writes after still written check before delete prompt because recheck source before copying after prompt resolves",
+  "example": "destination keeps shorter copy of event then rerun copies stale data",
+  "fix_example": "recheck source before copying after prompt resolves before the failure occurs",
+  "trap": "source never written during delete prompt",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ActivityWatch/aw-client",
+    "pr_number": 196,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TimeToBuildBob (MPL-2.0); verbatim comment not stored. Source: https://github.com/ActivityWatch/aw-client/pull/196#discussion_r5083627783 at examples/merge_buckets.py:181.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

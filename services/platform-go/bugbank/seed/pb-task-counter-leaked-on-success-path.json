@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-task-counter-leaked-on-success-path",
+  "bank": "production",
+  "language": "Rust",
+  "class": "task-counter-leaked-on-success-path",
+  "category": "data-integrity",
+  "trigger": "task counter incremented on start but decremented only error path",
+  "guard_missing": "decrement counter on every completion path including success",
+  "root_cause": "task counter incremented on start but decremented only error path because decrement counter on every completion path including success",
+  "example": "latent task success leaves running count permanently elevated",
+  "fix_example": "decrement counter on every completion path including success before the failure occurs",
+  "trap": "latent tasks intentionally counted until manually cleared",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "absmach/propeller",
+    "pr_number": 252,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rodneyosodo (Apache-2.0); verbatim comment not stored. Source: https://github.com/absmach/propeller/pull/252#discussion_r3529172731 at proplet/src/service.rs:702.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

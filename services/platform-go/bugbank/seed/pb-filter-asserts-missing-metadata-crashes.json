@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-filter-asserts-missing-metadata-crashes",
+  "bank": "production",
+  "language": "Python",
+  "class": "filter-asserts-missing-metadata-crashes",
+  "category": "error-handling",
+  "trigger": "dataset metadata entry lacks experimental fields during filtering",
+  "guard_missing": "filters return false for non-matching entries instead asserting",
+  "root_cause": "dataset metadata entry lacks experimental fields during filtering because filters return false for non-matching entries instead asserting",
+  "example": "dataset construction aborts on metadata without experiment fields",
+  "fix_example": "filters return false for non-matching entries instead asserting before the failure occurs",
+  "trap": "all metadata guaranteed experimental fields",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kaist-ai-bio/kfold",
+    "pr_number": 309,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kaist-ai-bio/kfold/pull/309#discussion_r3224870779 at src/kfold/training/dataset/filter/resolution.py:36.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

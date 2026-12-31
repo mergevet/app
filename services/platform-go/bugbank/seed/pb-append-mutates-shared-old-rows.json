@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-append-mutates-shared-old-rows",
+  "bank": "production",
+  "language": "Go",
+  "class": "append-mutates-shared-old-rows",
+  "category": "data-integrity",
+  "trigger": "tail mutation appends with spare capacity in old rows",
+  "guard_missing": "copy old rows before appending tail or cap slice",
+  "root_cause": "tail mutation appends with spare capacity in old rows because copy old rows before appending tail or cap slice",
+  "example": "previous snapshot mutated in place through shared backing array",
+  "fix_example": "copy old rows before appending tail or cap slice before the failure occurs",
+  "trap": "append always allocates new backing array",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/doro",
+    "pr_number": 460,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by klarkxy (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/doro/pull/460#discussion_r5102872854 at desktop/workspace.go:2236.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

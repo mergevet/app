@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-guard-delete-leaves-peer-blocked",
+  "bank": "production",
+  "language": "Go",
+  "class": "failed-guard-delete-leaves-peer-blocked",
+  "category": "data-integrity",
+  "trigger": "guard rule deletion fails during rollback after replacement applied",
+  "guard_missing": "retry or reconcile guard deletion before declaring rollback complete",
+  "root_cause": "guard rule deletion fails during rollback after replacement applied because retry or reconcile guard deletion before declaring rollback complete",
+  "example": "failed delete leaves temporary block rule dropping peer traffic",
+  "fix_example": "retry or reconcile guard deletion before declaring rollback complete before the failure occurs",
+  "trap": "deleteof guard rule always succeeds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "inclusionAI/sandboxd",
+    "pr_number": 162,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by iamWHTWD (Apache-2.0); verbatim comment not stored. Source: https://github.com/inclusionAI/sandboxd/pull/162#discussion_r5094906778 at pkg/networkmanager/networkacl/iptables.go:944.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

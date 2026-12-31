@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-upsert-set-cannot-restore-snapshot",
+  "bank": "production",
+  "language": "Go",
+  "class": "upsert-set-cannot-restore-snapshot",
+  "category": "concurrency",
+  "trigger": "rollback restores previous auth snapshot with dollar set upsert",
+  "guard_missing": "replace document on restore or unset absent fields",
+  "root_cause": "rollback restores previous auth snapshot with dollar set upsert because replace document on restore or unset absent fields",
+  "example": "newly added fields survive rollback leaving mismatched state",
+  "fix_example": "replace document on restore or unset absent fields before the failure occurs",
+  "trap": "restore snapshot removes fields absent from snapshot",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "omec-project/webconsole",
+    "pr_number": 601,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/omec-project/webconsole/pull/601#discussion_r4298546439 at configapi/subscriber_helpers.go:119.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

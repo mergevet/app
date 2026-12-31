@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-libram-rule-too-broad",
+  "bank": "production",
+  "language": "Go",
+  "class": "libram-rule-too-broad",
+  "category": "api-contract",
+  "trigger": "libram exclusion rule narrower than data shows",
+  "guard_missing": "match rule to verified healing behaviour",
+  "root_cause": "libram exclusion rule narrower than data shows because match rule to verified healing behaviour",
+  "example": "heal prediction wrong for immune or evaded targets",
+  "fix_example": "match rule to verified healing behaviour before the failure occurs",
+  "trap": "rule matches observed case data",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wowsims/forever",
+    "pr_number": 1854,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by 1337LutZ (MIT); verbatim comment not stored. Source: https://github.com/wowsims/forever/pull/1854#discussion_r5095181090 at sim/paladin/item_librams.go:163.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

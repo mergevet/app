@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rendered-bounds-return-parent-local",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "rendered-bounds-return-parent-local",
+  "category": "security",
+  "trigger": "nested node bounds requested in world space",
+  "guard_missing": "apply parent transforms to compute world space bounds",
+  "root_cause": "nested node bounds requested in world space because apply parent transforms to compute world space bounds",
+  "example": "ai placement offset wrong for nested nodes",
+  "fix_example": "apply parent transforms to compute world space bounds before the failure occurs",
+  "trap": "transform values already world space",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "crystal-inc/crystal",
+    "pr_number": 48,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/crystal-inc/crystal/pull/48#discussion_r3469871307 at apps/web/src/features/workspace-surface/reads/scene.ts:73.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

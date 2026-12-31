@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unterminated-string-buffer-overrun",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unterminated-string-buffer-overrun",
+  "category": "api-contract",
+  "trigger": "parser skips nul terminators without bounds check",
+  "guard_missing": "stop parsing when string exceeds buffer",
+  "root_cause": "parser skips nul terminators without bounds check because stop parsing when string exceeds buffer",
+  "example": "malformed message reads past buffer end",
+  "fix_example": "stop parsing when string exceeds buffer before the failure occurs",
+  "trap": "parser checks bounds for every string",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wycats/bootc",
+    "pr_number": 132,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/wycats/bootc/pull/132#discussion_r2820426874 at bkt/src/daemon/protocol.rs:206.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

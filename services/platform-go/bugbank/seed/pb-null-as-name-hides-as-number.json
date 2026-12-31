@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-null-as-name-hides-as-number",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "null-as-name-hides-as-number",
+  "category": "api-contract",
+  "trigger": "as number present but as name null from lapi",
+  "guard_missing": "render field when either as number or name present",
+  "root_cause": "as number present but as name null from lapi because render field when either as number or name present",
+  "example": "sheet shows not recorded hiding returned as number",
+  "fix_example": "render field when either as number or name present before the failure occurs",
+  "trap": "as name always present when as number exists",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GilbN/geometrikks",
+    "pr_number": 259,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/GilbN/geometrikks/pull/259#discussion_r4057054335 at resources/components/security/alert-detail-sheet.tsx:111.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

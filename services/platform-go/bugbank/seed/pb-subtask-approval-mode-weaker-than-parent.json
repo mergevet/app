@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-subtask-approval-mode-weaker-than-parent",
+  "bank": "production",
+  "language": "Go",
+  "class": "subtask-approval-mode-weaker-than-parent",
+  "category": "security",
+  "trigger": "parent approval policy set to all or readonly",
+  "guard_missing": "derive subtask approval engine mode from parent policy",
+  "root_cause": "parent approval policy set to all or readonly because derive subtask approval engine mode from parent policy",
+  "example": "subtask silently permits actions parent policy would deny",
+  "fix_example": "derive subtask approval engine mode from parent policy before the failure occurs",
+  "trap": "subtask mode always at least as strict as parent",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/doro",
+    "pr_number": 463,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/doro/pull/463#discussion_r5104204331 at internal/subagent/manager.go:791.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

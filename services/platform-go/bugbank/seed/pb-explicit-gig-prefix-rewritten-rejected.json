@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-explicit-gig-prefix-rewritten-rejected",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "explicit-gig-prefix-rewritten-rejected",
+  "category": "api-contract",
+  "trigger": "gig posting colon two tarkists in brooklyn",
+  "guard_missing": "preserve explicit prefix when normalizing counts",
+  "root_cause": "gig posting colon two tarkists in brooklyn because preserve explicit prefix when normalizing counts",
+  "example": "valid posting rewritten to gig need prefix and rejected",
+  "fix_example": "preserve explicit prefix when normalizing counts before the failure occurs",
+  "trap": "count normalization keeps original prefix",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eliza-research/thenetwork",
+    "pr_number": 29141,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by DasRasyo (MIT); verbatim comment not stored. Source: https://github.com/eliza-research/thenetwork/pull/29141#discussion_r5020037016 at packages/network/src/gigs.ts:107.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

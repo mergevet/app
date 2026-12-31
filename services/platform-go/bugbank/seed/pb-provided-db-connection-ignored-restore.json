@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-provided-db-connection-ignored-restore",
+  "bank": "production",
+  "language": "Rust",
+  "class": "provided-db-connection-ignored-restore",
+  "category": "concurrency",
+  "trigger": "restore path ignores supplied mysql ref never registering pool",
+  "guard_missing": "register provided connection before attempting restoration",
+  "root_cause": "restore path ignores supplied mysql ref never registering pool because register provided connection before attempting restoration",
+  "example": "message absent from cache fails restore despite database input",
+  "fix_example": "register provided connection before attempting restoration before the failure occurs",
+  "trap": "db ref optionally used only for unrelated lookups",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "FredYakumo/zihuan-next",
+    "pr_number": 19,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/FredYakumo/zihuan-next/pull/19#discussion_r3451320528 at ims_bot_adapter/src/extract_message_from_event.rs:349.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

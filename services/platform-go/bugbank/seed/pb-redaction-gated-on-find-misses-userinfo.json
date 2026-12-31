@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-redaction-gated-on-find-misses-userinfo",
+  "bank": "production",
+  "language": "Python",
+  "class": "redaction-gated-on-find-misses-userinfo",
+  "category": "security",
+  "trigger": "dict key with url userinfo password or credential query",
+  "guard_missing": "redact key when secret shape matches without find gate",
+  "root_cause": "dict key with url userinfo password or credential query because redact key when secret shape matches without find gate",
+  "example": "credential embedded in dict key logged unredacted",
+  "fix_example": "redact key when secret shape matches without find gate before the failure occurs",
+  "trap": "find matches every secret shape redact strings catches",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "future-agi/agent-learning-kit",
+    "pr_number": 344,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by cdileep23 (Apache-2.0); verbatim comment not stored. Source: https://github.com/future-agi/agent-learning-kit/pull/344#discussion_r4913433658 at src/fi/alk/telemetry/_row.py:57.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

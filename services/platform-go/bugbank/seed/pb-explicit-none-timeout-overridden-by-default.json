@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-explicit-none-timeout-overridden-by-default",
+  "bank": "production",
+  "language": "Python",
+  "class": "explicit-none-timeout-overridden-by-default",
+  "category": "api-contract",
+  "trigger": "caller passing none timeout unexpectedly capped by watcher default limit",
+  "guard_missing": "distinguish omitted timeout from explicit none meaning unbounded",
+  "root_cause": "caller passing none timeout unexpectedly capped by watcher default limit because distinguish omitted timeout from explicit none meaning unbounded",
+  "example": "get_info with no timeout now times out at watcher limit",
+  "fix_example": "distinguish omitted timeout from explicit none meaning unbounded before the failure occurs",
+  "trap": "none always means use configured default",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ActivityWatch/aw-client",
+    "pr_number": 140,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TimeToBuildBob (MPL-2.0); verbatim comment not stored. Source: https://github.com/ActivityWatch/aw-client/pull/140#discussion_r5053707980 at aw_client/client.py:432.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

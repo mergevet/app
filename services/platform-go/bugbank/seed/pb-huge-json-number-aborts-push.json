@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-huge-json-number-aborts-push",
+  "bank": "production",
+  "language": "Go",
+  "class": "huge-json-number-aborts-push",
+  "category": "api-contract",
+  "trigger": "locator contains exponent number beyond postgres numeric range",
+  "guard_missing": "reject out of range numbers before marshal or insert",
+  "root_cause": "locator contains exponent number beyond postgres numeric range because reject out of range numbers before marshal or insert",
+  "example": "insert fails and aborts vocabulary push for valid json",
+  "fix_example": "reject out of range numbers before marshal or insert before the failure occurs",
+  "trap": "postgres jsonb accepts any json number",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "chmouel/liseur-sync",
+    "pr_number": 122,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/chmouel/liseur-sync/pull/122#discussion_r4648882952 at internal/api/vocabulary.go:446.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

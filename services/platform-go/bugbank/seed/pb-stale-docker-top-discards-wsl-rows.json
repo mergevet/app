@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-docker-top-discards-wsl-rows",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stale-docker-top-discards-wsl-rows",
+  "category": "error-handling",
+  "trigger": "docker top refresh fails after earlier success",
+  "guard_missing": "track latest refresh success and keep wsl rows when stale",
+  "root_cause": "docker top refresh fails after earlier success because track latest refresh success and keep wsl rows when stale",
+  "example": "exited pids stay visible because fresh wsl rows discarded",
+  "fix_example": "track latest refresh success and keep wsl rows when stale before the failure occurs",
+  "trap": "docker top refresh never fails after success",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "adachi6k/wsltop",
+    "pr_number": 87,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/adachi6k/wsltop/pull/87#discussion_r4812280499 at src/docker.rs:61.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-different-case-folder-sibling-import-fails",
+  "bank": "production",
+  "language": "Rust",
+  "class": "different-case-folder-sibling-import-fails",
+  "category": "api-contract",
+  "trigger": "code imports sub view h where folder named sub mixed case",
+  "guard_missing": "include directory case corrected path for nested quoted imports",
+  "root_cause": "include directory case corrected path for nested quoted imports leaves code imports sub view h where folder named sub mixed",
+  "example": "clang looks next sibling header under wrong written case",
+  "fix_example": "include directory case corrected path for nested quoted imports before the failure occurs",
+  "trap": "importers always spell directory names exact case",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "matinzd/paron",
+    "pr_number": 463,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by matinzd (MIT); verbatim comment not stored. Source: https://github.com/matinzd/paron/pull/463#discussion_r5104516040 at crates/paron/src/swift_build/letter_case.rs:132.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust",
+      "http-header-trust"
+    ]
+  }
+}

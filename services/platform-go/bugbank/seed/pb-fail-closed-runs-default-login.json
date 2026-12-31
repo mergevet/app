@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fail-closed-runs-default-login",
+  "bank": "production",
+  "language": "Python",
+  "class": "fail-closed-runs-default-login",
+  "category": "resource-lifecycle",
+  "trigger": "fail closed flag set with auto pick disabled",
+  "guard_missing": "treat fail closed as implying auto pick or exit with error",
+  "root_cause": "fail closed flag set with auto pick disabled because treat fail closed as implying auto pick or exit with error",
+  "example": "unattended run performs default login and exits success",
+  "fix_example": "treat fail closed as implying auto pick or exit with error before the failure occurs",
+  "trap": "fail closed always prevents default login",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "errhythm/ccswap",
+    "pr_number": 90,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by errhythm (MIT); verbatim comment not stored. Source: https://github.com/errhythm/ccswap/pull/90#discussion_r4817246286 at src/ccswap/cli.py:361.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

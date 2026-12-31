@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-needsbuild-uses-wrong-extensions",
+  "bank": "production",
+  "language": "Go",
+  "class": "needsbuild-uses-wrong-extensions",
+  "category": "security",
+  "trigger": "needs build reads original gem extensions",
+  "guard_missing": "pass gemWithExtensions to needs build",
+  "root_cause": "needs build reads original gem extensions because pass gemWithExtensions to needs build",
+  "example": "extension native build decision ignores merged extensions",
+  "fix_example": "pass gemWithExtensions to needs build before the failure occurs",
+  "trap": "needs build sees merged extensions",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "contriboss/ore-light",
+    "pr_number": 61,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/contriboss/ore-light/pull/61#discussion_r2719674183 at internal/runtime/install.go:139.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

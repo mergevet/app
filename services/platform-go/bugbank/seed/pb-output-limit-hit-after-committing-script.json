@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-output-limit-hit-after-committing-script",
+  "bank": "production",
+  "language": "Rust",
+  "class": "output-limit-hit-after-committing-script",
+  "category": "data-integrity",
+  "trigger": "script envelope exceeds output limit only after all commands committed",
+  "guard_missing": "precheck or paginate output and report partial commit distinctly",
+  "root_cause": "script envelope exceeds output limit only after all commands committed because precheck or paginate output and report partial commit distinctly",
+  "example": "retry after envelope overflow fails on duplicate ids already stored",
+  "fix_example": "precheck or paginate output and report partial commit distinctly before the failure occurs",
+  "trap": "scripts always produce output below configured limit",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Apibim-com/BeamCraft",
+    "pr_number": 884,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by axisrow (MPL-2.0); verbatim comment not stored. Source: https://github.com/Apibim-com/BeamCraft/pull/884#discussion_r4639654951 at apps/beamcraft-cli/src/script_cmd.rs:97.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

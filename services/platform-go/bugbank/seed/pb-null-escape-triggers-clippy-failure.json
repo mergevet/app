@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-null-escape-triggers-clippy-failure",
+  "bank": "production",
+  "language": "Rust",
+  "class": "null-escape-triggers-clippy-failure",
+  "category": "api-contract",
+  "trigger": "test fixture embeds null separator before numeric pids",
+  "guard_missing": "write explicit null escapes to avoid octal parsing",
+  "root_cause": "test fixture embeds null separator before numeric pids because write explicit null escapes to avoid octal parsing",
+  "example": "clippy with deny warnings fails on octal escapes lint",
+  "fix_example": "write explicit null escapes to avoid octal parsing before the failure occurs",
+  "trap": "cli tty escapes only used for true octal values",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "adachi6k/wsltop",
+    "pr_number": 87,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/adachi6k/wsltop/pull/87#discussion_r4814192723 at src/multiwsl.rs:273.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

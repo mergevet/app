@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-non-idempotent-append-retried-as-put",
+  "bank": "production",
+  "language": "Rust",
+  "class": "non-idempotent-append-retried-as-put",
+  "category": "error-handling",
+  "trigger": "append put retried after committed but lost response rejected as invalid offset",
+  "guard_missing": "disable retry for append puts or handle offset mismatch idempotently",
+  "root_cause": "disable retry for append puts or handle offset mismatch idempotently leaves append put retried after committed but lost response rejected",
+  "example": "transient 5xx on append fails transfer despite data written",
+  "fix_example": "disable retry for append puts or handle offset mismatch idempotently before the failure occurs",
+  "trap": "put requests guaranteed idempotent by storage backend",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "awslabs/aws-s3-transfer-manager-rs",
+    "pr_number": 278,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sbSteveK (Apache-2.0); verbatim comment not stored. Source: https://github.com/awslabs/aws-s3-transfer-manager-rs/pull/278#discussion_r4949333697 at crates/aws-s3-transfer/src/operation/upload/transfer.rs:1571.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

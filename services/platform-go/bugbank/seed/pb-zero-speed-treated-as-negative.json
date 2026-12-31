@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zero-speed-treated-as-negative",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "zero-speed-treated-as-negative",
+  "category": "api-contract",
+  "trigger": "zero speed counted as sign change in currents",
+  "guard_missing": "ignore zero samples when tracking sign changes",
+  "root_cause": "zero speed counted as sign change in currents because ignore zero samples when tracking sign changes",
+  "example": "sequence with zero marked as turning with slack window",
+  "fix_example": "ignore zero samples when tracking sign changes before the failure occurs",
+  "trap": "zero speeds ignored in sign tracking",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openwatersio/slackwater",
+    "pr_number": 347,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/openwatersio/slackwater/pull/347#discussion_r4108599757 at packages/engine/src/currents.ts:388.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

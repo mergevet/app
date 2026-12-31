@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-float-fraction-overflow-error",
+  "bank": "production",
+  "language": "Python",
+  "class": "float-fraction-overflow-error",
+  "category": "error-handling",
+  "trigger": "ratio fraction too large converting to float",
+  "guard_missing": "catch overflow error and return infinity",
+  "root_cause": "ratio fraction too large converting to float because catch overflow error and return infinity",
+  "example": "conversion raises overflow error aborting plan",
+  "fix_example": "catch overflow error and return infinity before the failure occurs",
+  "trap": "fractions always fit float range",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jinzhezenggroup/generativeqc",
+    "pr_number": 3984,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by njzjz-bot (GPL-3.0); verbatim comment not stored. Source: https://github.com/jinzhezenggroup/generativeqc/pull/3984#discussion_r5063849443 at python/generativeqc_compiler/tensor/runtime_aot.py:961.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

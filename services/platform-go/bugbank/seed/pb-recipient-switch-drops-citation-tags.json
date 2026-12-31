@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-recipient-switch-drops-citation-tags",
+  "bank": "production",
+  "language": "Go",
+  "class": "recipient-switch-drops-citation-tags",
+  "category": "ui-state",
+  "trigger": "citation tags stored per sheet not per draft",
+  "guard_missing": "scope citation tags per recipient draft",
+  "root_cause": "citation tags stored per sheet not per draft because scope citation tags per recipient draft",
+  "example": "switching recipient silently deletes draft tags",
+  "fix_example": "scope citation tags per recipient draft before the failure occurs",
+  "trap": "draft citation tags survive recipient switch",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/doro",
+    "pr_number": 462,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/doro/pull/462#discussion_r5104183991 at desktop/prompt_mode.go:261.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

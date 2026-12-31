@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-multi-level-directory-sync-incomplete",
+  "bank": "production",
+  "language": "Go",
+  "class": "multi-level-directory-sync-incomplete",
+  "category": "data-integrity",
+  "trigger": "work root creates several missing path components at once",
+  "guard_missing": "fsync every newly created ancestor directory",
+  "root_cause": "work root creates several missing path components at once because fsync every newly created ancestor directory",
+  "example": "crash after create loses intermediate directory entries",
+  "fix_example": "fsync every newly created ancestor directory before the failure occurs",
+  "trap": "syncing requested parent covers all created ancestors",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Songmu/ghalet",
+    "pr_number": 37,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Songmu/ghalet/pull/37#discussion_r4332498659 at state.go:77.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

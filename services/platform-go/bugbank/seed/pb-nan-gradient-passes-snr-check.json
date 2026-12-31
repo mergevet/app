@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nan-gradient-passes-snr-check",
+  "bank": "production",
+  "language": "Python",
+  "class": "nan-gradient-passes-snr-check",
+  "category": "api-contract",
+  "trigger": "dq gradient contains nan making snr return nan",
+  "guard_missing": "treat non-finite snr as failure",
+  "root_cause": "dq gradient contains nan making snr return nan because treat non-finite snr as failure",
+  "example": "suite reports all passed with invalid nan gradients",
+  "fix_example": "treat non-finite snr as failure before the failure occurs",
+  "trap": "snr comparison always rejects nan values",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AMD-AGI/Primus-Turbo",
+    "pr_number": 708,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/AMD-AGI/Primus-Turbo/pull/708#discussion_r4714758271 at tests/pytorch/ops/test_mega_attn_a2a.py:244.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

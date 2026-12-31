@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-close-called-while-holding-read-lock",
+  "bank": "production",
+  "language": "Go",
+  "class": "close-called-while-holding-read-lock",
+  "category": "concurrency",
+  "trigger": "try send calls connection close under read mutex",
+  "guard_missing": "release read lock before closing connection",
+  "root_cause": "try send calls connection close under read mutex because release read lock before closing connection",
+  "example": "close blocks shutdown and warns repeatedly while holding lock",
+  "fix_example": "release read lock before closing connection before the failure occurs",
+  "trap": "connection close never blocks",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "multiversx/mx-chain-notifier-go",
+    "pr_number": 150,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/multiversx/mx-chain-notifier-go/pull/150#discussion_r3774867144 at dispatcher/ws/wsDispatcher.go:108.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

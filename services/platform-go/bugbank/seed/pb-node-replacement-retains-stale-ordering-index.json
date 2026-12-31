@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-node-replacement-retains-stale-ordering-index",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "node-replacement-retains-stale-ordering-index",
+  "category": "data-integrity",
+  "trigger": "replacing node without index leaves previous fractional index entry",
+  "guard_missing": "delete prior index entry when replacement omits index",
+  "root_cause": "replacing node without index leaves previous fractional index entry because delete prior index entry when replacement omits index",
+  "example": "replaced ghost order shifts merged child rendering incorrectly",
+  "fix_example": "delete prior index entry when replacement omits index before the failure occurs",
+  "trap": "indices never reassigned to existing node ids",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "crystal-inc/crystal",
+    "pr_number": 13,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/crystal-inc/crystal/pull/13#discussion_r3284281474 at packages/engine/src/scene/LocalScene.ts:73.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

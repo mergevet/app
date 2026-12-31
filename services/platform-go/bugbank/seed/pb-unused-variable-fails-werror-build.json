@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unused-variable-fails-werror-build",
+  "bank": "production",
+  "language": "Python",
+  "class": "unused-variable-fails-werror-build",
+  "category": "data-integrity",
+  "trigger": "one dimensional runtime indexed select path declares inner size",
+  "guard_missing": "remove unused variable in tail dims branch",
+  "root_cause": "one dimensional runtime indexed select path declares inner size because remove unused variable in tail dims branch",
+  "example": "compilation fails with unused variable warning as error",
+  "fix_example": "remove unused variable in tail dims branch before the failure occurs",
+  "trap": "unused variables allowed in build flags",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jinzhezenggroup/generativeqc",
+    "pr_number": 3998,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by njzjz-bot (GPL-3.0); verbatim comment not stored. Source: https://github.com/jinzhezenggroup/generativeqc/pull/3998#discussion_r5064677111 at python/generativeqc_compiler/tensor/native_dynamic_cpu.py:1179.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

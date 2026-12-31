@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-removed-file-schema-validation",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "removed-file-schema-validation",
+  "category": "api-contract",
+  "trigger": "old schema parse of file descriptors removed",
+  "guard_missing": "restore schema validation on import file inputs",
+  "root_cause": "old schema parse of file descriptors removed because restore schema validation on import file inputs",
+  "example": "invalid file descriptors reach service unchecked",
+  "fix_example": "restore schema validation on import file inputs before the failure occurs",
+  "trap": "ipc always provides valid descriptors",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lucasx001/password-management",
+    "pr_number": 18,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lucasx001 (unknown); verbatim comment not stored. Source: https://github.com/lucasx001/password-management/pull/18#discussion_r3111729492 at apps/desktop/electron/main.ts:270.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

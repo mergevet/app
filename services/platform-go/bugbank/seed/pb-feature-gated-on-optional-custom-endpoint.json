@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-feature-gated-on-optional-custom-endpoint",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "feature-gated-on-optional-custom-endpoint",
+  "category": "api-contract",
+  "trigger": "S3 uploads gated on endpoint variable lacking custom endpoint",
+  "guard_missing": "gate on bucket configured and validate credentials explicitly",
+  "root_cause": "S3 uploads gated on endpoint variable lacking custom endpoint because gate on bucket configured and validate credentials explicitly",
+  "example": "standard AWS setup silently disables uploads after upgrade",
+  "fix_example": "gate on bucket configured and validate credentials explicitly before the failure occurs",
+  "trap": "S3 always via custom endpoint and bucket guaranteed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "piovium/genius-invokation",
+    "pr_number": 718,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/piovium/genius-invokation/pull/718#discussion_r3233680343 at packages/server/src/rooms/rooms.service.ts:87.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

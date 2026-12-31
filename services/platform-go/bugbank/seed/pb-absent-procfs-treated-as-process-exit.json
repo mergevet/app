@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-absent-procfs-treated-as-process-exit",
+  "bank": "production",
+  "language": "Python",
+  "class": "absent-procfs-treated-as-process-exit",
+  "category": "error-handling",
+  "trigger": "missing proc entry interpreted as process terminated on platforms without procfs",
+  "guard_missing": "check liveness via kill signal before assuming exit",
+  "root_cause": "missing proc entry interpreted as process terminated on platforms without procfs because check liveness via kill signal before assuming exit",
+  "example": "macOS live process reported terminated because proc is absent",
+  "fix_example": "check liveness via kill signal before assuming exit before the failure occurs",
+  "trap": "Linux-only code where procfs absence really means exit",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GSA-TTS/agentic-coding-quickstart",
+    "pr_number": 775,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by btylerburton (CC0-1.0); verbatim comment not stored. Source: https://github.com/GSA-TTS/agentic-coding-quickstart/pull/775#discussion_r4879942834 at py-acq/tests/test_sdk_guest_preparation.py:242.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

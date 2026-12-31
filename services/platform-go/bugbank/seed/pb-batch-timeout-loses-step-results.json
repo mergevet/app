@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-batch-timeout-loses-step-results",
+  "bank": "production",
+  "language": "Go",
+  "class": "batch-timeout-loses-step-results",
+  "category": "concurrency",
+  "trigger": "batch outer timeout cancels long running tool",
+  "guard_missing": "allow long tools to finish or run fail cleanup",
+  "root_cause": "batch outer timeout cancels long running tool because allow long tools to finish or run fail cleanup",
+  "example": "fails mid app install and loses completed step info",
+  "fix_example": "allow long tools to finish or run fail cleanup before the failure occurs",
+  "trap": "batch keeps per step tool timeouts",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "uiautodev/uiautodev",
+    "pr_number": 263,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by codeskyblue-agent (NOASSERTION); verbatim comment not stored. Source: https://github.com/uiautodev/uiautodev/pull/263#discussion_r5095870837 at webserver/mcp_timeout.go:41.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "protocol-spec"
+    ]
+  }
+}

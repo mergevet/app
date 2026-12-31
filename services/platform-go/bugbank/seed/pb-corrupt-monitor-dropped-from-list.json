@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-corrupt-monitor-dropped-from-list",
+  "bank": "production",
+  "language": "Rust",
+  "class": "corrupt-monitor-dropped-from-list",
+  "category": "ui-state",
+  "trigger": "one monitor name cannot be deobfuscated and is omitted",
+  "guard_missing": "surface corrupt entry instead silently dropping monitor from list",
+  "root_cause": "one monitor name cannot be deobfuscated and is omitted because surface corrupt entry instead silently dropping monitor from list",
+  "example": "channel manager restores without monitor leaving stale state",
+  "fix_example": "surface corrupt entry instead silently dropping monitor from list before the failure occurs",
+  "trap": "all stored monitor names always deobfuscate",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "vincenzopalazzo/lampo.rs",
+    "pr_number": 584,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by vincenzopalazzo (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/vincenzopalazzo/lampo.rs/pull/584#discussion_r4330151717 at lampo-storage/lampo-vss/src/vss.rs:414.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

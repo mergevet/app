@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unused-variable-fails-lint",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unused-variable-fails-lint",
+  "category": "api-contract",
+  "trigger": "monitor conversion assigns quai received never read",
+  "guard_missing": "remove unused variable or use it in diagnostics",
+  "root_cause": "monitor conversion assigns quai received never read because remove unused variable or use it in diagnostics",
+  "example": "lint build fails with unused variable error",
+  "fix_example": "remove unused variable or use it in diagnostics before the failure occurs",
+  "trap": "no unused variable rule enabled",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "PelagusWallet/pelagus-extension",
+    "pr_number": 479,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/PelagusWallet/pelagus-extension/pull/479#discussion_r3013731994 at background/services/transactions/index.ts:1490.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

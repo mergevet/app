@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-master-key-written-predictable-temp-path",
+  "bank": "production",
+  "language": "Rust",
+  "class": "master-key-written-predictable-temp-path",
+  "category": "resource-lifecycle",
+  "trigger": "docker cp writes secrets master key to predictable temp filename",
+  "guard_missing": "create private temp directory or stream key without persistent file",
+  "root_cause": "create private temp directory or stream key without persistent file leaves docker cp writes secrets master key to predictable temp",
+  "example": "concurrent resolves collide and key readable in shared temp dir",
+  "fix_example": "create private temp directory or stream key without persistent file before the failure occurs",
+  "trap": "temp directory access limited to owning process",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nearai/openclaw-nearai-worker",
+    "pr_number": 249,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/nearai/openclaw-nearai-worker/pull/249#discussion_r3786710759 at compose-api/src/compose.rs:1402.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

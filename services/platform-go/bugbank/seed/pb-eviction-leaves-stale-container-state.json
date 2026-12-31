@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-eviction-leaves-stale-container-state",
+  "bank": "production",
+  "language": "Go",
+  "class": "eviction-leaves-stale-container-state",
+  "category": "resource-lifecycle",
+  "trigger": "eviction branch sets container state without cleanup",
+  "guard_missing": "run full pod termination cleanup for eviction",
+  "root_cause": "eviction branch sets container state without cleanup because run full pod termination cleanup for eviction",
+  "example": "evicted container keeps stale weka container state",
+  "fix_example": "run full pod termination cleanup for eviction before the failure occurs",
+  "trap": "eviction follows normal termination cleanup",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "weka/weka-operator",
+    "pr_number": 3145,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/weka/weka-operator/pull/3145#discussion_r5087493025 at internal/controllers/wekacontainer/funcs_drain.go:111.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

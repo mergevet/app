@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-duplicate-driver-fails-startup-pick",
+  "bank": "production",
+  "language": "Go",
+  "class": "duplicate-driver-fails-startup-pick",
+  "category": "api-contract",
+  "trigger": "app appends already imported driver after drivers fill",
+  "guard_missing": "deduplicate registered drivers before configure",
+  "root_cause": "app appends already imported driver after drivers fill because deduplicate registered drivers before configure",
+  "example": "duplicate driver name causes pick to fail startup",
+  "fix_example": "deduplicate registered drivers before configure before the failure occurs",
+  "trap": "driver list never contains duplicates",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "go-origo/origo",
+    "pr_number": 229,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by akiidjk (MIT); verbatim comment not stored. Source: https://github.com/go-origo/origo/pull/229#discussion_r5084129838 at database/db.go:124.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

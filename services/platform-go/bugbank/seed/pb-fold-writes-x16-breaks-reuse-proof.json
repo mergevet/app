@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fold-writes-x16-breaks-reuse-proof",
+  "bank": "production",
+  "language": "Go",
+  "class": "fold-writes-x16-breaks-reuse-proof",
+  "category": "data-integrity",
+  "trigger": "fold writing x16 invalidates dominated address proof",
+  "guard_missing": "invalidate reuse proofs when fold writes x16",
+  "root_cause": "fold writing x16 invalidates dominated address proof because invalidate reuse proofs when fold writes x16",
+  "example": "removed add instruction was needed for address reuse",
+  "fix_example": "invalidate reuse proofs when fold writes x16 before the failure occurs",
+  "trap": "address reuse proof checks all writes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wago-org/wago",
+    "pr_number": 943,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jtenner (MPL-2.0); verbatim comment not stored. Source: https://github.com/wago-org/wago/pull/943#discussion_r4243104260 at src/core/compiler/backend/railshot/arm64/peephole.go:118.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

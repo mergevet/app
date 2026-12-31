@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-clockwise-contour-silently-reversed",
+  "bank": "production",
+  "language": "Rust",
+  "class": "clockwise-contour-silently-reversed",
+  "category": "api-contract",
+  "trigger": "clockwise contour millimeters imported through contour importer",
+  "guard_missing": "preserve winding order like create plate or reject clockwise explicitly",
+  "root_cause": "clockwise contour millimeters imported through contour importer because preserve winding order like create plate or reject clockwise explicitly",
+  "example": "clockwise outline saved valid despite caller expecting clockwise winding",
+  "fix_example": "preserve winding order like create plate or reject clockwise explicitly before the failure occurs",
+  "trap": "import always normalizes winding like create plate",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Apibim-com/BeamCraft",
+    "pr_number": 974,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by axisrow (MPL-2.0); verbatim comment not stored. Source: https://github.com/Apibim-com/BeamCraft/pull/974#discussion_r5059451347 at crates/commands/src/import_elements.rs:961.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

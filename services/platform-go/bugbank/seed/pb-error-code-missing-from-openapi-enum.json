@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-error-code-missing-from-openapi-enum",
+  "bank": "production",
+  "language": "Go",
+  "class": "error-code-missing-from-openapi-enum",
+  "category": "error-handling",
+  "trigger": "api returns unknown edition code on edition not found",
+  "guard_missing": "add unknown edition to published error code enum",
+  "root_cause": "api returns unknown edition code on edition not found because add unknown edition to published error code enum",
+  "example": "strict schema validating clients reject valid api response",
+  "fix_example": "add unknown edition to published error code enum before the failure occurs",
+  "trap": "closed enum lists every emitted error code",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "chmouel/liseur-sync",
+    "pr_number": 129,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/chmouel/liseur-sync/pull/129#discussion_r4799881646 at internal/api/api.go:192.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

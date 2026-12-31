@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-error-message-wrong-function-name",
+  "bank": "production",
+  "language": "Python",
+  "class": "error-message-wrong-function-name",
+  "category": "error-handling",
+  "trigger": "confidence metrics raises not implemented for unsupported ranking",
+  "guard_missing": "update message to actual summarize single function name",
+  "root_cause": "confidence metrics raises not implemented for unsupported ranking because update message to actual summarize single function name",
+  "example": "exception names different function misleading debugging",
+  "fix_example": "update message to actual summarize single function name before the failure occurs",
+  "trap": "function name always referenced correctly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kaist-ai-bio/kfold",
+    "pr_number": 310,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kaist-ai-bio/kfold/pull/310#discussion_r3263296698 at src/kfold/utils/confidence_metrics.py:347.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

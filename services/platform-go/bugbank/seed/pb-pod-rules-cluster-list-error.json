@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pod-rules-cluster-list-error",
+  "bank": "production",
+  "language": "Go",
+  "class": "pod-rules-cluster-list-error",
+  "category": "api-contract",
+  "trigger": "node uuid rules depend on cluster node list",
+  "guard_missing": "handle cluster list errors without dropping node rules",
+  "root_cause": "node uuid rules depend on cluster node list because handle cluster list errors without dropping node rules",
+  "example": "spdkPodRules return nothing when list fails",
+  "fix_example": "handle cluster list errors without dropping node rules before the failure occurs",
+  "trap": "node rules need no sibling listing",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "simplyblock/simplyblock-operator",
+    "pr_number": 1349,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by geoffrey1330 (Apache-2.0); verbatim comment not stored. Source: https://github.com/simplyblock/simplyblock-operator/pull/1349#discussion_r5097449906 at operator/internal/controllers/node/podscheduling.go:181.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

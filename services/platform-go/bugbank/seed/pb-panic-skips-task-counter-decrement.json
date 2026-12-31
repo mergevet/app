@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-panic-skips-task-counter-decrement",
+  "bank": "production",
+  "language": "Rust",
+  "class": "panic-skips-task-counter-decrement",
+  "category": "resource-lifecycle",
+  "trigger": "panic inside invoke skips decrement",
+  "guard_missing": "decrement counter with guard on unwind",
+  "root_cause": "panic inside invoke skips decrement because decrement counter with guard on unwind",
+  "example": "task counter never returns after panic",
+  "fix_example": "decrement counter with guard on unwind before the failure occurs",
+  "trap": "task counter decremented on panic too",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "absmach/propeller",
+    "pr_number": 252,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rodneyosodo (Apache-2.0); verbatim comment not stored. Source: https://github.com/absmach/propeller/pull/252#discussion_r3529172739 at proplet/src/service.rs:1130.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

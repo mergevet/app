@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-error-message-env-name-mismatch",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "error-message-env-name-mismatch",
+  "category": "error-handling",
+  "trigger": "anthropic client checks name but error names other variable",
+  "guard_missing": "align error message with checked environment variable",
+  "root_cause": "anthropic client checks name but error names other variable because align error message with checked environment variable",
+  "example": "operator configures variable named in error and still fails",
+  "fix_example": "align error message with checked environment variable before the failure occurs",
+  "trap": "message and checked variable always match",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lucasx001/password-management",
+    "pr_number": 18,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lucasx001 (unknown); verbatim comment not stored. Source: https://github.com/lucasx001/password-management/pull/18#discussion_r3111732369 at apps/ai-import-service/src/langgraph/anthropic.ts:20. Merged near-duplicate pattern: Generalized pattern from public PR review comment by lucasx001 (unknown); verbatim comment not stored. Source: https://github.com/lucasx001/password-management/pull/18#discussion_r3111729454 at apps/ai-import-service/src/langgraph/anthropic.ts:43. Merged near-duplicate pattern: Generalized pattern from public PR review comment by lucasx001 (unknown); verbatim comment not stored. Source: https://github.com/lucasx001/password-management/pull/18#discussion_r3111729432 at apps/ai-import-service/src/routes/import.routes.ts:78.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-closed-codemode-returns-stale-failure",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "closed-codemode-returns-stale-failure",
+  "category": "resource-lifecycle",
+  "trigger": "failure checked before closing flag",
+  "guard_missing": "check closing state before returning failure",
+  "root_cause": "failure checked before closing flag because check closing state before returning failure",
+  "example": "call after close gets stale failure not closed error",
+  "fix_example": "check closing state before returning failure before the failure occurs",
+  "trap": "closed calls always report closed error",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "pydantic/logfire-js",
+    "pr_number": 430,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by petyosi (MIT); verbatim comment not stored. Source: https://github.com/pydantic/logfire-js/pull/430#discussion_r4493771090 at packages/logfire-ai-sdk-code-mode/src/codeMode.ts:597.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

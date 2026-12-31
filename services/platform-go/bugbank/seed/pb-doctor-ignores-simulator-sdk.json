@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-doctor-ignores-simulator-sdk",
+  "bank": "production",
+  "language": "Rust",
+  "class": "doctor-ignores-simulator-sdk",
+  "category": "error-handling",
+  "trigger": "iphonesimulator sdk variable set wrong",
+  "guard_missing": "doctor validate simulator sdk variable too",
+  "root_cause": "iphonesimulator sdk variable set wrong because doctor validate simulator sdk variable too",
+  "example": "doctor reports everything present status zero then build stops",
+  "fix_example": "doctor validate simulator sdk variable too before the failure occurs",
+  "trap": "doctor checks same variables as build",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "matinzd/paron",
+    "pr_number": 465,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by matinzd (MIT); verbatim comment not stored. Source: https://github.com/matinzd/paron/pull/465#discussion_r5104758142 at crates/paron/src/doctor.rs:124.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

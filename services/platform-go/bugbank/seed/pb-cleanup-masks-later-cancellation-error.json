@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cleanup-masks-later-cancellation-error",
+  "bank": "production",
+  "language": "Python",
+  "class": "cleanup-masks-later-cancellation-error",
+  "category": "error-handling",
+  "trigger": "second cleanup failure is BaseException cancellation yet first ordinary error kept",
+  "guard_missing": "prioritize BaseException failures while attempting all cleanups",
+  "root_cause": "second cleanup failure is BaseException cancellation yet first ordinary error kept because prioritize BaseException failures while attempting all cleanups",
+  "example": "reload reports success after swallowing CancelledError during cleanup",
+  "fix_example": "prioritize BaseException failures while attempting all cleanups before the failure occurs",
+  "trap": "cleanup failures all ordinary exceptions with equal priority",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GilbN/geometrikks",
+    "pr_number": 288,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/GilbN/geometrikks/pull/288#discussion_r4178456012 at geometrikks/services/ingestion/service.py:397.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

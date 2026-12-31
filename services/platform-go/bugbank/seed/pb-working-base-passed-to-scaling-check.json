@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-working-base-passed-to-scaling-check",
+  "bank": "production",
+  "language": "Rust",
+  "class": "working-base-passed-to-scaling-check",
+  "category": "api-contract",
+  "trigger": "service duals result pass working power base to check",
+  "guard_missing": "pass physical reference base matching primary solve",
+  "root_cause": "service duals result pass working power base to check because pass physical reference base matching primary solve",
+  "example": "same feasible solution rejected on secondary paths",
+  "fix_example": "pass physical reference base matching primary solve before the failure occurs",
+  "trap": "all paths share one scaling reference",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eigenergy/tellegen",
+    "pr_number": 710,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by samtalki (MIT); verbatim comment not stored. Source: https://github.com/eigenergy/tellegen/pull/710#discussion_r5050227469 at crates/tellegen/src/mc_opf/mod.rs:649.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

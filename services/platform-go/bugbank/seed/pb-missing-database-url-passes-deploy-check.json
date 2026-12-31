@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-database-url-passes-deploy-check",
+  "bank": "production",
+  "language": "Go",
+  "class": "missing-database-url-passes-deploy-check",
+  "category": "api-contract",
+  "trigger": "app registers models but production omits database url",
+  "guard_missing": "warn or fail deploy check when models configured without url",
+  "root_cause": "app registers models but production omits database url because warn or fail deploy check when models configured without url",
+  "example": "app passes checks then fails at runtime not configured",
+  "fix_example": "warn or fail deploy check when models configured without url before the failure occurs",
+  "trap": "model config implies database url always set",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "go-origo/origo",
+    "pr_number": 229,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by akiidjk (MIT); verbatim comment not stored. Source: https://github.com/go-origo/origo/pull/229#discussion_r5084129849 at database/db.go:323.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

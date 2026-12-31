@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-voice-capture-continues-after-route-push",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "voice-capture-continues-after-route-push",
+  "category": "ui-state",
+  "trigger": "user pushes another route while voice recognition active",
+  "guard_missing": "stop capture on blur navigation or route change",
+  "root_cause": "user pushes another route while voice recognition active because stop capture on blur navigation or route change",
+  "example": "microphone stays recording while user views run page",
+  "fix_example": "stop capture on blur navigation or route change before the failure occurs",
+  "trap": "voice button only unmounts when capture ends",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "agentrail-co/software-factory",
+    "pr_number": 480,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rajharsh81070 (Apache-2.0); verbatim comment not stored. Source: https://github.com/agentrail-co/software-factory/pull/480#discussion_r5071978743 at apps/mobile/src/voice/runtime.ts:6.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

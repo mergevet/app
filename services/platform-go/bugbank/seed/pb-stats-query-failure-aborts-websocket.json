@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stats-query-failure-aborts-websocket",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stats-query-failure-aborts-websocket",
+  "category": "error-handling",
+  "trigger": "either client or host stats database query errors",
+  "guard_missing": "log error and continue streaming with no stats",
+  "root_cause": "either client or host stats database query errors because log error and continue streaming with no stats",
+  "example": "database hiccup aborts websocket setup unusable ui",
+  "fix_example": "log error and continue streaming with no stats before the failure occurs",
+  "trap": "stats queries never fail",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "9SMTM6/shuthost",
+    "pr_number": 45,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-2.0); verbatim comment not stored. Source: https://github.com/9SMTM6/shuthost/pull/45#discussion_r3064575884 at coordinator/src/websocket.rs:209.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

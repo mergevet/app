@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unimplemented-comm-method-crash",
+  "bank": "production",
+  "language": "Python",
+  "class": "unimplemented-comm-method-crash",
+  "category": "api-contract",
+  "trigger": "caller selects auto or ring exchange comm method",
+  "guard_missing": "implement advertised methods or reject them explicitly",
+  "root_cause": "caller selects auto or ring exchange comm method because implement advertised methods or reject them explicitly",
+  "example": "auto leaves consume function unassigned and raises unbound local",
+  "fix_example": "implement advertised methods or reject them explicitly before the failure occurs",
+  "trap": "docstring only lists implemented methods",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AMD-AGI/Primus-Turbo",
+    "pr_number": 697,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/AMD-AGI/Primus-Turbo/pull/697#discussion_r4694002473 at primus_turbo/pytorch/ops/async_tp.py:61.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

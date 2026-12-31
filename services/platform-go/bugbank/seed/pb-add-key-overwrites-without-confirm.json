@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-add-key-overwrites-without-confirm",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "add-key-overwrites-without-confirm",
+  "category": "ui-state",
+  "trigger": "confirm only when list ready and contains same name",
+  "guard_missing": "confirm against fresh list before adding key",
+  "root_cause": "confirm only when list ready and contains same name because confirm against fresh list before adding key",
+  "example": "new key overwrites existing and revokes sessions",
+  "fix_example": "confirm against fresh list before adding key before the failure occurs",
+  "trap": "add always checks fresh key list",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 162,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/162#discussion_r5076424030 at plugins/dsh-secret-manager/src/client-settings.tsx:240.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

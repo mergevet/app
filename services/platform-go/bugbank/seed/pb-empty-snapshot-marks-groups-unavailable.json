@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-snapshot-marks-groups-unavailable",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "empty-snapshot-marks-groups-unavailable",
+  "category": "data-integrity",
+  "trigger": "empty snapshot treated same as missing groups",
+  "guard_missing": "distinguish loading snapshot from fetched empty",
+  "root_cause": "empty snapshot treated same as missing groups because distinguish loading snapshot from fetched empty",
+  "example": "groups shown unavailable after reenable or token change",
+  "fix_example": "distinguish loading snapshot from fetched empty before the failure occurs",
+  "trap": "empty preload does not mark unavailable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 162,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/162#discussion_r5076424266 at plugins/dsh-newapi/src/index.ts:276.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

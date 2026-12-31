@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-usage-fields-read-as-exhausted",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "missing-usage-fields-read-as-exhausted",
+  "category": "api-contract",
+  "trigger": "kimi usage limit omits both used and remaining fields",
+  "guard_missing": "treat absent proto3 zeros as unknown not fully spent",
+  "root_cause": "kimi usage limit omits both used and remaining fields because treat absent proto3 zeros as unknown not fully spent",
+  "example": "limit shown as completely exhausted with no room remaining",
+  "fix_example": "treat absent proto3 zeros as unknown not fully spent before the failure occurs",
+  "trap": "at least one of used or remaining always present",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "codecast-sh/codecast",
+    "pr_number": 521,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ashot (MIT); verbatim comment not stored. Source: https://github.com/codecast-sh/codecast/pull/521#discussion_r4939945043 at packages/cli/src/gatewayUsage.ts:112.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

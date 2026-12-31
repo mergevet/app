@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dotfiles-ancestor-blocks-kit-fetch",
+  "bank": "production",
+  "language": "Python",
+  "class": "dotfiles-ancestor-blocks-kit-fetch",
+  "category": "data-integrity",
+  "trigger": "dotfiles repository sits above default kit cache directory",
+  "guard_missing": "allow existing layouts or scope guard to actual kit paths",
+  "root_cause": "dotfiles repository sits above default kit cache directory because allow existing layouts or scope guard to actual kit paths",
+  "example": "remote kit fetches are refused on hosts with dotfiles repo above cache",
+  "fix_example": "allow existing layouts or scope guard to actual kit paths before the failure occurs",
+  "trap": "dotfiles repos never share ancestor with kit cache",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GSA-TTS/agentic-coding-quickstart",
+    "pr_number": 843,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by basiliskus (CC0-1.0); verbatim comment not stored. Source: https://github.com/GSA-TTS/agentic-coding-quickstart/pull/843#discussion_r5020538009 at py-acq/src/acq_py/kit_fetch.py:485.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

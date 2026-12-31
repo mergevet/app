@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unvalidated-proxy-mode-splits-wrong",
+  "bank": "production",
+  "language": "Python",
+  "class": "unvalidated-proxy-mode-splits-wrong",
+  "category": "api-contract",
+  "trigger": "hand edited config sets unexpected proxy mode value",
+  "guard_missing": "validate mode against literal choices before splitting",
+  "root_cause": "hand edited config sets unexpected proxy mode value because validate mode against literal choices before splitting",
+  "example": "typo becomes scope connected and policy unknown",
+  "fix_example": "validate mode against literal choices before splitting before the failure occurs",
+  "trap": "mode strings always one of allowed literals",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "agentrhq/authsome",
+    "pr_number": 263,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by manojbajaj95 (MIT); verbatim comment not stored. Source: https://github.com/agentrhq/authsome/pull/263#discussion_r3257859236 at src/authsome/proxy/server.py:555.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

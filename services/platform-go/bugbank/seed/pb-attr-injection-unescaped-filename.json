@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-attr-injection-unescaped-filename",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "attr-injection-unescaped-filename",
+  "category": "security",
+  "trigger": "only less than escaped in file attribute",
+  "guard_missing": "escape quotes and angle brackets in jinja attributes",
+  "root_cause": "only less than escaped in file attribute because escape quotes and angle brackets in jinja attributes",
+  "example": "crafted filename breaks out of attribute into markup",
+  "fix_example": "escape quotes and angle brackets in jinja attributes before the failure occurs",
+  "trap": "escaped filename cannot leave attribute",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "review-bench/ReviewBench",
+    "pr_number": 36,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/review-bench/ReviewBench/pull/36#discussion_r4150986462 at scripts/eval/prompt-format.ts:31.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

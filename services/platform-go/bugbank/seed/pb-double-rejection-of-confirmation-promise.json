@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-double-rejection-of-confirmation-promise",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "double-rejection-of-confirmation-promise",
+  "category": "error-handling",
+  "trigger": "reject function emits event then calls rejecter again here",
+  "guard_missing": "call rejecter once through single rejection path",
+  "root_cause": "reject function emits event then calls rejecter again here because call rejecter once through single rejection path",
+  "example": "promise rejected twice triggering redundant cleanup and noisy logs",
+  "fix_example": "call rejecter once through single rejection path before the failure occurs",
+  "trap": "rejecter safe to call more than once",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "PelagusWallet/pelagus-extension",
+    "pr_number": 480,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/PelagusWallet/pelagus-extension/pull/480#discussion_r3509969090 at background/main.ts:1429.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

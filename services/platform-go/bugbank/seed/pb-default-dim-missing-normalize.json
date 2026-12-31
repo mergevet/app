@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-default-dim-missing-normalize",
+  "bank": "production",
+  "language": "Python",
+  "class": "default-dim-missing-normalize",
+  "category": "api-contract",
+  "trigger": "normalize flag set only on truncated dimension path",
+  "guard_missing": "enable normalize embeddings for default path too",
+  "root_cause": "normalize flag set only on truncated dimension path because enable normalize embeddings for default path too",
+  "example": "full dimension output not unit norm",
+  "fix_example": "enable normalize embeddings for default path too before the failure occurs",
+  "trap": "both paths normalize embeddings",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "voyage-ai/voyageai-python",
+    "pr_number": 59,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jasonqiu95 (MIT); verbatim comment not stored. Source: https://github.com/voyage-ai/voyageai-python/pull/59#discussion_r3495757741 at voyageai/local/sentence_transformer_backend.py:156.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

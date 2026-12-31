@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-irc-command-parsed-first-token-only",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "irc-command-parsed-first-token-only",
+  "category": "api-contract",
+  "trigger": "IRCv3 tags before command verb hide command from parser",
+  "guard_missing": "strip message tags before matching command verb",
+  "root_cause": "IRCv3 tags before command verb hide command from parser because strip message tags before matching command verb",
+  "example": "tagged PART bypasses pending state and sends duplicate",
+  "fix_example": "strip message tags before matching command verb before the failure occurs",
+  "trap": "inputs guaranteed tag-free before parser entry",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amiantos/lurker",
+    "pr_number": 970,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/amiantos/lurker/pull/970#discussion_r4059878466 at server/services/ircConnection.ts:4544.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "protocol-spec"
+    ]
+  }
+}

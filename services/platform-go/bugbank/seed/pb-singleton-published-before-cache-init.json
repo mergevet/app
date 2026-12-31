@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-singleton-published-before-cache-init",
+  "bank": "production",
+  "language": "Python",
+  "class": "singleton-published-before-cache-init",
+  "category": "concurrency",
+  "trigger": "thread a gets instance before cache and lock fields set",
+  "guard_missing": "initialize cache fields before publishing instance",
+  "root_cause": "thread a gets instance before cache and lock fields set because initialize cache fields before publishing instance",
+  "example": "concurrent request hits missing cache attribute on new instance",
+  "fix_example": "initialize cache fields before publishing instance before the failure occurs",
+  "trap": "instance published only after full init",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "voyage-ai/voyageai-python",
+    "pr_number": 59,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jasonqiu95 (MIT); verbatim comment not stored. Source: https://github.com/voyage-ai/voyageai-python/pull/59#discussion_r3495757728 at voyageai/local/model_registry.py:140.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

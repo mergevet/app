@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-empty-cors-allowlist-reflects-any-origin",
+  "bank": "production",
+  "language": "Go",
+  "class": "empty-cors-allowlist-reflects-any-origin",
+  "category": "security",
+  "trigger": "CORS origin allowlist empty yet any requesting origin reflected",
+  "guard_missing": "empty allowlist denies all origins before reflection logic",
+  "root_cause": "CORS origin allowlist empty yet any requesting origin reflected because empty allowlist denies all origins before reflection logic",
+  "example": "allow credentials with no origins reflects evil origin header",
+  "fix_example": "empty allowlist denies all origins before reflection logic before the failure occurs",
+  "trap": "wildcard explicitly configured and credentials disabled",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "go-origo/origo",
+    "pr_number": 173,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by akiidjk (MIT); verbatim comment not stored. Source: https://github.com/go-origo/origo/pull/173#discussion_r5071934897 at web/cors.go:112.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "cors"
+    ]
+  }
+}

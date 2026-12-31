@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-system-release-before-doorbell",
+  "bank": "production",
+  "language": "Python",
+  "class": "missing-system-release-before-doorbell",
+  "category": "resource-lifecycle",
+  "trigger": "submit drains wave counters before doorbell without release fence",
+  "guard_missing": "issue system scope release before ringing doorbell",
+  "root_cause": "submit drains wave counters before doorbell without release fence because issue system scope release before ringing doorbell",
+  "example": "engine reads stale counter values after doorbell",
+  "fix_example": "issue system scope release before ringing doorbell before the failure occurs",
+  "trap": "doorbell orders all prior writes device wide",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AMD-AGI/Primus-Turbo",
+    "pr_number": 838,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Xiaoming-AMD (NOASSERTION); verbatim comment not stored. Source: https://github.com/AMD-AGI/Primus-Turbo/pull/838#discussion_r5010752636 at primus_turbo/flydsl/deep_ep/sdma.py:221.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

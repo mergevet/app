@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-invariant-sums-mixed-uoms",
+  "bank": "production",
+  "language": "Python",
+  "class": "invariant-sums-mixed-uoms",
+  "category": "api-contract",
+  "trigger": "same product listed with different units of measure",
+  "guard_missing": "convert quantities to product base unit before summing",
+  "root_cause": "same product listed with different units of measure because convert quantities to product base unit before summing",
+  "example": "mixed uom totals fail or pass invariant incorrectly",
+  "fix_example": "convert quantities to product base unit before summing before the failure occurs",
+  "trap": "one product always uses one uom",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ingadhoc/stock",
+    "pr_number": 1012,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/ingadhoc/stock/pull/1012#discussion_r3865990644 at stock_ux/tests/invariants.py:55.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

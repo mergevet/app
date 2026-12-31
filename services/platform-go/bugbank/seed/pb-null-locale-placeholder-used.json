@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-null-locale-placeholder-used",
+  "bank": "production",
+  "language": "Go",
+  "class": "null-locale-placeholder-used",
+  "category": "api-contract",
+  "trigger": "settings output literal null treated as locale tag",
+  "guard_missing": "ignore null placeholder and fall back to property",
+  "root_cause": "settings output literal null treated as locale tag because ignore null placeholder and fall back to property",
+  "example": "country set generates null-CN locale string",
+  "fix_example": "ignore null placeholder and fall back to property before the failure occurs",
+  "trap": "null placeholder never used as locale",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "uiautodev/uiautodev",
+    "pr_number": 212,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by codeskyblue-agent (NOASSERTION); verbatim comment not stored. Source: https://github.com/uiautodev/uiautodev/pull/212#discussion_r4988237181 at webserver/device/android/android_device_settings.go:90.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

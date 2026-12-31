@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-unbounded-line-buffer-oom",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unbounded-line-buffer-oom",
+  "category": "resource-lifecycle",
+  "trigger": "mcp server emits line without newline growing to hundreds megabytes",
+  "guard_missing": "cap line size and drop or error on excess",
+  "root_cause": "mcp server emits line without newline growing to hundreds megabytes because cap line size and drop or error on excess",
+  "example": "stand in process out of memory killed by huge line",
+  "fix_example": "cap line size and drop or error on excess before the failure occurs",
+  "trap": "lines always end within one megabyte",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "codecast-sh/codecast",
+    "pr_number": 530,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ashot (MIT); verbatim comment not stored. Source: https://github.com/codecast-sh/codecast/pull/530#discussion_r4943423071 at packages/cli/src/mcpConnect.ts:237.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "protocol-spec"
+    ]
+  }
+}

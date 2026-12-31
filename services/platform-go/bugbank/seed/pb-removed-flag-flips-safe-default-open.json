@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-removed-flag-flips-safe-default-open",
+  "bank": "production",
+  "language": "Go",
+  "class": "removed-flag-flips-safe-default-open",
+  "category": "security",
+  "trigger": "flag removed and remote device listing default flips to exposed",
+  "guard_missing": "keep deprecated flag and preserve hidden default",
+  "root_cause": "flag removed and remote device listing default flips to exposed because keep deprecated flag and preserve hidden default",
+  "example": "existing startup script breaks and network android devices become exposed",
+  "fix_example": "keep deprecated flag and preserve hidden default before the failure occurs",
+  "trap": "pre-release flag with no deployed users",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "uiautodev/uiautodev",
+    "pr_number": 258,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by codeskyblue-agent (NOASSERTION); verbatim comment not stored. Source: https://github.com/uiautodev/uiautodev/pull/258#discussion_r5073982109 at cmd/uiautodev-server/main.go:222. Merged near-duplicate pattern: Generalized pattern from public PR review comment by codeskyblue-agent (NOASSERTION); verbatim comment not stored. Source: https://github.com/uiautodev/uiautodev/pull/258#discussion_r5073612473 at cmd/uiautodev-server/main.go:222.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "protocol-spec"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-managed-path-overlap-misses-app-files",
+  "bank": "production",
+  "language": "Go",
+  "class": "managed-path-overlap-misses-app-files",
+  "category": "security",
+  "trigger": "path containment check rejects exact match only ignoring ancestor overlap",
+  "guard_missing": "reject managed path overlapping any app-owned file path",
+  "root_cause": "path containment check rejects exact match only ignoring ancestor overlap because reject managed path overlapping any app-owned file path",
+  "example": "managed file under credentials key path makes later retries fail",
+  "fix_example": "reject managed path overlapping any app-owned file path before the failure occurs",
+  "trap": "paths always siblings under one flat directory",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Songmu/ghalet",
+    "pr_number": 68,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Songmu/ghalet/pull/68#discussion_r4336023830 at config/managed.go:115. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Songmu/ghalet/pull/68#discussion_r4335864469 at appsetup/setup.go:93. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Songmu/ghalet/pull/68#discussion_r4335747756 at appsetup/config.go:35.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

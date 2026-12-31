@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-offline-override-ignores-config-value",
+  "bank": "production",
+  "language": "Python",
+  "class": "offline-override-ignores-config-value",
+  "category": "api-contract",
+  "trigger": "override checks argument not resolved config value",
+  "guard_missing": "check resolved interval source against default",
+  "root_cause": "override checks argument not resolved config value because check resolved interval source against default",
+  "example": "config interval ignored by offline override",
+  "fix_example": "check resolved interval source against default before the failure occurs",
+  "trap": "override applies to configured interval",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ActivityWatch/aw-client",
+    "pr_number": 127,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TimeToBuildBob (MPL-2.0); verbatim comment not stored. Source: https://github.com/ActivityWatch/aw-client/pull/127#discussion_r5053230552 at aw_client/client.py:385.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

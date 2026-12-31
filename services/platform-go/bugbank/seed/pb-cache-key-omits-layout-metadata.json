@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cache-key-omits-layout-metadata",
+  "bank": "production",
+  "language": "Python",
+  "class": "cache-key-omits-layout-metadata",
+  "category": "data-integrity",
+  "trigger": "cache key lacks scale-layout so incompatible kernel reused for hit",
+  "guard_missing": "include layout metadata in dispatcher make_key",
+  "root_cause": "cache key lacks scale-layout so incompatible kernel reused for hit because include layout metadata in dispatcher make_key",
+  "example": "packed MXFP8 call reuses cached raw kernel failing or wrong output",
+  "fix_example": "include layout metadata in dispatcher make_key before the failure occurs",
+  "trap": "layout fixed per kernel and cannot vary",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AMD-AGI/Primus-Turbo",
+    "pr_number": 668,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/AMD-AGI/Primus-Turbo/pull/668#discussion_r4626745546 at primus_turbo/pytorch/kernels/grouped_gemm/grouped_gemm_fp8_impl.py:563.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

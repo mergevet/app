@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unconfirmed-tx-maps-rescan-to-genesis",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unconfirmed-tx-maps-rescan-to-genesis",
+  "category": "data-integrity",
+  "trigger": "wallet has unconfirmed transaction during export",
+  "guard_missing": "skip unconfirmed transactions instead of mapping height zero",
+  "root_cause": "wallet has unconfirmed transaction during export because skip unconfirmed transactions instead of mapping height zero",
+  "example": "rescan starts from genesis block because unconfirmed tx treated as zero",
+  "fix_example": "skip unconfirmed transactions instead of mapping height zero before the failure occurs",
+  "trap": "transaction always confirmed when listed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bitcoindevkit/bdk_wallet",
+    "pr_number": 586,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Dmenec (NOASSERTION); verbatim comment not stored. Source: https://github.com/bitcoindevkit/bdk_wallet/pull/586#discussion_r4425960542 at src/wallet/export.rs:213.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

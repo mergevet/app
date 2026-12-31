@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-raise-for-status",
+  "bank": "production",
+  "language": "Python",
+  "class": "missing-raise-for-status",
+  "category": "error-handling",
+  "trigger": "response text read without checking status code",
+  "guard_missing": "raise for status before using response text",
+  "root_cause": "response text read without checking status code because raise for status before using response text",
+  "example": "error body processed as success",
+  "fix_example": "raise for status before using response text before the failure occurs",
+  "trap": "response status checked before text used",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "snarfed/oauth-dropins",
+    "pr_number": 23,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by snarfed (Unlicense); verbatim comment not stored. Source: https://github.com/snarfed/oauth-dropins/pull/23#discussion_r361561375 at oauth_dropins/meetup.py:141.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-model-cache-toctou-race",
+  "bank": "production",
+  "language": "Python",
+  "class": "model-cache-toctou-race",
+  "category": "concurrency",
+  "trigger": "get load set runs without cache lock",
+  "guard_missing": "hold cache lock across load and store",
+  "root_cause": "get load set runs without cache lock because hold cache lock across load and store",
+  "example": "two concurrent callers load model twice",
+  "fix_example": "hold cache lock across load and store before the failure occurs",
+  "trap": "singleton load happens under lock",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "voyage-ai/voyageai-python",
+    "pr_number": 59,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jasonqiu95 (MIT); verbatim comment not stored. Source: https://github.com/voyage-ai/voyageai-python/pull/59#discussion_r3415507300 at voyageai/local/model_registry.py:202.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

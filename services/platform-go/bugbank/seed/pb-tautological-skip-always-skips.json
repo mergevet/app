@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tautological-skip-always-skips",
+  "bank": "production",
+  "language": "Go",
+  "class": "tautological-skip-always-skips",
+  "category": "api-contract",
+  "trigger": "skip condition uses impossible range comparison",
+  "guard_missing": "use proper version range for skip condition",
+  "root_cause": "skip condition uses impossible range comparison because use proper version range for skip condition",
+  "example": "dashboard health test never runs on any version",
+  "fix_example": "use proper version range for skip condition before the failure occurs",
+  "trap": "version condition only skips matching releases",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "percona/pmm-dump",
+    "pr_number": 368,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/percona/pmm-dump/pull/368#discussion_r3201830087 at internal/test/e2e/dashboard_test.go:50.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

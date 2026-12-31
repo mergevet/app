@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-verifier-plugin-unrestricted-request",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "verifier-plugin-unrestricted-request",
+  "category": "security",
+  "trigger": "verifier plugin closure forwards arbitrary method path headers body",
+  "guard_missing": "restrict verifier reach to read only endpoints or allowlist",
+  "root_cause": "verifier plugin closure forwards arbitrary method path headers body because restrict verifier reach to read only endpoints or allowlist",
+  "example": "malicious verifier plugin spends buyer funds through send request",
+  "fix_example": "restrict verifier reach to read only endpoints or allowlist before the failure occurs",
+  "trap": "plugins only issue intended read requests",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Antseed/antseed",
+    "pr_number": 713,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kotevcode (GPL-3.0); verbatim comment not stored. Source: https://github.com/Antseed/antseed/pull/713#discussion_r3514287689 at apps/cli/src/proxy/buyer-proxy.ts:1.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "http-header-trust"
+    ]
+  }
+}

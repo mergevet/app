@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-require-graph-before-mount-crashes",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "require-graph-before-mount-crashes",
+  "category": "ui-state",
+  "trigger": "enter editing sets node id before scene graph bootstrap",
+  "guard_missing": "guard graph availability before requireGraph and mounting",
+  "root_cause": "enter editing sets node id before scene graph bootstrap because guard graph availability before requireGraph and mounting",
+  "example": "opening editor pre bootstrap throws and breaks view",
+  "fix_example": "guard graph availability before requireGraph and mounting before the failure occurs",
+  "trap": "scene graph always initialized before editing",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "crystal-inc/crystal",
+    "pr_number": 20,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/crystal-inc/crystal/pull/20#discussion_r3290987800 at apps/web/src/features/text-editor/TextEditorOverlay.tsx:126.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-spec-dirs-not-skipped",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "spec-dirs-not-skipped",
+  "category": "security",
+  "trigger": "repository has pages under app spec directory",
+  "guard_missing": "include spec in skip directory list",
+  "root_cause": "repository has pages under app spec directory because include spec in skip directory list",
+  "example": "fixture pages seeded as real routes into crawl prompt",
+  "fix_example": "include spec in skip directory list before the failure occurs",
+  "trap": "skip list matches documented excluded directories",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Co-Messi/supercut",
+    "pr_number": 9,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Co-Messi (MIT); verbatim comment not stored. Source: https://github.com/Co-Messi/supercut/pull/9#discussion_r3452293976 at src/director/sourceRoutes.ts:37.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

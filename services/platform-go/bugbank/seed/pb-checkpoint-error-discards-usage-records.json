@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-checkpoint-error-discards-usage-records",
+  "bank": "production",
+  "language": "Go",
+  "class": "checkpoint-error-discards-usage-records",
+  "category": "error-handling",
+  "trigger": "cache checkpoint write fails after usage records read",
+  "guard_missing": "treat checkpoint failure best effort and return records",
+  "root_cause": "cache checkpoint write fails after usage records read because treat checkpoint failure best effort and return records",
+  "example": "read usage fails losing all records when progress save errors",
+  "fix_example": "treat checkpoint failure best effort and return records before the failure occurs",
+  "trap": "checkpoint failure means usage data unreliable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "infracost/dram",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by owenrumney (Apache-2.0); verbatim comment not stored. Source: https://github.com/infracost/dram/pull/49#discussion_r5087371978 at internal/sessions/usage.go:104.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

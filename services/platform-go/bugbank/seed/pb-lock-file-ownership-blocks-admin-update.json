@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-lock-file-ownership-blocks-admin-update",
+  "bank": "production",
+  "language": "Go",
+  "class": "lock-file-ownership-blocks-admin-update",
+  "category": "resource-lifecycle",
+  "trigger": "managed lock file owned by service account after migration",
+  "guard_missing": "allow admin to replace lock owned by service account",
+  "root_cause": "managed lock file owned by service account after migration because allow admin to replace lock owned by service account",
+  "example": "admin update fails permission check on lock file ownership",
+  "fix_example": "allow admin to replace lock owned by service account before the failure occurs",
+  "trap": "lock files always owned by admin user",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Songmu/ghalet",
+    "pr_number": 80,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Songmu/ghalet/pull/80#discussion_r4349725547 at config/managed.go:151.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

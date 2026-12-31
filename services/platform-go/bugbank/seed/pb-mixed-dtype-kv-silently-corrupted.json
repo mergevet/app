@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mixed-dtype-kv-silently-corrupted",
+  "bank": "production",
+  "language": "Python",
+  "class": "mixed-dtype-kv-silently-corrupted",
+  "category": "api-contract",
+  "trigger": "bf16 q with float32 k or v on fused launcher",
+  "guard_missing": "check all input dtypes before fused copy",
+  "root_cause": "bf16 q with float32 k or v on fused launcher because check all input dtypes before fused copy",
+  "example": "k and v raw bits packed bf16 silently corrupt attention",
+  "fix_example": "check all input dtypes before fused copy before the failure occurs",
+  "trap": "contiguous call converts other input dtypes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AMD-AGI/Primus-Turbo",
+    "pr_number": 708,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/AMD-AGI/Primus-Turbo/pull/708#discussion_r4715912841 at primus_turbo/pytorch/ops/attention/ulysses_mega_attn.py:232.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

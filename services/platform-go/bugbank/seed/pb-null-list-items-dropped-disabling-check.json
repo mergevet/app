@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-null-list-items-dropped-disabling-check",
+  "bank": "production",
+  "language": "Go",
+  "class": "null-list-items-dropped-disabling-check",
+  "category": "api-contract",
+  "trigger": "blank visibility list entry decoded as null silently dropped",
+  "guard_missing": "reject null list items during YAML decoding",
+  "root_cause": "blank visibility list entry decoded as null silently dropped because reject null list items during YAML decoding",
+  "example": "visibility list with one empty item disables repository visibility check",
+  "fix_example": "reject null list items during YAML decoding before the failure occurs",
+  "trap": "empty visibility list documented as allow all",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "spiffe/spire-identity-exchange",
+    "pr_number": 125,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/spiffe/spire-identity-exchange/pull/125#discussion_r4989423067 at pkg/validator/github/validator.go:59.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

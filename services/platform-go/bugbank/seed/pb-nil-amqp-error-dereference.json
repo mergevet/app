@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nil-amqp-error-dereference",
+  "bank": "production",
+  "language": "Go",
+  "class": "nil-amqp-error-dereference",
+  "category": "concurrency",
+  "trigger": "publish receives graceful close notification with nil error or closed channel",
+  "guard_missing": "check channel ok flag and nil error before calling Error",
+  "root_cause": "check channel ok flag and nil error before calling Error leaves publish receives graceful close notification with nil error",
+  "example": "graceful connection close panics publisher goroutine",
+  "fix_example": "check channel ok flag and nil error before calling Error before the failure occurs",
+  "trap": "notify close always delivers non-nil amqp error",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "multiversx/mx-chain-notifier-go",
+    "pr_number": 145,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/multiversx/mx-chain-notifier-go/pull/145#discussion_r3691331963 at rabbitmq/rabbitClient.go:210.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

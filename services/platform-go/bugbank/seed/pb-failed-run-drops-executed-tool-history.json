@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-run-drops-executed-tool-history",
+  "bank": "production",
+  "language": "Go",
+  "class": "failed-run-drops-executed-tool-history",
+  "category": "error-handling",
+  "trigger": "run returns nil response on later model failure losing executed tool records",
+  "guard_missing": "return partial response with executed tool history on failure",
+  "root_cause": "return partial response with executed tool history on failure leaves run returns nil response on later model failure losing executed",
+  "example": "refund tool ran then retry issues duplicate refund",
+  "fix_example": "return partial response with executed tool history on failure before the failure occurs",
+  "trap": "tool executions idempotent and safe to repeat",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "go-origo/origo",
+    "pr_number": 224,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by akiidjk (MIT); verbatim comment not stored. Source: https://github.com/go-origo/origo/pull/224#discussion_r5083531091 at ai/loop.go:60.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

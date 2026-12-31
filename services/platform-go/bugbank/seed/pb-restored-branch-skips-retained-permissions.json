@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-restored-branch-skips-retained-permissions",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "restored-branch-skips-retained-permissions",
+  "category": "error-handling",
+  "trigger": "pending download disable retry finds share exists again",
+  "guard_missing": "apply retained permissions when share lookup succeeds",
+  "root_cause": "pending download disable retry finds share exists again because apply retained permissions when share lookup succeeds",
+  "example": "disable retry reports success while downloads stay enabled",
+  "fix_example": "apply retained permissions when share lookup succeeds before the failure occurs",
+  "trap": "share restored implies permissions already applied",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nickelsh1ts/streamarr",
+    "pr_number": 902,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/nickelsh1ts/streamarr/pull/902#discussion_r4507302766 at server/lib/plexSync.ts:489.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

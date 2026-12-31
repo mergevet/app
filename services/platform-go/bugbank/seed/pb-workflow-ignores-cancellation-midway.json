@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-workflow-ignores-cancellation-midway",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "workflow-ignores-cancellation-midway",
+  "category": "concurrency",
+  "trigger": "user cancels long multi file import running workflow",
+  "guard_missing": "cancel checks during workflow processing loop",
+  "root_cause": "user cancels long multi file import running workflow because cancel checks during workflow processing loop",
+  "example": "cancel takes effect only after entire import completes",
+  "fix_example": "cancel checks during workflow processing loop before the failure occurs",
+  "trap": "imports always finish before user cancels",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lucasx001/password-management",
+    "pr_number": 18,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lucasx001 (unknown); verbatim comment not stored. Source: https://github.com/lucasx001/password-management/pull/18#discussion_r3111729466 at apps/ai-import-service/src/workers/import.worker.ts:3.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

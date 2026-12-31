@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-default-level-name-matches-schema",
+  "bank": "production",
+  "language": "Go",
+  "class": "default-level-name-matches-schema",
+  "category": "api-contract",
+  "trigger": "default level name resolves to schema not table",
+  "guard_missing": "skip default placeholder names in guard lookup",
+  "root_cause": "default level name resolves to schema not table because skip default placeholder names in guard lookup",
+  "example": "guard accepts schema level property as valid table change",
+  "fix_example": "skip default placeholder names in guard lookup before the failure occurs",
+  "trap": "default name never matches schema object",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "stokaro/ptah",
+    "pr_number": 9009,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by denisvmedia (MIT); verbatim comment not stored. Source: https://github.com/stokaro/ptah/pull/9009#discussion_r5054686968 at internal/devclean/sqlserverreplay/guard.go:397.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

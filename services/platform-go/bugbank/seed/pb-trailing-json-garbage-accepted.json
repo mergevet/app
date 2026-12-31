@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-trailing-json-garbage-accepted",
+  "bank": "production",
+  "language": "Go",
+  "class": "trailing-json-garbage-accepted",
+  "category": "api-contract",
+  "trigger": "body decode accepts eof and ignores output trailing data",
+  "guard_missing": "decode and verify exactly one json object",
+  "root_cause": "body decode accepts eof and ignores output trailing data because decode and verify exactly one json object",
+  "example": "extra json tokens silently ignored in request body",
+  "fix_example": "decode and verify exactly one json object before the failure occurs",
+  "trap": "body decoder rejects trailing tokens",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "spiffe/spire-identity-exchange",
+    "pr_number": 88,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/spiffe/spire-identity-exchange/pull/88#discussion_r3538660115 at internal/service/runner.go:588.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

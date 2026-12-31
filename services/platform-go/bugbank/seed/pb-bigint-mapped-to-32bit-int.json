@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-bigint-mapped-to-32bit-int",
+  "bank": "production",
+  "language": "Python",
+  "class": "bigint-mapped-to-32bit-int",
+  "category": "api-contract",
+  "trigger": "ontology column type is big int",
+  "guard_missing": "map big int to 64 bit sql bigint type",
+  "root_cause": "ontology column type is big int because map big int to 64 bit sql bigint type",
+  "example": "values above 32 bit overflow or truncate in fabric",
+  "fix_example": "map big int to 64 bit sql bigint type before the failure occurs",
+  "trap": "big int values always fit 32 bits",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/agentic-applications-for-unified-data-foundation-solution-accelerator",
+    "pr_number": 518,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/agentic-applications-for-unified-data-foundation-solution-accelerator/pull/518#discussion_r3946760982 at infra/scripts/post-provision/01_create_fabric_items.py:244.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

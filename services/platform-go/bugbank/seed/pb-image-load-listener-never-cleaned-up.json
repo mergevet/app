@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-image-load-listener-never-cleaned-up",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "image-load-listener-never-cleaned-up",
+  "category": "resource-lifecycle",
+  "trigger": "event listener added for image load persists when image fails or slide changes",
+  "guard_missing": "remove listener on error and slide change via abort controller",
+  "root_cause": "remove listener on error and slide change via abort controller leaves event listener added for image load persists when image",
+  "example": "repeated slide changes accumulate orphaned image load listeners",
+  "fix_example": "remove listener on error and slide change via abort controller before the failure occurs",
+  "trap": "listener once-scoped and node discarded with listener",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SimplePhotoGallery/core",
+    "pr_number": 137,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/SimplePhotoGallery/core/pull/137#discussion_r2773698295 at common/src/client/photoswipe/lightbox.ts:177.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

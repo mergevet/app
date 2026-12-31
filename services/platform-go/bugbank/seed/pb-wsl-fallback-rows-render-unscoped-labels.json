@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-wsl-fallback-rows-render-unscoped-labels",
+  "bank": "production",
+  "language": "Rust",
+  "class": "wsl-fallback-rows-render-unscoped-labels",
+  "category": "api-contract",
+  "trigger": "wsl fallback rows bypass shared display name helper",
+  "guard_missing": "route both child renderers through WSL-scoped label builder",
+  "root_cause": "wsl fallback rows bypass shared display name helper because route both child renderers through WSL-scoped label builder",
+  "example": "docker top failure shows wsl pid indistinguishable from docker pid",
+  "fix_example": "route both child renderers through WSL-scoped label builder before the failure occurs",
+  "trap": "wsl and native pids never coexist in display",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "adachi6k/wsltop",
+    "pr_number": 87,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/adachi6k/wsltop/pull/87#discussion_r4812280657 at src/render.rs:402.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

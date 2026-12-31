@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-buildkit-tag-used-as-distro-name",
+  "bank": "production",
+  "language": "Rust",
+  "class": "buildkit-tag-used-as-distro-name",
+  "category": "api-contract",
+  "trigger": "docker top details missing with cgroup parent docker buildkit",
+  "guard_missing": "resolve real distro via buildkit distro helper",
+  "root_cause": "docker top details missing with cgroup parent docker buildkit because resolve real distro via buildkit distro helper",
+  "example": "child gets wrong wsl pid scope named buildkit tag",
+  "fix_example": "resolve real distro via buildkit distro helper before the failure occurs",
+  "trap": "buildkit tag always actual distro name",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "adachi6k/wsltop",
+    "pr_number": 87,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/adachi6k/wsltop/pull/87#discussion_r4814192742 at src/docker.rs:92.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

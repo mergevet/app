@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-cycle-state-returned-after-scheduling",
+  "bank": "production",
+  "language": "Go",
+  "class": "stale-cycle-state-returned-after-scheduling",
+  "category": "data-integrity",
+  "trigger": "scheduling workload pod group without preemption re-assumes pods",
+  "guard_missing": "clear podgroup and placement cycle state before reserve",
+  "root_cause": "scheduling workload pod group without preemption re-assumes pods because clear podgroup and placement cycle state before reserve",
+  "example": "reserved pod retains stale podgroup state breaking later scheduling",
+  "fix_example": "clear podgroup and placement cycle state before reserve before the failure occurs",
+  "trap": "cycle state pointers are cleared by assume",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kubernetes-sigs/scheduler-library",
+    "pr_number": 88,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mm4tt (Apache-2.0); verbatim comment not stored. Source: https://github.com/kubernetes-sigs/scheduler-library/pull/88#discussion_r4962056176 at pkg/upstreamsync/snapshot/snapshot.go:681.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

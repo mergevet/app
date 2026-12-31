@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-master-key-skips-resolution",
+  "bank": "production",
+  "language": "Rust",
+  "class": "empty-master-key-skips-resolution",
+  "category": "api-contract",
+  "trigger": "extra env contains master key with empty value",
+  "guard_missing": "check key exists and value non empty before skipping",
+  "root_cause": "extra env contains master key with empty value because check key exists and value non empty before skipping",
+  "example": "empty master key disables secrets resolution entirely",
+  "fix_example": "check key exists and value non empty before skipping before the failure occurs",
+  "trap": "present master key always non empty",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nearai/openclaw-nearai-worker",
+    "pr_number": 249,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/nearai/openclaw-nearai-worker/pull/249#discussion_r3786710798 at compose-api/src/main.rs:2490.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-terraform-block-drops-provider-constraints",
+  "bank": "production",
+  "language": "Go",
+  "class": "terraform-block-drops-provider-constraints",
+  "category": "api-contract",
+  "trigger": "test config has terraform block with provider pin and null_resource",
+  "guard_missing": "preserve existing provider version constraints when merging generated config",
+  "root_cause": "test config has terraform block with provider pin and null_resource because preserve existing provider version constraints when merging generated config",
+  "example": "test silently upgrades pinned null provider to newer release",
+  "fix_example": "preserve existing provider version constraints when merging generated config before the failure occurs",
+  "trap": "terraform block steps always use latest provider version",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hashicorp/terraform-plugin-testing",
+    "pr_number": 696,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/hashicorp/terraform-plugin-testing/pull/696#discussion_r4858648036 at helper/resource/testing_new_config.go:123.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

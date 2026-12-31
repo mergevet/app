@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-version-editor-mutates-live-config",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "version-editor-mutates-live-config",
+  "category": "data-integrity",
+  "trigger": "manual platform version editor draft created once by initializer",
+  "guard_missing": "clone draft in editor instead mutating store model in place",
+  "root_cause": "manual platform version editor draft created once by initializer because clone draft in editor instead mutating store model in place",
+  "example": "editing versions mutates live config before confirm",
+  "fix_example": "clone draft in editor instead mutating store model in place before the failure occurs",
+  "trap": "editor works on isolated copy",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "finos/legend-studio",
+    "pr_number": 5799,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gs-gunjan (Apache-2.0); verbatim comment not stored. Source: https://github.com/finos/legend-studio/pull/5799#discussion_r4412551482 at packages/legend-application-studio/src/components/editor/editor-group/project-configuration-editor/ProjectConfigurationEditor.tsx:383.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

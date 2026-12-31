@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-profile-probe-assumes-minimum-chunk-length",
+  "bank": "production",
+  "language": "Python",
+  "class": "profile-probe-assumes-minimum-chunk-length",
+  "category": "data-integrity",
+  "trigger": "prefill profiling slices fixed eight rows from shorter chunks",
+  "guard_missing": "validate minimum chunk length or build full probe inputs",
+  "root_cause": "prefill profiling slices fixed eight rows from shorter chunks because validate minimum chunk length or build full probe inputs",
+  "example": "one-token chunk crashes rmsnorm during memory profiling",
+  "fix_example": "validate minimum chunk length or build full probe inputs before the failure occurs",
+  "trap": "profiles only started with chunks of eight tokens or more",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gty111/gLLM",
+    "pr_number": 324,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gty111 (Apache-2.0); verbatim comment not stored. Source: https://github.com/gty111/gLLM/pull/324#discussion_r4370153881 at python/speculative/dspark_profile.py:41.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python",
+      "token-redaction"
+    ]
+  }
+}

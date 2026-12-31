@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-submit-guard-reset-before-navigation",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "submit-guard-reset-before-navigation",
+  "category": "ui-state",
+  "trigger": "user quickly navigates back while confirmation modal open",
+  "guard_missing": "keep guard set until navigation completes or component unmounts",
+  "root_cause": "user quickly navigates back while confirmation modal open because keep guard set until navigation completes or component unmounts",
+  "example": "second submission starts duplicate transaction during transition",
+  "fix_example": "keep guard set until navigation completes or component unmounts before the failure occurs",
+  "trap": "finally block runs after navigation finishes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "PelagusWallet/pelagus-extension",
+    "pr_number": 478,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/PelagusWallet/pelagus-extension/pull/478#discussion_r2766195124 at ui/pages/_NewDesign/ConfirmTransactionPage.tsx:89.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

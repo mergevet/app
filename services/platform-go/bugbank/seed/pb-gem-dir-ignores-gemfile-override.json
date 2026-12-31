@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-gem-dir-ignores-gemfile-override",
+  "bank": "production",
+  "language": "Go",
+  "class": "gem-dir-ignores-gemfile-override",
+  "category": "api-contract",
+  "trigger": "system gem dir computed ignoring configured gemfile path override",
+  "guard_missing": "pass resolved gemfile path into system gem dir lookup",
+  "root_cause": "system gem dir computed ignoring configured gemfile path override because pass resolved gemfile path into system gem dir lookup",
+  "example": "custom ruby api vendor dir mismatches actual system gem dir",
+  "fix_example": "pass resolved gemfile path into system gem dir lookup before the failure occurs",
+  "trap": "gemfile path cannot be configured in system gem mode",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "contriboss/ore-light",
+    "pr_number": 88,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/contriboss/ore-light/pull/88#discussion_r2789593791 at internal/runtime/install.go:242.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

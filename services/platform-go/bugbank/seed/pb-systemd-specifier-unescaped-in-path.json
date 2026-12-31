@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-systemd-specifier-unescaped-in-path",
+  "bank": "production",
+  "language": "Go",
+  "class": "systemd-specifier-unescaped-in-path",
+  "category": "api-contract",
+  "trigger": "state directory path contains percent h in systemd load credential",
+  "guard_missing": "escape systemd specifiers or pass literal path safely",
+  "root_cause": "state directory path contains percent h in systemd load credential because escape systemd specifiers or pass literal path safely",
+  "example": "systemd expands percent h to hostname revealing wrong credential file",
+  "fix_example": "escape systemd specifiers or pass literal path safely before the failure occurs",
+  "trap": "systemd paths never contain percent specifiers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Songmu/ghalet",
+    "pr_number": 39,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Songmu/ghalet/pull/39#discussion_r4332502856 at credentialstore/store.go:118.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

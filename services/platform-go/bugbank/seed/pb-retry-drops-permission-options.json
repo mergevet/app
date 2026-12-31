@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-drops-permission-options",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "retry-drops-permission-options",
+  "category": "concurrency",
+  "trigger": "failed bulk update queued with allow sync from downloads",
+  "guard_missing": "retain permission options in pending queue for retry",
+  "root_cause": "failed bulk update queued with allow sync from downloads because retain permission options in pending queue for retry",
+  "example": "retry clears pending while plex sync still enabled",
+  "fix_example": "retain permission options in pending queue for retry before the failure occurs",
+  "trap": "pending queue always stores full options",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nickelsh1ts/streamarr",
+    "pr_number": 894,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/nickelsh1ts/streamarr/pull/894#discussion_r4503681848 at server/lib/plexSync.ts:512.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

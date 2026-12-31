@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-concurrent-migrate-race",
+  "bank": "production",
+  "language": "Go",
+  "class": "concurrent-migrate-race",
+  "category": "concurrency",
+  "trigger": "two migrate workers end on same node at once",
+  "guard_missing": "serialize per node migration or converge atomically",
+  "root_cause": "two migrate workers end on same node at once because serialize per node migration or converge atomically",
+  "example": "concurrent migrations leave node in inconsistent state",
+  "fix_example": "serialize per node migration or converge atomically before the failure occurs",
+  "trap": "same node migrations never overlap",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "simplyblock/simplyblock-operator",
+    "pr_number": 1323,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Hamdy-khader (Apache-2.0); verbatim comment not stored. Source: https://github.com/simplyblock/simplyblock-operator/pull/1323#discussion_r5086378933 at operator/internal/controllers/node/migrate.go:1051.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-partial-import-without-transaction",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "partial-import-without-transaction",
+  "category": "data-integrity",
+  "trigger": "saving imported passwords fails midway on insert",
+  "guard_missing": "wrap batch inserts in database transaction",
+  "root_cause": "saving imported passwords fails midway on insert because wrap batch inserts in database transaction",
+  "example": "partial import persists with no rollback path",
+  "fix_example": "wrap batch inserts in database transaction before the failure occurs",
+  "trap": "each insert always succeeds independently",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lucasx001/password-management",
+    "pr_number": 17,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lucasx001 (unknown); verbatim comment not stored. Source: https://github.com/lucasx001/password-management/pull/17#discussion_r3106717992 at apps/desktop/electron/main.ts:296.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-immediate-fork-fetch-fails-provisioning",
+  "bank": "production",
+  "language": "Python",
+  "class": "immediate-fork-fetch-fails-provisioning",
+  "category": "concurrency",
+  "trigger": "fork just created then repository fetched immediately",
+  "guard_missing": "poll fork with bounded retries and backoff",
+  "root_cause": "fork just created then repository fetched immediately because poll fork with bounded retries and backoff",
+  "example": "first automated submission fails with 404 while fork provisioning",
+  "fix_example": "poll fork with bounded retries and backoff before the failure occurs",
+  "trap": "fork readable immediately after creation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "adachi6k/wsltop",
+    "pr_number": 27,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/adachi6k/wsltop/pull/27#discussion_r3943597412 at scripts/submit-winget.py:51.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

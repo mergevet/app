@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-port-range-addition-overflows-u16",
+  "bank": "production",
+  "language": "Rust",
+  "class": "port-range-addition-overflows-u16",
+  "category": "api-contract",
+  "trigger": "configured high start port plus max attempts exceeds u16",
+  "guard_missing": "use saturating add when computing port range end",
+  "root_cause": "configured high start port plus max attempts exceeds u16 because use saturating add when computing port range end",
+  "example": "debug panic or release wrap skips valid ports",
+  "fix_example": "use saturating add when computing port range end before the failure occurs",
+  "trap": "start port plus attempts always fits u16",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "absmach/propeller",
+    "pr_number": 248,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by JeffMboya (Apache-2.0); verbatim comment not stored. Source: https://github.com/absmach/propeller/pull/248#discussion_r3498665301 at proplet/src/runtime/host.rs:75. Merged near-duplicate pattern: Generalized pattern from public PR review comment by JeffMboya (Apache-2.0); verbatim comment not stored. Source: https://github.com/absmach/propeller/pull/248#discussion_r3498665308 at proplet/src/runtime/wasmtime_runtime.rs:53.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

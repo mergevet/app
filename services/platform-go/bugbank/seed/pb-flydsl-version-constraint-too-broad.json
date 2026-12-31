@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-flydsl-version-constraint-too-broad",
+  "bank": "production",
+  "language": "Python",
+  "class": "flydsl-version-constraint-too-broad",
+  "category": "api-contract",
+  "trigger": "setup allows flydsl releases lacking compile only and state helper",
+  "guard_missing": "tighten minimum flydsl version to first release with api",
+  "root_cause": "setup allows flydsl releases lacking compile only and state helper because tighten minimum flydsl version to first release with api",
+  "example": "installed older flydsl fails attribute error at compile time",
+  "fix_example": "tighten minimum flydsl version to first release with api before the failure occurs",
+  "trap": "all versions under constraint expose called api",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AMD-AGI/Primus-Turbo",
+    "pr_number": 875,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Xiaoming-AMD (NOASSERTION); verbatim comment not stored. Source: https://github.com/AMD-AGI/Primus-Turbo/pull/875#discussion_r5010748063 at primus_turbo/jax/lax/grouped_gemm_flydsl.py:126.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

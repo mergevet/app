@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-slice-lookup-error-takes-create-path",
+  "bank": "production",
+  "language": "Go",
+  "class": "slice-lookup-error-takes-create-path",
+  "category": "error-handling",
+  "trigger": "slice lookup returns nil on read error during update",
+  "guard_missing": "distinguish lookup error from not found zero value",
+  "root_cause": "slice lookup returns nil on read error during update because distinguish lookup error from not found zero value",
+  "example": "update request recreates slice and changes stored plmn",
+  "fix_example": "distinguish lookup error from not found zero value before the failure occurs",
+  "trap": "failed read means slice does not exist",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "omec-project/webconsole",
+    "pr_number": 574,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/omec-project/webconsole/pull/574#discussion_r4039703756 at configapi/slice_helpers.go:61.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

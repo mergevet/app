@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-crash-loses-captured-output-before-logging",
+  "bank": "production",
+  "language": "Python",
+  "class": "crash-loses-captured-output-before-logging",
+  "category": "error-handling",
+  "trigger": "subprocess helper raises before writing captured output to log",
+  "guard_missing": "persist captured output before re-raising subprocess failure",
+  "root_cause": "subprocess helper raises before writing captured output to log because persist captured output before re-raising subprocess failure",
+  "example": "timed-out benchmark run leaves no output for diagnosis",
+  "fix_example": "persist captured output before re-raising subprocess failure before the failure occurs",
+  "trap": "output also captured by outer supervisor",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wago-org/wago",
+    "pr_number": 1017,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jtenner (MPL-2.0); verbatim comment not stored. Source: https://github.com/wago-org/wago/pull/1017#discussion_r4404232103 at bench/suite/compare-cold.py:53.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

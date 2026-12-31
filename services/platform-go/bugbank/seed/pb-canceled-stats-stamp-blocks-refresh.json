@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-canceled-stats-stamp-blocks-refresh",
+  "bank": "production",
+  "language": "Go",
+  "class": "canceled-stats-stamp-blocks-refresh",
+  "category": "concurrency",
+  "trigger": "parent ctx cancelled during stats fetch causing stamp written",
+  "guard_missing": "cache stamp to refresh when parent ctx is cancelled",
+  "root_cause": "parent ctx cancelled during stats fetch causing stamp written because cache stamp to refresh when parent ctx is cancelled",
+  "example": "ctrl-c during stats run blocks refreshes for an hour",
+  "fix_example": "cache stamp to refresh when parent ctx is cancelled before the failure occurs",
+  "trap": "stamp always reflects provider failure only",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "infracost/dram",
+    "pr_number": 27,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by aliscott (Apache-2.0); verbatim comment not stored. Source: https://github.com/infracost/dram/pull/27#discussion_r5000559773 at internal/catalog/load.go:135.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

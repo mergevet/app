@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-windows-build-broken-unix-statfs",
+  "bank": "production",
+  "language": "Go",
+  "class": "windows-build-broken-unix-statfs",
+  "category": "api-contract",
+  "trigger": "unix statfs used in file without build tag",
+  "guard_missing": "guard unix call with build tags or portable wrapper",
+  "root_cause": "unix statfs used in file without build tag because guard unix call with build tags or portable wrapper",
+  "example": "windows build fails with undefined unix statfs",
+  "fix_example": "guard unix call with build tags or portable wrapper before the failure occurs",
+  "trap": "windows builds compile without unix package",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "uiautodev/uiautodev",
+    "pr_number": 249,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by codeskyblue-agent (NOASSERTION); verbatim comment not stored. Source: https://github.com/uiautodev/uiautodev/pull/249#discussion_r5043019114 at webserver/emulator/vphone.go:186.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

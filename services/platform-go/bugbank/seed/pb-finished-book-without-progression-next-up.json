@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-finished-book-without-progression-next-up",
+  "bank": "production",
+  "language": "Go",
+  "class": "finished-book-without-progression-next-up",
+  "category": "error-handling",
+  "trigger": "book marked read before any position recorded",
+  "guard_missing": "treat finished status without progression as complete",
+  "root_cause": "book marked read before any position recorded because treat finished status without progression as complete",
+  "example": "finished book still selected as next up to read",
+  "fix_example": "treat finished status without progression as complete before the failure occurs",
+  "trap": "finished books always have progression value",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "chmouel/liseur-sync",
+    "pr_number": 117,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/chmouel/liseur-sync/pull/117#discussion_r4582803728 at internal/webui/series.go:207.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

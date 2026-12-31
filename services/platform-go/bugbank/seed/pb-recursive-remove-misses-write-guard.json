@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-recursive-remove-misses-write-guard",
+  "bank": "production",
+  "language": "Go",
+  "class": "recursive-remove-misses-write-guard",
+  "category": "resource-lifecycle",
+  "trigger": "recursive directory remove holds lease on dir only",
+  "guard_missing": "protect child files or block on pending child writes",
+  "root_cause": "recursive directory remove holds lease on dir only because protect child files or block on pending child writes",
+  "example": "committed child writes silently deleted by parent remove",
+  "fix_example": "protect child files or block on pending child writes before the failure occurs",
+  "trap": "remove detects writes on nested files",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/doro",
+    "pr_number": 464,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/doro/pull/464#discussion_r5104646005 at internal/hostcap/fs.go:1418.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

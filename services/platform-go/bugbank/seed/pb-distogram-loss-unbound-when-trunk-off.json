@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-distogram-loss-unbound-when-trunk-off",
+  "bank": "production",
+  "language": "Python",
+  "class": "distogram-loss-unbound-when-trunk-off",
+  "category": "error-handling",
+  "trigger": "train trunk disabled while diffusion head training enabled",
+  "guard_missing": "initialize distogram losses regardless or guard aggregation",
+  "root_cause": "train trunk disabled while diffusion head training enabled because initialize distogram losses regardless or guard aggregation",
+  "example": "loss aggregation crashes with undefined distogram loss",
+  "fix_example": "initialize distogram losses regardless or guard aggregation before the failure occurs",
+  "trap": "distogram losses always assigned before aggregation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kaist-ai-bio/kfold",
+    "pr_number": 327,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kaist-ai-bio/kfold/pull/327#discussion_r3306810698 at src/kfold/training/training_module.py:465.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

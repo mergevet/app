@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-op-return-drain-returns-zero-change",
+  "bank": "production",
+  "language": "Rust",
+  "class": "op-return-drain-returns-zero-change",
+  "category": "error-handling",
+  "trigger": "drain output is op return with dust threshold zero",
+  "guard_missing": "apply checked subtract or skip zero value change output",
+  "root_cause": "drain output is op return with dust threshold zero because apply checked subtract or skip zero value change output",
+  "example": "master produces zero amount change output for op return drains",
+  "fix_example": "apply checked subtract or skip zero value change output before the failure occurs",
+  "trap": "drain amount always nonzero",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bitcoindevkit/bdk_wallet",
+    "pr_number": 585,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Naomi-Gift (NOASSERTION); verbatim comment not stored. Source: https://github.com/bitcoindevkit/bdk_wallet/pull/585#discussion_r4212944476 at src/wallet/coin_selection.rs:310.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

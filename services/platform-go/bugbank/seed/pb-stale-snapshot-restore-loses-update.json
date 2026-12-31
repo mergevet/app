@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-snapshot-restore-loses-update",
+  "bank": "production",
+  "language": "Go",
+  "class": "stale-snapshot-restore-loses-update",
+  "category": "data-integrity",
+  "trigger": "another writer changes retained credential before rollback replace",
+  "guard_missing": "guard restore with full document version or current match",
+  "root_cause": "another writer changes retained credential before rollback replace because guard restore with full document version or current match",
+  "example": "stale snapshot overwrites concurrent field change silently",
+  "fix_example": "guard restore with full document version or current match before the failure occurs",
+  "trap": "only this request writes retained credentials",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "omec-project/webconsole",
+    "pr_number": 601,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/omec-project/webconsole/pull/601#discussion_r4299824523 at configapi/subscriber_helpers.go:176.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

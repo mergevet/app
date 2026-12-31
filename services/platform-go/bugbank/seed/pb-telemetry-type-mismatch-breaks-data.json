@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-telemetry-type-mismatch-breaks-data",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "telemetry-type-mismatch-breaks-data",
+  "category": "api-contract",
+  "trigger": "copy data product id logged as string while declared number",
+  "guard_missing": "send numeric id consistently in both telemetry events",
+  "root_cause": "copy data product id logged as string while declared number because send numeric id consistently in both telemetry events",
+  "example": "mixed string and number id breaks telemetry queries",
+  "fix_example": "send numeric id consistently in both telemetry events before the failure occurs",
+  "trap": "both payloads declared as string",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "finos/legend-studio",
+    "pr_number": 5834,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bojja-gs (Apache-2.0); verbatim comment not stored. Source: https://github.com/finos/legend-studio/pull/5834#discussion_r4470940542 at packages/legend-application-marketplace/src/__lib__/LegendMarketplaceTelemetryHelper.ts:612.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-benchmark-accepts-truncated-response-as-measured",
+  "bank": "production",
+  "language": "Python",
+  "class": "benchmark-accepts-truncated-response-as-measured",
+  "category": "error-handling",
+  "trigger": "short response accepted without checking expected token count",
+  "guard_missing": "fail run on unexpected count or missing interval",
+  "root_cause": "short response accepted without checking expected token count because fail run on unexpected count or missing interval",
+  "example": "server returns one token and benchmark reports zero throughput",
+  "fix_example": "fail run on unexpected count or missing interval before the failure occurs",
+  "trap": "variable output lengths explicitly allowed by protocol",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Mesh-LLM/skippy",
+    "pr_number": 602,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by i386 (Apache-2.0); verbatim comment not stored. Source: https://github.com/Mesh-LLM/skippy/pull/602#discussion_r5104772819 at evals/inkling-cuda-decode/scripts/serve_bench.py:68.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python",
+      "protocol-spec"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zip-95482-mapped-to-sf",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "zip-95482-mapped-to-sf",
+  "category": "api-contract",
+  "trigger": "adult signup reply gives zip 95482 ukiah",
+  "guard_missing": "keep verified in market zips only excluding 95482",
+  "root_cause": "adult signup reply gives zip 95482 ukiah because keep verified in market zips only excluding 95482",
+  "example": "ukiah resident routed to sf missing city waitlist",
+  "fix_example": "keep verified in market zips only excluding 95482 before the failure occurs",
+  "trap": "all 954xx zips belong to sf market",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eliza-research/thenetwork",
+    "pr_number": 29573,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by DasRasyo (MIT); verbatim comment not stored. Source: https://github.com/eliza-research/thenetwork/pull/29573#discussion_r5026787479 at packages/network/service/service.ts:609.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

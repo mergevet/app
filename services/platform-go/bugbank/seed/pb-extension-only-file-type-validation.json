@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-extension-only-file-type-validation",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "extension-only-file-type-validation",
+  "category": "api-contract",
+  "trigger": "uploaded file accepted based on extension without magic bytes",
+  "guard_missing": "validate file headers or magic numbers before parsing",
+  "root_cause": "uploaded file accepted based on extension without magic bytes because validate file headers or magic numbers before parsing",
+  "example": "crafted pdf renamed txt reaches parser vulnerabilities",
+  "fix_example": "validate file headers or magic numbers before parsing before the failure occurs",
+  "trap": "file extension always matches actual content",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lucasx001/password-management",
+    "pr_number": 17,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lucasx001 (unknown); verbatim comment not stored. Source: https://github.com/lucasx001/password-management/pull/17#discussion_r3106769119 at apps/desktop/electron/import/parser.ts:1.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "http-header-trust"
+    ]
+  }
+}

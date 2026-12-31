@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-escaped-quote-hides-snapshot-change",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "escaped-quote-hides-snapshot-change",
+  "category": "api-contract",
+  "trigger": "escaped quote breaks string state and collapses spaces",
+  "guard_missing": "skip escaped characters in normalizer state machine",
+  "root_cause": "escaped quote breaks string state and collapses spaces because skip escaped characters in normalizer state machine",
+  "example": "different conditions share snapshot digest hiding change",
+  "fix_example": "skip escaped characters in normalizer state machine before the failure occurs",
+  "trap": "normalizer handles escaped quotes correctly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 164,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/164#discussion_r5076452912 at plugins/dsh-newapi/src/billing-expr.ts:45.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

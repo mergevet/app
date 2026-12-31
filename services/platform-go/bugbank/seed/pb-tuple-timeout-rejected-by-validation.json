@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tuple-timeout-rejected-by-validation",
+  "bank": "production",
+  "language": "Python",
+  "class": "tuple-timeout-rejected-by-validation",
+  "category": "api-contract",
+  "trigger": "caller passes connect read tuple or urllib timeout object",
+  "guard_missing": "accept tuple and timeout objects or validate only scalars",
+  "root_cause": "caller passes connect read tuple or urllib timeout object because accept tuple and timeout objects or validate only scalars",
+  "example": "get info with tuple timeout raises type error before request",
+  "fix_example": "accept tuple and timeout objects or validate only scalars before the failure occurs",
+  "trap": "timeout arguments always plain finite numbers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ActivityWatch/aw-client",
+    "pr_number": 140,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TimeToBuildBob (MPL-2.0); verbatim comment not stored. Source: https://github.com/ActivityWatch/aw-client/pull/140#discussion_r5053707975 at aw_client/client.py:347.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-promoted-rung-hides-restoration-stats",
+  "bank": "production",
+  "language": "Rust",
+  "class": "promoted-rung-hides-restoration-stats",
+  "category": "data-integrity",
+  "trigger": "base solve failed restoration then rescued by other rung",
+  "guard_missing": "merge or report statistics from failed rung too",
+  "root_cause": "base solve failed restoration then rescued by other rung because merge or report statistics from failed rung too",
+  "example": "restoration calls zero hides why retry happened",
+  "fix_example": "merge or report statistics from failed rung too before the failure occurs",
+  "trap": "promoted statistics include all attempted rungs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eigenergy/tellegen",
+    "pr_number": 194,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by qian-harvard (MIT); verbatim comment not stored. Source: https://github.com/eigenergy/tellegen/pull/194#discussion_r4365945803 at crates/tellegen/src/model/acopf.rs:1240.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

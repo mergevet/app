@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-install-fallback-only-on-connection-refused",
+  "bank": "production",
+  "language": "Go",
+  "class": "install-fallback-only-on-connection-refused",
+  "category": "error-handling",
+  "trigger": "phone api url set but host unreachable or tls fails",
+  "guard_missing": "fallback to socket push on any transport failure",
+  "root_cause": "phone api url set but host unreachable or tls fails because fallback to socket push on any transport failure",
+  "example": "install fails though socket push would have worked",
+  "fix_example": "fallback to socket push on any transport failure before the failure occurs",
+  "trap": "only refused errors occur for unreachable hosts",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "uiautodev/uiautodev",
+    "pr_number": 203,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by codeskyblue-agent (NOASSERTION); verbatim comment not stored. Source: https://github.com/uiautodev/uiautodev/pull/203#discussion_r4987084713 at webserver/device/vphone_upload.go:133.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "url-allowlist"
+    ]
+  }
+}

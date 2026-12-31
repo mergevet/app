@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-asn-null-violates-declared-buffer-type",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "asn-null-violates-declared-buffer-type",
+  "category": "api-contract",
+  "trigger": "ASN.1 NULL accepted and decoded as null while type promises ArrayBuffer",
+  "guard_missing": "reject NULL or widen declared value type",
+  "root_cause": "ASN.1 NULL accepted and decoded as null while type promises ArrayBuffer because reject NULL or widen declared value type",
+  "example": "explicit tag certificate with null value crashes type-expecting consumer",
+  "fix_example": "reject NULL or widen declared value type before the failure occurs",
+  "trap": "inner NULL deliberately mapped and type updated accordingly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "PeculiarVentures/asn1-schema",
+    "pr_number": 227,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by microshine (unknown); verbatim comment not stored. Source: https://github.com/PeculiarVentures/asn1-schema/pull/227#discussion_r5036641997 at packages/x509-attr/src/security_category.ts:23.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

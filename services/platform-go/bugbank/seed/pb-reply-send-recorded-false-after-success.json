@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-reply-send-recorded-false-after-success",
+  "bank": "production",
+  "language": "Rust",
+  "class": "reply-send-recorded-false-after-success",
+  "category": "error-handling",
+  "trigger": "direct notification text reply successfully sent",
+  "guard_missing": "record reply sent true matching main reply path",
+  "root_cause": "direct notification text reply successfully sent because record reply sent true matching main reply path",
+  "example": "trace summary reports reply not sent despite delivery",
+  "fix_example": "record reply sent true matching main reply path before the failure occurs",
+  "trap": "notification replies always recorded unsent",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "FredYakumo/zihuan-next",
+    "pr_number": 26,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/FredYakumo/zihuan-next/pull/26#discussion_r3521631035 at zihuan_service/src/agent/qq_chat/msg_send.rs:862.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

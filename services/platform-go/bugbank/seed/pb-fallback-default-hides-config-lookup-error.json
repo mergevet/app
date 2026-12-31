@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fallback-default-hides-config-lookup-error",
+  "bank": "production",
+  "language": "Python",
+  "class": "fallback-default-hides-config-lookup-error",
+  "category": "error-handling",
+  "trigger": "config lookup exception swallowed and replaced by silent default",
+  "guard_missing": "log error and surface failure instead of silent default",
+  "root_cause": "config lookup exception swallowed and replaced by silent default because log error and surface failure instead of silent default",
+  "example": "failing filter getter silently enables kid mode blocking content",
+  "fix_example": "log error and surface failure instead of silent default before the failure occurs",
+  "trap": "default explicitly chosen and documented fail-safe behavior",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "BrettKinny/dotty-stackchan",
+    "pr_number": 146,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/BrettKinny/dotty-stackchan/pull/146#discussion_r3361938939 at bridge/dashboard.py:720.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

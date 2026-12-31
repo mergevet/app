@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-long-press-duration-exceeds-tool-timeout",
+  "bank": "production",
+  "language": "Go",
+  "class": "long-press-duration-exceeds-tool-timeout",
+  "category": "concurrency",
+  "trigger": "long press duration exceeds default tool timeout so adb cancelled",
+  "guard_missing": "cap duration below timeout or extend timeout by duration",
+  "root_cause": "long press duration exceeds default tool timeout so adb cancelled because cap duration below timeout or extend timeout by duration",
+  "example": "touch remains stuck pressed after cancelled input swipe",
+  "fix_example": "cap duration below timeout or extend timeout by duration before the failure occurs",
+  "trap": "adb input always completes before timeout cancel",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "uiautodev/uiautodev",
+    "pr_number": 263,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by codeskyblue-agent (NOASSERTION); verbatim comment not stored. Source: https://github.com/uiautodev/uiautodev/pull/263#discussion_r5095870816 at webserver/mcp.go:335.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "protocol-spec"
+    ]
+  }
+}

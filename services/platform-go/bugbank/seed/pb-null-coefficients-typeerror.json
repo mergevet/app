@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-null-coefficients-typeerror",
+  "bank": "production",
+  "language": "Python",
+  "class": "null-coefficients-typeerror",
+  "category": "error-handling",
+  "trigger": "catalog entry has null coefficients list",
+  "guard_missing": "guard null coefficients and raise SystemExit",
+  "root_cause": "catalog entry has null coefficients list because guard null coefficients and raise SystemExit",
+  "example": "slicing None raises TypeError instead clean exit",
+  "fix_example": "guard null coefficients and raise SystemExit before the failure occurs",
+  "trap": "null coefficient entries rejected earlier",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openwatersio/slackwater",
+    "pr_number": 554,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by clarkbw (NOASSERTION); verbatim comment not stored. Source: https://github.com/openwatersio/slackwater/pull/554#discussion_r4664907190 at packages/engine/scripts/gen-foreman.py:64.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

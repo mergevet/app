@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-invalid-bias-masks-error-in-cleanup",
+  "bank": "production",
+  "language": "Python",
+  "class": "invalid-bias-masks-error-in-cleanup",
+  "category": "error-handling",
+  "trigger": "invalid requested bias raises preflight before opening device",
+  "guard_missing": "validate bias targets before entering cleanup error handler",
+  "root_cause": "invalid requested bias raises preflight before opening device because validate bias targets before entering cleanup error handler",
+  "example": "cleanup on unopened controller raises secondary error hiding cause",
+  "fix_example": "validate bias targets before entering cleanup error handler before the failure occurs",
+  "trap": "cleanup safe before device opened",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amachino/qubex",
+    "pr_number": 343,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by msk-ono (Apache-2.0); verbatim comment not stored. Source: https://github.com/amachino/qubex/pull/343#discussion_r3850207404 at src/qubex/external_devices/dc_voltage/controller.py:438.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

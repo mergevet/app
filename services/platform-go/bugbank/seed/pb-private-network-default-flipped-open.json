@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-private-network-default-flipped-open",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "private-network-default-flipped-open",
+  "category": "security",
+  "trigger": "URL safety default changed to allow private network access",
+  "guard_missing": "default deny private addresses unless explicitly opted",
+  "root_cause": "URL safety default changed to allow private network access because default deny private addresses unless explicitly opted",
+  "example": "server-side fetcher now reaches internal metadata addresses by default",
+  "fix_example": "default deny private addresses unless explicitly opted before the failure occurs",
+  "trap": "private network explicitly requested and documented by operator",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Co-Messi/supercut",
+    "pr_number": 12,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Co-Messi (MIT); verbatim comment not stored. Source: https://github.com/Co-Messi/supercut/pull/12#discussion_r3915543878 at src/capture/executor.ts:224.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

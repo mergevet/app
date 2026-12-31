@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-self-registration-with-empty-callback-url",
+  "bank": "production",
+  "language": "Go",
+  "class": "self-registration-with-empty-callback-url",
+  "category": "resource-lifecycle",
+  "trigger": "no gc socket set but register on start defaults true",
+  "guard_missing": "skip self registration when callback url empty",
+  "root_cause": "no gc socket set but register on start defaults true because skip self registration when callback url empty",
+  "example": "empty callback url registered breaking gc to adapter callbacks",
+  "fix_example": "skip self registration when callback url empty before the failure occurs",
+  "trap": "register on start only enabled with socket",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gastownhall/gascity-packs",
+    "pr_number": 45,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/gastownhall/gascity-packs/pull/45#discussion_r3329605455 at slack-mini/adapter/main.go:242.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

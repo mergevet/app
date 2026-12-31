@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-bounds-override-skipped-default-config",
+  "bank": "production",
+  "language": "Go",
+  "class": "bounds-override-skipped-default-config",
+  "category": "api-contract",
+  "trigger": "no harness config supplied so runtime config inherits env bounds",
+  "guard_missing": "apply explicit bounds override on default config path",
+  "root_cause": "no harness config supplied so runtime config inherits env bounds because apply explicit bounds override on default config path",
+  "example": "configured bounds ignored when no harness config passed",
+  "fix_example": "apply explicit bounds override on default config path before the failure occurs",
+  "trap": "default config never carries bounds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wago-org/wago",
+    "pr_number": 719,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jtenner (MPL-2.0); verbatim comment not stored. Source: https://github.com/wago-org/wago/pull/719#discussion_r4230750198 at internal/profcapture/capture.go:471.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

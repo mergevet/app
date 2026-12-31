@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-simctl-failure-cached-five-minutes",
+  "bank": "production",
+  "language": "Go",
+  "class": "simctl-failure-cached-five-minutes",
+  "category": "data-integrity",
+  "trigger": "simctl failure result cached for five minutes ttl",
+  "guard_missing": "do not cache failed simctl result",
+  "root_cause": "simctl failure result cached for five minutes ttl because do not cache failed simctl result",
+  "example": "transient core simulator failure hides simulator models",
+  "fix_example": "do not cache failed simctl result before the failure occurs",
+  "trap": "only successful simctl results cached",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "uiautodev/uiautodev",
+    "pr_number": 250,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by codeskyblue-agent (NOASSERTION); verbatim comment not stored. Source: https://github.com/uiautodev/uiautodev/pull/250#discussion_r5042908552 at webserver/device/ios/ios_simulator.go:286.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

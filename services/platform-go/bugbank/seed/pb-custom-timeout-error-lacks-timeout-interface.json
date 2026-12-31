@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-custom-timeout-error-lacks-timeout-interface",
+  "bank": "production",
+  "language": "Go",
+  "class": "custom-timeout-error-lacks-timeout-interface",
+  "category": "error-handling",
+  "trigger": "plain sentinel used for startup timeout lacks Timeout method",
+  "guard_missing": "wrap with context deadline exceeded or timeout error type",
+  "root_cause": "plain sentinel used for startup timeout lacks Timeout method because wrap with context deadline exceeded or timeout error type",
+  "example": "startup timeout recorded as OTHER error type in metrics",
+  "fix_example": "wrap with context deadline exceeded or timeout error type before the failure occurs",
+  "trap": "error classification only used for debugging display",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Songmu/ghalet",
+    "pr_number": 90,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Songmu/ghalet/pull/90#discussion_r4358894601 at daemon.go:374.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

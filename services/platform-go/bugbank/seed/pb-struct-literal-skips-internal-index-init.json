@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-struct-literal-skips-internal-index-init",
+  "bank": "production",
+  "language": "Go",
+  "class": "struct-literal-skips-internal-index-init",
+  "category": "api-contract",
+  "trigger": "exported struct built literally bypasses New leaving lookup map empty",
+  "guard_missing": "lazily initialize derived indexes or unexport fields",
+  "root_cause": "exported struct built literally bypasses New leaving lookup map empty because lazily initialize derived indexes or unexport fields",
+  "example": "querier built directly returns duplicate sensor names",
+  "fix_example": "lazily initialize derived indexes or unexport fields before the failure occurs",
+  "trap": "type unexported and always constructed via New",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "els0r/goProbe",
+    "pr_number": 550,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by els0r (GPL-2.0); verbatim comment not stored. Source: https://github.com/els0r/goProbe/pull/550#discussion_r4992522140 at plugins/querier/apiclient/querier.go:42.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

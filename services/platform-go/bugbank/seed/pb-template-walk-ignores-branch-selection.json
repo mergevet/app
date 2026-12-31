@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-template-walk-ignores-branch-selection",
+  "bank": "production",
+  "language": "Rust",
+  "class": "template-walk-ignores-branch-selection",
+  "category": "ui-state",
+  "trigger": "recursive contributor search walks all branches ignoring select-first and render-when",
+  "guard_missing": "resolve reference-specific rendered branch instead of raw walk",
+  "root_cause": "recursive contributor search walks all branches ignoring select-first and render-when because resolve reference-specific rendered branch instead of raw walk",
+  "example": "losing select branch contributor chosen producing wrong citation format",
+  "fix_example": "resolve reference-specific rendered branch instead of raw walk before the failure occurs",
+  "trap": "template tree contains single unconditional branch only",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "citum/citum-core",
+    "pr_number": 1290,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/citum/citum-core/pull/1290#discussion_r4218730116 at crates/citum-engine/src/processor/rendering/grouped/core.rs:1759.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

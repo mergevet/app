@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-noncanonical-ipv6-wrong-ban-action",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "noncanonical-ipv6-wrong-ban-action",
+  "category": "api-contract",
+  "trigger": "alert source is expanded or non-canonical ipv6 address",
+  "guard_missing": "canonicalize address before lookup in banned ip map",
+  "root_cause": "alert source is expanded or non-canonical ipv6 address because canonicalize address before lookup in banned ip map",
+  "example": "detail view offers wrong ban action for already banned ipv6",
+  "fix_example": "canonicalize address before lookup in banned ip map before the failure occurs",
+  "trap": "stored alert sources always canonical form",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GilbN/geometrikks",
+    "pr_number": 263,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/GilbN/geometrikks/pull/263#discussion_r4074909849 at resources/components/security/alert-detail-sheet.tsx:102.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

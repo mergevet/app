@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-reopened-archive-reuses-task-id",
+  "bank": "production",
+  "language": "Go",
+  "class": "reopened-archive-reuses-task-id",
+  "category": "data-integrity",
+  "trigger": "reopened sheet manager restarts task ids from sub-1",
+  "guard_missing": "allocate globally unique subagent task ids",
+  "root_cause": "reopened sheet manager restarts task ids from sub-1 because allocate globally unique subagent task ids",
+  "example": "live new task shown as archived read only",
+  "fix_example": "allocate globally unique subagent task ids before the failure occurs",
+  "trap": "task ids unique across archives",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/doro",
+    "pr_number": 463,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/doro/pull/463#discussion_r5104204310 at desktop/subagent_view.go:409.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

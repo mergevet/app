@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-equal-mtime-reported-modified",
+  "bank": "production",
+  "language": "Go",
+  "class": "equal-mtime-reported-modified",
+  "category": "data-integrity",
+  "trigger": "file mtime equals recorded sync time",
+  "guard_missing": "require strict newer mtime before marking modified",
+  "root_cause": "file mtime equals recorded sync time because require strict newer mtime before marking modified",
+  "example": "unchanged file reported modified on coarse timestamp filesystems",
+  "fix_example": "require strict newer mtime before marking modified before the failure occurs",
+  "trap": "files with equal mtime considered modified",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "open-sesam/sesam",
+    "pr_number": 122,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sahib (GPL-3.0); verbatim comment not stored. Source: https://github.com/open-sesam/sesam/pull/122#discussion_r4672188108 at repo/sync.go:236.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

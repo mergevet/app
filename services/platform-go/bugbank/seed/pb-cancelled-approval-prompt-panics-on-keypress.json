@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cancelled-approval-prompt-panics-on-keypress",
+  "bank": "production",
+  "language": "Go",
+  "class": "cancelled-approval-prompt-panics-on-keypress",
+  "category": "concurrency",
+  "trigger": "approval prompt context cancelled while read goroutine blocked",
+  "guard_missing": "discard late key result without dereferencing nil generation",
+  "root_cause": "approval prompt context cancelled while read goroutine blocked because discard late key result without dereferencing nil generation",
+  "example": "user presses any key after host cancels and tui panics",
+  "fix_example": "discard late key result without dereferencing nil generation before the failure occurs",
+  "trap": "cancelled read goroutine stops reading input",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/doro",
+    "pr_number": 463,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/doro/pull/463#discussion_r5104516382 at internal/tui/approval.go:291.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

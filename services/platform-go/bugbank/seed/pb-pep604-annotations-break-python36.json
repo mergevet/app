@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pep604-annotations-break-python36",
+  "bank": "production",
+  "language": "Python",
+  "class": "pep604-annotations-break-python36",
+  "category": "api-contract",
+  "trigger": "set builtin and union annotation syntax used on python 3.6",
+  "guard_missing": "use typing imports compatible with python 3.6",
+  "root_cause": "set builtin and union annotation syntax used on python 3.6 because use typing imports compatible with python 3.6",
+  "example": "importing module raises TypeError on python 3.6",
+  "fix_example": "use typing imports compatible with python 3.6 before the failure occurs",
+  "trap": "python 3.6 supports modern annotation syntax",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openSUSE/openSUSE-release-tools",
+    "pr_number": 3288,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by os-autoinst-review (GPL-2.0); verbatim comment not stored. Source: https://github.com/openSUSE/openSUSE-release-tools/pull/3288#discussion_r4655066724 at gitea_reminder_bot.py:115.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

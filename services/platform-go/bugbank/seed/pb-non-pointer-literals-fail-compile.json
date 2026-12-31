@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-non-pointer-literals-fail-compile",
+  "bank": "production",
+  "language": "Go",
+  "class": "non-pointer-literals-fail-compile",
+  "category": "api-contract",
+  "trigger": "test slice literal uses state access struct values not pointers",
+  "guard_missing": "use pointer literals in state access slice",
+  "root_cause": "test slice literal uses state access struct values not pointers because use pointer literals in state access slice",
+  "example": "test package fails to compile with pointer slice type",
+  "fix_example": "use pointer literals in state access slice before the failure occurs",
+  "trap": "slice element values auto referenced in literals",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "multiversx/mx-chain-notifier-go",
+    "pr_number": 137,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/multiversx/mx-chain-notifier-go/pull/137#discussion_r2883025584 at process/eventsInterceptor_test.go:796.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-replacement-node-bypasses-budget",
+  "bank": "production",
+  "language": "Go",
+  "class": "replacement-node-bypasses-budget",
+  "category": "resource-lifecycle",
+  "trigger": "replacement beside live sibling never takes add slot",
+  "guard_missing": "route replacement nodes through provisioning budget",
+  "root_cause": "replacement beside live sibling never takes add slot because route replacement nodes through provisioning budget",
+  "example": "node bypasses budget contender ranking and foundation",
+  "fix_example": "route replacement nodes through provisioning budget before the failure occurs",
+  "trap": "every new node consumes provisioning slot",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "simplyblock/simplyblock-operator",
+    "pr_number": 1327,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by geoffrey1330 (Apache-2.0); verbatim comment not stored. Source: https://github.com/simplyblock/simplyblock-operator/pull/1327#discussion_r5097508742 at operator/internal/controllers/node/storagenode_controller.go:684.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

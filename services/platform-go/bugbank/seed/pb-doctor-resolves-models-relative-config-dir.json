@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-doctor-resolves-models-relative-config-dir",
+  "bank": "production",
+  "language": "Python",
+  "class": "doctor-resolves-models-relative-config-dir",
+  "category": "api-contract",
+  "trigger": "doctor derives root from config file parent under data dir",
+  "guard_missing": "resolve model assets from repository root not config directory",
+  "root_cause": "doctor derives root from config file parent under data dir because resolve model assets from repository root not config directory",
+  "example": "doctor looks under data models and misses repo models directory",
+  "fix_example": "resolve model assets from repository root not config directory before the failure occurs",
+  "trap": "config directory equals repository root",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "BrettKinny/dotty-stackchan",
+    "pr_number": 136,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/BrettKinny/dotty-stackchan/pull/136#discussion_r3347654386 at scripts/dotty_doctor.py:136.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

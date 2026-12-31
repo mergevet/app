@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-anonymous-desktop-identity-rejected-by-mcp",
+  "bank": "production",
+  "language": "Go",
+  "class": "anonymous-desktop-identity-rejected-by-mcp",
+  "category": "security",
+  "trigger": "desktop single-user identity marked anonymous fails authenticated check",
+  "guard_missing": "allow anonymous local requests for desktop audience or provision token",
+  "root_cause": "desktop single-user identity marked anonymous fails authenticated check because allow anonymous local requests for desktop audience or provision token",
+  "example": "desktop app MCP requests now return unauthorized without token",
+  "fix_example": "allow anonymous local requests for desktop audience or provision token before the failure occurs",
+  "trap": "multi-user server where anonymous access must always be denied",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "uiautodev/uiautodev",
+    "pr_number": 262,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by codeskyblue-agent (NOASSERTION); verbatim comment not stored. Source: https://github.com/uiautodev/uiautodev/pull/262#discussion_r5085757172 at webserver/mcp_identity.go:54.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "protocol-spec"
+    ]
+  }
+}

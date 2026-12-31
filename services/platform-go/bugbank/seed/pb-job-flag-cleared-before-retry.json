@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-job-flag-cleared-before-retry",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "job-flag-cleared-before-retry",
+  "category": "ui-state",
+  "trigger": "plex access run clears running flag before retry begins",
+  "guard_missing": "keep job running flag through retry and cancellation window",
+  "root_cause": "plex access run clears running flag before retry begins because keep job running flag through retry and cancellation window",
+  "example": "jobs page shows idle and cancellation cannot stop running retry",
+  "fix_example": "keep job running flag through retry and cancellation window before the failure occurs",
+  "trap": "retry runs synchronously inside flag scope",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nickelsh1ts/streamarr",
+    "pr_number": 894,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/nickelsh1ts/streamarr/pull/894#discussion_r4503681774 at server/job/schedule.ts:155.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

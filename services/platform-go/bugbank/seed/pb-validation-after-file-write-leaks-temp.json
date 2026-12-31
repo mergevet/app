@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-validation-after-file-write-leaks-temp",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "validation-after-file-write-leaks-temp",
+  "category": "resource-lifecycle",
+  "trigger": "unsupported file extension rejected after writing temp files",
+  "guard_missing": "validate extensions before writing files to disk",
+  "root_cause": "unsupported file extension rejected after writing temp files because validate extensions before writing files to disk",
+  "example": "failed upload leaves orphaned temp files behind",
+  "fix_example": "validate extensions before writing files to disk before the failure occurs",
+  "trap": "temp files only written after validation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lucasx001/password-management",
+    "pr_number": 18,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lucasx001 (unknown); verbatim comment not stored. Source: https://github.com/lucasx001/password-management/pull/18#discussion_r3111732421 at apps/ai-import-service/src/routes/import.routes.ts:88.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

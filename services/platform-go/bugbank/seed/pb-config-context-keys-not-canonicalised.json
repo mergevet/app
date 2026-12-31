@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-config-context-keys-not-canonicalised",
+  "bank": "production",
+  "language": "Go",
+  "class": "config-context-keys-not-canonicalised",
+  "category": "api-contract",
+  "trigger": "hand written context key uses mixed case host",
+  "guard_missing": "canonicalize context keys when loading config",
+  "root_cause": "hand written context key uses mixed case host because canonicalize context keys when loading config",
+  "example": "context lookup misses entries silently ignoring endpoints",
+  "fix_example": "canonicalize context keys when loading config before the failure occurs",
+  "trap": "config keys always canonical lowercase",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "fundament-oss/fundament",
+    "pr_number": 737,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ChielTimmermans (unknown); verbatim comment not stored. Source: https://github.com/fundament-oss/fundament/pull/737#discussion_r4981749670 at functl/pkg/config/config.go:179.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "url-allowlist"
+    ]
+  }
+}

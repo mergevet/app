@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-image-work-combos-misclassified",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "image-work-combos-misclassified",
+  "category": "data-integrity",
+  "trigger": "bare adjective rewrite hits unrelated image and work combinations",
+  "guard_missing": "guard image and work combinations before rewrite",
+  "root_cause": "bare adjective rewrite hits unrelated image and work combinations because guard image and work combinations before rewrite",
+  "example": "unrelated phrases get negative counterpart sentiment",
+  "fix_example": "guard image and work combinations before rewrite before the failure occurs",
+  "trap": "adjective rewrite limited to real patterns",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eliza-research/thenetwork",
+    "pr_number": 29109,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by DasRasyo (MIT); verbatim comment not stored. Source: https://github.com/eliza-research/thenetwork/pull/29109#discussion_r5019298011 at packages/network/src/classify.ts:1727.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

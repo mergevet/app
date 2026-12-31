@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-verify-keeps-fp32-sampling-params",
+  "bank": "production",
+  "language": "Python",
+  "class": "verify-keeps-fp32-sampling-params",
+  "category": "api-contract",
+  "trigger": "bf16 logits verified with fp32 temperature and top p",
+  "guard_missing": "cast verify sampling params to model dtype like decode",
+  "root_cause": "bf16 logits verified with fp32 temperature and top p because cast verify sampling params to model dtype like decode",
+  "example": "verify accepts tokens ordinary decoding drops",
+  "fix_example": "cast verify sampling params to model dtype like decode before the failure occurs",
+  "trap": "decode and verify always use same dtype",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gty111/gLLM",
+    "pr_number": 358,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gty111 (Apache-2.0); verbatim comment not stored. Source: https://github.com/gty111/gLLM/pull/358#discussion_r4726772400 at python/speculative/mtp.py:2602.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python",
+      "token-redaction"
+    ]
+  }
+}

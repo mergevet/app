@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-nudge-filter-removes-user-messages",
+  "bank": "production",
+  "language": "Rust",
+  "class": "retry-nudge-filter-removes-user-messages",
+  "category": "error-handling",
+  "trigger": "user message contains all three retry nudge phrases",
+  "guard_missing": "restrict removal to injected user nudge messages only",
+  "root_cause": "user message contains all three retry nudge phrases because restrict removal to injected user nudge messages only",
+  "example": "legitimate user message dropped from context by filter",
+  "fix_example": "restrict removal to injected user nudge messages only before the failure occurs",
+  "trap": "user never types all three phrases together",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Mesh-LLM/skippy",
+    "pr_number": 668,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by i386 (Apache-2.0); verbatim comment not stored. Source: https://github.com/Mesh-LLM/skippy/pull/668#discussion_r5104691130 at crates/skippy-guardrails/src/compact.rs:102.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

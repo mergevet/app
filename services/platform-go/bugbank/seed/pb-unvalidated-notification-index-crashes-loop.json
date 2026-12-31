@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unvalidated-notification-index-crashes-loop",
+  "bank": "production",
+  "language": "Python",
+  "class": "unvalidated-notification-index-crashes-loop",
+  "category": "error-handling",
+  "trigger": "malformed nixl notification carries out of range item index",
+  "guard_missing": "bounds check item index and ignore invalid notifications",
+  "root_cause": "malformed nixl notification carries out of range item index because bounds check item index and ignore invalid notifications",
+  "example": "stray notification raises index error crashing poll loop",
+  "fix_example": "bounds check item index and ignore invalid notifications before the failure occurs",
+  "trap": "item index always within allocated pool",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gty111/gLLM",
+    "pr_number": 216,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/gty111/gLLM/pull/216#discussion_r3353264242 at gllm/disagg/lm_manager.py:691.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

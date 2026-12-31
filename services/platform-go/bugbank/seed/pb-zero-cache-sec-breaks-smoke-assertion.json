@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zero-cache-sec-breaks-smoke-assertion",
+  "bank": "production",
+  "language": "Python",
+  "class": "zero-cache-sec-breaks-smoke-assertion",
+  "category": "error-handling",
+  "trigger": "smoke script copies overlay with cache disabled",
+  "guard_missing": "disable cache assertion when cache_sec zero",
+  "root_cause": "smoke script copies overlay with cache disabled because disable cache assertion when cache_sec zero",
+  "example": "documented zero cache config fails smoke test",
+  "fix_example": "disable cache assertion when cache_sec zero before the failure occurs",
+  "trap": "smoke assertion adapts to cache disabled",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Fei-Craft/Agent-Bridge",
+    "pr_number": 38,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (MIT); verbatim comment not stored. Source: https://github.com/Fei-Craft/Agent-Bridge/pull/38#discussion_r5067456251 at scripts/smoke_models.py:61.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

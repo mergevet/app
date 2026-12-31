@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-preflight-accepts-not-found-root",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "preflight-accepts-not-found-root",
+  "category": "error-handling",
+  "trigger": "url points to missing page returning 404",
+  "guard_missing": "require successful status not merely below 400 in preflight",
+  "root_cause": "url points to missing page returning 404 because require successful status not merely below 400 in preflight",
+  "example": "missing root passes preflight then fails deep in crawl",
+  "fix_example": "require successful status not merely below 400 in preflight before the failure occurs",
+  "trap": "any four hundred response is fatal",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Co-Messi/supercut",
+    "pr_number": 12,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Co-Messi (MIT); verbatim comment not stored. Source: https://github.com/Co-Messi/supercut/pull/12#discussion_r3915552125 at src/director/generate.ts:121.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-short-name-changes-contributor-matching",
+  "bank": "production",
+  "language": "Rust",
+  "class": "short-name-changes-contributor-matching",
+  "category": "api-contract",
+  "trigger": "short name populated on structured name entries",
+  "guard_missing": "exclude short name from contributor identity comparisons",
+  "root_cause": "short name populated on structured name entries because exclude short name from contributor identity comparisons",
+  "example": "identical full names fail to match after short name added",
+  "fix_example": "exclude short name from contributor identity comparisons before the failure occurs",
+  "trap": "short name never participates in identity",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "citum/citum-core",
+    "pr_number": 1340,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/citum/citum-core/pull/1340#discussion_r4874814500 at crates/citum-schema-data/src/reference/contributor.rs:116.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

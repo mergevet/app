@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-build-requires-parsed-as-dependency-name",
+  "bank": "production",
+  "language": "Go",
+  "class": "build-requires-parsed-as-dependency-name",
+  "category": "api-contract",
+  "trigger": "octave description build requires field lists system libraries",
+  "guard_missing": "ignore build requires field when collecting dependencies",
+  "root_cause": "octave description build requires field lists system libraries because ignore build requires field when collecting dependencies",
+  "example": "packager hint string returned as dependency name",
+  "fix_example": "ignore build requires field when collecting dependencies before the failure occurs",
+  "trap": "build requires contains octave package names",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "git-pkgs/manifests",
+    "pr_number": 222,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by andrew (MIT); verbatim comment not stored. Source: https://github.com/git-pkgs/manifests/pull/222#discussion_r5044663229 at internal/cran/octave.go:40.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

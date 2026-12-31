@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-part-before-join-echo-reopens-buffer",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "part-before-join-echo-reopens-buffer",
+  "category": "error-handling",
+  "trigger": "close buffer while queued join still awaiting echo",
+  "guard_missing": "treat close as cancellation suppressing self join reopen",
+  "root_cause": "close buffer while queued join still awaiting echo because treat close as cancellation suppressing self join reopen",
+  "example": "buffer reopens after part echo leaving closed buffer open",
+  "fix_example": "treat close as cancellation suppressing self join reopen before the failure occurs",
+  "trap": "part only sent after join echo received",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amiantos/lurker",
+    "pr_number": 970,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/amiantos/lurker/pull/970#discussion_r4059132891 at server/services/wsHub.ts:1688.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

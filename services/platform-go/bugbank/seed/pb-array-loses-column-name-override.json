@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-array-loses-column-name-override",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "array-loses-column-name-override",
+  "category": "api-contract",
+  "trigger": "array builds declaration from empty patch",
+  "guard_missing": "carry element column name override into array patch",
+  "root_cause": "array builds declaration from empty patch because carry element column name override into array patch",
+  "example": "array columns ignore explicit legacy name override",
+  "fix_example": "carry element column name override into array patch before the failure occurs",
+  "trap": "array preserves element column name",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "PointOneLabs/Voltis-Framework",
+    "pr_number": 79,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by embluk (Apache-2.0); verbatim comment not stored. Source: https://github.com/PointOneLabs/Voltis-Framework/pull/79#discussion_r3978546396 at packages/voltis-framework/src/modules/Database/Schema/ScalarColumnDefinition.ts:20.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

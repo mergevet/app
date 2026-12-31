@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-chat-inbox-never-refetches",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "chat-inbox-never-refetches",
+  "category": "ui-state",
+  "trigger": "user stays on chat page without selecting conversation",
+  "guard_missing": "poll conversation list or refetch on interval and focus",
+  "root_cause": "user stays on chat page without selecting conversation because poll conversation list or refetch on interval and focus",
+  "example": "new incoming conversations never appear until page reload",
+  "fix_example": "poll conversation list or refetch on interval and focus before the failure occurs",
+  "trap": "selected conversation websocket updates whole inbox",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "TimVanOnckelen/famlin",
+    "pr_number": 521,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TimVanOnckelen (MIT); verbatim comment not stored. Source: https://github.com/TimVanOnckelen/famlin/pull/521#discussion_r4739507351 at web/src/pages/DirectMessagesChatPage.tsx:54.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

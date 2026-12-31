@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-texture-cache-key-omits-format",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "texture-cache-key-omits-format",
+  "category": "data-integrity",
+  "trigger": "same glyph key atlas stored in r8 and rgba8 formats",
+  "guard_missing": "include atlas format in texture cache key",
+  "root_cause": "same glyph key atlas stored in r8 and rgba8 formats because include atlas format in texture cache key",
+  "example": "wrong format texture reused for glyph causing rendering corruption",
+  "fix_example": "include atlas format in texture cache key before the failure occurs",
+  "trap": "one glyph key has single format only",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "crystal-inc/crystal",
+    "pr_number": 24,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/crystal-inc/crystal/pull/24#discussion_r3293040870 at packages/renderer/src/shapes/text/render/TextAtlasService.ts:233.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rich-view-never-set-in-production",
+  "bank": "production",
+  "language": "Go",
+  "class": "rich-view-never-set-in-production",
+  "category": "security",
+  "trigger": "production console event view never constructed",
+  "guard_missing": "populate event view in production projection path",
+  "root_cause": "production console event view never constructed because populate event view in production projection path",
+  "example": "deep view agent steps collapsed into one group unlike desktop",
+  "fix_example": "populate event view in production projection path before the failure occurs",
+  "trap": "production events always carry rich view data",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/doro",
+    "pr_number": 462,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (Apache-2.0); verbatim comment not stored. Source: https://github.com/klarkxy/doro/pull/462#discussion_r5104184021 at internal/console/projection.go:2050.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

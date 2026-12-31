@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-bounds-min-clamp-overrides-zoom",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "bounds-min-clamp-overrides-zoom",
+  "category": "ui-state",
+  "trigger": "valid bounds smaller than one world unit",
+  "guard_missing": "avoid clamping bounds sizes or document zoom cap",
+  "root_cause": "valid bounds smaller than one world unit because avoid clamping bounds sizes or document zoom cap",
+  "example": "zoom capped below requested max scale for tiny bounds",
+  "fix_example": "avoid clamping bounds sizes or document zoom cap before the failure occurs",
+  "trap": "bounds never smaller than one world unit",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "crystal-inc/crystal",
+    "pr_number": 16,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/crystal-inc/crystal/pull/16#discussion_r3288297350 at packages/engine/src/geometry/fitBounds.ts:26.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

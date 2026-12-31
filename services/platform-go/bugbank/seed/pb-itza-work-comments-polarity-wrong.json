@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-itza-work-comments-polarity-wrong",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "itza-work-comments-polarity-wrong",
+  "category": "api-contract",
+  "trigger": "itza meyaj malo and meyaj ma malo work comments",
+  "guard_missing": "add meyaj work subject to unrelated subject guard",
+  "root_cause": "itza meyaj malo and meyaj ma malo work comments because add meyaj work subject to unrelated subject guard",
+  "example": "positive and negative work comments get wrong polarity",
+  "fix_example": "add meyaj work subject to unrelated subject guard before the failure occurs",
+  "trap": "meyaj always refers to counterpart",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eliza-research/thenetwork",
+    "pr_number": 29092,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by DasRasyo (MIT); verbatim comment not stored. Source: https://github.com/eliza-research/thenetwork/pull/29092#discussion_r5018895930 at packages/network/src/classify.ts:1724.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

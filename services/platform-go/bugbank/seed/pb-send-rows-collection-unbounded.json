@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-send-rows-collection-unbounded",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "send-rows-collection-unbounded",
+  "category": "resource-lifecycle",
+  "trigger": "worker reports to lead for weeks with no row limit",
+  "guard_missing": "cap collected rows or paginate across lineage ids",
+  "root_cause": "worker reports to lead for weeks with no row limit because cap collected rows or paginate across lineage ids",
+  "example": "cancel reads megabytes of content slowing session",
+  "fix_example": "cap collected rows or paginate across lineage ids before the failure occurs",
+  "trap": "send histories stay small",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "codecast-sh/codecast",
+    "pr_number": 543,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ashot (MIT); verbatim comment not stored. Source: https://github.com/codecast-sh/codecast/pull/543#discussion_r4965224816 at packages/convex/convex/lib/sendRows.ts:52.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

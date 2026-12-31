@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-single-pass-scrub-reassembles-marker",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "single-pass-scrub-reassembles-marker",
+  "category": "security",
+  "trigger": "untrusted content contains split end marker sequence",
+  "guard_missing": "scrub repeatedly until no marker remains",
+  "root_cause": "untrusted content contains split end marker sequence because scrub repeatedly until no marker remains",
+  "example": "crafted page reassembles end marker and injects trusted instructions",
+  "fix_example": "scrub repeatedly until no marker remains before the failure occurs",
+  "trap": "single pass removes every marker occurrence",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Co-Messi/supercut",
+    "pr_number": 12,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Co-Messi (MIT); verbatim comment not stored. Source: https://github.com/Co-Messi/supercut/pull/12#discussion_r3915540908 at src/director/llm.ts:257.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

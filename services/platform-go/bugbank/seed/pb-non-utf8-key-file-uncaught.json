@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-non-utf8-key-file-uncaught",
+  "bank": "production",
+  "language": "Python",
+  "class": "non-utf8-key-file-uncaught",
+  "category": "error-handling",
+  "trigger": "api key path file contains non utf8 bytes",
+  "guard_missing": "catch unicode decode error alongside authentication and os errors",
+  "root_cause": "api key path file contains non utf8 bytes because catch unicode decode error alongside authentication and os errors",
+  "example": "non utf8 key file crashes client initialization",
+  "fix_example": "catch unicode decode error alongside authentication and os errors before the failure occurs",
+  "trap": "key files always valid utf8 text",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "voyage-ai/voyageai-python",
+    "pr_number": 59,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jasonqiu95 (MIT); verbatim comment not stored. Source: https://github.com/voyage-ai/voyageai-python/pull/59#discussion_r3502369010 at voyageai/_base.py:66.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

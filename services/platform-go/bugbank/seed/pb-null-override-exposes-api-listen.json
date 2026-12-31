@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-null-override-exposes-api-listen",
+  "bank": "production",
+  "language": "Go",
+  "class": "null-override-exposes-api-listen",
+  "category": "security",
+  "trigger": "null override clears shared listen address",
+  "guard_missing": "retain previous value when override is null",
+  "root_cause": "null override clears shared listen address because retain previous value when override is null",
+  "example": "write back defaults to 0.0.0.0 widening exposure",
+  "fix_example": "retain previous value when override is null before the failure occurs",
+  "trap": "override null keeps shared setting",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "takara9/marmot",
+    "pr_number": 860,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/takara9/marmot/pull/860#discussion_r4903463828 at pkg/clusteradm/leave_shared.go:33.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

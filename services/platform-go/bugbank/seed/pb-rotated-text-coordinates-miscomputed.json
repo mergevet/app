@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rotated-text-coordinates-miscomputed",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "rotated-text-coordinates-miscomputed",
+  "category": "ui-state",
+  "trigger": "expand and dispatch on rotated text node selection",
+  "guard_missing": "map coordinates through node transform not axis aligned host rect",
+  "root_cause": "expand and dispatch on rotated text node selection because map coordinates through node transform not axis aligned host rect",
+  "example": "selection position offset wrong for rotated text nodes",
+  "fix_example": "map coordinates through node transform not axis aligned host rect before the failure occurs",
+  "trap": "text nodes always axis aligned with uniform scale",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "crystal-inc/crystal",
+    "pr_number": 20,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/crystal-inc/crystal/pull/20#discussion_r3291279284 at apps/web/src/features/text-editor/selectionDecoration.ts:287. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/crystal-inc/crystal/pull/20#discussion_r3291279253 at apps/web/src/features/text-editor/selectionDecoration.ts:156.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

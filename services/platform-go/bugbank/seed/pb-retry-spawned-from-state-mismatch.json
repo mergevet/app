@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-spawned-from-state-mismatch",
+  "bank": "production",
+  "language": "Rust",
+  "class": "retry-spawned-from-state-mismatch",
+  "category": "error-handling",
+  "trigger": "failed transition respawned immediately whenever state mismatches desired",
+  "guard_missing": "re-trigger only on changed desired state with backoff",
+  "root_cause": "failed transition respawned immediately whenever state mismatches desired because re-trigger only on changed desired state with backoff",
+  "example": "offline host with held lease spawns infinite wake attempts",
+  "fix_example": "re-trigger only on changed desired state with backoff before the failure occurs",
+  "trap": "single transition with explicit scheduled retry delay",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "9SMTM6/shuthost",
+    "pr_number": 50,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-2.0); verbatim comment not stored. Source: https://github.com/9SMTM6/shuthost/pull/50#discussion_r3129167698 at coordinator/src/app/host_control.rs:256. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (GPL-2.0); verbatim comment not stored. Source: https://github.com/9SMTM6/shuthost/pull/48#discussion_r3107246518 at coordinator/src/app/host_control.rs:338.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

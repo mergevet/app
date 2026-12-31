@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cached-slice-association-stale",
+  "bank": "production",
+  "language": "Go",
+  "class": "cached-slice-association-stale",
+  "category": "concurrency",
+  "trigger": "slice looked up before device group write then reused in sync",
+  "guard_missing": "resolve association under lock inside sync path",
+  "root_cause": "slice looked up before device group write then reused in sync because resolve association under lock inside sync path",
+  "example": "concurrent update associates device group with stale slice",
+  "fix_example": "resolve association under lock inside sync path before the failure occurs",
+  "trap": "slice unchanged between lookup and sync",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "omec-project/webconsole",
+    "pr_number": 574,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/omec-project/webconsole/pull/574#discussion_r4039703716 at configapi/device_group_helpers.go:130.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

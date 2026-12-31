@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-kv-head-dim-mismatch-not-rejected",
+  "bank": "production",
+  "language": "Python",
+  "class": "kv-head-dim-mismatch-not-rejected",
+  "category": "api-contract",
+  "trigger": "query head dim 128 with kv head dim 64 passes check",
+  "guard_missing": "require kv head dim equal query head dim in validation",
+  "root_cause": "require kv head dim equal query head dim in validation leaves query head dim 128 with kv head dim 64",
+  "example": "kernel reads wrong rows or beyond local allocation",
+  "fix_example": "require kv head dim equal query head dim in validation before the failure occurs",
+  "trap": "kv and query head dims always equal",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AMD-AGI/Primus-Turbo",
+    "pr_number": 696,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/AMD-AGI/Primus-Turbo/pull/696#discussion_r4693533534 at primus_turbo/pytorch/ops/attention/agkv/attention_agkv.py:366.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-file-stat-after-dialog-crashes-handler",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "file-stat-after-dialog-crashes-handler",
+  "category": "error-handling",
+  "trigger": "selected file deleted before statSync call throws inside IPC handler",
+  "guard_missing": "wrap stat in try catch or use async stat",
+  "root_cause": "selected file deleted before statSync call throws inside IPC handler because wrap stat in try catch or use async stat",
+  "example": "file removed between picker return and stat crashes import handler",
+  "fix_example": "wrap stat in try catch or use async stat before the failure occurs",
+  "trap": "file system guaranteed unchanged during dialog selection",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lucasx001/password-management",
+    "pr_number": 17,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lucasx001 (unknown); verbatim comment not stored. Source: https://github.com/lucasx001/password-management/pull/17#discussion_r3106724799 at apps/desktop/electron/main.ts:295. Merged near-duplicate pattern: Generalized pattern from public PR review comment by lucasx001 (unknown); verbatim comment not stored. Source: https://github.com/lucasx001/password-management/pull/17#discussion_r3106769112 at apps/desktop/electron/main.ts:280.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

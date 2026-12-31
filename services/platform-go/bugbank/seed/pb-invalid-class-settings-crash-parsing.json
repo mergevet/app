@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-invalid-class-settings-crash-parsing",
+  "bank": "production",
+  "language": "Python",
+  "class": "invalid-class-settings-crash-parsing",
+  "category": "api-contract",
+  "trigger": "json settings list contains string or object without rule",
+  "guard_missing": "validate each class entry and fall back to default classes",
+  "root_cause": "json settings list contains string or object without rule because validate each class entry and fall back to default classes",
+  "example": "malformed settings crash get classes with type or key error",
+  "fix_example": "validate each class entry and fall back to default classes before the failure occurs",
+  "trap": "any json list is valid class configuration",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ActivityWatch/aw-client",
+    "pr_number": 182,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TimeToBuildBob (MPL-2.0); verbatim comment not stored. Source: https://github.com/ActivityWatch/aw-client/pull/182#discussion_r4940621525 at aw_client/classes.py:1.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-trailing-protocol-bytes-accepted",
+  "bank": "production",
+  "language": "Rust",
+  "class": "trailing-protocol-bytes-accepted",
+  "category": "api-contract",
+  "trigger": "parser does not check position equals body length",
+  "guard_missing": "reject message with unconsumed trailing bytes",
+  "root_cause": "parser does not check position equals body length because reject message with unconsumed trailing bytes",
+  "example": "malformed message accepted silently",
+  "fix_example": "reject message with unconsumed trailing bytes before the failure occurs",
+  "trap": "all body bytes must be consumed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wycats/bootc",
+    "pr_number": 132,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/wycats/bootc/pull/132#discussion_r2820426859 at bkt/src/daemon/protocol.rs:216.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust",
+      "protocol-spec"
+    ]
+  }
+}

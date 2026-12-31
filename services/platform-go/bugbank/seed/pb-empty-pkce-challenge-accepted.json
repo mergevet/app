@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-pkce-challenge-accepted",
+  "bank": "production",
+  "language": "Go",
+  "class": "empty-pkce-challenge-accepted",
+  "category": "security",
+  "trigger": "s256 challenge of empty string passes validation",
+  "guard_missing": "reject empty code challenge values",
+  "root_cause": "s256 challenge of empty string passes validation because reject empty code challenge values",
+  "example": "code redeemed without verifier for empty challenge",
+  "fix_example": "reject empty code challenge values before the failure occurs",
+  "trap": "empty challenge rejected at authorization",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ymmt2005/goint",
+    "pr_number": 27,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/ymmt2005/goint/pull/27#discussion_r5094410151 at examples/codeflow/server.go:95.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

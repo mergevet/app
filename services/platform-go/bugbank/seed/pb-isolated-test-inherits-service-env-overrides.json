@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-isolated-test-inherits-service-env-overrides",
+  "bank": "production",
+  "language": "Python",
+  "class": "isolated-test-inherits-service-env-overrides",
+  "category": "api-contract",
+  "trigger": "isolated subprocess inherits ambient service URL and token variables",
+  "guard_missing": "scrub overriding service environment variables before spawning subprocess",
+  "root_cause": "isolated subprocess inherits ambient service URL and token variables because scrub overriding service environment variables before spawning subprocess",
+  "example": "smoke script connects real hub instead of temporary local registry",
+  "fix_example": "scrub overriding service environment variables before spawning subprocess before the failure occurs",
+  "trap": "ambient environment intentionally propagated and documented",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Fei-Craft/Agent-Bridge",
+    "pr_number": 45,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (MIT); verbatim comment not stored. Source: https://github.com/Fei-Craft/Agent-Bridge/pull/45#discussion_r5067803126 at scripts/smoke_models.py:49.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python",
+      "protocol-spec"
+    ]
+  }
+}

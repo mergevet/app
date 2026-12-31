@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zero-discards-config-underflows-subtraction",
+  "bank": "production",
+  "language": "Rust",
+  "class": "zero-discards-config-underflows-subtraction",
+  "category": "error-handling",
+  "trigger": "discards configured zero then first discard subtracts one underflowing",
+  "guard_missing": "validate discards positive or guard subtraction",
+  "root_cause": "discards configured zero then first discard subtracts one underflowing because validate discards positive or guard subtraction",
+  "example": "external caller setting discards zero panics debug build on discard",
+  "fix_example": "validate discards positive or guard subtraction before the failure occurs",
+  "trap": "set_discards rejects zero and negative values",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "evanofslack/balatro-rs",
+    "pr_number": 46,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/evanofslack/balatro-rs/pull/46#discussion_r3687412156 at core/src/joker.rs:721.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

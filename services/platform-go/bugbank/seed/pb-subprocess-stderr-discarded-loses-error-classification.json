@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-subprocess-stderr-discarded-loses-error-classification",
+  "bank": "production",
+  "language": "Go",
+  "class": "subprocess-stderr-discarded-loses-error-classification",
+  "category": "error-handling",
+  "trigger": "helper stderr discarded so transient filesystem error misclassified not retryable",
+  "guard_missing": "capture stderr and classify errors from diagnostics",
+  "root_cause": "helper stderr discarded so transient filesystem error misclassified not retryable because capture stderr and classify errors from diagnostics",
+  "example": "EIO release failure gets no cleanup retry and only exit status shown",
+  "fix_example": "capture stderr and classify errors from diagnostics before the failure occurs",
+  "trap": "helper stderr never contains actionable error detail",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Songmu/ghalet",
+    "pr_number": 80,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Songmu/ghalet/pull/80#discussion_r4349725785 at runner_user.go:156.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

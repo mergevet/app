@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-claim-timestamp-reset-on-skip",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "claim-timestamp-reset-on-skip",
+  "category": "concurrency",
+  "trigger": "claim stamps claimed_at even when row later skipped",
+  "guard_missing": "stamp claim time only after skip checks pass",
+  "root_cause": "claim stamps claimed_at even when row later skipped because stamp claim time only after skip checks pass",
+  "example": "skipped rows look newly claimed and lose age",
+  "fix_example": "stamp claim time only after skip checks pass before the failure occurs",
+  "trap": "claimed_at reflects actual claim only",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "codecast-sh/codecast",
+    "pr_number": 543,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ashot (MIT); verbatim comment not stored. Source: https://github.com/codecast-sh/codecast/pull/543#discussion_r4965224776 at packages/convex/convex/pendingMessages.ts:345.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

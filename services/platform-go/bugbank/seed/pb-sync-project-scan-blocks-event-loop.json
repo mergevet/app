@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sync-project-scan-blocks-event-loop",
+  "bank": "production",
+  "language": "Python",
+  "class": "sync-project-scan-blocks-event-loop",
+  "category": "concurrency",
+  "trigger": "project args prepare runs sync inside async spawn",
+  "guard_missing": "run file scans and lock polling off event loop",
+  "root_cause": "project args prepare runs sync inside async spawn because run file scans and lock polling off event loop",
+  "example": "all sessions freeze during project scan",
+  "fix_example": "run file scans and lock polling off event loop before the failure occurs",
+  "trap": "spawn does not block event loop",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Fei-Craft/Agent-Bridge",
+    "pr_number": 50,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (MIT); verbatim comment not stored. Source: https://github.com/Fei-Craft/Agent-Bridge/pull/50#discussion_r5067894548 at src/agent_bridge/antigravity_projects.py:388.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

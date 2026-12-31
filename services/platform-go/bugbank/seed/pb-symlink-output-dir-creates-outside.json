@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-symlink-output-dir-creates-outside",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "symlink-output-dir-creates-outside",
+  "category": "security",
+  "trigger": "mkdir follows workspace symlink before confinement check",
+  "guard_missing": "check confinement before creating directories",
+  "root_cause": "mkdir follows workspace symlink before confinement check because check confinement before creating directories",
+  "example": "directories created outside workspace via symlink",
+  "fix_example": "check confinement before creating directories before the failure occurs",
+  "trap": "destination validated before mkdir",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 163,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/163#discussion_r5076444919 at plugins/dsh-newapi/src/host/media-operations.ts:202.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

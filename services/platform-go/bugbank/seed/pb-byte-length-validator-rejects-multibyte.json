@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-byte-length-validator-rejects-multibyte",
+  "bank": "production",
+  "language": "Go",
+  "class": "byte-length-validator-rejects-multibyte",
+  "category": "api-contract",
+  "trigger": "attribute value contains four hundred japanese characters",
+  "guard_missing": "count unicode characters instead of bytes or use rune validator",
+  "root_cause": "attribute value contains four hundred japanese characters because count unicode characters instead of bytes or use rune validator",
+  "example": "plan rejects value that api accepts as within length limit",
+  "fix_example": "count unicode characters instead of bytes or use rune validator before the failure occurs",
+  "trap": "length limit counts characters not bytes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Infisical/terraform-provider-infisical",
+    "pr_number": 428,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by carlosmonastyrski (MPL-2.0); verbatim comment not stored. Source: https://github.com/Infisical/terraform-provider-infisical/pull/428#discussion_r4800724111 at internal/provider/resource/cert_manager_certificate.go:391.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

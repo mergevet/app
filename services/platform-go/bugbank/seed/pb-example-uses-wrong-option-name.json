@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-example-uses-wrong-option-name",
+  "bank": "production",
+  "language": "Python",
+  "class": "example-uses-wrong-option-name",
+  "category": "api-contract",
+  "trigger": "example config sets enhanced multihop depth option",
+  "guard_missing": "rename to enhanced multihop max depth supported option",
+  "root_cause": "example config sets enhanced multihop depth option because rename to enhanced multihop max depth supported option",
+  "example": "user example silently uses plugin default depth instead",
+  "fix_example": "rename to enhanced multihop max depth supported option before the failure occurs",
+  "trap": "example option names always match defined options",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ansible-collections/servicenow.itsm",
+    "pr_number": 567,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ronger4 (GPL-3.0); verbatim comment not stored. Source: https://github.com/ansible-collections/servicenow.itsm/pull/567#discussion_r3765975815 at plugins/inventory/now.py:663.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

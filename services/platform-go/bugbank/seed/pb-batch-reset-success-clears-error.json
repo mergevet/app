@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-batch-reset-success-clears-error",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "batch-reset-success-clears-error",
+  "category": "data-integrity",
+  "trigger": "later successful write clears earlier failed write error",
+  "guard_missing": "reset error state only after whole batch succeeds",
+  "root_cause": "later successful write clears earlier failed write error because reset error state only after whole batch succeeds",
+  "example": "partial font reset failure hidden from user",
+  "fix_example": "reset error state only after whole batch succeeds before the failure occurs",
+  "trap": "batch reset reports every failed role",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klarkxy/dsh-plugins",
+    "pr_number": 162,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by margorita114514 (NOASSERTION); verbatim comment not stored. Source: https://github.com/klarkxy/dsh-plugins/pull/162#discussion_r5076424120 at plugins/dsh-font/src/client.tsx:430.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

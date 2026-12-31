@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-test-config-path-resolved-wrong",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "test-config-path-resolved-wrong",
+  "category": "api-contract",
+  "trigger": "test runner compiled to test out directory",
+  "guard_missing": "resolve config relative to package root not compiled dirname",
+  "root_cause": "test runner compiled to test out directory because resolve config relative to package root not compiled dirname",
+  "example": "workspace config points to nonexistent nested test directory",
+  "fix_example": "resolve config relative to package root not compiled dirname before the failure occurs",
+  "trap": "compiled output stays beside source test folder",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "htmlhint/vscode-htmlhint",
+    "pr_number": 379,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/htmlhint/vscode-htmlhint/pull/379#discussion_r3035071358 at test/runTest.ts:43.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

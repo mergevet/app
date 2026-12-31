@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-agents-heading-misattributed-to-cwd-file",
+  "bank": "production",
+  "language": "Go",
+  "class": "agents-heading-misattributed-to-cwd-file",
+  "category": "api-contract",
+  "trigger": "agents instruction heading names session working directory",
+  "guard_missing": "record heading as directory instructions not cwd agents file",
+  "root_cause": "agents instruction heading names session working directory because record heading as directory instructions not cwd agents file",
+  "example": "observations claim cwd agents md exists when missing",
+  "fix_example": "record heading as directory instructions not cwd agents file before the failure occurs",
+  "trap": "cwd always has agents md file",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "infracost/dram",
+    "pr_number": 26,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by aliscott (Apache-2.0); verbatim comment not stored. Source: https://github.com/infracost/dram/pull/26#discussion_r5000559423 at internal/sessions/observations.go:75.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

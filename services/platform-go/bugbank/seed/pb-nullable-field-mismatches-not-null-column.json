@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nullable-field-mismatches-not-null-column",
+  "bank": "production",
+  "language": "Rust",
+  "class": "nullable-field-mismatches-not-null-column",
+  "category": "api-contract",
+  "trigger": "struct marks column optional while migration declares column not null",
+  "guard_missing": "align migration nullability with struct field type",
+  "root_cause": "struct marks column optional while migration declares column not null because align migration nullability with struct field type",
+  "example": "sqlx compile-time query verification fails for last_online column",
+  "fix_example": "align migration nullability with struct field type before the failure occurs",
+  "trap": "columns nullable in production schema differing from migration",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "9SMTM6/shuthost",
+    "pr_number": 45,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-2.0); verbatim comment not stored. Source: https://github.com/9SMTM6/shuthost/pull/45#discussion_r3064575837 at coordinator/src/app/db.rs:50.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

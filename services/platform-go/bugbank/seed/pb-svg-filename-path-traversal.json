@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-svg-filename-path-traversal",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "svg-filename-path-traversal",
+  "category": "security",
+  "trigger": "url filename joined into svg folder unsanitized",
+  "guard_missing": "reject path separators and traversal in filename",
+  "root_cause": "url filename joined into svg folder unsanitized because reject path separators and traversal in filename",
+  "example": "request reads file outside svg folder",
+  "fix_example": "reject path separators and traversal in filename before the failure occurs",
+  "trap": "joined filename stays inside svg folder",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "piovium/genius-invokation",
+    "pr_number": 718,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/piovium/genius-invokation/pull/718#discussion_r3233680270 at packages/web-ui-core/scripts/svg_render.ts:36.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "url-allowlist"
+    ]
+  }
+}

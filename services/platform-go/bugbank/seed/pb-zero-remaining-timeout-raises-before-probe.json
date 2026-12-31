@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zero-remaining-timeout-raises-before-probe",
+  "bank": "production",
+  "language": "Python",
+  "class": "zero-remaining-timeout-raises-before-probe",
+  "category": "api-contract",
+  "trigger": "zero or negative computed remaining budget validated raising ValueError before probe",
+  "guard_missing": "allow zero budget single probe or document positive-only contract",
+  "root_cause": "allow zero budget single probe or document positive-only contract leaves zero or negative computed remaining budget validated raising ValueError",
+  "example": "caller passing deadline minus now zero gets ValueError though server running",
+  "fix_example": "allow zero budget single probe or document positive-only contract before the failure occurs",
+  "trap": "timeout zero explicitly invalid by public signature",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ActivityWatch/aw-client",
+    "pr_number": 140,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TimeToBuildBob (MPL-2.0); verbatim comment not stored. Source: https://github.com/ActivityWatch/aw-client/pull/140#discussion_r5051824482 at aw_client/client.py:719.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

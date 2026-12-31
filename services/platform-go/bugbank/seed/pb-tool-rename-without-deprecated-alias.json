@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-tool-rename-without-deprecated-alias",
+  "bank": "production",
+  "language": "Go",
+  "class": "tool-rename-without-deprecated-alias",
+  "category": "api-contract",
+  "trigger": "registered tool renamed dropping old name without compatibility alias",
+  "guard_missing": "keep old name as deprecated alias for one release",
+  "root_cause": "registered tool renamed dropping old name without compatibility alias because keep old name as deprecated alias for one release",
+  "example": "existing client calling list_available_devices receives unknown tool error",
+  "fix_example": "keep old name as deprecated alias for one release before the failure occurs",
+  "trap": "tool not yet released or documented as unstable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "uiautodev/uiautodev",
+    "pr_number": 263,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by codeskyblue-agent (NOASSERTION); verbatim comment not stored. Source: https://github.com/uiautodev/uiautodev/pull/263#discussion_r5095114086 at webserver/mcp.go:966.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "protocol-spec"
+    ]
+  }
+}

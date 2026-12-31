@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-removed-config-key-breaks-loading",
+  "bank": "production",
+  "language": "Python",
+  "class": "removed-config-key-breaks-loading",
+  "category": "api-contract",
+  "trigger": "existing yaml contains released dc voltage parameter",
+  "guard_missing": "keep deprecated parser support for old config key",
+  "root_cause": "existing yaml contains released dc voltage parameter because keep deprecated parser support for old config key",
+  "example": "config loader initialization fails on shipped example files",
+  "fix_example": "keep deprecated parser support for old config key before the failure occurs",
+  "trap": "old config keys never shipped",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amachino/qubex",
+    "pr_number": 343,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by msk-ono (Apache-2.0); verbatim comment not stored. Source: https://github.com/amachino/qubex/pull/343#discussion_r3733407318 at src/qubex/system/control_parameter_defaults.py:261.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

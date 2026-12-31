@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unknown-head-state-renders-editable",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unknown-head-state-renders-editable",
+  "category": "ui-state",
+  "trigger": "head check failure maps state to Current enabling apply edits",
+  "guard_missing": "treat unknown head state as not editable blocking apply",
+  "root_cause": "head check failure maps state to Current enabling apply edits because treat unknown head state as not editable blocking apply",
+  "example": "failed head check still permits update based on unchecked reading",
+  "fix_example": "treat unknown head state as not editable blocking apply before the failure occurs",
+  "trap": "head check failure already blocks refresh explicitly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Apibim-com/BeamCraft",
+    "pr_number": 735,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/Apibim-com/BeamCraft/pull/735#discussion_r4413419655 at apps/beamcraft-ui/src/app.rs:1486.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-truncation-false-no-error",
+  "bank": "production",
+  "language": "Python",
+  "class": "truncation-false-no-error",
+  "category": "api-contract",
+  "trigger": "truncation false accepts over length input",
+  "guard_missing": "reject over length input like hosted api",
+  "root_cause": "truncation false accepts over length input because reject over length input like hosted api",
+  "example": "over length input silently truncated instead error",
+  "fix_example": "reject over length input like hosted api before the failure occurs",
+  "trap": "over length input raises request error",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "voyage-ai/voyageai-python",
+    "pr_number": 59,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jasonqiu95 (MIT); verbatim comment not stored. Source: https://github.com/voyage-ai/voyageai-python/pull/59#discussion_r3502368838 at voyageai/local/sentence_transformer_backend.py:160.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

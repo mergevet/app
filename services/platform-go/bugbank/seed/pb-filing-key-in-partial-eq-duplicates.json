@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-filing-key-in-partial-eq-duplicates",
+  "bank": "production",
+  "language": "Rust",
+  "class": "filing-key-in-partial-eq-duplicates",
+  "category": "api-contract",
+  "trigger": "sort as key added only to original script name",
+  "guard_missing": "exclude filing metadata from display equivalence comparison",
+  "root_cause": "sort as key added only to original script name because exclude filing metadata from display equivalence comparison",
+  "example": "pattern renders duplicated jane smith jane smith instead one",
+  "fix_example": "exclude filing metadata from display equivalence comparison before the failure occurs",
+  "trap": "sort only metadata never changes rendered names",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "citum/citum-core",
+    "pr_number": 1356,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/citum/citum-core/pull/1356#discussion_r5077195668 at crates/citum-schema-data/src/reference/contributor.rs:108.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

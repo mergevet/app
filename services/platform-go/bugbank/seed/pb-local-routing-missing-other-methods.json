@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-local-routing-missing-other-methods",
+  "bank": "production",
+  "language": "Python",
+  "class": "local-routing-missing-other-methods",
+  "category": "api-contract",
+  "trigger": "api key optional routing applied only to embed",
+  "guard_missing": "apply local routing to all api methods",
+  "root_cause": "api key optional routing applied only to embed because apply local routing to all api methods",
+  "example": "other methods fail when api key is none",
+  "fix_example": "apply local routing to all api methods before the failure occurs",
+  "trap": "every method supports keyless local routing",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "voyage-ai/voyageai-python",
+    "pr_number": 59,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jasonqiu95 (MIT); verbatim comment not stored. Source: https://github.com/voyage-ai/voyageai-python/pull/59#discussion_r3415507293 at voyageai/_base.py:65.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

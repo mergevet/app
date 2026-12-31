@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-lock-released-before-upsert-commits",
+  "bank": "production",
+  "language": "Go",
+  "class": "lock-released-before-upsert-commits",
+  "category": "concurrency",
+  "trigger": "handler returns releasing subscriber lock while amData upsert pending",
+  "guard_missing": "wait for upsert outcome before releasing lock",
+  "root_cause": "handler returns releasing subscriber lock while amData upsert pending because wait for upsert outcome before releasing lock",
+  "example": "delete sees absent amData removes credential then late upsert causes conflict",
+  "fix_example": "wait for upsert outcome before releasing lock before the failure occurs",
+  "trap": "upsert commits before lock released",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "omec-project/webconsole",
+    "pr_number": 601,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2026-12-31T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/omec-project/webconsole/pull/601#discussion_r4299381747 at configapi/subscriber_helpers.go:111.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}
