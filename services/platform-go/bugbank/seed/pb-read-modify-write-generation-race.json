@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-read-modify-write-generation-race",
+  "bank": "production",
+  "language": "Go",
+  "class": "read-modify-write-generation-race",
+  "category": "concurrency",
+  "trigger": "concurrent snapshot requests read same generation and patch same value",
+  "guard_missing": "optimistic concurrency with resource version retry",
+  "root_cause": "Concurrent snapshot requests read the same generation and patch the same value without conflict detection",
+  "example": "two concurrent snapshot requests coalesce one silently lost",
+  "fix_example": "Use optimistic concurrency with a resource version precondition and retry on conflict",
+  "trap": "generation assigned atomically server-side",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rancher/rancher-ai-mcp",
+    "pr_number": 191,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rancher/rancher-ai-mcp/pull/191#discussion_r4548132077 at pkg/toolsets/provisioning/create_cluster_snapshot.go:108.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-notice-format-used-for-all-severities",
+  "bank": "production",
+  "language": "Go",
+  "class": "notice-format-used-for-all-severities",
+  "category": "ui-state",
+  "trigger": "info or error logger emits line through shared prefix setup",
+  "guard_missing": "use severity specific format per logger level",
+  "root_cause": "Info or error logger emits lines through the shared notice prefix setup",
+  "example": "error logs show notice prefix breaking severity greps",
+  "fix_example": "Use a severity-specific format per logger level",
+  "trap": "all handlers share single notice severity by design",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SUSE/saptune",
+    "pr_number": 127,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by angelabriel (GPL-3.0); verbatim comment not stored. Source: https://github.com/SUSE/saptune/pull/127#discussion_r1679904550 at system/logging.go:45.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

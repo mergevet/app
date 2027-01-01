@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-vpn-cert-expiry-unwarned",
+  "bank": "production",
+  "language": "Go",
+  "class": "vpn-cert-expiry-unwarned",
+  "category": "security",
+  "trigger": "VPN server certificate close to one year expiry",
+  "guard_missing": "warn from renew command not only apply",
+  "root_cause": "VPN server certificate is close to its one-year expiry",
+  "example": "VPN stops for everyone after one year",
+  "fix_example": "Warn from the renew command, not only apply",
+  "trap": "clusters with SD always run apply",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sighupio/furyctl",
+    "pr_number": 847,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ralgozino (Apache-2.0); verbatim comment not stored. Source: https://github.com/sighupio/furyctl/pull/847#discussion_r5099037032 at cmd/create/vpnclient.go:88.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

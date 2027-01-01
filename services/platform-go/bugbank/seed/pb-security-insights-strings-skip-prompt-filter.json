@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-security-insights-strings-skip-prompt-filter",
+  "bank": "production",
+  "language": "Go",
+  "class": "security-insights-strings-skip-prompt-filter",
+  "category": "security",
+  "trigger": "insights name and comment enter prompt without control filtering",
+  "guard_missing": "run insights fields through same text sanitizer",
+  "root_cause": "Insights name and comment reach the prompt without the central control-text filtering",
+  "example": "malicious insights file injects instructions into assessment prompt",
+  "fix_example": "Run insights fields through the same text sanitizer",
+  "trap": "model treats all packet content as untrusted",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ossf/pvtr-github-repo-scanner",
+    "pr_number": 480,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jmeridth (Apache-2.0); verbatim comment not stored. Source: https://github.com/ossf/pvtr-github-repo-scanner/pull/480#discussion_r4052437976 at evaluation_plans/osps/sec_assessment/steps.go:705.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-revert-cross-family-500",
+  "bank": "production",
+  "language": "Python",
+  "class": "revert-cross-family-500",
+  "category": "error-handling",
+  "trigger": "version pipeline belongs to other family",
+  "guard_missing": "handle ValueError or relax family check",
+  "root_cause": "Version pipeline belongs to another family",
+  "example": "revert chatbot version returns 500",
+  "fix_example": "Handle ValueError or relax the family check",
+  "trap": "revert_to_version kept family check",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dimagi/open-chat-studio",
+    "pr_number": 5052,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by snopoke (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/dimagi/open-chat-studio/pull/5052#discussion_r4900141265 at apps/experiments/versioning.py:842.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

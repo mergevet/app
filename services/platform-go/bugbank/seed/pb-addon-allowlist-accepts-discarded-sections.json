@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-addon-allowlist-accepts-discarded-sections",
+  "bank": "production",
+  "language": "Go",
+  "class": "addon-allowlist-accepts-discarded-sections",
+  "category": "api-contract",
+  "trigger": "base image addon carries osrel or linux or initrd section",
+  "guard_missing": "reject payload sections addon rebuild cannot reproduce",
+  "root_cause": "Base image addon carries osrel, linux, or initrd section",
+  "example": "addon with empty command line dropped entirely after rebuild",
+  "fix_example": "Reject payload sections the addon rebuild cannot reproduce",
+  "trap": "addon rebuild preserves every section accepted by allowlist",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/azure-linux-image-tools",
+    "pr_number": 997,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/azure-linux-image-tools/pull/997#discussion_r4623395731 at toolkit/tools/pkg/imagecustomizerlib/ukilayout.go:192. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/azure-linux-image-tools/pull/997#discussion_r4622907436 at toolkit/tools/pkg/imagecustomizerlib/ukilayout.go:133.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

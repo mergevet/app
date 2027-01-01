@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-csv-crashes-benchmark-collect",
+  "bank": "production",
+  "language": "Python",
+  "class": "missing-csv-crashes-benchmark-collect",
+  "category": "error-handling",
+  "trigger": "old criterion results directory lacks exported raw csv file",
+  "guard_missing": "skip or report directories without raw csv results",
+  "root_cause": "Old criterion results directory lacks the exported raw CSV file",
+  "example": "benchmark script crashes with file not found collecting results",
+  "fix_example": "Skip or report directories without raw CSV results",
+  "trap": "criterion always exports raw csv into new results directory",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "martinjonsson01/recs",
+    "pr_number": 115,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by EdvinNilsson (unknown); verbatim comment not stored. Source: https://github.com/martinjonsson01/recs/pull/115#discussion_r1181227408 at benchmarking/bench_n_body.py:87.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

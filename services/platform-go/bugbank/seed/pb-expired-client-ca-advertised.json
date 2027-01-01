@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-expired-client-ca-advertised",
+  "bank": "production",
+  "language": "Go",
+  "class": "expired-client-ca-advertised",
+  "category": "data-integrity",
+  "trigger": "requireClientTLS off and client CA expires",
+  "guard_missing": "check clientCAProblem before publishing details",
+  "root_cause": "requireClientTLS is off and the client CA expires",
+  "example": "endpoint available though handshakes fail",
+  "fix_example": "Check clientCAProblem before publishing details",
+  "trap": "disabling requirement skips CA expiry",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "seatgeek/buildkit-operator",
+    "pr_number": 175,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/seatgeek/buildkit-operator/pull/175#discussion_r4495281859 at internal/controllers/buildkit/reconciler.go:167.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

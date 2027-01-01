@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-decrypt-failure-continues-silently",
+  "bank": "production",
+  "language": "Rust",
+  "class": "decrypt-failure-continues-silently",
+  "category": "security",
+  "trigger": "signing package message fails decrypt and only warning logged",
+  "guard_missing": "abort on decrypt failure like commitments path",
+  "root_cause": "Signing package message decrypt failure only logs a warning and continues",
+  "example": "corrupted signing package ignored with peer still waiting",
+  "fix_example": "Abort on decrypt failure like the commitments path",
+  "trap": "decrypt failures validated earlier at transport",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "o1-labs/mina-multi-sig",
+    "pr_number": 194,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by scaraven (Apache-2.0); verbatim comment not stored. Source: https://github.com/o1-labs/mina-multi-sig/pull/194#discussion_r3240118132 at mina-frost-client/src/coordinator/comms/http.rs:138.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

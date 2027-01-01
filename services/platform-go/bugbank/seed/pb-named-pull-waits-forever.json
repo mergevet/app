@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-named-pull-waits-forever",
+  "bank": "production",
+  "language": "Go",
+  "class": "named-pull-waits-forever",
+  "category": "error-handling",
+  "trigger": "GitHub Actions pull names auto-update-off service",
+  "guard_missing": "apply release age only with auto-update enabled",
+  "root_cause": "GitHub Actions pull names an auto-update-off service",
+  "example": "update stays WAITING with nothing to finish",
+  "fix_example": "Apply release age only with auto-update enabled",
+  "trap": "polling or recheck finishes waiting update",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OrcaCD/orca-cd",
+    "pr_number": 683,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by maximbigler (MIT); verbatim comment not stored. Source: https://github.com/OrcaCD/orca-cd/pull/683#discussion_r4988693517 at backend/internal/agent/docker/release_age.go:87.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

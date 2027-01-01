@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-async-kill-before-wait-pipe-leak",
+  "bank": "production",
+  "language": "Go",
+  "class": "async-kill-before-wait-pipe-leak",
+  "category": "resource-lifecycle",
+  "trigger": "command start fails then process killed asynchronously before wait",
+  "guard_missing": "wait after kill and close both remaining pipes",
+  "root_cause": "Command start fails, then an asynchronous kill runs before wait, leaving both pipes unclosed",
+  "example": "failed git cat-file spawn leaks stdout pipe descriptors",
+  "fix_example": "Wait after kill and close both remaining pipes",
+  "trap": "kill is synchronous or pipes closed by exec wrapper",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "steffen/git-metrics",
+    "pr_number": 112,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/steffen/git-metrics/pull/112#discussion_r2722425894 at pkg/git/git.go:174. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/steffen/git-metrics/pull/112#discussion_r2722246584 at pkg/git/git.go:163. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/steffen/git-metrics/pull/112#discussion_r2722425879 at pkg/git/git.go:172.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

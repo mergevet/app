@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-result-slot-chosen-from-visible-tab",
+  "bank": "production",
+  "language": "Rust",
+  "class": "result-slot-chosen-from-visible-tab",
+  "category": "ui-state",
+  "trigger": "user cancels dry run while result tab is open",
+  "guard_missing": "decide result slot from running activity kind not tab",
+  "root_cause": "User cancels a dry run while the result tab is open, filling the wrong slot",
+  "example": "cleared dry run writes into done slot leaving dry empty",
+  "fix_example": "Decide the result slot from the running activity kind, not the tab",
+  "trap": "stage switching disabled while a run is in progress",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "karan-vk/Oxikube",
+    "pr_number": 803,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by karan-vk (GPL-3.0); verbatim comment not stored. Source: https://github.com/karan-vk/Oxikube/pull/803#discussion_r4417612723 at crates/ui/oxikube_resources_ui/src/apply/model/mod.rs:198.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

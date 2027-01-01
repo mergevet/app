@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-length-uint32-to-int-overflows-32bit",
+  "bank": "production",
+  "language": "Go",
+  "class": "length-uint32-to-int-overflows-32bit",
+  "category": "data-integrity",
+  "trigger": "uleb128 length above maxint32 converted to negative int on 32-bit",
+  "guard_missing": "reject lengths exceeding max int on current platform",
+  "root_cause": "ULEB128 length above MaxInt32 converts to a negative int on 32-bit platforms",
+  "example": "malformed input panics make slice with negative length on arm32",
+  "fix_example": "Reject lengths exceeding MaxInt on the current platform",
+  "trap": "only 64-bit platforms or length capped smaller",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aptos-labs/aptos-go-sdk",
+    "pr_number": 229,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/aptos-labs/aptos-go-sdk/pull/229#discussion_r3469320452 at v2/internal/bcs/deserializer.go:240.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-required-expanded-field-breaks-node-validation",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "required-expanded-field-breaks-node-validation",
+  "category": "api-contract",
+  "trigger": "node created by editor constructor lacks expanded flag",
+  "guard_missing": "default expanded false or set it in every constructor",
+  "root_cause": "Node created by the editor constructor lacks the required expanded flag",
+  "example": "valid node data update fails schema check and is dropped",
+  "fix_example": "Default expanded to false or set it in every constructor",
+  "trap": "all node constructors initialize expanded explicitly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "RongDuJiKsp/napflow",
+    "pr_number": 22,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/RongDuJiKsp/napflow/pull/22#discussion_r3046473692 at apps/shared/common/workflow/core/workflow-node-data.ts:4.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

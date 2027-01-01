@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-constructor-opens-log-files-leaking-descriptors",
+  "bank": "production",
+  "language": "Go",
+  "class": "constructor-opens-log-files-leaking-descriptors",
+  "category": "resource-lifecycle",
+  "trigger": "job constructor opens stdout files then start opens again",
+  "guard_missing": "open per run files only in start once or close constructor handles",
+  "root_cause": "Job constructor opens stdout files, then start opens them again, leaking descriptors",
+  "example": "unused open file descriptors accumulate for every configured job",
+  "fix_example": "Open per-run files once in start or close constructor handles",
+  "trap": "create and open std file closes previous handle first",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mittwald/mittnite",
+    "pr_number": 121,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/mittwald/mittnite/pull/121#discussion_r3681010842 at pkg/proc/types.go:186.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

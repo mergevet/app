@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-branch-override-object-prototype-keys",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "branch-override-object-prototype-keys",
+  "category": "security",
+  "trigger": "branch id equals proto or constructor in policy override option",
+  "guard_missing": "build overrides with null prototype or map entries",
+  "root_cause": "Branch id equal to proto or constructor collides with Object prototype keys in policy overrides",
+  "example": "override key collides with inherited object property and is lost",
+  "fix_example": "Build overrides with a null prototype or a Map of entries",
+  "trap": "branch ids never match javascript object prototype names",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Maleick/AutoResearch",
+    "pr_number": 201,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Maleick/AutoResearch/pull/201#discussion_r3214010927 at src/cli.ts:279.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

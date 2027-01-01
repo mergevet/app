@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-per-pass-reacquisition-disarms-probe",
+  "bank": "production",
+  "language": "Rust",
+  "class": "per-pass-reacquisition-disarms-probe",
+  "category": "concurrency",
+  "trigger": "scheduled pass reacquires session before keyring probe fires",
+  "guard_missing": "reschedule remaining pairs immediately on per pass reacquisition",
+  "root_cause": "Scheduled pass reacquires the session before the keyring probe fires",
+  "example": "events off pair waits full scan interval after keyring unlock",
+  "fix_example": "Reschedule remaining pairs immediately on per-pass reacquisition",
+  "trap": "retune after session change advances every folder pair with events",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "osirison/proton-drive-sync-engine",
+    "pr_number": 537,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/osirison/proton-drive-sync-engine/pull/537#discussion_r4895600737 at src/daemon.rs:3646.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

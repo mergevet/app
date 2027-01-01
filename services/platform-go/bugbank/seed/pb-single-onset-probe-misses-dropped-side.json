@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-single-onset-probe-misses-dropped-side",
+  "bank": "production",
+  "language": "Python",
+  "class": "single-onset-probe-misses-dropped-side",
+  "category": "data-integrity",
+  "trigger": "clip has one note onset and a side drops out",
+  "guard_missing": "probe window spanning second onset before deciding",
+  "root_cause": "Clip has one note onset and a side drops out",
+  "example": "held opening chord leaves dropped side unmoved and no mp3 delivered",
+  "fix_example": "Probe the window spanning the second onset before deciding",
+  "trap": "single onset probe window always covers the whole note",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mthines/reaper-mcp",
+    "pr_number": 407,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mthines (MIT); verbatim comment not stored. Source: https://github.com/mthines/reaper-mcp/pull/407#discussion_r5110207646 at .claude/skills/clip/scripts/clipvideo/reaper.py:570.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

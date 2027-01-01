@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-secondary-hold-never-released",
+  "bank": "production",
+  "language": "Rust",
+  "class": "secondary-hold-never-released",
+  "category": "resource-lifecycle",
+  "trigger": "two phase commit completes via commit secondary path",
+  "guard_missing": "release secondary hold once local intents resolved",
+  "root_cause": "Two-phase commit completes via the commit secondary path",
+  "example": "secondary shards keep transaction open until old deadline",
+  "fix_example": "Release the secondary hold once local intents are resolved",
+  "trap": "commit secondary path releases every hold it installed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rustfs/metadb",
+    "pr_number": 32,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rustfs/metadb/pull/32#discussion_r4631333193 at crates/metadb-tx/src/state_machine_impl.rs:2000.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

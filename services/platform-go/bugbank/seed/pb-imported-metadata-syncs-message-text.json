@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-imported-metadata-syncs-message-text",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "imported-metadata-syncs-message-text",
+  "category": "security",
+  "trigger": "imported session with message text gets cloud synced",
+  "guard_missing": "strip message text from metadata before sync or omit it",
+  "root_cause": "Imported session metadata containing message text is synced to the cloud",
+  "example": "historical transcript content uploaded despite sanitization change",
+  "fix_example": "Strip message text from metadata before sync or omit it",
+  "trap": "sanitize session recursively strips message text already",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "closedloop-ai/closedloop-electron",
+    "pr_number": 275,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mikeangstadt (Apache-2.0); verbatim comment not stored. Source: https://github.com/closedloop-ai/closedloop-electron/pull/275#discussion_r3371296323 at apps/desktop/src/main/database/pglite.ts:1901.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

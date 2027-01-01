@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-bincode-variant-renumbering",
+  "bank": "production",
+  "language": "Rust",
+  "class": "bincode-variant-renumbering",
+  "category": "api-contract",
+  "trigger": "insert a variant before existing error variants",
+  "guard_missing": "append variant at end or version wire format",
+  "root_cause": "Insert a variant before existing error variants in the bincode enum",
+  "example": "NotFound decodes as AlreadyExists on version skew",
+  "fix_example": "Append the variant at the end or version the wire format",
+  "trap": "bincode tags are name-based",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rustfs/metadb",
+    "pr_number": 5,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rustfs/metadb/pull/5#discussion_r4585256332 at crates/metadb-core/src/error.rs:16. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rustfs/metadb/pull/5#discussion_r4585256407 at crates/metadb-core/src/system_keys.rs:145.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

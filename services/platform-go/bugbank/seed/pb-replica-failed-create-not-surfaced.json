@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-replica-failed-create-not-surfaced",
+  "bank": "production",
+  "language": "Go",
+  "class": "replica-failed-create-not-surfaced",
+  "category": "error-handling",
+  "trigger": "admission rejects pod and replicaset failedcreate ignored until deadline",
+  "guard_missing": "surface replicafailure reason immediately in workspace status",
+  "root_cause": "Admission rejects the pod but replicaset FailedCreate is ignored until the deadline",
+  "example": "quota exceeded workspace shows starting for ten minutes",
+  "fix_example": "Surface the ReplicaFailure reason immediately in workspace status",
+  "trap": "deployment failure events forwarded by another controller",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jupyter-infra/jupyter-k8s",
+    "pr_number": 490,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by aakashmandavilli96 (MIT); verbatim comment not stored. Source: https://github.com/jupyter-infra/jupyter-k8s/pull/490#discussion_r4276369080 at internal/controller/start_step.go:552.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

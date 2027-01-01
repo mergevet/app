@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-downcast-setter-breaks-updater-function",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "downcast-setter-breaks-updater-function",
+  "category": "api-contract",
+  "trigger": "caller passes updater function through narrowed setter",
+  "guard_missing": "return setter limited to direct values or keep full state type",
+  "root_cause": "Caller passes an updater function through the narrowed setter",
+  "example": "updater receives parent state type violating downcast assumption and crashes",
+  "fix_example": "Return a setter limited to direct values or keep the full state type",
+  "trap": "downcast setters only called with plain values",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "RongDuJiKsp/napflow",
+    "pr_number": 29,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/RongDuJiKsp/napflow/pull/29#discussion_r3051543381 at apps/web/utils/react-wrap.tsx:13.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

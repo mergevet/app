@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-primary-knowledge-source-none",
+  "bank": "production",
+  "language": "Python",
+  "class": "missing-primary-knowledge-source-none",
+  "category": "api-contract",
+  "trigger": "kp edge omits primary knowledge source in response",
+  "guard_missing": "supply fallback infores or skip edges without primary source",
+  "root_cause": "KP edge omits the primary knowledge source in the response",
+  "example": "invalid trapi provenance with null resource id reaches downstream validation",
+  "fix_example": "Supply a fallback infores or skip edges without a primary source",
+  "trap": "kps always include primary knowledge source on every edge",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "RTXteam/RTX",
+    "pr_number": 2765,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/RTXteam/RTX/pull/2765#discussion_r3204881721 at code/ARAX/ARAXQuery/Infer/scripts/creativeCRG.py:138.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-security-options-parser-overly-strict",
+  "bank": "production",
+  "language": "Go",
+  "class": "security-options-parser-overly-strict",
+  "category": "api-contract",
+  "trigger": "docker info reports extra malformed security option alongside seccomp",
+  "guard_missing": "succeed when any recognized option enabled ignore others",
+  "root_cause": "Docker info reports an extra malformed security option alongside seccomp",
+  "example": "test fails healthy host because docker adds unknown option",
+  "fix_example": "Succeed when any recognized option is enabled and ignore others",
+  "trap": "docker only emits known security options",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "flatcar/mantle",
+    "pr_number": 894,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/flatcar/mantle/pull/894#discussion_r3636589134 at kola/tests/docker/docker.go:744.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

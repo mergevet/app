@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-exposed-params-not-forwarded-to-impl",
+  "bank": "production",
+  "language": "Python",
+  "class": "exposed-params-not-forwarded-to-impl",
+  "category": "api-contract",
+  "trigger": "new tool parameters never passed into implementation request builder",
+  "guard_missing": "forward every declared parameter and test it",
+  "root_cause": "Newly exposed tool parameters are never passed into the implementation request builder",
+  "example": "cursor and device filters silently dropped on request",
+  "fix_example": "Forward every declared parameter into the request and add a test",
+  "trap": "implementation reads parameters from shared context",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dmeiser/nextdns-mcp",
+    "pr_number": 101,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/dmeiser/nextdns-mcp/pull/101#discussion_r3488427408 at src/nextdns_mcp/server.py:1378.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

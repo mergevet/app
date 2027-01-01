@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-box-clearance-ignores-corners",
+  "bank": "production",
+  "language": "Python",
+  "class": "box-clearance-ignores-corners",
+  "category": "data-integrity",
+  "trigger": "rotated obstacle boxes checked for clearance using half extents",
+  "guard_missing": "use half diagonal radius when measuring box clearance",
+  "root_cause": "Rotated obstacle boxes are checked for clearance using half extents instead of corners",
+  "example": "candidate scene gap smaller than required preset minimum",
+  "fix_example": "Use the half-diagonal radius when measuring box clearance",
+  "trap": "obstacles axis aligned so corner radius equals half extent",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "DexForce/EmbodiChain",
+    "pr_number": 1469,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by acrlw (Apache-2.0); verbatim comment not stored. Source: https://github.com/DexForce/EmbodiChain/pull/1469#discussion_r5095463353 at embodichain/lab/sim/scene/expansion/constraints.py:246.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-era-fields-independent",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "era-fields-independent",
+  "category": "api-contract",
+  "trigger": "binding declares ledger nine with runtime 0.16",
+  "guard_missing": "make era pair a discriminated union",
+  "root_cause": "Binding declares ledger nine with runtime 0.16",
+  "example": "mismatched pair satisfies Era type",
+  "fix_example": "Make the era pair a discriminated union",
+  "trap": "singleton RuntimeLine prevents mismatches",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "midnightntwrk/midnight-sdk",
+    "pr_number": 390,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sp-io (Apache-2.0); verbatim comment not stored. Source: https://github.com/midnightntwrk/midnight-sdk/pull/390#discussion_r4026660272 at compact-js/compact-js/src/effect/internal/era.ts:63.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

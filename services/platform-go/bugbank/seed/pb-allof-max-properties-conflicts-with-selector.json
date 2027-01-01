@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-allof-max-properties-conflicts-with-selector",
+  "bank": "production",
+  "language": "Go",
+  "class": "allof-max-properties-conflicts-with-selector",
+  "category": "api-contract",
+  "trigger": "plugin schema uses all of max properties one with datasource selector",
+  "guard_missing": "validate plugin arguments separately after stripping selector",
+  "root_cause": "Plugin schema uses allOf with maxProperties one and a datasource selector",
+  "example": "valid one argument call fails because selector counted as extra property",
+  "fix_example": "Validate plugin arguments separately after stripping the selector",
+  "trap": "datasource selector stripped before schema validation runs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "perses/mcp-server",
+    "pr_number": 154,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/perses/mcp-server/pull/154#discussion_r4839903678 at sdk/toolruntime/runtime.go:282.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

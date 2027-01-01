@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-gone-misreads-copy-success-message",
+  "bank": "production",
+  "language": "Rust",
+  "class": "gone-misreads-copy-success-message",
+  "category": "error-handling",
+  "trigger": "copy operation returns copied success message text",
+  "guard_missing": "treat copied case as success or add case in not done",
+  "root_cause": "Copy operation returns a copied-success message text",
+  "example": "user told needs ship after copy succeeded and window offline",
+  "fix_example": "Treat the copied case as success or add a case in not-done",
+  "trap": "gone only called for messages with numeric status prefixes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nisfeb/lattice",
+    "pr_number": 529,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nisfeb (NOASSERTION); verbatim comment not stored. Source: https://github.com/nisfeb/lattice/pull/529#discussion_r4698921214 at rune-ui/src/lib.rs:2216.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-markdown-html-rendered-without-sanitizer",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "markdown-html-rendered-without-sanitizer",
+  "category": "security",
+  "trigger": "title markdown contains raw html script or event attributes",
+  "guard_missing": "sanitize parse markdown html output before injecting",
+  "root_cause": "Title markdown contains raw HTML script tags or event attributes",
+  "example": "unsanitized title html rendered into page via dangerous inner html",
+  "fix_example": "Sanitize parsed markdown HTML output before injecting",
+  "trap": "markdown parser escapes raw html tags in its output",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "newjersey/dol-mcnj-main",
+    "pr_number": 3907,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/newjersey/dol-mcnj-main/pull/3907#discussion_r2355800633 at src/components/modules/Tag.tsx:47.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

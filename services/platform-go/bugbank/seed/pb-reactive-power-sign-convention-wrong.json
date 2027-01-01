@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-reactive-power-sign-convention-wrong",
+  "bank": "production",
+  "language": "Python",
+  "class": "reactive-power-sign-convention-wrong",
+  "category": "data-integrity",
+  "trigger": "inductive reactive power computed for load versus generator units",
+  "guard_missing": "apply generator and load sign conventions per unit type",
+  "root_cause": "Inductive reactive power is computed for load versus generator units",
+  "example": "inductive reactive power sign wrong for load units in edisgo",
+  "fix_example": "Apply generator and load sign conventions per unit type",
+  "trap": "one sign convention applies to both generators and loads",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openego/eDisGo",
+    "pr_number": 411,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by birgits (AGPL-3.0); verbatim comment not stored. Source: https://github.com/openego/eDisGo/pull/411#discussion_r1696660578 at edisgo/tools/tools.py:297.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

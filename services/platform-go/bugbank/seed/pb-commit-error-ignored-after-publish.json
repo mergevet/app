@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-commit-error-ignored-after-publish",
+  "bank": "production",
+  "language": "Rust",
+  "class": "commit-error-ignored-after-publish",
+  "category": "error-handling",
+  "trigger": "transaction commit fails after events published to nats",
+  "guard_missing": "log commit failure and handle unpublished event cleanup",
+  "root_cause": "Transaction commit fails after events were published to NATS",
+  "example": "published events stay in outbox and duplicates emitted later",
+  "fix_example": "Log the commit failure and handle unpublished event cleanup",
+  "trap": "commit failure rolls back already published nats events automatically",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "paninfracon/stormchaser",
+    "pr_number": 47,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/paninfracon/stormchaser/pull/47#discussion_r3353235216 at crates/stormchaser-engine/src/workers.rs:276. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/paninfracon/stormchaser/pull/47#discussion_r3353235173 at crates/stormchaser-engine/src/workers.rs:106.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

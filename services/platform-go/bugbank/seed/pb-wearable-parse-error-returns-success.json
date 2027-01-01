@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-wearable-parse-error-returns-success",
+  "bank": "production",
+  "language": "Python",
+  "class": "wearable-parse-error-returns-success",
+  "category": "error-handling",
+  "trigger": "user uploads malformed wearable csv or json file",
+  "guard_missing": "raise value error in parser or detect summary error and return 400",
+  "root_cause": "User uploads a malformed wearable CSV or JSON file",
+  "example": "invalid wearable file accepted with created status and error field",
+  "fix_example": "Raise ValueError in the parser or detect the summary error and return 400",
+  "trap": "parse wearable file raises value error on malformed input",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "opencarestack/hiperhealth",
+    "pr_number": 170,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/opencarestack/hiperhealth/pull/170#discussion_r2869750617 at research-poc/backend/app/main.py:354.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

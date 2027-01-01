@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-keychain-writability-unverified-before-login",
+  "bank": "production",
+  "language": "Go",
+  "class": "keychain-writability-unverified-before-login",
+  "category": "error-handling",
+  "trigger": "searchable read-only keychain returns notfound and passes probe",
+  "guard_missing": "probe disposable write-read-delete entry before login",
+  "root_cause": "Read-only keychain returns not-found and passes the writability probe before login",
+  "example": "explicit keychain store passes check then login fails saving token",
+  "fix_example": "Probe a disposable write-read-delete entry before login",
+  "trap": "keychain write failure handled with fallback storage",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "enonic/cli-enonic",
+    "pr_number": 740,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/enonic/cli-enonic/pull/740#discussion_r4796798508 at internal/app/commands/common/dpop-keystore.go:57.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

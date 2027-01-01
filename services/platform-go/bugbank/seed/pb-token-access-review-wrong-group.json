@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-token-access-review-wrong-group",
+  "bank": "production",
+  "language": "Go",
+  "class": "token-access-review-wrong-group",
+  "category": "security",
+  "trigger": "caller lacks access to ext cattle tokens resource",
+  "guard_missing": "review the actual ext group and tokens resource",
+  "root_cause": "Caller lacks access to the ext cattle tokens resource",
+  "example": "token list marked full visibility without warning for restricted caller",
+  "fix_example": "Review the actual ext group and tokens resource",
+  "trap": "core group wildcard resource covers all api groups in access review",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rancher/rancher-ai-mcp",
+    "pr_number": 201,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rancher/rancher-ai-mcp/pull/201#discussion_r4512041417 at pkg/toolsets/core/rbac/list_token_usage.go:357.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

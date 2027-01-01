@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-model-reference-breaks-leaderboard",
+  "bank": "production",
+  "language": "Python",
+  "class": "model-reference-breaks-leaderboard",
+  "category": "ui-state",
+  "trigger": "model entry uses new reference layout",
+  "guard_missing": "keep reference and link base_model inside",
+  "root_cause": "Model entry uses the new reference layout",
+  "example": "leaderboard links break",
+  "fix_example": "Keep reference and link base_model inside",
+  "trap": "reference field is presentation only",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "KennethEnevoldsen/scandinavian-embedding-benchmark",
+    "pr_number": 191,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by KennethEnevoldsen (MIT); verbatim comment not stored. Source: https://github.com/KennethEnevoldsen/scandinavian-embedding-benchmark/pull/191#discussion_r1908373396 at src/seb/registered_models/llm2vec_models.py:189.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

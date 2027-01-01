@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-broad-except-masks-more-specific-handler",
+  "bank": "production",
+  "language": "Python",
+  "class": "broad-except-masks-more-specific-handler",
+  "category": "error-handling",
+  "trigger": "exception raised in tcp handler circuit receive loop",
+  "guard_missing": "reorder specific handlers before broad exception catch",
+  "root_cause": "Exception raised in the TCP handler circuit receive loop is caught by the broad handler",
+  "example": "handler logs generic message instead of intended specific diagnostics",
+  "fix_example": "Reorder specific handlers before the broad exception catch",
+  "trap": "python selects most specific except clause regardless of order",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "caproto/caproto",
+    "pr_number": 794,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tacaswell (NOASSERTION); verbatim comment not stored. Source: https://github.com/caproto/caproto/pull/794#discussion_r904272171 at caproto/server/common.py:1111.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

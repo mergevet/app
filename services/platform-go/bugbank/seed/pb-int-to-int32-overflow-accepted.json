@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-int-to-int32-overflow-accepted",
+  "bank": "production",
+  "language": "Go",
+  "class": "int-to-int32-overflow-accepted",
+  "category": "api-contract",
+  "trigger": "request size value exceeds maximum thirty two bit integer",
+  "guard_missing": "reject values above kubernetes int thirty two range",
+  "root_cause": "Request size value exceeds the maximum thirty-two-bit integer",
+  "example": "large size wraps negative and sends malformed autoscaling patch",
+  "fix_example": "Reject values above the Kubernetes int32 range",
+  "trap": "go int field values are bound to int thirty two range by decoder",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rancher/rancher-ai-mcp",
+    "pr_number": 190,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rancher/rancher-ai-mcp/pull/190#discussion_r4465638043 at pkg/toolsets/provisioning/update_node_pool_autoscaling.go:185.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

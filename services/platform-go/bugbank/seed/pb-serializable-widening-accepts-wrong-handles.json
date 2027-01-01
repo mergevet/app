@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-serializable-widening-accepts-wrong-handles",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "serializable-widening-accepts-wrong-handles",
+  "category": "api-contract",
+  "trigger": "consumer passes contract state handle to maintenance authority conversion",
+  "guard_missing": "keep distinct parameter types instead of widening to serializable",
+  "root_cause": "Consumer passes a contract-state handle to maintenance-authority conversion",
+  "example": "wrong handle compiles then fails inside wasm at runtime",
+  "fix_example": "Keep distinct parameter types instead of widening to Serializable",
+  "trap": "every serializable handle is valid for every ledger conversion",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "midnightntwrk/midnight-sdk",
+    "pr_number": 397,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sp-io (Apache-2.0); verbatim comment not stored. Source: https://github.com/midnightntwrk/midnight-sdk/pull/397#discussion_r4038882496 at compact-js/compact-js/src/effect/internal/ledger/conversions.ts:119.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

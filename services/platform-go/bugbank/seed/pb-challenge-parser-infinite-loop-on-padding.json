@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-challenge-parser-infinite-loop-on-padding",
+  "bank": "production",
+  "language": "Go",
+  "class": "challenge-parser-infinite-loop-on-padding",
+  "category": "error-handling",
+  "trigger": "combined challenge includes token68 ending with equals padding",
+  "guard_missing": "consume token68 padding so parser advances past remainder",
+  "root_cause": "Combined challenge includes a token68 ending with equals padding",
+  "example": "login hangs parsing combined negotiate and bearer challenge",
+  "fix_example": "Consume token68 padding so the parser advances past the remainder",
+  "trap": "token68 never carries padding in server challenges",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "enonic/cli-enonic",
+    "pr_number": 711,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/enonic/cli-enonic/pull/711#discussion_r4566408678 at internal/app/commands/common/discovery.go:168.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

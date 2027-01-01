@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shared-pool-upload-dos",
+  "bank": "production",
+  "language": "Go",
+  "class": "shared-pool-upload-dos",
+  "category": "resource-lifecycle",
+  "trigger": "incomplete main-listener uploads hold pool slots",
+  "guard_missing": "reserve dedicated listener capacity or cap uploads",
+  "root_cause": "Incomplete main-listener uploads hold pool slots",
+  "example": "authenticated spokes receive HTTP 429",
+  "fix_example": "Reserve dedicated listener capacity or cap uploads",
+  "trap": "separate listeners isolate connection pools",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "telekom/k8s-breakglass",
+    "pr_number": 1888,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/telekom/k8s-breakglass/pull/1888#discussion_r4988479408 at pkg/webhook/controller.go:983.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

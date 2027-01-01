@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-return-in-finally-silences-exceptions",
+  "bank": "production",
+  "language": "Python",
+  "class": "return-in-finally-silences-exceptions",
+  "category": "error-handling",
+  "trigger": "release code returns inside finally masking body exceptions",
+  "guard_missing": "remove return from finally and log release errors",
+  "root_cause": "Release code returns inside finally, masking exceptions raised by the body",
+  "example": "channel lock error hides original exception and lock state",
+  "fix_example": "Remove the return from finally and log release errors",
+  "trap": "python version below 3.14 still allowed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "freelawproject/bigcases2",
+    "pr_number": 703,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by adamchainz (NOASSERTION); verbatim comment not stored. Source: https://github.com/freelawproject/bigcases2/pull/703#discussion_r2075666015 at bc/channel/models.py:190.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

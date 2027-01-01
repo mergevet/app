@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-reset-index-leaves-behind-set-populated",
+  "bank": "production",
+  "language": "Rust",
+  "class": "reset-index-leaves-behind-set-populated",
+  "category": "data-integrity",
+  "trigger": "reset-index clears cursor but keeps held-path listing state",
+  "guard_missing": "clear listing hold along with cursor on reset",
+  "root_cause": "Reset-index clears the cursor but keeps held-path listing state populated",
+  "example": "repeated full walks never finish after index reset",
+  "fix_example": "Clear the listing hold together with the cursor on reset",
+  "trap": "reset path never coexists with held nodes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "osirison/proton-drive-sync-engine",
+    "pr_number": 507,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/osirison/proton-drive-sync-engine/pull/507#discussion_r4446718415 at src/daemon.rs:7454.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

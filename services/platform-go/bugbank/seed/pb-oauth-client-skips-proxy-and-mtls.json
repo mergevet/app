@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-oauth-client-skips-proxy-and-mtls",
+  "bank": "production",
+  "language": "Go",
+  "class": "oauth-client-skips-proxy-and-mtls",
+  "category": "security",
+  "trigger": "deployment requires proxy or client certificate to reach auth server",
+  "guard_missing": "build oauth transport with same networking settings as requests",
+  "root_cause": "Deployment requires a proxy or client certificate to reach the auth server",
+  "example": "login fails behind corporate proxy and refresh deletes saved login",
+  "fix_example": "Build the OAuth transport with the same networking settings as requests",
+  "trap": "oauth endpoints always directly reachable without proxy",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "enonic/cli-enonic",
+    "pr_number": 711,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/enonic/cli-enonic/pull/711#discussion_r4401041502 at internal/app/commands/common/access-token.go:60.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

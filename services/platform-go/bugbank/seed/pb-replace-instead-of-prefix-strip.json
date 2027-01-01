@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-replace-instead-of-prefix-strip",
+  "bank": "production",
+  "language": "Python",
+  "class": "replace-instead-of-prefix-strip",
+  "category": "data-integrity",
+  "trigger": "path contains prefix later in string",
+  "guard_missing": "use Path.relative_to or removeprefix",
+  "root_cause": "Path contains the prefix later in the string and replace strips it",
+  "example": "wrong relative path mangled",
+  "fix_example": "Use Path.relative_to or removeprefix",
+  "trap": "str.replace only matches at start",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "MozillaSecurity/orion",
+    "pr_number": 746,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jschwartzentruber (MPL-2.0); verbatim comment not stored. Source: https://github.com/MozillaSecurity/orion/pull/746#discussion_r2695069756 at services/nyx/symbol-filter/src/symbol_filter/filter.py:180.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

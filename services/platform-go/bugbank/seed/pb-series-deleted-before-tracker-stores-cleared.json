@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-series-deleted-before-tracker-stores-cleared",
+  "bank": "production",
+  "language": "Go",
+  "class": "series-deleted-before-tracker-stores-cleared",
+  "category": "data-integrity",
+  "trigger": "stop recorded between clearing stores and deleting series leaves orphan",
+  "guard_missing": "clear tracker stores before deleting series",
+  "root_cause": "Stop recorded between clearing tracker stores and deleting the series leaves an orphan",
+  "example": "stale stop series remains forever after pruning server",
+  "fix_example": "Delete the series after clearing tracker stores",
+  "trap": "metrics collection serialized with pruning",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OneBusAway/watchdog",
+    "pr_number": 711,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by 0xaboomar (Apache-2.0); verbatim comment not stored. Source: https://github.com/OneBusAway/watchdog/pull/711#discussion_r5081932068 at internal/metrics/metrics_service.go:325.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

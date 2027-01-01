@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-merge-results-drops-distro-updates",
+  "bank": "production",
+  "language": "Go",
+  "class": "merge-results-drops-distro-updates",
+  "category": "data-integrity",
+  "trigger": "sbom merges enriched image scan into base without distro updates",
+  "guard_missing": "merge coverage including distro updates in filter helper",
+  "root_cause": "SBOM merge replaces enriched image scan with base results, dropping distro updates",
+  "example": "final sbom report silently misses alpine distro updates",
+  "fix_example": "Merge coverage including distro updates in the filter helper",
+  "trap": "enriched scan only adds packages not coverage fields",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "temporalio/deputy",
+    "pr_number": 415,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/temporalio/deputy/pull/415#discussion_r4415068999 at internal/scanning/distro_updates.go:31.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

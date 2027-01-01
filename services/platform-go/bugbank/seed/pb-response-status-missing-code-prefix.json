@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-response-status-missing-code-prefix",
+  "bank": "production",
+  "language": "Go",
+  "class": "response-status-missing-code-prefix",
+  "category": "api-contract",
+  "trigger": "caller reads response status expecting net http format",
+  "guard_missing": "populate status with code and text like standard library",
+  "root_cause": "Caller reads response status expecting net/http format",
+  "example": "response status reads ok without numeric code and breaks parsing",
+  "fix_example": "Populate status with code and text like the standard library",
+  "trap": "callers only inspect status code field not raw status",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aptos-labs/aptos-go-sdk",
+    "pr_number": 221,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/aptos-labs/aptos-go-sdk/pull/221#discussion_r3282922896 at v2/fasthttp/doer.go:181.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

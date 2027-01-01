@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-join-multiple-arguments",
+  "bank": "production",
+  "language": "Python",
+  "class": "join-multiple-arguments",
+  "category": "error-handling",
+  "trigger": "join called with two string arguments",
+  "guard_missing": "pass tuple of path components",
+  "root_cause": "Join is called with two string arguments",
+  "example": "TypeError when building PATH",
+  "fix_example": "Pass a tuple of path components",
+  "trap": "str.join accepts variadic strings",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Tatsh/open-in-mpv",
+    "pr_number": 57,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Tatsh (MIT); verbatim comment not stored. Source: https://github.com/Tatsh/open-in-mpv/pull/57#discussion_r1320908572 at open_in_mpv/open_in_mpv.py:61.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

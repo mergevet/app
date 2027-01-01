@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-kshare-stale-across-pane-tab-switch",
+  "bank": "production",
+  "language": "Rust",
+  "class": "kshare-stale-across-pane-tab-switch",
+  "category": "ui-state",
+  "trigger": "switch from memory mode to pages keeps kshare sharing state",
+  "guard_missing": "clear sharing and kshare when flipping pane tabs",
+  "root_cause": "Switching from memory mode to pages keeps kshare sharing state active",
+  "example": "grant approves stale memory share instead of open page",
+  "fix_example": "Clear sharing and kshare when flipping pane tabs",
+  "trap": "pane tab switch resets sharing selection state",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nisfeb/lattice",
+    "pr_number": 537,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nisfeb (NOASSERTION); verbatim comment not stored. Source: https://github.com/nisfeb/lattice/pull/537#discussion_r4727983896 at rune-ui/src/lib.rs:17138.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

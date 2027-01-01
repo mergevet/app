@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ambiguity-misses-guidance-catalog",
+  "bank": "production",
+  "language": "Go",
+  "class": "ambiguity-misses-guidance-catalog",
+  "category": "api-contract",
+  "trigger": "GuidanceCatalog shares Policy metadata id",
+  "guard_missing": "include graph.Guidelines in inventory",
+  "root_cause": "GuidanceCatalog shares the Policy metadata id",
+  "example": "conflicting document passes ambiguity check",
+  "fix_example": "Include graph.Guidelines in inventory",
+  "trap": "inventory covers every resolved kind",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "complytime/complyctl",
+    "pr_number": 1015,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gxmiranda (Apache-2.0); verbatim comment not stored. Source: https://github.com/complytime/complyctl/pull/1015#discussion_r4890447242 at internal/policy/definitions.go:58.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

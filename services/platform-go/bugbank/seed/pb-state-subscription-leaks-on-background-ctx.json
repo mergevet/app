@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-state-subscription-leaks-on-background-ctx",
+  "bank": "production",
+  "language": "Go",
+  "class": "state-subscription-leaks-on-background-ctx",
+  "category": "resource-lifecycle",
+  "trigger": "caller passes background context and supervisor stop never closes channel",
+  "guard_missing": "wait on caller done and supervisor done channels",
+  "root_cause": "Caller passes a background context, so supervisor stop never closes the channel",
+  "example": "subscription entry and cleanup goroutine leak after stop",
+  "fix_example": "Wait on both caller-done and supervisor-done channels",
+  "trap": "callers always pass cancellable context",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "robbyt/go-supervisor",
+    "pr_number": 127,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/robbyt/go-supervisor/pull/127#discussion_r3215699802 at supervisor/state.go:137.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

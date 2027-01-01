@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-response-exposes-injected-auth-request",
+  "bank": "production",
+  "language": "Go",
+  "class": "response-exposes-injected-auth-request",
+  "category": "security",
+  "trigger": "successful call returns response whose request holds injected credentials",
+  "guard_missing": "attach caller original request to returned response",
+  "root_cause": "Successful call returns a response whose request holds injected credentials",
+  "example": "plugin reads host authorization header from response request",
+  "fix_example": "Attach the caller's original request to the returned response",
+  "trap": "response request points at caller original clone",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "perses/mcp-server",
+    "pr_number": 154,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/perses/mcp-server/pull/154#discussion_r4828986240 at sdk/runtime/datasource.go:197.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

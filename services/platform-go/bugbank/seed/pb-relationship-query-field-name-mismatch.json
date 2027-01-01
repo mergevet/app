@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-relationship-query-field-name-mismatch",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "relationship-query-field-name-mismatch",
+  "category": "api-contract",
+  "trigger": "tag query uses camelcase field while schema column is snake_case",
+  "guard_missing": "query tags after community existence check with correct field",
+  "root_cause": "Tag query uses a camelCase field while the schema column is snake_case",
+  "example": "missing community causes null dereference or returns no tags",
+  "fix_example": "Query tags after the community check with the correct field",
+  "trap": "prisma maps camelcase fields automatically",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "42-Istanbul-Community/community-management-system",
+    "pr_number": 122,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/42-Istanbul-Community/community-management-system/pull/122#discussion_r3818829264 at services/community/srcs/controller.js:128.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

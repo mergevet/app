@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-provider-text-can-break-report-delimiters",
+  "bank": "production",
+  "language": "Go",
+  "class": "provider-text-can-break-report-delimiters",
+  "category": "security",
+  "trigger": "provider text contains embedded log delimiter marker",
+  "guard_missing": "escape provider text or use unambiguous framing",
+  "root_cause": "Provider text contains an embedded log delimiter marker",
+  "example": "valid scan report fails publication from delimiter collision",
+  "fix_example": "Escape provider text or use unambiguous framing",
+  "trap": "provider output never contains our internal delimiters",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "complytime/complyctl",
+    "pr_number": 1009,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by hbraswelrh (Apache-2.0); verbatim comment not stored. Source: https://github.com/complytime/complyctl/pull/1009#discussion_r4860463170 at internal/evidencecleanup/report_adapters.go:159.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

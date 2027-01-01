@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unix-nano-roundtrip-loses-monotonic-clock",
+  "bank": "production",
+  "language": "Go",
+  "class": "unix-nano-roundtrip-loses-monotonic-clock",
+  "category": "concurrency",
+  "trigger": "host clock adjusted during mqtt reconnect uptime tracking",
+  "guard_missing": "keep original time value for time since monotonic measurement",
+  "root_cause": "Host clock is adjusted during MQTT reconnect uptime tracking",
+  "example": "reported connection uptime becomes negative after clock step",
+  "fix_example": "Keep the original time value for the time-since monotonic measurement",
+  "trap": "time unix preserves monotonic reading on conversion back",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "edgexfoundry/go-mod-messaging",
+    "pr_number": 514,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/edgexfoundry/go-mod-messaging/pull/514#discussion_r4608296425 at internal/pkg/mqtt/client.go:372.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

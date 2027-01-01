@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-in-memory-dispatch-cache-sticks",
+  "bank": "production",
+  "language": "Rust",
+  "class": "in-memory-dispatch-cache-sticks",
+  "category": "concurrency",
+  "trigger": "dispatch attempt fails before step leaves pending status",
+  "guard_missing": "use atomic database claim instead of process global cache",
+  "root_cause": "Dispatch attempt fails before the step leaves pending status",
+  "example": "step never dispatched again within same engine process",
+  "fix_example": "Use an atomic database claim instead of a process-global cache",
+  "trap": "cache cleared when dispatch attempt fails or step is retried",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "paninfracon/stormchaser",
+    "pr_number": 43,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/paninfracon/stormchaser/pull/43#discussion_r3314782202 at crates/stormchaser-engine/src/handler/mod.rs:163.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nav-menu-overflows-at-medium-widths",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "nav-menu-overflows-at-medium-widths",
+  "category": "ui-state",
+  "trigger": "header renders additional menu items between tablet and desktop widths",
+  "guard_missing": "raise mobile menu breakpoint or shrink language switcher earlier",
+  "root_cause": "Header renders additional menu items between tablet and desktop widths",
+  "example": "navigation items overflow or clip at medium viewport widths",
+  "fix_example": "Raise the mobile menu breakpoint or shrink the language switcher earlier",
+  "trap": "header nav items wrap onto second line by design",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ethereum/institutions-subdomain",
+    "pr_number": 54,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by wackerow (unknown); verbatim comment not stored. Source: https://github.com/ethereum/institutions-subdomain/pull/54#discussion_r2943546729 at app/[locale]/layout.tsx:133.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

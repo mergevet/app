@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-literal-env-pod-never-loads-environment",
+  "bank": "production",
+  "language": "Rust",
+  "class": "literal-env-pod-never-loads-environment",
+  "category": "data-integrity",
+  "trigger": "pod env has only literal or field ref entries no config maps",
+  "guard_missing": "load env when pod has env even if no source refs",
+  "root_cause": "Pod env has only literal or fieldRef entries and no config maps",
+  "example": "environment section stays empty for pods with literal values only",
+  "fix_example": "Load env whenever the pod has env entries, even without source refs",
+  "trap": "source refs list covers every env variable definition kind",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "karan-vk/Oxikube",
+    "pr_number": 668,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by karan-vk (GPL-3.0); verbatim comment not stored. Source: https://github.com/karan-vk/Oxikube/pull/668#discussion_r4242799974 at crates/ui/oxikube_resources_ui/src/kinds/pods/panel/mod.rs:213.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

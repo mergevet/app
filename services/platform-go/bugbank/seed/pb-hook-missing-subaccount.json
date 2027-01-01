@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hook-missing-subaccount",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "hook-missing-subaccount",
+  "category": "data-integrity",
+  "trigger": "user has balances across multiple subaccounts",
+  "guard_missing": "pass sub-account into the hook",
+  "root_cause": "User has balances across multiple subaccounts",
+  "example": "incorrect balances displayed for accounts",
+  "fix_example": "Pass the sub-account into the hook",
+  "trap": "default account covers all balances",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "penumbra-zone/dex-explorer",
+    "pr_number": 380,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by VanishMax (Apache-2.0); verbatim comment not stored. Source: https://github.com/penumbra-zone/dex-explorer/pull/380#discussion_r2000405025 at src/pages/portfolio/hooks/use-unified-assets.ts:82.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

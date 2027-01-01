@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-storage-getitem-delay",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "storage-getitem-delay",
+  "category": "ui-state",
+  "trigger": "every app startup reads storage",
+  "guard_missing": "remove artificial delay",
+  "root_cause": "Every app startup reads storage through an artificial delay",
+  "example": "state init blocked one second",
+  "fix_example": "Remove the artificial delay",
+  "trap": "setTimeout avoids race",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "xiduzo/microflow-prototype",
+    "pr_number": 86,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/xiduzo/microflow-prototype/pull/86#discussion_r2527696925 at apps/figma-plugin/src/ui/stores/app.ts:31.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

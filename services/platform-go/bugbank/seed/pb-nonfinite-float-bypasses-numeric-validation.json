@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nonfinite-float-bypasses-numeric-validation",
+  "bank": "production",
+  "language": "Rust",
+  "class": "nonfinite-float-bypasses-numeric-validation",
+  "category": "api-contract",
+  "trigger": "nan or infinite parsed value bypasses sign and range checks",
+  "guard_missing": "reject non-finite floats in shared parser",
+  "root_cause": "NaN or infinite parsed values bypass sign and range checks in the shared parser",
+  "example": "rate nan runs flat load or infinity panics duration creation",
+  "fix_example": "Reject non-finite floats in the shared parser",
+  "trap": "parser rejects non-finite values already",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OpenKnight-Foundation/KnightVerse",
+    "pr_number": 1284,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/OpenKnight-Foundation/KnightVerse/pull/1284#discussion_r4096313185 at backend/loadtest/ws-move-loadtest/src/lib.rs:148.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

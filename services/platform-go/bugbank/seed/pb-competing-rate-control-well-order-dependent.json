@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-competing-rate-control-well-order-dependent",
+  "bank": "production",
+  "language": "Rust",
+  "class": "competing-rate-control-well-order-dependent",
+  "category": "data-integrity",
+  "trigger": "two producers compete in separate cells and first config order wins",
+  "guard_missing": "define stable priority rule for rate allocation",
+  "root_cause": "Two producers compete in separate cells and configuration order decides the rate allocation",
+  "example": "identical producers get different rates after config reorder",
+  "fix_example": "Define a stable priority rule for rate allocation",
+  "trap": "rate allocation order-independent by construction",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sergeyfarin/ressim",
+    "pr_number": 317,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sergeyfarin (AGPL-3.0); verbatim comment not stored. Source: https://github.com/sergeyfarin/ressim/pull/317#discussion_r5095887620 at src/lib/ressim/src/compositional/newton.rs:1341.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-batch-rollback-discards-feasible-well-solution",
+  "bank": "production",
+  "language": "Rust",
+  "class": "batch-rollback-discards-feasible-well-solution",
+  "category": "error-handling",
+  "trigger": "batch continuation fails and individual feasible solutions discarded",
+  "guard_missing": "retry individual wells from last converged state",
+  "root_cause": "Failed batch continuation discards feasible individual well solutions from the last converged state",
+  "example": "injector stays on limit injecting three percent over target",
+  "fix_example": "Retry individual wells from their last converged state",
+  "trap": "batch path always converges when any well feasible",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sergeyfarin/ressim",
+    "pr_number": 317,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sergeyfarin (AGPL-3.0); verbatim comment not stored. Source: https://github.com/sergeyfarin/ressim/pull/317#discussion_r5090812432 at src/lib/ressim/src/compositional/newton.rs:1301.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

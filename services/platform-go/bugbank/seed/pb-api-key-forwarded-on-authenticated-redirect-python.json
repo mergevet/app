@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-api-key-forwarded-on-authenticated-redirect-python",
+  "bank": "production",
+  "language": "Python",
+  "class": "api-key-forwarded-on-authenticated-redirect",
+  "category": "security",
+  "trigger": "download endpoint responds with redirect to another host",
+  "guard_missing": "do not follow redirects with authenticated client",
+  "root_cause": "Download endpoint redirects to another host and the authenticated client forwards the API key",
+  "example": "api key header sent to third party signed url host",
+  "fix_example": "Do not follow redirects with the authenticated client",
+  "trap": "redirect target always same nextdns api host",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dmeiser/nextdns-mcp",
+    "pr_number": 103,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/dmeiser/nextdns-mcp/pull/103#discussion_r3532866672 at src/nextdns_mcp/tools/logs.py:55. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/perses/mcp-server/pull/154#discussion_r4928022761 at sdk/toolruntime/resolver.go:238. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/dmeiser/nextdns-mcp/pull/103#discussion_r3532773091 at src/nextdns_mcp/server.py:1233. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/enonic/cli-enonic/pull/734#discussion_r4753464453 at internal/app/commands/common/access-token.go:304.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python",
+      "redirect-credential-leak"
+    ]
+  }
+}

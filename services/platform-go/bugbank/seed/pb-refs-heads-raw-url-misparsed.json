@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-refs-heads-raw-url-misparsed",
+  "bank": "production",
+  "language": "Go",
+  "class": "refs-heads-raw-url-misparsed",
+  "category": "api-contract",
+  "trigger": "github raw button url includes refs heads prefix",
+  "guard_missing": "parse refs heads and tags as fully qualified ref",
+  "root_cause": "GitHub raw button URL includes the refs/heads prefix, which is misparsed",
+  "example": "documentation url check 404s and silently grades needs review",
+  "fix_example": "Parse refs/heads and refs/tags as fully qualified refs",
+  "trap": "github raw urls always use legacy ref path format",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ossf/pvtr-github-repo-scanner",
+    "pr_number": 480,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jmeridth (Apache-2.0); verbatim comment not stored. Source: https://github.com/ossf/pvtr-github-repo-scanner/pull/480#discussion_r3998107956 at data/declared_documentation.go:123.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

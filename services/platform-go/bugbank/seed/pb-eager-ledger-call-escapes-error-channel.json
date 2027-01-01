@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-eager-ledger-call-escapes-error-channel",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "eager-ledger-call-escapes-error-channel",
+  "category": "error-handling",
+  "trigger": "operation for unknown circuit runs inside effect construction",
+  "guard_missing": "wrap ledger operation call in tryconvert boundary",
+  "root_cause": "Operation for an unknown circuit runs inside effect construction",
+  "example": "synchronous throw escapes error channel before effect runs",
+  "fix_example": "Wrap the ledger operation call in a tryConvert boundary",
+  "trap": "state operation only throws inside the returned effect when executed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "midnightntwrk/midnight-sdk",
+    "pr_number": 390,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sp-io (Apache-2.0); verbatim comment not stored. Source: https://github.com/midnightntwrk/midnight-sdk/pull/390#discussion_r4026660233 at compact-js/compact-js/src/effect/Ledger.ts:69. Merged near-duplicate pattern: Generalized pattern from public PR review comment by sp-io (Apache-2.0); verbatim comment not stored. Source: https://github.com/midnightntwrk/midnight-sdk/pull/390#discussion_r4026660225 at compact-js/compact-js-command/src/effect/internal/circuitCommand.ts:274. Merged near-duplicate pattern: Generalized pattern from public PR review comment by sp-io (Apache-2.0); verbatim comment not stored. Source: https://github.com/midnightntwrk/midnight-sdk/pull/397#discussion_r4038882552 at compact-js/compact-js/src/effect/internal/era/v8Ledger.ts:99. Merged near-duplicate pattern: Generalized pattern from public PR review comment by sp-io (Apache-2.0); verbatim comment not stored. Source: https://github.com/midnightntwrk/midnight-sdk/pull/390#discussion_r4026660195 at compact-js/compact-js/src/effect/ContractExecutable.ts:484. Merged near-duplicate pattern: Generalized pattern from public PR review comment by sp-io (Apache-2.0); verbatim comment not stored. Source: https://github.com/midnightntwrk/midnight-sdk/pull/390#discussion_r4047170399 at compact-js/compact-js/src/effect/ContractExecutable.ts:498.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-checksum-ignored-when-file-takes-precedence",
+  "bank": "production",
+  "language": "Go",
+  "class": "checksum-ignored-when-file-takes-precedence",
+  "category": "security",
+  "trigger": "install command called with file url and sha512 flags together",
+  "guard_missing": "reject checksum whenever file flag selected",
+  "root_cause": "Install command is called with both file URL and sha512 flags",
+  "example": "install succeeds without verifying explicitly requested checksum",
+  "fix_example": "Reject a checksum whenever the file flag is selected",
+  "trap": "file and url flags are mutually exclusive in validation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "enonic/cli-enonic",
+    "pr_number": 736,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/enonic/cli-enonic/pull/736#discussion_r4755642306 at internal/app/commands/app/install.go:95.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

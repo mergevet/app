@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tls-verify-tied-to-local-certs",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "tls-verify-tied-to-local-certs",
+  "category": "security",
+  "trigger": "proxy serves http without local certs and forwards to https target",
+  "guard_missing": "let secure default true or control via dedicated env var",
+  "root_cause": "Proxy serves HTTP without local certs and forwards to an HTTPS target",
+  "example": "upstream certificate verification silently disabled in default http deployment",
+  "fix_example": "Let secure default to true or control it via a dedicated env var",
+  "trap": "upstream targets always plain http when proxy has no certs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "RongDuJiKsp/napflow",
+    "pr_number": 38,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/RongDuJiKsp/napflow/pull/38#discussion_r3180592034 at apps/proxy/src/index.ts:52.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

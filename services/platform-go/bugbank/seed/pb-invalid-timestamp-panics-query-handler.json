@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-invalid-timestamp-panics-query-handler",
+  "bank": "production",
+  "language": "Rust",
+  "class": "invalid-timestamp-panics-query-handler",
+  "category": "error-handling",
+  "trigger": "malformed closed at millisecond value makes conversion panic in handler",
+  "guard_missing": "return database error for out-of-range timestamp instead of panic",
+  "root_cause": "Malformed closed_at millisecond value makes the conversion panic inside the handler",
+  "example": "single bad row crashes transaction query handler process",
+  "fix_example": "Return a database error for out-of-range timestamps instead of panicking",
+  "trap": "clickhouse values always valid after decode",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rumblefishdev/soroban-block-explorer",
+    "pr_number": 229,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/rumblefishdev/soroban-block-explorer/pull/229#discussion_r3332132677 at crates/api/src/transactions/queries_ch.rs:691.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

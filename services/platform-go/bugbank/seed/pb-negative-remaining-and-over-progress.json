@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-negative-remaining-and-over-progress",
+  "bank": "production",
+  "language": "Python",
+  "class": "negative-remaining-and-over-progress",
+  "category": "data-integrity",
+  "trigger": "contribution overshoots goal target amount",
+  "guard_missing": "clamp remaining at zero and progress percentage at hundred",
+  "root_cause": "Contribution overshoots the goal target amount",
+  "example": "api returns negative remaining and over hundred progress percent",
+  "fix_example": "Clamp remaining at zero and progress percentage at one hundred",
+  "trap": "contributions can never exceed the remaining goal amount",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rohitdash08/FinMind",
+    "pr_number": 608,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/rohitdash08/FinMind/pull/608#discussion_r2971591631 at packages/backend/app/services/goals.py:83.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

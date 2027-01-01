@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-backing-before-first-note-fails-verify",
+  "bank": "production",
+  "language": "Python",
+  "class": "backing-before-first-note-fails-verify",
+  "category": "error-handling",
+  "trigger": "job has backing audio starting before first midi note",
+  "guard_missing": "skip early start check when job has backing",
+  "root_cause": "Job has backing audio starting before the first MIDI note",
+  "example": "verify fails saying sound starts minus twenty one hundred ms",
+  "fix_example": "Skip the early-start check when the job has backing",
+  "trap": "first sound in mix always comes from a midi note",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mthines/reaper-mcp",
+    "pr_number": 397,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mthines (MIT); verbatim comment not stored. Source: https://github.com/mthines/reaper-mcp/pull/397#discussion_r5106544763 at .claude/skills/clip-video/scripts/clipvideo/verify.py:74.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

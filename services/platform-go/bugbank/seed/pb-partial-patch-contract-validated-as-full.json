@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-partial-patch-contract-validated-as-full",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "partial-patch-contract-validated-as-full",
+  "category": "api-contract",
+  "trigger": "agent sends partial patch omitting required node fields",
+  "guard_missing": "describe full payload or validate against partial schema",
+  "root_cause": "Agent sends a partial patch omitting required node fields",
+  "example": "agent edit without all fields silently reported success",
+  "fix_example": "Describe the full payload or validate against a partial schema",
+  "trap": "agent always sends complete node data objects",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "RongDuJiKsp/napflow",
+    "pr_number": 22,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/RongDuJiKsp/napflow/pull/22#discussion_r3046473776 at apps/server/src/apps/agent/connect/tools/agent-rpc-tool.ts:46. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/RongDuJiKsp/napflow/pull/22#discussion_r3046178680 at apps/web/app/components/workflow/editor/component-nodes/hooks/use-component-node-operations.ts:45. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/RongDuJiKsp/napflow/pull/22#discussion_r3046573527 at apps/web/app/components/workflow/editor/component-nodes/hooks/use-component-node-operations.ts:37. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/RongDuJiKsp/napflow/pull/22#discussion_r3046473745 at apps/web/app/components/workflow/editor/note/hooks/use-note-node-operation.ts:37.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

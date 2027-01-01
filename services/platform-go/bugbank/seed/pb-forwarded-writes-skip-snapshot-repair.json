@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-forwarded-writes-skip-snapshot-repair",
+  "bank": "production",
+  "language": "Rust",
+  "class": "forwarded-writes-skip-snapshot-repair",
+  "category": "data-integrity",
+  "trigger": "client write rpc forwarded to follower from another node",
+  "guard_missing": "run published snapshot repair at start of propose local",
+  "root_cause": "Client write RPC is forwarded to a follower from another node",
+  "example": "forwarded write proceeds without repairing missing snapshot",
+  "fix_example": "Run published snapshot repair at the start of propose-local",
+  "trap": "forwarded proposals route through the checked propose entry point",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rustfs/metadb",
+    "pr_number": 20,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rustfs/metadb/pull/20#discussion_r4628144974 at crates/metadb-raft/src/group_host.rs:558.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

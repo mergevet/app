@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-group-principals-read-wrong-field",
+  "bank": "production",
+  "language": "Go",
+  "class": "group-principals-read-wrong-field",
+  "category": "api-contract",
+  "trigger": "user attribute group principals populated from rancher response",
+  "guard_missing": "read principal id from top level name field",
+  "root_cause": "User attribute group principals is populated from the Rancher response",
+  "example": "user filtered role binding queries omit all group bindings",
+  "fix_example": "Read the principal id from the top-level name field",
+  "trap": "rancher stores principal ids in metadata name field",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rancher/rancher-ai-mcp",
+    "pr_number": 188,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rancher/rancher-ai-mcp/pull/188#discussion_r4457520993 at pkg/toolsets/core/rbac/common.go:91.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

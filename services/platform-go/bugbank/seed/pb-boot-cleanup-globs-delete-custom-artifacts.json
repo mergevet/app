@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-boot-cleanup-globs-delete-custom-artifacts",
+  "bank": "production",
+  "language": "Go",
+  "class": "boot-cleanup-globs-delete-custom-artifacts",
+  "category": "data-integrity",
+  "trigger": "partitions customized and user added boot entries via additional files",
+  "guard_missing": "restrict cleanup to managed kernel artifacts preserving user files",
+  "root_cause": "Partitions are customized and the user added boot entries via additional files",
+  "example": "recovery boot entry silently removed during boot regeneration",
+  "fix_example": "Restrict cleanup to managed kernel artifacts, preserving user files",
+  "trap": "kernel install recreates all entries under loader entries directory",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/azure-linux-image-tools",
+    "pr_number": 1041,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/azure-linux-image-tools/pull/1041#discussion_r4937236524 at toolkit/tools/pkg/imagecustomizerlib/distrohandler_fedora.go:325.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

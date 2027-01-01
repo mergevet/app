@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-remove-orphans-deletes-profile-one-offs",
+  "bank": "production",
+  "language": "Go",
+  "class": "remove-orphans-deletes-profile-one-offs",
+  "category": "data-integrity",
+  "trigger": "re apply runs on project with inactive profile one off container",
+  "guard_missing": "target only stale regular service containers for cleanup",
+  "root_cause": "Re-apply runs on a project with an inactive profile one-off container",
+  "example": "re apply removes running compose run container from inactive profile",
+  "fix_example": "Target only stale regular service containers for cleanup",
+  "trap": "resolved compose file keeps inactive profile services for orphan detection",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "qbee-io/qbee-agent",
+    "pr_number": 209,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/qbee-io/qbee-agent/pull/209#discussion_r4912123156 at app/configuration/compose.go:74.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

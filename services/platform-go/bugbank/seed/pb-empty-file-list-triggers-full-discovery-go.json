@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-file-list-triggers-full-discovery-go",
+  "bank": "production",
+  "language": "Go",
+  "class": "empty-file-list-triggers-full-discovery",
+  "category": "api-contract",
+  "trigger": "caller passes empty non nil file list after path filtering",
+  "guard_missing": "treat only nil as not provided and empty as filtered result",
+  "root_cause": "Caller passes an empty non-nil file list after path filtering",
+  "example": "analysis lists repository and aggregates all files then returns none",
+  "fix_example": "Treat only nil as not provided and empty as a filtered result",
+  "trap": "empty file slice always means discovery not provided",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "huangsam/hotspot",
+    "pr_number": 56,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/huangsam/hotspot/pull/56#discussion_r3144921011 at core/analysis.go:95. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/r6e/paksmith/pull/1322#discussion_r4994469366 at crates/paksmith-core/src/asset/property/unversioned.rs:354. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/huangsam/hotspot/pull/56#discussion_r3144921021 at core/agg/agg.go:32.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

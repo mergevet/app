@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-evict-pod-swallows-failure-as-success-rust",
+  "bank": "production",
+  "language": "Rust",
+  "class": "evict-pod-swallows-failure-as-success",
+  "category": "error-handling",
+  "trigger": "pod eviction rejected by policy or rbac on latency node",
+  "guard_missing": "return error or success flag when eviction fails",
+  "root_cause": "Pod eviction rejected by policy or RBAC on the latency node is reported as success",
+  "example": "cooldown recorded though pod was never evicted",
+  "fix_example": "Return an error or success flag when eviction fails",
+  "trap": "eviction failures always mean pod already gone",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OtowoOrg/Stellar-K8s",
+    "pr_number": 728,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/OtowoOrg/Stellar-K8s/pull/728#discussion_r3304935987 at src/scheduler/latency_monitor.rs:160. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/RongDuJiKsp/napflow/pull/22#discussion_r3046573507 at apps/web/app/components/workflow/editor/mainview/workflow-agent/client-rpc/use-agent-client-rpc.ts:125. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/RongDuJiKsp/napflow/pull/22#discussion_r3046573478 at apps/web/app/components/workflow/editor/mainview/workflow-agent/client-rpc/use-agent-client-rpc.ts:67. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/RongDuJiKsp/napflow/pull/22#discussion_r3046178632 at apps/web/app/components/workflow/editor/mainview/workflow-agent/client-rpc/use-agent-client-rpc.ts:122.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

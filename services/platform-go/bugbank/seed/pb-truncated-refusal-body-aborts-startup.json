@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-truncated-refusal-body-aborts-startup",
+  "bank": "production",
+  "language": "Go",
+  "class": "truncated-refusal-body-aborts-startup",
+  "category": "error-handling",
+  "trigger": "elasticsearch sends 403 and closes connection before body complete",
+  "guard_missing": "log status and body read error then return nil",
+  "root_cause": "Elasticsearch sends 403 and closes the connection before the body completes",
+  "example": "indexer startup aborts on truncated create refusal response",
+  "fix_example": "Log the status and body read error, then return nil",
+  "trap": "io read all always returns complete body for refused requests",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klever-io/klever-go",
+    "pr_number": 267,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/klever-io/klever-go/pull/267#discussion_r5022600374 at indexer/elasticClient.go:177.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

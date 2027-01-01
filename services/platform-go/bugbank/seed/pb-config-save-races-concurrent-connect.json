@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-config-save-races-concurrent-connect",
+  "bank": "production",
+  "language": "Go",
+  "class": "config-save-races-concurrent-connect",
+  "category": "concurrency",
+  "trigger": "update locations runs while connect reads servers json file",
+  "guard_missing": "protect storage save with same lock or write atomically",
+  "root_cause": "Update-locations runs while connect reads the servers JSON file",
+  "example": "connect fails decoding partially written servers json",
+  "fix_example": "Protect storage saves with the same lock or write atomically",
+  "trap": "storage save writes temp file then renames atomically",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Malwarebytes/mbvpn-linux",
+    "pr_number": 85,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/Malwarebytes/mbvpn-linux/pull/85#discussion_r4072188793 at internal/daemon/service.go:175.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

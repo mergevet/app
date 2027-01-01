@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-create-response-id-dereferenced-unguarded",
+  "bank": "production",
+  "language": "Go",
+  "class": "create-response-id-dereferenced-unguarded",
+  "category": "error-handling",
+  "trigger": "empty network response without error then id dereferenced",
+  "guard_missing": "validate response id present before wait and fallback",
+  "root_cause": "Empty network response without an error dereferences a missing id",
+  "example": "stackit empty create response panics instead of clearing network",
+  "fix_example": "Validate that the response id is present before waiting or falling back",
+  "trap": "sdk guarantees id present on success",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "flatcar/mantle",
+    "pr_number": 936,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/flatcar/mantle/pull/936#discussion_r3871319709 at platform/api/stackit/api.go:305. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/flatcar/mantle/pull/936#discussion_r3871319662 at platform/api/stackit/api.go:236.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

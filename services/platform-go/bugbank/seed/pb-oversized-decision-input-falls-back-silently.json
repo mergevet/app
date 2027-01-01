@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-oversized-decision-input-falls-back-silently",
+  "bank": "production",
+  "language": "Python",
+  "class": "oversized-decision-input-falls-back-silently",
+  "category": "error-handling",
+  "trigger": "upstream node passes long document into decision call",
+  "guard_missing": "truncate or validate payload before backend call and surface error",
+  "root_cause": "Upstream node passes a long document into the decision call",
+  "example": "router silently uses default keyword every turn after size error",
+  "fix_example": "Truncate or validate the payload before the backend call and surface errors",
+  "trap": "decision backend enforces input limits before request",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dimagi/open-chat-studio",
+    "pr_number": 5020,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by snopoke (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/dimagi/open-chat-studio/pull/5020#discussion_r4888219172 at apps/pipelines/nodes/decision_calls.py:59.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

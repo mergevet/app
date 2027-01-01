@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hardcoded-workspace-dir-drifts-from-constant",
+  "bank": "production",
+  "language": "Go",
+  "class": "hardcoded-workspace-dir-drifts-from-constant",
+  "category": "data-integrity",
+  "trigger": "report directory constant changes but cleanup discovery keeps literal",
+  "guard_missing": "derive both paths from shared workspace constant",
+  "root_cause": "Cleanup discovery keeps a literal directory after the report directory constant changed",
+  "example": "cleanup reports nothing to clean while reports accumulate",
+  "fix_example": "Derive both paths from the shared workspace constant",
+  "trap": "directory name pinned by external contract tests",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "complytime/complyctl",
+    "pr_number": 991,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by hbraswelrh (Apache-2.0); verbatim comment not stored. Source: https://github.com/complytime/complyctl/pull/991#discussion_r4846929450 at internal/evidencecleanup/discovery.go:17.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

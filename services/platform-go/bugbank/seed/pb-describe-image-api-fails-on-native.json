@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-describe-image-api-fails-on-native",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "describe-image-api-fails-on-native",
+  "category": "api-contract",
+  "trigger": "react native caller invokes describe image on ios or android",
+  "guard_missing": "implement natively or omit from spec or return typed unsupported error",
+  "root_cause": "React Native caller invokes describe-image on iOS or Android, where it fails",
+  "example": "every native call throws not supported at runtime",
+  "fix_example": "Implement natively, omit from the spec, or return typed unsupported error",
+  "trap": "feature implemented only in web sdk build",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hyodotdev/locanara",
+    "pr_number": 20,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/hyodotdev/locanara/pull/20#discussion_r2969347239 at libraries/react-native-ondevice-ai/src/specs/OndeviceAi.nitro.ts:338.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

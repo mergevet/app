@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-owner-recorded-after-resource-commit",
+  "bank": "production",
+  "language": "Rust",
+  "class": "owner-recorded-after-resource-commit",
+  "category": "data-integrity",
+  "trigger": "resource committed before owner update and update can fail",
+  "guard_missing": "insert owner in same transaction as resource",
+  "root_cause": "Resource is committed before the owner record, so a failed owner update leaves it ownerless",
+  "example": "unowned rule readable and editable by everyone",
+  "fix_example": "Insert the owner in the same transaction as the resource",
+  "trap": "owner recorded in creating insert always",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "paninfracon/stormchaser",
+    "pr_number": 50,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/paninfracon/stormchaser/pull/50#discussion_r4290360818 at crates/stormchaser-api/src/routes/event_rule.rs:90.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

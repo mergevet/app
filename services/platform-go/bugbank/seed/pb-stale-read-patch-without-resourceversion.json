@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-read-patch-without-resourceversion",
+  "bank": "production",
+  "language": "Go",
+  "class": "stale-read-patch-without-resourceversion",
+  "category": "concurrency",
+  "trigger": "pool quantity changed between get and patch silently overwritten",
+  "guard_missing": "patch with metadata resourceversion precondition and retry",
+  "root_cause": "Pool quantity changed between get and patch is silently overwritten by an unconditional patch",
+  "example": "concurrent autoscaling bound change lost by stale patch",
+  "fix_example": "Patch with a metadata resourceVersion precondition and retry on conflict",
+  "trap": "patch uses field manager and strategic merge serialization",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rancher/rancher-ai-mcp",
+    "pr_number": 190,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rancher/rancher-ai-mcp/pull/190#discussion_r4467436045 at pkg/toolsets/provisioning/update_node_pool_autoscaling.go:151.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

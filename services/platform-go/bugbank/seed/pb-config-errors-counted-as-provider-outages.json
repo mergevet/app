@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-config-errors-counted-as-provider-outages",
+  "bank": "production",
+  "language": "Go",
+  "class": "config-errors-counted-as-provider-outages",
+  "category": "error-handling",
+  "trigger": "ten tests fail enabling selinux on healthy cloud during startup",
+  "guard_missing": "count only provider provisioning errors toward outage limit",
+  "root_cause": "Ten tests fail enabling SELinux on a healthy cloud during startup",
+  "example": "remaining tests aborted on healthy cloud due to config regressions",
+  "fix_example": "Count only provider provisioning errors toward the outage limit",
+  "trap": "new machines only fails for provider capacity or api errors",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "flatcar/mantle",
+    "pr_number": 997,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/flatcar/mantle/pull/997#discussion_r4415146147 at kola/harness.go:663.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

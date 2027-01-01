@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cursor-retained-after-empty-tail-page",
+  "bank": "production",
+  "language": "Rust",
+  "class": "cursor-retained-after-empty-tail-page",
+  "category": "api-contract",
+  "trigger": "directory exactly page-multiple returns cursor followed by empty page",
+  "guard_missing": "clear cursor when empty terminal page arrives",
+  "root_cause": "Page exactly filling the limit still returns a cursor, so clients fetch a trailing empty page",
+  "example": "sixty four entries reported as exceeding page budget",
+  "fix_example": "Return a cursor only when more entries exist; clear it on the empty terminal page",
+  "trap": "page size never divides dataset or cursor recomputed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rustfs/metadb",
+    "pr_number": 34,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rustfs/metadb/pull/34#discussion_r4631315254 at crates/metadb-server/src/simulation.rs:1240.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

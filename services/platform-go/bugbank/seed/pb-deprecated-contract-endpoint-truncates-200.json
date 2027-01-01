@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-deprecated-contract-endpoint-truncates-200",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "deprecated-contract-endpoint-truncates-200",
+  "category": "api-contract",
+  "trigger": "local sourcify has more than two hundred verified contracts exported",
+  "guard_missing": "detect response length of 200 and page or warn",
+  "root_cause": "Local Sourcify has more than two hundred verified contracts exported",
+  "example": "thousands of contracts silently missing from global export",
+  "fix_example": "Detect the response length of 200 and paginate or warn",
+  "trap": "deprecated files contracts endpoint returns full set locally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hashgraph/hedera-sourcify",
+    "pr_number": 398,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by quiet-node (Apache-2.0); verbatim comment not stored. Source: https://github.com/hashgraph/hedera-sourcify/pull/398#discussion_r2770792659 at scripts/export-to-global.mjs:206.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cutoff-path-uses-unsupported-sparksession-attr",
+  "bank": "production",
+  "language": "Python",
+  "class": "cutoff-path-uses-unsupported-sparksession-attr",
+  "category": "error-handling",
+  "trigger": "cutoff run on pyspark 3.2 accesses dataframe spark session attribute",
+  "guard_missing": "pass spark session explicitly from caller instead",
+  "root_cause": "Cutoff run on PySpark 3.2 accesses the dataframe sparkSession attribute",
+  "example": "documented pyspark 3.2 environment fails every cutoff run",
+  "fix_example": "Pass the Spark session explicitly from the caller",
+  "trap": "ci matrix includes oldest supported pyspark version",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NVIDIA/cudf-spark-benchmarks",
+    "pr_number": 295,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gerashegalov (Apache-2.0); verbatim comment not stored. Source: https://github.com/NVIDIA/cudf-spark-benchmarks/pull/295#discussion_r4328913954 at nds/nds_power.py:362.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

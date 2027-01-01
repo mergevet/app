@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-route-peers-remove-extra-voter",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stale-route-peers-remove-extra-voter",
+  "category": "concurrency",
+  "trigger": "stale route peer list omits recently joined node during voter change",
+  "guard_missing": "plan voter changes from authoritative raft membership",
+  "root_cause": "Stale route peer list omits a recently joined node during a voter change",
+  "example": "removing one voter also removes recently joined third voter",
+  "fix_example": "Plan voter changes from authoritative Raft membership",
+  "trap": "stored route peers always match current raft voter set",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rustfs/metadb",
+    "pr_number": 9,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rustfs/metadb/pull/9#discussion_r4585337769 at crates/metadb-cluster/src/cell_manager.rs:736.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

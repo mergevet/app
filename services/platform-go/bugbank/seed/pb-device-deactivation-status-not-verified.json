@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-device-deactivation-status-not-verified",
+  "bank": "production",
+  "language": "Go",
+  "class": "device-deactivation-status-not-verified",
+  "category": "security",
+  "trigger": "deactivate device returns nil error with empty or licensed status",
+  "guard_missing": "treat missing or non released status as unconfirmed",
+  "root_cause": "Deactivate device returns nil error even when the status is empty or licensed",
+  "example": "logout removes local session while license seat stays in use",
+  "fix_example": "Treat missing or non-released status as unconfirmed",
+  "trap": "backend deactivation returns released status on success",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Malwarebytes/mbvpn-linux",
+    "pr_number": 130,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/Malwarebytes/mbvpn-linux/pull/130#discussion_r4810272060 at pkg/session/session.go:107. Merged near-duplicate pattern: Generalized pattern from public PR review comment by jgbernalp (Apache-2.0); verbatim comment not stored. Source: https://github.com/perses/mcp-server/pull/142#discussion_r4665946371 at pkg/tools/prometheus/panelkinds.go:250.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

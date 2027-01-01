@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-share-link-uses-defaults-before-calculation",
+  "bank": "production",
+  "language": "Python",
+  "class": "share-link-uses-defaults-before-calculation",
+  "category": "ui-state",
+  "trigger": "user opens share link builder before generating any chart",
+  "guard_missing": "gate share link behind confirmed calculated params flag",
+  "root_cause": "User opens the share link builder before generating any chart",
+  "example": "copied link encodes nineteen ninety birth default values",
+  "fix_example": "Gate the share link behind the confirmed calculated-params flag",
+  "trap": "share button hidden until result exists in layout",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kentang2017/kinastro",
+    "pr_number": 496,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/kentang2017/kinastro/pull/496#discussion_r3307499000 at app.py:2286.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

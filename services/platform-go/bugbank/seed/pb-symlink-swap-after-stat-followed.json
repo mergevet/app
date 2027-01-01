@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-symlink-swap-after-stat-followed",
+  "bank": "production",
+  "language": "Rust",
+  "class": "symlink-swap-after-stat-followed",
+  "category": "security",
+  "trigger": "listed file replaced by symlink after final stat",
+  "guard_missing": "use no follow opens with anchored directory traversal",
+  "root_cause": "Listed file is replaced by a symlink after the final stat",
+  "example": "symlink to same inode accepted despite no link guarantee",
+  "fix_example": "Use no-follow opens with anchored directory traversal",
+  "trap": "file open after stat rejects a symlink pointing to same inode",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "r6e/paksmith",
+    "pr_number": 1264,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/r6e/paksmith/pull/1264#discussion_r4899478825 at crates/paksmith-core/src/container/loose.rs:71.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

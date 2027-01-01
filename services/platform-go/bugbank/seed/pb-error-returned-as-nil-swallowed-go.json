@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-error-returned-as-nil-swallowed-go",
+  "bank": "production",
+  "language": "Go",
+  "class": "error-returned-as-nil-swallowed",
+  "category": "error-handling",
+  "trigger": "favorites api call fails while building combined favorites list",
+  "guard_missing": "return the error instead of nil from command run",
+  "root_cause": "Favorites API call fails while building the combined favorites list, and the error is lost",
+  "example": "command exits success although favorites api request failed",
+  "fix_example": "Return the error instead of nil from the command run",
+  "trap": "caller checks api error through separate return path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kionsoftware/kion-cli",
+    "pr_number": 92,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by codybuell (MIT); verbatim comment not stored. Source: https://github.com/kionsoftware/kion-cli/pull/92#discussion_r2124471014 at lib/commands/utility.go:28. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/thand-io/agent/pull/320#discussion_r3142558046 at internal/workflows/tasks/providers/thand/authorize.go:88. Merged near-duplicate pattern: Generalized pattern from public PR review comment by neolit123 (Apache-2.0); verbatim comment not stored. Source: https://github.com/kubernetes/system-validators/pull/41#discussion_r1802423094 at validators/cgroup_validator_linux.go:59. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/newjersey/dol-mcnj-main/pull/3891#discussion_r2350155570 at backend/src/dynamodb/wirteSignupEmails.ts:65.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

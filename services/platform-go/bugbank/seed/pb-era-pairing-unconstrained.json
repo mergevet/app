@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-era-pairing-unconstrained",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "era-pairing-unconstrained",
+  "category": "api-contract",
+  "trigger": "makeConversions called with extra ledger fifth param",
+  "guard_missing": "relate ledger era to runtime in constraints",
+  "root_cause": "makeConversions is called with an extra fifth ledger parameter",
+  "example": "mismatched ledger and runtime type-check",
+  "fix_example": "Relate ledger era to runtime in constraints",
+  "trap": "separate era fields enforce pairing",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "midnightntwrk/midnight-sdk",
+    "pr_number": 397,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sp-io (Apache-2.0); verbatim comment not stored. Source: https://github.com/midnightntwrk/midnight-sdk/pull/397#discussion_r4038882477 at compact-js/compact-js/src/effect/internal/ledger/conversions.ts:44.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-omitted-scope-saved-empty-drops-scopes",
+  "bank": "production",
+  "language": "Go",
+  "class": "omitted-scope-saved-empty-drops-scopes",
+  "category": "security",
+  "trigger": "token response omits scope matching requested read content",
+  "guard_missing": "fallback to requested scopes when response scope absent",
+  "root_cause": "Token response omits scope matching requested read content",
+  "example": "later login suggestion drops previously granted read content scope",
+  "fix_example": "Fall back to requested scopes when the response scope is absent",
+  "trap": "oauth token responses always include scope field",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "enonic/cli-enonic",
+    "pr_number": 733,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/enonic/cli-enonic/pull/733#discussion_r4752962607 at internal/app/commands/common/access-token.go:316.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

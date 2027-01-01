@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-expected-platform-check-ignores-youtube-username",
+  "bank": "production",
+  "language": "Python",
+  "class": "expected-platform-check-ignores-youtube-username",
+  "category": "error-handling",
+  "trigger": "youtube username configured without api key and kick enabled",
+  "guard_missing": "include configured youtube username in expected platform check",
+  "root_cause": "YouTube username configured without an API key is ignored by the expected platform check",
+  "example": "startup continues without youtube though username configured",
+  "fix_example": "Include configured YouTube usernames in the expected platform check",
+  "trap": "youtube authentication always requires api key in this deployment",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ChiefGyk3D/Stream-Daemon",
+    "pr_number": 360,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/ChiefGyk3D/Stream-Daemon/pull/360#discussion_r4997881920 at stream-daemon.py:101.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

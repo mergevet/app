@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-eviction-db-refusal-blocks-commits",
+  "bank": "production",
+  "language": "Go",
+  "class": "eviction-db-refusal-blocks-commits",
+  "category": "data-integrity",
+  "trigger": "eviction waiting list db write refused by serial guard",
+  "guard_missing": "do not fail trie commit when eviction bookkeeping write refused",
+  "root_cause": "Eviction waiting-list DB write refused by the serial guard blocks trie commit",
+  "example": "commits keep failing after one refused flush while list stays full",
+  "fix_example": "Do not fail trie commit when eviction bookkeeping write is refused",
+  "trap": "eviction waiting list only holds pruning bookkeeping and cannot block",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klever-io/klever-go",
+    "pr_number": 292,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by fbsobreira (GPL-3.0); verbatim comment not stored. Source: https://github.com/klever-io/klever-go/pull/292#discussion_r5079496987 at storage/leveldb/leveldbSerial.go:143.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

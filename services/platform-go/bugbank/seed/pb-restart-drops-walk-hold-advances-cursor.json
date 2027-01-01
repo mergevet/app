@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-restart-drops-walk-hold-advances-cursor",
+  "bank": "production",
+  "language": "Rust",
+  "class": "restart-drops-walk-hold-advances-cursor",
+  "category": "data-integrity",
+  "trigger": "restart full walk resets hold then stale listing advances cursor",
+  "guard_missing": "persist and restore listing hold across restarts",
+  "root_cause": "Restart resets the full-walk hold, then a stale listing advances the cursor incorrectly",
+  "example": "creates missed during walk permanently skipped after restart",
+  "fix_example": "Persist and restore the listing hold across restarts before advancing the cursor",
+  "trap": "hold only needed during single process run",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "osirison/proton-drive-sync-engine",
+    "pr_number": 507,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/osirison/proton-drive-sync-engine/pull/507#discussion_r4446718267 at src/daemon.rs:5613.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

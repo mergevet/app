@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-acked-outbox-cursor-lost-on-rehydrate",
+  "bank": "production",
+  "language": "Rust",
+  "class": "acked-outbox-cursor-lost-on-rehydrate",
+  "category": "data-integrity",
+  "trigger": "rehydrate with no pending tasks resets predecessor cursor to zero",
+  "guard_missing": "persist per-user last emitted cursor separately",
+  "root_cause": "Rehydrate with no pending tasks resets the predecessor cursor to zero, losing acked progress",
+  "example": "after restart valid quota updates rejected as mismatched cursor",
+  "fix_example": "Persist the per-user last emitted cursor separately from pending tasks",
+  "trap": "cursor reconstructible from pending tasks",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rustfs/metadb",
+    "pr_number": 5,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rustfs/metadb/pull/5#discussion_r4585256512 at crates/metadb-tx/src/state_machine_impl.rs:307.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

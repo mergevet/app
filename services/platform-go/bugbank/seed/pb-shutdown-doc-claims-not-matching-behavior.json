@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shutdown-doc-claims-not-matching-behavior",
+  "bank": "production",
+  "language": "Go",
+  "class": "shutdown-doc-claims-not-matching-behavior",
+  "category": "resource-lifecycle",
+  "trigger": "drain timeout expires and shutdown returns without closing connections",
+  "guard_missing": "call close after shutdown timeout or correct docs",
+  "root_cause": "Drain timeout expires and shutdown returns without closing the connections",
+  "example": "slow handler ctx canceled mid flight despite never truncated claim",
+  "fix_example": "Close connections after the shutdown timeout, or correct the docs",
+  "trap": "reverse proxy enforces connection close externally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "robbyt/go-supervisor",
+    "pr_number": 114,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/robbyt/go-supervisor/pull/114#discussion_r3185675925 at runnables/httpserver/runner.go:270.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

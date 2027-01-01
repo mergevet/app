@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-webhook-replace-clears-defaults",
+  "bank": "production",
+  "language": "Go",
+  "class": "webhook-replace-clears-defaults",
+  "category": "data-integrity",
+  "trigger": "reconciler replaces webhook entry each sync",
+  "guard_missing": "preserve defaulted selectors and reinvocation policy",
+  "root_cause": "Reconciler replaces the webhook entry on each sync",
+  "example": "API object always differs from live object",
+  "fix_example": "Preserve defaulted selectors and reinvocation policy",
+  "trap": "API defaults equal zero values on both",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openshift/vertical-pod-autoscaler-operator",
+    "pr_number": 253,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by maxcao13 (Apache-2.0); verbatim comment not stored. Source: https://github.com/openshift/vertical-pod-autoscaler-operator/pull/253#discussion_r4276895105 at internal/controller/verticalpodautoscaler/verticalpodautoscaler_controller.go:791.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

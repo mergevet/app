@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-no-fix-available-skips-range-bounds",
+  "bank": "production",
+  "language": "Python",
+  "class": "no-fix-available-skips-range-bounds",
+  "category": "error-handling",
+  "trigger": "advisory has no published fix and installed version below range",
+  "guard_missing": "check affected range bounds before treating no fix as affected",
+  "root_cause": "Advisory has no published fix and the installed version is below the range",
+  "example": "not applicable version 1.0 marked unresolved and included in range",
+  "fix_example": "Check affected range bounds before treating no-fix as affected",
+  "trap": "no fix advisory always affects every version of package",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NVIDIA-AI-Blueprints/vulnerability-analysis",
+    "pr_number": 219,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by efajardo-nv (Apache-2.0); verbatim comment not stored. Source: https://github.com/NVIDIA-AI-Blueprints/vulnerability-analysis/pull/219#discussion_r4917279192 at src/vuln_analysis/functions/exploitability_analyzer.py:578.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

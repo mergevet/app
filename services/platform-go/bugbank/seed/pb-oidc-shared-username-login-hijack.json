@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-oidc-shared-username-login-hijack",
+  "bank": "production",
+  "language": "Python",
+  "class": "oidc-shared-username-login-hijack",
+  "category": "security",
+  "trigger": "two oidc subjects share username and first log in concurrently",
+  "guard_missing": "verify existing binding oidc sub matches before login",
+  "root_cause": "Two OIDC subjects share a username and log in concurrently; the first binding is reused",
+  "example": "second subject lands in first subjects account and sees models",
+  "fix_example": "Verify the existing binding's OIDC subject matches before login",
+  "trap": "oidc subjects with same username map to same identity",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OasisLMF/OasisPlatform",
+    "pr_number": 1449,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by SkylordA (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/OasisLMF/OasisPlatform/pull/1449#discussion_r4093084617 at src/server/oasisapi/oidc/generic_auth.py:183.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

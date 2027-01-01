@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unbounded-line-read-before-body-limit",
+  "bank": "production",
+  "language": "Go",
+  "class": "unbounded-line-read-before-body-limit",
+  "category": "resource-lifecycle",
+  "trigger": "audit line read fully into memory before size limit applied",
+  "guard_missing": "bound line reader before buffering complete record",
+  "root_cause": "Audit reads a whole line into memory before the body size limit is applied",
+  "example": "huge request body line exhausts server memory",
+  "fix_example": "Bound the line reader before buffering a complete record",
+  "trap": "line reader limited upstream",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rancher/rancher-ai-mcp",
+    "pr_number": 218,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rancher/rancher-ai-mcp/pull/218#discussion_r4640680118 at pkg/toolsets/core/auditlog/search.go:276.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unknown-values-rejected-in-plan-validation",
+  "bank": "production",
+  "language": "Go",
+  "class": "unknown-values-rejected-in-plan-validation",
+  "category": "api-contract",
+  "trigger": "table name unknown at plan time with null database name",
+  "guard_missing": "gate null guard checks with not is unknown",
+  "root_cause": "Table name unknown at plan time with a null database name is rejected",
+  "example": "valid config errors at plan before values resolved",
+  "fix_example": "Gate null guard checks with not-is-unknown",
+  "trap": "provider resolves unknowns before modify plan runs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ClickHouse/terraform-provider-clickhousedbops",
+    "pr_number": 213,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/ClickHouse/terraform-provider-clickhousedbops/pull/213#discussion_r3437844129 at pkg/resource/grantprivilege/grantprivilege.go:244.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

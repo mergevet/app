@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unbounded-template-render-before-size-check",
+  "bank": "production",
+  "language": "Go",
+  "class": "unbounded-template-render-before-size-check",
+  "category": "resource-lifecycle",
+  "trigger": "identity template uses range over large integer counts during render",
+  "guard_missing": "bound output size and render time before validating string",
+  "root_cause": "Identity template ranges over large integer counts during render, before the size check",
+  "example": "tiny template spins for hours and allocates gigabytes on update",
+  "fix_example": "Bound output size and render time before validating the string",
+  "trap": "webhook timeout cancels template execute automatically",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jupyter-infra/jupyter-k8s",
+    "pr_number": 526,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bhanderig (MIT); verbatim comment not stored. Source: https://github.com/jupyter-infra/jupyter-k8s/pull/526#discussion_r4918712530 at internal/posixidentity/resolver.go:231.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}
