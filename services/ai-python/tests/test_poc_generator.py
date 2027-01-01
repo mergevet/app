@@ -57,7 +57,10 @@ class PocGeneratorTests(unittest.TestCase):
         with self.assertRaises(InvalidPocRequest):
             validate_poc_request({"title": "x", "file": "a.py", "nope": 1})
         with self.assertRaises(InvalidPocRequest):
-            validate_poc_request({"title": "x", "file": "a.py", "attempt": 4})
+            validate_poc_request({"title": "x", "file": "a.py", "attempt": 5})
+        self.assertEqual(
+            validate_poc_request({"title": "x", "file": "a.py", "attempt": 4})["attempt"], 4
+        )
 
     def test_prompt_locks_oracle_reachability_intent_and_nearest_test(self):
         req = validate_poc_request(
@@ -78,6 +81,8 @@ class PocGeneratorTests(unittest.TestCase):
         self.assertIn("Never stub", system)
         self.assertIn("Nearest existing test", messages[1]["content"])
         self.assertIn("SyntaxError line 2", messages[1]["content"])
+        self.assertIn("keep the same oracle verbatim", messages[1]["content"])
+        self.assertNotIn("unless the oracle itself was unreachable", messages[1]["content"])
 
     def test_parse_requires_oracle_and_verdict_line(self):
         with self.assertRaises(PocModelError):

@@ -2,10 +2,14 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"regexp"
 	"strings"
+	"sync"
 	"testing"
+	"time"
 )
 
 func llmPocTestFinding() AuditFinding {
@@ -311,4 +315,271 @@ func TestLlmPocFabricatesModuleMatchesWholeModuleName(t *testing.T) {
 	if !llmPocFabricatesModule(script, "fastapi_helper") {
 		t.Fatal("exact module name stub must be detected")
 	}
+}
+
+func TestLlmPocWrapperClassifiesDriverCrashes(t *testing.T) {
+	wrapper := llmPocWrapperHarness("0123456789abcdef", "python", false)
+	for _, marker := range []string{
+		"llm_poc_driver_crash:",
+		"missing_package_main",
+		"assertion_failure",
+		"syntax_error",
+		"driver_harness_error",
+		"import_error",
+		"no required module provides package",
+		"unresolved import",
+	} {
+		if !strings.Contains(wrapper, marker) {
+			t.Fatalf("wrapper missing crash classification marker %q", marker)
+		}
+	}
+}
+
+func TestLlmPocDriverCrashClassAndRepairFeedback(t *testing.T) {
+	class, detail := llmPocDriverCrashClass("noise\nVERIFORGE_POC_VERDICT:INCONCLUSIVE:llm_poc_driver_crash:syntax_error\n")
+	if class != "driver_crash:syntax_error" || detail != "syntax_error" {
+		t.Fatalf("class=%q detail=%q, want driver_crash:syntax_error", class, detail)
+	}
+	fb := llmPocRepairFeedback(class, detail, "ORACLE-XYZ", "stdout text", "stderr text")
+	for _, want := range []string{"driver_crash:syntax_error", "ORACLE-XYZ", "keep intent_documented=false", "stdout text", "stderr text"} {
+		if !strings.Contains(fb, want) {
+			t.Fatalf("repair feedback missing %q: %s", want, fb)
+		}
+	}
+	class, detail = llmPocDriverCrashClass("VERIFORGE_POC_VERDICT:INCONCLUSIVE:llm_poc_driver_crash:missing_package_main\n")
+	fb = llmPocRepairFeedback(class, detail, "ORACLE-XYZ", "", "")
+	if !strings.Contains(fb, "package main") {
+		t.Fatalf("missing_package_main feedback does not name the Go package clause: %s", fb)
+	}
+	class, _ = llmPocDriverCrashClass("VERIFORGE_POC_VERDICT:INCONCLUSIVE:llm_poc_driver_crash\n")
+	if class != "driver_crash" {
+		t.Fatalf("unclassified crash class=%q, want driver_crash", class)
+	}
+}
+
+// fakeRepairSandbox answers sandbox runs for the repair loop tests. Template
+// runs (no LLM wrapper) end inconclusive; LLM wrapper runs report the
+// classified crash for the broken script, PROVEN on head files for the fixed
+// script, and UNPROVEN when the vulnerable line is absent (base).
+func fakeRepairSandbox(t *testing.T, brokenMarker string) (string, *int) {
+	t.Helper()
+	canarySplitRe := regexp.MustCompile(`(?s)\\?"c_a\\?"\s*:\s*\\?"([^"\\]+)\\?"[^}]*?\\?"c_b\\?"\s*:\s*\\?"([^"\\]+)\\?"`)
+	zero, twenty, twenty1 := 0, 20, 21
+	calls := 0
+	sockPath := startMockSandboxUnixServer(t, func(w http.ResponseWriter, r *http.Request) {
+		var runReq codingRunRequest
+		if err := json.NewDecoder(r.Body).Decode(&runReq); err != nil {
+			http.Error(w, "bad json", http.StatusBadRequest)
+			return
+		}
+		calls++
+		var wrapper, script string
+		head := false
+		for _, f := range runReq.Files {
+			if f.Path == runReq.Entrypoint {
+				wrapper = f.Content
+			}
+			if f.Path == llmPocScriptPath+".py" {
+				script = f.Content
+			}
+			if f.Path == "app.py" && strings.Contains(f.Content, "return os.system(path)") {
+				head = true
+			}
+		}
+		if script == "" {
+			writeJSON(w, http.StatusOK, sandboxBrokerRunResponse{
+				ExitCode: &zero, Stdout: "VERIFORGE_POC_VERDICT:INCONCLUSIVE:template_no_probe\n", DurationMs: 5,
+			})
+			return
+		}
+		canary := ""
+		if m := canarySplitRe.FindStringSubmatch(wrapper); m != nil {
+			canary = m[1] + m[2]
+		}
+		if strings.Contains(script, brokenMarker) {
+			writeJSON(w, http.StatusOK, sandboxBrokerRunResponse{
+				ExitCode: &twenty, Stderr: "Traceback: SyntaxError: invalid syntax", DurationMs: 7,
+				Stdout: "VERIFORGE_POC_VERDICT:INCONCLUSIVE:llm_poc_driver_crash:syntax_error\n",
+			})
+			return
+		}
+		if head {
+			writeJSON(w, http.StatusOK, sandboxBrokerRunResponse{
+				ExitCode: &zero, Stdout: "VERIFORGE_POC_VERDICT:PROVEN:" + canary + "\n", DurationMs: 7,
+			})
+			return
+		}
+		writeJSON(w, http.StatusOK, sandboxBrokerRunResponse{
+			ExitCode: &twenty1, Stdout: "VERIFORGE_POC_VERDICT:UNPROVEN:guard_present\n", DurationMs: 7,
+		})
+	})
+	return sockPath, &calls
+}
+
+func fakeRepairAI(t *testing.T, oracle string, scripts []string, feedbacks *[]string, mu *sync.Mutex) *httptest.Server {
+	t.Helper()
+	call := 0
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var req llmPocGenerateRequest
+		_ = json.NewDecoder(r.Body).Decode(&req)
+		mu.Lock()
+		*feedbacks = append(*feedbacks, req.Feedback)
+		idx := call
+		call++
+		mu.Unlock()
+		if idx >= len(scripts) {
+			idx = len(scripts) - 1
+		}
+		writeJSON(w, http.StatusOK, llmPocGenerateResponse{
+			Oracle: oracle, Language: "python", Script: scripts[idx], Generator: "primary", Attempt: req.Attempt,
+		})
+	}))
+	t.Cleanup(srv.Close)
+	return srv
+}
+
+func TestAuditProofGateRepairedDriverCrashStaysStrict(t *testing.T) {
+	const oracle = "run(path) executes path via os.system on head files but not on reconstructed base files"
+	const broken = "import app\nprint('POC_RESULT:NOT_PROVEN:guarded')\nprint('POC_RESULT:PROVEN:os.system invoked')\nraise SyntaxError('broken driver POC_BROKEN_MARKER')\n"
+	const fixed = "import app\nresult = app.run('id')\nprint('POC_RESULT:PROVEN:os.system invoked')\nprint('POC_RESULT:NOT_PROVEN:guarded')\nPOC_FIXED_MARKER\n"
+	var feedbacks []string
+	var mu sync.Mutex
+	ai := fakeRepairAI(t, oracle, []string{broken, fixed}, &feedbacks, &mu)
+	sockPath, _ := fakeRepairSandbox(t, "POC_BROKEN_MARKER")
+	t.Setenv("VERIFORGE_CODING_SANDBOX_SOCKET", sockPath)
+	t.Setenv("MERGEVET_LLM_POC_URL", ai.URL)
+
+	prover := newPocProverService(nil)
+	runner := &sandboxAuditProofRunner{prover: prover}
+	gate := newTestAuditProofGate(runner, 30*time.Second, 20*time.Second, 1)
+
+	job := gateTestJob()
+	out := gate.apply(context.Background(), job, []ReviewFinding{gateTestFinding("high")})
+	if len(out) != 1 || out[0].ProofGate == nil {
+		t.Fatalf("expected one gated finding with proof gate, got %+v", out)
+	}
+	meta := out[0].ProofGate
+	if meta.Status != PocVerdictProven || meta.Action != auditProofActionKept || !meta.Confirmed {
+		t.Fatalf("repaired driver crash did not stay strict: status=%s action=%s confirmed=%v reason=%s",
+			meta.Status, meta.Action, meta.Confirmed, meta.Reason)
+	}
+	mu.Lock()
+	defer mu.Unlock()
+	if len(feedbacks) != 2 {
+		t.Fatalf("expected 2 generation calls (initial + 1 repair), got %d", len(feedbacks))
+	}
+	if !strings.Contains(feedbacks[1], "driver_crash:syntax_error") {
+		t.Fatalf("repair feedback did not name the classified crash: %s", feedbacks[1])
+	}
+	if !strings.Contains(feedbacks[1], "keep the oracle verbatim: "+oracle) {
+		t.Fatalf("repair feedback did not lock the oracle: %s", feedbacks[1])
+	}
+}
+
+func TestLlmPocIdenticalRepairIsRejectedWithoutRerun(t *testing.T) {
+	const oracle = "run(path) executes path via os.system on head files but not on reconstructed base files"
+	const broken = "import app\nprint('POC_RESULT:NOT_PROVEN:guarded')\nprint('POC_RESULT:PROVEN:os.system invoked')\nraise SyntaxError('broken driver POC_BROKEN_MARKER')\n"
+	const fixed = "import app\nresult = app.run('id')\nprint('POC_RESULT:PROVEN:os.system invoked')\nprint('POC_RESULT:NOT_PROVEN:guarded')\nPOC_FIXED_MARKER\n"
+	var feedbacks []string
+	var mu sync.Mutex
+	ai := fakeRepairAI(t, oracle, []string{broken, broken, fixed}, &feedbacks, &mu)
+	sockPath, calls := fakeRepairSandbox(t, "POC_BROKEN_MARKER")
+	t.Setenv("VERIFORGE_CODING_SANDBOX_SOCKET", sockPath)
+	t.Setenv("MERGEVET_LLM_POC_URL", ai.URL)
+
+	prover := newPocProverService(nil)
+	sid := "identical-repair-test"
+	ctx := withPocSession(context.Background(), sid)
+	finding := gateTestFindingAudit()
+	out, err := prover.runPocOnce(ctx, finding, []ReviewContentItem(gateTestJob().Contents), "python")
+	if err != nil {
+		t.Fatalf("runPocOnce: %v", err)
+	}
+	if out.summary.Verdict != PocVerdictProven {
+		t.Fatalf("verdict=%s reason=%s, want proven after changed repair (sandbox calls=%d)", out.summary.Verdict, out.summary.VerdictReason, *calls)
+	}
+	mu.Lock()
+	defer mu.Unlock()
+	if len(feedbacks) != 3 {
+		t.Fatalf("expected 3 generation calls, got %d", len(feedbacks))
+	}
+	if !strings.Contains(feedbacks[2], "byte-identical") {
+		t.Fatalf("identical repair was not fed back as rejected: %s", feedbacks[2])
+	}
+	// template run + broken run + fixed run: the identical script must not be rerun.
+	sess := prover.llmSession(sid)
+	sess.mu.Lock()
+	classes := append([]string(nil), sess.repairClasses...)
+	sess.mu.Unlock()
+	foundIdentical := false
+	for _, c := range classes {
+		if c == "identical_repair" {
+			foundIdentical = true
+		}
+	}
+	if !foundIdentical {
+		t.Fatalf("identical_repair class not recorded: %v", classes)
+	}
+	if *calls > 4 {
+		t.Fatalf("identical repair was rerun in the sandbox: %d sandbox calls", *calls)
+	}
+}
+
+func TestLlmPocRepairCannotFlipIntentDocumented(t *testing.T) {
+	const oracle = "run(path) executes path via os.system on head files but not on reconstructed base files"
+	const broken = "import app\nprint('POC_RESULT:NOT_PROVEN:guarded')\nprint('POC_RESULT:PROVEN:os.system invoked')\nraise SyntaxError('broken driver POC_BROKEN_MARKER')\n"
+	const fixed = "import app\nresult = app.run('id')\nprint('POC_RESULT:PROVEN:os.system invoked')\nprint('POC_RESULT:NOT_PROVEN:guarded')\nPOC_FIXED_MARKER\n"
+	call := 0
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var req llmPocGenerateRequest
+		_ = json.NewDecoder(r.Body).Decode(&req)
+		call++
+		resp := llmPocGenerateResponse{Oracle: oracle, Language: "python", Generator: "primary", Attempt: req.Attempt}
+		switch call {
+		case 1:
+			resp.Script = broken
+		case 2:
+			resp.Script = strings.Replace(broken, "broken driver", "changed driver", 1)
+			resp.IntentDocumented = true
+			resp.IntentCitation = "docs/README.md calls this an intentional trade-off"
+		default:
+			resp.Script = fixed
+		}
+		writeJSON(w, http.StatusOK, resp)
+	}))
+	defer srv.Close()
+	sockPath, _ := fakeRepairSandbox(t, "POC_BROKEN_MARKER")
+	t.Setenv("VERIFORGE_CODING_SANDBOX_SOCKET", sockPath)
+	t.Setenv("MERGEVET_LLM_POC_URL", srv.URL)
+
+	prover := newPocProverService(nil)
+	sid := "intent-lock-test"
+	out, err := prover.runPocOnce(withPocSession(context.Background(), sid), gateTestFindingAudit(), []ReviewContentItem(gateTestJob().Contents), "python")
+	if err != nil {
+		t.Fatalf("runPocOnce: %v", err)
+	}
+	if out.summary.Verdict != PocVerdictProven {
+		t.Fatalf("verdict=%s reason=%s, want proven after intent flip was rejected", out.summary.Verdict, out.summary.VerdictReason)
+	}
+	if call != 3 {
+		t.Fatalf("expected 3 generation calls, got %d", call)
+	}
+	sess := prover.llmSession(sid)
+	sess.mu.Lock()
+	classes := append([]string(nil), sess.repairClasses...)
+	sess.mu.Unlock()
+	found := false
+	for _, c := range classes {
+		if c == "intent_changed" {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("intent_changed class not recorded: %v", classes)
+	}
+}
+
+func gateTestFindingAudit() AuditFinding {
+	f := gateTestFinding("high")
+	return AuditFinding{Severity: f.Severity, File: f.File, Line: f.Line, Title: f.Title, Evidence: f.Evidence}
 }
