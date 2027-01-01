@@ -1504,6 +1504,12 @@ class EmberModelAdapter:
         # Fail fast on a misconfigured endpoint (e.g. plaintext HTTP to a
         # remote host) before any credentialed request can be built.
         self._base_origin = _validate_base_url(self.config.base_url)
+        # Capability cache: once this provider/model rejects the optional
+        # capability fields (reasoning_effort/response_format) with HTTP
+        # 400, stop sending them instead of paying a doomed 400 round
+        # trip on every call. Per-adapter instance, so a model or
+        # provider change (new adapter) re-probes.
+        self._optional_fields_rejected = False
 
     @property
     def request_timeout_seconds(self) -> float:
@@ -1570,6 +1576,14 @@ class EmberModelAdapter:
         call's tokens or cost. Attempts share *deadline* (monotonic)
         when given, so a retry cannot outlive the caller's wait budget.
         """
+        if self._optional_fields_rejected and (
+            "response_format" in payload or "reasoning_effort" in payload
+        ):
+            payload = {
+                key: value
+                for key, value in payload.items()
+                if key not in {"response_format", "reasoning_effort"}
+            }
         attempt_timeout = self.config.timeout_seconds
         if deadline is not None:
             remaining = deadline - time.monotonic()
@@ -1612,6 +1626,7 @@ class EmberModelAdapter:
                 and allow_optional_fallback
                 and ("response_format" in payload or "reasoning_effort" in payload)
             ):
+                self._optional_fields_rejected = True
                 stripped = {
                     key: value
                     for key, value in payload.items()

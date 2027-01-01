@@ -1242,6 +1242,26 @@ class EmberCapabilityTests(unittest.TestCase):
         self.assertNotIn("response_format", retry_body)
         self.assertNotIn("reasoning_effort", retry_body)
 
+    def test_http_400_capability_cache_stops_sending_optional_fields(self):
+        captured = []
+
+        def fake_urlopen(request, base_origin, timeout=None):
+            captured.append(request)
+            if len(captured) == 1:
+                raise urllib.error.HTTPError(request.full_url, 400, "bad", {}, io.BytesIO(b""))
+            return FakeResponse(ENVELOPE)
+
+        adapter = EmberModelAdapter(ModelConfig(api_key="test-key"))
+        with mock.patch("model_adapter._urlopen_with_redirect_guard", fake_urlopen):
+            adapter.review(JOB)
+            # Second call must not pay another doomed 400 round trip:
+            # optional fields are stripped from the start.
+            adapter.review(JOB)
+        self.assertEqual(len(captured), 3)
+        third_body = json.loads(captured[2].data.decode("utf-8"))
+        self.assertNotIn("response_format", third_body)
+        self.assertNotIn("reasoning_effort", third_body)
+
     def test_invalid_structured_payload_falls_back_to_plain_parser(self):
         bad = {"choices": [{"message": {"content": "not json"}}]}
         payloads = [bad, ENVELOPE]

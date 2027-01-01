@@ -26,6 +26,12 @@ LOGGER = logging.getLogger("veriforge.ai.poc")
 # per finding are bounded and a slow primary cannot starve the fallback.
 POC_PRIMARY_TIMEOUT_SECONDS = 45.0
 POC_FALLBACK_TIMEOUT_SECONDS = 45.0
+# Physically consistent generation budget: at observed completion rates
+# (~67-90 tok/s) a 6,000-token cap cannot fill inside the 45s call cap,
+# and medium reasoning on the fallback burns the same budget the script
+# needs. 2,500 tokens at minimal reasoning fits the cap with headroom.
+POC_MAX_TOKENS = 2_500
+POC_REASONING_EFFORT = "minimal"
 
 MAX_POC_BODY_BYTES = 1_048_576
 MAX_SCRIPT_CHARS = 30_000
@@ -64,8 +70,11 @@ Rules, all mandatory:
 5. Never open/read any file as text in the driver (no open(...).read(),
    read_text, readFileSync, or iteration over a file handle), not even to
    check that a function exists: validators reject such scripts. Use
-   os.path.isfile for existence, and treat import/compile failure caused by
-   a missing claimed API as NOT_PROVEN. Write-mode temp files are allowed.
+   os.path.isfile for existence. A staged import/compile failure
+   (SyntaxError, import_failed, missing staged module) means the real
+   code never ran: print INCONCLUSIVE:import_failed:<why>, never
+   NOT_PROVEN. Only a missing claimed API on an otherwise importable
+   module is NOT_PROVEN. Write-mode temp files are allowed.
    Never stub, mock, or monkeypatch the target module/function or anything on
    the call path under test. Stubs for unrelated external services only, and
    then the script must also print the line STUB_ASSISTED.
@@ -78,8 +87,9 @@ Rules, all mandatory:
    pre-change base files, where the bug should be absent - handle missing
    functions/changed signatures as NOT_PROVEN, never as a crash);
    'POC_RESULT:INCONCLUSIVE:<why>' only if the real code cannot be executed
-   in this sandbox at all (missing dependency, compile failure unrelated to
-   the claim).
+   in this sandbox at all (missing dependency, staged SyntaxError or
+   import_failed, compile failure unrelated to the claim). Import and
+   compile failures are always INCONCLUSIVE, never NOT_PROVEN.
    Never print PROVEN based on reading the source text; only on observed
    runtime behavior. Deterministic, no network, finish in seconds, exit 0
    after printing the verdict.
@@ -109,11 +119,21 @@ class InvalidPocRequest(ValueError):
 
 
 class PocModelError(RuntimeError):
-    def __init__(self, code: str, message: str, status: int = 503) -> None:
+    def __init__(
+        self,
+        code: str,
+        message: str,
+        status: int = 503,
+        parse_class: str = "",
+    ) -> None:
         super().__init__(message)
         self.code = code
         self.message = message
         self.status = status
+        # Whitelisted parse-failure class (invalid_json, script_no_verdict,
+        # ...) so logs and proof reasons can name the failure without
+        # copying model output anywhere.
+        self.parse_class = parse_class
 
 
 def _require_str(value: Any, field: str, *, max_chars: int, min_chars: int = 0) -> str:
@@ -182,24 +202,24 @@ def parse_poc_response(text: str) -> dict[str, Any]:
     start = cleaned.find("{")
     end = cleaned.rfind("}")
     if start < 0 or end <= start:
-        raise PocModelError("invalid_poc_output", "model did not return a PoC JSON object")
+        raise PocModelError("invalid_poc_output", "model did not return a PoC JSON object (parse_class=no_json_object)", parse_class="no_json_object")
     try:
         data = json.loads(cleaned[start : end + 1])
     except (json.JSONDecodeError, RecursionError) as exc:
-        raise PocModelError("invalid_poc_output", "model PoC output was not valid JSON") from exc
+        raise PocModelError("invalid_poc_output", "model PoC output was not valid JSON (parse_class=invalid_json)", parse_class="invalid_json") from exc
     if not isinstance(data, dict):
-        raise PocModelError("invalid_poc_output", "model PoC output must be a JSON object")
+        raise PocModelError("invalid_poc_output", "model PoC output must be a JSON object (parse_class=not_object)", parse_class="not_object")
     oracle = data.get("oracle")
     script = data.get("script")
     language = data.get("language", "python")
     if not isinstance(oracle, str) or not oracle.strip() or len(oracle) > MAX_ORACLE_CHARS:
-        raise PocModelError("invalid_poc_output", "model PoC oracle is missing or oversized")
+        raise PocModelError("invalid_poc_output", "model PoC oracle is missing or oversized (parse_class=oracle_missing_or_oversized)", parse_class="oracle_missing_or_oversized")
     if not isinstance(script, str) or not script.strip() or len(script) > MAX_SCRIPT_CHARS:
-        raise PocModelError("invalid_poc_output", "model PoC script is missing or oversized")
+        raise PocModelError("invalid_poc_output", "model PoC script is missing or oversized (parse_class=script_missing_or_oversized)", parse_class="script_missing_or_oversized")
     if language not in ("python", "node"):
-        raise PocModelError("invalid_poc_output", "model PoC language must be python or node")
+        raise PocModelError("invalid_poc_output", "model PoC language must be python or node (parse_class=language_invalid)", parse_class="language_invalid")
     if "POC_RESULT:" not in script:
-        raise PocModelError("invalid_poc_output", "model PoC script has no verdict line")
+        raise PocModelError("invalid_poc_output", "model PoC script has no verdict line (parse_class=script_no_verdict)", parse_class="script_no_verdict")
     intent = data.get("intent_documented") is True
     citation = data.get("intent_citation")
     return {
@@ -236,17 +256,17 @@ def _call_adapter(adapter: Any, messages: list[dict[str, str]], timeout_seconds:
         if hasattr(adapter, "complete_chat_with_usage"):
             return adapter.complete_chat_with_usage(
                 messages,
-                max_tokens=6_000,
+                max_tokens=POC_MAX_TOKENS,
                 temperature=0,
-                reasoning_effort="medium",
+                reasoning_effort=POC_REASONING_EFFORT,
                 timeout_seconds=timeout_seconds,
             )
         return (
             adapter.complete_chat(
                 messages,
-                max_tokens=6_000,
+                max_tokens=POC_MAX_TOKENS,
                 temperature=0,
-                reasoning_effort="medium",
+                reasoning_effort=POC_REASONING_EFFORT,
                 timeout_seconds=timeout_seconds,
             ),
             None,
@@ -255,7 +275,7 @@ def _call_adapter(adapter: Any, messages: list[dict[str, str]], timeout_seconds:
         # Older adapter doubles without the timeout parameter.
         return (
             adapter.complete_chat(
-                messages, max_tokens=6_000, temperature=0, reasoning_effort="medium"
+                messages, max_tokens=POC_MAX_TOKENS, temperature=0, reasoning_effort=POC_REASONING_EFFORT
             ),
             None,
         )
@@ -311,7 +331,54 @@ def generate_poc(
         active = fallback_adapter
     except Exception as exc:  # model transport/provider failure: fail closed
         raise PocModelError("poc_model_error", "PoC model call failed") from exc
-    result = parse_poc_response(text)
+    try:
+        result = parse_poc_response(text)
+    except PocModelError as parse_exc:
+        # Parse-invalid output is a generation failure like a provider
+        # error: log the class (never the output) and spend the one
+        # bounded fallback call on it when the primary produced it.
+        LOGGER.info(
+            "poc generation parse invalid class=%s generator=%s",
+            parse_exc.parse_class or "unknown",
+            generator,
+        )
+        if (
+            generator != "primary"
+            or fallback_adapter is None
+            or fallback_adapter is adapter
+            or not poc_fallback_enabled(environ)
+        ):
+            raise
+        try:
+            text, usage = _call_adapter(
+                fallback_adapter, messages, POC_FALLBACK_TIMEOUT_SECONDS
+            )
+        except Exception as fallback_exc:
+            raise PocModelError(
+                "poc_model_error",
+                "PoC model call failed "
+                f"(primary parse_{parse_exc.parse_class or 'unknown'}; "
+                f"fallback {_describe_adapter_error(fallback_exc)})",
+                parse_class=parse_exc.parse_class,
+            ) from fallback_exc
+        generator = "fallback"
+        fallback_reason = f"primary_parse_{parse_exc.parse_class or 'unknown'}"
+        active = fallback_adapter
+        try:
+            result = parse_poc_response(text)
+        except PocModelError as fallback_parse_exc:
+            LOGGER.info(
+                "poc generation parse invalid class=%s generator=fallback",
+                fallback_parse_exc.parse_class or "unknown",
+            )
+            raise PocModelError(
+                "invalid_poc_output",
+                "model PoC output invalid "
+                f"(primary parse_{parse_exc.parse_class or 'unknown'}; "
+                f"fallback parse_{fallback_parse_exc.parse_class or 'unknown'}; "
+                f"parse_class={fallback_parse_exc.parse_class or 'unknown'})",
+                parse_class=fallback_parse_exc.parse_class,
+            ) from fallback_parse_exc
     result["attempt"] = req["attempt"]
     result["generator"] = generator
     # Internal metadata for the platform/logs; the platform records only

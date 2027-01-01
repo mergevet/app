@@ -86,7 +86,25 @@ type llmPocSession struct {
 	intentDocumented bool
 	intentCitation   string
 	headDone         bool
+	repairClasses    []string
 	createdAt        time.Time
+}
+
+// recordRepairClass notes one repair-retry class (parse_invalid_json,
+// import_failed, validation, oracle_changed, driver_crash, ...) so the
+// final proof reason names why attempts were spent, not just how many.
+func (sess *llmPocSession) recordRepairClass(class string) {
+	if class == "" || len(sess.repairClasses) >= 8 {
+		return
+	}
+	sess.repairClasses = append(sess.repairClasses, class)
+}
+
+func (sess *llmPocSession) repairClassSuffix() string {
+	if len(sess.repairClasses) == 0 {
+		return ""
+	}
+	return " repair_classes=" + strings.Join(sess.repairClasses, ",")
 }
 
 type llmPocGenerateRequest struct {
@@ -398,7 +416,7 @@ func llmPocNearestTest(finding AuditFinding, files []ReviewContentItem) string {
 	if bestScore < 0 {
 		return ""
 	}
-	return truncateUTF8Runes(best, 12000, "\n...[truncated]")
+	return truncateUTF8Runes(best, 8000, "\n...[truncated]")
 }
 
 func llmPocContext(finding AuditFinding, files []ReviewContentItem) string {
@@ -420,23 +438,33 @@ func llmPocContext(finding AuditFinding, files []ReviewContentItem) string {
 		if isTestPath(f.Path) {
 			score += 2
 		}
-		if strings.HasSuffix(strings.ToLower(f.Path), ".md") {
+		if filepath.Dir(f.Path) == filepath.Dir(finding.File) {
 			score += 1
+		}
+		if strings.HasSuffix(strings.ToLower(f.Path), ".md") && stem != "" && strings.Contains(f.Content, stem) {
+			score += 1
+		}
+		// Trim: unrelated staged files only inflate the generation
+		// prompt (three 8k excerpts of unrelated code dominated the
+		// term_search prompt). Keep callers/tests/docs that mention
+		// the target, plus same-directory neighbours.
+		if score == 0 {
+			continue
 		}
 		items = append(items, scored{score, f})
 	}
 	sort.SliceStable(items, func(i, j int) bool { return items[i].score > items[j].score })
 	var b strings.Builder
 	for _, it := range items {
-		if b.Len() >= 30000 {
+		if b.Len() >= 12000 {
 			break
 		}
 		b.WriteString("=== " + it.item.Path + " ===\n")
-		b.WriteString(truncateUTF8Runes(it.item.Content, 8000, "\n...[truncated]"))
+		b.WriteString(truncateUTF8Runes(it.item.Content, 4000, "\n...[truncated]"))
 		b.WriteString("\n")
 	}
 	_ = base
-	return truncateUTF8Runes(b.String(), 30000, "\n...[truncated]")
+	return truncateUTF8Runes(b.String(), 12000, "\n...[truncated]")
 }
 
 func (s *pocProverService) generateLlmPoc(ctx context.Context, finding AuditFinding, files []ReviewContentItem, feedback string, attempt int) (llmPocGenerateResponse, error) {
@@ -499,7 +527,7 @@ func (s *pocProverService) generateLlmPoc(ctx context.Context, finding AuditFind
 		resp = resp2
 	}
 	if resp.StatusCode != http.StatusOK {
-		return llmPocGenerateResponse{}, fmt.Errorf("llm poc generation returned HTTP %d", resp.StatusCode)
+		return llmPocGenerateResponse{}, fmt.Errorf("llm poc generation returned HTTP %d%s", resp.StatusCode, llmPocErrorClassSuffix(body))
 	}
 	var out llmPocGenerateResponse
 	if err := json.Unmarshal(body, &out); err != nil {
@@ -512,6 +540,53 @@ func (s *pocProverService) generateLlmPoc(ctx context.Context, finding AuditFind
 		out.Language = "python"
 	}
 	return out, nil
+}
+
+var llmPocParseClassRe = regexp.MustCompile(`parse_class=([a-z_]+)|parse_([a-z_]+)`)
+
+// llmPocErrorClassSuffix extracts a whitelisted error/parse class from
+// the AI service error body so the proof reason can name the failure
+// class (invalid_poc_output:parse_invalid_json) instead of a bare
+// HTTP status. The body itself is never copied into the reason.
+func llmPocErrorClassSuffix(body []byte) string {
+	var payload struct {
+		Error   string `json:"error"`
+		Message string `json:"message"`
+	}
+	if err := json.Unmarshal(body, &payload); err != nil {
+		return ""
+	}
+	code := payload.Error
+	if code != "invalid_poc_output" && code != "poc_model_error" && code != "poc_model_unavailable" {
+		code = ""
+	}
+	class := ""
+	if m := llmPocParseClassRe.FindStringSubmatch(payload.Message); m != nil {
+		class = firstNonEmpty(m[1], m[2])
+	}
+	switch {
+	case code != "" && class != "":
+		return " (" + code + ":parse_" + class + ")"
+	case code != "":
+		return " (" + code + ")"
+	case class != "":
+		return " (parse_" + class + ")"
+	default:
+		return ""
+	}
+}
+
+// llmPocParseClassOf returns the parse class named in a generation
+// error, or "" when the error is not a parse-invalid generation.
+func llmPocParseClassOf(err error) string {
+	if err == nil {
+		return ""
+	}
+	m := llmPocParseClassRe.FindStringSubmatch(err.Error())
+	if m == nil {
+		return ""
+	}
+	return "parse_" + firstNonEmpty(m[1], m[2])
 }
 
 // llmPocWrapperHarness is the deterministic canary wrapper. The LLM script
@@ -553,6 +628,18 @@ for line in out.splitlines():
             verdict, detail = parts[1], parts[2][:180]
 if cfg["stub"] or "STUB_ASSISTED" in out:
     print("VERIFORGE_POC_VERDICT:INCONCLUSIVE:stub_assisted_requires_unstubbed_confirm")
+    sys.exit(20)
+# A staged import/compile failure (SyntaxError in the staged target,
+# import_failed, missing staged module) means the real code never ran:
+# it is inconclusive and repair-eligible, never NOT_PROVEN evidence
+# against the finding, whatever verdict line the script printed.
+combined = (detail + " " + out[-2000:] + " " + err[-2000:]).lower()
+import_failure = any(marker in combined for marker in (
+    "import_failed", "import_failure", "module_import_error",
+    "syntaxerror", "syntax_error", "indentationerror",
+))
+if import_failure and verdict != "PROVEN":
+    print("VERIFORGE_POC_VERDICT:INCONCLUSIVE:llm_poc_import_failed:" + detail.replace(" ", "_")[:120])
     sys.exit(20)
 if verdict == "PROVEN":
     print("VERIFORGE_POC_VERDICT:PROVEN:" + expected)
@@ -624,17 +711,28 @@ func (s *pocProverService) runLlmPocOnce(ctx context.Context, finding AuditFindi
 				sess.headDone = true
 				out := templateOutcome
 				out.summary.VerdictReason = templateOutcome.summary.VerdictReason +
-					fmt.Sprintf("; llm_poc exhausted %d attempts (oracle_sha256=%s tokens=%d generator=%s)", sess.attempts, sess.oracleHash, sess.totalTokens, firstNonEmpty(sess.generator, "primary"))
+					fmt.Sprintf("; llm_poc exhausted %d attempts (oracle_sha256=%s tokens=%d generator=%s%s)", sess.attempts, sess.oracleHash, sess.totalTokens, firstNonEmpty(sess.generator, "primary"), sess.repairClassSuffix())
 				return out, true
 			}
 			sess.attempts++
 			gen, err := s.generateLlmPoc(ctx, finding, bundleFiles, feedback, sess.attempts)
 			if err != nil {
-				// Generation failure fails closed to the template outcome.
+				// Parse-invalid generation output is repair-eligible:
+				// spend another bounded attempt with the parse class as
+				// feedback instead of failing closed on attempt one.
+				if class := llmPocParseClassOf(err); class != "" && isHeadRun && sess.attempts < maxLlmPocAttempts {
+					sess.recordRepairClass(class)
+					feedback = "Previous generation output was invalid (" + class + "). Return ONLY the JSON object with oracle, intent_documented, intent_citation, language, and script; no fences, no prose."
+					continue
+				}
+				if class := llmPocParseClassOf(err); class != "" {
+					sess.recordRepairClass(class)
+				}
+				// Other generation failures fail closed to the template outcome.
 				sess.headDone = true
 				out := templateOutcome
 				out.summary.VerdictReason = templateOutcome.summary.VerdictReason +
-					"; llm_poc generation unavailable (" + redactSecretsInText(truncateUTF8Runes(err.Error(), 120, "...")) + ")"
+					"; llm_poc generation unavailable (" + redactSecretsInText(truncateUTF8Runes(err.Error(), 160, "...")) + ")" + sess.repairClassSuffix()
 				return out, true
 			}
 			if gen.Usage != nil {
@@ -645,6 +743,7 @@ func (s *pocProverService) runLlmPocOnce(ctx context.Context, finding AuditFindi
 				sess.generator = "primary"
 			}
 			if sess.oracle != "" && gen.Oracle != sess.oracle {
+				sess.recordRepairClass("oracle_changed")
 				feedback = "Oracle changed across repair attempts; keep the locked oracle exactly: " + sess.oracle
 				continue
 			}
@@ -662,6 +761,7 @@ func (s *pocProverService) runLlmPocOnce(ctx context.Context, finding AuditFindi
 			}
 			stubAssisted, verr := validateLlmPocScript(gen.Script, finding, bundleFiles)
 			if verr != nil {
+				sess.recordRepairClass("validation")
 				feedback = "Validation rejected the script: " + verr.Error()
 				continue
 			}
@@ -715,18 +815,37 @@ func (s *pocProverService) runLlmPocOnce(ctx context.Context, finding AuditFindi
 		}}
 
 		// Repair only on the head run and only for script-shaped failures
-		// (no verdict / driver crash), never to chase a NOT_PROVEN.
-		scriptFailure := verdict == PocVerdictInconclusive &&
-			(strings.Contains(sbxResp.Stdout, "llm_poc_no_verdict") ||
-				strings.Contains(sbxResp.Stdout, "llm_poc_driver_timeout") ||
-				strings.Contains(sbxResp.Stdout, "llm_poc_driver_crash"))
-		if isHeadRun && scriptFailure && sess.attempts < maxLlmPocAttempts {
-			feedback = "Script produced no verdict. Stdout tail:\n" +
+		// (no verdict / driver crash / staged import failure), never to
+		// chase a NOT_PROVEN. A staged SyntaxError/import_failed is
+		// inconclusive: the real code never ran, so the script gets a
+		// bounded repair attempt with the failure as feedback.
+		repairClass := ""
+		if verdict == PocVerdictInconclusive {
+			switch {
+			case strings.Contains(sbxResp.Stdout, "llm_poc_import_failed"):
+				repairClass = "import_failed"
+			case strings.Contains(sbxResp.Stdout, "llm_poc_no_verdict"):
+				repairClass = "no_verdict"
+			case strings.Contains(sbxResp.Stdout, "llm_poc_driver_timeout"):
+				repairClass = "driver_timeout"
+			case strings.Contains(sbxResp.Stdout, "llm_poc_driver_crash"):
+				repairClass = "driver_crash"
+			}
+		}
+		if isHeadRun && repairClass != "" && sess.attempts < maxLlmPocAttempts {
+			sess.recordRepairClass(repairClass)
+			feedback = "Script failed to execute the staged code (" + repairClass + "). " +
+				"If the staged target cannot be imported or compiled, print POC_RESULT:INCONCLUSIVE:import_failed:<why>, never NOT_PROVEN. " +
+				"Fix the import/setup path and keep the same oracle. Stdout tail:\n" +
 				truncateUTF8Runes(sbxResp.Stdout, 1500, "...") + "\nStderr tail:\n" +
 				truncateUTF8Runes(sbxResp.Stderr, 1500, "...")
 			sess.script = ""
 			continue
 		}
+		if repairClass != "" {
+			sess.recordRepairClass(repairClass)
+		}
+		out.summary.VerdictReason += sess.repairClassSuffix()
 		sess.headDone = true
 		return out, true
 	}
