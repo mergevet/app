@@ -520,7 +520,7 @@ func TestLlmPocIdenticalRepairIsRejectedWithoutRerun(t *testing.T) {
 	if !foundIdentical {
 		t.Fatalf("identical_repair class not recorded: %v", classes)
 	}
-	if *calls > 4 {
+	if *calls != 3 {
 		t.Fatalf("identical repair was rerun in the sandbox: %d sandbox calls", *calls)
 	}
 }

@@ -86,6 +86,7 @@ type llmPocSession struct {
 	generator        string
 	stubAssisted     bool
 	intentDocumented bool
+	intentLocked     bool
 	intentCitation   string
 	headDone         bool
 	repairClasses    []string
@@ -664,11 +665,11 @@ if proc.returncode != 0:
     if "attempted relative import" in _crash:
         print("VERIFORGE_POC_VERDICT:INCONCLUSIVE:llm_poc_import_failed:relative_import_without_package")
         sys.exit(20)
-    if _re.search(r"found packages [A-Za-z0-9_]+( \([^)]+\))? and main|package main is not|expected ['\"]?package['\"]?|is not in package main|main package must", _crash):
+    if _re.search(r"found packages [A-Za-z0-9_]+( \([^)]+\))? and [A-Za-z0-9_]+|package [A-Za-z0-9_-]+ is not a main package|package main is not|expected ['\"]?package['\"]?|is not in package main|main package must", _crash):
         _crash_class = "missing_package_main"
     elif _re.search(r"\b(ModuleNotFoundError|ImportError)\b|error\[E0432\]|error\[E0433\]", _crash):
         _crash_class = "import_error"
-    elif _re.search(r"\b(SyntaxError|IndentationError|TabError)\b|error\[E0425\]|error: expected", _crash):
+    elif _re.search(r"\b(SyntaxError|IndentationError|TabError)\b|error\[E0425\]|error: expected|syntax error: unexpected|expected operand|expected declaration|expected statement", _crash):
         _crash_class = "syntax_error"
     elif _re.search(r"\bAssertionError\b|assertion failed|panicked at .*assert", _crash):
         _crash_class = "assertion_failure"
@@ -871,16 +872,19 @@ func (s *pocProverService) runLlmPocOnce(ctx context.Context, finding AuditFindi
 			}
 			sess.oracle = gen.Oracle
 			sess.oracleHash = sha256Hex(gen.Oracle)[:16]
-			if sess.attempts > 1 && gen.IntentDocumented {
+			if !gen.IntentDocumented {
+				sess.intentLocked = true
+			}
+			if sess.intentLocked && gen.IntentDocumented {
 				// Intent is locked to the first generation: a repair must not
 				// switch the verdict to documented_intent.
 				sess.recordRepairClass("intent_changed")
-				feedback = "intent_documented changed across repair attempts; keep intent_documented=false and repair the script only."
+				feedback = feedback + "\nintent_documented changed across repair attempts; keep intent_documented=false, keep the locked oracle exactly: " + sess.oracle + " and repair the script only."
 				continue
 			}
 			if sess.lastScript != "" && gen.Script == sess.lastScript {
 				sess.recordRepairClass("identical_repair")
-				feedback = "The repaired script is byte-identical to the failed one. Return a changed script that fixes the reported failure class; keep the oracle verbatim and intent_documented=false."
+				feedback = feedback + "\nThe repaired script is byte-identical to the failed one. Return a changed script that fixes the reported failure class; keep the locked oracle exactly: " + sess.oracle + " and intent_documented=false."
 				continue
 			}
 			if gen.IntentDocumented {
