@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-agent-close-drops-pending-inbox",
+  "bank": "production",
+  "language": "Python",
+  "class": "agent-close-drops-pending-inbox",
+  "category": "resource-lifecycle",
+  "trigger": "Turn exits via error salvage, failover close, stop, pause or reset",
+  "guard_missing": "Close paths never restore unconsumed steers and dispatched notices",
+  "root_cause": "Close paths never restore unconsumed steers and dispatched notices",
+  "example": "Agent loses queued guidance so the workflow misses required follow-ups",
+  "fix_example": "Ensure close paths now restore unconsumed steers and dispatched notices",
+  "trap": "Healthy turns drain the inbox normally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shiweijiezero/fore-rsi",
+    "pr_number": 207,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shiweijiezero (Apache-2.0); verbatim comment not stored. Source: https://github.com/shiweijiezero/fore-rsi/pull/207#discussion_r4979643884 at src/forersi/workflow_runtimes/base_agent.py:1146.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

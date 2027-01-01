@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-partial-failure-committed-without-flag",
+  "bank": "production",
+  "language": "Python",
+  "class": "partial-failure-committed-without-flag",
+  "category": "data-integrity",
+  "trigger": "errored blocks skipped while the merge commits the result",
+  "guard_missing": "no forced failure on partial coverage",
+  "root_cause": "no forced failure on partial coverage",
+  "example": "one duplicate address commits nulls for the fragment rows silently",
+  "fix_example": "Add forced failure on partial coverage",
+  "trap": "runs without the errored blocks option",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lance-format/lance-ray",
+    "pr_number": 5343,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ddupg (Apache-2.0); verbatim comment not stored. Source: https://github.com/lance-format/lance-ray/pull/5343#discussion_r4941675644 at lance_ray/io.py:1188.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-remote-id-used-as-local-path",
+  "bank": "production",
+  "language": "Rust",
+  "class": "remote-id-used-as-local-path",
+  "category": "error-handling",
+  "trigger": "remote object id passed directly into the staging directory",
+  "guard_missing": "invalid path characters not sanitized per platform",
+  "root_cause": "invalid path characters not sanitized per platform",
+  "example": "Windows run id with colon makes sample_dir fail with a confusing error",
+  "fix_example": "Ensure invalid path characters sanitized per platform",
+  "trap": "ids that are always path-safe on every OS",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "TalusBio/timsbuktoolkit",
+    "pr_number": 147,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/TalusBio/timsbuktoolkit/pull/147#discussion_r4051181745 at rust/timsseek/src/sample_identity.rs:79.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

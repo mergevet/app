@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-preflight-loads-targets-without-platforms",
+  "bank": "production",
+  "language": "Rust",
+  "class": "preflight-loads-targets-without-platforms",
+  "category": "ui-state",
+  "trigger": "incompatibility preflight eagerly loads targets",
+  "guard_missing": "no-op path not skipping the eager load",
+  "root_cause": "no-op path not skipping the eager load",
+  "example": "somepath with a missing package fails instead of returning the complete path",
+  "fix_example": "Ensure no-op path skipping the eager load",
+  "trap": "invocations that always pass platforms",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "anguslees/razel",
+    "pr_number": 336,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/anguslees/razel/pull/336#discussion_r4897178510 at src/aquery.rs:1261.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-navigation-leaves-form-resubmittable",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "failed-navigation-leaves-form-resubmittable",
+  "category": "ui-state",
+  "trigger": "rejected navigation only logged after registration",
+  "guard_missing": "rejection not mapped to a visible error or disabled submit",
+  "root_cause": "rejection not mapped to a visible error or disabled submit",
+  "example": "user resubmits the same organisation repeatedly with no feedback",
+  "fix_example": "Ensure rejection mapped to a visible error or disabled submit",
+  "trap": "flows where navigation never rejects",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hmcts/rpx-xui-manage-organisations",
+    "pr_number": 1819,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kiran-yenigala-hmcts (MIT); verbatim comment not stored. Source: https://github.com/hmcts/rpx-xui-manage-organisations/pull/1819#discussion_r4876060732 at src/register-org/components/check-your-answers/check-your-answers.component.ts:76.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

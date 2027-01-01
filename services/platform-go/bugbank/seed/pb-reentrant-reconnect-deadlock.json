@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-reentrant-reconnect-deadlock",
+  "bank": "production",
+  "language": "Go",
+  "class": "reentrant-reconnect-deadlock",
+  "category": "concurrency",
+  "trigger": "sendHello called within the reconnect path uses Tx which reconnects again",
+  "guard_missing": "no reentrancy guard before re-acquiring the reconnect mutex",
+  "root_cause": "no reentrancy guard before re-acquiring the reconnect mutex",
+  "example": "failed send inside reconnect blocks forever on the already-held mutex",
+  "fix_example": "Add reentrancy guard before re-acquiring the reconnect mutex",
+  "trap": "paths that never call Tx from inside the reconnect logic",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openziti/foundation",
+    "pr_number": 237,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by plorenz (Apache-2.0); verbatim comment not stored. Source: https://github.com/openziti/foundation/pull/237#discussion_r632181972 at channel2/reconnecting_dialer.go:129.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

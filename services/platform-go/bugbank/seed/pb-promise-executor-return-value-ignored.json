@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-promise-executor-return-value-ignored",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "promise-executor-return-value-ignored",
+  "category": "error-handling",
+  "trigger": "Promise executor returns a value such as the result of an async helper",
+  "guard_missing": "Constructor discards the return value so nothing settles the promise",
+  "root_cause": "Constructor discards the return value so nothing settles the promise",
+  "example": "Returned completion path dead; promise stays pending instead of resolving with it",
+  "fix_example": "Ensure constructor discards the return value so nothing settles the promise",
+  "trap": "Executors that only call resolve or reject settle normally",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "archive.eslint.org",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (archive.eslint.org); verbatim page text not stored. Source: https://archive.eslint.org/docs/rules/no-promise-executor-return.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "typescript"
+    ]
+  }
+}

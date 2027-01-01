@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ready-state-misses-playable-signal",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "ready-state-misses-playable-signal",
+  "category": "concurrency",
+  "trigger": "listing marks owner uploads playable from READY encoding alone",
+  "guard_missing": "poster or watchability signal not consulted for the play button",
+  "root_cause": "poster or watchability signal not consulted for the play button",
+  "example": "user with lost access sees a play button on a READY video that playback refuses",
+  "fix_example": "Ensure poster or watchability signal consulted for the play button",
+  "trap": "rows that are always watchable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "boardsesh/boardsesh",
+    "pr_number": 9454,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by marcodejongh (Apache-2.0); verbatim comment not stored. Source: https://github.com/boardsesh/boardsesh/pull/9454#discussion_r5070917961 at packages/web/app/lib/climb-videos/climb-video-requests.ts:38.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-storage-error-discards-buffered-ambiguous",
+  "bank": "production",
+  "language": "Rust",
+  "class": "storage-error-discards-buffered-ambiguous",
+  "category": "ui-state",
+  "trigger": "later storage failure discards the locally buffered helper result",
+  "guard_missing": "ambiguous record not durably stored before reserving the next helper",
+  "root_cause": "ambiguous record not durably stored before reserving the next helper",
+  "example": "run report omits the ambiguous POST so recovery never retries that helper",
+  "fix_example": "Ensure ambiguous record durably stored before reserving the next helper",
+  "trap": "storage that never fails between buffer and report",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "valargroup/zcash_voting",
+    "pr_number": 302,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by czarcas7ic (Apache-2.0); verbatim comment not stored. Source: https://github.com/valargroup/zcash_voting/pull/302#discussion_r3954661569 at zcash_voting/src/share_tracking/mod.rs:739.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

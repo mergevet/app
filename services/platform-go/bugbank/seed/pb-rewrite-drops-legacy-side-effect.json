@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rewrite-drops-legacy-side-effect",
+  "bank": "production",
+  "language": "Rust",
+  "class": "rewrite-drops-legacy-side-effect",
+  "category": "ui-state",
+  "trigger": "new uninstall path skips git staging the legacy path performed",
+  "guard_missing": "rewrite not preserving the repo staging behavior",
+  "root_cause": "rewrite not preserving the repo staging behavior",
+  "example": "git-tracked config left with uncommitted deletions and no staging",
+  "fix_example": "Ensure rewrite preserving the repo staging behavior",
+  "trap": "users who do not track the config in git",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "yusukeshib/nixy",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/yusukeshib/nixy/pull/49#discussion_r2751425591 at src/commands/uninstall.rs:137.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

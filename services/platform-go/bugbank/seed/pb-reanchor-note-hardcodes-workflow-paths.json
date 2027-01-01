@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-reanchor-note-hardcodes-workflow-paths",
+  "bank": "production",
+  "language": "Python",
+  "class": "reanchor-note-hardcodes-workflow-paths",
+  "category": "error-handling",
+  "trigger": "Blind two-pass Checker turn runs after compaction or overflow rotation",
+  "guard_missing": "Reanchor note hardcodes workflow-specific files outside a workflow hook",
+  "root_cause": "Reanchor note hardcodes workflow-specific files outside a workflow hook",
+  "example": "Checker receives the author's thesis files as primary truth poisoning verdicts",
+  "fix_example": "Emit reanchor notes only inside workflow hooks",
+  "trap": "Workflow-neutral turns list no workflow-owned files",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shiweijiezero/fore-rsi",
+    "pr_number": 210,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shiweijiezero (Apache-2.0); verbatim comment not stored. Source: https://github.com/shiweijiezero/fore-rsi/pull/210#discussion_r4981805439 at src/forersi/workflow_runtimes/base_agent.py:1052.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

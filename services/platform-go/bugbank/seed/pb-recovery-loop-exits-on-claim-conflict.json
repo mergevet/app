@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-recovery-loop-exits-on-claim-conflict",
+  "bank": "production",
+  "language": "Rust",
+  "class": "recovery-loop-exits-on-claim-conflict",
+  "category": "concurrency",
+  "trigger": "startup recovery loop breaks when a newer request wins the coordinator claim",
+  "guard_missing": "claim conflict not skipped and continued",
+  "root_cause": "claim conflict not skipped and continued",
+  "example": "GraphQL deletion between jobs ends the recovery task leaving InProgress jobs unrecovered",
+  "fix_example": "Ensure claim conflict skipped and continued",
+  "trap": "coordinators with a single claimer and no live entry point",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aicers/giganto",
+    "pr_number": 1798,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sophie-cluml (Apache-2.0); verbatim comment not stored. Source: https://github.com/aicers/giganto/pull/1798#discussion_r3965977639 at src/main.rs:614.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

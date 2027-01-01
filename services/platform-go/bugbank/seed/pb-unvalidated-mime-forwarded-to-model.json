@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unvalidated-mime-forwarded-to-model",
+  "bank": "production",
+  "language": "Python",
+  "class": "unvalidated-mime-forwarded-to-model",
+  "category": "error-handling",
+  "trigger": "any image slash-star mime forwarded",
+  "guard_missing": "accepted image types not restricted",
+  "root_cause": "accepted image types not restricted",
+  "example": "server crashes on tiff or params mime types",
+  "fix_example": "Ensure accepted image types restricted",
+  "trap": "providers that only declare png",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rmorlok/authproxy",
+    "pr_number": 1237,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rmorlok (MIT); verbatim comment not stored. Source: https://github.com/rmorlok/authproxy/pull/1237#discussion_r5040386749 at sdks/python/src/authproxy_tools/_langchain_result.py:44.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

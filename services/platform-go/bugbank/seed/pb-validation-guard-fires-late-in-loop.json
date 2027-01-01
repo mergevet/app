@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-validation-guard-fires-late-in-loop",
+  "bank": "production",
+  "language": "Python",
+  "class": "validation-guard-fires-late-in-loop",
+  "category": "error-handling",
+  "trigger": "Per-batch fit loop with show_step_progress traces finish_epoch first",
+  "guard_missing": "Split-shape check deferred until the monitor is first traced",
+  "root_cause": "Split-shape check deferred until the monitor is first traced",
+  "example": "A full epoch of two thousand batches runs before the guard error",
+  "fix_example": "Validate split shapes before the loop starts",
+  "trap": "Monolithic loops trace the monitor before any training",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "liesel-devs/liesel",
+    "pr_number": 436,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jobrachem (MIT); verbatim comment not stored. Source: https://github.com/liesel-devs/liesel/pull/436#discussion_r4326583165 at src/liesel/optim/loss.py:561.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

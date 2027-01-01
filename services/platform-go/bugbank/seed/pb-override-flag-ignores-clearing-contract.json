@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-override-flag-ignores-clearing-contract",
+  "bank": "production",
+  "language": "Rust",
+  "class": "override-flag-ignores-clearing-contract",
+  "category": "data-integrity",
+  "trigger": "empty-path override reads the root module instead of clearing the flag",
+  "guard_missing": "flag overrides not processed separately from module files",
+  "root_cause": "flag overrides not processed separately from module files",
+  "example": "second empty override fails the name check instead of clearing the first override",
+  "fix_example": "Ensure flag overrides processed separately from module files",
+  "trap": "overrides that always set real paths",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "anguslees/razel",
+    "pr_number": 351,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/anguslees/razel/pull/351#discussion_r5073637367 at src/bazel/bzlmod/resolution.rs:208.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-capped-count-classified-as-blocked",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "capped-count-classified-as-blocked",
+  "category": "concurrency",
+  "trigger": "blocked counter includes capped reasons",
+  "guard_missing": "eligibility classes not distinguished in the count",
+  "root_cause": "eligibility classes not distinguished in the count",
+  "example": "capped run logged as info policy block instead of a warn omission",
+  "fix_example": "Ensure eligibility classes distinguished in the count",
+  "trap": "reductions that never cap fixes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "xbmc/kodiai-github-archived",
+    "pr_number": 178,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/xbmc/kodiai-github-archived/pull/178#discussion_r3296030729 at src/review-orchestration/review-candidate-publication-runtime.ts:516.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

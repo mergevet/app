@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-expiry-filter-breaks-audit-consumer",
+  "bank": "production",
+  "language": "Rust",
+  "class": "expiry-filter-breaks-audit-consumer",
+  "category": "error-handling",
+  "trigger": "Audit report reuses find_active after it starts excluding expired certificates",
+  "guard_missing": "No separate stable query for the consumer, so its semantics silently shift",
+  "root_cause": "No separate stable query for the consumer, so its semantics silently shift",
+  "example": "Give the audit its own query that keeps counting expired-but-enrolled certs",
+  "fix_example": "Give the audit consumer its own stable query",
+  "trap": "Consumers whose semantics intentionally follow the new filter",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ADORSYS-GIS/wazuh-cert-oauth2",
+    "pr_number": 320,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by stephane-segning (MIT); verbatim comment not stored. Source: https://github.com/ADORSYS-GIS/wazuh-cert-oauth2/pull/320#discussion_r3895112667 at crates/wazuh-cert-oauth2-server/src/shared/ledger/postgres.rs:267.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

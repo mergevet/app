@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-early-expiration-dropped-before-registration",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "early-expiration-dropped-before-registration",
+  "category": "error-handling",
+  "trigger": "expiration event fires before the launch continuation registers the task",
+  "guard_missing": "handler drops expirations while the current task is null",
+  "root_cause": "handler drops expirations while the current task is null",
+  "example": "onExpired before the begin continuation reports running while native already stopped",
+  "fix_example": "Queue expirations that arrive before the current task",
+  "trap": "expirations that always arrive after registration",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "boardsesh/boardsesh",
+    "pr_number": 9453,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by marcodejongh (Apache-2.0); verbatim comment not stored. Source: https://github.com/boardsesh/boardsesh/pull/9453#discussion_r5069792541 at packages/mobile/modules/background-work/src/index.ts:94.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

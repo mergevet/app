@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fallback-hidden-when-image-fails",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "fallback-hidden-when-image-fails",
+  "category": "error-handling",
+  "trigger": "image error hides the image with no visible fallback",
+  "guard_missing": "fallback text not toggled by state",
+  "root_cause": "fallback text not toggled by state",
+  "example": "broken avatar leaves an empty box with no initials",
+  "fix_example": "Ensure fallback text toggled by state",
+  "trap": "icons that always load",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nearai/private-chat",
+    "pr_number": 347,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/nearai/private-chat/pull/347#discussion_r2870909032 at src/components/common/IronClawBanner.tsx:41.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

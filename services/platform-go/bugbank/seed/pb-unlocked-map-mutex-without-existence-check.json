@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unlocked-map-mutex-without-existence-check",
+  "bank": "production",
+  "language": "Go",
+  "class": "unlocked-map-mutex-without-existence-check",
+  "category": "concurrency",
+  "trigger": "ack branch unlocks the mutex fetched from the map directly",
+  "guard_missing": "no existence check before Unlock",
+  "root_cause": "no existence check before Unlock",
+  "example": "late ack for a torn-down connection panics on the missing map entry",
+  "fix_example": "Add existence check before Unlock",
+  "trap": "acks that always arrive for live connections",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mendersoftware/mender-cli",
+    "pr_number": 303,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by merlin-northern (NOASSERTION); verbatim comment not stored. Source: https://github.com/mendersoftware/mender-cli/pull/303#discussion_r2484871217 at cmd/portforward_tcp.go:213.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

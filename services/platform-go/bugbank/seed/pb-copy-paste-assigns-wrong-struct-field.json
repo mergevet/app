@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-copy-paste-assigns-wrong-struct-field",
+  "bank": "production",
+  "language": "Go",
+  "class": "copy-paste-assigns-wrong-struct-field",
+  "category": "api-contract",
+  "trigger": "Mock flavor builder assigns params.Ram into the Cpu field",
+  "guard_missing": "No field-mapping check when constructing the canned response struct",
+  "root_cause": "No field-mapping check when constructing the canned response struct",
+  "example": "Requested CPU count returns the RAM value so tests assert against wrong data",
+  "fix_example": "Map the fields correctly when building the canned response",
+  "trap": "Fields of the same type compile fine and pass casual review",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Infomaniak/terraform-provider-infomaniak",
+    "pr_number": 70,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/Infomaniak/terraform-provider-infomaniak/pull/70#discussion_r2605967805 at internal/apis/kaas/mock/client.go:67.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

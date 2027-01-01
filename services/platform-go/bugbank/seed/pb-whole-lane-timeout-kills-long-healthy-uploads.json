@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-whole-lane-timeout-kills-long-healthy-uploads",
+  "bank": "production",
+  "language": "Rust",
+  "class": "whole-lane-timeout-kills-long-healthy-uploads",
+  "category": "concurrency",
+  "trigger": "upload bound by one whole-lane timeout rather than an idle bound",
+  "guard_missing": "no idle deadline re-armed per chunk",
+  "root_cause": "no idle deadline re-armed per chunk",
+  "example": "healthy lane longer than 120 seconds is cut and the client gets no answer",
+  "fix_example": "Add idle deadline re-armed per chunk",
+  "trap": "uploads that always finish within the window",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "zR-JB/graphite-meter",
+    "pr_number": 210,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by zR-JB (AGPL-3.0); verbatim comment not stored. Source: https://github.com/zR-JB/graphite-meter/pull/210#discussion_r4112775738 at rust/server/src/http_upload.rs:152.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

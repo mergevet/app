@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-config-load-error-swallowed-false",
+  "bank": "production",
+  "language": "Rust",
+  "class": "config-load-error-swallowed-false",
+  "category": "error-handling",
+  "trigger": "nixy.json exists but is corrupted or unreadable at profile lookup",
+  "guard_missing": "Load errors swallowed and exists_in_config returns false",
+  "root_cause": "Load errors swallowed and exists_in_config returns false",
+  "example": "Profile reported missing so create or delete flows offer wrong actions",
+  "fix_example": "Surface config load errors instead of returning false",
+  "trap": "Valid configs resolve profile existence correctly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "yusukeshib/nixy",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/yusukeshib/nixy/pull/49#discussion_r2751961092 at src/profile.rs:92.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

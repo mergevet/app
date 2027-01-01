@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-invalid-input-normalized-to-measured-zero",
+  "bank": "production",
+  "language": "Go",
+  "class": "invalid-input-normalized-to-measured-zero",
+  "category": "ui-state",
+  "trigger": "invalid usage stays non-nil after the decimal reset to zero",
+  "guard_missing": "invalid amount not normalized to nil",
+  "root_cause": "invalid amount not normalized to nil",
+  "example": "malformed or negative usage prints disabled with zero active instead of unknown",
+  "fix_example": "Ensure invalid amount normalized to nil",
+  "trap": "valid usage records that always parse",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "smartcontractkit/cre-cli",
+    "pr_number": 641,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/smartcontractkit/cre-cli/pull/641#discussion_r4766933923 at internal/quota/build.go:307.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-yaml-11-int-rules-applied",
+  "bank": "production",
+  "language": "Go",
+  "class": "yaml-11-int-rules-applied",
+  "category": "api-contract",
+  "trigger": "leading-zero ints decoded with YAML 1.1 octal rules",
+  "guard_missing": "core schema conversion not used for the branch",
+  "root_cause": "core schema conversion not used for the branch",
+  "example": "default 0644 becomes 420 and the permission check fails",
+  "fix_example": "Ensure core schema conversion used for the branch",
+  "trap": "values without leading zeros",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rmorlok/authproxy",
+    "pr_number": 1246,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rmorlok (MIT); verbatim comment not stored. Source: https://github.com/rmorlok/authproxy/pull/1246#discussion_r5055133902 at internal/schema/common/bounded_yaml.go:197.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-guard-error-masks-conflict",
+  "bank": "production",
+  "language": "Python",
+  "class": "stale-guard-error-masks-conflict",
+  "category": "data-integrity",
+  "trigger": "Attempt-one pre-flight error stored then a concurrent Delete conflicts",
+  "guard_missing": "guard.error unwrapped before the raised exception type is checked",
+  "root_cause": "guard.error unwrapped before the raised exception type is checked",
+  "example": "Callers branching on conflict receive the stale error so retries misfire",
+  "fix_example": "Check the raised type before unwrapping guard.error",
+  "trap": "Commits without a stored guard error raise directly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lance-format/lance-ray",
+    "pr_number": 5342,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by LuciferYang (Apache-2.0); verbatim comment not stored. Source: https://github.com/lance-format/lance-ray/pull/5342#discussion_r5117185521 at lance_ray/io.py:787.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

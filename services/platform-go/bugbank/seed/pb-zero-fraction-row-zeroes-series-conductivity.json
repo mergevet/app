@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zero-fraction-row-zeroes-series-conductivity",
+  "bank": "production",
+  "language": "Python",
+  "class": "zero-fraction-row-zeroes-series-conductivity",
+  "category": "concurrency",
+  "trigger": "zero-conductivity vacuum row enters the harmonic mix for the whole edge",
+  "guard_missing": "zero-fraction parts not excluded from denominator and insulating check",
+  "root_cause": "zero-fraction parts not excluded from denominator and insulating check",
+  "example": "node-aligned lossy interface gets zero series conductivity and a zero-over-zero denominator",
+  "fix_example": "Ensure zero-fraction parts excluded from denominator and insulating check",
+  "trap": "interfaces away from node-aligned planes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ImpedanCEI/Wakis",
+    "pr_number": 131,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/ImpedanCEI/Wakis/pull/131#discussion_r4766854789 at wakis/conformal/materials.py:97.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

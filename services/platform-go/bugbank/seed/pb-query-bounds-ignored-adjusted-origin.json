@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-query-bounds-ignored-adjusted-origin",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "query-bounds-ignored-adjusted-origin",
+  "category": "api-contract",
+  "trigger": "worldgen query clamps to zero but never adjusts width and height",
+  "guard_missing": "bounds not recomputed after clamping the origin",
+  "root_cause": "bounds not recomputed after clamping the origin",
+  "example": "map chunk at the world edge queries past the boundary and samples out of bounds",
+  "fix_example": "Ensure bounds recomputed after clamping the origin",
+  "trap": "origins that never need clamping",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "felfhenor/glowrift-duskhall",
+    "pr_number": 142,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/felfhenor/glowrift-duskhall/pull/142#discussion_r2260298775 at src/app/helpers/worldgen.ts:379.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

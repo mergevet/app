@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-per-item-admission-misses-batch-quota",
+  "bank": "production",
+  "language": "Go",
+  "class": "per-item-admission-misses-batch-quota",
+  "category": "data-integrity",
+  "trigger": "Journal commit proceeds after per-file size checks pass for the transaction",
+  "guard_missing": "Admission counts individual files, never the batch total against remaining quota",
+  "root_cause": "Admission counts individual files, never the batch total against remaining quota",
+  "example": "Journal fits quota but a required write exceeds it, recovery retries forever blocking the session",
+  "fix_example": "Ensure admission counts individual files, now the batch total against remaining quota",
+  "trap": "Quota headroom large enough for the whole batch",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Laisky/go-utils",
+    "pr_number": 156,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Laisky (MIT); verbatim comment not stored. Source: https://github.com/Laisky/go-utils/pull/156#discussion_r4800789598 at agents/memory/internal/remote/engine.go:395.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

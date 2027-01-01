@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rerun-drains-from-declared-baseline",
+  "bank": "production",
+  "language": "Go",
+  "class": "rerun-drains-from-declared-baseline",
+  "category": "concurrency",
+  "trigger": "Rerun of a fenced migration that stopped after pausing offset sync",
+  "guard_missing": "Pause decision never reads the entered copy's live sync enable flag",
+  "root_cause": "Pause decision never reads the entered copy's live sync enable flag",
+  "example": "Every rerun waits the whole drain duration with nothing left to drain",
+  "fix_example": "Ensure pause decision now reads the entered copy's live sync enable flag",
+  "trap": "First runs that read both copies correctly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "confluentinc/kcp",
+    "pr_number": 521,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by adrian-januzi (Apache-2.0); verbatim comment not stored. Source: https://github.com/confluentinc/kcp/pull/521#discussion_r4916085979 at internal/services/migration/rs/offsetsync.go:83.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

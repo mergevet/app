@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cancellation-signal-dropped-in-wrapper",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "cancellation-signal-dropped-in-wrapper",
+  "category": "concurrency",
+  "trigger": "tool wrapper discards the execution signal argument",
+  "guard_missing": "signal not honored during fetch or before navigation",
+  "root_cause": "signal not honored during fetch or before navigation",
+  "example": "cancelled open_page still navigates the tab when the fetch finishes",
+  "fix_example": "Ensure signal honored during fetch or before navigation",
+  "trap": "calls that finish before cancellation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CleverCloud/documentation",
+    "pr_number": 1142,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/CleverCloud/documentation/pull/1142#discussion_r4793837722 at assets/js/webmcp.js:211.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-schema-helper-replacement-drops-constraint",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "schema-helper-replacement-drops-constraint",
+  "category": "api-contract",
+  "trigger": "validation helper replaced without preserving constraints",
+  "guard_missing": "required state and message not preserved",
+  "root_cause": "required state and message not preserved",
+  "example": "form submits without a file where the old schema rejected it",
+  "fix_example": "Ensure required state and message preserved",
+  "trap": "schemas that never used the helper",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ius-csg/cslabs-webapp",
+    "pr_number": 84,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jasekiw (unknown); verbatim comment not stored. Source: https://github.com/ius-csg/cslabs-webapp/pull/84#discussion_r776558106 at src/components/VmTemplateModal/VmTemplateUploadSchema.ts:19.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

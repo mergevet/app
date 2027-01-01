@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cquery-missing-presence-check-rust",
+  "bank": "production",
+  "language": "Rust",
+  "class": "cquery-missing-presence-check",
+  "category": "api-contract",
+  "trigger": "command-presence check exists only in the aquery path",
+  "guard_missing": "configured analysis missing the shared check",
+  "root_cause": "configured analysis missing the shared check",
+  "example": "cquery on a target without the mandatory attribute succeeds wrongly",
+  "fix_example": "Run the presence check on the configured analysis path",
+  "trap": "targets that always declare the attribute",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "anguslees/razel",
+    "pr_number": 336,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/anguslees/razel/pull/336#discussion_r4897178560 at src/starlark/globals/build.rs:106. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/jpoley/flowspec/pull/1249#discussion_r3292564790 at src/flowspec_cli/doctor/cli.py:100.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

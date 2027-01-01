@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-codepoint-split-breaks-grapheme-clusters",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "codepoint-split-breaks-grapheme-clusters",
+  "category": "error-handling",
+  "trigger": "trailing label character removed with Array.from pop",
+  "guard_missing": "no grapheme-cluster-safe split for the shortened name",
+  "root_cause": "no grapheme-cluster-safe split for the shortened name",
+  "example": "folder with a combining accent shows a broken placeholder ending on mobile",
+  "fix_example": "Add grapheme-cluster-safe split for the shortened name",
+  "trap": "names that are pure ASCII without combining marks",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SolidOS/folder-pane",
+    "pr_number": 286,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/SolidOS/folder-pane/pull/286#discussion_r4477140241 at src/components/folder-pane-storage-header/FolderPaneStorageHeader.ts:254.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

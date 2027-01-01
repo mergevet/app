@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-field-omitted-silently-on-export",
+  "bank": "production",
+  "language": "Rust",
+  "class": "field-omitted-silently-on-export",
+  "category": "api-contract",
+  "trigger": "object overall scale omitted from the written DWG",
+  "guard_missing": "no loss report for the dropped field",
+  "root_cause": "no loss report for the dropped field",
+  "example": "non-unit scale exports without it and reimport reads 1.0 distorting geometry",
+  "fix_example": "Add loss report for the dropped field",
+  "trap": "objects that always use unit scale",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cadslate2d/cadslate2d",
+    "pr_number": 676,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by leo-aa88 (AGPL-3.0); verbatim comment not stored. Source: https://github.com/cadslate2d/cadslate2d/pull/676#discussion_r5083847356 at crates/cad-dxf/src/export.rs:1741. Merged near-duplicate pattern: Generalized pattern from public PR review comment by leo-aa88 (AGPL-3.0); verbatim comment not stored. Source: https://github.com/cadslate2d/cadslate2d/pull/661#discussion_r5057061033 at crates/cad-dxf/src/import.rs:1244.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

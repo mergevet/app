@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-permission-change-skips-cache-invalidation",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "permission-change-skips-cache-invalidation",
+  "category": "data-integrity",
+  "trigger": "permissions changed without deleting the resource access cache entry",
+  "guard_missing": "invalidation only done in the container path",
+  "root_cause": "invalidation only done in the container path",
+  "example": "stale public indicator persists for the 60 second cache TTL after an access change",
+  "fix_example": "Invalidate the cache on every permission change",
+  "trap": "flows that always route through the container",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SolidOS/folder-pane",
+    "pr_number": 267,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/SolidOS/folder-pane/pull/267#discussion_r4441934506 at src/components/folder-pane-storage-header/FolderPaneStorageHeader.ts:165.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

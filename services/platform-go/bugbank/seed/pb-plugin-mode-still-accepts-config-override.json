@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-plugin-mode-still-accepts-config-override",
+  "bank": "production",
+  "language": "Python",
+  "class": "plugin-mode-still-accepts-config-override",
+  "category": "error-handling",
+  "trigger": "plugin path keeps accepting the config flag it should exclude",
+  "guard_missing": "no rejection of config in manifest mode",
+  "root_cause": "no rejection of config in manifest mode",
+  "example": "supplied config redirects the base URL or re-enables secret reveal past the manifest",
+  "fix_example": "Add rejection of config in manifest mode",
+  "trap": "invocations that pass only one of the two flags",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "DelineaXPM/delinea-mcp",
+    "pr_number": 78,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/DelineaXPM/delinea-mcp/pull/78#discussion_r4757423997 at delinea_mcp/server.py:357.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

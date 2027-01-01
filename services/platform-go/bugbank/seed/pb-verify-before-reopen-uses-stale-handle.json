@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-verify-before-reopen-uses-stale-handle",
+  "bank": "production",
+  "language": "Python",
+  "class": "verify-before-reopen-uses-stale-handle",
+  "category": "data-integrity",
+  "trigger": "history verification runs on the planning-time dataset before reopen",
+  "guard_missing": "verification not re-run on the reopened guarded handle",
+  "root_cause": "verification not re-run on the reopened guarded handle",
+  "example": "expired planning tokens fail verification before current can fetch fresh credentials",
+  "fix_example": "Ensure verification re-run on the reopened guarded handle",
+  "trap": "credentials that never expire during planning",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lance-format/lance-ray",
+    "pr_number": 5341,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by LuciferYang (Apache-2.0); verbatim comment not stored. Source: https://github.com/lance-format/lance-ray/pull/5341#discussion_r5106124283 at lance_ray/compaction.py:37.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

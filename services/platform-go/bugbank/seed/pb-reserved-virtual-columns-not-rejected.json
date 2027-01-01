@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-reserved-virtual-columns-not-rejected",
+  "bank": "production",
+  "language": "Python",
+  "class": "reserved-virtual-columns-not-rejected",
+  "category": "error-handling",
+  "trigger": "projected aliases may overwrite rowaddr and fragid virtual columns",
+  "guard_missing": "reserved names not rejected at plan time",
+  "root_cause": "reserved names not rejected at plan time",
+  "example": "user integer alias silently substitutes as row addresses and swaps blob bytes across rows",
+  "fix_example": "Ensure reserved names rejected at plan time",
+  "trap": "projections that never use reserved names",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lance-format/lance-ray",
+    "pr_number": 5347,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by LuciferYang (Apache-2.0); verbatim comment not stored. Source: https://github.com/lance-format/lance-ray/pull/5347#discussion_r5109245860 at lance_ray/datasource.py:783.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

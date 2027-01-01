@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-plaintext-protocol-for-tls-only-endpoint",
+  "bank": "production",
+  "language": "Go",
+  "class": "plaintext-protocol-for-tls-only-endpoint",
+  "category": "security",
+  "trigger": "source connection dials a managed endpoint with SASL_PLAINTEXT credentials",
+  "guard_missing": "same credential never upgraded to SASL_SSL for the TLS-only source",
+  "root_cause": "same credential never upgraded to SASL_SSL for the TLS-only source",
+  "example": "migration source fails or sends its API key in plaintext while the target upgrades it",
+  "fix_example": "Ensure same credential now upgraded to SASL_SSL for the TLS-only source",
+  "trap": "self-hosted sources that genuinely allow plaintext are exempt",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "confluentinc/kcp",
+    "pr_number": 512,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by adrian-januzi (Apache-2.0); verbatim comment not stored. Source: https://github.com/confluentinc/kcp/pull/512#discussion_r4743192067 at internal/services/migplan/run.go:504.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "http-header-trust"
+    ]
+  }
+}

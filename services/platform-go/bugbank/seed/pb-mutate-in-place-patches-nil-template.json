@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mutate-in-place-patches-nil-template",
+  "bank": "production",
+  "language": "Go",
+  "class": "mutate-in-place-patches-nil-template",
+  "category": "error-handling",
+  "trigger": "Worker mutates the cert object in place while SecretTemplate is still nil",
+  "guard_missing": "No deep copy before the patch request is issued",
+  "root_cause": "No deep copy before the patch request is issued",
+  "example": "Resource patched with empty template losing the intended secret configuration",
+  "fix_example": "Add deep copy before the patch request is issued",
+  "trap": "Objects whose template is already populated",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cybozu-go/contour-plus",
+    "pr_number": 130,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by chez-shanpu (Apache-2.0); verbatim comment not stored. Source: https://github.com/cybozu-go/contour-plus/pull/130#discussion_r2685196388 at controllers/certificate_worker.go:157.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

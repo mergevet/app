@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-typo-in-field-reference",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "typo-in-field-reference",
+  "category": "api-contract",
+  "trigger": "parse value caps against unitMultipler",
+  "guard_missing": "documented multiplier field not used",
+  "root_cause": "documented multiplier field not used",
+  "example": "cap silently not applied so huge quantities render unbounded",
+  "fix_example": "Ensure documented multiplier field used",
+  "trap": "fields that are consistently named",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "vtex-apps/product-list",
+    "pr_number": 88,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by wdsrocha (unknown); verbatim comment not stored. Source: https://github.com/vtex-apps/product-list/pull/88#discussion_r538739374 at react/components/utils.ts:40.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

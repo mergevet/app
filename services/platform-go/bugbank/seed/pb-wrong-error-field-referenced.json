@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-wrong-error-field-referenced",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "wrong-error-field-referenced",
+  "category": "api-contract",
+  "trigger": "UAI control reads the code region error",
+  "guard_missing": "message not bound to the sibling field",
+  "root_cause": "message not bound to the sibling field",
+  "example": "UAI error renders nothing and the code region error shows twice",
+  "fix_example": "Ensure message bound to the sibling field",
+  "trap": "forms whose error mapping is generated",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mission-apprentissage/tjp-pilotage",
+    "pr_number": 705,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/mission-apprentissage/tjp-pilotage/pull/705#discussion_r2498282223 at ui/app/(wrapped)/admin/users/CreateUser.tsx:237.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

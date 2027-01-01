@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unbounded-days-overflows-date-math",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unbounded-days-overflows-date-math",
+  "category": "concurrency",
+  "trigger": "env-provided retention days parsed without an upper bound",
+  "guard_missing": "no cap applied before the days-to-duration date arithmetic",
+  "root_cause": "no cap applied before the days-to-duration date arithmetic",
+  "example": "retention of 100000000 days overflows the chrono cutoff and panics at boot",
+  "fix_example": "Add cap applied before the days-to-duration date arithmetic",
+  "trap": "values inside the chrono range compute fine",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Sunderrrr/Huginn",
+    "pr_number": 88,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Sunderrrr (Apache-2.0); verbatim comment not stored. Source: https://github.com/Sunderrrr/Huginn/pull/88#discussion_r5011852840 at hub-rs/src/config.rs:486.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

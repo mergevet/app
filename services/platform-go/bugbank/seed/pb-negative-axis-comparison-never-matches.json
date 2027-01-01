@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-negative-axis-comparison-never-matches",
+  "bank": "production",
+  "language": "Python",
+  "class": "negative-axis-comparison-never-matches",
+  "category": "error-handling",
+  "trigger": "declared axis compared with the non-negative enumerate index",
+  "guard_missing": "negative axes not normalized before the comparison",
+  "root_cause": "negative axes not normalized before the comparison",
+  "example": "axes z minus one is silently ignored and batches never shuffle that axis",
+  "fix_example": "Ensure negative axes normalized before the comparison",
+  "trap": "users who only pass non-negative axes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "liesel-devs/liesel",
+    "pr_number": 436,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jobrachem (MIT); verbatim comment not stored. Source: https://github.com/liesel-devs/liesel/pull/436#discussion_r4456473894 at src/liesel/optim/batch.py:1545.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

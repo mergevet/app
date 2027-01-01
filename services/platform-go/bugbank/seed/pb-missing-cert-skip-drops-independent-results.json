@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-cert-skip-drops-independent-results",
+  "bank": "production",
+  "language": "Python",
+  "class": "missing-cert-skip-drops-independent-results",
+  "category": "error-handling",
+  "trigger": "certificate result absent so a continue skips the whole server iteration",
+  "guard_missing": "skip not limited to the certificate sub-checks",
+  "root_cause": "skip not limited to the certificate sub-checks",
+  "example": "absent certificate info drops positive Heartbleed and ROBOT findings and the task ends OK",
+  "fix_example": "Ensure skip limited to the certificate sub-checks",
+  "trap": "scans where every server always yields certificate info",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CERT-Polska/Artemis-modules-extra",
+    "pr_number": 307,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by cert-balder (unknown); verbatim comment not stored. Source: https://github.com/CERT-Polska/Artemis-modules-extra/pull/307#discussion_r5097332538 at karton_ssl_checks/karton_ssl_checks.py:180.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

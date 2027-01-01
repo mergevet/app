@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-implicit-name-set-misses-class-bindings",
+  "bank": "production",
+  "language": "Python",
+  "class": "implicit-name-set-misses-class-bindings",
+  "category": "error-handling",
+  "trigger": "scope analysis misses type params and annotations bindings",
+  "guard_missing": "conditional class-body names not included",
+  "root_cause": "conditional class-body names not included",
+  "example": "annotations future with str type params moves a name and raises NameError",
+  "fix_example": "Ensure conditional class-body names included",
+  "trap": "classes that never bind names implicitly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "proteanhq/protean",
+    "pr_number": 3337,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/proteanhq/protean/pull/3337#discussion_r5116004865 at src/protean/upgrade_rewrite/scope.py:696.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

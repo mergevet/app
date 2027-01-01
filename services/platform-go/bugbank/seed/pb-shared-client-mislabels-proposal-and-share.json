@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shared-client-mislabels-proposal-and-share",
+  "bank": "production",
+  "language": "Rust",
+  "class": "shared-client-mislabels-proposal-and-share",
+  "category": "error-handling",
+  "trigger": "atomic batch delivery reuses a client bound to proposal one",
+  "guard_missing": "per-share and per-vote identity not bound at the delivery boundary",
+  "root_cause": "per-share and per-vote identity not bound at the delivery boundary",
+  "example": "proposal two helpers recorded under proposal one and shares indistinguishable in reports",
+  "fix_example": "Ensure per-share and per-vote identity bound at the delivery boundary",
+  "trap": "deliveries with a single proposal",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "valargroup/zcash_voting",
+    "pr_number": 305,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by czarcas7ic (Apache-2.0); verbatim comment not stored. Source: https://github.com/valargroup/zcash_voting/pull/305#discussion_r3961237363 at zcash_voting/src/vote_work/vote_completion.rs:364.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

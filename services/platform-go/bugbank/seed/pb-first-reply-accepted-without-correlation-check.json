@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-first-reply-accepted-without-correlation-check",
+  "bank": "production",
+  "language": "Python",
+  "class": "first-reply-accepted-without-correlation-check",
+  "category": "error-handling",
+  "trigger": "reply waiter resolves on the first arriving message",
+  "guard_missing": "correlation id not verified against the pending request",
+  "root_cause": "correlation id not verified against the pending request",
+  "example": "late stale reply releases the wrong waiter and returns the wrong result",
+  "fix_example": "Ensure correlation id verified against the pending request",
+  "trap": "systems with no reply reuse",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rabbitmq/rabbitmq-amqp-python-client",
+    "pr_number": 104,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rabbitmq/rabbitmq-amqp-python-client/pull/104#discussion_r3072072412 at examples/rpc/client.py:72.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

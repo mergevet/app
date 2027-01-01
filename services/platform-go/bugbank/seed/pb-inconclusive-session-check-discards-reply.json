@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-inconclusive-session-check-discards-reply",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "inconclusive-session-check-discards-reply",
+  "category": "ui-state",
+  "trigger": "identity check fails after a changed session marker",
+  "guard_missing": "no retry or promotion path for inconclusive checks",
+  "root_cause": "no retry or promotion path for inconclusive checks",
+  "example": "changed marker plus failed check discards the user's reply silently",
+  "fix_example": "Add retry or promotion path for inconclusive checks",
+  "trap": "checks that always conclude definitively",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "boardsesh/boardsesh",
+    "pr_number": 9454,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by marcodejongh (Apache-2.0); verbatim comment not stored. Source: https://github.com/boardsesh/boardsesh/pull/9454#discussion_r5070917936 at packages/web/app/components/climb-videos/climb-video-watch.tsx:77.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

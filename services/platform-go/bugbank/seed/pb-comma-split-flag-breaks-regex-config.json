@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-comma-split-flag-breaks-regex-config",
+  "bank": "production",
+  "language": "Go",
+  "class": "comma-split-flag-breaks-regex-config",
+  "category": "data-integrity",
+  "trigger": "string slice flag and env hook split regex patterns on commas",
+  "guard_missing": "values not protected from comma splitting",
+  "root_cause": "values not protected from comma splitting",
+  "example": "fqdn regex containing a comma splits into two valid fragments and silently denies hosts",
+  "fix_example": "Ensure values protected from comma splitting",
+  "trap": "regexes that never contain commas",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cybozu-go/contour-plus",
+    "pr_number": 161,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tkna (Apache-2.0); verbatim comment not stored. Source: https://github.com/cybozu-go/contour-plus/pull/161#discussion_r4312516134 at controllers/setup.go:72.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

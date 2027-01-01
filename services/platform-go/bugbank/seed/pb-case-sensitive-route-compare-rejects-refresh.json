@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-case-sensitive-route-compare-rejects-refresh",
+  "bank": "production",
+  "language": "Python",
+  "class": "case-sensitive-route-compare-rejects-refresh",
+  "category": "error-handling",
+  "trigger": "Namespace returns storage routing keys containing uppercase letters",
+  "guard_missing": "Suffix match lowercases but every comparison keeps original casing",
+  "root_cause": "Suffix match lowercases but every comparison keeps original casing",
+  "example": "Legitimate credential refresh aborts compaction on a phantom mismatch",
+  "fix_example": "Compare route keys case-insensitively",
+  "trap": "Same-case routing keys compare equal",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lance-format/lance-ray",
+    "pr_number": 5341,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by LuciferYang (Apache-2.0); verbatim comment not stored. Source: https://github.com/lance-format/lance-ray/pull/5341#discussion_r5106123893 at lance_ray/_managed.py:75.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-comments-describe-different-keying",
+  "bank": "production",
+  "language": "Go",
+  "class": "comments-describe-different-keying",
+  "category": "error-handling",
+  "trigger": "dedup keyed by digest but comments claim reference semantics",
+  "guard_missing": "docs not aligned with the implementation or tags not pinned",
+  "root_cause": "docs not aligned with the implementation or tags not pinned",
+  "example": "mutable latest tags collide into one pull and later mounts get the wrong content",
+  "fix_example": "Ensure docs aligned with the implementation or tags pinned",
+  "trap": "repositories that always pin digests",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "modelpack/model-csi-driver",
+    "pr_number": 34,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/modelpack/model-csi-driver/pull/34#discussion_r3152267764 at pkg/service/worker.go:360.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

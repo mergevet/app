@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-recomputed-expiry-discards-saturating-value",
+  "bank": "production",
+  "language": "Rust",
+  "class": "recomputed-expiry-discards-saturating-value",
+  "category": "ui-state",
+  "trigger": "expiry recomputed with plain arithmetic ignoring the parsed field",
+  "guard_missing": "no saturating or checked arithmetic on the recompute",
+  "root_cause": "no saturating or checked arithmetic on the recompute",
+  "example": "legacy row overflows the expiry computation or loses its explicit value",
+  "fix_example": "Add saturating or checked arithmetic on the recompute",
+  "trap": "inputs whose validity window cannot overflow",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ADORSYS-GIS/wazuh-cert-oauth2",
+    "pr_number": 320,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by stephane-segning (MIT); verbatim comment not stored. Source: https://github.com/ADORSYS-GIS/wazuh-cert-oauth2/pull/320#discussion_r3895104526 at crates/wazuh-cert-oauth2-server/src/migrate/v1/runner.rs:113.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

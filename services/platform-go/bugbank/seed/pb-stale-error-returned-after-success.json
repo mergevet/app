@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-error-returned-after-success",
+  "bank": "production",
+  "language": "Go",
+  "class": "stale-error-returned-after-success",
+  "category": "data-integrity",
+  "trigger": "original checkReady error returned even after a successful reissue",
+  "guard_missing": "readiness not re-checked on the new certificate",
+  "root_cause": "readiness not re-checked on the new certificate",
+  "example": "new certificate issued but the caller logs an error and schedules a one hour retry anyway",
+  "fix_example": "Ensure readiness re-checked on the new certificate",
+  "trap": "paths where the first check already succeeded",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "letsencrypt/test-certs-site",
+    "pr_number": 29,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/letsencrypt/test-certs-site/pull/29#discussion_r2684235523 at acme/issuer.go:100.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

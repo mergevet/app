@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-fallback-hides-access-denial",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "stale-fallback-hides-access-denial",
+  "category": "data-integrity",
+  "trigger": "404 and 410 treated as successful loads whenever cached statements exist",
+  "guard_missing": "deleted-resource statuses not excluded from the fallback",
+  "root_cause": "deleted-resource statuses not excluded from the fallback",
+  "example": "deleted folder restores its old statements and announces Content loaded",
+  "fix_example": "Ensure deleted-resource statuses excluded from the fallback",
+  "trap": "errors that are always transient",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SolidOS/folder-pane",
+    "pr_number": 336,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/SolidOS/folder-pane/pull/336#discussion_r4923136992 at src/components/folder-pane-view/FolderPaneView.ts:606. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/SolidOS/folder-pane/pull/336#discussion_r4922106007 at src/components/folder-pane-view/FolderPaneView.ts:606.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

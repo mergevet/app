@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pause-record-placeholder-pid",
+  "bank": "production",
+  "language": "Rust",
+  "class": "pause-record-placeholder-pid",
+  "category": "error-handling",
+  "trigger": "top builds a pause record with by pid zero",
+  "guard_missing": "real pid not captured for the synthetic record",
+  "root_cause": "real pid not captured for the synthetic record",
+  "example": "pause line reports pid zero as the owner",
+  "fix_example": "Ensure real pid captured for the synthetic record",
+  "trap": "records that always carry real pids",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "stephenc/qex",
+    "pr_number": 20,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/stephenc/qex/pull/20#discussion_r3745668799 at src/top.rs:165.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-kwarg-unpacking-shadows-lib-signature",
+  "bank": "production",
+  "language": "Python",
+  "class": "kwarg-unpacking-shadows-lib-signature",
+  "category": "security",
+  "trigger": "remote args unpacked into map batches accepting batch size",
+  "guard_missing": "invalid kwargs not filtered or validated before forwarding",
+  "root_cause": "invalid kwargs not filtered or validated before forwarding",
+  "example": "num gpus rejected with a misleading batch size message",
+  "fix_example": "Ensure invalid kwargs filtered or validated before forwarding",
+  "trap": "callers that never pass runtime kwargs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lance-format/lance-ray",
+    "pr_number": 5348,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by LuciferYang (Apache-2.0); verbatim comment not stored. Source: https://github.com/lance-format/lance-ray/pull/5348#discussion_r5087975859 at lance_ray/io.py:1683.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python",
+      "http-header-trust"
+    ]
+  }
+}

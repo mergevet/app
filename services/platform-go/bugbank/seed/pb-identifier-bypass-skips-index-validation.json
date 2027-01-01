@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-identifier-bypass-skips-index-validation",
+  "bank": "production",
+  "language": "Python",
+  "class": "identifier-bypass-skips-index-validation",
+  "category": "error-handling",
+  "trigger": "unique index check keyed off the unique flag only",
+  "guard_missing": "identifier fields not routed through the same validation",
+  "root_cause": "identifier fields not routed through the same validation",
+  "example": "collection identifier maps to JSON primary key that fails on PostgreSQL and SQL Server",
+  "fix_example": "Ensure identifier fields routed through the same validation",
+  "trap": "identifiers that are scalar columns",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "proteanhq/protean",
+    "pr_number": 3321,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/proteanhq/protean/pull/3321#discussion_r5112780986 at src/protean/core/index.py:430.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

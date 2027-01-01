@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mask-applied-after-selection",
+  "bank": "production",
+  "language": "Python",
+  "class": "mask-applied-after-selection",
+  "category": "concurrency",
+  "trigger": "top-k selection runs before the padding mask is applied",
+  "guard_missing": "invalid positions not excluded before selection",
+  "root_cause": "invalid positions not excluded before selection",
+  "example": "packed sequence lets the indexer pick cross-document positions that all mask out leaving no valid indices",
+  "fix_example": "Ensure invalid positions excluded before selection",
+  "trap": "unpadded single-document batches",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "d9d-project/d9d",
+    "pr_number": 38,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by maloimushiy (Apache-2.0); verbatim comment not stored. Source: https://github.com/d9d-project/d9d/pull/38#discussion_r4319885890 at d9d/module/block/attention/dsa/lightning_indexer.py:244.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-falsy-empty-dict-triggers-reinit",
+  "bank": "production",
+  "language": "Python",
+  "class": "falsy-empty-dict-triggers-reinit",
+  "category": "error-handling",
+  "trigger": "emptiness of a dict subclass conflated with not-yet-loaded",
+  "guard_missing": "no sentinel distinguishing loaded-empty from absent",
+  "root_cause": "no sentinel distinguishing loaded-empty from absent",
+  "example": "empty first pass re-instantiates the catalog and discards its loaded state",
+  "fix_example": "Add sentinel distinguishing loaded-empty from absent",
+  "trap": "catalogs that always contain entries",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NornFlow/nornflow",
+    "pr_number": 86,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/NornFlow/nornflow/pull/86#discussion_r2899581875 at nornflow/nornflow.py:900.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

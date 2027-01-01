@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-field-mismatch-identity-comparison",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "field-mismatch-identity-comparison",
+  "category": "data-integrity",
+  "trigger": "attendee email compared against the account display name",
+  "guard_missing": "comparison not against the matching fields",
+  "root_cause": "comparison not against the matching fields",
+  "example": "external calendar labels the logged-in organizer a visitor because names never match",
+  "fix_example": "Ensure comparison against the matching fields",
+  "trap": "accounts where name and display name coincide",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "zextras/carbonio-calendars-ui",
+    "pr_number": 717,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/zextras/carbonio-calendars-ui/pull/717#discussion_r2964819062 at src/view/event-panel-view/organizer-part.tsx:47.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

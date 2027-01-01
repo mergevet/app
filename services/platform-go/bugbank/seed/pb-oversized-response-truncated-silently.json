@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-oversized-response-truncated-silently",
+  "bank": "production",
+  "language": "Rust",
+  "class": "oversized-response-truncated-silently",
+  "category": "api-contract",
+  "trigger": "read loop breaks once the limit is reached",
+  "guard_missing": "excess data not treated as a protocol error",
+  "root_cause": "excess data not treated as a protocol error",
+  "example": "server sends limit bytes then more and the client keeps the first bytes with a passing digest",
+  "fix_example": "Ensure excess data treated as a protocol error",
+  "trap": "peers that never overshoot",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "anguslees/razel",
+    "pr_number": 337,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/anguslees/razel/pull/337#discussion_r4930574509 at src/rbe/client.rs:431.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

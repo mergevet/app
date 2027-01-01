@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nullable-api-field-typed-non-null",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "nullable-api-field-typed-non-null",
+  "category": "api-contract",
+  "trigger": "user type declares email and telephone as non-null strings",
+  "guard_missing": "nullable fields not typed string or null",
+  "root_cause": "nullable fields not typed string or null",
+  "example": "BCSC login with null telephone breaks the profile form reading the field",
+  "fix_example": "Ensure nullable fields typed string or null",
+  "trap": "providers that always send both fields",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bcgov/queue-management",
+    "pr_number": 1108,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by chrsamp (Apache-2.0); verbatim comment not stored. Source: https://github.com/bcgov/queue-management/pull/1108#discussion_r3907023466 at appointment-booking/app/api/users.ts:7.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

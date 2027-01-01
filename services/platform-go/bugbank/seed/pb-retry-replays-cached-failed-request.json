@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-replays-cached-failed-request",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "retry-replays-cached-failed-request",
+  "category": "data-integrity",
+  "trigger": "queued retry reuses the HTTP layer's cached failed GET",
+  "guard_missing": "no cache invalidation before each retry attempt",
+  "root_cause": "no cache invalidation before each retry attempt",
+  "example": "429 with Retry-After exhausts retries without a new GET so the member count never recovers",
+  "fix_example": "Add cache invalidation before each retry attempt",
+  "trap": "fetchers whose transport is not memoized",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SolidOS/folder-pane",
+    "pr_number": 312,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/SolidOS/folder-pane/pull/312#discussion_r4589012889 at src/components/folder-pane-container/FolderPaneContainer.ts:303. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/SolidOS/folder-pane/pull/312#discussion_r4589013032 at src/components/folder-pane-sidebar/FolderPaneSidebar.ts:200.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ui-shows-uncommitted-state",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "ui-shows-uncommitted-state",
+  "category": "ui-state",
+  "trigger": "share urls rendered from the local checkbox before save",
+  "guard_missing": "urls not gated on the persisted grant",
+  "root_cause": "urls not gated on the persisted grant",
+  "example": "user copies urls that do not work or copies after cancelling",
+  "fix_example": "Ensure urls gated on the persisted grant",
+  "trap": "grants that are already active on open",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "zextras/carbonio-calendars-ui",
+    "pr_number": 752,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/zextras/carbonio-calendars-ui/pull/752#discussion_r3265356560 at src/actions/modals/edit-modal/parts/main-edit-modal.tsx:614.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

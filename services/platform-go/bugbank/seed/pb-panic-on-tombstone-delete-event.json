@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-panic-on-tombstone-delete-event",
+  "bank": "production",
+  "language": "Go",
+  "class": "panic-on-tombstone-delete-event",
+  "category": "error-handling",
+  "trigger": "delete handler type-asserts the informer object directly",
+  "guard_missing": "tombstone wrapper not unwrapped before the assert",
+  "root_cause": "tombstone wrapper not unwrapped before the assert",
+  "example": "deleted cluster while the watch is down panics on the tombstone delete",
+  "fix_example": "Ensure tombstone wrapper unwrapped before the assert",
+  "trap": "watches that never miss deletes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kcp-dev/multicluster-provider",
+    "pr_number": 101,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kcp-dev/multicluster-provider/pull/101#discussion_r3162108142 at pkg/provider/provider.go:226.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

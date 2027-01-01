@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-raw-unicode-in-http-header",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "raw-unicode-in-http-header",
+  "category": "security",
+  "trigger": "user-provided name passed raw into an HTTP header",
+  "guard_missing": "no percent-encoding or ASCII validation before the header write",
+  "root_cause": "no percent-encoding or ASCII validation before the header write",
+  "example": "application named with Japanese characters throws a ByteString TypeError before the POST",
+  "fix_example": "Add percent-encoding or ASCII validation before the header write",
+  "trap": "names that are always ASCII",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SolidOS/folder-pane",
+    "pr_number": 313,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/SolidOS/folder-pane/pull/313#discussion_r4624496246 at src/mintPaneInstance.ts:182.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "http-header-trust"
+    ]
+  }
+}

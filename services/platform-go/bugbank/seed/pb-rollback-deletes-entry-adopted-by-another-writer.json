@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rollback-deletes-entry-adopted-by-another-writer",
+  "bank": "production",
+  "language": "Python",
+  "class": "rollback-deletes-entry-adopted-by-another-writer",
+  "category": "data-integrity",
+  "trigger": "rollback removes the created entry without rechecking adoption",
+  "guard_missing": "no ownership recheck before the delete",
+  "root_cause": "no ownership recheck before the delete",
+  "example": "writer B adopts the entry then A's failed write deletes it and B's save is lost",
+  "fix_example": "Add ownership recheck before the delete",
+  "trap": "single-writer stores",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ProvableHQ/python-sdk",
+    "pr_number": 90,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by iamalwaysuncomfortable (GPL-3.0); verbatim comment not stored. Source: https://github.com/ProvableHQ/python-sdk/pull/90#discussion_r4595153176 at sdk/python/aleo/keystore/__init__.py:517.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

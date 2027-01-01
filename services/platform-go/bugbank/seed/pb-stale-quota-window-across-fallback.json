@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-quota-window-across-fallback",
+  "bank": "production",
+  "language": "Go",
+  "class": "stale-quota-window-across-fallback",
+  "category": "data-integrity",
+  "trigger": "Model 1 leaves an uncovered 429 in the window then the loop moves to model 2",
+  "guard_missing": "Window and pendingAmbiguous never reset or rebind on model transition",
+  "root_cause": "Window and pendingAmbiguous never reset or rebind on model transition",
+  "example": "Next poll attributes the old 429 to the new model and pauses it wrongly",
+  "fix_example": "Ensure window and pendingAmbiguous now reset or rebind on model transition",
+  "trap": "Trackers bound to a single model attempt",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gke-labs/gemini-for-kubernetes-development",
+    "pr_number": 1655,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sdowell (Apache-2.0); verbatim comment not stored. Source: https://github.com/gke-labs/gemini-for-kubernetes-development/pull/1655#discussion_r4159382688 at factory/pkg/geminitokens/geminitokens.go:822.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

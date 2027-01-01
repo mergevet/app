@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-revoke-updates-ledger-not-enforcer",
+  "bank": "production",
+  "language": "Rust",
+  "class": "revoke-updates-ledger-not-enforcer",
+  "category": "error-handling",
+  "trigger": "revocation endpoint updates the local ledger only",
+  "guard_missing": "enforcing service never called during revocation",
+  "root_cause": "enforcing service never called during revocation",
+  "example": "POST /api/revoke returns 204 while the manager still honors the token",
+  "fix_example": "Ensure enforcing service now called during revocation",
+  "trap": "enforcers that read the ledger directly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ADORSYS-GIS/wazuh-cert-oauth2",
+    "pr_number": 446,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mbiti2 (MIT); verbatim comment not stored. Source: https://github.com/ADORSYS-GIS/wazuh-cert-oauth2/pull/446#discussion_r5085972680 at crates/wazuh-cert-oauth2-server/src/handlers/revoke.rs:71.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

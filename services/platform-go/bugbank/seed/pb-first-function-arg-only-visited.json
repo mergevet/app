@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-first-function-arg-only-visited",
+  "bank": "production",
+  "language": "Rust",
+  "class": "first-function-arg-only-visited",
+  "category": "error-handling",
+  "trigger": "traversal visits only the first function-valued argument",
+  "guard_missing": "remaining arguments not traversed",
+  "root_cause": "remaining arguments not traversed",
+  "example": "nested functions in later arguments return incomplete dependency paths",
+  "fix_example": "Ensure remaining arguments traversed",
+  "trap": "queries whose arguments are flat",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "anguslees/razel",
+    "pr_number": 336,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/anguslees/razel/pull/336#discussion_r4896686741 at src/aquery.rs:217.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

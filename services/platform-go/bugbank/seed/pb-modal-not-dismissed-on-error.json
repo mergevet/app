@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-modal-not-dismissed-on-error",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "modal-not-dismissed-on-error",
+  "category": "ui-state",
+  "trigger": "failed confirm leaves the modal open while the error renders behind the overlay",
+  "guard_missing": "no dismissal or Escape handling on the failure path",
+  "root_cause": "no dismissal or Escape handling on the failure path",
+  "example": "user sees a frozen modal with the error banner unreachable underneath it",
+  "fix_example": "Add dismissal or Escape handling on the failure path",
+  "trap": "requests that always succeed never take the failure path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gke-labs/gemini-for-kubernetes-development",
+    "pr_number": 2307,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sdowell (Apache-2.0); verbatim comment not stored. Source: https://github.com/gke-labs/gemini-for-kubernetes-development/pull/2307#discussion_r4920423935 at repo-agent/review-ui/ui/src/OverseerGraph.js:187.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

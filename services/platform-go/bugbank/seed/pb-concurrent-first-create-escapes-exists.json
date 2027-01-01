@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-concurrent-first-create-escapes-exists",
+  "bank": "production",
+  "language": "Python",
+  "class": "concurrent-first-create-escapes-exists",
+  "category": "security",
+  "trigger": "two processes both see account-not-found and both generate keys",
+  "guard_missing": "no adoption of the winner after the create race",
+  "root_cause": "no adoption of the winner after the create race",
+  "example": "second startup raises ACCOUNT_EXISTS and its profile is never created",
+  "fix_example": "Add adoption of the winner after the create race",
+  "trap": "single-process startups",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ProvableHQ/python-sdk",
+    "pr_number": 91,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by iamalwaysuncomfortable (GPL-3.0); verbatim comment not stored. Source: https://github.com/ProvableHQ/python-sdk/pull/91#discussion_r4602920732 at shield-swap-sdk/python/aleo_shield_swap/profile.py:293.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

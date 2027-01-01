@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-serde-alias-without-skip-changes-serialized-default",
+  "bank": "production",
+  "language": "Rust",
+  "class": "serde-alias-without-skip-changes-serialized-default",
+  "category": "api-contract",
+  "trigger": "field alias added without the paired skip_serializing_if",
+  "guard_missing": "serialization behavior not preserved when the field is unset",
+  "root_cause": "serialization behavior not preserved when the field is unset",
+  "example": "unset trust-policy serialized into output JSON instead of the impl_default omission",
+  "fix_example": "Ensure serialization behavior preserved when the field is unset",
+  "trap": "fields never touched by alias handling",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bottlerocket-os/bottlerocket-settings-sdk",
+    "pr_number": 114,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ytsssun (NOASSERTION); verbatim comment not stored. Source: https://github.com/bottlerocket-os/bottlerocket-settings-sdk/pull/114#discussion_r2849355177 at bottlerocket-settings-models/settings-extensions/image-verifier-plugins/src/lib.rs:22.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

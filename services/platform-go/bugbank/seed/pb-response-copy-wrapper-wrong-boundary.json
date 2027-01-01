@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-response-copy-wrapper-wrong-boundary",
+  "bank": "production",
+  "language": "Go",
+  "class": "response-copy-wrapper-wrong-boundary",
+  "category": "error-handling",
+  "trigger": "byte budget enforced by copying the client and response objects",
+  "guard_missing": "budget not enforced at the actual read loop",
+  "root_cause": "budget not enforced at the actual read loop",
+  "example": "GraphQL read escapes the copied budget so the configured cap never constrains the stream",
+  "fix_example": "Ensure budget enforced at the actual read loop",
+  "trap": "consumers equivalent to the copy",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Laisky/go-utils",
+    "pr_number": 157,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Laisky (MIT); verbatim comment not stored. Source: https://github.com/Laisky/go-utils/pull/157#discussion_r4800902372 at log/alert_response.go:45.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

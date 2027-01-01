@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unbounded-sweep-batch-holds-advisory-lock",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unbounded-sweep-batch-holds-advisory-lock",
+  "category": "concurrency",
+  "trigger": "First sweep after upgrade processes the whole accumulated pending-task backlog",
+  "guard_missing": "No LIMIT batches selection under the advisory transaction lock",
+  "root_cause": "No LIMIT batches selection under the advisory transaction lock",
+  "example": "All other audited requests block so the sweeper stalls under load",
+  "fix_example": "Add LIMIT batches selection under the advisory transaction lock",
+  "trap": "Backlogs under one batch size release the lock quickly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Sunderrrr/Huginn",
+    "pr_number": 91,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Sunderrrr (Apache-2.0); verbatim comment not stored. Source: https://github.com/Sunderrrr/Huginn/pull/91#discussion_r5012769080 at hub-rs/src/models/task.rs:1585.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

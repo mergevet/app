@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-annotation-mislabels-destructive-operation",
+  "bank": "production",
+  "language": "Python",
+  "class": "annotation-mislabels-destructive-operation",
+  "category": "error-handling",
+  "trigger": "update branch advertises a non-destructive hint",
+  "guard_missing": "hint not derived from the operations the branch performs",
+  "root_cause": "hint not derived from the operations the branch performs",
+  "example": "clients omit confirmation before a tool disables a user or replaces a password",
+  "fix_example": "Ensure hint derived from the operations the branch performs",
+  "trap": "tools whose behavior matches their annotation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "DelineaXPM/delinea-mcp",
+    "pr_number": 76,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/DelineaXPM/delinea-mcp/pull/76#discussion_r4648654500 at delinea_mcp/annotations.py:89.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

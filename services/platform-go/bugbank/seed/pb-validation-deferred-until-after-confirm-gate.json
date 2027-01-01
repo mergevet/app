@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-validation-deferred-until-after-confirm-gate",
+  "bank": "production",
+  "language": "Python",
+  "class": "validation-deferred-until-after-confirm-gate",
+  "category": "resource-lifecycle",
+  "trigger": "pre-confirm nonce resolvability checks removed from the first call",
+  "guard_missing": "gap check moved behind the confirm gate",
+  "root_cause": "gap check moved behind the confirm gate",
+  "example": "user approves then confirm fails ConfigurationError where the first call used to explain",
+  "fix_example": "Run the gap check before the confirm gate",
+  "trap": "checks that need post-confirm state",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ProvableHQ/python-sdk",
+    "pr_number": 85,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by iamalwaysuncomfortable (GPL-3.0); verbatim comment not stored. Source: https://github.com/ProvableHQ/python-sdk/pull/85#discussion_r4687305153 at bridge-sdk/python/aleo_bridge/agent.py:427.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

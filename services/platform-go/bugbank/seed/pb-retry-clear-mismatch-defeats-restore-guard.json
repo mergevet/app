@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-clear-mismatch-defeats-restore-guard",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "retry-clear-mismatch-defeats-restore-guard",
+  "category": "data-integrity",
+  "trigger": "retry path unloads the document after the restore snapshot was captured",
+  "guard_missing": "guard compares against a snapshot taken before the method clears its own state",
+  "root_cause": "guard compares against a snapshot taken before the method clears its own state",
+  "example": "transient retry failure leaves an empty graph so the guard skips restoring cached statements",
+  "fix_example": "Re-read the guard state after the method's own clear",
+  "trap": "first-load failures have no previous statements to clear",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SolidOS/folder-pane",
+    "pr_number": 338,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/SolidOS/folder-pane/pull/338#discussion_r4990437956 at src/components/folder-pane-view/FolderPaneView.ts:635.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

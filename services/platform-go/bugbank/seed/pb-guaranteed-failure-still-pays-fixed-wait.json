@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-guaranteed-failure-still-pays-fixed-wait",
+  "bank": "production",
+  "language": "Rust",
+  "class": "guaranteed-failure-still-pays-fixed-wait",
+  "category": "concurrency",
+  "trigger": "registration waits the full TEE_WAIT even when the wrapper can never start the tee",
+  "guard_missing": "no detection of the missing wrapper before the wait",
+  "root_cause": "no detection of the missing wrapper before the wait",
+  "example": "OS-only runtimes pay one second of INIT on every cold start before calling event next",
+  "fix_example": "Add detection of the missing wrapper before the wait",
+  "trap": "setups where the wrapper always runs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dash0hq/dash0-lambda-extension",
+    "pr_number": 187,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mmanciop (Apache-2.0); verbatim comment not stored. Source: https://github.com/dash0hq/dash0-lambda-extension/pull/187#discussion_r4895162417 at src/extension/register.rs:198.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

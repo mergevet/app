@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-self-repo-name-missing-in-mapping",
+  "bank": "production",
+  "language": "Rust",
+  "class": "self-repo-name-missing-in-mapping",
+  "category": "error-handling",
+  "trigger": "deps lookup searches only dependency names",
+  "guard_missing": "own repository name not resolved into the base mapping",
+  "root_cause": "own repository name not resolved into the base mapping",
+  "example": "mod deps on the root module reports nothing although the mapping includes it",
+  "fix_example": "Ensure own repository name resolved into the base mapping",
+  "trap": "queries that always target dependencies",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "anguslees/razel",
+    "pr_number": 351,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/anguslees/razel/pull/351#discussion_r4996785159 at src/mod_command.rs:576.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

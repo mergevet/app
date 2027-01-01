@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retention-prune-breaks-provenance-resolution",
+  "bank": "production",
+  "language": "Python",
+  "class": "retention-prune-breaks-provenance-resolution",
+  "category": "error-handling",
+  "trigger": "archive pruning deletes old workflow snapshots",
+  "guard_missing": "history references not kept consistent with retained dirs",
+  "root_cause": "history references not kept consistent with retained dirs",
+  "example": "resume resolves an older pinned node to a newer overlay version",
+  "fix_example": "Ensure history references kept consistent with retained dirs",
+  "trap": "archives that are never pruned",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shiweijiezero/fore-rsi",
+    "pr_number": 209,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shiweijiezero (Apache-2.0); verbatim comment not stored. Source: https://github.com/shiweijiezero/fore-rsi/pull/209#discussion_r4980921608 at src/forersi/workflow_runtimes/loader.py:912.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

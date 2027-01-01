@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-saved-draft-id-trusted-without-revalidation",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "saved-draft-id-trusted-without-revalidation",
+  "category": "security",
+  "trigger": "booking context restores a stored draft id without checking validity",
+  "guard_missing": "no server refetch before the user completes the form",
+  "root_cause": "no server refetch before the user completes the form",
+  "example": "draft deleted after 20 minutes makes finishing the booking fail with no path back",
+  "fix_example": "Add server refetch before the user completes the form",
+  "trap": "drafts that never expire early",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bcgov/queue-management",
+    "pr_number": 1117,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by chrsamp (Apache-2.0); verbatim comment not stored. Source: https://github.com/bcgov/queue-management/pull/1117#discussion_r4073520439 at appointment-booking/app/booking/booking-context.tsx:35. Merged near-duplicate pattern: Generalized pattern from public PR review comment by chrsamp (Apache-2.0); verbatim comment not stored. Source: https://github.com/bcgov/queue-management/pull/1117#discussion_r4098713980 at appointment-booking/app/booking/booking-context.tsx:35.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

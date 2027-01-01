@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-invalid-path-late-settle-failure",
+  "bank": "production",
+  "language": "Python",
+  "class": "invalid-path-late-settle-failure",
+  "category": "error-handling",
+  "trigger": "route attempt records state without a valid path",
+  "guard_missing": "no exception when no path was set",
+  "root_cause": "no exception when no path was set",
+  "example": "settling later fails with no path set instead of an immediate error",
+  "fix_example": "Add exception when no path was set",
+  "trap": "paths that are always valid",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "renepickhardt/pickhardtpayments",
+    "pr_number": 18,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by renepickhardt (Apache-2.0); verbatim comment not stored. Source: https://github.com/renepickhardt/pickhardtpayments/pull/18#discussion_r1161268780 at pickhardtpayments/Attempt.py:65.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

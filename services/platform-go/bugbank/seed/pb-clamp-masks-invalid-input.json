@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-clamp-masks-invalid-input",
+  "bank": "production",
+  "language": "Rust",
+  "class": "clamp-masks-invalid-input",
+  "category": "ui-state",
+  "trigger": "envelope calculator clamps negative or NaN mass instead of erroring",
+  "guard_missing": "no validation of the neutral mass before accepting",
+  "root_cause": "no validation of the neutral mass before accepting",
+  "example": "negative precursor mass yields a finite [1,0,0] envelope and skips the range rejection",
+  "fix_example": "Add validation of the neutral mass before accepting",
+  "trap": "inputs that are always valid",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "TalusBio/timsbuktoolkit",
+    "pr_number": 145,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/TalusBio/timsbuktoolkit/pull/145#discussion_r3998479346 at rust/timsseek/src/fragment_mass/isotope_plan.rs:113.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

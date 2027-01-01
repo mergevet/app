@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-state-read-after-set",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "stale-state-read-after-set",
+  "category": "data-integrity",
+  "trigger": "request body reads the state variable right after setMessages",
+  "guard_missing": "payload not built from the updated array",
+  "root_cause": "payload not built from the updated array",
+  "example": "first chat message omitted so the assistant sees an empty history",
+  "fix_example": "Ensure payload built from the updated array",
+  "trap": "states read on a later render or effect",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Castro19/LAEP-GPT",
+    "pr_number": 336,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/Castro19/LAEP-GPT/pull/336#discussion_r2094679839 at Client/src/components/chatbot-widget/ChatWidget.tsx:112.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

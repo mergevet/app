@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-reasoning-now-fails-patch-release",
+  "bank": "production",
+  "language": "Go",
+  "class": "empty-reasoning-now-fails-patch-release",
+  "category": "error-handling",
+  "trigger": "zero likelihood with empty reasoning rejected as unreferenced",
+  "guard_missing": "schema-valid info verdicts not exempted",
+  "root_cause": "schema-valid info verdicts not exempted",
+  "example": "schema allowed run now fails and a patch release cannot write any vex",
+  "fix_example": "Ensure schema-valid info verdicts exempted",
+  "trap": "verdicts that always carry reasoning",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "venslabs/vens",
+    "pr_number": 379,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by fahedouch (Apache-2.0); verbatim comment not stored. Source: https://github.com/venslabs/vens/pull/379#discussion_r4458415213 at pkg/generator/generator.go:439.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

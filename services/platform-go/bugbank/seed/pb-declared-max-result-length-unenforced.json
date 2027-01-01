@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-declared-max-result-length-unenforced",
+  "bank": "production",
+  "language": "Rust",
+  "class": "declared-max-result-length-unenforced",
+  "category": "error-handling",
+  "trigger": "bin echo declares 64 but echoes any length",
+  "guard_missing": "oversized results not rejected before returning",
+  "root_cause": "oversized results not rejected before returning",
+  "example": "65 to 1024 byte arg truncated or fails strict create table as select",
+  "fix_example": "Ensure oversized results rejected before returning",
+  "trap": "args that stay under the limit",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "villagesql/vsql-rust-sdk",
+    "pr_number": 112,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by village-dave (unknown); verbatim comment not stored. Source: https://github.com/villagesql/vsql-rust-sdk/pull/112#discussion_r4844028951 at examples/vsql_binary/src/lib.rs:51. Merged near-duplicate pattern: Generalized pattern from public PR review comment by village-dave (unknown); verbatim comment not stored. Source: https://github.com/villagesql/vsql-rust-sdk/pull/107#discussion_r4772188654 at examples/vsql_max_result_length/src/lib.rs:31.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

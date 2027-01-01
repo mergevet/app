@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-data-size-limit-in-test-harness",
+  "bank": "production",
+  "language": "Rust",
+  "class": "missing-data-size-limit-in-test-harness",
+  "category": "error-handling",
+  "trigger": "test instructions omit the loaded accounts size limit",
+  "guard_missing": "limit not set on the test transaction",
+  "root_cause": "limit not set on the test transaction",
+  "example": "test passes in the harness yet fails on a normal validator",
+  "fix_example": "Ensure limit set on the test transaction",
+  "trap": "harnesses that enforce the limit by default",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "solana-program/programmatic-signer",
+    "pr_number": 208,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by grod220 (Apache-2.0); verbatim comment not stored. Source: https://github.com/solana-program/programmatic-signer/pull/208#discussion_r5022203387 at verifiers/mldsa44/interface/tests/test_instruction.rs:122.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

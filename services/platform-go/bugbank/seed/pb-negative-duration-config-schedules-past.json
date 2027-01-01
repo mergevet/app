@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-negative-duration-config-schedules-past",
+  "bank": "production",
+  "language": "Go",
+  "class": "negative-duration-config-schedules-past",
+  "category": "data-integrity",
+  "trigger": "duration config fields parsed without sign or minimum checks",
+  "guard_missing": "validation never rejects negative or zero intervals",
+  "root_cause": "validation never rejects negative or zero intervals",
+  "example": "negative revoke delay schedules work in the past and busy-loops rechecks",
+  "fix_example": "Ensure validation now rejects negative or zero intervals",
+  "trap": "deliberately small intervals may be valid for test environments",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "letsencrypt/test-certs-site",
+    "pr_number": 56,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/letsencrypt/test-certs-site/pull/56#discussion_r3030358509 at config/config.go:107.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

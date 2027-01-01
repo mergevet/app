@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sign-blind-zero-check-allows-negative",
+  "bank": "production",
+  "language": "Python",
+  "class": "sign-blind-zero-check-allows-negative",
+  "category": "error-handling",
+  "trigger": "mean reference validated only against equality with zero",
+  "guard_missing": "negative values not rejected before normalization",
+  "root_cause": "negative values not rejected before normalization",
+  "example": "negative reference mean divides badly and produces undefined negative modulation",
+  "fix_example": "Ensure negative values rejected before normalization",
+  "trap": "inputs that are always positive",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "phasorpy/phasorpy",
+    "pr_number": 332,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/phasorpy/phasorpy/pull/332#discussion_r3196960964 at src/phasorpy/component.py:877.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

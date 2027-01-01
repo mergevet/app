@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cert-signing-request-path-removed",
+  "bank": "production",
+  "language": "Go",
+  "class": "cert-signing-request-path-removed",
+  "category": "error-handling",
+  "trigger": "change removes the manual client certificate issuance path",
+  "guard_missing": "edge controller flow not preserved or replaced",
+  "root_cause": "edge controller flow not preserved or replaced",
+  "example": "third-party CA client certs can no longer be issued and expiries cannot be managed",
+  "fix_example": "Ensure edge controller flow preserved or replaced",
+  "trap": "deployments that never use client certificates",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openziti/foundation",
+    "pr_number": 283,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by andrewpmartinez (Apache-2.0); verbatim comment not stored. Source: https://github.com/openziti/foundation/pull/283#discussion_r747687548 at identity/identity/identity.go:192.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

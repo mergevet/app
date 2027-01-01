@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-barrier-acks-success-despite-drain-error",
+  "bank": "production",
+  "language": "Go",
+  "class": "barrier-acks-success-despite-drain-error",
+  "category": "concurrency",
+  "trigger": "barrier acknowledged with nil although the drain reported an error",
+  "guard_missing": "drain error not propagated into the barrier result",
+  "root_cause": "drain error not propagated into the barrier result",
+  "example": "resume skips the unapplied update after the checkpoint advances past it",
+  "fix_example": "Ensure drain error propagated into the barrier result",
+  "trap": "errors that always retry successfully before the barrier",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "percona/percona-clustersync-mongodb",
+    "pr_number": 308,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by chupe (Apache-2.0); verbatim comment not stored. Source: https://github.com/percona/percona-clustersync-mongodb/pull/308#discussion_r4738706197 at pcsm/repl/worker.go:284.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-option-unwrap-panics-on-none",
+  "bank": "production",
+  "language": "Rust",
+  "class": "option-unwrap-panics-on-none",
+  "category": "error-handling",
+  "trigger": "run_features executes the new trigger combination with publish_sync enabled",
+  "guard_missing": "Unwrap applied to an Option that is None in this state combination",
+  "root_cause": "Unwrap applied to an Option that is None in this state combination",
+  "example": "Engine panics immediately with Option unwrap on None at the trigger site",
+  "fix_example": "Handle the None state without unwrapping",
+  "trap": "Paths where the Option is always Some",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "codealphadev/CodeAlpha.MVT.PoC",
+    "pr_number": 230,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by adamnyberg (unknown); verbatim comment not stored. Source: https://github.com/codealphadev/CodeAlpha.MVT.PoC/pull/230#discussion_r1006456150 at src-tauri/src/core_engine/core_engine.rs:331.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

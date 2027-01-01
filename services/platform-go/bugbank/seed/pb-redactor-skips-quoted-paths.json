@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-redactor-skips-quoted-paths",
+  "bank": "production",
+  "language": "Go",
+  "class": "redactor-skips-quoted-paths",
+  "category": "error-handling",
+  "trigger": "redaction checks only the unquoted path lane",
+  "guard_missing": "quoted spans and failed unquotes not path-checked",
+  "root_cause": "quoted spans and failed unquotes not path-checked",
+  "example": "error: \"cannot read secrets/acme.go\" emitted unchanged in the blast text",
+  "fix_example": "Ensure quoted spans and failed unquotes path-checked",
+  "trap": "messages that never quote paths",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "VBCR-Dev/DevCouncil",
+    "pr_number": 1074,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/VBCR-Dev/DevCouncil/pull/1074#discussion_r5114317627 at backend/go_orchestrator/devcouncil/prgate/evaluate.go:1104.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

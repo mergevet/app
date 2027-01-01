@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-acknowledged-quota-attributes-wrong-model",
+  "bank": "production",
+  "language": "Go",
+  "class": "acknowledged-quota-attributes-wrong-model",
+  "category": "data-integrity",
+  "trigger": "flushAndCheckFinalQuota runs after the first model was already acknowledged",
+  "guard_missing": "NewlyExceededModels empty so recordExceededModels falls back to CurrentModel",
+  "root_cause": "NewlyExceededModels empty so recordExceededModels falls back to CurrentModel",
+  "example": "Fatal quota handler retries or reports the second model that never hit quota",
+  "fix_example": "Attribute quota failures to the model that failed",
+  "trap": "Runs where the first model is the only quota failure",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gke-labs/gemini-for-kubernetes-development",
+    "pr_number": 1655,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sdowell (Apache-2.0); verbatim comment not stored. Source: https://github.com/gke-labs/gemini-for-kubernetes-development/pull/1655#discussion_r4160083591 at factory/pkg/envd/client.go:639.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

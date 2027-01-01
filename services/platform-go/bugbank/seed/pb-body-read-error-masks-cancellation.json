@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-body-read-error-masks-cancellation",
+  "bank": "production",
+  "language": "Go",
+  "class": "body-read-error-masks-cancellation",
+  "category": "api-contract",
+  "trigger": "cancelled or timed-out body read replaced by the HTTP status error",
+  "guard_missing": "context error not returned when the read fails",
+  "root_cause": "context error not returned when the read fails",
+  "example": "cancelled 5xx response classified retryable and the caller never sees the cancellation",
+  "fix_example": "Ensure context error returned when the read fails",
+  "trap": "reads that always complete before cancellation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "smartcontractkit/cre-cli",
+    "pr_number": 628,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/smartcontractkit/cre-cli/pull/628#discussion_r4452118994 at internal/client/graphqlclient/status_transport.go:65.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

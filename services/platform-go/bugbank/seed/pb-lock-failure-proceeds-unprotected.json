@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-lock-failure-proceeds-unprotected",
+  "bank": "production",
+  "language": "Rust",
+  "class": "lock-failure-proceeds-unprotected",
+  "category": "resource-lifecycle",
+  "trigger": "file lock acquisition failure leaves the critical section unguarded",
+  "guard_missing": "lock error not treated as fatal before the read-modify-write",
+  "root_cause": "lock error not treated as fatal before the read-modify-write",
+  "example": "coordinator and CLI concurrently update the record and lose updates",
+  "fix_example": "Ensure lock error treated as fatal before the read-modify-write",
+  "trap": "single-process usage where flock always succeeds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "stephenc/qex",
+    "pr_number": 66,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/stephenc/qex/pull/66#discussion_r3749683796 at src/update.rs:174.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

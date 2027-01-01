@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-state-and-handle-read-across-await",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "state-and-handle-read-across-await",
+  "category": "concurrency",
+  "trigger": "save target handle read after awaiting the snapshot",
+  "guard_missing": "handle not captured together with the earlier state",
+  "root_cause": "handle not captured together with the earlier state",
+  "example": "saveas completing mid-slice pairs name A with handle B and the next save writes to B",
+  "fix_example": "Ensure handle captured together with the earlier state",
+  "trap": "saves that never overlap",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cadslate2d/cadslate2d",
+    "pr_number": 655,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by leo-aa88 (AGPL-3.0); verbatim comment not stored. Source: https://github.com/cadslate2d/cadslate2d/pull/655#discussion_r5057354652 at web/src/app/cad-app.ts:717.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

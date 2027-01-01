@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fixed-proportional-deadline-misclassifies-latency",
+  "bank": "production",
+  "language": "Rust",
+  "class": "fixed-proportional-deadline-misclassifies-latency",
+  "category": "concurrency",
+  "trigger": "probe deadline fixed at four times the cadence",
+  "guard_missing": "per-path rtt-adaptive deadline not implemented",
+  "root_cause": "per-path rtt-adaptive deadline not implemented",
+  "example": "1.1s rtt path reports all timeouts at a 250ms cadence",
+  "fix_example": "Ensure per-path rtt-adaptive deadline implemented",
+  "trap": "paths that always answer well under the deadline",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "zR-JB/graphite-meter",
+    "pr_number": 210,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by zR-JB (AGPL-3.0); verbatim comment not stored. Source: https://github.com/zR-JB/graphite-meter/pull/210#discussion_r4112775800 at rust/client/src/latency.rs:406.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

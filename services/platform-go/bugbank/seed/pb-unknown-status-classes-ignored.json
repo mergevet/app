@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unknown-status-classes-ignored",
+  "bank": "production",
+  "language": "Go",
+  "class": "unknown-status-classes-ignored",
+  "category": "error-handling",
+  "trigger": "dispatcher writes probe-error and start-error states",
+  "guard_missing": "switch handles only the sandbox and pod busy classes",
+  "root_cause": "switch handles only the sandbox and pod busy classes",
+  "example": "blocked task shows running instead of the probe failure",
+  "fix_example": "Handle every status class with an explicit default",
+  "trap": "dispatchers that emit only known statuses",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gke-labs/gemini-for-kubernetes-development",
+    "pr_number": 2307,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sdowell (Apache-2.0); verbatim comment not stored. Source: https://github.com/gke-labs/gemini-for-kubernetes-development/pull/2307#discussion_r4920423831 at repo-agent/pkg/api/handlers_overseer_workers_graph.go:1264.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

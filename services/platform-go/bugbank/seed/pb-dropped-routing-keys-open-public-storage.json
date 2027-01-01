@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dropped-routing-keys-open-public-storage",
+  "bank": "production",
+  "language": "Python",
+  "class": "dropped-routing-keys-open-public-storage",
+  "category": "error-handling",
+  "trigger": "Non-vending describe_table drops routing keys before the dataset opens",
+  "guard_missing": "_checked_options ignores dropped keys so validation never runs",
+  "root_cause": "_checked_options ignores dropped keys so validation never runs",
+  "example": "lance.dataset opens default public storage bypassing the pinned route",
+  "fix_example": "Ensure _checked_options ignores dropped keys so validation now runs",
+  "trap": "Options carrying intact routing keys validate normally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lance-format/lance-ray",
+    "pr_number": 5342,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by LuciferYang (Apache-2.0); verbatim comment not stored. Source: https://github.com/lance-format/lance-ray/pull/5342#discussion_r5107089902 at lance_ray/_managed.py:182.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

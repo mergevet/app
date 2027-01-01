@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-summary-skipped-on-failed-run",
+  "bank": "production",
+  "language": "Go",
+  "class": "summary-skipped-on-failed-run",
+  "category": "error-handling",
+  "trigger": "GenerateRiskScore fails inside scoreInBatches before the summary",
+  "guard_missing": "Summary emission tied to the success path only",
+  "root_cause": "Summary emission tied to the success path only",
+  "example": "The failing run most worth debugging produces no summary record",
+  "fix_example": "Emit the summary on the failure path too",
+  "trap": "Successful runs still emit their summary",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "venslabs/vens",
+    "pr_number": 376,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by fahedouch (Apache-2.0); verbatim comment not stored. Source: https://github.com/venslabs/vens/pull/376#discussion_r4469694998 at pkg/generator/generator.go:183.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

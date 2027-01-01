@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-multiwriter-first-error-drops-rest",
+  "bank": "production",
+  "language": "Go",
+  "class": "multiwriter-first-error-drops-rest",
+  "category": "error-handling",
+  "trigger": "log writer ordered file first then console",
+  "guard_missing": "no per-writer error tolerance in the chain",
+  "root_cause": "no per-writer error tolerance in the chain",
+  "example": "disk full drops the line from the console which shows only the failure notice",
+  "fix_example": "Add per-writer error tolerance in the chain",
+  "trap": "single-writer logging",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hortonworks/cloud-haunter",
+    "pr_number": 132,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sodre90 (Apache-2.0); verbatim comment not stored. Source: https://github.com/hortonworks/cloud-haunter/pull/132#discussion_r4930544961 at main.go:181.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

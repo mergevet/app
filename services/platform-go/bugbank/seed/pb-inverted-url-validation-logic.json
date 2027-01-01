@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-inverted-url-validation-logic",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "inverted-url-validation-logic",
+  "category": "error-handling",
+  "trigger": "glossary id test returns true when the URL parses",
+  "guard_missing": "result not negated against the intent",
+  "root_cause": "result not negated against the intent",
+  "example": "external link routed as internal id and content never renders",
+  "fix_example": "Ensure result negated against the intent",
+  "trap": "hrefs that are always relative",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mission-apprentissage/tjp-pilotage",
+    "pr_number": 723,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/mission-apprentissage/tjp-pilotage/pull/723#discussion_r2599098544 at ui/app/(wrapped)/glossaire/GlossaireEntryContent.tsx:29.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-priority-band-counts-owed-phase",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "priority-band-counts-owed-phase",
+  "category": "concurrency",
+  "trigger": "preview band computed from every non-fresh phase state",
+  "guard_missing": "rejected-for-empty-briefs metas not excluded from the owed check",
+  "root_cause": "rejected-for-empty-briefs metas not excluded from the owed check",
+  "example": "previewing a rejected meta shows a priority band despite nothing owed",
+  "fix_example": "Ensure rejected-for-empty-briefs metas excluded from the owed check",
+  "trap": "phases that always stay fresh",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "karmaniverous/jeeves-meta",
+    "pr_number": 278,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jgs-jeeves (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/karmaniverous/jeeves-meta/pull/278#discussion_r5032910440 at packages/core/src/catalog/synthesisResponses.ts:114.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

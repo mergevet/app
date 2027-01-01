@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unknown-flag-treated-as-false-drops-work",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unknown-flag-treated-as-false-drops-work",
+  "category": "data-integrity",
+  "trigger": "watching flag expiry treats unknown as false",
+  "guard_missing": "purge not run when the flag cannot be resolved",
+  "root_cause": "purge not run when the flag cannot be resolved",
+  "example": "video finishes encoding during an outage and stays in the stale edge forever",
+  "fix_example": "Ensure purge run when the flag cannot be resolved",
+  "trap": "flag lookups that always succeed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "boardsesh/boardsesh",
+    "pr_number": 9454,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by marcodejongh (Apache-2.0); verbatim comment not stored. Source: https://github.com/boardsesh/boardsesh/pull/9454#discussion_r5070917928 at packages/backend/src/services/hosted-beta/climb-pages.ts:115.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dismissed-ids-not-excluded-from-render",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "dismissed-ids-not-excluded-from-render",
+  "category": "ui-state",
+  "trigger": "System message id already present in dismissedMessages state on render",
+  "guard_missing": "No filter of dismissed ids before mapping the message list",
+  "root_cause": "No filter of dismissed ids before mapping the message list",
+  "example": "Dismissed system notifications reappear on every re-render of the list",
+  "fix_example": "Exclude dismissed ids when rendering the list",
+  "trap": "Messages never dismissed still render normally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ius-csg/cslabs-webapp",
+    "pr_number": 71,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by johnpcooke94 (unknown); verbatim comment not stored. Source: https://github.com/ius-csg/cslabs-webapp/pull/71#discussion_r740672617 at src/components/SystemMessageList/SystemMessageList.tsx:30.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

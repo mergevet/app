@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-postrun-result-read-on-old-protocol",
+  "bank": "production",
+  "language": "Rust",
+  "class": "postrun-result-read-on-old-protocol",
+  "category": "api-contract",
+  "trigger": "postrun pointer passed without protocol gating",
+  "guard_missing": "empty struct not checked before dereferencing",
+  "root_cause": "empty struct not checked before dereferencing",
+  "example": "v0.0.7 server reads stack bytes as a result code and false errors",
+  "fix_example": "Ensure empty struct checked before dereferencing",
+  "trap": "servers built from main",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "villagesql/vsql-rust-sdk",
+    "pr_number": 142,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by village-dave (unknown); verbatim comment not stored. Source: https://github.com/villagesql/vsql-rust-sdk/pull/142#discussion_r5006841758 at villagesql/src/lib.rs:1516.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

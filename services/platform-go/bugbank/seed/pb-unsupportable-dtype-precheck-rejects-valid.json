@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unsupportable-dtype-precheck-rejects-valid",
+  "bank": "production",
+  "language": "Python",
+  "class": "unsupportable-dtype-precheck-rejects-valid",
+  "category": "ui-state",
+  "trigger": "rowaddr type compared before conversion to pyarrow",
+  "guard_missing": "None or object dtypes not normalized before the check",
+  "root_cause": "None or object dtypes not normalized before the check",
+  "example": "UInt64 pandas column fails the driver check although batch conversion yields uint64 cleanly",
+  "fix_example": "Ensure none or object dtypes normalized before the check",
+  "trap": "native pyarrow datasets always report concrete types",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lance-format/lance-ray",
+    "pr_number": 5348,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by LuciferYang (Apache-2.0); verbatim comment not stored. Source: https://github.com/lance-format/lance-ray/pull/5348#discussion_r5096089085 at lance_ray/io.py:1555.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

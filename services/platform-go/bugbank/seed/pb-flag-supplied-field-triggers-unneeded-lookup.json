@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-flag-supplied-field-triggers-unneeded-lookup",
+  "bank": "production",
+  "language": "Go",
+  "class": "flag-supplied-field-triggers-unneeded-lookup",
+  "category": "data-integrity",
+  "trigger": "network completeness checked even when a flag supplies the missing field",
+  "guard_missing": "lookup not skipped when required state fields are provided",
+  "root_cause": "lookup not skipped when required state fields are provided",
+  "example": "state subnets plus flag security groups still calls DescribeClusterV2 and aborts without permission",
+  "fix_example": "Ensure lookup skipped when required state fields are provided",
+  "trap": "clusters whose state always holds every field",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "confluentinc/kcp",
+    "pr_number": 517,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/confluentinc/kcp/pull/517#discussion_r4865441389 at internal/sources/lambda/lambda_source.go:281.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

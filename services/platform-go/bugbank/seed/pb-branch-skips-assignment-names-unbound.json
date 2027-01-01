@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-branch-skips-assignment-names-unbound",
+  "bank": "production",
+  "language": "Python",
+  "class": "branch-skips-assignment-names-unbound",
+  "category": "error-handling",
+  "trigger": "Verification branch evaluates false for a corrupt or non-zip archive",
+  "guard_missing": "No else branch or pre-initialized header_bytes and footer_bytes",
+  "root_cause": "No else branch or pre-initialized header_bytes and footer_bytes",
+  "example": "UnboundLocalError instead of a clear zip-format error at the read site",
+  "fix_example": "Add else branch or pre-initialized header_bytes and footer_bytes",
+  "trap": "Valid archives take the true branch and define both",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dimaryaz/jdmtool",
+    "pr_number": 30,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dimaryaz (Apache-2.0); verbatim comment not stored. Source: https://github.com/dimaryaz/jdmtool/pull/30#discussion_r2168281985 at src/jdmtool/g1000.py:411.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-buffered-telemetry-lost-on-signal",
+  "bank": "production",
+  "language": "Python",
+  "class": "buffered-telemetry-lost-on-signal",
+  "category": "concurrency",
+  "trigger": "records buffered in memory and written only at flush or interpreter exit",
+  "guard_missing": "no signal handler flushes the buffer before termination",
+  "root_cause": "no signal handler flushes the buffer before termination",
+  "example": "SIGTERM from torchrun loses the final loss records that show the divergence",
+  "fix_example": "Add signal handler flushes the buffer before termination",
+  "trap": "runs ending normally always reach atexit",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ROCm/MAD",
+    "pr_number": 367,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by coketaste (MIT); verbatim comment not stored. Source: https://github.com/ROCm/MAD/pull/367#discussion_r4985640664 at tools/numeric-doctor/scripts/diff_tap/sitecustomize.py:769.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

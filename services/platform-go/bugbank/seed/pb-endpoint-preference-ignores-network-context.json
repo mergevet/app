@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-endpoint-preference-ignores-network-context",
+  "bank": "production",
+  "language": "Go",
+  "class": "endpoint-preference-ignores-network-context",
+  "category": "concurrency",
+  "trigger": "lambda event keeps public bootstrap endpoints for a private consumer",
+  "guard_missing": "no private endpoint selection for in-VPC callers",
+  "root_cause": "no private endpoint selection for in-VPC callers",
+  "example": "lambda in a private subnet without NAT scans public brokers and fails despite direct private access",
+  "fix_example": "Add private endpoint selection for in-VPC callers",
+  "trap": "clusters without public access enabled",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "confluentinc/kcp",
+    "pr_number": 517,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/confluentinc/kcp/pull/517#discussion_r4865441340 at internal/sources/lambda/lambda_source.go:261.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

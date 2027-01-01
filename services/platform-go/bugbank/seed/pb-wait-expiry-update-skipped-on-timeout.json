@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-wait-expiry-update-skipped-on-timeout",
+  "bank": "production",
+  "language": "Go",
+  "class": "wait-expiry-update-skipped-on-timeout",
+  "category": "concurrency",
+  "trigger": "User edits flow wait expiry while the wait also has a timeout",
+  "guard_missing": "Expiry update only applied in the branch without a timeout",
+  "root_cause": "Expiry update only applied in the branch without a timeout",
+  "example": "WaitExpiresOn stays stale so the wait ends at the wrong time",
+  "fix_example": "Apply the expiry update in both branches",
+  "trap": "Waits without a timeout still update their fields",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rapidpro/mailroom",
+    "pr_number": 559,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rowanseymour (NOASSERTION); verbatim comment not stored. Source: https://github.com/rapidpro/mailroom/pull/559#discussion_r779126896 at core/models/runs.go:548.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

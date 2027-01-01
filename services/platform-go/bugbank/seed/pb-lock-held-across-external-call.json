@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-lock-held-across-external-call",
+  "bank": "production",
+  "language": "Python",
+  "class": "lock-held-across-external-call",
+  "category": "concurrency",
+  "trigger": "terminal dispatch awaits the subprocess under the condition lock",
+  "guard_missing": "lock not released around the external call",
+  "root_cause": "lock not released around the external call",
+  "example": "agent hook blocks on the condition while the terminal subprocess holds it deadlocking both",
+  "fix_example": "Ensure lock released around the external call",
+  "trap": "dispatches that never touch hooks",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shiweijiezero/fore-rsi",
+    "pr_number": 207,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shiweijiezero (Apache-2.0); verbatim comment not stored. Source: https://github.com/shiweijiezero/fore-rsi/pull/207#discussion_r4979643855 at src/forersi/agent_runtimes/antigravity/runtime.py:1384.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

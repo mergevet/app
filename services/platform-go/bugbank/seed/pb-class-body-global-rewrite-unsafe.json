@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-class-body-global-rewrite-unsafe",
+  "bank": "production",
+  "language": "Python",
+  "class": "class-body-global-rewrite-unsafe",
+  "category": "api-contract",
+  "trigger": "rewrite treats a class-body global declaration as safe to hoist",
+  "guard_missing": "scope analysis ignores the enclosing function binder",
+  "root_cause": "scope analysis ignores the enclosing function binder",
+  "example": "function-bound stream with a class global body silently reads the module value after rewrite",
+  "fix_example": "Track the enclosing function binder in scope analysis",
+  "trap": "names never bound in an enclosing function",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "proteanhq/protean",
+    "pr_number": 3337,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/proteanhq/protean/pull/3337#discussion_r5115917462 at src/protean/upgrade_rewrite/scope.py:548.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

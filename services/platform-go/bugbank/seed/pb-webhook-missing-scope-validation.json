@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-webhook-missing-scope-validation",
+  "bank": "production",
+  "language": "Go",
+  "class": "webhook-missing-scope-validation",
+  "category": "ui-state",
+  "trigger": "ClusterNote created with a namespaced subjectRef passes the webhook",
+  "guard_missing": "No scope validation raises before the object is admitted",
+  "root_cause": "No scope validation raises before the object is admitted",
+  "example": "Downstream controller expects a cluster-scoped subject and fails every reconcile",
+  "fix_example": "Validate the subject scope in the webhook",
+  "trap": "Cluster-scoped subjectRefs are admitted unchanged",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "milo-os/milo",
+    "pr_number": 488,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by JoseSzycho (AGPL-3.0); verbatim comment not stored. Source: https://github.com/milo-os/milo/pull/488#discussion_r2722926893 at internal/webhooks/notes/v1alpha1/clusternote_webhook.go:121.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

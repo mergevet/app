@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-signing-defaults-add-forbidden-key-usage",
+  "bank": "production",
+  "language": "Go",
+  "class": "signing-defaults-add-forbidden-key-usage",
+  "category": "error-handling",
+  "trigger": "ML-DSA issuance flows through signing defaults that OR in extra KeyUsage bits",
+  "guard_missing": "Default adds DigitalSignature and KeyEncipherment to every certificate",
+  "root_cause": "Default adds DigitalSignature and KeyEncipherment to every certificate",
+  "example": "ML-DSA leaf carries KeyEncipherment violating RFC 9881 section 5",
+  "fix_example": "Gate signing defaults on the algorithm's permitted key usage",
+  "trap": "Algorithms whose profile permits those bits are unaffected",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Laisky/go-utils",
+    "pr_number": 159,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Laisky (MIT); verbatim comment not stored. Source: https://github.com/Laisky/go-utils/pull/159#discussion_r4802863113 at crypto/x509_cert.go:165.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

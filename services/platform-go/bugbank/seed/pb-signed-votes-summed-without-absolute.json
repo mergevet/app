@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-signed-votes-summed-without-absolute",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "signed-votes-summed-without-absolute",
+  "category": "error-handling",
+  "trigger": "Optimizer sums vote values including negatives while computing currentVotes",
+  "guard_missing": "No absolute-value conversion before summing so against-votes subtract",
+  "root_cause": "No absolute-value conversion before summing so against-votes subtract",
+  "example": "Sum the absolute value of each vote so every vote adds to the total",
+  "fix_example": "Sum the absolute value of each vote",
+  "trap": "Metrics where net signed votes are the intended quantity",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "BuiltByMom/Ajna-sdk",
+    "pr_number": 26,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dcastillovs (MIT); verbatim comment not stored. Source: https://github.com/BuiltByMom/Ajna-sdk/pull/26#discussion_r1330220753 at src/utils/grant-fund.ts:22.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

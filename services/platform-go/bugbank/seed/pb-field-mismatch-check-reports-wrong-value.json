@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-field-mismatch-check-reports-wrong-value",
+  "bank": "production",
+  "language": "Go",
+  "class": "field-mismatch-check-reports-wrong-value",
+  "category": "api-contract",
+  "trigger": "timestamp check satisfied from schema version",
+  "guard_missing": "actual timestamp field not populated or used",
+  "root_cause": "actual timestamp field not populated or used",
+  "example": "timestamp compliance reported from the wrong field entirely",
+  "fix_example": "Ensure actual timestamp field populated or used",
+  "trap": "parsers that populate the real field",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rezmoss/sbomlyze",
+    "pr_number": 27,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rezmoss/sbomlyze/pull/27#discussion_r3357860957 at internal/compliance/compliance.go:123.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

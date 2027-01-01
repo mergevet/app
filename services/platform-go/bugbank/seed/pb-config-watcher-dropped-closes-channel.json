@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-config-watcher-dropped-closes-channel",
+  "bank": "production",
+  "language": "Rust",
+  "class": "config-watcher-dropped-closes-channel",
+  "category": "resource-lifecycle",
+  "trigger": "watcher binding shadowed so the move closure captures only rx",
+  "guard_missing": "ConfigWatcher drops at the end of the enclosing scope closing the channel",
+  "root_cause": "ConfigWatcher drops at the end of the enclosing scope closing the channel",
+  "example": "Seven suites hang or fail because responses never arrive after config reload",
+  "fix_example": "Keep the ConfigWatcher alive for the connection lifetime",
+  "trap": "Setups where the watcher outlives the closure capture",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cprussin/domicile",
+    "pr_number": 165,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by cprussin (MIT); verbatim comment not stored. Source: https://github.com/cprussin/domicile/pull/165#discussion_r3883488305 at packages/domicile-compositor/src/main.rs:5845.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

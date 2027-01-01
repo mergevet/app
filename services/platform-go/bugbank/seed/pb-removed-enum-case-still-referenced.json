@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-removed-enum-case-still-referenced",
+  "bank": "production",
+  "language": "Python",
+  "class": "removed-enum-case-still-referenced",
+  "category": "data-integrity",
+  "trigger": "hours branch deleted from the unit mapping",
+  "guard_missing": "upstream condition still referencing the removed case",
+  "root_cause": "upstream condition still referencing the removed case",
+  "example": "hour unit falls to else and raises the unsupported-unit exception",
+  "fix_example": "Remove the reference to the dropped enum case",
+  "trap": "units that never include hours",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "serapeum-org/pyramids-core",
+    "pr_number": 135,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/serapeum-org/pyramids-core/pull/135#discussion_r2331378748 at src/pyramids/base/_utils.py:326.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

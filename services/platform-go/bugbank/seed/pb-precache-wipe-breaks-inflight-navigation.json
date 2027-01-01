@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-precache-wipe-breaks-inflight-navigation",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "precache-wipe-breaks-inflight-navigation",
+  "category": "data-integrity",
+  "trigger": "install deletes the whole static cache while legacy pages load",
+  "guard_missing": "assets not preserved during the retirement window",
+  "root_cause": "assets not preserved during the retirement window",
+  "example": "delayed module import after deployment 404s and the app cannot start until another navigation",
+  "fix_example": "Ensure assets preserved during the retirement window",
+  "trap": "navigations that complete before install",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nearai/private-chat",
+    "pr_number": 371,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by think-in-universe (NOASSERTION); verbatim comment not stored. Source: https://github.com/nearai/private-chat/pull/371#discussion_r4440045486 at public/sw.js:11.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

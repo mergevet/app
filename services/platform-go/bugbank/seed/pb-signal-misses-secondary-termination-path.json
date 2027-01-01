@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-signal-misses-secondary-termination-path",
+  "bank": "production",
+  "language": "Go",
+  "class": "signal-misses-secondary-termination-path",
+  "category": "concurrency",
+  "trigger": "result file cleanup tied to SIGINT handling only",
+  "guard_missing": "termination paths not covering SIGTERM",
+  "root_cause": "termination paths not covering SIGTERM",
+  "example": "host stop leaves an empty reserved result file with no diagnostic",
+  "fix_example": "Ensure termination paths covering SIGTERM",
+  "trap": "runs that always finish normally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rmorlok/authproxy",
+    "pr_number": 1231,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rmorlok (MIT); verbatim comment not stored. Source: https://github.com/rmorlok/authproxy/pull/1231#discussion_r5026818013 at cmd/ap-agent/main.go:51.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

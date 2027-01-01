@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-schema-selection-ignores-enclosing-id",
+  "bank": "production",
+  "language": "Go",
+  "class": "schema-selection-ignores-enclosing-id",
+  "category": "api-contract",
+  "trigger": "selected schema rooted from the retrieval base only",
+  "guard_missing": "enclosing id not applied between document root and pointer",
+  "root_cause": "enclosing id not applied between document root and pointer",
+  "example": "references inside the selected schema resolve against the wrong base URI",
+  "fix_example": "Ensure enclosing id applied between document root and pointer",
+  "trap": "callers that always select the enclosing schema too",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rmorlok/authproxy",
+    "pr_number": 1265,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rmorlok (MIT); verbatim comment not stored. Source: https://github.com/rmorlok/authproxy/pull/1265#discussion_r5057405409 at internal/tools/openapisource/schema_index.go:127.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-async-eni-teardown-races-detach",
+  "bank": "production",
+  "language": "Go",
+  "class": "async-eni-teardown-races-detach",
+  "category": "concurrency",
+  "trigger": "NAT gateway and endpoint removals are async while the ENI loop follows",
+  "guard_missing": "No wait or retry for ela-attach attachments still in use",
+  "root_cause": "No wait or retry for ela-attach attachments still in use",
+  "example": "DetachNetworkInterface fails with OperationNotPermitted so first-run teardown fails",
+  "fix_example": "Wait for detach completion before deleting the ENIs",
+  "trap": "Dependencies already fully deleted before the ENI pass",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hortonworks/cloud-haunter",
+    "pr_number": 131,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kergyik (Apache-2.0); verbatim comment not stored. Source: https://github.com/hortonworks/cloud-haunter/pull/131#discussion_r4746744454 at aws/aws.go:1123.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

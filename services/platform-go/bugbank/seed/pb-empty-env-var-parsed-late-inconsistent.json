@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-env-var-parsed-late-inconsistent",
+  "bank": "production",
+  "language": "Python",
+  "class": "empty-env-var-parsed-late-inconsistent",
+  "category": "api-contract",
+  "trigger": "env var parsed with a bare int call after the replay",
+  "guard_missing": "no unset-or-invalid handling near startup",
+  "root_cause": "no unset-or-invalid handling near startup",
+  "example": "empty INFX_MIN_AGENTIC_REQUESTS aborts after the whole replay without naming the variable",
+  "fix_example": "Add unset-or-invalid handling near startup",
+  "trap": "variables validated at startup with named errors",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ROCm/MAD",
+    "pr_number": 327,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by i-kosarev (MIT); verbatim comment not stored. Source: https://github.com/ROCm/MAD/pull/327#discussion_r4834286894 at scripts/common/infx_agentic.py:252.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

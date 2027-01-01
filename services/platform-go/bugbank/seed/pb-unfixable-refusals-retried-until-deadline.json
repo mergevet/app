@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unfixable-refusals-retried-until-deadline",
+  "bank": "production",
+  "language": "Go",
+  "class": "unfixable-refusals-retried-until-deadline",
+  "category": "concurrency",
+  "trigger": "settled wait polls unfixable refusals as if pending",
+  "guard_missing": "refusals not distinguished from waiting states",
+  "root_cause": "refusals not distinguished from waiting states",
+  "example": "promoted topic with the route fenced polls the full timeout then fails with counts only",
+  "fix_example": "Ensure refusals distinguished from waiting states",
+  "trap": "refusals that are always transient",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "confluentinc/kcp",
+    "pr_number": 521,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by adrian-januzi (Apache-2.0); verbatim comment not stored. Source: https://github.com/confluentinc/kcp/pull/521#discussion_r4860011794 at internal/services/migration/rs/reverse.go:199. Merged near-duplicate pattern: Generalized pattern from public PR review comment by adrian-januzi (Apache-2.0); verbatim comment not stored. Source: https://github.com/confluentinc/kcp/pull/521#discussion_r4800763752 at internal/services/migration/rs/reverse.go:205.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

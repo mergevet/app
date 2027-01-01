@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-resume-reuses-fixed-id-conflicts",
+  "bank": "production",
+  "language": "Python",
+  "class": "resume-reuses-fixed-id-conflicts",
+  "category": "error-handling",
+  "trigger": "resume re-enumerates candidates with fixed ids",
+  "guard_missing": "existing exploration ids not skipped or reallocated",
+  "root_cause": "existing exploration ids not skipped or reallocated",
+  "example": "resumed batch crashes claiming exploration one already exists",
+  "fix_example": "Ensure existing exploration ids skipped or reallocated",
+  "trap": "first runs that never pause",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shiweijiezero/fore-rsi",
+    "pr_number": 202,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shiweijiezero (Apache-2.0); verbatim comment not stored. Source: https://github.com/shiweijiezero/fore-rsi/pull/202#discussion_r4980489372 at src/forersi/workflows/sidecar/checker/subflows/checker_subflow.py:128.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unused-expensive-inventory-fetch",
+  "bank": "production",
+  "language": "Go",
+  "class": "unused-expensive-inventory-fetch",
+  "category": "error-handling",
+  "trigger": "conversion fetches and sorts the full mirror inventory it never reads",
+  "guard_missing": "unused call not replaced with a metadata read",
+  "root_cause": "unused call not replaced with a metadata read",
+  "example": "large mirror makes every dry run fail on an unused request",
+  "fix_example": "Ensure unused call replaced with a metadata read",
+  "trap": "links with few topics",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "confluentinc/kcp",
+    "pr_number": 529,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/confluentinc/kcp/pull/529#discussion_r4930975956 at internal/services/migplan/engine.go:223.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

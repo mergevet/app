@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dict-subclass-bypasses-override-via-get",
+  "bank": "production",
+  "language": "Python",
+  "class": "dict-subclass-bypasses-override-via-get",
+  "category": "error-handling",
+  "trigger": "lazy mapping subclasses dict overriding getitem only",
+  "guard_missing": "inherited get and pop bypass the lazy load hook",
+  "root_cause": "inherited get and pop bypass the lazy load hook",
+  "example": "variables get temp returns None although the name is present",
+  "fix_example": "Override get and pop to route through the lazy load hook",
+  "trap": "callers that always use bracket indexing",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "serapeum-org/pyramids-core",
+    "pr_number": 172,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/serapeum-org/pyramids-core/pull/172#discussion_r3034656009 at src/pyramids/netcdf/netcdf.py:65.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

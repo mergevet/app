@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sub-second-schedule-drift",
+  "bank": "production",
+  "language": "Go",
+  "class": "sub-second-schedule-drift",
+  "category": "concurrency",
+  "trigger": "next fire computed from seconds only",
+  "guard_missing": "sub-second offsets ignored in the modulo math",
+  "root_cause": "sub-second offsets ignored in the modulo math",
+  "example": "150ms interval fires earlier each cycle",
+  "fix_example": "Include sub-second offsets in the modulo math",
+  "trap": "schedules aligned to whole seconds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rapidpro/mailroom",
+    "pr_number": 704,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/rapidpro/mailroom/pull/704#discussion_r3113751788 at core/tasks/cron.go:36.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

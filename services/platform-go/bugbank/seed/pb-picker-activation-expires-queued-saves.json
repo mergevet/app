@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-picker-activation-expires-queued-saves",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "picker-activation-expires-queued-saves",
+  "category": "concurrency",
+  "trigger": "picker prompt queued behind every drawing's pending save",
+  "guard_missing": "no per-drawing tracking so the gesture can expire before the prompt",
+  "root_cause": "no per-drawing tracking so the gesture can expire before the prompt",
+  "example": "slow write on A plus Ctrl+S on fileless B rejects B's save with SecurityError",
+  "fix_example": "Add per-drawing tracking so the gesture can expire before the prompt",
+  "trap": "single-document apps never queue a picker behind another save",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cadslate2d/cadslate2d",
+    "pr_number": 654,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by leo-aa88 (AGPL-3.0); verbatim comment not stored. Source: https://github.com/cadslate2d/cadslate2d/pull/654#discussion_r5057354634 at web/src/app/cad-app.ts:953.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

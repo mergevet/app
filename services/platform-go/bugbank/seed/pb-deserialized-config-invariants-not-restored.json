@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-deserialized-config-invariants-not-restored",
+  "bank": "production",
+  "language": "Rust",
+  "class": "deserialized-config-invariants-not-restored",
+  "category": "data-integrity",
+  "trigger": "config load bumps the version without restoring invariants",
+  "guard_missing": "defaults not re-established after deserialization",
+  "root_cause": "defaults not re-established after deserialization",
+  "example": "missing profiles leave get_active_profile None and commands silently misbehave",
+  "fix_example": "Ensure defaults re-established after deserialization",
+  "trap": "configs that always keep valid profiles",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "yusukeshib/nixy",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/yusukeshib/nixy/pull/49#discussion_r2751630216 at src/nixy_config.rs:171.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

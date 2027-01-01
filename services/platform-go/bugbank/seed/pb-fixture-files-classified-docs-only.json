@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fixture-files-classified-docs-only",
+  "bank": "production",
+  "language": "Python",
+  "class": "fixture-files-classified-docs-only",
+  "category": "error-handling",
+  "trigger": "change classifier treats helper test files as docs edits",
+  "guard_missing": "test-support paths not excluded from the docs rule",
+  "root_cause": "test-support paths not excluded from the docs rule",
+  "example": "fixture orders change skips the core suite so consumers regress silently",
+  "fix_example": "Ensure test-support paths excluded from the docs rule",
+  "trap": "trees without fixture helpers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "proteanhq/protean",
+    "pr_number": 3316,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/proteanhq/protean/pull/3316#discussion_r5112376954 at scripts/classify_change.py:42.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

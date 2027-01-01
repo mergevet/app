@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cached-value-not-forwarded-to-helper",
+  "bank": "production",
+  "language": "Python",
+  "class": "cached-value-not-forwarded-to-helper",
+  "category": "data-integrity",
+  "trigger": "delete helper re-reads the keyring internally",
+  "guard_missing": "cached fingerprint not passed to the helper",
+  "root_cause": "cached fingerprint not passed to the helper",
+  "example": "transient keyring failure between reads no-ops the delete and rotation reports success",
+  "fix_example": "Ensure cached fingerprint passed to the helper",
+  "trap": "helpers that always agree with the cache",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jpoley/flowspec",
+    "pr_number": 1245,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/jpoley/flowspec/pull/1245#discussion_r3107363626 at src/flowspec_cli/gpg_cli.py:275. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/jpoley/flowspec/pull/1245#discussion_r3107363621 at src/flowspec_cli/gpg_cli.py:96.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-module-scoped-state-leaks-across-instances",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "module-scoped-state-leaks-across-instances",
+  "category": "resource-lifecycle",
+  "trigger": "conflict variant selection stored in module-level singletons",
+  "guard_missing": "state not scoped to the editor instance or document",
+  "root_cause": "state not scoped to the editor instance or document",
+  "example": "two editors on one page share tab selection and stale conflict entries across documents",
+  "fix_example": "Ensure state scoped to the editor instance or document",
+  "trap": "pages that mount a single editor once",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "epam/badgerdoc",
+    "pr_number": 1104,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/epam/badgerdoc/pull/1104#discussion_r3273093458 at web/frontend/src/features/workspace/components/extraction-block.tsx:20. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/epam/badgerdoc/pull/1104#discussion_r3272640360 at web/frontend/src/features/workspace/components/extraction-block.tsx:20.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

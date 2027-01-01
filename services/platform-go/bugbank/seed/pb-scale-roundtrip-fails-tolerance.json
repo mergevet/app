@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-scale-roundtrip-fails-tolerance",
+  "bank": "production",
+  "language": "Rust",
+  "class": "scale-roundtrip-fails-tolerance",
+  "category": "api-contract",
+  "trigger": "Sheet at 3:1 is written through the four-decimal display formatter",
+  "guard_missing": "No rounded comparison when the scale is read back for the requirement check",
+  "root_cause": "No rounded comparison when the scale is read back for the requirement check",
+  "example": "Drawn 3.0003 against wanted 3 misses the 1e-9 check so 3:1 reports unmet",
+  "fix_example": "Add rounded comparison when the scale is read back for the requirement check",
+  "trap": "Scales such as 2:1 that round exactly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cadslate2d/cadslate2d",
+    "pr_number": 729,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by leo-aa88 (AGPL-3.0); verbatim comment not stored. Source: https://github.com/cadslate2d/cadslate2d/pull/729#discussion_r5093563219 at crates/cad-commands/src/requirements.rs:110.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

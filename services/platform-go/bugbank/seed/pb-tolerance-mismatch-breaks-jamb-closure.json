@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tolerance-mismatch-breaks-jamb-closure",
+  "bank": "production",
+  "language": "Rust",
+  "class": "tolerance-mismatch-breaks-jamb-closure",
+  "category": "error-handling",
+  "trigger": "Collinear walls join with a 1e-9 sine tolerance across metre-long spans",
+  "guard_missing": "No shared tolerance between the join step and the cut alignment check",
+  "root_cause": "No shared tolerance between the join step and the cut alignment check",
+  "example": "Face off the joined line by 1e-6 leaves the jamb short and the opening closed on one side",
+  "fix_example": "Add shared tolerance between the join step and the cut alignment check",
+  "trap": "Walls aligned well within the stricter tolerance",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cadslate2d/cadslate2d",
+    "pr_number": 746,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by leo-aa88 (AGPL-3.0); verbatim comment not stored. Source: https://github.com/cadslate2d/cadslate2d/pull/746#discussion_r5098183147 at crates/cad-geometry/src/walls.rs:384.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

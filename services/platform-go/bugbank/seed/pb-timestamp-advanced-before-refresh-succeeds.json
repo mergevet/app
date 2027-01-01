@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-timestamp-advanced-before-refresh-succeeds",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "timestamp-advanced-before-refresh-succeeds",
+  "category": "error-handling",
+  "trigger": "focus handler advances the lookup timestamp before the request succeeds",
+  "guard_missing": "rejection swallowed so the timestamp never resets on failure",
+  "root_cause": "rejection swallowed so the timestamp never resets on failure",
+  "example": "tab returning during a network outage skips the company-rooms lookup for another interval",
+  "fix_example": "Ensure rejection swallowed so the timestamp now resets on failure",
+  "trap": "refreshes that always succeed leave no gap",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "decocms/chat",
+    "pr_number": 1292,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by vibegui (MIT); verbatim comment not stored. Source: https://github.com/decocms/chat/pull/1292#discussion_r4939101062 at web/features/app-navigation/controller.ts:231.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-default-false-gates-write-ui-on-load",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "default-false-gates-write-ui-on-load",
+  "category": "ui-state",
+  "trigger": "composer hidden until shares data resolves",
+  "guard_missing": "loading and error states not distinguished from denied",
+  "root_cause": "loading and error states not distinguished from denied",
+  "example": "conversation owner cannot compose while shares fetch is pending or failed",
+  "fix_example": "Ensure loading and error states distinguished from denied",
+  "trap": "shares that load before first render",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nearai/private-chat",
+    "pr_number": 362,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/nearai/private-chat/pull/362#discussion_r4062256530 at src/pages/Home.tsx:51.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

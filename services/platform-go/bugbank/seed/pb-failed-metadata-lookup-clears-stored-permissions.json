@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-metadata-lookup-clears-stored-permissions",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "failed-metadata-lookup-clears-stored-permissions",
+  "category": "data-integrity",
+  "trigger": "deletion metadata failure overwrites the stored WAC permissions",
+  "guard_missing": "fallback to stored sharing permissions on fetch failure",
+  "root_cause": "fallback to stored sharing permissions on fetch failure",
+  "example": "folder with control permission shows canManageAccess false after a transient failure",
+  "fix_example": "Keep stored permissions instead of the failed fetch fallback",
+  "trap": "lookups that never fail",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SolidOS/folder-pane",
+    "pr_number": 338,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/SolidOS/folder-pane/pull/338#discussion_r4990107259 at src/components/folder-pane-storage-header/FolderPaneStorageHeader.ts:154. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/SolidOS/folder-pane/pull/338#discussion_r4990107239 at src/components/folder-pane-container/FolderPaneContainer.ts:643.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nil-report-fails-open-threshold",
+  "bank": "production",
+  "language": "Go",
+  "class": "nil-report-fails-open-threshold",
+  "category": "error-handling",
+  "trigger": "compliance threshold skipped when the framework report is nil",
+  "guard_missing": "missing report not treated as a failing score",
+  "root_cause": "missing report not treated as a failing score",
+  "example": "empty or unparseable SBOM bypasses the minimum CISA score gate in CI",
+  "fix_example": "Ensure missing report treated as a failing score",
+  "trap": "frameworks where nil means not applicable by policy",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rezmoss/sbomlyze",
+    "pr_number": 27,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rezmoss/sbomlyze/pull/27#discussion_r3373457884 at internal/policy/policy.go:207. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rezmoss/sbomlyze/pull/27#discussion_r3365391530 at internal/policy/policy.go:215. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rezmoss/sbomlyze/pull/27#discussion_r3365391511 at internal/policy/policy.go:207. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rezmoss/sbomlyze/pull/27#discussion_r3365391485 at internal/policy/policy.go:199. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rezmoss/sbomlyze/pull/27#discussion_r3373457926 at internal/policy/policy.go:215. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rezmoss/sbomlyze/pull/27#discussion_r3373457858 at internal/policy/policy.go:199.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

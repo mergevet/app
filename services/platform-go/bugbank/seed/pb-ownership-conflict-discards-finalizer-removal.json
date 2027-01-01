@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ownership-conflict-discards-finalizer-removal",
+  "bank": "production",
+  "language": "Go",
+  "class": "ownership-conflict-discards-finalizer-removal",
+  "category": "ui-state",
+  "trigger": "unforced apply fails with 409 when another controller owns the annotation",
+  "guard_missing": "conflict not extracted or retried per field manager",
+  "root_cause": "conflict not extracted or retried per field manager",
+  "example": "bound controller ownership makes the apply fail and the finalizer removal is discarded",
+  "fix_example": "Ensure conflict extracted or retried per field manager",
+  "trap": "objects where this controller stays the sole owner",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openshift/openshift-controller-manager",
+    "pr_number": 450,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sanchezl (Apache-2.0); verbatim comment not stored. Source: https://github.com/openshift/openshift-controller-manager/pull/450#discussion_r4619772397 at pkg/internalregistry/controllers/legacy_image_pull_secret_controller.go:115.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

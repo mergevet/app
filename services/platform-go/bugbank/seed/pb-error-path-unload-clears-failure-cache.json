@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-error-path-unload-clears-failure-cache",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "error-path-unload-clears-failure-cache",
+  "category": "data-integrity",
+  "trigger": "catch handler calls unload which clears the cached fetch failure",
+  "guard_missing": "error path does not preserve the failure-cache policy",
+  "root_cause": "error path does not preserve the failure-cache policy",
+  "example": "persistent CORS failure with cached triples refetches on every navigation",
+  "fix_example": "Ensure error path does preserve the failure-cache policy",
+  "trap": "unload on the success path is the intended cache refresh",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SolidOS/folder-pane",
+    "pr_number": 336,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/SolidOS/folder-pane/pull/336#discussion_r4922106088 at src/components/folder-pane-view/FolderPaneView.ts:607.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

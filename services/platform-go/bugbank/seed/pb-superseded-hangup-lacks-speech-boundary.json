@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-superseded-hangup-lacks-speech-boundary",
+  "bank": "production",
+  "language": "Python",
+  "class": "superseded-hangup-lacks-speech-boundary",
+  "category": "error-handling",
+  "trigger": "delayed hangup ignores speech after the original delegation",
+  "guard_missing": "run completion not consulting the newer speech boundary",
+  "root_cause": "run completion not consulting the newer speech boundary",
+  "example": "wait speech after delegation still closes the session",
+  "fix_example": "Ensure run completion consulting the newer speech boundary",
+  "trap": "calls that never change their mind",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "timbal-ai/timbal",
+    "pr_number": 526,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by berges99 (Apache-2.0); verbatim comment not stored. Source: https://github.com/timbal-ai/timbal/pull/526#discussion_r5047070467 at python/timbal/voice/openai_live.py:1533.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

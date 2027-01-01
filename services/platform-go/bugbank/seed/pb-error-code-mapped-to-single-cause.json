@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-error-code-mapped-to-single-cause",
+  "bank": "production",
+  "language": "Go",
+  "class": "error-code-mapped-to-single-cause",
+  "category": "error-handling",
+  "trigger": "detach AuthFailure classified as foreign ownership only",
+  "guard_missing": "owner check not separating attachment from ENI ownership",
+  "root_cause": "owner check not separating attachment from ENI ownership",
+  "example": "own ENI with a foreign attachment skipped as foreign and never cleaned",
+  "fix_example": "Ensure owner check separating attachment from ENI ownership",
+  "trap": "accounts without cross-account ENIs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hortonworks/cloud-haunter",
+    "pr_number": 131,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kergyik (Apache-2.0); verbatim comment not stored. Source: https://github.com/hortonworks/cloud-haunter/pull/131#discussion_r4746744474 at aws/aws.go:1156.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-broad-except-masks-programming-errors",
+  "bank": "production",
+  "language": "Python",
+  "class": "broad-except-masks-programming-errors",
+  "category": "error-handling",
+  "trigger": "table and list extraction catch all exceptions and fall back silently",
+  "guard_missing": "no logging or context on the fallback path",
+  "root_cause": "no logging or context on the fallback path",
+  "example": "lxml regression renders plain text with no trace of the conversion failure",
+  "fix_example": "Add logging or context on the fallback path",
+  "trap": "inputs that never raise",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "epam/badgerdoc",
+    "pr_number": 1091,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/epam/badgerdoc/pull/1091#discussion_r3188960226 at workflows/badgerdoc_ocr_deepseek_2/badgerdoc_ocr_deepseek_2/activities/ocr_convertors.py:177. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/jpoley/flowspec/pull/1248#discussion_r3292533074 at src/flowspec_cli/doctor/cli.py:93.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dict-key-case-mismatch-keyerror",
+  "bank": "production",
+  "language": "Python",
+  "class": "dict-key-case-mismatch-keyerror",
+  "category": "error-handling",
+  "trigger": "YAML generator reads the instrument key on every info row",
+  "guard_missing": "New line uses lowercase key where the dict stores Instrument",
+  "root_cause": "New line uses lowercase key where the dict stores Instrument",
+  "example": "KeyError crashes the Travis run for every generated config",
+  "fix_example": "Match the stored key casing exactly",
+  "trap": "Correctly cased keys resolve to their values",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "spacetelescope/mirage",
+    "pr_number": 233,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by laurenmarietta (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/spacetelescope/mirage/pull/233#discussion_r243718272 at mirage/yaml/yaml_generator.py:395.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

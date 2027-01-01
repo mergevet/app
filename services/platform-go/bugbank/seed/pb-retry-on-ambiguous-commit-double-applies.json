@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-on-ambiguous-commit-double-applies",
+  "bank": "production",
+  "language": "Python",
+  "class": "retry-on-ambiguous-commit-double-applies",
+  "category": "concurrency",
+  "trigger": "commit retry catches every exception",
+  "guard_missing": "retry not limited to known version conflicts",
+  "root_cause": "retry not limited to known version conflicts",
+  "example": "lost success response after a committed transaction merges the same rows twice",
+  "fix_example": "Ensure retry limited to known version conflicts",
+  "trap": "merges that always fail with a definite conflict",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lance-format/lance-ray",
+    "pr_number": 5282,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by hfutatzhanghb (Apache-2.0); verbatim comment not stored. Source: https://github.com/lance-format/lance-ray/pull/5282#discussion_r3987309618 at lance_ray/merge_into.py:496.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

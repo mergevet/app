@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-expansion-accepted-as-success-rust",
+  "bank": "production",
+  "language": "Rust",
+  "class": "empty-expansion-accepted-as-success",
+  "category": "error-handling",
+  "trigger": "exact pattern expanding to zero targets succeeds silently",
+  "guard_missing": "missing operand not rejected",
+  "root_cause": "missing operand not rejected",
+  "example": "cquery on a nonexistent target prints nothing and exits zero",
+  "fix_example": "Ensure missing operand rejected",
+  "trap": "recursive patterns that legitimately expand empty",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "anguslees/razel",
+    "pr_number": 294,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/anguslees/razel/pull/294#discussion_r4508185501 at src/cquery.rs:515. Merged near-duplicate pattern: Generalized pattern from public PR review comment by JGuinegagne (MIT); verbatim comment not stored. Source: https://github.com/jupyter-infra/jupyter-deploy/pull/503#discussion_r5020167285 at libs/jupyter-deploy/jupyter_deploy/cli/proxy_app.py:284.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

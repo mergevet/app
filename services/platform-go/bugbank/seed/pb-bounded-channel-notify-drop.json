@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-bounded-channel-notify-drop",
+  "bank": "production",
+  "language": "Rust",
+  "class": "bounded-channel-notify-drop",
+  "category": "concurrency",
+  "trigger": "watcher callback sends on a full bounded channel",
+  "guard_missing": "no coalescing or pending flag for lost notifications",
+  "root_cause": "no coalescing or pending flag for lost notifications",
+  "example": "dropped final write event leaves the store serving stale config until the next change",
+  "fix_example": "Add coalescing or pending flag for lost notifications",
+  "trap": "channels that never fill up",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "404-Repo/gateway-rs",
+    "pr_number": 70,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/404-Repo/gateway-rs/pull/70#discussion_r2851373441 at src/config_runtime.rs:137.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-swallowed-fetch-error-yields-missing-field",
+  "bank": "production",
+  "language": "Rust",
+  "class": "swallowed-fetch-error-yields-missing-field",
+  "category": "api-contract",
+  "trigger": "wellknown fetch errors suppressed into None",
+  "guard_missing": "read failure not logged or propagated",
+  "root_cause": "read failure not logged or propagated",
+  "example": "mirror writes destination wellknown without a passphrase",
+  "fix_example": "Ensure read failure logged or propagated",
+  "trap": "fetches that never fail",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "stellar/rs-stellar-archivist",
+    "pr_number": 27,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/stellar/rs-stellar-archivist/pull/27#discussion_r3509313419 at src/utils.rs:615.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cumulative-score-cutoff-loses-slope",
+  "bank": "production",
+  "language": "Python",
+  "class": "cumulative-score-cutoff-loses-slope",
+  "category": "error-handling",
+  "trigger": "trend score computed via cumulative sums with a lower cutoff",
+  "guard_missing": "no stable hinge or regression fallback",
+  "root_cause": "no stable hinge or regression fallback",
+  "example": "values 2 1 0 over a long uneven interval score 0 instead of about 4.99982",
+  "fix_example": "Add stable hinge or regression fallback",
+  "trap": "short regular intervals",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NorskRegnesentral/skchange",
+    "pr_number": 150,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/NorskRegnesentral/skchange/pull/150#discussion_r4797762556 at skchange/interval_scorers/_change_scores/continuous_linear_trend_score.py:317.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

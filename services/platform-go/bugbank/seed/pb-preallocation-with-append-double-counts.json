@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-preallocation-with-append-double-counts",
+  "bank": "production",
+  "language": "Go",
+  "class": "preallocation-with-append-double-counts",
+  "category": "error-handling",
+  "trigger": "slice preallocated to the count then appended again",
+  "guard_missing": "append not replaced with index assignment or sized make",
+  "root_cause": "append not replaced with index assignment or sized make",
+  "example": "parsed events slice ends with one extra zero entry",
+  "fix_example": "Ensure append replaced with index assignment or sized make",
+  "trap": "slices built with cap and append only",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hashicorp/go-slug",
+    "pr_number": 59,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by brandonc (MPL-2.0); verbatim comment not stored. Source: https://github.com/hashicorp/go-slug/pull/59#discussion_r1628531000 at sourcebundle/builder.go:741.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

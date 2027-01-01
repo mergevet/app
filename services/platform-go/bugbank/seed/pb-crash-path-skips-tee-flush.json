@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-crash-path-skips-tee-flush",
+  "bank": "production",
+  "language": "Rust",
+  "class": "crash-path-skips-tee-flush",
+  "category": "error-handling",
+  "trigger": "failure ending without a final next skips settling the tee before flush",
+  "guard_missing": "flush_runtime_errors never settles the tee on timeout, crash, or OOM exit",
+  "root_cause": "flush_runtime_errors never settles the tee on timeout, crash, or OOM exit",
+  "example": "the crash stack-trace lines miss both flushes and are lost with no loss report",
+  "fix_example": "Ensure flush_runtime_errors now settles the tee on timeout, crash, or OOM exit",
+  "trap": "runtimes that always end through the normal next path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dash0hq/dash0-lambda-extension",
+    "pr_number": 187,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mmanciop (Apache-2.0); verbatim comment not stored. Source: https://github.com/dash0hq/dash0-lambda-extension/pull/187#discussion_r4895162442 at src/extension/telemetry_receiver.rs:80.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

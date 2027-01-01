@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mixed-raise-return-error-signaling",
+  "bank": "production",
+  "language": "Python",
+  "class": "mixed-raise-return-error-signaling",
+  "category": "error-handling",
+  "trigger": "function raises for invalid input but returns error strings for backend failures",
+  "guard_missing": "no single failure channel, caller cannot distinguish outcomes",
+  "root_cause": "no single failure channel, caller cannot distinguish outcomes",
+  "example": "caller logs file created after receiving an error string as the success value",
+  "fix_example": "Add single failure channel, caller cannot distinguish outcomes",
+  "trap": "APIs that consistently raise make this a non-issue",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ForLegalAI/mcp-ms-office-documents",
+    "pr_number": 33,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/ForLegalAI/mcp-ms-office-documents/pull/33#discussion_r2779112760 at xml_tools/base_xml_tool.py:84.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

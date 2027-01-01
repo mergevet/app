@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-route-allowlist-excludes-new-screen",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "route-allowlist-excludes-new-screen",
+  "category": "security",
+  "trigger": "Signed-out user opens the new profile logbook route on native or Expo web",
+  "guard_missing": "Anonymous gate is constant false on native and the read-only allowlist omits the route",
+  "root_cause": "Anonymous gate is constant false on native and the read-only allowlist omits the route",
+  "example": "Button and card row never render so the whole prompt flow is unreachable in the app",
+  "fix_example": "Enable the anonymous gate on native and allowlist the route",
+  "trap": "Routes already admitted by the allowlist",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "boardsesh/boardsesh",
+    "pr_number": 9685,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by marcodejongh (Apache-2.0); verbatim comment not stored. Source: https://github.com/boardsesh/boardsesh/pull/9685#discussion_r5114016230 at packages/mobile/src/components/you/LogbookView.tsx:16.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "http-header-trust"
+    ]
+  }
+}

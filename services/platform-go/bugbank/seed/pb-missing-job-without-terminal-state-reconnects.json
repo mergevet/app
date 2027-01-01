@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-job-without-terminal-state-reconnects",
+  "bank": "production",
+  "language": "Rust",
+  "class": "missing-job-without-terminal-state-reconnects",
+  "category": "error-handling",
+  "trigger": "wait one prints stopped then blocks for absent jobs",
+  "guard_missing": "existence not checked before the reconnect wait",
+  "root_cause": "existence not checked before the reconnect wait",
+  "example": "new id after a coordinator loss waits ten seconds before no such job",
+  "fix_example": "Ensure existence checked before the reconnect wait",
+  "trap": "ids that already exist on disk",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "stephenc/qex",
+    "pr_number": 63,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by stephenc (Apache-2.0); verbatim comment not stored. Source: https://github.com/stephenc/qex/pull/63#discussion_r3747866860 at src/commands.rs:1757.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

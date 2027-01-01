@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-varargs-unnamed-arg-server-rejection",
+  "bank": "production",
+  "language": "Rust",
+  "class": "varargs-unnamed-arg-server-rejection",
+  "category": "error-handling",
+  "trigger": "varargs call writes parameters without named types",
+  "guard_missing": "guidance not covering the varargs restriction",
+  "root_cause": "guidance not covering the varargs restriction",
+  "example": "statement fails server side with parameters for argument without naming its type",
+  "fix_example": "Ensure guidance covering the varargs restriction",
+  "trap": "calls that never use varargs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "villagesql/vsql-rust-sdk",
+    "pr_number": 137,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by village-dave (unknown); verbatim comment not stored. Source: https://github.com/villagesql/vsql-rust-sdk/pull/137#discussion_r4969109440 at villagesql/src/lib.rs:1124.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}
