@@ -292,6 +292,21 @@ func validateLlmPocScript(script string, finding AuditFinding, files []ReviewCon
 	if strings.Contains(lower, "jest.mock(") {
 		return false, fmt.Errorf("script stubs or mocks the target under test")
 	}
+	// Never fabricate a repo-internal sibling module that dependency staging
+	// already placed in the bundle: the staged file is real code, so a fake
+	// module is rejected instead of silently downgrading the proof.
+	for _, f := range files {
+		if f.Path == finding.File || !strings.HasSuffix(strings.ToLower(f.Path), ".py") || isTestPath(f.Path) {
+			continue
+		}
+		sibling := strings.TrimSuffix(filepath.Base(f.Path), ".py")
+		if sibling == "" || sibling == "__init__" || sibling == stem {
+			continue
+		}
+		if llmPocFabricatesModule(script, sibling) {
+			return false, fmt.Errorf("script fabricates staged repo module %s with a fake stub; import the real staged file instead", sibling)
+		}
+	}
 	// Never decide the verdict by reading source as text, including via a
 	// variable holding the target path. Drivers observe runtime behavior
 	// through imports/subprocess capture instead of file reads.
@@ -355,6 +370,20 @@ func validateLlmPocScript(script string, finding AuditFinding, files []ReviewCon
 		strings.Contains(lower, "unittest.mock") || strings.Contains(lower, "from unittest import") ||
 		strings.Contains(lower, "mock.patch") || strings.Contains(lower, "magicmock")
 	return stubAssisted, nil
+}
+
+func llmPocFabricatesModule(script, module string) bool {
+	re := regexp.MustCompile(`(?i)(sys\.modules\[|types\.moduletype|mock\.patch|monkeypatch\.setattr|\bpatch\s*\()[^\n)]*\b` + regexp.QuoteMeta(strings.ToLower(module)) + `\b`)
+	for _, line := range strings.Split(script, "\n") {
+		trimmed := strings.TrimSpace(line)
+		if trimmed == "" || strings.HasPrefix(trimmed, "#") {
+			continue
+		}
+		if re.MatchString(strings.ToLower(trimmed)) {
+			return true
+		}
+	}
+	return false
 }
 
 func llmPocTargetExcerpt(finding AuditFinding, files []ReviewContentItem) string {
@@ -616,6 +645,15 @@ print(out[-8000:])
 if err:
     print(err[-4000:], file=sys.stderr)
 if proc.returncode != 0:
+    import re as _re
+    _crash = out[-2000:] + " " + err[-2000:]
+    _missing = _re.search(r"No module named ['\"]([A-Za-z_][A-Za-z0-9_.]*)['\"]", _crash)
+    if _missing:
+        print("VERIFORGE_POC_VERDICT:INCONCLUSIVE:llm_poc_import_failed:missing_module:" + _missing.group(1))
+        sys.exit(20)
+    if "attempted relative import" in _crash:
+        print("VERIFORGE_POC_VERDICT:INCONCLUSIVE:llm_poc_import_failed:relative_import_without_package")
+        sys.exit(20)
     print("VERIFORGE_POC_VERDICT:INCONCLUSIVE:llm_poc_driver_crash")
     sys.exit(20)
 verdict = None
@@ -637,6 +675,7 @@ combined = (detail + " " + out[-2000:] + " " + err[-2000:]).lower()
 import_failure = any(marker in combined for marker in (
     "import_failed", "import_failure", "module_import_error",
     "syntaxerror", "syntax_error", "indentationerror",
+    "no module named", "modulenotfounderror", "attempted relative import",
 ))
 if import_failure and verdict != "PROVEN":
     print("VERIFORGE_POC_VERDICT:INCONCLUSIVE:llm_poc_import_failed:" + detail.replace(" ", "_")[:120])

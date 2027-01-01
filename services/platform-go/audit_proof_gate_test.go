@@ -904,3 +904,529 @@ func TestBuildBaseDiffSkipsTruncatedHunksAndQuotesPaths(t *testing.T) {
 		t.Fatalf("quoted path base = %q", base[0].Content)
 	}
 }
+
+func proofDepTestMapFetcher(contents map[string]string) (proofDepFetchFunc, *[]string) {
+	var requested []string
+	return func(_ context.Context, repoPath string) (string, bool) {
+		requested = append(requested, repoPath)
+		content, ok := contents[repoPath]
+		return content, ok
+	}, &requested
+}
+
+func TestStageProofDependenciesTermSearchShapedTransitiveClosure(t *testing.T) {
+	target := strings.Join([]string{
+		"from __future__ import annotations",
+		"from .ontology_fetch import fetch_terms",
+		"from .ontology_release import release_version",
+		"from .term_search_smn import search_smn",
+		"from .text_safety import clean_text",
+		"",
+		"def search(index):",
+		"    return index[0]",
+		"",
+	}, "\n")
+	contents := map[string]string{
+		"ontology_fetch.py":   "from .atomic_io import atomic_write_json\nAPI_KEY = 'test-value-9f8e7d6c5b4a'\n",
+		"ontology_release.py": "def release_version():\n    return 1\n",
+		"term_search_smn.py":  "def search_smn(q):\n    return [q]\n",
+		"text_safety.py":      "def clean_text(s):\n    return s.strip()\n",
+		"atomic_io.py":        "def atomic_write_json(p, v):\n    return None\n",
+	}
+	fetch, requested := proofDepTestMapFetcher(contents)
+	files := []ReviewContentItem{{Path: "term_search.py", Content: target}}
+
+	out, missing := stageProofDependenciesWithFetcher(context.Background(), files, []string{"term_search.py"}, fetch, proofDepStageLimits{})
+
+	if len(missing) != 0 {
+		t.Fatalf("complete closure must not report missing modules, got %v", missing)
+	}
+	byPath := make(map[string]string, len(out))
+	for _, f := range out {
+		byPath[f.Path] = f.Content
+	}
+	for name := range contents {
+		if _, ok := byPath[name]; !ok {
+			t.Fatalf("missing staged closure module %s", name)
+		}
+	}
+	if _, ok := byPath["atomic_io.py"]; !ok {
+		t.Fatal("transitive sibling module atomic_io.py must be staged")
+	}
+	if _, ok := byPath["term_search.py"]; !ok {
+		t.Fatal("target file must stay in the bundle")
+	}
+	if strings.Contains(byPath["ontology_fetch.py"], "test-value-9f8e7d6c5b4a") {
+		t.Fatal("staged dependency content must be credential-masked")
+	}
+	for _, req := range *requested {
+		if strings.HasSuffix(req, "__init__.py") {
+			t.Fatalf("closure must prefer sibling modules without fetching __init__.py, requested %s", req)
+		}
+	}
+}
+
+func TestStageProofDependenciesTraversesAlreadyStagedSiblings(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "term_search.py", Content: "from .ontology_fetch import fetch_terms\n"},
+		{Path: "ontology_fetch.py", Content: "from .atomic_io import atomic_write_json\n"},
+	}
+	fetch, requested := proofDepTestMapFetcher(map[string]string{
+		"atomic_io.py": "def atomic_write_json(p, v):\n    return None\n",
+	})
+	out, missing := stageProofDependenciesWithFetcher(context.Background(), files, []string{"term_search.py"}, fetch, proofDepStageLimits{})
+	if len(missing) != 0 {
+		t.Fatalf("unexpected missing modules: %v", missing)
+	}
+	found := false
+	for _, f := range out {
+		if f.Path == "atomic_io.py" {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatal("imports of already staged siblings must be followed transitively")
+	}
+	for _, req := range *requested {
+		if req == "ontology_fetch.py" {
+			t.Fatal("already staged sibling must not be refetched")
+		}
+	}
+}
+
+func TestStageProofDependenciesNamesMissingModulesAndRespectsBounds(t *testing.T) {
+	target := strings.Join([]string{
+		"from .present import a",
+		"from .absent import b",
+		"from .huge import c",
+		"from .extra1 import d",
+		"from .extra2 import e",
+		"",
+	}, "\n")
+	contents := map[string]string{
+		"present.py": "a = 1\n",
+		"huge.py":    strings.Repeat("x", 1500),
+		"extra1.py":  "d = 1\n",
+		"extra2.py":  "e = 1\n",
+	}
+	fetch, _ := proofDepTestMapFetcher(contents)
+	files := []ReviewContentItem{{Path: "term_search.py", Content: target}}
+	out, missing := stageProofDependenciesWithFetcher(context.Background(), files, []string{"term_search.py"}, fetch, proofDepStageLimits{
+		MaxFiles:      2,
+		MaxFileChars:  1000,
+		MaxTotalChars: 100000,
+	})
+	names := missing["term_search.py"]
+	joined := strings.Join(names, ",")
+	for _, want := range []string{"absent", "huge"} {
+		if !strings.Contains(joined, want) {
+			t.Fatalf("missing modules must name %s, got %v", want, names)
+		}
+	}
+	if !strings.Contains(joined, "extra1") && !strings.Contains(joined, "extra2") {
+		t.Fatalf("max files bound must report unstaged modules by name, got %v", names)
+	}
+	staged := 0
+	for _, f := range out {
+		if f.Path != "term_search.py" {
+			staged++
+		}
+	}
+	if staged > 2 {
+		t.Fatalf("max files bound exceeded: staged %d dependency files", staged)
+	}
+}
+
+func TestStageProofDependenciesSkipsUnfetchableJob(t *testing.T) {
+	files := []ReviewContentItem{{Path: "term_search.py", Content: "from .ontology_fetch import fetch_terms\n"}}
+	finding := ReviewFinding{File: "term_search.py", Title: "t"}
+	for _, job := range []ReviewJob{
+		{Repository: "external/diff", CommitSHA: "diff-abc123"},
+		{Repository: "salmon-data-mobilization/metasalmonpy", CommitSHA: "not-a-commit-sha"},
+		{Repository: "", CommitSHA: "04af1de3a508cb037a00712aed3e705b5e9d3211"},
+	} {
+		out, missing := stageProofDependencies(context.Background(), job, []ReviewFinding{finding}, files)
+		if len(out) != len(files) || len(missing) != 0 {
+			t.Fatalf("unfetchable job %+v must leave the bundle unchanged, got %d files, missing %v", job, len(out), missing)
+		}
+	}
+}
+
+func TestStageProofDependenciesSkipsNonPythonTargets(t *testing.T) {
+	files := []ReviewContentItem{{Path: "main.go", Content: "package main\n"}}
+	fetch, requested := proofDepTestMapFetcher(map[string]string{})
+	targets := proofDepTargetPaths([]ReviewFinding{{File: "main.go"}}, files)
+	_, missing := stageProofDependenciesWithFetcher(context.Background(), files, targets, fetch, proofDepStageLimits{})
+	if len(missing) != 0 || len(*requested) != 0 {
+		t.Fatalf("non-Python target must not trigger fetch, requested %v", *requested)
+	}
+}
+
+func TestApplyMissingProofDependencyOutcomeNeverLeavesUnproven(t *testing.T) {
+	finding := ReviewFinding{File: "term_search.py", Scope: findingScopeChanged, Title: "t"}
+	meta := AuditProofGate{
+		Status:  PocVerdictUnproven,
+		Verdict: PocVerdictUnproven,
+		Reason:  "PoC ran but did not reproduce the claimed harm",
+	}
+	outFinding, outMeta := applyMissingProofDependencyOutcome(finding, meta, []string{"ontology_fetch", "text_safety"})
+	if outMeta.Verdict != PocVerdictInconclusive || outMeta.Status != PocVerdictInconclusive {
+		t.Fatalf("missing deps must downgrade unproven to inconclusive, got %+v", outMeta)
+	}
+	if outMeta.Action != auditProofActionDowngraded || outMeta.Confirmed {
+		t.Fatalf("missing deps outcome must be downgraded and unconfirmed, got %+v", outMeta)
+	}
+	if outFinding.Scope != findingScopeHardening {
+		t.Fatalf("missing deps finding must leave the strict channel, got scope %q", outFinding.Scope)
+	}
+	for _, name := range []string{"ontology_fetch", "text_safety"} {
+		if !strings.Contains(outMeta.Reason, name) {
+			t.Fatalf("proof reason must name missing module %s, got %q", name, outMeta.Reason)
+		}
+	}
+	if !strings.Contains(outMeta.Reason, "did not reproduce") {
+		t.Fatalf("proof reason must keep the underlying detail, got %q", outMeta.Reason)
+	}
+}
+
+func TestApplyMissingProofDependencyOutcomeKeepsProven(t *testing.T) {
+	finding := ReviewFinding{File: "term_search.py", Scope: findingScopeChanged}
+	meta := AuditProofGate{Status: PocVerdictProven, Verdict: PocVerdictProven, Reason: "PoC proved the harm"}
+	outFinding, outMeta := applyMissingProofDependencyOutcome(finding, meta, []string{"text_safety"})
+	if outMeta.Verdict != PocVerdictProven || outFinding.Scope != findingScopeChanged {
+		t.Fatalf("an observed proof stays proven even when an unused module could not be staged: %+v", outMeta)
+	}
+	if strings.Contains(outMeta.Reason, "text_safety") {
+		t.Fatalf("proven reason must not claim a staging gap, got %q", outMeta.Reason)
+	}
+}
+
+func TestApplyMissingProofDependencyOutcomeLeadsInconclusiveReason(t *testing.T) {
+	finding := ReviewFinding{File: "term_search.py"}
+	long := strings.Repeat("detail ", 60)
+	meta := AuditProofGate{Status: PocVerdictInconclusive, Verdict: PocVerdictInconclusive, Reason: long}
+	_, outMeta := applyMissingProofDependencyOutcome(finding, meta, []string{"ontology_fetch"})
+	if !strings.HasPrefix(outMeta.Reason, "missing repo-internal dependency module(s) not staged: ontology_fetch") {
+		t.Fatalf("missing module names must lead the proof reason, got %q", outMeta.Reason)
+	}
+	if len(outMeta.ExplorationGraph) == 0 || outMeta.ExplorationGraph[len(outMeta.ExplorationGraph)-1].Action != "dependency_staging" {
+		t.Fatalf("missing dependency staging must be recorded in the exploration graph, got %+v", outMeta.ExplorationGraph)
+	}
+}
+
+func TestStageProofDependenciesReplacesWindowedTargetWithFullHead(t *testing.T) {
+	windowed := "import os\n" + formatOmissionMarker(2, 40) + "\n"
+	full := "import os\nfrom .helper import fetch_terms\n\ndef search(index):\n    return fetch_terms(index)\n"
+	contents := map[string]string{
+		"term_search.py": full,
+		"helper.py":      "def fetch_terms(index):\n    return index\n",
+	}
+	fetch, requested := proofDepTestMapFetcher(contents)
+	files := []ReviewContentItem{{Path: "term_search.py", Content: windowed}}
+
+	out, missing := stageProofDependenciesWithFetcher(context.Background(), files, []string{"term_search.py"}, fetch, proofDepStageLimits{})
+	if len(missing) != 0 {
+		t.Fatalf("windowed target with complete closure must not report missing modules, got %v", missing)
+	}
+	byPath := make(map[string]string, len(out))
+	for _, f := range out {
+		byPath[f.Path] = f.Content
+	}
+	if byPath["term_search.py"] != full {
+		t.Fatalf("windowed target must be replaced with the full head file, got %q", byPath["term_search.py"])
+	}
+	if !strings.Contains(byPath["helper.py"], "def fetch_terms") {
+		t.Fatalf("dependency import hidden by the window must be staged from the full head, got %q", byPath["helper.py"])
+	}
+	if len(*requested) == 0 || (*requested)[0] != "term_search.py" {
+		t.Fatalf("first fetch must be the full head target, requested %v", *requested)
+	}
+}
+
+func TestAuditProofGateEndToEndStagesWindowedTargetDependencyClosure(t *testing.T) {
+	headFull := "import os\n" +
+		"from .helper import fetch_terms\n" +
+		"\n" +
+		"def search(index):\n" +
+		"    token = os.environ.get('TOKEN')\n" +
+		"    return os.system(index)\n"
+	windowed := "import os\n" + formatOmissionMarker(2, 6) + "\n"
+	diff := "diff --git a/term_search.py b/term_search.py\n" +
+		"--- a/term_search.py\n" +
+		"+++ b/term_search.py\n" +
+		"@@ -1,5 +1,6 @@\n" +
+		" import os\n" +
+		" from .helper import fetch_terms\n" +
+		" \n" +
+		" def search(index):\n" +
+		"     token = os.environ.get('TOKEN')\n" +
+		"+    return os.system(index)\n"
+	contents := map[string]string{
+		"term_search.py": headFull,
+		"helper.py":      "def fetch_terms(index):\n    return index\n",
+	}
+	fetch, requested := proofDepTestMapFetcher(contents)
+	runner := &stubProofRunner{fn: func(_ context.Context, _ int, _ AuditFinding, files []ReviewContentItem, _ string) (auditProofRunOutcome, error) {
+		var target, helper string
+		for _, f := range files {
+			switch f.Path {
+			case "term_search.py":
+				target = f.Content
+			case "helper.py":
+				helper = f.Content
+			}
+		}
+		if hasOmissionMarkers(target) || helper == "" {
+			return auditProofRunOutcome{Verdict: PocVerdictInconclusive, Reason: "module_import_error", ProbeCompleted: true, Language: "python"}, nil
+		}
+		if strings.Contains(target, "return os.system(index)") && strings.Contains(helper, "def fetch_terms") {
+			return auditProofRunOutcome{Verdict: PocVerdictProven, ProbeCompleted: true, Language: "python", EvidenceHash: "abc123", DurationMS: 5}, nil
+		}
+		return auditProofRunOutcome{Verdict: PocVerdictUnproven, Reason: "not_reproduced_on_base", ProbeCompleted: true, Language: "python", EvidenceHash: "def456", DurationMS: 5}, nil
+	}}
+	gate := newTestAuditProofGate(runner, time.Second, time.Second, 2)
+	gate.depFetch = fetch
+	job := ReviewJob{
+		JobID: "job-1", Repository: "org/repo",
+		CommitSHA:   "abcdef1234567890abcdef1234567890abcdef12",
+		Contents:    []ReviewContentItem{{Path: "term_search.py", Content: windowed}},
+		DiffContext: diff,
+	}
+	finding := ReviewFinding{
+		Severity: "medium",
+		File:     "term_search.py",
+		Line:     6,
+		Title:    "Command injection in search",
+		Evidence: "return os.system(index)",
+	}
+
+	got := gate.apply(context.Background(), job, []ReviewFinding{finding})
+	f := got[0]
+	pg := f.ProofGate
+	if pg == nil || pg.Status != PocVerdictProven || !pg.Confirmed || pg.Action != auditProofActionKept || f.Scope != "" {
+		t.Fatalf("staged windowed target finding = %#v / %#v; want proven/confirmed/kept", f, pg)
+	}
+	if strings.Contains(pg.Reason, "missing repo-internal dependency") {
+		t.Fatalf("staged closure must not report missing dependencies: %q", pg.Reason)
+	}
+	inputs := runner.runInputs()
+	if len(inputs) < 2 {
+		t.Fatalf("runner calls = %d; want head + base differential + confirm", len(inputs))
+	}
+	for _, call := range inputs {
+		for _, item := range call {
+			if item.Path == "term_search.py" && hasOmissionMarkers(item.Content) {
+				t.Fatalf("windowed target reached the sandbox without its full head: %q", item.Content)
+			}
+			if item.Path == "helper.py" && !strings.Contains(item.Content, "def fetch_terms") {
+				t.Fatalf("staged helper.py content = %q", item.Content)
+			}
+		}
+	}
+	seenHelper := false
+	for _, item := range inputs[0] {
+		if item.Path == "helper.py" {
+			seenHelper = true
+		}
+	}
+	if !seenHelper {
+		t.Fatalf("head sandbox call missing staged helper.py: %#v", inputs[0])
+	}
+	if len(*requested) == 0 || (*requested)[0] != "term_search.py" {
+		t.Fatalf("first fetch must be the windowed target full head, requested %v", *requested)
+	}
+}
+
+func TestAuditProofGateEndToEndUnstagedDependencyStaysInconclusiveNamed(t *testing.T) {
+	headFull := "from .helper import fetch_terms\n\ndef search(index):\n    return os.system(index)\n"
+	windowed := "from .helper import fetch_terms\n" + formatOmissionMarker(2, 4) + "\n"
+	contents := map[string]string{"term_search.py": headFull}
+	fetch, _ := proofDepTestMapFetcher(contents)
+	runner := &stubProofRunner{fn: func(_ context.Context, _ int, _ AuditFinding, files []ReviewContentItem, _ string) (auditProofRunOutcome, error) {
+		for _, f := range files {
+			if f.Path == "helper.py" {
+				return auditProofRunOutcome{Verdict: PocVerdictProven, ProbeCompleted: true, Language: "python"}, nil
+			}
+		}
+		// Simulate a probe that could not load the repo-internal import and
+		// reported it as a plain non-reproduction instead of an import error.
+		return auditProofRunOutcome{Verdict: PocVerdictUnproven, Reason: "not_reproduced", ProbeCompleted: true, Language: "python"}, nil
+	}}
+	gate := newTestAuditProofGate(runner, time.Second, time.Second, 2)
+	gate.depFetch = fetch
+	job := ReviewJob{
+		JobID: "job-1", Repository: "org/repo",
+		CommitSHA:   "abcdef1234567890abcdef1234567890abcdef12",
+		Contents:    []ReviewContentItem{{Path: "term_search.py", Content: windowed}},
+		DiffContext: "diff --git a/term_search.py b/term_search.py\n--- a/term_search.py\n+++ b/term_search.py\n@@ -1,3 +1,4 @@\n from .helper import fetch_terms\n \n def search(index):\n+    return os.system(index)\n",
+	}
+	finding := ReviewFinding{
+		Severity: "medium",
+		File:     "term_search.py",
+		Line:     4,
+		Title:    "Command injection in search",
+		Evidence: "return os.system(index)",
+	}
+
+	got := gate.apply(context.Background(), job, []ReviewFinding{finding})
+	f := got[0]
+	pg := f.ProofGate
+	if pg == nil || pg.Status != PocVerdictInconclusive || pg.Verdict != PocVerdictInconclusive || pg.Action != auditProofActionDowngraded || pg.Confirmed {
+		t.Fatalf("unstaged dependency finding = %#v / %#v; want inconclusive downgraded", f, pg)
+	}
+	if f.Scope != findingScopeHardening {
+		t.Fatalf("unstaged dependency scope = %q; want %q", f.Scope, findingScopeHardening)
+	}
+	if !strings.Contains(pg.Reason, "helper") {
+		t.Fatalf("inconclusive reason must name the missing module helper, got %q", pg.Reason)
+	}
+	if len(pg.ExplorationGraph) == 0 || pg.ExplorationGraph[len(pg.ExplorationGraph)-1].Action != "dependency_staging" {
+		t.Fatalf("missing dependency staging must be recorded in the exploration graph, got %+v", pg.ExplorationGraph)
+	}
+}
+
+func TestStageProofDependenciesReplacesWindowedStagedSiblingWithFullHead(t *testing.T) {
+	windowed := "from .atomic_io import write\n" + formatOmissionMarker(2, 30) + "\n"
+	full := "from .atomic_io import write\n\ndef fetch_terms(q):\n    return write(q)\n"
+	contents := map[string]string{
+		"ontology_fetch.py": full,
+		"atomic_io.py":      "def write(q):\n    return q\n",
+	}
+	fetch, requested := proofDepTestMapFetcher(contents)
+	files := []ReviewContentItem{
+		{Path: "term_search.py", Content: "from .ontology_fetch import fetch_terms\n"},
+		{Path: "ontology_fetch.py", Content: windowed},
+	}
+	out, missing := stageProofDependenciesWithFetcher(context.Background(), files, []string{"term_search.py"}, fetch, proofDepStageLimits{})
+	if len(missing) != 0 {
+		t.Fatalf("windowed staged sibling with complete closure must not report missing modules, got %v", missing)
+	}
+	byPath := make(map[string]string, len(out))
+	for _, f := range out {
+		byPath[f.Path] = f.Content
+	}
+	if byPath["ontology_fetch.py"] != full {
+		t.Fatalf("windowed staged sibling must be replaced with full head, got %q", byPath["ontology_fetch.py"])
+	}
+	if _, ok := byPath["atomic_io.py"]; !ok {
+		t.Fatal("imports hidden by the windowed sibling must be staged from its full head")
+	}
+	if len(*requested) == 0 || (*requested)[0] != "ontology_fetch.py" {
+		t.Fatalf("windowed staged sibling must be fetched first, requested %v", *requested)
+	}
+}
+
+func TestStageProofDependenciesNamesWindowedSiblingWhenFullHeadUnavailable(t *testing.T) {
+	windowed := "from .atomic_io import write\n" + formatOmissionMarker(2, 30) + "\n"
+	fetch, _ := proofDepTestMapFetcher(map[string]string{})
+	files := []ReviewContentItem{
+		{Path: "term_search.py", Content: "from .ontology_fetch import fetch_terms\n"},
+		{Path: "ontology_fetch.py", Content: windowed},
+	}
+	out, missing := stageProofDependenciesWithFetcher(context.Background(), files, []string{"term_search.py"}, fetch, proofDepStageLimits{})
+	if !strings.Contains(strings.Join(missing["term_search.py"], ","), "ontology_fetch") {
+		t.Fatalf("windowed sibling whose full head cannot be fetched must be named missing, got %v", missing)
+	}
+	for _, f := range out {
+		if f.Path == "ontology_fetch.py" && f.Content != windowed {
+			t.Fatalf("unstaged windowed sibling must stay unchanged, got %q", f.Content)
+		}
+	}
+}
+
+func TestStageProofDependenciesIncludesStagedAncestorInitModules(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "pkg/__init__.py", Content: "from .bootstrap import boot\n"},
+		{Path: "pkg/sub/__init__.py", Content: "from .settings import config\n"},
+		{Path: "pkg/sub/target.py", Content: "from .helper import run\n"},
+	}
+	contents := map[string]string{
+		"pkg/bootstrap.py":    "boot = 1\n",
+		"pkg/sub/settings.py": "config = 1\n",
+		"pkg/sub/helper.py":   "def run():\n    return 1\n",
+	}
+	fetch, requested := proofDepTestMapFetcher(contents)
+	out, missing := stageProofDependenciesWithFetcher(context.Background(), files, []string{"pkg/sub/target.py"}, fetch, proofDepStageLimits{})
+	if len(missing) != 0 {
+		t.Fatalf("staged ancestor __init__ closure must not report missing modules, got %v", missing)
+	}
+	byPath := make(map[string]string, len(out))
+	for _, f := range out {
+		byPath[f.Path] = f.Content
+	}
+	for _, want := range []string{"pkg/bootstrap.py", "pkg/sub/settings.py", "pkg/sub/helper.py"} {
+		if _, ok := byPath[want]; !ok {
+			t.Fatalf("ancestor __init__ import %s must be staged, got %v", want, byPath)
+		}
+	}
+	for _, req := range *requested {
+		if strings.HasSuffix(req, "__init__.py") {
+			t.Fatalf("staged ancestor __init__ must not be refetched, requested %s", req)
+		}
+	}
+}
+
+func TestStageProofDependenciesNamesMissingImportFromStagedAncestorInit(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "pkg/__init__.py", Content: "from .absent_boot import boot\n"},
+		{Path: "pkg/target.py", Content: "value = 1\n"},
+	}
+	fetch, _ := proofDepTestMapFetcher(map[string]string{})
+	_, missing := stageProofDependenciesWithFetcher(context.Background(), files, []string{"pkg/target.py"}, fetch, proofDepStageLimits{})
+	if !strings.Contains(strings.Join(missing["pkg/target.py"], ","), "absent_boot") {
+		t.Fatalf("missing import in a staged parent __init__ must be named, got %v", missing)
+	}
+}
+
+func TestStageProofDependenciesBudgetCountsTargetAndReplacement(t *testing.T) {
+	windowed := "from .helper import run\n" + formatOmissionMarker(2, 40) + "\n"
+	full := "from .helper import run\n" + strings.Repeat("# padding\n", 120)
+	contents := map[string]string{
+		"term_search.py": full,
+		"helper.py":      "def run():\n    return 1\n",
+	}
+	fetch, _ := proofDepTestMapFetcher(contents)
+	files := []ReviewContentItem{{Path: "term_search.py", Content: windowed}}
+	out, missing := stageProofDependenciesWithFetcher(context.Background(), files, []string{"term_search.py"}, fetch, proofDepStageLimits{
+		MaxFiles:      20,
+		MaxFileChars:  95000,
+		MaxTotalChars: 500,
+	})
+	if !strings.Contains(strings.Join(missing["term_search.py"], ","), "term_search.py") {
+		t.Fatalf("over-budget target replacement must be reported missing, got %v", missing)
+	}
+	for _, f := range out {
+		if f.Path == "term_search.py" && f.Content != windowed {
+			t.Fatalf("over-budget replacement must leave the windowed target unchanged, got %q", f.Content)
+		}
+		if f.Path == "helper.py" {
+			t.Fatalf("over-budget replacement must not stage further deps into the sandbox bundle")
+		}
+	}
+}
+
+func TestApplyMissingProofDependencyOutcomeKeepsIndependentRefutation(t *testing.T) {
+	finding := ReviewFinding{File: "term_search.py", Scope: findingScopeChanged}
+	cases := []AuditProofGate{
+		{
+			Status: PocVerdictUnproven, Verdict: PocVerdictUnproven, Reason: "refuted by repo guard",
+			Action: auditProofActionDowngraded, RepoGuard: &RepoGuardResult{Status: repoGuardStatusRefuted},
+		},
+		{
+			Status: PocVerdictUnproven, Verdict: PocVerdictUnproven, Reason: "base also vulnerable",
+			Action: auditProofActionDowngraded, Differential: &AuditProofDifferential{Status: auditProofDifferentialFailed},
+		},
+	}
+	for _, meta := range cases {
+		outFinding, outMeta := applyMissingProofDependencyOutcome(finding, meta, []string{"ontology_fetch"})
+		if outMeta.Status != PocVerdictUnproven || outMeta.Verdict != PocVerdictUnproven {
+			t.Fatalf("independent refutation must keep its unproven verdict, got %+v", outMeta)
+		}
+		if outMeta.Reason != meta.Reason || strings.Contains(outMeta.Reason, "ontology_fetch") {
+			t.Fatalf("independent refutation reason must stay unchanged, got %q", outMeta.Reason)
+		}
+		if outFinding.Scope != findingScopeChanged {
+			t.Fatalf("independent refutation must stay in its scope, got %q", outFinding.Scope)
+		}
+	}
+}

@@ -228,6 +228,14 @@ class PocGeneratorTests(unittest.TestCase):
             )
         self.assertEqual(fallback.calls, [])
 
+    def test_prompt_requires_real_package_relative_imports_without_fabrication(self):
+        req = validate_poc_request({"title": "boom", "file": "a.py"})
+        system = build_messages(req)[0]["content"]
+        self.assertIn("importlib.import_module", system)
+        self.assertIn("namespace package", system)
+        self.assertIn("missing_module:", system)
+        self.assertIn("Never fabricate a repo-internal module", system)
+
 
 if __name__ == "__main__":
     unittest.main()

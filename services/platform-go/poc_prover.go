@@ -797,25 +797,58 @@ def _run_poc():
     target_line = lines[line_idx] if lines else ""
     title_l = (cfg["title"] + " " + cfg["evidence"]).lower()
 
-    # Load the actual Python module in isolation inside the E2B sandbox.
-    # Stage the import closure: repo root and the target's directory on
-    # sys.path so sibling/package imports resolve like they do in the repo.
-    for _p in (str(pathlib.Path.cwd()), str(target.resolve().parent)):
+    # Load the actual staged module inside the E2B sandbox. Repo-internal
+    # sibling modules are staged at their repo paths; load the target as a
+    # module of the staged repo directory (a namespace package) so package-
+    # relative imports resolve, and fall back to a bare file load.
+    cwd = pathlib.Path.cwd()
+    for _p in (str(cwd), str(cwd.parent), str(target.resolve().parent)):
         if _p not in sys.path:
             sys.path.insert(0, _p)
-    spec = importlib.util.spec_from_file_location("vf_target_mod", str(target))
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules["vf_target_mod"] = mod
+    mod = None
     try:
-        spec.loader.exec_module(mod)
+        _rel = target.resolve().relative_to(cwd.resolve()).with_suffix("")
+        _parts = list(_rel.parts)
+        if _parts and _parts[-1] == "__init__":
+            _parts = _parts[:-1]
+        _pkg_mod = ".".join([cwd.name] + _parts) if _parts else cwd.name
+        mod = importlib.import_module(_pkg_mod)
+    except ValueError:
+        mod = None
     except ModuleNotFoundError as exc:
-        print(f"Module import raised ModuleNotFoundError: {exc}")
-        print(f"VERIFORGE_POC_VERDICT:INCONCLUSIVE:module_import_error:{exc.name or 'unknown'}")
-        sys.exit(20)
+        _missing = exc.name or ""
+        if _missing and (_pkg_mod == _missing or _pkg_mod.startswith(_missing + ".")):
+            mod = None
+        else:
+            print(f"Module import raised ModuleNotFoundError: {exc}")
+            print(f"VERIFORGE_POC_VERDICT:INCONCLUSIVE:module_import_error:{exc.name or 'unknown'}")
+            sys.exit(20)
     except Exception as exc:
         print(f"Module import raised {type(exc).__name__}: {exc}")
-        print("VERIFORGE_POC_VERDICT:INCONCLUSIVE:module_import_error")
+        _detail = getattr(exc, "name", None) or ("relative_import_without_package" if "attempted relative import" in str(exc) else "")
+        if _detail:
+            print(f"VERIFORGE_POC_VERDICT:INCONCLUSIVE:module_import_error:{_detail}")
+        else:
+            print("VERIFORGE_POC_VERDICT:INCONCLUSIVE:module_import_error")
         sys.exit(20)
+    if mod is None:
+        spec = importlib.util.spec_from_file_location("vf_target_mod", str(target))
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules["vf_target_mod"] = mod
+        try:
+            spec.loader.exec_module(mod)
+        except ModuleNotFoundError as exc:
+            print(f"Module import raised ModuleNotFoundError: {exc}")
+            print(f"VERIFORGE_POC_VERDICT:INCONCLUSIVE:module_import_error:{exc.name or 'unknown'}")
+            sys.exit(20)
+        except Exception as exc:
+            print(f"Module import raised {type(exc).__name__}: {exc}")
+            _detail = getattr(exc, "name", None) or ("relative_import_without_package" if "attempted relative import" in str(exc) else "")
+            if _detail:
+                print(f"VERIFORGE_POC_VERDICT:INCONCLUSIVE:module_import_error:{_detail}")
+            else:
+                print("VERIFORGE_POC_VERDICT:INCONCLUSIVE:module_import_error")
+            sys.exit(20)
 
     # 1. SQL injection proof against an in-memory sqlite3 DB with real canary row.
     if "sql" in title_l or "execute(" in target_line:
