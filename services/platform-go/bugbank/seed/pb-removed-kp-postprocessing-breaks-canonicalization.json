@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-removed-kp-postprocessing-breaks-canonicalization",
+  "bank": "production",
+  "language": "Python",
+  "class": "removed-kp-postprocessing-breaks-canonicalization",
+  "category": "api-contract",
+  "trigger": "biothings explorer kp returns non canonical predicates or curies",
+  "guard_missing": "restore post-processing for kps without preferred node curies",
+  "root_cause": "BioThings Explorer KP returns non-canonical predicates or curies",
+  "example": "expanded graph contains duplicate and mismatched node references",
+  "fix_example": "Restore post-processing for KPs without preferred node curies",
+  "trap": "all kps return preferred curies and canonical predicates",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "RTXteam/RTX",
+    "pr_number": 2713,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/RTXteam/RTX/pull/2713#discussion_r3034833527 at code/ARAX/ARAXQuery/ARAX_expander.py:1111.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

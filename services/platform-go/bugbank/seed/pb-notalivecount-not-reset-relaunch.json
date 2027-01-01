@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-notalivecount-not-reset-relaunch",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "notalivecount-not-reset-relaunch",
+  "category": "data-integrity",
+  "trigger": "recovery relaunches fresh review worker",
+  "guard_missing": "reset notAliveCount on launch-review",
+  "root_cause": "Recovery relaunches a fresh review worker still holding the old count",
+  "example": "new worker marked dead in post-launch window",
+  "fix_example": "Reset notAliveCount on launch-review",
+  "trap": "fresh launch resets notAliveCount",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "roblambell/ninthwave",
+    "pr_number": 691,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by roblambell (Apache-2.0); verbatim comment not stored. Source: https://github.com/roblambell/ninthwave/pull/691#discussion_r3201948679 at core/orchestrator.ts:1715.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-snapshot-fk-column-stale",
+  "bank": "production",
+  "language": "Python",
+  "class": "snapshot-fk-column-stale",
+  "category": "data-integrity",
+  "trigger": "publish version with ParamReference field",
+  "guard_missing": "update snapshot fk_field to snapshot target",
+  "root_cause": "Publish version with a ParamReference field",
+  "example": "revert clones working record via stale column",
+  "fix_example": "Update snapshot fk_field to the snapshot target",
+  "trap": "id rewrite in JSON covers FK mirror",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dimagi/open-chat-studio",
+    "pr_number": 5052,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by snopoke (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/dimagi/open-chat-studio/pull/5052#discussion_r4900141323 at apps/experiments/versioning.py:597.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

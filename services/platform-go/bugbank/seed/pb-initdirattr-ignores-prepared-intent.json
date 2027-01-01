@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-initdirattr-ignores-prepared-intent",
+  "bank": "production",
+  "language": "Rust",
+  "class": "initdirattr-ignores-prepared-intent",
+  "category": "concurrency",
+  "trigger": "InitDirAttr while cross-shard mkdir has prepared Insert",
+  "guard_missing": "reject conflicting pending intents before checking existence",
+  "root_cause": "InitDirAttr runs while a cross-shard mkdir has a prepared Insert",
+  "example": "mkdir commit fails AlreadyExists and entry stays unresolved",
+  "fix_example": "Reject conflicting pending intents before checking existence",
+  "trap": "committed-only checks see every conflict",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rustfs/metadb",
+    "pr_number": 5,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rustfs/metadb/pull/5#discussion_r4585256554 at crates/metadb-tx/src/state_machine_impl.rs:361.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

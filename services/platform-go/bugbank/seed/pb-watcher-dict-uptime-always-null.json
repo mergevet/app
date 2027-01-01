@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-watcher-dict-uptime-always-null",
+  "bank": "production",
+  "language": "Python",
+  "class": "watcher-dict-uptime-always-null",
+  "category": "ui-state",
+  "trigger": "watcher returns services as dict with uptime info values",
+  "guard_missing": "parse uptime string or seconds and populate service uptime",
+  "root_cause": "Watcher returns services as a dict with uptime info values, but uptime is always null",
+  "example": "machine status dashboard shows no uptime for watcher services",
+  "fix_example": "Parse uptime string or seconds and populate service uptime",
+  "trap": "watcher always reports services as list entries with top level fields",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hessius/MeticAI",
+    "pr_number": 465,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/hessius/MeticAI/pull/465#discussion_r3450895883 at apps/server/api/routes/machine_status.py:83.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

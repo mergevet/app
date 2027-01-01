@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-action-background-translucency-regression",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "action-background-translucency-regression",
+  "category": "ui-state",
+  "trigger": "component uses action background token with status opacity",
+  "guard_missing": "use opaque earth color token for action background",
+  "root_cause": "Component uses an action background token with status opacity",
+  "example": "action button translucent background bug returns as shown in screenshot",
+  "fix_example": "Use the opaque earth color token for the action background",
+  "trap": "status background opacity token intended only for status surfaces",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "TicketSwap/solar",
+    "pr_number": 1741,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by glenngijsberts (unknown); verbatim comment not stored. Source: https://github.com/TicketSwap/solar/pull/1741#discussion_r1202334121 at src/global-styles.ts:77.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-lossy-skipped-archive-path-mismatch",
+  "bank": "production",
+  "language": "Rust",
+  "class": "lossy-skipped-archive-path-mismatch",
+  "category": "data-integrity",
+  "trigger": "skipped archive has non utf eight file name",
+  "guard_missing": "preserve original skipped source as path buffer",
+  "root_cause": "Skipped archive has a non-UTF-8 file name",
+  "example": "filename match picks wrong archive or misses skip reason",
+  "fix_example": "Preserve the original skipped source as a path buffer",
+  "trap": "display string round trips archive path for every file name",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "r6e/paksmith",
+    "pr_number": 1309,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/r6e/paksmith/pull/1309#discussion_r4980511463 at crates/paksmith-cli/src/commands/inspect.rs:207.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

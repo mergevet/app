@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-invalidation-flag-shared-across-workspaces",
+  "bank": "production",
+  "language": "Go",
+  "class": "invalidation-flag-shared-across-workspaces",
+  "category": "concurrency",
+  "trigger": "workspace b get clears repository-wide pending flag set earlier",
+  "guard_missing": "key invalidation marker by workspace and repository",
+  "root_cause": "Workspace B get clears the pending flag that workspace A set for the repository",
+  "example": "busy workspace a retries and keeps stale generated artifacts",
+  "fix_example": "Key the invalidation marker by workspace and repository",
+  "trap": "one workspace per repository at a time",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "complytime/complyctl",
+    "pr_number": 1029,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sedonnel (Apache-2.0); verbatim comment not stored. Source: https://github.com/complytime/complyctl/pull/1029#discussion_r4945940546 at internal/cache/state.go:281.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-negative-delay-cast-wraps-unsigned",
+  "bank": "production",
+  "language": "Rust",
+  "class": "negative-delay-cast-wraps-unsigned",
+  "category": "data-integrity",
+  "trigger": "config delay milliseconds set to negative value",
+  "guard_missing": "validate delay is nonnegative before casting to unsigned",
+  "root_cause": "Config delay milliseconds is set to a negative value",
+  "example": "negative delay wraps to enormous timer delay and never fires",
+  "fix_example": "Validate the delay is nonnegative before casting to unsigned",
+  "trap": "config parser rejects negative values for delay milliseconds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mnemnk/mnemnk-app",
+    "pr_number": 371,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/mnemnk/mnemnk-app/pull/371#discussion_r2083927708 at src-tauri/src/mnemnk/agent/builtins/time.rs:217.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-recency-signals-lost-on-copy-computation",
+  "bank": "production",
+  "language": "Go",
+  "class": "recency-signals-lost-on-copy-computation",
+  "category": "data-integrity",
+  "trigger": "composite score computed on copied file result in calculate score",
+  "guard_missing": "copy computed recency fields back onto builder result",
+  "root_cause": "Composite score is computed on a copied file result, discarding computed recency fields",
+  "example": "exported results carry zero recency thresholds for composite modes",
+  "fix_example": "Copy computed recency fields back onto the builder result",
+  "trap": "computed copy shares pointers with builder result struct",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "huangsam/hotspot",
+    "pr_number": 58,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/huangsam/hotspot/pull/58#discussion_r3208346831 at core/builder_file.go:266.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-flags-array-mixes-note-object",
+  "bank": "production",
+  "language": "Rust",
+  "class": "flags-array-mixes-note-object",
+  "category": "api-contract",
+  "trigger": "anomaly list reaches maximum listed cap",
+  "guard_missing": "return note in separate field not inside flags array",
+  "root_cause": "Anomaly list reaches the maximum listed cap and pushes a note object into flags",
+  "example": "flags array contains note object and count disagrees length",
+  "fix_example": "Return the note in a separate field, not inside the flags array",
+  "trap": "consumers only check flag id field on every array item",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mandubian/autonoetic",
+    "pr_number": 1305,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/mandubian/autonoetic/pull/1305#discussion_r3933334339 at autonoetic-gateway/src/runtime/tools/anomaly_status.rs:202.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

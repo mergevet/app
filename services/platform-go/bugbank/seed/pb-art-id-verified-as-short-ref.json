@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-art-id-verified-as-short-ref",
+  "bank": "production",
+  "language": "Rust",
+  "class": "art-id-verified-as-short-ref",
+  "category": "api-contract",
+  "trigger": "reply includes canonical art underscore artifact id in structured result",
+  "guard_missing": "check art ids against artifact store not ref table",
+  "root_cause": "Reply includes a canonical ART underscore artifact id in the structured result",
+  "example": "valid art artifact id flagged as fabricated by verifier",
+  "fix_example": "Check ART ids against the artifact store, not the ref table",
+  "trap": "resolve artifact ref handles both ar refs and art ids",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mandubian/autonoetic",
+    "pr_number": 1332,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/mandubian/autonoetic/pull/1332#discussion_r3997898298 at autonoetic-gateway/src/runtime/response_validation.rs:318.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

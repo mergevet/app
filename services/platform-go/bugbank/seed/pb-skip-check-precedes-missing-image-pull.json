@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-skip-check-precedes-missing-image-pull",
+  "bank": "production",
+  "language": "Go",
+  "class": "skip-check-precedes-missing-image-pull",
+  "category": "error-handling",
+  "trigger": "auto-update-disabled service image missing locally is skipped then pull fails",
+  "guard_missing": "pull missing images before evaluating skip policy",
+  "root_cause": "Auto-update-disabled service with missing local image is skipped before pulling",
+  "example": "redeploy fails because skipped service container cannot be created",
+  "fix_example": "Pull missing images before evaluating the skip policy",
+  "trap": "skip reason only applies after images present",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OrcaCD/orca-cd",
+    "pr_number": 683,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by maximbigler (MIT); verbatim comment not stored. Source: https://github.com/OrcaCD/orca-cd/pull/683#discussion_r4988693508 at backend/internal/agent/docker/images.go:456.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

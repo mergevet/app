@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-entropy-early-return-skips-validation",
+  "bank": "production",
+  "language": "Rust",
+  "class": "entropy-early-return-skips-validation",
+  "category": "api-contract",
+  "trigger": "measure entropy called with cut zero or n qubits on invalid state",
+  "guard_missing": "remove early return and delegate to checked method",
+  "root_cause": "Measure entropy is called with cut zero or invalid state and returns early",
+  "example": "malformed chain returns zero entropy instead of invalid state",
+  "fix_example": "Remove the early return and delegate to the checked method",
+  "trap": "validation only matters for interior cuts",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Oichkatzelesfrettschen/gororoba-open",
+    "pr_number": 271,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-2.0); verbatim comment not stored. Source: https://github.com/Oichkatzelesfrettschen/gororoba-open/pull/271#discussion_r4583955055 at crates/quantum_core/src/mps.rs:660.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

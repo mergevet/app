@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-progress-length-global-data-race",
+  "bank": "production",
+  "language": "Go",
+  "class": "progress-length-global-data-race",
+  "category": "concurrency",
+  "trigger": "spinner goroutine reads previous progress length while stop writes it",
+  "guard_missing": "protect progress render state with mutex or single renderer",
+  "root_cause": "Spinner goroutine reads the previous progress length while stop writes it",
+  "example": "race detector flags progress length access during concurrent stop",
+  "fix_example": "Protect progress render state with a mutex or single renderer",
+  "trap": "start and stop called only from spinner goroutine",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "steffen/git-metrics",
+    "pr_number": 117,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/steffen/git-metrics/pull/117#discussion_r2930754766 at pkg/progress/progress.go:60. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/steffen/git-metrics/pull/122#discussion_r2926841561 at pkg/progress/progress.go:236. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/steffen/git-metrics/pull/119#discussion_r2930877752 at main.go:217. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/mittwald/mittnite/pull/108#discussion_r3588700871 at pkg/proc/basejob.go:202.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

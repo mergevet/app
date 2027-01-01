@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-o-nofollow-check-breaks-windows-cli",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "o-nofollow-check-breaks-windows-cli",
+  "category": "error-handling",
+  "trigger": "cli reads score history on platform lacking o nofollow",
+  "guard_missing": "fall back to lstat checks and fstat after open",
+  "root_cause": "CLI reads score history on a platform lacking O_NOFOLLOW",
+  "example": "every evidence or suggest run throws refusal error on windows",
+  "fix_example": "Fall back to lstat checks and fstat after opening",
+  "trap": "windows runtime exposes o nofollow flag value",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Maleick/AutoResearch",
+    "pr_number": 228,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Maleick/AutoResearch/pull/228#discussion_r3214183974 at src/evidence.ts:20.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

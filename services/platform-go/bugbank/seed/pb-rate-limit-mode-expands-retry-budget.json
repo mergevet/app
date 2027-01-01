@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rate-limit-mode-expands-retry-budget",
+  "bank": "production",
+  "language": "Go",
+  "class": "rate-limit-mode-expands-retry-budget",
+  "category": "error-handling",
+  "trigger": "retry config sets two max retries with rate limiting enabled",
+  "guard_missing": "keep max retries strict cap except 429 handling",
+  "root_cause": "Retry config sets two max retries with rate limiting enabled",
+  "example": "non 429 failures retried six times beyond configured maximum",
+  "fix_example": "Keep max retries a strict cap except for 429 handling",
+  "trap": "retry config max retries only applies to 429 responses",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aptos-labs/aptos-go-sdk",
+    "pr_number": 226,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/aptos-labs/aptos-go-sdk/pull/226#discussion_r3435207184 at v2/retry.go:76.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

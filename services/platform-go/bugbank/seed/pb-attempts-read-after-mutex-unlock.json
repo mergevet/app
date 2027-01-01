@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-attempts-read-after-mutex-unlock",
+  "bank": "production",
+  "language": "Go",
+  "class": "attempts-read-after-mutex-unlock",
+  "category": "concurrency",
+  "trigger": "logging attempt count after unlock races crash path incrementing it",
+  "guard_missing": "capture attempt count under lock before unlocking",
+  "root_cause": "Attempt count is logged after unlocking, racing the crash path that increments it",
+  "example": "race detector flags attempt count during concurrent crash restart",
+  "fix_example": "Capture the attempt count under the lock before unlocking",
+  "trap": "restart tracker only mutated before unlock",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "robbyt/go-supervisor",
+    "pr_number": 142,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/robbyt/go-supervisor/pull/142#discussion_r3409905612 at runnables/httpcluster/runner.go:724.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

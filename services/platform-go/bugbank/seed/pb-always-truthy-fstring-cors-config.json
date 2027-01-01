@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-always-truthy-fstring-cors-config",
+  "bank": "production",
+  "language": "Python",
+  "class": "always-truthy-fstring-cors-config",
+  "category": "security",
+  "trigger": "nested-quote f-string condition always truthy returns string not list",
+  "guard_missing": "build origins list from configured domain with validation",
+  "root_cause": "Nested-quote f-string condition is always truthy, so CORS config returns a string instead of origin list",
+  "example": "cors origins configured as string breaks middleware matching",
+  "fix_example": "Build the origins list from the configured domain and validate each entry",
+  "trap": "static string without interpolation or condition",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "42-Istanbul-Community/community-management-system",
+    "pr_number": 182,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/42-Istanbul-Community/community-management-system/pull/182#discussion_r3907016270 at services/auth/srcs/main.py:36. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/42-Istanbul-Community/community-management-system/pull/182#discussion_r3907016586 at services/orchestration/srcs/main.py:29.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python",
+      "cors"
+    ]
+  }
+}

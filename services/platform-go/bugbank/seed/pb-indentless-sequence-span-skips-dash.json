@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-indentless-sequence-span-skips-dash",
+  "bank": "production",
+  "language": "Rust",
+  "class": "indentless-sequence-span-skips-dash",
+  "category": "error-handling",
+  "trigger": "yaml indentless sequence first item begins with dash flag",
+  "guard_missing": "detect indentless sequence before assuming granit started at indicator",
+  "root_cause": "YAML indentless sequence first item begins with a dash flag",
+  "example": "sequence span omits leading dash for command minus c style",
+  "fix_example": "Detect an indentless sequence before assuming the node starts at the indicator",
+  "trap": "granit always starts sequence span at block indicator column",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "karan-vk/Oxikube",
+    "pr_number": 615,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by karan-vk (GPL-3.0); verbatim comment not stored. Source: https://github.com/karan-vk/Oxikube/pull/615#discussion_r4237014143 at crates/ui/oxikube_editor/src/yaml/parse.rs:193.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

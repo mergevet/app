@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-info-log-leaks-assume-role-policy",
+  "bank": "production",
+  "language": "Go",
+  "class": "info-log-leaks-assume-role-policy",
+  "category": "security",
+  "trigger": "revoking role logs full assume role policy document at info",
+  "guard_missing": "log statement count only and redact sensitive conditions",
+  "root_cause": "Revoking a role logs the full assume-role policy document at info level",
+  "example": "external id from trust policy exposed in centralized logs",
+  "fix_example": "Log the statement count only and redact sensitive conditions",
+  "trap": "assume role policies contain no sensitive condition values",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "thand-io/agent",
+    "pr_number": 300,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/thand-io/agent/pull/300#discussion_r3104528226 at internal/providers/aws/rbac_iam.go:339.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "token-redaction"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-cue-bypasses-value-budget",
+  "bank": "production",
+  "language": "Rust",
+  "class": "empty-cue-bypasses-value-budget",
+  "category": "resource-lifecycle",
+  "trigger": "sound wave contains repeated capped cue arrays with empty headers",
+  "guard_missing": "charge validated cue count before iterating collection",
+  "root_cause": "Sound wave contains repeated capped cue arrays with empty headers",
+  "example": "repeated empty cue arrays allocate past exhausted package budget",
+  "fix_example": "Charge the validated cue count before iterating the collection",
+  "trap": "every collection element consumes one value from unversioned budget",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "r6e/paksmith",
+    "pr_number": 1354,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/r6e/paksmith/pull/1354#discussion_r5081731604 at crates/paksmith-core/src/asset/exports/audio/sound_wave.rs:605.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

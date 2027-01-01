@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-server-close-leaves-entry-tracked",
+  "bank": "production",
+  "language": "Go",
+  "class": "failed-server-close-leaves-entry-tracked",
+  "category": "resource-lifecycle",
+  "trigger": "close removed server fails and entry stays in tracked map",
+  "guard_missing": "drop entry even when close fails during refresh",
+  "root_cause": "Failed close leaves the server in the tracked map because the entry is removed only on success",
+  "example": "startup failure leaves episode open despite published bundle",
+  "fix_example": "Drop the entry even when close fails during refresh",
+  "trap": "close retried on every later refresh pass",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OneBusAway/watchdog",
+    "pr_number": 713,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by 0xaboomar (Apache-2.0); verbatim comment not stored. Source: https://github.com/OneBusAway/watchdog/pull/713#discussion_r5077688944 at internal/history/unmatched_episodes.go:1273.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

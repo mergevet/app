@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-transport-event-listener-never-unregistered",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "transport-event-listener-never-unregistered",
+  "category": "resource-lifecycle",
+  "trigger": "transport instance emits error after transport was discarded",
+  "guard_missing": "register stable handler and remove it during strategy cleanup",
+  "root_cause": "Transport instance emits an error after the transport was discarded",
+  "example": "worker event listeners accumulate on every transport instance",
+  "fix_example": "Register a stable handler and remove it during strategy cleanup",
+  "trap": "node event emitter drops listeners with instance",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "loglayer/loglayer",
+    "pr_number": 281,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by theogravity (MIT); verbatim comment not stored. Source: https://github.com/loglayer/loglayer/pull/281#discussion_r2443417321 at packages/transports/aws-cloudwatch-logs/src/strategies/server/strategy.ts:29.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

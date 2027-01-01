@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-aborted-index-build-stuck-in-building",
+  "bank": "production",
+  "language": "Rust",
+  "class": "aborted-index-build-stuck-in-building",
+  "category": "concurrency",
+  "trigger": "first lease dropped during pods by node index build",
+  "guard_missing": "reset index state to off when build task aborts",
+  "root_cause": "First lease is dropped during the pods-by-node index build",
+  "example": "node columns show no pods for as long as second lease lives",
+  "fix_example": "Reset index state to off when the build task aborts",
+  "trap": "build task guard only runs when last lease count hits zero",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "karan-vk/Oxikube",
+    "pr_number": 664,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by karan-vk (GPL-3.0); verbatim comment not stored. Source: https://github.com/karan-vk/Oxikube/pull/664#discussion_r4241779746 at crates/app/oxikube_app/src/store/cache.rs:110.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

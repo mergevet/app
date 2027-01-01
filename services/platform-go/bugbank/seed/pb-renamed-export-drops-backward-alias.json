@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-renamed-export-drops-backward-alias",
+  "bank": "production",
+  "language": "Python",
+  "class": "renamed-export-drops-backward-alias",
+  "category": "api-contract",
+  "trigger": "module-level server object renamed leaving old import name undefined",
+  "guard_missing": "keep alias for previous exported name",
+  "root_cause": "Module-level server object was renamed without keeping the old export alias, leaving importers undefined",
+  "example": "existing imports fail after refactor renames global",
+  "fix_example": "Keep an alias export for the previous name during the transition",
+  "trap": "breaking rename released as major version",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dmeiser/nextdns-mcp",
+    "pr_number": 105,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/dmeiser/nextdns-mcp/pull/105#discussion_r3532154929 at src/nextdns_mcp/server.py:67.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

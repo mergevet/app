@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-null-input-schema-unmarshals-to-nil",
+  "bank": "production",
+  "language": "Go",
+  "class": "null-input-schema-unmarshals-to-nil",
+  "category": "api-contract",
+  "trigger": "null json input schema unmarshals to nil then dereferenced",
+  "guard_missing": "check converted schema nil and return validation error",
+  "root_cause": "Null JSON input schema unmarshals to nil and is then dereferenced",
+  "example": "tool registered with null schema crashes server construction",
+  "fix_example": "Check the converted schema for nil and return a validation error",
+  "trap": "schema always non-null object",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "perses/mcp-server",
+    "pr_number": 154,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/perses/mcp-server/pull/154#discussion_r4828986730 at sdk/toolruntime/runtime.go:274.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

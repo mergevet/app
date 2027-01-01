@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-local-time-fed-to-julian-day",
+  "bank": "production",
+  "language": "Python",
+  "class": "local-time-fed-to-julian-day",
+  "category": "data-integrity",
+  "trigger": "mata angin chart built for location in non utc timezone",
+  "guard_missing": "convert moment to utc before computing julian day",
+  "root_cause": "Mata Angin chart built for a location in a non-UTC timezone",
+  "example": "sun longitude offset by timezone hour shifts sector mapping",
+  "fix_example": "Convert the moment to UTC before computing the Julian day",
+  "trap": "input moment already normalized to utc by caller",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kentang2017/kinastro",
+    "pr_number": 511,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/kentang2017/kinastro/pull/511#discussion_r3342542400 at astro/malay/mata_angin.py:15.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

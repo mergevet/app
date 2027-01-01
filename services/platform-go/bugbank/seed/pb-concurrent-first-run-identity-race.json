@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-concurrent-first-run-identity-race",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "concurrent-first-run-identity-race",
+  "category": "concurrency",
+  "trigger": "two first run cli processes race on same project",
+  "guard_missing": "write identity atomically and reuse existing file",
+  "root_cause": "Two first-run CLI processes race on the same project",
+  "example": "two processes adopt different project ids for first session",
+  "fix_example": "Write identity atomically and reuse the existing file",
+  "trap": "project identity file written exclusively before any reader runs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "roblambell/ninthwave",
+    "pr_number": 664,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by roblambell (Apache-2.0); verbatim comment not stored. Source: https://github.com/roblambell/ninthwave/pull/664#discussion_r3087898358 at core/config.ts:157.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

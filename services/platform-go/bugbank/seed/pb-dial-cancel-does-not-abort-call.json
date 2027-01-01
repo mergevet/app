@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dial-cancel-does-not-abort-call",
+  "bank": "production",
+  "language": "Go",
+  "class": "dial-cancel-does-not-abort-call",
+  "category": "concurrency",
+  "trigger": "context canceled after connection established while peer stops responding",
+  "guard_missing": "register cancellation callback closing connection until call returns",
+  "root_cause": "Context canceled after connection is established, while the peer stops responding",
+  "example": "rpc call stays blocked for full thirty second deadline after cancel",
+  "fix_example": "Register a cancellation callback closing the connection until the call returns",
+  "trap": "socket deadline shrinks when context canceled later",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Malwarebytes/mbvpn-linux",
+    "pr_number": 87,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/Malwarebytes/mbvpn-linux/pull/87#discussion_r4363503781 at internal/rpc/client.go:30.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

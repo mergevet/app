@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-absolute-slot-max-dropped-as-overflow",
+  "bank": "production",
+  "language": "Rust",
+  "class": "absolute-slot-max-dropped-as-overflow",
+  "category": "data-integrity",
+  "trigger": "child schema declares sixty five thousand five hundred thirty five properties",
+  "guard_missing": "distinguish exact maximum slot from overflow in walk",
+  "root_cause": "Child schema declares sixty-five thousand five hundred thirty-five properties",
+  "example": "valid inherited property dropped and walk stops early",
+  "fix_example": "Distinguish the exact maximum slot from overflow in the walk",
+  "trap": "absolute slot value at unsigned sixteen max always means overflow",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "r6e/paksmith",
+    "pr_number": 1322,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/r6e/paksmith/pull/1322#discussion_r4994469376 at crates/paksmith-core/src/asset/property/unversioned.rs:447.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

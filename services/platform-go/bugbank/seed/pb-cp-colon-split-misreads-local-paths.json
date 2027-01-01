@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cp-colon-split-misreads-local-paths",
+  "bank": "production",
+  "language": "Go",
+  "class": "cp-colon-split-misreads-local-paths",
+  "category": "api-contract",
+  "trigger": "macadam cp local file named data colon backup txt",
+  "guard_missing": "treat prefix with slash or drive letter as local path",
+  "root_cause": "macadam cp local file named data:backup.txt is split on the colon",
+  "example": "local file with colon parsed as vm name and copy fails",
+  "fix_example": "Treat a prefix with a slash or drive letter as a local path",
+  "trap": "local file names never contain colon characters",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "crc-org/macadam",
+    "pr_number": 369,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lstocchi (Apache-2.0); verbatim comment not stored. Source: https://github.com/crc-org/macadam/pull/369#discussion_r3159617728 at cmd/macadam/cp.go:121. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/crc-org/macadam/pull/369#discussion_r3138408169 at cmd/macadam/cp.go:115.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

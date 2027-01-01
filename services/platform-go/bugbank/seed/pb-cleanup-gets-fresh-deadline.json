@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cleanup-gets-fresh-deadline",
+  "bank": "production",
+  "language": "Go",
+  "class": "cleanup-gets-fresh-deadline",
+  "category": "concurrency",
+  "trigger": "start returns job id then systemd stops responding before job removed",
+  "guard_missing": "keep cleanup within original context remaining budget",
+  "root_cause": "Start returns a job id, then systemd stops responding before job removal",
+  "example": "apply takes sixty seconds despite intended thirty second deadline",
+  "fix_example": "Keep cleanup within the original context remaining budget",
+  "trap": "cleanup context derived from operation deadline not fresh timeout",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "opencontainers/cgroups",
+    "pr_number": 105,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/opencontainers/cgroups/pull/105#discussion_r4918058125 at systemd/common.go:188.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

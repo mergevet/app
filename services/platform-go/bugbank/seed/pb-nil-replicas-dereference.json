@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nil-replicas-dereference",
+  "bank": "production",
+  "language": "Go",
+  "class": "nil-replicas-dereference",
+  "category": "error-handling",
+  "trigger": "spec replicas is nil",
+  "guard_missing": "default to zero pointer before dereference",
+  "root_cause": "Spec replicas is nil when the controller reads it",
+  "example": "controller panics reconciling instance",
+  "fix_example": "Default to a zero pointer before dereference",
+  "trap": "replicas field is always set",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tsuru/rpaas-operator",
+    "pr_number": 149,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by wpjunior (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/tsuru/rpaas-operator/pull/149#discussion_r1539836748 at controllers/controller.go:1194.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-expire-after-zero-expires-every-pod",
+  "bank": "production",
+  "language": "Go",
+  "class": "expire-after-zero-expires-every-pod",
+  "category": "api-contract",
+  "trigger": "user sets expire after to zero seconds in cluster resource",
+  "guard_missing": "add kubebuilder pattern and semantic minimum validation",
+  "root_cause": "User sets expire-after to zero seconds in the cluster resource",
+  "example": "all pods marked expired instantly causing restart churn cascade",
+  "fix_example": "Add a kubebuilder pattern and semantic minimum validation",
+  "trap": "duration parser rejects zero and negative values before admission",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "humio/humio-operator",
+    "pr_number": 1051,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by barkardk (Apache-2.0); verbatim comment not stored. Source: https://github.com/humio/humio-operator/pull/1051#discussion_r3748839874 at api/v1alpha1/humiocluster_types.go:288.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

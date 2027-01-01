@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-duck-typed-serialize-intent",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "duck-typed-serialize-intent",
+  "category": "api-contract",
+  "trigger": "non-Intent object with serialize passed",
+  "guard_missing": "take ReturnType of Ledger.Intent.new",
+  "root_cause": "Non-Intent object with a serialize method is passed",
+  "example": "wrong type serialized at command boundary",
+  "fix_example": "Take ReturnType of Ledger.Intent.new",
+  "trap": "serialize shape proves Intent",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "midnightntwrk/midnight-sdk",
+    "pr_number": 390,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sp-io (Apache-2.0); verbatim comment not stored. Source: https://github.com/midnightntwrk/midnight-sdk/pull/390#discussion_r4026660258 at compact-js/compact-js-command/src/effect/internal/command.ts:78.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

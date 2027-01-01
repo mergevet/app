@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nested-signer-keyring-tilde-not-expanded-go",
+  "bank": "production",
+  "language": "Go",
+  "class": "nested-signer-keyring-tilde-not-expanded",
+  "category": "error-handling",
+  "trigger": "keyring path with tilde from example config is not expanded",
+  "guard_missing": "expand tilde on nested signer keyring path too",
+  "root_cause": "Keyring path containing a tilde from the example config is not expanded",
+  "example": "local signer fails to locate keyring following example config",
+  "fix_example": "Expand tilde on the nested signer keyring path too",
+  "trap": "tilde expanded at config load for all fields",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "celestiaorg/op-alt-da",
+    "pr_number": 65,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/celestiaorg/op-alt-da/pull/65#discussion_r2899092825 at cmd/daserver/config.go:292. Merged near-duplicate pattern: Generalized pattern from public PR review comment by bbannier (NOASSERTION); verbatim comment not stored. Source: https://github.com/zeek/package-manager/pull/234#discussion_r3803171695 at zeekpkg/config.py:113.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

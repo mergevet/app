@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-as-never-launders-unknown",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "as-never-launders-unknown",
+  "category": "api-contract",
+  "trigger": "caller passes string as contractState",
+  "guard_missing": "validate contractState or widen error field type",
+  "root_cause": "Caller passes a string as contractState through an as-never cast",
+  "example": "typed ContractState field holds string",
+  "fix_example": "Validate contractState or widen the error field type",
+  "trap": "as never preserves runtime type",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "midnightntwrk/midnight-sdk",
+    "pr_number": 397,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sp-io (Apache-2.0); verbatim comment not stored. Source: https://github.com/midnightntwrk/midnight-sdk/pull/397#discussion_r4038882516 at compact-js/compact-js/src/effect/internal/ledger/conversions.ts:229.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

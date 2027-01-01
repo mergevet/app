@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-debounce-drops-returned-cancel-handle",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "debounce-drops-returned-cancel-handle",
+  "category": "api-contract",
+  "trigger": "replacement debounce returns void so callers cannot cancel pending",
+  "guard_missing": "return cleanup function matching previous utility contract",
+  "root_cause": "Replacement debounce returns void, so callers can no longer cancel the pending call",
+  "example": "component unmount cannot cancel pending debounced search",
+  "fix_example": "Return a cleanup function matching the previous utility contract",
+  "trap": "callers never relied on cancel handle",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "reddit/play",
+    "pr_number": 27,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by niedzielski (NOASSERTION); verbatim comment not stored. Source: https://github.com/reddit/play/pull/27#discussion_r1679625453 at src/utils/debounce.ts:17.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

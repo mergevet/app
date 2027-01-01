@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-channel-null-check-missing",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "channel-null-check-missing",
+  "category": "error-handling",
+  "trigger": "message update for deleted channel",
+  "guard_missing": "use optional check on channel",
+  "root_cause": "Message update arrives for a deleted channel",
+  "example": "handler throws when channel missing",
+  "fix_example": "Use an optional check on the channel",
+  "trap": "channel always exists on messageUpdate",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Fluorinebot/fluorine",
+    "pr_number": 118,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by SuperchupuDev (GPL-3.0); verbatim comment not stored. Source: https://github.com/Fluorinebot/fluorine/pull/118#discussion_r835769897 at src/events/messageUpdate.ts:22. Merged near-duplicate pattern: Generalized pattern from public PR review comment by pecirep (GPL-3.0); verbatim comment not stored. Source: https://github.com/openkfw/innoverse/pull/175#discussion_r1986757784 at app/utils/requests/collaborationQuestions/requests.ts:38.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

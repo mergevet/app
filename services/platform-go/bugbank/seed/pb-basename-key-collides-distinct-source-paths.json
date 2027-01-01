@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-basename-key-collides-distinct-source-paths",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "basename-key-collides-distinct-source-paths",
+  "category": "data-integrity",
+  "trigger": "two sources share basename and second keyed under first path",
+  "guard_missing": "key sources by full relative path not basename",
+  "root_cause": "Two sources share a basename, so the second is keyed under the first path",
+  "example": "lib safemath overwrites contracts safemath in export",
+  "fix_example": "Key sources by full relative path rather than basename",
+  "trap": "basenames unique across compiler output guaranteed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hashgraph/hedera-sourcify",
+    "pr_number": 430,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by quiet-node (Apache-2.0); verbatim comment not stored. Source: https://github.com/hashgraph/hedera-sourcify/pull/430#discussion_r3284585593 at scripts/export-to-global.mjs:469.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stack-growth-moves-unsafe-pointer",
+  "bank": "production",
+  "language": "Go",
+  "class": "stack-growth-moves-unsafe-pointer",
+  "category": "data-integrity",
+  "trigger": "goroutine stack grows during bpf syscall using stack slice pointer",
+  "guard_missing": "keep prog ids alive or allocate it on heap",
+  "root_cause": "Goroutine stack grows during a BPF syscall using a stack slice pointer",
+  "example": "runtime moves stack and bpf writes through stale pointer",
+  "fix_example": "Keep prog ids alive or allocate it on the heap",
+  "trap": "go runtime rewrites pointers inside uint64 backed stack slices",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "opencontainers/cgroups",
+    "pr_number": 64,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rata (Apache-2.0); verbatim comment not stored. Source: https://github.com/opencontainers/cgroups/pull/64#discussion_r3673178708 at devices/ebpf_linux.go:205.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

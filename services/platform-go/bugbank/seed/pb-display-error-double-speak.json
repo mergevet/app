@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-display-error-double-speak",
+  "bank": "production",
+  "language": "Rust",
+  "class": "display-error-double-speak",
+  "category": "ui-state",
+  "trigger": "full error chain logged for parse failure",
+  "guard_missing": "format error with source placeholder not self",
+  "root_cause": "Full error chain is logged for a parse failure that repeats itself",
+  "example": "message text printed twice",
+  "fix_example": "Format the error with a source placeholder, not self",
+  "trap": "Display prints only inner error",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "oxidecomputer/oxnet",
+    "pr_number": 84,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jgallagher (Apache-2.0); verbatim comment not stored. Source: https://github.com/oxidecomputer/oxnet/pull/84#discussion_r3761227273 at src/ipaddr.rs:24.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

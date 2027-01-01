@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-compose-yaml-output-breaks-json-parse",
+  "bank": "production",
+  "language": "Go",
+  "class": "compose-yaml-output-breaks-json-parse",
+  "category": "error-handling",
+  "trigger": "compose v2.25.0 emits yaml despite json format flag",
+  "guard_missing": "detect and handle yaml output or retain previous path",
+  "root_cause": "Compose v2.25.0 emits YAML despite the json format flag",
+  "example": "deploy and repair both fail on compose v2.25.0",
+  "fix_example": "Detect and handle YAML output or retain the previous path",
+  "trap": "version check rejects compose v2.25.0 before parsing output",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "qbee-io/qbee-agent",
+    "pr_number": 209,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/qbee-io/qbee-agent/pull/209#discussion_r4912789166 at app/configuration/compose.go:118.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

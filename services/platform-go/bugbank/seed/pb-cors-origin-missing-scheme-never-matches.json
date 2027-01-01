@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-cors-origin-missing-scheme-never-matches",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "cors-origin-missing-scheme-never-matches",
+  "category": "security",
+  "trigger": "cors origin configured as bare dot-domain string",
+  "guard_missing": "match full origin including scheme host and port",
+  "root_cause": "CORS origin is configured as a bare dot-domain string, so it never matches a full origin",
+  "example": "all cross-origin browser requests blocked by cors mismatch",
+  "fix_example": "Match the full origin including scheme, host, and port",
+  "trap": "cors uses regex or origin callback",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "42-Istanbul-Community/community-management-system",
+    "pr_number": 182,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/42-Istanbul-Community/community-management-system/pull/182#discussion_r3907016546 at services/membership/srcs/index.js:12. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/42-Istanbul-Community/community-management-system/pull/182#discussion_r3907016496 at services/id/srcs/index.js:12. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/42-Istanbul-Community/community-management-system/pull/182#discussion_r3907016442 at services/community/srcs/index.js:12. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/42-Istanbul-Community/community-management-system/pull/182#discussion_r3907016336 at services/asset/srcs/index.js:12.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "cors"
+    ]
+  }
+}

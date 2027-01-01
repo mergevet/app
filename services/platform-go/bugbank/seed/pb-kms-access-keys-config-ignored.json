@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-kms-access-keys-config-ignored",
+  "bank": "production",
+  "language": "Go",
+  "class": "kms-access-keys-config-ignored",
+  "category": "security",
+  "trigger": "operator configures explicit access key pair for kms keyring",
+  "guard_missing": "wire access keys into credential provider or remove fields",
+  "root_cause": "Operator configures an explicit access key pair for the KMS keyring, which is ignored",
+  "example": "wrong credentials configured but keyring uses ambient chain instead",
+  "fix_example": "Wire access keys into the credential provider or remove the fields",
+  "trap": "ambient environment always holds correct credentials for kms",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "celestiaorg/op-alt-da",
+    "pr_number": 65,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/celestiaorg/op-alt-da/pull/65#discussion_r2899092878 at signer/config.go:83.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

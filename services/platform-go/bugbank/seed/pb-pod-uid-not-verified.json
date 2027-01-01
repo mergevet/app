@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pod-uid-not-verified",
+  "bank": "production",
+  "language": "Go",
+  "class": "pod-uid-not-verified",
+  "category": "security",
+  "trigger": "pod deleted and name reused by tenant",
+  "guard_missing": "record and persist pod UID for tracking",
+  "root_cause": "Pod is deleted and its name reused by a tenant",
+  "example": "attacker certificate published as trust root",
+  "fix_example": "Record and persist the pod UID for tracking",
+  "trap": "kubelet status proves operator ownership",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "seatgeek/buildkit-operator",
+    "pr_number": 175,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/seatgeek/buildkit-operator/pull/175#discussion_r4495281767 at internal/controllers/buildkit/reconciler.go:434.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

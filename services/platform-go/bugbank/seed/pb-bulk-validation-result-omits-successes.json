@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-bulk-validation-result-omits-successes",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "bulk-validation-result-omits-successes",
+  "category": "api-contract",
+  "trigger": "bulk upload has mix of valid and invalid flashcard rows",
+  "guard_missing": "include every row in results with success status",
+  "root_cause": "Bulk upload has a mix of valid and invalid flashcard rows",
+  "example": "client cannot tell which rows were imported from failed response",
+  "fix_example": "Include every row in results with a success status",
+  "trap": "response contract only lists failed rows by design",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amel-tech/madrasah-backend",
+    "pr_number": 67,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/amel-tech/madrasah-backend/pull/67#discussion_r2647207021 at apps/tedrisat/src/flashcard/flashcard-bulk.service.ts:73.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-action-names-checked-against-unrunning-compose",
+  "bank": "production",
+  "language": "Go",
+  "class": "action-names-checked-against-unrunning-compose",
+  "category": "error-handling",
+  "trigger": "rollback leaves application compose file different from running services",
+  "guard_missing": "validate against currently deployed compose target definition",
+  "root_cause": "Rollback leaves the application compose file different from running services",
+  "example": "running service missing from latest file gets 422 though offered",
+  "fix_example": "Validate against the currently deployed compose target definition",
+  "trap": "application compose file always matches deployed services",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OrcaCD/orca-cd",
+    "pr_number": 715,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by alex289 (MIT); verbatim comment not stored. Source: https://github.com/OrcaCD/orca-cd/pull/715#discussion_r5025105763 at backend/internal/hub/routes/application_service_actions.go:80.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

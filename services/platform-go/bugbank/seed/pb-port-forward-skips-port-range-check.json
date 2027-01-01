@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-port-forward-skips-port-range-check",
+  "bank": "production",
+  "language": "Go",
+  "class": "port-forward-skips-port-range-check",
+  "category": "api-contract",
+  "trigger": "user specifies port zero or 99999 in forward spec",
+  "guard_missing": "validate both local and remote ports in range",
+  "root_cause": "User specifies port zero or 99999 in the forward spec",
+  "example": "invalid port reaches ssh and errors without clear message",
+  "fix_example": "Validate both local and remote ports are in range",
+  "trap": "ssh validates port range before connecting",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "crc-org/macadam",
+    "pr_number": 369,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/crc-org/macadam/pull/369#discussion_r3138408241 at cmd/macadam/port_forward.go:113.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

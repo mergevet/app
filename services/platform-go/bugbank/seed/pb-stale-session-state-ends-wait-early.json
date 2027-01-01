@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-session-state-ends-wait-early",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stale-session-state-ends-wait-early",
+  "category": "concurrency",
+  "trigger": "wait checks old failed session before deferred connect dispatch runs",
+  "guard_missing": "ignore pre-existing session state until new attempt starts",
+  "root_cause": "Wait checks an old failed session state before deferred connect dispatch runs",
+  "example": "first connect shows did-not-connect toast immediately",
+  "fix_example": "Ignore pre-existing session state until the new attempt starts",
+  "trap": "session manager clears old state before dispatch",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "karan-vk/Oxikube",
+    "pr_number": 623,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by karan-vk (GPL-3.0); verbatim comment not stored. Source: https://github.com/karan-vk/Oxikube/pull/623#discussion_r4237374307 at crates/ui/oxikube_palette/src/jump/connect.rs:75.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

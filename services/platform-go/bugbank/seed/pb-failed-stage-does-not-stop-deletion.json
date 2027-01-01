@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-stage-does-not-stop-deletion",
+  "bank": "production",
+  "language": "Python",
+  "class": "failed-stage-does-not-stop-deletion",
+  "category": "error-handling",
+  "trigger": "deleting a chart fails with forbidden error mid way",
+  "guard_missing": "abort next deletion stages after any stage failure",
+  "root_cause": "Deleting a chart fails with a forbidden error midway",
+  "example": "datasets and databases deleted after chart deletion failed",
+  "fix_example": "Abort next deletion stages after any stage failure",
+  "trap": "rollback restores deleted assets before later stages run",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "preset-io/backend-sdk",
+    "pr_number": 378,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Antonio-RiveroMartnez (NOASSERTION); verbatim comment not stored. Source: https://github.com/preset-io/backend-sdk/pull/378#discussion_r2846619205 at src/preset_cli/cli/superset/delete.py:389.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-flatcar-min-version-filters-fcos-tests",
+  "bank": "production",
+  "language": "Go",
+  "class": "flatcar-min-version-filters-fcos-tests",
+  "category": "error-handling",
+  "trigger": "fcos podman test selected with fedora image version below 3941",
+  "guard_missing": "apply minimum version only for flatcar distro entries",
+  "root_cause": "FCOS Podman test is selected with a Fedora image version below 3941",
+  "example": "selected podman tests are filtered out on fcos images",
+  "fix_example": "Apply the minimum version only for Flatcar distro entries",
+  "trap": "fedora major versions always exceed flatcar minimum",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "flatcar/mantle",
+    "pr_number": 994,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/flatcar/mantle/pull/994#discussion_r4403796179 at kola/tests/podman/podman.go:53.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

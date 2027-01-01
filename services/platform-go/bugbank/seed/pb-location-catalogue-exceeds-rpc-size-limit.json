@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-location-catalogue-exceeds-rpc-size-limit",
+  "bank": "production",
+  "language": "Go",
+  "class": "location-catalogue-exceeds-rpc-size-limit",
+  "category": "api-contract",
+  "trigger": "full serialized location catalogue larger than sixty four kib limit",
+  "guard_missing": "paginate or bound display response and update cli",
+  "root_cause": "Full serialized location catalogue exceeds the sixty-four kib RPC response limit",
+  "example": "locations commands fail with response too large error",
+  "fix_example": "Paginate or bound the display response and update the CLI",
+  "trap": "location catalogue always fits within rpc message cap",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Malwarebytes/mbvpn-linux",
+    "pr_number": 93,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/Malwarebytes/mbvpn-linux/pull/93#discussion_r4739589535 at internal/daemon/service.go:181.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

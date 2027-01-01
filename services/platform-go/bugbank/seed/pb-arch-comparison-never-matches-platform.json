@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-arch-comparison-never-matches-platform",
+  "bank": "production",
+  "language": "Go",
+  "class": "arch-comparison-never-matches-platform",
+  "category": "error-handling",
+  "trigger": "azure arm64 test filtered below version four five nine three",
+  "guard_missing": "compare architecture value amd64 or arm64 as provided",
+  "root_cause": "Azure arm64 test is filtered below version 4593 because the architecture comparison never matches",
+  "example": "bpf test not skipped on azure arm64 older images",
+  "fix_example": "Compare the architecture value as amd64 or arm64 as provided",
+  "trap": "architecture helper returns linux distro suffixed names",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "flatcar/mantle",
+    "pr_number": 944,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/flatcar/mantle/pull/944#discussion_r3932028837 at kola/tests/bpf/ig.go:34.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

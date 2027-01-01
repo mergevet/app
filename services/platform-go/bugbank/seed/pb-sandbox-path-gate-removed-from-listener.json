@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sandbox-path-gate-removed-from-listener",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "sandbox-path-gate-removed-from-listener",
+  "category": "security",
+  "trigger": "hook event from outside sandbox cwd now written to local db",
+  "guard_missing": "keep is-session-in-sandbox check before recording events",
+  "root_cause": "Listener records hook events from outside the sandbox working directory",
+  "example": "external directory sessions leak into local store ungated",
+  "fix_example": "Keep the is-session-in-sandbox check before recording events",
+  "trap": "sandbox base covers all user directories in practice",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "closedloop-ai/closedloop-electron",
+    "pr_number": 275,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mikeangstadt (Apache-2.0); verbatim comment not stored. Source: https://github.com/closedloop-ai/closedloop-electron/pull/275#discussion_r3371199925 at apps/desktop/src/main/agent-monitor-listener.ts:176.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

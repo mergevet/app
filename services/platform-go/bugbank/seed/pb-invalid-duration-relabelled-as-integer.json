@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-invalid-duration-relabelled-as-integer",
+  "bank": "production",
+  "language": "Go",
+  "class": "invalid-duration-relabelled-as-integer",
+  "category": "error-handling",
+  "trigger": "config value like 1N30m fails duration format parse",
+  "guard_missing": "return parse duration error instead of integer parse error",
+  "root_cause": "Config value like 1N30m fails the duration format parse",
+  "example": "user sees invalid format duration instead of unknown unit message",
+  "fix_example": "Return the parse-duration error instead of an integer parse error",
+  "trap": "duration errors are caught and rewritten at config layer",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "acronis/go-appkit",
+    "pr_number": 26,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by MikeFalcon77 (MIT); verbatim comment not stored. Source: https://github.com/acronis/go-appkit/pull/26#discussion_r1942655046 at config/custom_types.go:141.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

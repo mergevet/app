@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-second-listen-removes-live-socket",
+  "bank": "production",
+  "language": "Go",
+  "class": "second-listen-removes-live-socket",
+  "category": "concurrency",
+  "trigger": "second daemon starts while first server socket is active",
+  "guard_missing": "reject active socket and remove only confirmed stale sockets",
+  "root_cause": "Second daemon starts while the first server socket is active and removes it",
+  "example": "second instance replaces endpoint while original listener stays open",
+  "fix_example": "Reject an active socket and remove only confirmed stale sockets",
+  "trap": "socket file exists only when no server is listening",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Malwarebytes/mbvpn-linux",
+    "pr_number": 87,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/Malwarebytes/mbvpn-linux/pull/87#discussion_r4423454168 at internal/rpc/server_linux.go:111.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

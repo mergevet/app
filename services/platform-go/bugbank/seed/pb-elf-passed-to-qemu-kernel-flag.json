@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-elf-passed-to-qemu-kernel-flag",
+  "bank": "production",
+  "language": "Python",
+  "class": "elf-passed-to-qemu-kernel-flag",
+  "category": "error-handling",
+  "trigger": "vm util launches arm guest without uefi flag",
+  "guard_missing": "point kernel argument at eir virt bin file not elf",
+  "root_cause": "VM util launches an arm guest without the UEFI flag",
+  "example": "qemu receives elf image and no device tree passed to guest",
+  "fix_example": "Point the kernel argument at the eir virt bin file, not the ELF",
+  "trap": "installed eir virt file is the flat binary qemu expects",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "managarm/bootstrap-managarm",
+    "pr_number": 511,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Qwinci (MIT); verbatim comment not stored. Source: https://github.com/managarm/bootstrap-managarm/pull/511#discussion_r2088178731 at scripts/vm-util.py:509.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

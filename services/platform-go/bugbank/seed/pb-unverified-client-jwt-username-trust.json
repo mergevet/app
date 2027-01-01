@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unverified-client-jwt-username-trust",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unverified-client-jwt-username-trust",
+  "category": "security",
+  "trigger": "client decodes jwt payload for username without signature check",
+  "guard_missing": "use server-verified identity from session storage",
+  "root_cause": "Client decodes a JWT payload for the username without verifying its signature",
+  "example": "crafted token shows arbitrary username in badge page",
+  "fix_example": "Use the server-verified identity from session storage instead",
+  "trap": "token only decoded after server validation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bounswe/bounswe2025group5",
+    "pr_number": 817,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/bounswe/bounswe2025group5/pull/817#discussion_r2617614941 at frontend/src/routes/badges/_index.tsx:36.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

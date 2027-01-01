@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-toml-proxy-url-not-validated-go",
+  "bank": "production",
+  "language": "Go",
+  "class": "toml-proxy-url-not-validated",
+  "category": "security",
+  "trigger": "environments file contains hand edited invalid proxy url",
+  "guard_missing": "validate proxy url with http scheme check on read",
+  "root_cause": "Environments file contains a hand-edited invalid proxy URL",
+  "example": "requests fail in transport without naming config file",
+  "fix_example": "Validate the proxy URL with an HTTP scheme check on read",
+  "trap": "proxy string validated by env add before writing",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "enonic/cli-enonic",
+    "pr_number": 711,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/enonic/cli-enonic/pull/711#discussion_r4566408869 at internal/app/commands/remote/environments.go:132. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/rohitdash08/FinMind/pull/1077#discussion_r3318467349 at packages/backend/app/services/digest.py:248.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

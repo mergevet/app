@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-corrupt-spreadsheet-load-rejects-unhandled",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "corrupt-spreadsheet-load-rejects-unhandled",
+  "category": "error-handling",
+  "trigger": "workbook load throws on malformed uploaded file without catch",
+  "guard_missing": "catch parse errors and return validation message",
+  "root_cause": "Workbook load throws on a malformed uploaded file with no catch",
+  "example": "corrupted xlsx upload causes unhandled rejection",
+  "fix_example": "Catch parse errors and return a validation message",
+  "trap": "global exception filter maps parse errors",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amel-tech/madrasah-backend",
+    "pr_number": 67,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/amel-tech/madrasah-backend/pull/67#discussion_r2647207028 at libs/common/src/excel/excel.service.ts:150.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

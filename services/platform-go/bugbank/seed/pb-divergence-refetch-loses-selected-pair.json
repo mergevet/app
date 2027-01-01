@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-divergence-refetch-loses-selected-pair",
+  "bank": "production",
+  "language": "Rust",
+  "class": "divergence-refetch-loses-selected-pair",
+  "category": "ui-state",
+  "trigger": "named pair apply diverges and rebuild calls helper without pair",
+  "guard_missing": "thread pair through refetch helper and request",
+  "root_cause": "Named pair apply diverges, then the rebuild helper is called without the pair",
+  "example": "selected pair plan replaced with default pair token and details",
+  "fix_example": "Thread the pair through the refetch helper and request",
+  "trap": "daemon binds refetch request to session selected pair",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "osirison/proton-drive-sync-engine",
+    "pr_number": 409,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/osirison/proton-drive-sync-engine/pull/409#discussion_r4053637707 at src/bin/proton-sync.rs:1762.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

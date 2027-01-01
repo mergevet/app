@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unknown-network-error-prints-zero",
+  "bank": "production",
+  "language": "Go",
+  "class": "unknown-network-error-prints-zero",
+  "category": "error-handling",
+  "trigger": "json unmarshal receives unknown network name foobar",
+  "guard_missing": "format name variable into unknown network error",
+  "root_cause": "JSON unmarshal receives an unknown network name foobar",
+  "example": "error message reports unknown network zero instead of actual value",
+  "fix_example": "Format the name variable into the unknown-network error",
+  "trap": "receiver network already set before unmarshal called",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "baking-bad/bcdhub",
+    "pr_number": 1104,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by k-karuna (MIT); verbatim comment not stored. Source: https://github.com/baking-bad/bcdhub/pull/1104#discussion_r4248386398 at internal/models/types/network.go:132.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

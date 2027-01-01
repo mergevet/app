@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-catalog-install-missing-cwd-and-runid",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "catalog-install-missing-cwd-and-runid",
+  "category": "error-handling",
+  "trigger": "user installs project scoped pack from catalog modal",
+  "guard_missing": "pass project cwd to install and handle started false without run id",
+  "root_cause": "Project-scoped pack install from the catalog modal omits cwd and run id",
+  "example": "install dialog inert with undefined run id and hidden error",
+  "fix_example": "Pass project cwd to install and handle started false without a run id",
+  "trap": "all catalog packs are global not project scoped",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "closedloop-ai/closedloop-electron",
+    "pr_number": 275,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mikeangstadt (Apache-2.0); verbatim comment not stored. Source: https://github.com/closedloop-ai/closedloop-electron/pull/275#discussion_r3373415066 at apps/desktop/src/renderer/components/features/PacksCatalog.tsx:132.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

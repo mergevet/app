@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-container-flag-takes-file",
+  "bank": "production",
+  "language": "Go",
+  "class": "container-flag-takes-file",
+  "category": "api-contract",
+  "trigger": "user passes container flag on command line",
+  "guard_missing": "define container as plain StringFlag",
+  "root_cause": "User passes the container flag on the command line",
+  "example": "container names completed or validated as paths",
+  "fix_example": "Define container as a plain StringFlag",
+  "trap": "every named flag accepts file paths",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tsuru/rpaas-operator",
+    "pr_number": 185,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/tsuru/rpaas-operator/pull/185#discussion_r2720906962 at cmd/plugin/rpaasv2/cmd/log.go:41.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

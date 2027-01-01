@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-saturated-rate-cut-misses-cases",
+  "bank": "production",
+  "language": "Rust",
+  "class": "saturated-rate-cut-misses-cases",
+  "category": "data-integrity",
+  "trigger": "BHP-limited end or BHP back to rate",
+  "guard_missing": "detect plateau in all three producer cases",
+  "root_cause": "BHP-limited end or BHP back to rate case is evaluated",
+  "example": "flag stays false and retries run out",
+  "fix_example": "Detect the plateau in all three producer cases",
+  "trap": "falling rate implies saturated cut",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sergeyfarin/ressim",
+    "pr_number": 312,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sergeyfarin (AGPL-3.0); verbatim comment not stored. Source: https://github.com/sergeyfarin/ressim/pull/312#discussion_r5100664721 at src/lib/ressim/src/impes/pressure.rs:505.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

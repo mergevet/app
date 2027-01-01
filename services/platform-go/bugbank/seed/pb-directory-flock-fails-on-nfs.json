@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-directory-flock-fails-on-nfs",
+  "bank": "production",
+  "language": "Go",
+  "class": "directory-flock-fails-on-nfs",
+  "category": "concurrency",
+  "trigger": "state directory on nfs mount using server side locking",
+  "guard_missing": "use dedicated per namespace lock file opened read write",
+  "root_cause": "State directory is on an NFS mount using server-side locking",
+  "example": "state writes and deletes fail on nfs mounted state directory",
+  "fix_example": "Use a dedicated per-namespace lock file opened read-write",
+  "trap": "linux allows opening a directory writable for exclusive flock",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "qbee-io/qbee-agent",
+    "pr_number": 208,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/qbee-io/qbee-agent/pull/208#discussion_r4945934454 at app/utils/state/files.go:160.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

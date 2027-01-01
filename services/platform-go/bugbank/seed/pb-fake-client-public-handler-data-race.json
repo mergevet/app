@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fake-client-public-handler-data-race",
+  "bank": "production",
+  "language": "Go",
+  "class": "fake-client-public-handler-data-race",
+  "category": "concurrency",
+  "trigger": "test sets view func while concurrent view call reads it",
+  "guard_missing": "keep handler unexported and update through locked setter",
+  "root_cause": "Test sets the view func while a concurrent view call reads it",
+  "example": "race detector flags view handler assignment in parallel tests",
+  "fix_example": "Keep the handler unexported and update through a locked setter",
+  "trap": "tests always set handlers before any goroutine starts",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aptos-labs/aptos-go-sdk",
+    "pr_number": 219,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/aptos-labs/aptos-go-sdk/pull/219#discussion_r3496770873 at v2/testutil/fake_client.go:35.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

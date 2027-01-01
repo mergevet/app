@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-migration-message-reports-zero-for-nil",
+  "bank": "production",
+  "language": "Go",
+  "class": "migration-message-reports-zero-for-nil",
+  "category": "error-handling",
+  "trigger": "fresh database migrates with nil current version state",
+  "guard_missing": "handle nil version explicitly with new database wording",
+  "root_cause": "Fresh database migrates with nil current-version state, reporting version zero",
+  "example": "success output claims migration started from version zero",
+  "fix_example": "Handle nil version explicitly with new-database wording",
+  "trap": "nil version reported as zero intentionally in all messages",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "huangsam/hotspot",
+    "pr_number": 23,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/huangsam/hotspot/pull/23#discussion_r2552715244 at internal/iocache/analysis_migrate.go:156.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

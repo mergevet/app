@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-broad-catch-uses-working-tree-fallback",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "broad-catch-uses-working-tree-fallback",
+  "category": "error-handling",
+  "trigger": "any git show failure caught as missing origin main",
+  "guard_missing": "narrow catch to specific precondition error class",
+  "root_cause": "Any git show failure is caught as missing origin main and falls back to the working tree",
+  "example": "corrupt git object silently uses wrong config on daemon",
+  "fix_example": "Narrow the catch to the specific missing-ref precondition error",
+  "trap": "fallback only on missing origin ref",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "roblambell/ninthwave",
+    "pr_number": 685,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by roblambell (Apache-2.0); verbatim comment not stored. Source: https://github.com/roblambell/ninthwave/pull/685#discussion_r3103927765 at core/config.ts:229.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

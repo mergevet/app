@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unknown-directive-reconstruction-drops-brackets",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unknown-directive-reconstruction-drops-brackets",
+  "category": "data-integrity",
+  "trigger": "container directive with bracket content reconstructed with space syntax",
+  "guard_missing": "store original line text or rebuild bracket syntax",
+  "root_cause": "Container directive with bracket content is reconstructed using space syntax",
+  "example": "unknown directive pass-through renders args as plain text",
+  "fix_example": "Store the original line text or rebuild the bracket syntax",
+  "trap": "unknown directives appear only in space syntax",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rwdocs/rw",
+    "pr_number": 56,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rwdocs/rw/pull/56#discussion_r2726436304 at crates/rw-renderer/src/directive/processor.rs:311.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

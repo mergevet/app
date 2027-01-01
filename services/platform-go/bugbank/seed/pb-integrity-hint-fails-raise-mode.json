@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-integrity-hint-fails-raise-mode",
+  "bank": "production",
+  "language": "Python",
+  "class": "integrity-hint-fails-raise-mode",
+  "category": "error-handling",
+  "trigger": "raise mode integrity check on grid with short line hint",
+  "guard_missing": "keep hints as warnings only report real inconsistencies",
+  "root_cause": "Raise-mode integrity check fails on a grid with a short-line hint",
+  "example": "valid ding0 test grid fails integrity check with value error",
+  "fix_example": "Keep hints as warnings and report only real inconsistencies",
+  "trap": "raise mode only escalates genuine inconsistencies",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openego/eDisGo",
+    "pr_number": 876,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by joda9 (AGPL-3.0); verbatim comment not stored. Source: https://github.com/openego/eDisGo/pull/876#discussion_r4514302684 at edisgo/network/topology.py:3281.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

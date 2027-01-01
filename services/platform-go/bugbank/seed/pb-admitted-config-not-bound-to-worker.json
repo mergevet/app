@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-admitted-config-not-bound-to-worker",
+  "bank": "production",
+  "language": "Python",
+  "class": "admitted-config-not-bound-to-worker",
+  "category": "concurrency",
+  "trigger": "settings edited while admitted job waits for dispatch slot",
+  "guard_missing": "pass admitted snapshot into worker run instead rereading settings",
+  "root_cause": "Settings are edited while the admitted job waits for a dispatch slot",
+  "example": "job records show 1024 while saved eval records 2048",
+  "fix_example": "Pass the admitted snapshot into the worker run instead of rereading settings",
+  "trap": "settings edited only while no jobs are queued",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bandr-ai/opentrain",
+    "pr_number": 109,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Alex-Hunterz (Apache-2.0); verbatim comment not stored. Source: https://github.com/bandr-ai/opentrain/pull/109#discussion_r4873435738 at src/opentrain/kernel/tools/data.py:399.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

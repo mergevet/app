@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pre-1970-date-truncated-to-zero",
+  "bank": "production",
+  "language": "Rust",
+  "class": "pre-1970-date-truncated-to-zero",
+  "category": "data-integrity",
+  "trigger": "episode aired before nineteen seventy encoded with unsigned seconds",
+  "guard_missing": "use signed seconds and keep missing date as option",
+  "root_cause": "Episode aired before nineteen seventy is encoded with unsigned seconds",
+  "example": "iphone shows january first nineteen seventy for older episode",
+  "fix_example": "Use signed seconds and keep missing dates as an option",
+  "trap": "air dates are always after nineteen seventy so zero is unused",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "marcusbandit/Anibeam",
+    "pr_number": 2339,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by marcusbandit (GPL-3.0); verbatim comment not stored. Source: https://github.com/marcusbandit/Anibeam/pull/2339#discussion_r5112341117 at crates/contract/src/records.rs:381.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

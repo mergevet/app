@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-restart-passes-nil-runner-check",
+  "bank": "production",
+  "language": "Go",
+  "class": "stale-restart-passes-nil-runner-check",
+  "category": "concurrency",
+  "trigger": "old backoff fires after replacement crash cleared runner pointer",
+  "guard_missing": "compare restart generation token before restarting",
+  "root_cause": "Old backoff timer fires after a replacement crash cleared the runner pointer",
+  "example": "superseded restart bypasses newer backoff and generation",
+  "fix_example": "Compare a restart generation token before restarting",
+  "trap": "restarts serialized under single mutex token",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "robbyt/go-supervisor",
+    "pr_number": 142,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/robbyt/go-supervisor/pull/142#discussion_r3324588084 at runnables/httpcluster/runner.go:758.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

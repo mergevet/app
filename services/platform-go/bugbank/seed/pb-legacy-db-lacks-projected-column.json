@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-legacy-db-lacks-projected-column",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "legacy-db-lacks-projected-column",
+  "category": "data-integrity",
+  "trigger": "projection selects user_id from legacy sidecar db lacking column",
+  "guard_missing": "migrate legacy db or select null alias when absent",
+  "root_cause": "Projection selects user_id from a legacy sidecar database that lacks the column",
+  "example": "upgrade stops agent session sync with no such column",
+  "fix_example": "Migrate the legacy database or select a null alias when absent",
+  "trap": "legacy db schema patched in another migration",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "closedloop-ai/closedloop-electron",
+    "pr_number": 274,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shafty023 (Apache-2.0); verbatim comment not stored. Source: https://github.com/closedloop-ai/closedloop-electron/pull/274#discussion_r3367920956 at apps/desktop/src/main/agent-session-sync-service.ts:938.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

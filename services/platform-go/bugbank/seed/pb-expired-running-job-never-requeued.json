@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-expired-running-job-never-requeued",
+  "bank": "production",
+  "language": "Python",
+  "class": "expired-running-job-never-requeued",
+  "category": "resource-lifecycle",
+  "trigger": "worker crash leaves running key until timeout with no reaper",
+  "guard_missing": "re-enqueue jobs whose visibility timeout elapsed",
+  "root_cause": "Worker crash leaves the running key until timeout and no reaper requeues the job",
+  "example": "crashed worker loses queued job permanently",
+  "fix_example": "Re-enqueue jobs whose visibility timeout has elapsed",
+  "trap": "jobs acked only after success and timeout reaper",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rohitdash08/FinMind",
+    "pr_number": 1078,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/rohitdash08/FinMind/pull/1078#discussion_r3318474994 at packages/backend/app/services/jobs.py:186.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

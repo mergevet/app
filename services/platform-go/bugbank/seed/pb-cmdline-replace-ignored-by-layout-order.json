@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cmdline-replace-ignored-by-layout-order",
+  "bank": "production",
+  "language": "Go",
+  "class": "cmdline-replace-ignored-by-layout-order",
+  "category": "data-integrity",
+  "trigger": "console replaced with reordered list on existing uki",
+  "guard_missing": "preserve requested order through layout reconstruction",
+  "root_cause": "Console is replaced with a reordered list on an existing UKI",
+  "example": "rebuilt command line keeps original console order after replacement",
+  "fix_example": "Preserve the requested order through layout reconstruction",
+  "trap": "layout exact match placement honours newly requested argument order",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/azure-linux-image-tools",
+    "pr_number": 973,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/azure-linux-image-tools/pull/973#discussion_r4498638658 at toolkit/tools/pkg/imagecustomizerlib/bootcustomizer.go:416.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

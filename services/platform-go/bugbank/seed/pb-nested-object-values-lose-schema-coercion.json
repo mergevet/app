@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nested-object-values-lose-schema-coercion",
+  "bank": "production",
+  "language": "Python",
+  "class": "nested-object-values-lose-schema-coercion",
+  "category": "api-contract",
+  "trigger": "tool param object includes nested boolean or number field as string",
+  "guard_missing": "coerce nested dict values using object properties schema",
+  "root_cause": "Tool param object includes a nested boolean or number field as a string",
+  "example": "string true sent to api where nested boolean expected",
+  "fix_example": "Coerce nested dict values using the object properties schema",
+  "trap": "mcp client always sends nested values already typed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dmeiser/nextdns-mcp",
+    "pr_number": 103,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/dmeiser/nextdns-mcp/pull/103#discussion_r3532036444 at src/nextdns_mcp/server.py:248.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

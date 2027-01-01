@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-redis-response-missing-request-id-match",
+  "bank": "production",
+  "language": "Go",
+  "class": "redis-response-missing-request-id-match",
+  "category": "concurrency",
+  "trigger": "two app services issue command requests concurrently",
+  "guard_missing": "subscribe per request id topic or ignore non matching ids",
+  "root_cause": "Two app services issue command requests concurrently over one Redis connection",
+  "example": "service receives response destined to another app service",
+  "fix_example": "Subscribe per request-id topic or ignore non-matching ids",
+  "trap": "shared response topic receives only one subscriber at a time",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "edgexfoundry/go-mod-messaging",
+    "pr_number": 178,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lenny-goodell (Apache-2.0); verbatim comment not stored. Source: https://github.com/edgexfoundry/go-mod-messaging/pull/178#discussion_r994883259 at clients/redis/command.go:122.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

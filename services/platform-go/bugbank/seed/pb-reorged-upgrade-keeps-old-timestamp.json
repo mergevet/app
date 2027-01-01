@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-reorged-upgrade-keeps-old-timestamp",
+  "bank": "production",
+  "language": "Go",
+  "class": "reorged-upgrade-keeps-old-timestamp",
+  "category": "data-integrity",
+  "trigger": "block with upgrade is reverted and same tx lands in replacement",
+  "guard_missing": "update timestamp when upgrade tx hash already matches entry",
+  "root_cause": "Block with an upgrade is reverted and the same tx lands in the replacement",
+  "example": "upgraded entry keeps timestamp of reverted block after reorg",
+  "fix_example": "Update the timestamp when the upgrade tx hash already matches an entry",
+  "trap": "reorged transactions never reappear in replacement canonical block",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klever-io/klever-go",
+    "pr_number": 265,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by RomuloSiebra (GPL-3.0); verbatim comment not stored. Source: https://github.com/klever-io/klever-go/pull/265#discussion_r5023915341 at indexer/common.go:1018.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

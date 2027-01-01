@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-namespace-interpolated-into-shell-command",
+  "bank": "production",
+  "language": "Rust",
+  "class": "namespace-interpolated-into-shell-command",
+  "category": "security",
+  "trigger": "namespace argument contains shell metacharacters passed to create namespace",
+  "guard_missing": "invoke command directly with argument list no shell",
+  "root_cause": "Namespace argument containing shell metacharacters is passed to create namespace",
+  "example": "crafted namespace name executes arbitrary shell commands",
+  "fix_example": "Invoke the command directly with an argument list and no shell",
+  "trap": "namespace names already validated as dns labels before use",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OtowoOrg/Stellar-K8s",
+    "pr_number": 291,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/OtowoOrg/Stellar-K8s/pull/291#discussion_r2983852474 at src/main.rs:199.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

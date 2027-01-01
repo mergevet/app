@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zombie-reaper-stops-silently-on-error",
+  "bank": "production",
+  "language": "Go",
+  "class": "zombie-reaper-stops-silently-on-error",
+  "category": "error-handling",
+  "trigger": "peek zombie returns unexpected error and reaper exits silently",
+  "guard_missing": "log unexpected reaper error for diagnosis",
+  "root_cause": "Reaper exits silently when the zombie peek returns an unexpected error",
+  "example": "orphan reaping disabled with no operational signal",
+  "fix_example": "Log unexpected reaper errors so diagnosis remains possible",
+  "trap": "error means no zombies and loop restarts",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mittwald/mittnite",
+    "pr_number": 107,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/mittwald/mittnite/pull/107#discussion_r3588679615 at pkg/proc/reaper_linux.go:66.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

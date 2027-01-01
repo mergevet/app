@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-template-default-changes-break-existing-workspaces",
+  "bank": "production",
+  "language": "Go",
+  "class": "template-default-changes-break-existing-workspaces",
+  "category": "data-integrity",
+  "trigger": "template default security context changed while overrides locked false",
+  "guard_missing": "count those lock defaults as constraint changes and warn",
+  "root_cause": "Template default security context changed while overrides are locked false",
+  "example": "existing workspace edits rejected at next save with no template warning",
+  "fix_example": "Count those locked defaults as constraint changes and warn",
+  "trap": "template update warning covers every pinned workspace default",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jupyter-infra/jupyter-k8s",
+    "pr_number": 510,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by andrii-i (MIT); verbatim comment not stored. Source: https://github.com/jupyter-infra/jupyter-k8s/pull/510#discussion_r4543508657 at internal/webhook/v1alpha1/template_webhook.go:217.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

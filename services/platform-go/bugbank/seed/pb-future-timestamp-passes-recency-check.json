@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-future-timestamp-passes-recency-check",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "future-timestamp-passes-recency-check",
+  "category": "data-integrity",
+  "trigger": "future-dated source timestamp makes age negative below recency threshold",
+  "guard_missing": "reject timestamps beyond small clock-skew window",
+  "root_cause": "Future-dated source timestamp yields negative age that passes the recency threshold check",
+  "example": "transcript dated next year treated active and advances sync cursor",
+  "fix_example": "Reject timestamps beyond a small clock-skew window before the recency comparison",
+  "trap": "timestamps validated upstream or skew bounded",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "closedloop-ai/closedloop-electron",
+    "pr_number": 277,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shafty023 (Apache-2.0); verbatim comment not stored. Source: https://github.com/closedloop-ai/closedloop-electron/pull/277#discussion_r3367914418 at apps/desktop/src/main/collectors/import-session.ts:130.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

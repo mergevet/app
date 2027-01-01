@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-ticket-updates-serialize-as-null",
+  "bank": "production",
+  "language": "Go",
+  "class": "empty-ticket-updates-serialize-as-null",
+  "category": "api-contract",
+  "trigger": "contract has no ticket updates and handler returns nil slice",
+  "guard_missing": "return empty non nil slice to secure json",
+  "root_cause": "Contract has no ticket updates and the handler returns a nil slice",
+  "example": "ticket updates endpoints return null body instead of empty array",
+  "fix_example": "Return an empty non-nil slice to secure the JSON",
+  "trap": "encoding json renders nil slice as empty array",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "baking-bad/bcdhub",
+    "pr_number": 1109,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by k-karuna (MIT); verbatim comment not stored. Source: https://github.com/baking-bad/bcdhub/pull/1109#discussion_r4375850468 at cmd/api/handlers/tickets.go:177.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

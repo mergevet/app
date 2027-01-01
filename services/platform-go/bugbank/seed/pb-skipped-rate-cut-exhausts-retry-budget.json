@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-skipped-rate-cut-exhausts-retry-budget",
+  "bank": "production",
+  "language": "Rust",
+  "class": "skipped-rate-cut-exhausts-retry-budget",
+  "category": "error-handling",
+  "trigger": "removing crossing cut leaves rate near limit so retries expire",
+  "guard_missing": "halve timestep stronger or reset retry scale on switch",
+  "root_cause": "Removing the crossing cut leaves the rate near its limit, so retries expire before a transient state is reached",
+  "example": "rate-to-bhp switch stops at target instead of transient",
+  "fix_example": "Halve the timestep harder or reset the retry scale when switching",
+  "trap": "retry factor halves fast enough without cut",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sergeyfarin/ressim",
+    "pr_number": 312,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sergeyfarin (AGPL-3.0); verbatim comment not stored. Source: https://github.com/sergeyfarin/ressim/pull/312#discussion_r5096146201 at src/lib/ressim/src/impes/pressure.rs:497.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

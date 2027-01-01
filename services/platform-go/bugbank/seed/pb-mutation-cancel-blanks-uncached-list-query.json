@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mutation-cancel-blanks-uncached-list-query",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "mutation-cancel-blanks-uncached-list-query",
+  "category": "ui-state",
+  "trigger": "mutation success cancels unrelated uncached list query without refetch",
+  "guard_missing": "restart canceled queries lacking cached data",
+  "root_cause": "Mutation success cancels an unrelated uncached list query without triggering a refetch",
+  "example": "back navigation leaves users list permanently empty",
+  "fix_example": "Restart canceled queries that have no cached data",
+  "trap": "query cache always has fallback data",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "RedHatInsights/insights-rbac-ui",
+    "pr_number": 2488,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by karelhala (Apache-2.0); verbatim comment not stored. Source: https://github.com/RedHatInsights/insights-rbac-ui/pull/2488#discussion_r4522979984 at src/shared/data/queries/users.ts:765.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

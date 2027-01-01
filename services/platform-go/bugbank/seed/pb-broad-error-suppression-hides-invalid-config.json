@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-broad-error-suppression-hides-invalid-config",
+  "bank": "production",
+  "language": "Go",
+  "class": "broad-error-suppression-hides-invalid-config",
+  "category": "error-handling",
+  "trigger": "validation error suppressed for whole config not just git path",
+  "guard_missing": "suppress only git path resolution errors",
+  "root_cause": "Config validation error is suppressed for the whole config instead of only the git path",
+  "example": "invalid output format passes setup then panics later",
+  "fix_example": "Suppress only git path resolution errors and surface other validation failures",
+  "trap": "command accepts no user configuration",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "huangsam/hotspot",
+    "pr_number": 56,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/huangsam/hotspot/pull/56#discussion_r3144920999 at cmd/root.go:171.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

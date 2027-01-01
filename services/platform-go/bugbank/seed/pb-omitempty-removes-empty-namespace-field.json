@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-omitempty-removes-empty-namespace-field",
+  "bank": "production",
+  "language": "Go",
+  "class": "omitempty-removes-empty-namespace-field",
+  "category": "api-contract",
+  "trigger": "cluster scoped ui context serialized in tool response",
+  "guard_missing": "preserve namespace field or version response change explicitly",
+  "root_cause": "Cluster-scoped UI context is serialized in the tool response with an empty namespace",
+  "example": "namespace key missing from cluster scoped ui context json",
+  "fix_example": "Preserve the namespace field or version the response change explicitly",
+  "trap": "consumers treat missing namespace same as empty string",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rancher/rancher-ai-mcp",
+    "pr_number": 201,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rancher/rancher-ai-mcp/pull/201#discussion_r4512185772 at pkg/response/response.go:15.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

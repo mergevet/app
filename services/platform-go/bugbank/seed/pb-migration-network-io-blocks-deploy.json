@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-migration-network-io-blocks-deploy",
+  "bank": "production",
+  "language": "Python",
+  "class": "migration-network-io-blocks-deploy",
+  "category": "data-integrity",
+  "trigger": "deploy runs image check migration over thousands of food rows",
+  "guard_missing": "move url checks to management command and disable atomic",
+  "root_cause": "Deploy runs the image-check migration over thousands of food rows, holding the transaction",
+  "example": "deployment hangs past timeout while sequential head requests run",
+  "fix_example": "Move URL checks to a management command and disable atomic",
+  "trap": "migration runner limits per row network timeout to milliseconds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bounswe/bounswe2025group9",
+    "pr_number": 667,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/bounswe/bounswe2025group9/pull/667#discussion_r2554297180 at backend/foods/migrations/0012_remove_broken_image_links.py:19.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

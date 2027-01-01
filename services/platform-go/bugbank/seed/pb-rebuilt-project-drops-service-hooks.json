@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rebuilt-project-drops-service-hooks",
+  "bank": "production",
+  "language": "Go",
+  "class": "rebuilt-project-drops-service-hooks",
+  "category": "data-integrity",
+  "trigger": "restart or stop application rebuilt from container labels only",
+  "guard_missing": "load hooks from persisted application definition when rebuilding",
+  "root_cause": "Restart or stop rebuilds the application from container labels only",
+  "example": "pre stop drain hook never runs on later stop of rebuilt app",
+  "fix_example": "Load hooks from the persisted application definition when rebuilding",
+  "trap": "container labels always carry full compose hook definitions",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OrcaCD/orca-cd",
+    "pr_number": 714,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by alex289 (MIT); verbatim comment not stored. Source: https://github.com/OrcaCD/orca-cd/pull/714#discussion_r5025105765 at backend/internal/agent/docker/service_actions.go:27.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

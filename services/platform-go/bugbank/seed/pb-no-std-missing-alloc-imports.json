@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-no-std-missing-alloc-imports",
+  "bank": "production",
+  "language": "Rust",
+  "class": "no-std-missing-alloc-imports",
+  "category": "api-contract",
+  "trigger": "crate compiled with no std attribute enabled",
+  "guard_missing": "add explicit alloc imports for string vec and format usage",
+  "root_cause": "Crate is compiled with the no_std attribute enabled",
+  "example": "no std build fails on modules relying on std prelude",
+  "fix_example": "Add explicit alloc imports for String, Vec, and format usage",
+  "trap": "alloc crate brings string and vec into scope without imports",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "o1-labs/mina-multi-sig",
+    "pr_number": 101,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/o1-labs/mina-multi-sig/pull/101#discussion_r2635271619 at frost-bluepallas/src/lib.rs:19.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

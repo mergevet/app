@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-describe-failure-permanently-blocks-operations",
+  "bank": "production",
+  "language": "Go",
+  "class": "describe-failure-permanently-blocks-operations",
+  "category": "error-handling",
+  "trigger": "provider describe rpc fails once during init",
+  "guard_missing": "retry describe or allow clearing uncertain state in tool",
+  "root_cause": "Provider describe RPC fails once during init, permanently blocking operations",
+  "example": "every later clean get and init blocked until manual record deletion",
+  "fix_example": "Retry describe or allow clearing uncertain state in the tool",
+  "trap": "describe failures are transient and clear on next command",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "complytime/complyctl",
+    "pr_number": 991,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by hbraswelrh (Apache-2.0); verbatim comment not stored. Source: https://github.com/complytime/complyctl/pull/991#discussion_r4846929423 at pkg/provider/client.go:240.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

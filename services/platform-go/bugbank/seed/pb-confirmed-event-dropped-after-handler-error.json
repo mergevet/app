@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-confirmed-event-dropped-after-handler-error",
+  "bank": "production",
+  "language": "Go",
+  "class": "confirmed-event-dropped-after-handler-error",
+  "category": "error-handling",
+  "trigger": "non-zero delay path removes event before handler fails",
+  "guard_missing": "retry handler failures or surface error to listener",
+  "root_cause": "Non-zero delay path removes the event before the handler fails",
+  "example": "confirmed deposit event lost until external restart",
+  "fix_example": "Retry handler failures or surface the error to the listener",
+  "trap": "poller reinserts event on reactor error",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "layer-3/nitrolite",
+    "pr_number": 832,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ihsraham (MIT); verbatim comment not stored. Source: https://github.com/layer-3/nitrolite/pull/832#discussion_r3374006427 at pkg/blockchain/evm/confirmation_gate.go:248.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

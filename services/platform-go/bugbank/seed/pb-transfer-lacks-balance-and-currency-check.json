@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-transfer-lacks-balance-and-currency-check",
+  "bank": "production",
+  "language": "Python",
+  "class": "transfer-lacks-balance-and-currency-check",
+  "category": "data-integrity",
+  "trigger": "transfer debits source without available balance or currency validation",
+  "guard_missing": "verify sufficient funds and matching currency before mutation",
+  "root_cause": "Transfer debits the source without checking available balance or matching currency",
+  "example": "cash account overdrawn to negative arbitrary balance",
+  "fix_example": "Verify sufficient funds and matching currency before mutating balances",
+  "trap": "repository layer enforces balance and currency invariants",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rohitdash08/FinMind",
+    "pr_number": 1085,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/rohitdash08/FinMind/pull/1085#discussion_r3318673280 at packages/backend/app/services/accounts.py:99.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

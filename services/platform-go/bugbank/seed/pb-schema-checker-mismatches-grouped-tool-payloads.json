@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-schema-checker-mismatches-grouped-tool-payloads",
+  "bank": "production",
+  "language": "Python",
+  "class": "schema-checker-mismatches-grouped-tool-payloads",
+  "category": "api-contract",
+  "trigger": "validate schema script runs manage logs download grouped tool",
+  "guard_missing": "validate tool level wrapper schema instead of openapi response",
+  "root_cause": "Validate-schema script runs manage logs download, a grouped tool",
+  "example": "e2e schema validation reports errors for csv download tool",
+  "fix_example": "Validate the tool-level wrapper schema instead of the OpenAPI response",
+  "trap": "grouped tools return raw openapi json response body",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dmeiser/nextdns-mcp",
+    "pr_number": 101,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/dmeiser/nextdns-mcp/pull/101#discussion_r3488600333 at scripts/validate_schema.py:266.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

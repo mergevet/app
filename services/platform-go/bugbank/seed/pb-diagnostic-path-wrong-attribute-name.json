@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-diagnostic-path-wrong-attribute-name",
+  "bank": "production",
+  "language": "Go",
+  "class": "diagnostic-path-wrong-attribute-name",
+  "category": "api-contract",
+  "trigger": "diagnostic attached to database path while schema field database_name",
+  "guard_missing": "reference root attribute name matching schema",
+  "root_cause": "Diagnostic references a database attribute path while the schema field is database_name",
+  "example": "warning shows on wrong field or without attribute",
+  "fix_example": "Reference the root attribute name matching the schema",
+  "trap": "sdk falls back to resource-level diagnostics",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ClickHouse/terraform-provider-clickhousedbops",
+    "pr_number": 213,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/ClickHouse/terraform-provider-clickhousedbops/pull/213#discussion_r3437437316 at pkg/resource/grantprivilege/grantprivilege.go:248.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

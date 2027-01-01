@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-effective-name-drops-verbatim-id-fallback",
+  "bank": "production",
+  "language": "Go",
+  "class": "effective-name-drops-verbatim-id-fallback",
+  "category": "api-contract",
+  "trigger": "target has padded id with omitted or blank name",
+  "guard_missing": "resolve name once via effective name accessor",
+  "root_cause": "Target has a padded id with an omitted or blank name",
+  "example": "evaluator uses raw untrimmed name and mismatches target",
+  "fix_example": "Resolve the name once via the effective-name accessor",
+  "trap": "target names always explicit and unpadded",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "complytime/complyctl",
+    "pr_number": 1012,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by marcusburghardt (Apache-2.0); verbatim comment not stored. Source: https://github.com/complytime/complyctl/pull/1012#discussion_r4873840863 at cmd/complyctl/cli/scan.go:619.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

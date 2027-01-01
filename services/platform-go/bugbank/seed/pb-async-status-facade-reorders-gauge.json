@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-async-status-facade-reorders-gauge",
+  "bank": "production",
+  "language": "Go",
+  "class": "async-status-facade-reorders-gauge",
+  "category": "concurrency",
+  "trigger": "stall clear and next stall transition are published quickly",
+  "guard_missing": "pass synchronous status metrics handler for stall transitions",
+  "root_cause": "Stall clear and next stall transition are published quickly, reordering gauges",
+  "example": "delayed clear overwrites later stall leaving exported gauge wrong",
+  "fix_example": "Pass a synchronous status metrics handler for stall transitions",
+  "trap": "facade preserves update order across independent goroutines per call",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klever-io/klever-go",
+    "pr_number": 266,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/klever-io/klever-go/pull/266#discussion_r5022378950 at cmd/node/startup.go:749.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

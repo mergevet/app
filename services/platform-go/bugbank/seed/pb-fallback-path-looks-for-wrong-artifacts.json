@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fallback-path-looks-for-wrong-artifacts",
+  "bank": "production",
+  "language": "Python",
+  "class": "fallback-path-looks-for-wrong-artifacts",
+  "category": "error-handling",
+  "trigger": "visualization runs on standard modelbridge workspace output",
+  "guard_missing": "use runs test directory and regression model pickle file",
+  "root_cause": "Visualization runs on the standard ModelBridge workspace output",
+  "example": "fallback prediction branch never finds model on any standard workspace",
+  "fix_example": "Use the runs test directory and regression model pickle file",
+  "trap": "modelbridge writes evaluation results under eval directory",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aistairc/aiaccel",
+    "pr_number": 515,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/aistairc/aiaccel/pull/515#discussion_r3143431472 at examples/hpo/modelbridge/visualization.py:480.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

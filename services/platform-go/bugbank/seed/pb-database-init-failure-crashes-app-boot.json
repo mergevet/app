@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-database-init-failure-crashes-app-boot",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "database-init-failure-crashes-app-boot",
+  "category": "error-handling",
+  "trigger": "pglite create throws during boot without try catch",
+  "guard_missing": "catch init failure and latch degraded monitor state",
+  "root_cause": "PGlite create throws during boot without a try/catch, crashing application startup",
+  "example": "corrupt pgdata directory crashes desktop app at startup",
+  "fix_example": "Catch initialization failure and latch a degraded monitor state",
+  "trap": "boot wraps all subsystem initialization safely",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "closedloop-ai/closedloop-electron",
+    "pr_number": 275,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by thadeusb (Apache-2.0); verbatim comment not stored. Source: https://github.com/closedloop-ai/closedloop-electron/pull/275#discussion_r3373217925 at apps/desktop/src/main/app.ts:751.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

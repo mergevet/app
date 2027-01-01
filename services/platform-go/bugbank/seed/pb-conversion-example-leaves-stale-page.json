@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-conversion-example-leaves-stale-page",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "conversion-example-leaves-stale-page",
+  "category": "ui-state",
+  "trigger": "wizard closes on success without navigating to v2 overview",
+  "guard_missing": "redirect to v2 overview after successful conversion",
+  "root_cause": "Wizard closes on success without navigating to the v2 overview",
+  "example": "tenant conversion completes while user stays on stale v1 page",
+  "fix_example": "Redirect to the v2 overview after a successful conversion",
+  "trap": "host invalidates caches on wizard close",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "RedHatInsights/insights-rbac-ui",
+    "pr_number": 2472,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by riccardo-forina (Apache-2.0); verbatim comment not stored. Source: https://github.com/RedHatInsights/insights-rbac-ui/pull/2472#discussion_r4327803456 at src/federated-modules/ConversionWizard.tsx:26.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

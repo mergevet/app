@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zkapp-graphql-unimplemented",
+  "bank": "production",
+  "language": "Rust",
+  "class": "zkapp-graphql-unimplemented",
+  "category": "api-contract",
+  "trigger": "signature serialized for ZkApp transaction",
+  "guard_missing": "implement zkApp branch or return Result",
+  "root_cause": "Signature is serialized for a ZkApp transaction",
+  "example": "panic via unimplemented in graphql conversion",
+  "fix_example": "Implement the zkApp branch or return Result",
+  "trap": "zkApp payloads unsupported by envelope",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "o1-labs/mina-multi-sig",
+    "pr_number": 123,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/o1-labs/mina-multi-sig/pull/123#discussion_r2731069894 at frost-bluepallas/src/transactions.rs:133.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

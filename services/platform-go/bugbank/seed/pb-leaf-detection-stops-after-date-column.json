@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-leaf-detection-stops-after-date-column",
+  "bank": "production",
+  "language": "Python",
+  "class": "leaf-detection-stops-after-date-column",
+  "category": "data-integrity",
+  "trigger": "partition columns list continues after date level with stray subfolder",
+  "guard_missing": "continue descending until no further partition levels remain",
+  "root_cause": "Partition columns list continues after the date level with a stray subfolder",
+  "example": "day folder saved as leaf with missing region columns",
+  "fix_example": "Continue descending until no further partition levels remain",
+  "trap": "date column is always the final partition level",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NVIDIA/cudf-spark-benchmarks",
+    "pr_number": 295,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gerashegalov (Apache-2.0); verbatim comment not stored. Source: https://github.com/NVIDIA/cudf-spark-benchmarks/pull/295#discussion_r4344268921 at nds/nds_power.py:334.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

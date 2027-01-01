@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-wayland-open-skips-monitor-list",
+  "bank": "production",
+  "language": "Rust",
+  "class": "wayland-open-skips-monitor-list",
+  "category": "ui-state",
+  "trigger": "first panel open on wayland with no click sentinel",
+  "guard_missing": "try available monitors before requiring a real click",
+  "root_cause": "First panel open on Wayland with no click sentinel",
+  "example": "panel monitor resolution fails when opened without a click",
+  "fix_example": "Try available monitors before requiring a real click",
+  "trap": "primary monitor returns a value on wayland before window map",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "osirison/proton-drive-sync-engine",
+    "pr_number": 396,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by osirison (Apache-2.0); verbatim comment not stored. Source: https://github.com/osirison/proton-drive-sync-engine/pull/396#discussion_r4000817913 at gui/src-tauri/src/panel.rs:874.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

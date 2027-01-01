@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unresolved-user-pk-passed-as-none",
+  "bank": "production",
+  "language": "Python",
+  "class": "unresolved-user-pk-passed-as-none",
+  "category": "security",
+  "trigger": "anonymous or service request reaches endpoints not using resolve user",
+  "guard_missing": "apply resolve user helper to remaining user pk call sites",
+  "root_cause": "Anonymous or service requests reach endpoints that skip the resolve-user helper",
+  "example": "run oed validation records owner none for service initiated requests",
+  "fix_example": "Apply the resolve-user helper to remaining user-pk call sites",
+  "trap": "all authenticated request users always have non null pk",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OasisLMF/OasisPlatform",
+    "pr_number": 1540,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by vinulw (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/OasisLMF/OasisPlatform/pull/1540#discussion_r4828415870 at src/server/oasisapi/portfolios/v2_api/viewsets.py:267.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

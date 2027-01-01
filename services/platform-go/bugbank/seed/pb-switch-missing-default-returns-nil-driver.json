@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-switch-missing-default-returns-nil-driver",
+  "bank": "production",
+  "language": "Go",
+  "class": "switch-missing-default-returns-nil-driver",
+  "category": "error-handling",
+  "trigger": "unsupported backend reaches build driver and returns nil nil",
+  "guard_missing": "add default case returning unsupported backend error",
+  "root_cause": "Unsupported backend reaches build driver and returns nil, nil",
+  "example": "misconfigured backend string panics during migration build",
+  "fix_example": "Add a default case returning an unsupported backend error",
+  "trap": "backend validated before this function always",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "huangsam/hotspot",
+    "pr_number": 23,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/huangsam/hotspot/pull/23#discussion_r2552715247 at internal/iocache/analysis_migrate.go:110.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

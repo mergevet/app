@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-frame-only-dereferences-unset-source",
+  "bank": "production",
+  "language": "Python",
+  "class": "frame-only-dereferences-unset-source",
+  "category": "error-handling",
+  "trigger": "frame only run against output manager without data writing",
+  "guard_missing": "guard optional source attribute or require supports data writing",
+  "root_cause": "Frame-only run against the output manager dereferences an unset source attribute",
+  "example": "reproduced crash attribute error on missing source during progress",
+  "fix_example": "Guard the optional source attribute or require supports-data-writing",
+  "trap": "source always assigned before frame only handling",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GoogleCloudPlatform/market-data-transcoder",
+    "pr_number": 273,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mservidio (Apache-2.0); verbatim comment not stored. Source: https://github.com/GoogleCloudPlatform/market-data-transcoder/pull/273#discussion_r3949943004 at transcoder/Transcoder.py:242.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

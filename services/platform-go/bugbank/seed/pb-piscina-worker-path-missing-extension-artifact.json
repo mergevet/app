@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-piscina-worker-path-missing-extension-artifact",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "piscina-worker-path-missing-extension-artifact",
+  "category": "error-handling",
+  "trigger": "dev server runs code eval worker from source tree without built js",
+  "guard_missing": "point pool at built artifact path or resolve per runtime strategy",
+  "root_cause": "Dev server runs the code-eval worker from the source tree without built JS",
+  "example": "code evaluation fails to load worker file in development",
+  "fix_example": "Point the pool at the built artifact path or resolve per runtime",
+  "trap": "build step always emits js next to ts before start",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "RongDuJiKsp/napflow",
+    "pr_number": 40,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/RongDuJiKsp/napflow/pull/40#discussion_r3187417869 at apps/server/src/apps/runtime/core/workflow/nodes/code-eval.ts:23.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

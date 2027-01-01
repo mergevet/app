@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-variable-expansion-truncated-in-cmdline",
+  "bank": "production",
+  "language": "Go",
+  "class": "variable-expansion-truncated-in-cmdline",
+  "category": "api-contract",
+  "trigger": "unrelated update to uki command line containing console variable",
+  "guard_missing": "use parse kernel cmdline args rejecting unsupported expansions",
+  "root_cause": "Unrelated update to a UKI command line containing a console variable",
+  "example": "console assignment silently becomes empty during cmdline update",
+  "fix_example": "Parse kernel cmdline args and reject unsupported expansions",
+  "trap": "parse command line args preserves shell variable expansion tokens",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/azure-linux-image-tools",
+    "pr_number": 978,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/azure-linux-image-tools/pull/978#discussion_r4543762868 at toolkit/tools/pkg/imagecustomizerlib/ukilayout.go:417.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

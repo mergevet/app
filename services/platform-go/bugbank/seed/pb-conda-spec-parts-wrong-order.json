@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-conda-spec-parts-wrong-order",
+  "bank": "production",
+  "language": "Python",
+  "class": "conda-spec-parts-wrong-order",
+  "category": "data-integrity",
+  "trigger": "conda pypi install builds spec string with extras",
+  "guard_missing": "order conda name version spec then extras",
+  "root_cause": "Conda PyPI install builds the spec string with extras out of order",
+  "example": "installed dependency line differs from repodata convention",
+  "fix_example": "Order conda name, version spec, then extras",
+  "trap": "conda parser accepts both part orders equivalently",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "conda/conda-pypi",
+    "pr_number": 469,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by danyeaw (MIT); verbatim comment not stored. Source: https://github.com/conda/conda-pypi/pull/469#discussion_r3665779011 at conda_pypi/markers.py:145.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}
