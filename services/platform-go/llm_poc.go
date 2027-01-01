@@ -373,7 +373,7 @@ func validateLlmPocScript(script string, finding AuditFinding, files []ReviewCon
 }
 
 func llmPocFabricatesModule(script, module string) bool {
-	re := regexp.MustCompile(`(?i)(sys\.modules\[|types\.moduletype|mock\.patch|monkeypatch\.setattr|\bpatch\s*\()[^\n)]*` + regexp.QuoteMeta(strings.ToLower(module)))
+	re := regexp.MustCompile(`(?i)(sys\.modules\[|types\.moduletype|mock\.patch|monkeypatch\.setattr|\bpatch\s*\()[^\n)]*\b` + regexp.QuoteMeta(strings.ToLower(module)) + `\b`)
 	for _, line := range strings.Split(script, "\n") {
 		trimmed := strings.TrimSpace(line)
 		if trimmed == "" || strings.HasPrefix(trimmed, "#") {

@@ -299,3 +299,13 @@ func TestValidateLlmPocScriptRejectsStubbingStagedRepoSibling(t *testing.T) {
 		t.Fatal("unstaged sibling stub must mark the proof stub-assisted")
 	}
 }
+
+func TestLlmPocFabricatesModuleMatchesWholeModuleName(t *testing.T) {
+	script := "import sys, types\nsys.modules['fastapi_helper'] = types.ModuleType('fastapi_helper')\n"
+	if llmPocFabricatesModule(script, "api") {
+		t.Fatal("module api must not match a stub for fastapi_helper")
+	}
+	if !llmPocFabricatesModule(script, "fastapi_helper") {
+		t.Fatal("exact module name stub must be detected")
+	}
+}

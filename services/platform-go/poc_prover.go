@@ -816,9 +816,13 @@ def _run_poc():
     except ValueError:
         mod = None
     except ModuleNotFoundError as exc:
-        print(f"Module import raised ModuleNotFoundError: {exc}")
-        print(f"VERIFORGE_POC_VERDICT:INCONCLUSIVE:module_import_error:{exc.name or 'unknown'}")
-        sys.exit(20)
+        _missing = exc.name or ""
+        if _missing and (_pkg_mod == _missing or _pkg_mod.startswith(_missing + ".")):
+            mod = None
+        else:
+            print(f"Module import raised ModuleNotFoundError: {exc}")
+            print(f"VERIFORGE_POC_VERDICT:INCONCLUSIVE:module_import_error:{exc.name or 'unknown'}")
+            sys.exit(20)
     except Exception as exc:
         print(f"Module import raised {type(exc).__name__}: {exc}")
         _detail = getattr(exc, "name", None) or ("relative_import_without_package" if "attempted relative import" in str(exc) else "")

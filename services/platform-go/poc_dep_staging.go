@@ -23,10 +23,14 @@ import (
 // unproven), so an unavailable dependency is never read as evidence the bug
 // is absent.
 const (
-	proofDepStagingMaxFiles      = 20
-	proofDepStagingMaxFileChars  = 95000
-	proofDepStagingMaxTotalChars = 380000
-	proofDepStagingTimeout       = 12 * time.Second
+	proofDepStagingMaxFiles     = 20
+	proofDepStagingMaxFileChars = 95000
+	// Leave room in the sandbox bundle for the entrypoint wrapper and the
+	// generated PoC script (each capped by maxCodingFileChars) so staged
+	// dependencies are never silently dropped by stageSandboxFiles.
+	proofDepStagingHarnessReserve = 8000
+	proofDepStagingMaxTotalChars  = maxCodingTotalChars - maxCodingFileChars - proofDepStagingHarnessReserve
+	proofDepStagingTimeout        = 12 * time.Second
 )
 
 var (
@@ -130,8 +134,9 @@ func stageProofDependenciesWithFetcher(ctx context.Context, files []ReviewConten
 	added := make([]ReviewContentItem, 0)
 	missingByTarget := make(map[string][]string, len(targets))
 	tried := make(map[string]bool)
+	targetCounted := make(map[string]bool, len(targets))
 	fetchedCount := 0
-	totalChars := 0
+	budgetUsed := 0
 
 	type depItem struct {
 		path    string
@@ -143,6 +148,7 @@ func stageProofDependenciesWithFetcher(ctx context.Context, files []ReviewConten
 		if !ok || proofDepTargetNeedsFullHead(start) {
 			full, found := "", false
 			if ctx.Err() == nil {
+				tried[target] = true
 				full, found = fetch(ctx, target)
 			}
 			if !found || !utf8.ValidString(full) {
@@ -157,16 +163,19 @@ func stageProofDependenciesWithFetcher(ctx context.Context, files []ReviewConten
 						missingSet[proofDepTargetMissingLabel(target)] = true
 					}
 				} else if ok {
-					replaceStaged(target, masked)
-					start = masked
-				} else if fetchedCount >= limits.MaxFiles || totalChars+chars > limits.MaxTotalChars {
+					if budgetUsed+chars > limits.MaxTotalChars {
+						missingSet[proofDepTargetMissingLabel(target)] = true
+					} else {
+						replaceStaged(target, masked)
+						start = masked
+					}
+				} else if fetchedCount >= limits.MaxFiles || budgetUsed+chars > limits.MaxTotalChars {
 					missingSet[proofDepTargetMissingLabel(target)] = true
 				} else {
 					replaceStaged(target, masked)
 					start = masked
 					ok = true
 					fetchedCount++
-					totalChars += chars
 				}
 			}
 		}
@@ -176,12 +185,54 @@ func stageProofDependenciesWithFetcher(ctx context.Context, files []ReviewConten
 			}
 			continue
 		}
-		queue := []depItem{{path: target, content: start}}
-		visited := map[string]bool{target: true}
+		if !targetCounted[target] {
+			budgetUsed += utf8.RuneCountInString(start)
+			targetCounted[target] = true
+		}
+		var queue []depItem
+		visited := map[string]bool{}
+		enqueue := func(path, content string) {
+			for _, initPath := range proofDepAncestorInitPaths(path) {
+				if visited[initPath] {
+					continue
+				}
+				if initContent, ok := staged[initPath]; ok {
+					visited[initPath] = true
+					queue = append(queue, depItem{path: initPath, content: initContent})
+				}
+			}
+			if !visited[path] {
+				visited[path] = true
+				queue = append(queue, depItem{path: path, content: content})
+			}
+		}
+		enqueue(target, start)
 		for len(queue) > 0 {
 			cur := queue[0]
 			queue = queue[1:]
-			for _, group := range extractPythonRelativeImportGroups(cur.path, cur.content) {
+			content := cur.content
+			if proofDepTargetNeedsFullHead(content) {
+				if tried[cur.path] || ctx.Err() != nil {
+					missingSet[proofDepModuleName(cur.path)] = true
+					continue
+				}
+				tried[cur.path] = true
+				full, found := fetch(ctx, cur.path)
+				if !found || !utf8.ValidString(full) {
+					missingSet[proofDepModuleName(cur.path)] = true
+					continue
+				}
+				masked := maskStagedCredentials(full)
+				chars := utf8.RuneCountInString(masked)
+				if chars > limits.MaxFileChars || budgetUsed+chars > limits.MaxTotalChars {
+					missingSet[proofDepModuleName(cur.path)] = true
+					continue
+				}
+				budgetUsed += chars
+				replaceStaged(cur.path, masked)
+				content = masked
+			}
+			for _, group := range extractPythonRelativeImportGroups(cur.path, content) {
 				normGroup := make([]string, 0, len(group))
 				for _, cand := range group {
 					norm, ok := normalizeGitHubContextPath(cand)
@@ -198,10 +249,7 @@ func stageProofDependenciesWithFetcher(ctx context.Context, files []ReviewConten
 					missingName = proofDepModuleName(normGroup[0])
 				}
 				if stagedHit := firstStagedProofDep(normGroup, staged); stagedHit != "" {
-					if !visited[stagedHit] {
-						visited[stagedHit] = true
-						queue = append(queue, depItem{path: stagedHit, content: staged[stagedHit]})
-					}
+					enqueue(stagedHit, staged[stagedHit])
 					continue
 				}
 				knownMissing := true
@@ -233,17 +281,14 @@ func stageProofDependenciesWithFetcher(ctx context.Context, files []ReviewConten
 					if chars > limits.MaxFileChars {
 						continue
 					}
-					if fetchedCount >= limits.MaxFiles || totalChars+chars > limits.MaxTotalChars {
+					if fetchedCount >= limits.MaxFiles || budgetUsed+chars > limits.MaxTotalChars {
 						break
 					}
+					budgetUsed += chars
 					staged[cand] = masked
 					added = append(added, ReviewContentItem{Path: cand, Content: masked})
 					fetchedCount++
-					totalChars += chars
-					if !visited[cand] {
-						visited[cand] = true
-						queue = append(queue, depItem{path: cand, content: masked})
-					}
+					enqueue(cand, masked)
 					accepted = true
 					break
 				}
@@ -283,6 +328,23 @@ func firstStagedProofDep(candidates []string, staged map[string]string) string {
 		}
 	}
 	return ""
+}
+
+// proofDepAncestorInitPaths lists the parent package __init__.py files of a
+// staged module, root package first. Python executes them before the module.
+func proofDepAncestorInitPaths(path string) []string {
+	parts := strings.Split(path, "/")
+	if len(parts) < 2 {
+		return nil
+	}
+	out := make([]string, 0, len(parts)-1)
+	for i := 1; i < len(parts); i++ {
+		initPath := strings.Join(parts[:i], "/") + "/__init__.py"
+		if initPath != path {
+			out = append(out, initPath)
+		}
+	}
+	return out
 }
 
 // proofDepModuleName renders a candidate repo path as a dotted module name
@@ -353,6 +415,12 @@ func splitProofDepRepository(raw string) (string, string, bool) {
 // (never unproven), so a staging gap cannot refute a finding.
 func applyMissingProofDependencyOutcome(finding ReviewFinding, meta AuditProofGate, missing []string) (ReviewFinding, AuditProofGate) {
 	if len(missing) == 0 || meta.Verdict == PocVerdictProven {
+		return finding, meta
+	}
+	if meta.RepoGuard != nil && meta.RepoGuard.Status == repoGuardStatusRefuted {
+		return finding, meta
+	}
+	if meta.Differential != nil && meta.Differential.Status == auditProofDifferentialFailed {
 		return finding, meta
 	}
 	note := "missing repo-internal dependency module(s) not staged: " + strings.Join(missing, ", ")
