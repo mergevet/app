@@ -79,11 +79,14 @@ func stageProofDependenciesUsing(ctx context.Context, job ReviewJob, findings []
 	}
 	stageCtx, cancel := context.WithTimeout(ctx, proofDepStagingTimeout)
 	defer cancel()
-	return stageProofDependenciesWithFetcher(stageCtx, files, targets, fetch, proofDepStageLimits{
+	cachedFetch, finishStageCache := proofDepStagingCachedFetch(stageCtx, proofDepStageCacheDefault(), owner+"/"+repo, sha, targets, fetch)
+	staged, missing := stageProofDependenciesWithFetcher(stageCtx, files, targets, cachedFetch, proofDepStageLimits{
 		MaxFiles:      proofDepStagingMaxFiles,
 		MaxFileChars:  proofDepStagingMaxFileChars,
 		MaxTotalChars: proofDepStagingMaxTotalChars,
 	})
+	finishStageCache(stageCtx.Err() == nil)
+	return staged, missing
 }
 
 // proofDepTargetNeedsFullHead reports whether staged target content is a

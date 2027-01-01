@@ -6,7 +6,9 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"reflect"
 	"regexp"
+	"strconv"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -1507,4 +1509,471 @@ func TestStageProofDependenciesCountsStagedSiblingsInBudget(t *testing.T) {
 			t.Fatalf("dep over budget (%d + %d + %d > %d) must not be staged", len(target), len(sib), len(helper), limit)
 		}
 	}
+}
+
+const proofDepCacheTestCommit = "1111111111111111111111111111111111111111"
+
+var proofDepCacheTestExpectedProbes = []string{"requirements.txt", "poetry.lock", "uv.lock", "Pipfile.lock"}
+
+var proofDepCacheTestRepoSeq atomic.Uint64
+
+func proofDepCacheTestRepo(name string) string {
+	return "cachetest/" + name + "-" + strconv.FormatUint(proofDepCacheTestRepoSeq.Add(1), 10)
+}
+
+const proofDepCacheTestTarget = "import os\n" +
+	"from .helper import fetch_terms\n" +
+	"from .missing_dep import gone\n" +
+	"\n" +
+	"def search(index):\n" +
+	"    return os.system(index)\n"
+
+const proofDepCacheTestHelper = "def fetch_terms(index):\n    return index\n" +
+	"# example: export API_KEY=[REDACTED]\n"
+
+func proofDepCacheTestFixture(repo, commit string) (ReviewJob, []ReviewFinding, []ReviewContentItem) {
+	windowed := "import os\n" + formatOmissionMarker(2, 6) + "\n"
+	finding := ReviewFinding{
+		Severity: "medium",
+		File:     "term_search.py",
+		Line:     6,
+		Title:    "Command injection in search",
+		Evidence: "return os.system(index)",
+	}
+	files := []ReviewContentItem{{Path: "term_search.py", Content: windowed}}
+	job := ReviewJob{JobID: "job-cache", Repository: repo, CommitSHA: commit, Contents: files}
+	return job, []ReviewFinding{finding}, files
+}
+
+type proofDepCacheTestFetcher struct {
+	mu        sync.Mutex
+	contents  map[string]string
+	requested []string
+}
+
+func (f *proofDepCacheTestFetcher) fetch(_ context.Context, repoPath string) (string, bool) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.requested = append(f.requested, repoPath)
+	content, ok := f.contents[repoPath]
+	return content, ok
+}
+
+func (f *proofDepCacheTestFetcher) calls() []string {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	return append([]string(nil), f.requested...)
+}
+
+func (f *proofDepCacheTestFetcher) resetCalls() {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.requested = nil
+}
+
+func proofDepCacheStagedByPath(files []ReviewContentItem) map[string]string {
+	out := make(map[string]string, len(files))
+	for _, f := range files {
+		out[f.Path] = f.Content
+	}
+	return out
+}
+
+func proofDepCacheTestLimits() proofDepStageLimits {
+	return proofDepStageLimits{
+		MaxFiles:      proofDepStagingMaxFiles,
+		MaxFileChars:  proofDepStagingMaxFileChars,
+		MaxTotalChars: proofDepStagingMaxTotalChars,
+	}
+}
+
+func TestProofDepStageCacheHitServesMaskedStagedContent(t *testing.T) {
+	repo := proofDepCacheTestRepo("hit")
+	job, findings, files := proofDepCacheTestFixture(repo, proofDepCacheTestCommit)
+	fetcher := &proofDepCacheTestFetcher{contents: map[string]string{
+		"term_search.py":   proofDepCacheTestTarget,
+		"helper.py":        proofDepCacheTestHelper,
+		"missing_dep.py":   "def gone():\n    return None\n",
+		"requirements.txt": "requests==2.31.0\n",
+	}}
+	cache := proofDepStageCacheDefault()
+	t.Cleanup(func() { cache.invalidateTarget(repo, proofDepCacheTestCommit) })
+	hitsBefore := cache.stats().Hits
+
+	staged1, missing1 := stageProofDependenciesUsing(context.Background(), job, findings, files, fetcher.fetch)
+	if len(missing1) != 0 {
+		t.Fatalf("first staging missing = %v; want none", missing1)
+	}
+	byPath1 := proofDepCacheStagedByPath(staged1)
+	if !strings.Contains(byPath1["helper.py"], "def fetch_terms") {
+		t.Fatalf("first staging did not stage helper.py: %#v", byPath1)
+	}
+	calls1 := fetcher.calls()
+	if len(calls1) == 0 || calls1[0] != "term_search.py" {
+		t.Fatalf("first fetch must be the windowed target full head, requested %v", calls1)
+	}
+	if !cache.hasTarget(repo, proofDepCacheTestCommit) {
+		t.Fatalf("first staging stored no cache entry; requested %v", calls1)
+	}
+
+	fetcher.resetCalls()
+	staged2, missing2 := stageProofDependenciesUsing(context.Background(), job, findings, files, fetcher.fetch)
+	if len(missing2) != 0 {
+		t.Fatalf("cached staging missing = %v; want none", missing2)
+	}
+	byPath2 := proofDepCacheStagedByPath(staged2)
+	if !reflect.DeepEqual(byPath1, byPath2) {
+		t.Fatalf("cached staging output differs from first staging:\nfirst=%#v\nsecond=%#v", byPath1, byPath2)
+	}
+	calls2 := fetcher.calls()
+	if !reflect.DeepEqual(calls2, proofDepCacheTestExpectedProbes) {
+		t.Fatalf("cached staging fetched %v; want only the lockfile verification probes", calls2)
+	}
+	if got := cache.stats().Hits; got != hitsBefore+1 {
+		t.Fatalf("cache hits = %d; want %d", got, hitsBefore+1)
+	}
+}
+
+func TestProofDepStageCacheMissWithoutLockfileAndNamedMissingModule(t *testing.T) {
+	repo := proofDepCacheTestRepo("nolock")
+	job, findings, files := proofDepCacheTestFixture(repo, proofDepCacheTestCommit)
+	fetcher := &proofDepCacheTestFetcher{contents: map[string]string{
+		"term_search.py": proofDepCacheTestTarget,
+		"helper.py":      proofDepCacheTestHelper,
+	}}
+	cache := proofDepStageCacheDefault()
+	t.Cleanup(func() { cache.invalidateTarget(repo, proofDepCacheTestCommit) })
+	hitsBefore := cache.stats().Hits
+
+	staged1, missing1 := stageProofDependenciesUsing(context.Background(), job, findings, files, fetcher.fetch)
+	names1 := missing1["term_search.py"]
+	if len(names1) == 0 || !strings.Contains(strings.Join(names1, ","), "missing_dep") {
+		t.Fatalf("first staging missing = %v; want missing_dep named", missing1)
+	}
+	if _, ok := proofDepCacheStagedByPath(staged1)["missing_dep.py"]; ok {
+		t.Fatalf("staging fabricated a missing module")
+	}
+	calls1 := fetcher.calls()
+	if len(calls1) == 0 || calls1[0] != "term_search.py" {
+		t.Fatalf("first fetch must be the windowed target full head, requested %v", calls1)
+	}
+	if cache.hasTarget(repo, proofDepCacheTestCommit) {
+		t.Fatalf("staging without a lockfile must not populate the cache")
+	}
+
+	fetcher.resetCalls()
+	staged2, missing2 := stageProofDependenciesUsing(context.Background(), job, findings, files, fetcher.fetch)
+	if !reflect.DeepEqual(missing1, missing2) {
+		t.Fatalf("missing modules changed between runs: first=%v second=%v", missing1, missing2)
+	}
+	if !reflect.DeepEqual(proofDepCacheStagedByPath(staged1), proofDepCacheStagedByPath(staged2)) {
+		t.Fatalf("staged output changed between runs without a cache")
+	}
+	if !reflect.DeepEqual(calls1, fetcher.calls()) {
+		t.Fatalf("requests changed between uncached runs: first=%v second=%v", calls1, fetcher.calls())
+	}
+	if got := cache.stats().Hits; got != hitsBefore {
+		t.Fatalf("cache hits = %d; want unchanged %d", got, hitsBefore)
+	}
+}
+
+func TestProofDepStageCacheInvalidatesOnLockfileChange(t *testing.T) {
+	repo := proofDepCacheTestRepo("invalidate")
+	job, findings, files := proofDepCacheTestFixture(repo, proofDepCacheTestCommit)
+	fetcher := &proofDepCacheTestFetcher{contents: map[string]string{
+		"term_search.py":   proofDepCacheTestTarget,
+		"helper.py":        proofDepCacheTestHelper,
+		"missing_dep.py":   "def gone():\n    return None\n",
+		"requirements.txt": "requests==2.31.0\n",
+	}}
+	cache := proofDepStageCacheDefault()
+	t.Cleanup(func() { cache.invalidateTarget(repo, proofDepCacheTestCommit) })
+	invalidationsBefore := cache.stats().Invalidations
+
+	staged1, _ := stageProofDependenciesUsing(context.Background(), job, findings, files, fetcher.fetch)
+	if !cache.hasTarget(repo, proofDepCacheTestCommit) {
+		t.Fatalf("first staging stored no cache entry")
+	}
+
+	fetcher.mu.Lock()
+	fetcher.contents["requirements.txt"] = "requests==2.32.0\n"
+	fetcher.mu.Unlock()
+	fetcher.resetCalls()
+	staged2, _ := stageProofDependenciesUsing(context.Background(), job, findings, files, fetcher.fetch)
+	if got := cache.stats().Invalidations; got != invalidationsBefore+1 {
+		t.Fatalf("cache invalidations = %d; want %d after lockfile change", got, invalidationsBefore+1)
+	}
+	calls2 := fetcher.calls()
+	if !containsString(calls2, "term_search.py") || !containsString(calls2, "helper.py") {
+		t.Fatalf("lockfile change must force fresh staging fetches, requested %v", calls2)
+	}
+	if !reflect.DeepEqual(proofDepCacheStagedByPath(staged1), proofDepCacheStagedByPath(staged2)) {
+		t.Fatalf("staged output changed after lockfile change")
+	}
+
+	fetcher.resetCalls()
+	_, _ = stageProofDependenciesUsing(context.Background(), job, findings, files, fetcher.fetch)
+	if calls3 := fetcher.calls(); !reflect.DeepEqual(calls3, proofDepCacheTestExpectedProbes) {
+		t.Fatalf("staging after lockfile refresh fetched %v; want only the lockfile probes", calls3)
+	}
+}
+
+func TestProofDepStageCacheTTLExpiryCorruptionEvictionAndBounds(t *testing.T) {
+	now := time.Unix(1700000000, 0)
+	cache := newProofDepStageCache(proofDepStageCacheConfig{
+		TTL:        time.Minute,
+		MaxEntries: 2,
+		Now:        func() time.Time { return now },
+	})
+	fetcher := &proofDepCacheTestFetcher{contents: map[string]string{
+		"term_search.py":   proofDepCacheTestTarget,
+		"helper.py":        proofDepCacheTestHelper,
+		"missing_dep.py":   "def gone():\n    return None\n",
+		"requirements.txt": "requests==2.31.0\n",
+	}}
+	run := func(repo string) []ReviewContentItem {
+		_, _, files := proofDepCacheTestFixture(repo, proofDepCacheTestCommit)
+		targets := []string{"term_search.py"}
+		wrapped, finish := proofDepStagingCachedFetch(context.Background(), cache, repo, proofDepCacheTestCommit, targets, fetcher.fetch)
+		staged, _ := stageProofDependenciesWithFetcher(context.Background(), files, targets, wrapped, proofDepCacheTestLimits())
+		finish(true)
+		return staged
+	}
+
+	run("cachetest/ttl")
+	if cache.stats().Stores != 1 || !cache.hasTarget("cachetest/ttl", proofDepCacheTestCommit) {
+		t.Fatalf("first run did not store: %#v", cache.stats())
+	}
+	now = now.Add(30 * time.Second)
+	fetcher.resetCalls()
+	run("cachetest/ttl")
+	if !reflect.DeepEqual(fetcher.calls(), proofDepCacheTestExpectedProbes) || cache.stats().Hits != 1 {
+		t.Fatalf("run within TTL fetched %v, stats %#v; want a hit", fetcher.calls(), cache.stats())
+	}
+
+	now = now.Add(2 * time.Minute)
+	fetcher.resetCalls()
+	run("cachetest/ttl")
+	if cache.stats().Invalidations != 1 {
+		t.Fatalf("expired entry invalidations = %d; want 1", cache.stats().Invalidations)
+	}
+	if calls := fetcher.calls(); !containsString(calls, "term_search.py") || !containsString(calls, "helper.py") {
+		t.Fatalf("expired entry must force fresh fetches, requested %v", calls)
+	}
+
+	cache.mu.Lock()
+	target := proofDepStageCacheTarget("cachetest/ttl", proofDepCacheTestCommit)
+	entry := cache.entries[cache.latest[target]]
+	corrupt := entry.files["helper.py"]
+	corrupt.content = "def fetch_terms(index):\n    return 'tampered'\n"
+	corrupt.bytes = len(corrupt.content)
+	entry.files["helper.py"] = corrupt
+	cache.mu.Unlock()
+	fetcher.resetCalls()
+	run("cachetest/ttl")
+	if calls := fetcher.calls(); !containsString(calls, "helper.py") {
+		t.Fatalf("corrupted entry must force a fresh fetch, requested %v", calls)
+	}
+	if cache.stats().Invalidations != 2 {
+		t.Fatalf("corruption invalidations = %d; want 2", cache.stats().Invalidations)
+	}
+
+	small := newProofDepStageCache(proofDepStageCacheConfig{MaxEntries: 1, Now: func() time.Time { return now }})
+	if !small.store("cachetest/a", proofDepCacheTestCommit, "hash-a", map[string]string{"help.py": "a"}) {
+		t.Fatalf("store a failed")
+	}
+	if !small.store("cachetest/b", proofDepCacheTestCommit, "hash-b", map[string]string{"help.py": "b"}) {
+		t.Fatalf("store b failed")
+	}
+	if small.hasTarget("cachetest/a", proofDepCacheTestCommit) || small.stats().Evictions != 1 || small.stats().Entries != 1 {
+		t.Fatalf("eviction state = %#v; want a evicted", small.stats())
+	}
+
+	tiny := newProofDepStageCache(proofDepStageCacheConfig{MaxBytes: 4})
+	if tiny.store("cachetest/big", proofDepCacheTestCommit, "hash-big", map[string]string{"help.py": "0123456789"}) {
+		t.Fatalf("oversize entry must not be cached")
+	}
+	if tiny.stats().Entries != 0 {
+		t.Fatalf("oversize entry cached: %#v", tiny.stats())
+	}
+	trimmed := newProofDepStageCache(proofDepStageCacheConfig{MaxFileBytes: 4})
+	if !trimmed.store("cachetest/trim", proofDepCacheTestCommit, "hash-trim", map[string]string{"big.py": "0123456789", "ok.py": "abc"}) {
+		t.Fatalf("store with an oversized file should keep the small files")
+	}
+	cachedFiles, ok := trimmed.lookup("cachetest/trim", proofDepCacheTestCommit, "hash-trim")
+	if !ok || len(cachedFiles) != 1 || cachedFiles["ok.py"].content != "abc" {
+		t.Fatalf("bounded store kept %#v; want only ok.py", cachedFiles)
+	}
+	if _, ok := trimmed.lookup("cachetest/trim", proofDepCacheTestCommit, "other-hash"); ok {
+		t.Fatalf("lookup with a different lockfile hash must miss")
+	}
+}
+
+func TestProofDepStageCacheSkipsProbesWhenNothingFetched(t *testing.T) {
+	repo := proofDepCacheTestRepo("nofetch")
+	target := "def add(a, b):\n    return a + b\n"
+	finding := ReviewFinding{Severity: "medium", File: "calc.py", Line: 2, Title: "Wrong arithmetic", Evidence: "return a + b"}
+	files := []ReviewContentItem{{Path: "calc.py", Content: target}}
+	job := ReviewJob{JobID: "job-cache", Repository: repo, CommitSHA: proofDepCacheTestCommit, Contents: files}
+	fetcher := &proofDepCacheTestFetcher{contents: map[string]string{"calc.py": target, "requirements.txt": "requests==2.31.0\n"}}
+	cache := proofDepStageCacheDefault()
+	t.Cleanup(func() { cache.invalidateTarget(repo, proofDepCacheTestCommit) })
+	if _, missing := stageProofDependenciesUsing(context.Background(), job, []ReviewFinding{finding}, files, fetcher.fetch); len(missing) != 0 {
+		t.Fatalf("complete target missing = %v; want none", missing)
+	}
+	if calls := fetcher.calls(); len(calls) != 0 {
+		t.Fatalf("complete target with no dependencies fetched %v; want no lockfile probes", calls)
+	}
+	if cache.hasTarget(repo, proofDepCacheTestCommit) {
+		t.Fatalf("empty staging must not cache")
+	}
+}
+
+func TestProofDepStageResolveLockfilesPerLanguage(t *testing.T) {
+	contents := map[string]string{
+		"requirements.txt":      "requests==2.31.0\n",
+		"services/api/go.mod":   "module example.com/api\n",
+		"services/api/go.sum":   "example.com/dep v1.0.0 h1:abc\n",
+		"Cargo.toml":            "[workspace]\nmembers = [\"crates/core\"]\n",
+		"Cargo.lock":            "version = 4\n",
+		"web/package.json":      "{\"name\":\"web\"}\n",
+		"web/package-lock.json": "{\"lockfileVersion\":3}\n",
+	}
+	fetch := func(_ context.Context, repoPath string) (string, bool) {
+		c, ok := contents[repoPath]
+		return c, ok
+	}
+	cases := []struct {
+		name    string
+		targets []string
+		want    []string
+	}{
+		{"go", []string{"services/api/handler/main.go"}, []string{"services/api/go.mod", "services/api/go.sum"}},
+		{"rust", []string{"crates/core/src/lib.rs"}, []string{"Cargo.lock", "Cargo.toml"}},
+		{"node", []string{"web/src/index.ts"}, []string{"web/package-lock.json", "web/package.json"}},
+		{"python", []string{"pkg/term_search.py"}, []string{"requirements.txt"}},
+	}
+	for _, tc := range cases {
+		found, hash := proofDepStageResolveLockfiles(context.Background(), fetch, tc.targets)
+		got := make([]string, 0, len(found))
+		for p := range found {
+			got = append(got, p)
+		}
+		if !sameStringSet(got, tc.want) || hash == "" {
+			t.Fatalf("%s lockfile resolution = %v (hash %q); want %v", tc.name, got, hash, tc.want)
+		}
+	}
+
+	contents["services/api/requirements.txt"] = "flask==3.0.0\n"
+	nestedFound, nestedHash := proofDepStageResolveLockfiles(context.Background(), fetch, []string{"services/api/handler.py"})
+	if len(nestedFound) != 1 || nestedHash == "" {
+		t.Fatalf("nested python lockfile resolution = %v (%q); want only services/api/requirements.txt", nestedFound, nestedHash)
+	}
+	if _, ok := nestedFound["services/api/requirements.txt"]; !ok {
+		t.Fatalf("nested python lockfile resolution = %v; want the module lockfile over the root one", nestedFound)
+	}
+
+	lockContents := map[string]string{
+		"pyproject.toml": "[project]\nname = \"svc\"\n",
+		"uv.lock":        "version = 1\n",
+	}
+	lockFetch := func(_ context.Context, repoPath string) (string, bool) {
+		c, ok := lockContents[repoPath]
+		return c, ok
+	}
+	manifestFound, manifestHash := proofDepStageResolveLockfiles(context.Background(), lockFetch, []string{"svc/app.py"})
+	if !sameStringSet(mapKeys(manifestFound), []string{"pyproject.toml", "uv.lock"}) || manifestHash == "" {
+		t.Fatalf("python manifest lockfile resolution = %v (%q); want pyproject.toml and uv.lock", manifestFound, manifestHash)
+	}
+	lockContents["uv.lock"] = "version = 2\n"
+	_, editedHash := proofDepStageResolveLockfiles(context.Background(), lockFetch, []string{"svc/app.py"})
+	if editedHash == manifestHash {
+		t.Fatalf("python lockfile edit beside the manifest did not change the hash")
+	}
+
+	foundForward, hashForward := proofDepStageResolveLockfiles(context.Background(), fetch, []string{"a.py", "b.py"})
+	_, hashReverse := proofDepStageResolveLockfiles(context.Background(), fetch, []string{"b.py", "a.py"})
+	if len(foundForward) == 0 || hashForward != hashReverse {
+		t.Fatalf("lockfile hash not deterministic across target order: %q vs %q", hashForward, hashReverse)
+	}
+	contents["requirements.txt"] = "requests==2.32.0\n"
+	_, hashEdited := proofDepStageResolveLockfiles(context.Background(), fetch, []string{"a.py", "b.py"})
+	if hashEdited == hashForward {
+		t.Fatalf("lockfile edit did not change the hash")
+	}
+}
+
+func TestProofDepStageResolveLockfilesProbeBudgetBound(t *testing.T) {
+	var probes int
+	fetch := func(_ context.Context, _ string) (string, bool) {
+		probes++
+		return "", false
+	}
+	found, hash := proofDepStageResolveLockfiles(context.Background(), fetch, []string{
+		"a/b/c/d/e/one.py", "a/b/c/d/two.go", "a/b/c/three.rs", "a/b/four.ts", "five.py",
+	})
+	if len(found) != 0 || hash != "" {
+		t.Fatalf("resolution without lockfiles = %v (%q); want none", found, hash)
+	}
+	if probes > proofDepStageCacheMaxProbes {
+		t.Fatalf("lockfile probes = %d; want at most %d", probes, proofDepStageCacheMaxProbes)
+	}
+}
+
+func TestProofDepStageCacheConcurrentStagingIsRaceFree(t *testing.T) {
+	const repo = "cachetest/concurrent"
+	cache := newProofDepStageCache(proofDepStageCacheConfig{})
+	fetcher := &proofDepCacheTestFetcher{contents: map[string]string{
+		"term_search.py":   proofDepCacheTestTarget,
+		"helper.py":        proofDepCacheTestHelper,
+		"missing_dep.py":   "def gone():\n    return None\n",
+		"requirements.txt": "requests==2.31.0\n",
+	}}
+	var wg sync.WaitGroup
+	for i := 0; i < 8; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			_, _, files := proofDepCacheTestFixture(repo, proofDepCacheTestCommit)
+			targets := []string{"term_search.py"}
+			wrapped, finish := proofDepStagingCachedFetch(context.Background(), cache, repo, proofDepCacheTestCommit, targets, fetcher.fetch)
+			staged, _ := stageProofDependenciesWithFetcher(context.Background(), files, targets, wrapped, proofDepCacheTestLimits())
+			finish(true)
+			byPath := proofDepCacheStagedByPath(staged)
+			if !strings.Contains(byPath["helper.py"], "def fetch_terms") {
+				t.Errorf("concurrent staged helper.py = %q", byPath["helper.py"])
+			}
+		}()
+	}
+	wg.Wait()
+	if !cache.hasTarget(repo, proofDepCacheTestCommit) {
+		t.Fatalf("concurrent staging stored no entry")
+	}
+}
+
+func mapKeys(m map[string]string) []string {
+	out := make([]string, 0, len(m))
+	for k := range m {
+		out = append(out, k)
+	}
+	return out
+}
+
+func sameStringSet(items []string, want []string) bool {
+	if len(items) != len(want) {
+		return false
+	}
+	seen := make(map[string]int, len(items))
+	for _, item := range items {
+		seen[item]++
+	}
+	for _, item := range want {
+		seen[item]--
+	}
+	for _, n := range seen {
+		if n != 0 {
+			return false
+		}
+	}
+	return true
 }
