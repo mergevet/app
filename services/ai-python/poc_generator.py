@@ -128,6 +128,121 @@ Rules, all mandatory:
    only because the claimed symbol does not exist in this version, print
    NOT_PROVEN; other compile failures are INCONCLUSIVE."""
 
+MAX_TRIGGER_CHARS = 16_000
+MAX_TRIGGER_IMPORTS = 16
+
+GO_DRIVER_TEMPLATE_PROMPT = """You write a proof-of-concept bug trigger for a claimed pull-request bug in a Go file.
+The PR head files are staged in the sandbox working directory at their repo paths.
+A fixed Go driver template (veriforge_poc_driver_test.go) is assembled by the
+platform; it always emits a valid package main / go test driver: the package
+clause is copied from the staged target, the helper vfPocVerdict is supplied,
+and compile errors are classified by the template. You fill ONLY the bug
+trigger statements; return no script, no package clause, no imports block and
+no func declaration.
+
+Return ONLY a JSON object, no fences, with exactly these keys:
+{"oracle": "...", "intent_documented": false, "intent_citation": "",
+ "trigger": "...", "imports": ["..."]}
+
+Rules, all mandatory:
+1. ORACLE FIRST: "oracle" states, before any execution, the exact harm assertion:
+   the reachable input, the real entry point called, and the observed bad output
+   that would prove the claim. The trigger must assert exactly that oracle.
+2. "trigger" is Go statements only, placed verbatim inside the fixed
+   func TestVeriforgePocDriver(t *testing.T) { ... } in
+   veriforge_poc_driver_test.go in the target file's directory. Call the real
+   staged function/entry point with the triggering input. Do not write
+   'package', 'import', 'func', 'type' or 'var' declarations at top level, and
+   NEVER write a non-test .go driver: the fixed template owns the package
+   clause (package main included), file name and go test invocation.
+3. Verdict: call the supplied helper vfPocVerdict("PROVEN", detail) only if the
+   oracle harm actually happens through the reachable path; call
+   vfPocVerdict("NOT_PROVEN", detail) if the behavior is absent, guarded,
+   unreachable, intentional, or the claimed API/behavior does not exist in this
+   version of the files. Never print a raw POC_RESULT line yourself and never
+   call t.Fatal/t.FailNow/os.Exit before the verdict. If the trigger returns
+   without calling vfPocVerdict the result is INCONCLUSIVE.
+4. Reachable inputs only: use only inputs, argument shapes, callers and
+   environments that exist in the staged files. Do NOT invent flags, parameters
+   or APIs. If every real caller guards the claimed path, or the input cannot
+   be produced by any staged caller, call vfPocVerdict("NOT_PROVEN", ...).
+5. Intent check: if staged comments/docs/ADR show the claimed behavior is a
+   documented trade-off or intentional design, set intent_documented=true, cite
+   file:line in intent_citation, and call vfPocVerdict("NOT_PROVEN", ...).
+6. The trigger must not open or read files (os.Open/os.ReadFile and similar are
+   rejected by the validator); construct inputs in memory. Write-mode temp
+   files are allowed. Never stub, mock, or monkeypatch the target function or
+   anything on the call path under test; never copy, rename or modify the
+   target file.
+7. A staged import/compile failure (missing module, missing staged package)
+   makes the template report INCONCLUSIVE:import_failed, never NOT_PROVEN; a
+   missing claimed API on an otherwise importable package is reported by the
+   template as NOT_PROVEN:compile_missing_api. Do not try to work around a
+   missing import: name it in "imports" only if it is a real staged or standard
+   library import path the trigger itself needs.
+8. "imports" lists extra Go import paths the trigger uses beyond fmt and
+   testing (standard library or real module paths); use [] when none. Never
+   invent a module path that is not in the staged files or the standard
+   library. Deterministic trigger, no network, finish in seconds."""
+
+RUST_DRIVER_TEMPLATE_PROMPT = """You write a proof-of-concept bug trigger for a claimed pull-request bug in a Rust file.
+The PR head files are staged in the sandbox working directory at their repo paths.
+A fixed Rust harness template (veriforge_poc_driver.rs) is assembled by the
+platform: it fixes the driver file name, the include/module wiring to the
+target, the rustc invocation and the compile-error classification. You fill
+ONLY the bug trigger statements; return no script, no fn main, no imports.
+
+Return ONLY a JSON object, no fences, with exactly these keys:
+{"oracle": "...", "intent_documented": false, "intent_citation": "",
+ "trigger": "..."}
+
+Rules, all mandatory:
+1. ORACLE FIRST: "oracle" states, before any execution, the exact harm assertion:
+   the reachable input, the real entry point called, and the observed bad output
+   that would prove the claim. The trigger must assert exactly that oracle.
+2. "trigger" is Rust statements only, placed verbatim inside the fixed
+   fn main() { ... } of the harness. Call the real staged function/entry point
+   with the triggering input by its bare name (not crate:: or self:: paths).
+   Do not declare top-level items (fn, struct, enum, trait, mod, use at file
+   scope, include!); closures and local let bindings inside the trigger are
+   fine. Never copy, rename, stub or modify the target file.
+3. Verdict: call the supplied helper vf_poc_verdict("PROVEN", detail) only if
+   the oracle harm actually happens through the reachable path; call
+   vf_poc_verdict("NOT_PROVEN", detail) if the behavior is absent, guarded,
+   unreachable, intentional, or the claimed API/behavior does not exist in this
+   version of the files. Never print a raw POC_RESULT line yourself and never
+   call std::process::exit before the verdict. If the trigger returns without
+   calling vf_poc_verdict the result is INCONCLUSIVE.
+4. Reachable inputs only: use only inputs, argument shapes, callers and
+   environments that exist in the staged files. Do NOT invent parameters or
+   APIs. If every real caller guards the claimed path, or the input cannot be
+   produced by any staged caller, call vf_poc_verdict("NOT_PROVEN", ...).
+5. Intent check: if staged comments/docs/ADR show the claimed behavior is a
+   documented trade-off or intentional design, set intent_documented=true, cite
+   file:line in intent_citation, and call vf_poc_verdict("NOT_PROVEN", ...).
+6. The trigger must not open or read files as text (std::fs::read_to_string and
+   similar); construct inputs in memory. Never stub, mock, or monkeypatch the
+   target function or anything on the call path under test.
+7. A staged import/compile failure (missing crate or module) makes the template
+   report INCONCLUSIVE:import_failed, never NOT_PROVEN; a missing claimed API
+   on an otherwise importable crate is reported by the template as
+   NOT_PROVEN:compile_missing_api. Do not try to work around a missing import.
+   Deterministic trigger, no network, finish in seconds."""
+
+
+def poc_template_language(req: Mapping[str, Any] | None) -> str:
+    if not req:
+        return ""
+    value = req.get("driver_template", "")
+    if value in ("go", "rust"):
+        return value
+    ext = os.path.splitext(str(req.get("file", "")))[1].lower()
+    if ext == ".go":
+        return "go"
+    if ext == ".rs":
+        return "rust"
+    return ""
+
 
 class InvalidPocRequest(ValueError):
     """Raised when a PoC generation request violates the contract."""
@@ -162,11 +277,14 @@ def validate_poc_request(value: Any) -> dict[str, Any]:
         raise InvalidPocRequest("request body must be a JSON object")
     allowed = {
         "title", "evidence", "file", "line", "target_excerpt",
-        "context", "nearest_test", "feedback", "attempt",
+        "context", "nearest_test", "feedback", "attempt", "driver_template",
     }
     extra = set(value) - allowed
     if extra:
         raise InvalidPocRequest("request contains unsupported fields")
+    driver_template = _require_str(value.get("driver_template", ""), "driver_template", max_chars=8)
+    if driver_template not in ("", "go", "rust"):
+        raise InvalidPocRequest("driver_template must be go, rust or empty")
     line = value.get("line", 0)
     if isinstance(line, bool) or not isinstance(line, int) or line < 0 or line > 10_000_000:
         raise InvalidPocRequest("line must be a non-negative integer")
@@ -187,10 +305,18 @@ def validate_poc_request(value: Any) -> dict[str, Any]:
         ),
         "feedback": _require_str(value.get("feedback", ""), "feedback", max_chars=4_000),
         "attempt": attempt,
+        "driver_template": driver_template,
     }
 
 
 def build_messages(req: dict[str, Any]) -> list[dict[str, str]]:
+    template_lang = poc_template_language(req)
+    if template_lang == "go":
+        system_prompt = GO_DRIVER_TEMPLATE_PROMPT
+    elif template_lang == "rust":
+        system_prompt = RUST_DRIVER_TEMPLATE_PROMPT
+    else:
+        system_prompt = SYSTEM_PROMPT
     parts = [
         f"Claim: {redact_comprehensive(req['title'])}",
         f"File: {req['file']}:{req['line']}",
@@ -202,18 +328,23 @@ def build_messages(req: dict[str, Any]) -> list[dict[str, str]]:
     if req["context"]:
         parts.append(f"Staged context (callers, guards, docs):\n{redact_comprehensive(req['context'])}")
     if req["feedback"]:
-        parts.append(
-            "Your previous script failed validation or execution. Repair the script only: "
-            "return a changed script, keep the same oracle verbatim, and keep intent_documented unchanged:\n"
-            f"{redact_comprehensive(req['feedback'])}"
-        )
+        if template_lang:
+            parts.append(
+                "Your previous driver trigger failed validation or execution. Repair it; "
+                f"keep the same oracle verbatim and keep intent_documented unchanged:\n{redact_comprehensive(req['feedback'])}"
+            )
+        else:
+            parts.append(
+                "Your previous script failed validation or execution. Repair it; "
+                f"keep the same oracle verbatim and keep intent_documented unchanged:\n{redact_comprehensive(req['feedback'])}"
+            )
     return [
-        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "system", "content": system_prompt},
         {"role": "user", "content": "\n\n".join(parts)},
     ]
 
 
-def parse_poc_response(text: str) -> dict[str, Any]:
+def parse_poc_response(text: str, req: Mapping[str, Any] | None = None) -> dict[str, Any]:
     cleaned = re.sub(r"^```\w*\n|```$", "", (text or "").strip(), flags=re.M).strip()
     start = cleaned.find("{")
     end = cleaned.rfind("}")
@@ -226,18 +357,44 @@ def parse_poc_response(text: str) -> dict[str, Any]:
     if not isinstance(data, dict):
         raise PocModelError("invalid_poc_output", "model PoC output must be a JSON object (parse_class=not_object)", parse_class="not_object")
     oracle = data.get("oracle")
-    script = data.get("script")
-    language = data.get("language", "python")
+    template_lang = poc_template_language(req)
+    intent = data.get("intent_documented") is True
+    citation = data.get("intent_citation")
     if not isinstance(oracle, str) or not oracle.strip() or len(oracle) > MAX_ORACLE_CHARS:
         raise PocModelError("invalid_poc_output", "model PoC oracle is missing or oversized (parse_class=oracle_missing_or_oversized)", parse_class="oracle_missing_or_oversized")
+    if template_lang:
+        trigger = data.get("trigger")
+        if not isinstance(trigger, str) or not trigger.strip() or len(trigger) > MAX_TRIGGER_CHARS:
+            raise PocModelError("invalid_poc_output", "model driver trigger is missing or oversized (parse_class=trigger_missing_or_oversized)", parse_class="trigger_missing_or_oversized")
+        imports: list[str] = []
+        if template_lang == "go":
+            raw_imports = data.get("imports", [])
+            if raw_imports is None:
+                raw_imports = []
+            if not isinstance(raw_imports, list) or len(raw_imports) > MAX_TRIGGER_IMPORTS:
+                raise PocModelError("invalid_poc_output", "model driver imports are invalid (parse_class=imports_invalid)", parse_class="imports_invalid")
+            for item in raw_imports:
+                if not isinstance(item, str) or len(item) > 200:
+                    raise PocModelError("invalid_poc_output", "model driver imports are invalid (parse_class=imports_invalid)", parse_class="imports_invalid")
+                if item.strip():
+                    imports.append(item.strip())
+        return {
+            "oracle": oracle.strip(),
+            "intent_documented": intent,
+            "intent_citation": citation.strip()[:300] if isinstance(citation, str) else "",
+            "language": "python",
+            "script": "",
+            "trigger": trigger.strip(),
+            "imports": imports,
+        }
+    script = data.get("script")
+    language = data.get("language", "python")
     if not isinstance(script, str) or not script.strip() or len(script) > MAX_SCRIPT_CHARS:
         raise PocModelError("invalid_poc_output", "model PoC script is missing or oversized (parse_class=script_missing_or_oversized)", parse_class="script_missing_or_oversized")
     if language not in ("python", "node"):
         raise PocModelError("invalid_poc_output", "model PoC language must be python or node (parse_class=language_invalid)", parse_class="language_invalid")
     if "POC_RESULT:" not in script:
         raise PocModelError("invalid_poc_output", "model PoC script has no verdict line (parse_class=script_no_verdict)", parse_class="script_no_verdict")
-    intent = data.get("intent_documented") is True
-    citation = data.get("intent_citation")
     return {
         "oracle": oracle.strip(),
         "intent_documented": intent,
@@ -348,7 +505,7 @@ def generate_poc(
     except Exception as exc:  # model transport/provider failure: fail closed
         raise PocModelError("poc_model_error", "PoC model call failed") from exc
     try:
-        result = parse_poc_response(text)
+        result = parse_poc_response(text, req)
     except PocModelError as parse_exc:
         # Parse-invalid output is a generation failure like a provider
         # error: log the class (never the output) and spend the one
@@ -381,7 +538,7 @@ def generate_poc(
         fallback_reason = f"primary_parse_{parse_exc.parse_class or 'unknown'}"
         active = fallback_adapter
         try:
-            result = parse_poc_response(text)
+            result = parse_poc_response(text, req)
         except PocModelError as fallback_parse_exc:
             LOGGER.info(
                 "poc generation parse invalid class=%s generator=fallback",

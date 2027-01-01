@@ -8,6 +8,7 @@ import (
 	"net/http/httptest"
 	"reflect"
 	"regexp"
+	"sort"
 	"strconv"
 	"strings"
 	"sync"
@@ -1054,13 +1055,246 @@ func TestStageProofDependenciesSkipsUnfetchableJob(t *testing.T) {
 	}
 }
 
-func TestStageProofDependenciesSkipsNonPythonTargets(t *testing.T) {
-	files := []ReviewContentItem{{Path: "main.go", Content: "package main\n"}}
+func TestStageProofDependenciesSkipsUnsupportedTargetLanguages(t *testing.T) {
+	files := []ReviewContentItem{{Path: "main.rb", Content: "def run; 1; end\n"}}
 	fetch, requested := proofDepTestMapFetcher(map[string]string{})
-	targets := proofDepTargetPaths([]ReviewFinding{{File: "main.go"}}, files)
+	findings := []ReviewFinding{{File: "main.rb", Scope: findingScopeChanged, Severity: "high"}}
+	targets := proofDepTargetPaths(findings, files)
 	_, missing := stageProofDependenciesWithFetcher(context.Background(), files, targets, fetch, proofDepStageLimits{})
-	if len(missing) != 0 || len(*requested) != 0 {
-		t.Fatalf("non-Python target must not trigger fetch, requested %v", *requested)
+	if len(targets) != 0 || len(missing) != 0 || len(*requested) != 0 {
+		t.Fatalf("unsupported target language must not trigger fetch, targets %v requested %v", targets, *requested)
+	}
+}
+
+func TestStageProofDependenciesGoStagesNearestModuleManifests(t *testing.T) {
+	files := []ReviewContentItem{{
+		Path:    "svc/app/main.go",
+		Content: "package main\n\nimport \"example.com/svc/app/internal/x\"\n\nfunc main() { _ = x.Value() }\n",
+	}}
+	contents := map[string]string{
+		"go.mod":                  "module example.com/root\n\ngo 1.22\n",
+		"go.sum":                  "root-lock\n",
+		"svc/app/go.mod":          "module example.com/svc/app\n\ngo 1.22\n",
+		"svc/app/go.sum":          "example.com/dep v1.0.0 h1:abc\n",
+		"svc/app/internal/x/x.go": "package x\n\nfunc Value() int { return 1 }\n",
+	}
+	fetch, requested := proofDepTestMapFetcher(contents)
+	findings := []ReviewFinding{{File: "svc/app/main.go", Scope: findingScopeChanged, Severity: "high"}}
+	targets := proofDepTargetPaths(findings, files)
+	out, missing := stageProofDependenciesWithFetcher(context.Background(), files, targets, fetch, proofDepStageLimits{})
+	if len(missing) != 0 {
+		t.Fatalf("complete Go manifest closure must not report missing, got %v", missing)
+	}
+	byPath := make(map[string]string, len(out))
+	for _, f := range out {
+		byPath[f.Path] = f.Content
+	}
+	for _, want := range []string{"svc/app/go.mod", "svc/app/go.sum"} {
+		if _, ok := byPath[want]; !ok {
+			t.Fatalf("Go target must stage nearest %s, staged %v requested %v", want, keysOf(byPath), *requested)
+		}
+	}
+	for _, unwanted := range []string{"go.mod", "go.sum"} {
+		if _, ok := byPath[unwanted]; ok {
+			t.Fatalf("Go target must not stage ancestor %s when a nearer go.mod exists", unwanted)
+		}
+	}
+}
+
+func TestStageProofDependenciesGoMissingAndOversizeManifestsNamed(t *testing.T) {
+	files := []ReviewContentItem{{Path: "svc/app/main.go", Content: "package main\n\nfunc main() {}\n"}}
+	contents := map[string]string{
+		"svc/app/go.mod": strings.Repeat("m", 200),
+		"svc/app/go.sum": strings.Repeat("s", 200),
+	}
+	fetch, _ := proofDepTestMapFetcher(contents)
+	findings := []ReviewFinding{{File: "svc/app/main.go", Scope: findingScopeChanged, Severity: "high"}}
+	targets := proofDepTargetPaths(findings, files)
+	out, missing := stageProofDependenciesWithFetcher(context.Background(), files, targets, fetch, proofDepStageLimits{
+		MaxFiles:      20,
+		MaxFileChars:  100,
+		MaxTotalChars: 95000,
+	})
+	joined := strings.Join(missing["svc/app/main.go"], ",")
+	if !strings.Contains(joined, "svc/app/go.mod") {
+		t.Fatalf("oversize structural go.mod must be named missing, got %v", missing)
+	}
+	if strings.Contains(joined, "go.sum") {
+		t.Fatalf("oversize lockfile go.sum must be skipped without downgrading, got %v", missing)
+	}
+	for _, f := range out {
+		if strings.HasSuffix(f.Path, "go.mod") || strings.HasSuffix(f.Path, "go.sum") {
+			t.Fatalf("oversize manifest %s must not be staged", f.Path)
+		}
+	}
+}
+
+func TestStageProofDependenciesRustStagesManifestsAndLocalModules(t *testing.T) {
+	target := "mod helper;\nmod absent;\n\npub fn run() -> i32 {\n    helper::value()\n}\n"
+	files := []ReviewContentItem{{Path: "crate/src/lib.rs", Content: target}}
+	contents := map[string]string{
+		"crate/Cargo.toml":    "[package]\nname = \"demo\"\nversion = \"0.1.0\"\nedition = \"2021\"\n",
+		"crate/Cargo.lock":    "# lockfile\n",
+		"crate/src/helper.rs": "pub fn value() -> i32 { 1 }\n",
+	}
+	fetch, requested := proofDepTestMapFetcher(contents)
+	findings := []ReviewFinding{{File: "crate/src/lib.rs", Scope: findingScopeChanged, Severity: "high"}}
+	targets := proofDepTargetPaths(findings, files)
+	out, missing := stageProofDependenciesWithFetcher(context.Background(), files, targets, fetch, proofDepStageLimits{})
+	byPath := make(map[string]string, len(out))
+	for _, f := range out {
+		byPath[f.Path] = f.Content
+	}
+	for _, want := range []string{"crate/Cargo.toml", "crate/Cargo.lock", "crate/src/helper.rs"} {
+		if _, ok := byPath[want]; !ok {
+			t.Fatalf("Rust target must stage %s, staged %v requested %v", want, keysOf(byPath), *requested)
+		}
+	}
+	joined := strings.Join(missing["crate/src/lib.rs"], ",")
+	if !strings.Contains(joined, "absent") {
+		t.Fatalf("missing Rust local module must be named, got %v", missing)
+	}
+	if strings.Contains(joined, "helper") {
+		t.Fatalf("staged Rust local module helper must not be reported missing, got %v", missing)
+	}
+}
+
+func TestStageProofDependenciesNodeStagesManifestsAndRelativeImports(t *testing.T) {
+	target := "import { compute } from \"./util\";\nimport { gone } from \"./nope\";\n\nexport const out = compute() + gone;\n"
+	files := []ReviewContentItem{{Path: "web/src/app.ts", Content: target}}
+	contents := map[string]string{
+		"web/package.json":      "{\"name\":\"web\",\"dependencies\":{\"left-pad\":\"1.3.0\"}}\n",
+		"web/package-lock.json": "{\"lockfileVersion\":3}\n",
+		"web/src/util.ts":       "export function compute(): number { return 1; }\n",
+	}
+	fetch, requested := proofDepTestMapFetcher(contents)
+	findings := []ReviewFinding{{File: "web/src/app.ts", Scope: findingScopeChanged, Severity: "high"}}
+	targets := proofDepTargetPaths(findings, files)
+	out, missing := stageProofDependenciesWithFetcher(context.Background(), files, targets, fetch, proofDepStageLimits{})
+	byPath := make(map[string]string, len(out))
+	for _, f := range out {
+		byPath[f.Path] = f.Content
+	}
+	for _, want := range []string{"web/package.json", "web/package-lock.json", "web/src/util.ts"} {
+		if _, ok := byPath[want]; !ok {
+			t.Fatalf("Node target must stage %s, staged %v requested %v", want, keysOf(byPath), *requested)
+		}
+	}
+	joined := strings.Join(missing["web/src/app.ts"], ",")
+	if !strings.Contains(joined, "nope") {
+		t.Fatalf("missing Node relative import must be named, got %v", missing)
+	}
+	if strings.Contains(joined, "util") {
+		t.Fatalf("staged Node util must not be reported missing, got %v", missing)
+	}
+}
+
+func keysOf(m map[string]string) []string {
+	keys := make([]string, 0, len(m))
+	for k := range m {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	return keys
+}
+
+func TestStageProofDependenciesStopsAtRejectedNearestManifest(t *testing.T) {
+	files := []ReviewContentItem{{Path: "svc/app/main.go", Content: "package main\n\nfunc main() {}\n"}}
+	contents := map[string]string{
+		"svc/app/go.mod": strings.Repeat("m", 200),
+		"svc/app/go.sum": "small lock\n",
+		"go.mod":         "module example.com/root\n\ngo 1.22\n",
+		"go.sum":         "root lock\n",
+	}
+	fetch, _ := proofDepTestMapFetcher(contents)
+	findings := []ReviewFinding{{File: "svc/app/main.go", Scope: findingScopeChanged, Severity: "high"}}
+	targets := proofDepTargetPaths(findings, files)
+	out, missing := stageProofDependenciesWithFetcher(context.Background(), files, targets, fetch, proofDepStageLimits{
+		MaxFiles:      20,
+		MaxFileChars:  100,
+		MaxTotalChars: 95000,
+	})
+	joined := strings.Join(missing["svc/app/main.go"], ",")
+	if !strings.Contains(joined, "svc/app/go.mod") {
+		t.Fatalf("oversize nearest go.mod must be named missing, got %v", missing)
+	}
+	for _, f := range out {
+		if f.Path == "go.mod" || f.Path == "go.sum" {
+			t.Fatalf("ancestor manifest %s must not be staged past a nearer rejected go.mod", f.Path)
+		}
+	}
+	if _, ok := func() (string, bool) {
+		for _, f := range out {
+			if f.Path == "svc/app/go.sum" {
+				return f.Content, true
+			}
+		}
+		return "", false
+	}(); !ok {
+		t.Fatalf("lockfile beside the rejected nearest go.mod is still stageable")
+	}
+}
+
+func TestStageProofDependenciesRejectedManifestStopsEveryTarget(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "svc/app/main.go", Content: "package main\n\nfunc main() {}\n"},
+		{Path: "svc/app/util.go", Content: "package main\n\nfunc util() {}\n"},
+	}
+	contents := map[string]string{
+		"svc/app/go.mod": strings.Repeat("m", 200),
+		"svc/app/go.sum": "small lock\n",
+		"go.mod":         "module example.com/root\n\ngo 1.22\n",
+		"go.sum":         "root lock\n",
+	}
+	fetch, _ := proofDepTestMapFetcher(contents)
+	findings := []ReviewFinding{
+		{File: "svc/app/main.go", Scope: findingScopeChanged, Severity: "high"},
+		{File: "svc/app/util.go", Scope: findingScopeChanged, Severity: "high"},
+	}
+	targets := proofDepTargetPaths(findings, files)
+	out, missing := stageProofDependenciesWithFetcher(context.Background(), files, targets, fetch, proofDepStageLimits{
+		MaxFiles:      20,
+		MaxFileChars:  100,
+		MaxTotalChars: 95000,
+	})
+	for _, target := range []string{"svc/app/main.go", "svc/app/util.go"} {
+		if joined := strings.Join(missing[target], ","); !strings.Contains(joined, "svc/app/go.mod") {
+			t.Fatalf("oversize nearest go.mod must be named missing for %s, got %v", target, missing)
+		}
+	}
+	for _, f := range out {
+		if f.Path == "go.mod" || f.Path == "go.sum" {
+			t.Fatalf("ancestor manifest %s must not be staged past the rejected nearest go.mod", f.Path)
+		}
+	}
+}
+
+func TestStageProofDependenciesRustStagesWorkspaceManifestForInheritedEdition(t *testing.T) {
+	files := []ReviewContentItem{{Path: "svc/crate/src/lib.rs", Content: "pub fn run() -> i32 { 1 }\n"}}
+	contents := map[string]string{
+		"svc/crate/Cargo.toml": "[package]\nname = \"demo\"\nversion = \"0.1.0\"\nedition.workspace = true\n",
+		"Cargo.toml":           "[workspace]\nmembers = [\"svc/crate\"]\n\n[workspace.package]\nedition = \"2021\"\n",
+		"Cargo.lock":           "# workspace lock\n",
+	}
+	fetch, requested := proofDepTestMapFetcher(contents)
+	findings := []ReviewFinding{{File: "svc/crate/src/lib.rs", Scope: findingScopeChanged, Severity: "high"}}
+	targets := proofDepTargetPaths(findings, files)
+	out, missing := stageProofDependenciesWithFetcher(context.Background(), files, targets, fetch, proofDepStageLimits{})
+	byPath := make(map[string]string, len(out))
+	for _, f := range out {
+		byPath[f.Path] = f.Content
+	}
+	for _, want := range []string{"svc/crate/Cargo.toml", "Cargo.toml", "Cargo.lock"} {
+		if _, ok := byPath[want]; !ok {
+			t.Fatalf("inherited-edition Rust target must stage %s, staged %v requested %v", want, keysOf(byPath), *requested)
+		}
+	}
+	if len(missing) != 0 {
+		t.Fatalf("complete workspace manifest closure must not report missing, got %v", missing)
+	}
+	edition := pocRustTargetEdition("svc/crate/src/lib.rs", out)
+	if edition != "2021" {
+		t.Fatalf("inherited edition from staged workspace manifest = %q, want 2021", edition)
 	}
 }
 

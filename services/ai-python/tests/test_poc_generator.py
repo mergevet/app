@@ -243,5 +243,128 @@ class PocGeneratorTests(unittest.TestCase):
         self.assertIn("Never fabricate a repo-internal module", system)
 
 
+GO_TRIGGER_RESPONSE = json.dumps(
+    {
+        "oracle": "Resolve(-3) returns -3 through the real caller",
+        "intent_documented": False,
+        "intent_citation": "",
+        "trigger": 'if Resolve(-3) != -3 {\n\tvfPocVerdict("PROVEN", "negative input")\n}',
+        "imports": ["strings"],
+    }
+)
+
+RUST_TRIGGER_RESPONSE = json.dumps(
+    {
+        "oracle": "clamp_low(1, 5) returns 1 through the real entry point",
+        "intent_documented": False,
+        "intent_citation": "",
+        "trigger": 'if clamp_low(1, 5) == 1 {\n    vf_poc_verdict("PROVEN", "below low")\n}',
+        "imports": ["ignored-crate"],
+    }
+)
+
+
+class PocDriverTemplateTests(unittest.TestCase):
+    def test_validate_accepts_driver_template_and_rejects_bad_values(self):
+        req = validate_poc_request({"title": "x", "file": "main.go", "driver_template": "go"})
+        self.assertEqual(req["driver_template"], "go")
+        self.assertEqual(validate_poc_request({"title": "x", "file": "a.py"})["driver_template"], "")
+        with self.assertRaises(InvalidPocRequest):
+            validate_poc_request({"title": "x", "file": "main.go", "driver_template": "ruby"})
+        with self.assertRaises(InvalidPocRequest):
+            validate_poc_request({"title": "x", "file": "main.go", "driver_template": 1})
+
+    def test_go_prompt_fills_only_trigger_and_keeps_fixed_driver_contract(self):
+        req = validate_poc_request({"title": "boom", "file": "svc/app/main.go", "line": 3})
+        system = build_messages(req)[0]["content"]
+        for needle in (
+            "veriforge_poc_driver_test.go",
+            "package main",
+            "NEVER write a non-test .go driver",
+            "vfPocVerdict",
+            '"trigger"',
+            '"imports"',
+            "INCONCLUSIVE:import_failed",
+            "never NOT_PROVEN",
+            "ORACLE FIRST",
+            "Reachable inputs only",
+            "documented trade-off",
+            "Never stub",
+        ):
+            self.assertIn(needle, system)
+        self.assertNotIn("func main", system)
+
+    def test_rust_prompt_fills_only_trigger_into_fixed_harness(self):
+        req = validate_poc_request({"title": "boom", "file": "crate/src/lib.rs", "driver_template": "rust"})
+        system = build_messages(req)[0]["content"]
+        for needle in (
+            "veriforge_poc_driver.rs",
+            "vf_poc_verdict",
+            "fn main()",
+            '"trigger"',
+            "INCONCLUSIVE:import_failed",
+            "never NOT_PROVEN",
+        ):
+            self.assertIn(needle, system)
+        self.assertNotIn('"imports"', system)
+
+    def test_parse_go_trigger_response_returns_trigger_and_imports(self):
+        req = validate_poc_request({"title": "boom", "file": "svc/app/main.go", "driver_template": "go"})
+        parsed = parse_poc_response(GO_TRIGGER_RESPONSE, req)
+        self.assertEqual(parsed["script"], "")
+        self.assertEqual(parsed["language"], "python")
+        self.assertTrue(parsed["trigger"].startswith("if Resolve(-3) != -3 {"))
+        self.assertEqual(parsed["imports"], ["strings"])
+        self.assertEqual(parsed["oracle"], "Resolve(-3) returns -3 through the real caller")
+
+    def test_parse_go_script_only_response_is_rejected_for_trigger_missing(self):
+        req = validate_poc_request({"title": "boom", "file": "svc/app/main.go"})
+        with self.assertRaises(PocModelError) as ctx:
+            parse_poc_response(GOOD, req)
+        self.assertEqual(ctx.exception.parse_class, "trigger_missing_or_oversized")
+
+    def test_parse_trigger_oversized_or_empty_is_rejected(self):
+        req = validate_poc_request({"title": "boom", "file": "svc/app/main.go", "driver_template": "go"})
+        for trigger in ("   ", "x" * 16001):
+            with self.assertRaises(PocModelError) as ctx:
+                parse_poc_response(json.dumps({"oracle": "o", "trigger": trigger}), req)
+            self.assertEqual(ctx.exception.parse_class, "trigger_missing_or_oversized")
+
+    def test_parse_go_invalid_imports_is_rejected(self):
+        req = validate_poc_request({"title": "boom", "file": "svc/app/main.go", "driver_template": "go"})
+        for imports in ("strings", [1], ["x"] * 17):
+            with self.assertRaises(PocModelError) as ctx:
+                parse_poc_response(json.dumps({"oracle": "o", "trigger": "vfPocVerdict(\"NOT_PROVEN\", \"x\")", "imports": imports}), req)
+            self.assertEqual(ctx.exception.parse_class, "imports_invalid")
+
+    def test_parse_rust_trigger_response_ignores_imports(self):
+        req = validate_poc_request({"title": "boom", "file": "crate/src/lib.rs", "driver_template": "rust"})
+        parsed = parse_poc_response(RUST_TRIGGER_RESPONSE, req)
+        self.assertEqual(parsed["imports"], [])
+        self.assertIn("clamp_low(1, 5)", parsed["trigger"])
+        self.assertEqual(parsed["script"], "")
+
+    def test_generate_poc_for_go_target_returns_trigger_only(self):
+        req = validate_poc_request({"title": "boom", "file": "svc/app/main.go", "line": 3, "driver_template": "go"})
+        result = generate_poc(req, FakeAdapter(GO_TRIGGER_RESPONSE), environ={})
+        self.assertEqual(result["trigger"], json.loads(GO_TRIGGER_RESPONSE)["trigger"])
+        self.assertEqual(result["imports"], ["strings"])
+        self.assertEqual(result["script"], "")
+        system = build_messages(req)[0]["content"]
+        self.assertIn("fixed Go driver template", system)
+
+    def test_template_feedback_mentions_driver_trigger(self):
+        req = validate_poc_request({
+            "title": "boom",
+            "file": "svc/app/main.go",
+            "driver_template": "go",
+            "feedback": "compile failed",
+        })
+        user = build_messages(req)[1]["content"]
+        self.assertIn("driver trigger failed validation or execution", user)
+        python_req = validate_poc_request({"title": "boom", "file": "a.py", "feedback": "compile failed"})
+        self.assertIn("previous script failed validation or execution", build_messages(python_req)[1]["content"])
+
+
 if __name__ == "__main__":
     unittest.main()
