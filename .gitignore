@@ -36,3 +36,6 @@ apps/dashboard/previous-assets/*
 # Local self-host data (scripts/self-host.sh)
 .veriforge-data/
 .tandem/
+
+# Internal operational log (kept on the server, never published)
+/RUNBOOK.md
