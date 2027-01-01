@@ -61,13 +61,15 @@ Rules, all mandatory:
    Start from the nearest existing test when one is provided: reuse its setup
    and call shape, changing only the input that triggers the claim.
    Package-relative imports: the target's staged repo-internal modules (its
-   import closure at their repo paths) are real staged code. When the target
-   uses relative imports ('from .sibling import ...'), load it as a module of
-   the staged repo directory, never as a bare file and never as a stub: put
-   the parent of the working directory on sys.path and call
+   import closure and existing package __init__.py files at their repo paths)
+   are real staged code. When the target uses relative imports
+   ('from .sibling import ...'), load it as a module of the staged repo
+   directory, never as a bare file and never as a stub: put the parent of the
+   working directory on sys.path and call
    importlib.import_module('<workdir-basename>.<target path with dots>') (the
-   staged repo directory is a namespace package, no __init__.py needed; for
-   target pkg/foo.py that is '<basename>.pkg.foo', for a repo-root foo.py it
+   staged repo directory is a namespace package; for target pkg/foo.py that is
+   '<basename>.pkg.foo', for a package initializer pkg/__init__.py it is
+   '<basename>.pkg' with no trailing .__init__, and for a repo-root foo.py it
    is '<basename>.foo').
 3. Reachable inputs only: use only inputs, argument shapes, flags, callers and
    environments that exist in the staged files. Do NOT invent flags, parameters,

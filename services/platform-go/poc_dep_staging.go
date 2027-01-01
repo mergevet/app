@@ -134,7 +134,7 @@ func stageProofDependenciesWithFetcher(ctx context.Context, files []ReviewConten
 	added := make([]ReviewContentItem, 0)
 	missingByTarget := make(map[string][]string, len(targets))
 	tried := make(map[string]bool)
-	targetCounted := make(map[string]bool, len(targets))
+	counted := make(map[string]int)
 	fetchedCount := 0
 	budgetUsed := 0
 
@@ -185,26 +185,64 @@ func stageProofDependenciesWithFetcher(ctx context.Context, files []ReviewConten
 			}
 			continue
 		}
-		if !targetCounted[target] {
-			budgetUsed += utf8.RuneCountInString(start)
-			targetCounted[target] = true
+		if _, done := counted[target]; !done {
+			targetChars := utf8.RuneCountInString(start)
+			budgetUsed += targetChars
+			counted[target] = targetChars
 		}
 		var queue []depItem
 		visited := map[string]bool{}
+		queueWithAccount := func(path, content string) bool {
+			if _, done := counted[path]; !done {
+				chars := utf8.RuneCountInString(content)
+				if budgetUsed+chars > limits.MaxTotalChars {
+					missingSet[proofDepModuleName(path)] = true
+					return false
+				}
+				budgetUsed += chars
+				counted[path] = chars
+			}
+			if !visited[path] {
+				visited[path] = true
+				queue = append(queue, depItem{path: path, content: content})
+			}
+			return true
+		}
 		enqueue := func(path, content string) {
 			for _, initPath := range proofDepAncestorInitPaths(path) {
 				if visited[initPath] {
 					continue
 				}
 				if initContent, ok := staged[initPath]; ok {
-					visited[initPath] = true
-					queue = append(queue, depItem{path: initPath, content: initContent})
+					queueWithAccount(initPath, initContent)
+					continue
 				}
+				if tried[initPath] || ctx.Err() != nil {
+					continue
+				}
+				tried[initPath] = true
+				fetched, found := fetch(ctx, initPath)
+				if !found || !utf8.ValidString(fetched) {
+					continue
+				}
+				masked := maskStagedCredentials(fetched)
+				chars := utf8.RuneCountInString(masked)
+				if chars > limits.MaxFileChars {
+					missingSet[proofDepModuleName(initPath)] = true
+					continue
+				}
+				if fetchedCount >= limits.MaxFiles || budgetUsed+chars > limits.MaxTotalChars {
+					missingSet[proofDepModuleName(initPath)] = true
+					continue
+				}
+				budgetUsed += chars
+				counted[initPath] = chars
+				fetchedCount++
+				staged[initPath] = masked
+				added = append(added, ReviewContentItem{Path: initPath, Content: masked})
+				queueWithAccount(initPath, masked)
 			}
-			if !visited[path] {
-				visited[path] = true
-				queue = append(queue, depItem{path: path, content: content})
-			}
+			queueWithAccount(path, content)
 		}
 		enqueue(target, start)
 		for len(queue) > 0 {
@@ -224,11 +262,13 @@ func stageProofDependenciesWithFetcher(ctx context.Context, files []ReviewConten
 				}
 				masked := maskStagedCredentials(full)
 				chars := utf8.RuneCountInString(masked)
-				if chars > limits.MaxFileChars || budgetUsed+chars > limits.MaxTotalChars {
+				prev := counted[cur.path]
+				if chars > limits.MaxFileChars || budgetUsed-prev+chars > limits.MaxTotalChars {
 					missingSet[proofDepModuleName(cur.path)] = true
 					continue
 				}
-				budgetUsed += chars
+				budgetUsed += chars - prev
+				counted[cur.path] = chars
 				replaceStaged(cur.path, masked)
 				content = masked
 			}
@@ -285,6 +325,7 @@ func stageProofDependenciesWithFetcher(ctx context.Context, files []ReviewConten
 						break
 					}
 					budgetUsed += chars
+					counted[cand] = chars
 					staged[cand] = masked
 					added = append(added, ReviewContentItem{Path: cand, Content: masked})
 					fetchedCount++

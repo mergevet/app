@@ -233,6 +233,7 @@ class PocGeneratorTests(unittest.TestCase):
         system = build_messages(req)[0]["content"]
         self.assertIn("importlib.import_module", system)
         self.assertIn("namespace package", system)
+        self.assertIn("no trailing .__init__", system)
         self.assertIn("missing_module:", system)
         self.assertIn("Never fabricate a repo-internal module", system)
 
