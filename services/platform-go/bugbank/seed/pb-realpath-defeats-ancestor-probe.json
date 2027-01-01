@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-realpath-defeats-ancestor-probe",
+  "bank": "production",
+  "language": "Python",
+  "class": "realpath-defeats-ancestor-probe",
+  "category": "error-handling",
+  "trigger": "ancestor probe stats the realpath-resolved path instead of the original",
+  "guard_missing": "resolution not preserving the failing component",
+  "root_cause": "resolution not preserving the failing component",
+  "example": "unsearchable locked component vanishes from resolution so the remediation never mentions it",
+  "fix_example": "Ensure resolution preserving the failing component",
+  "trap": "paths without permission problems",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "proteanhq/protean",
+    "pr_number": 3332,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/proteanhq/protean/pull/3332#discussion_r5114519602 at src/protean/utils/folders.py:140.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

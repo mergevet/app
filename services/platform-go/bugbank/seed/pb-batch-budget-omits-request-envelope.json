@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-batch-budget-omits-request-envelope",
+  "bank": "production",
+  "language": "Rust",
+  "class": "batch-budget-omits-request-envelope",
+  "category": "api-contract",
+  "trigger": "batch budget excludes instance name and digest function",
+  "guard_missing": "envelope sizes not included in the limit math",
+  "root_cause": "envelope sizes not included in the limit math",
+  "example": "large instance name plus blob exceeds the message limit and fails where ByteStream succeeds",
+  "fix_example": "Ensure envelope sizes included in the limit math",
+  "trap": "small instance names that leave ample headroom",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "anguslees/razel",
+    "pr_number": 337,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/anguslees/razel/pull/337#discussion_r4927988030 at src/rbe/client.rs:574.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

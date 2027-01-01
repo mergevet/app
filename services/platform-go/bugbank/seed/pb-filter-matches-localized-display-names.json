@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-filter-matches-localized-display-names",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "filter-matches-localized-display-names",
+  "category": "ui-state",
+  "trigger": "Supported-country allowlist compares ISO 3166 library display-name strings",
+  "guard_missing": "No code-based matching so a library rename breaks the filter silently",
+  "root_cause": "No code-based matching so a library rename breaks the filter silently",
+  "example": "Library reformats one country name and that country drops off the allowlist",
+  "fix_example": "Add code-based matching so a library rename breaks the filter silently",
+  "trap": "Country codes stay stable across library formatting changes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "LiskHQ/panna-sdk",
+    "pr_number": 111,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/LiskHQ/panna-sdk/pull/111#discussion_r2586169018 at packages/panna-sdk/src/react/consts/countries.ts:57.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

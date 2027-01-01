@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-deletion-without-propagation-policy",
+  "bank": "production",
+  "language": "Go",
+  "class": "deletion-without-propagation-policy",
+  "category": "error-handling",
+  "trigger": "workload delete omits an explicit propagation policy",
+  "guard_missing": "orphan pods not reconciled after the delete",
+  "root_cause": "orphan pods not reconciled after the delete",
+  "example": "preempted victim pods keep GPUs with empty owner references",
+  "fix_example": "Ensure orphan pods reconciled after the delete",
+  "trap": "clusters whose default cascade never fails",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "silogen/kaiwo",
+    "pr_number": 431,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by williamanzen (MIT); verbatim comment not stored. Source: https://github.com/silogen/kaiwo/pull/431#discussion_r2888686317 at internal/controller/gpuworkload_controller.go:472.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

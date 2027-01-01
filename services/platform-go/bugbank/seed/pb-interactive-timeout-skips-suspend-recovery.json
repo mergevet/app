@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-interactive-timeout-skips-suspend-recovery",
+  "bank": "production",
+  "language": "Python",
+  "class": "interactive-timeout-skips-suspend-recovery",
+  "category": "concurrency",
+  "trigger": "Interactive pane dispatch times out with no pending inputs or flights",
+  "guard_missing": "suspend_idle_server skips non-headless servers keeping connection set",
+  "root_cause": "suspend_idle_server skips non-headless servers keeping connection set",
+  "example": "Recovery retries a wedged app-server four times instead of reconnecting",
+  "fix_example": "Suspend interactive servers on dispatch timeout too",
+  "trap": "Headless servers suspend and reconnect on timeout",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shiweijiezero/fore-rsi",
+    "pr_number": 199,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shiweijiezero (Apache-2.0); verbatim comment not stored. Source: https://github.com/shiweijiezero/fore-rsi/pull/199#discussion_r4975737294 at src/forersi/agent_runtimes/codex/runtime.py:453. Merged near-duplicate pattern: Generalized pattern from public PR review comment by shiweijiezero (Apache-2.0); verbatim comment not stored. Source: https://github.com/shiweijiezero/fore-rsi/pull/199#discussion_r4975737276 at src/forersi/agent_runtimes/codex/runtime.py:435.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

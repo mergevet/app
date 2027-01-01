@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-any-type-url-prefix-compared-exactly",
+  "bank": "production",
+  "language": "Rust",
+  "class": "any-type-url-prefix-compared-exactly",
+  "category": "error-handling",
+  "trigger": "protobuf Any checked by full URL prefix",
+  "guard_missing": "suffix type name not compared instead",
+  "root_cause": "suffix type name not compared instead",
+  "example": "custom-prefix executor returns INTERNAL for a successful execution",
+  "fix_example": "Ensure suffix type name compared instead",
+  "trap": "executors that always use the default prefix",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "anguslees/razel",
+    "pr_number": 337,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/anguslees/razel/pull/337#discussion_r4929282585 at src/rbe/client.rs:905.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-trust-anchor-returns-500",
+  "bank": "production",
+  "language": "Python",
+  "class": "missing-trust-anchor-returns-500",
+  "category": "security",
+  "trigger": "advanced_entity_listing called with a trust anchor absent from the database",
+  "guard_missing": "No exception handling around the descendant queryset fetch",
+  "root_cause": "No exception handling around the descendant queryset fetch",
+  "example": "Unhandled lookup error surfaces as HTTP 500 to API clients",
+  "fix_example": "Handle a missing trust anchor without a 500",
+  "trap": "Requests naming an existing trust anchor render the listing normally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "italia/spid-cie-oidc-django",
+    "pr_number": 132,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by peppelinux (Apache-2.0); verbatim comment not stored. Source: https://github.com/italia/spid-cie-oidc-django/pull/132#discussion_r825747787 at spid_cie_oidc/authority/views.py:103.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

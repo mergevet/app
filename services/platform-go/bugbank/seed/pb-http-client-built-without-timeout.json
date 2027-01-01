@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-http-client-built-without-timeout",
+  "bank": "production",
+  "language": "Go",
+  "class": "http-client-built-without-timeout",
+  "category": "ui-state",
+  "trigger": "plugin HTTP client built with zero values",
+  "guard_missing": "no client timeout configured for the calls",
+  "root_cause": "no client timeout configured for the calls",
+  "example": "hung podman API call blocks the agent loop forever",
+  "fix_example": "Add client timeout configured for the calls",
+  "trap": "clients with explicit timeouts",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hashicorp/nomad-driver-podman",
+    "pr_number": 517,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tehut (MPL-2.0); verbatim comment not stored. Source: https://github.com/hashicorp/nomad-driver-podman/pull/517#discussion_r3495016139 at driver.go:140. Merged near-duplicate pattern: Generalized pattern from public PR review comment by rdimitrov (Apache-2.0); verbatim comment not stored. Source: https://github.com/stacklok/toolhive-registry-server/pull/853#discussion_r3664217765 at internal/telemetry/meter.go:182.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

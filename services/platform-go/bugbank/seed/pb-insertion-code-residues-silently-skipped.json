@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-insertion-code-residues-silently-skipped",
+  "bank": "production",
+  "language": "Python",
+  "class": "insertion-code-residues-silently-skipped",
+  "category": "error-handling",
+  "trigger": "Protein residue numbering uses insertion codes such as 27A in the break check",
+  "guard_missing": "No branch handles residues with insertion codes before the skip",
+  "root_cause": "No branch handles residues with insertion codes before the skip",
+  "example": "Uncapped residue breaks at coded residues never reported so checks pass falsely",
+  "fix_example": "Add branch handles residues with insertion codes before the skip",
+  "trap": "Residues without insertion codes check normally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OpenFreeEnergy/gufe",
+    "pr_number": 821,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by IAlibay (MIT); verbatim comment not stored. Source: https://github.com/OpenFreeEnergy/gufe/pull/821#discussion_r3727877923 at src/gufe/components/proteincomponent.py:673.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

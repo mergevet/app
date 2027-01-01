@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-lock-map-entry-never-released",
+  "bank": "production",
+  "language": "Rust",
+  "class": "lock-map-entry-never-released",
+  "category": "concurrency",
+  "trigger": "per-key lock inserted into a shared map before the write",
+  "guard_missing": "no removal on success or creation-failure paths",
+  "root_cause": "no removal on success or creation-failure paths",
+  "example": "first failed write leaves the key locked so every later writer blocks forever in-process",
+  "fix_example": "Add removal on success or creation-failure paths",
+  "trap": "single-use caches that never write the same key twice",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Serpent-Tools/serpentine",
+    "pr_number": 98,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Serpent-Tools/serpentine/pull/98#discussion_r3828997555 at serpentine/src/engine/cache/filesystem_backend.rs:85.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

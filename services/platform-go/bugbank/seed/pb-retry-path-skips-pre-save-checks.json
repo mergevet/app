@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-path-skips-pre-save-checks",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "retry-path-skips-pre-save-checks",
+  "category": "concurrency",
+  "trigger": "Save Again retry calls performSave directly and bypasses save",
+  "guard_missing": "retry does not take the guarded entry point",
+  "root_cause": "retry does not take the guarded entry point",
+  "example": "image attached after the prompt is saved although export losses were clean earlier",
+  "fix_example": "Ensure retry does take the guarded entry point",
+  "trap": "retries with no state change between attempts are safe",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cadslate2d/cadslate2d",
+    "pr_number": 654,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by leo-aa88 (AGPL-3.0); verbatim comment not stored. Source: https://github.com/cadslate2d/cadslate2d/pull/654#discussion_r5057525666 at web/src/app/cad-app.ts:1022.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

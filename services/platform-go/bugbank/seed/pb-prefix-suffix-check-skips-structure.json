@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-prefix-suffix-check-skips-structure",
+  "bank": "production",
+  "language": "Python",
+  "class": "prefix-suffix-check-skips-structure",
+  "category": "error-handling",
+  "trigger": "agent file compliance tests only the start and end markers",
+  "guard_missing": "middle segment not validated as non-empty",
+  "root_cause": "middle segment not validated as non-empty",
+  "example": "flow..agent.md passes the doctor although no phase is named",
+  "fix_example": "Ensure middle segment validated as non-empty",
+  "trap": "names written exactly to the convention",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jpoley/flowspec",
+    "pr_number": 1238,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/jpoley/flowspec/pull/1238#discussion_r3037458482 at src/flowspec_cli/doctor.py:286.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

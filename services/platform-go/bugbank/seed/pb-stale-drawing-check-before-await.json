@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-drawing-check-before-await",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "stale-drawing-check-before-await",
+  "category": "data-integrity",
+  "trigger": "open helper checks the drawing before awaiting the file read",
+  "guard_missing": "check not repeated after the await resolves",
+  "root_cause": "check not repeated after the await resolves",
+  "example": "user draws during a slow open and loadDrawing silently replaces those edits",
+  "fix_example": "Ensure check repeated after the await resolves",
+  "trap": "opens that resolve before any input",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cadslate2d/cadslate2d",
+    "pr_number": 657,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by leo-aa88 (AGPL-3.0); verbatim comment not stored. Source: https://github.com/cadslate2d/cadslate2d/pull/657#discussion_r5057061347 at web/src/app/cad-app.ts:973.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

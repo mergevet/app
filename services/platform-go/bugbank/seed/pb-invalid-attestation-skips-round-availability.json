@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-invalid-attestation-skips-round-availability",
+  "bank": "production",
+  "language": "Rust",
+  "class": "invalid-attestation-skips-round-availability",
+  "category": "api-contract",
+  "trigger": "pir_layout changes or signing key leaves trusted_keys with flag off",
+  "guard_missing": "Invalid attestation skips the round instead of treating it as absent",
+  "root_cause": "Invalid attestation skips the round instead of treating it as absent",
+  "example": "Honest rounds stop authenticating so availability drops with no security gain",
+  "fix_example": "Treat invalid attestations as absent rounds",
+  "trap": "Unchanged layouts and trusted keys verify normally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "valargroup/zcash_voting",
+    "pr_number": 407,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by poldsam (Apache-2.0); verbatim comment not stored. Source: https://github.com/valargroup/zcash_voting/pull/407#discussion_r4739257242 at zcash_voting/src/config/mod.rs:1161.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

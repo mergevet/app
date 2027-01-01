@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-selection-snapshot-stale-across-polls",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "selection-snapshot-stale-across-polls",
+  "category": "data-integrity",
+  "trigger": "filter selection stored item ids captured at click time",
+  "guard_missing": "selection not recomputed when polled data changes",
+  "root_cause": "selection not recomputed when polled data changes",
+  "example": "newly blocked items stay hidden after ten seconds because the filter holds old ids",
+  "fix_example": "Ensure selection recomputed when polled data changes",
+  "trap": "filters that never change data",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gke-labs/gemini-for-kubernetes-development",
+    "pr_number": 2307,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sdowell (Apache-2.0); verbatim comment not stored. Source: https://github.com/gke-labs/gemini-for-kubernetes-development/pull/2307#discussion_r4920423905 at repo-agent/review-ui/ui/src/OverseerGraph.js:796.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

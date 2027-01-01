@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-superseded-turn-request-still-executes",
+  "bank": "production",
+  "language": "Python",
+  "class": "superseded-turn-request-still-executes",
+  "category": "error-handling",
+  "trigger": "hang-up request binds to no turn identity",
+  "guard_missing": "superseded turn not checked before applying",
+  "root_cause": "superseded turn not checked before applying",
+  "example": "caller says wait during the POST but the released response still closes the call",
+  "fix_example": "Ensure superseded turn checked before applying",
+  "trap": "turns that never overlap",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "timbal-ai/timbal",
+    "pr_number": 526,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by berges99 (Apache-2.0); verbatim comment not stored. Source: https://github.com/timbal-ai/timbal/pull/526#discussion_r5046714062 at python/timbal/server/session_requests.py:128.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

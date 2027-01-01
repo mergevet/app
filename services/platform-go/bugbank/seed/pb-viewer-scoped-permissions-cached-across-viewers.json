@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-viewer-scoped-permissions-cached-across-viewers",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "viewer-scoped-permissions-cached-across-viewers",
+  "category": "data-integrity",
+  "trigger": "member-count load reuses a response scoped to the previous viewer",
+  "guard_missing": "no viewer identity check before trusting cached user modes",
+  "root_cause": "no viewer identity check before trusting cached user modes",
+  "example": "after logout the new viewer inherits control permission and access management lights up",
+  "fix_example": "Add viewer identity check before trusting cached user modes",
+  "trap": "single-viewer sessions",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SolidOS/folder-pane",
+    "pr_number": 312,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/SolidOS/folder-pane/pull/312#discussion_r4589012823 at src/components/folder-pane-container/FolderPaneContainer.ts:278. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/SolidOS/folder-pane/pull/257#discussion_r4420452891 at src/components/folder-pane-container/FolderPaneContainer.ts:215.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

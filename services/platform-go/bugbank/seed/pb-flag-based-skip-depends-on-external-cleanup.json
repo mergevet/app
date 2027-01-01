@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-flag-based-skip-depends-on-external-cleanup",
+  "bank": "production",
+  "language": "Python",
+  "class": "flag-based-skip-depends-on-external-cleanup",
+  "category": "data-integrity",
+  "trigger": "hook sets a skip flag that it never clears",
+  "guard_missing": "cleanup delegated to a component not always present",
+  "root_cause": "cleanup delegated to a component not always present",
+  "example": "custom processor chain leaves the flag set and later tasks silently skip hosts",
+  "fix_example": "Ensure cleanup delegated to a component always present",
+  "trap": "workflows that always use the default processor",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NornFlow/nornflow",
+    "pr_number": 79,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/NornFlow/nornflow/pull/79#discussion_r2809743636 at nornflow/builtins/hooks/single.py:197.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

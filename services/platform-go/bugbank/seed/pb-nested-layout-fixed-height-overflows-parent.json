@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nested-layout-fixed-height-overflows-parent",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "nested-layout-fixed-height-overflows-parent",
+  "category": "error-handling",
+  "trigger": "admin layout keeps h-screen inside a parent reduced by the banner",
+  "guard_missing": "nested layouts not given a remaining-height contract",
+  "root_cause": "nested layouts not given a remaining-height contract",
+  "example": "banner height overflows the flex item producing an outer scrollbar on admin pages",
+  "fix_example": "Ensure nested layouts given a remaining-height contract",
+  "trap": "routes that render no banner or offset",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nearai/private-chat",
+    "pr_number": 363,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/nearai/private-chat/pull/363#discussion_r4062434181 at src/components/layout/Layout.tsx:17.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

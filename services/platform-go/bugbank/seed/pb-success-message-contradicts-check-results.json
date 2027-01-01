@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-success-message-contradicts-check-results",
+  "bank": "production",
+  "language": "Python",
+  "class": "success-message-contradicts-check-results",
+  "category": "error-handling",
+  "trigger": "no-fixables branch reports all checks passed",
+  "guard_missing": "message not conditioned on failing checks",
+  "root_cause": "message not conditioned on failing checks",
+  "example": "fix run with failing non-fixable checks claims everything passed",
+  "fix_example": "Ensure message conditioned on failing checks",
+  "trap": "runs where every failure has a fix command",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jpoley/flowspec",
+    "pr_number": 1249,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/jpoley/flowspec/pull/1249#discussion_r3292564760 at src/flowspec_cli/doctor/cli.py:59.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

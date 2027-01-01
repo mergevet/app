@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fallback-key-normalized-collides",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "fallback-key-normalized-collides",
+  "category": "error-handling",
+  "trigger": "synth dedupe key normalized like real message ids",
+  "guard_missing": "normalization not restricted to genuine ids",
+  "root_cause": "normalization not restricted to genuine ids",
+  "example": "hello and hello with a period collapse and one is dropped",
+  "fix_example": "Ensure normalization restricted to genuine ids",
+  "trap": "messages that always carry unique ids",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tloncorp/openclaw-tlon",
+    "pr_number": 135,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/tloncorp/openclaw-tlon/pull/135#discussion_r3162826334 at src/monitor/history.ts:259.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

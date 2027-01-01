@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-late-async-response-overrides-newer-request",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "late-async-response-overrides-newer-request",
+  "category": "concurrency",
+  "trigger": "stale play link resolves after a newer play request",
+  "guard_missing": "no request token or generation check before applying",
+  "root_cause": "no request token or generation check before applying",
+  "example": "play on A then B plays A's video when the old link lands",
+  "fix_example": "Add request token or generation check before applying",
+  "trap": "plays that never overlap",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "boardsesh/boardsesh",
+    "pr_number": 9454,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by marcodejongh (Apache-2.0); verbatim comment not stored. Source: https://github.com/boardsesh/boardsesh/pull/9454#discussion_r5070917940 at packages/web/app/components/climb-videos/climb-video-player.tsx:46. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/MauroDataMapper/mdm-ui/pull/994#discussion_r2974407776 at src/app/shared/mauro-item-tree/mauro-item-tree.component.ts:208.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

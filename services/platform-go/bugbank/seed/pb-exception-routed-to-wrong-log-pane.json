@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-exception-routed-to-wrong-log-pane",
+  "bank": "production",
+  "language": "Python",
+  "class": "exception-routed-to-wrong-log-pane",
+  "category": "error-handling",
+  "trigger": "launcher stop action reports failures via the server logger",
+  "guard_missing": "sink not selected per subsystem",
+  "root_cause": "sink not selected per subsystem",
+  "example": "simulator stop failures appear in the server pane and operators debug the wrong side",
+  "fix_example": "Ensure sink selected per subsystem",
+  "trap": "flows with a single sink",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "styly-dev/STYLY-NetSync",
+    "pr_number": 518,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/styly-dev/STYLY-NetSync/pull/518#discussion_r3836031003 at STYLY-NetSync-Server/src/styly_netsync/launcher.py:1094.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

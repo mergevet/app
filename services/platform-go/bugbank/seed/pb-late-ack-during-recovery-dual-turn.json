@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-late-ack-during-recovery-dual-turn",
+  "bank": "production",
+  "language": "Python",
+  "class": "late-ack-during-recovery-dual-turn",
+  "category": "concurrency",
+  "trigger": "Plugin sends start ack during recover_after_turn_error backoff sleep",
+  "guard_missing": "Recovery rechecks health without noticing the accepted new turn",
+  "root_cause": "Recovery rechecks health without noticing the accepted new turn",
+  "example": "Queued continuation prompt races the accepted turn corrupting sequence state",
+  "fix_example": "Record the accepted turn before rechecking health in recovery",
+  "trap": "Acks outside the backoff window settle normally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shiweijiezero/fore-rsi",
+    "pr_number": 207,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shiweijiezero (Apache-2.0); verbatim comment not stored. Source: https://github.com/shiweijiezero/fore-rsi/pull/207#discussion_r4979643876 at src/forersi/agent_runtimes/claude_code/runtime.py:808.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

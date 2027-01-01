@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-optional-search-error-aborts-beforeturn",
+  "bank": "production",
+  "language": "Go",
+  "class": "optional-search-error-aborts-beforeturn",
+  "category": "api-contract",
+  "trigger": "Oversized prompt is passed as the query to memory Search inside BeforeTurn",
+  "guard_missing": "Optional local search rejects queries over 4096 bytes and the error latches",
+  "root_cause": "Optional local search rejects queries over 4096 bytes and the error latches",
+  "example": "Valid 5000-byte prompt aborts the turn before reaching the model",
+  "fix_example": "Treat optional memory search failures as non-fatal",
+  "trap": "Prompts within the search backend's own limit",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Laisky/go-utils",
+    "pr_number": 155,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Laisky (MIT); verbatim comment not stored. Source: https://github.com/Laisky/go-utils/pull/155#discussion_r4681997474 at agents/memory/engine_transaction.go:202.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-async-path-skips-size-enforcement",
+  "bank": "production",
+  "language": "Python",
+  "class": "async-path-skips-size-enforcement",
+  "category": "concurrency",
+  "trigger": "async tool branch bypasses the size check and error truncation",
+  "guard_missing": "shared wrapper logic not applied to the async path",
+  "root_cause": "shared wrapper logic not applied to the async path",
+  "example": "large revealed field exceeds max_result_bytes and the transport drops the response",
+  "fix_example": "Ensure shared wrapper logic applied to the async path",
+  "trap": "results that stay under the cap",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "DelineaXPM/delinea-mcp",
+    "pr_number": 74,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/DelineaXPM/delinea-mcp/pull/74#discussion_r4627326281 at delinea_mcp/tool_guard.py:197. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/DelineaXPM/delinea-mcp/pull/71#discussion_r4505931265 at delinea_mcp/tool_guard.py:106.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

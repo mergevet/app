@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-local-guard-error-mapped-to-ambiguous-commit",
+  "bank": "production",
+  "language": "Python",
+  "class": "local-guard-error-mapped-to-ambiguous-commit",
+  "category": "error-handling",
+  "trigger": "guard raises locally after the namespace records a failure",
+  "guard_missing": "exception not classified as a pre-flight error",
+  "root_cause": "exception not classified as a pre-flight error",
+  "example": "request never reaches the catalog yet retries claim the commit is unknown",
+  "fix_example": "Ensure exception classified as a pre-flight error",
+  "trap": "errors raised after forwarding that genuinely are ambiguous",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lance-format/lance-ray",
+    "pr_number": 5342,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by LuciferYang (Apache-2.0); verbatim comment not stored. Source: https://github.com/lance-format/lance-ray/pull/5342#discussion_r5107090010 at lance_ray/_managed.py:212.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nested-function-names-counted-as-class-reads",
+  "bank": "production",
+  "language": "Python",
+  "class": "nested-function-names-counted-as-class-reads",
+  "category": "error-handling",
+  "trigger": "late name check counts lambda and comprehension locals",
+  "guard_missing": "expression scopes not respected in collection",
+  "root_cause": "expression scopes not respected in collection",
+  "example": "lambda parameter shadows stream and safe option fails with exit 1",
+  "fix_example": "Ensure expression scopes respected in collection",
+  "trap": "options without nested function scopes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "proteanhq/protean",
+    "pr_number": 3337,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/proteanhq/protean/pull/3337#discussion_r5115917453 at src/protean/upgrade_rewrite/scope.py:537.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

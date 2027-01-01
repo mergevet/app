@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-host-allowlist-skips-trailing-dot",
+  "bank": "production",
+  "language": "Rust",
+  "class": "host-allowlist-skips-trailing-dot",
+  "category": "security",
+  "trigger": "allowlisted host compared without canonicalizing the trailing dot",
+  "guard_missing": "no trailing-dot canonicalization before host comparison",
+  "root_cause": "no trailing-dot canonicalization before host comparison",
+  "example": "entry example.com. fails an equality check yet resolves to the same host",
+  "fix_example": "Add trailing-dot canonicalization before host comparison",
+  "trap": "the DNS resolver in the same stack may already strip the dot",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Sunderrrr/Huginn",
+    "pr_number": 87,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Sunderrrr (Apache-2.0); verbatim comment not stored. Source: https://github.com/Sunderrrr/Huginn/pull/87#discussion_r5011314284 at hub-rs/src/routes/fleet/tasks/release_urls.rs:118.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust",
+      "http-header-trust"
+    ]
+  }
+}

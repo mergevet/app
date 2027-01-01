@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hand-back-clears-held-triggering-stall",
+  "bank": "production",
+  "language": "Rust",
+  "class": "hand-back-clears-held-triggering-stall",
+  "category": "error-handling",
+  "trigger": "Presenting desktop with a dmabuf client takes the rgba.is_empty branch in publish_frame",
+  "guard_missing": "hand_back removes the app from held so held.contains_key never becomes true",
+  "root_cause": "hand_back removes the app from held so held.contains_key never becomes true",
+  "example": "what_the_chrome_shows returns LookAgain forever and every chrome arrival pays a GPU pipeline stall",
+  "fix_example": "Ensure hand_back removes the app from held so held.contains_key now becomes true",
+  "trap": "Paths where the app stays in held settle normally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cprussin/domicile",
+    "pr_number": 152,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by cprussin (MIT); verbatim comment not stored. Source: https://github.com/cprussin/domicile/pull/152#discussion_r3878994718 at packages/domicile-compositor/src/main.rs:1720.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

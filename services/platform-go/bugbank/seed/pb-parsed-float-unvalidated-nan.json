@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-parsed-float-unvalidated-nan",
+  "bank": "production",
+  "language": "Go",
+  "class": "parsed-float-unvalidated-nan",
+  "category": "api-contract",
+  "trigger": "Budget period config parses the env value with ParseFloat directly",
+  "guard_missing": "No range or finiteness validation before storing the period",
+  "root_cause": "No range or finiteness validation before storing the period",
+  "example": "NaN or negative input silently corrupts budget period math",
+  "fix_example": "Validate the period is finite and positive",
+  "trap": "Values within the sane positive range",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hortonworks/cloud-haunter",
+    "pr_number": 126,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kergyik (Apache-2.0); verbatim comment not stored. Source: https://github.com/hortonworks/cloud-haunter/pull/126#discussion_r4536779678 at config/config.go:152.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-applied-vars-still-persisted-resent",
+  "bank": "production",
+  "language": "Python",
+  "class": "applied-vars-still-persisted-resent",
+  "category": "data-integrity",
+  "trigger": "Bridge is connected and applies global variables successfully on upsert",
+  "guard_missing": "Endpoint persists every body regardless of apply outcome",
+  "root_cause": "Endpoint persists every body regardless of apply outcome",
+  "example": "Background flush re-sends applied values forever treating store as state not queue",
+  "fix_example": "Persist only unapplied bodies",
+  "trap": "Queued or failed keys persist for later delivery",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "styly-dev/STYLY-NetSync",
+    "pr_number": 360,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/styly-dev/STYLY-NetSync/pull/360#discussion_r2877718777 at STYLY-NetSync-Server/src/styly_netsync/rest_bridge.py:330.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

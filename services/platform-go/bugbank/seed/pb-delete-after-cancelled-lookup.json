@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-delete-after-cancelled-lookup",
+  "bank": "production",
+  "language": "Go",
+  "class": "delete-after-cancelled-lookup",
+  "category": "concurrency",
+  "trigger": "block delete path drops the request context",
+  "guard_missing": "SPDK calls not bound to the request context",
+  "root_cause": "SPDK calls not bound to the request context",
+  "example": "cancelled replica lookup still starts the destructive delete the caller abandoned",
+  "fix_example": "Ensure sPDK calls bound to the request context",
+  "trap": "callers that never cancel mid-request",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "longhorn/longhorn-instance-manager",
+    "pr_number": 1919,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/longhorn/longhorn-instance-manager/pull/1919#discussion_r5073302281 at pkg/disk/disk.go:380.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

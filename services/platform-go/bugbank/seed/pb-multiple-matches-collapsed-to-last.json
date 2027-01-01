@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-multiple-matches-collapsed-to-last",
+  "bank": "production",
+  "language": "Python",
+  "class": "multiple-matches-collapsed-to-last",
+  "category": "error-handling",
+  "trigger": "lookup stores one tuple per join key",
+  "guard_missing": "multi-match handling not implemented for non-unique keys",
+  "root_cause": "multi-match handling not implemented for non-unique keys",
+  "example": "second matching target row left unchanged by the merge",
+  "fix_example": "Ensure multi-match handling implemented for non-unique keys",
+  "trap": "targets that guarantee unique keys",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lance-format/lance-ray",
+    "pr_number": 5282,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by hfutatzhanghb (Apache-2.0); verbatim comment not stored. Source: https://github.com/lance-format/lance-ray/pull/5282#discussion_r3987309628 at lance_ray/merge_into.py:247.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

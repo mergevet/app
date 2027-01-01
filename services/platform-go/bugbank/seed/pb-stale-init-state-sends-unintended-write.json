@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-init-state-sends-unintended-write",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "stale-init-state-sends-unintended-write",
+  "category": "data-integrity",
+  "trigger": "modal state initialized from the grant and never resynced",
+  "guard_missing": "prop changes not propagated after mount",
+  "root_cause": "prop changes not propagated after mount",
+  "example": "async grant update makes confirm send an unintended grant or revoke",
+  "fix_example": "Ensure prop changes propagated after mount",
+  "trap": "folders whose grants never change under the modal",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "zextras/carbonio-calendars-ui",
+    "pr_number": 752,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/zextras/carbonio-calendars-ui/pull/752#discussion_r3265356490 at src/actions/modals/edit-modal/parts/main-edit-modal.tsx:189.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

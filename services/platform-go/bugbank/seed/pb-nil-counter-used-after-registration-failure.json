@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nil-counter-used-after-registration-failure",
+  "bank": "production",
+  "language": "Go",
+  "class": "nil-counter-used-after-registration-failure",
+  "category": "data-integrity",
+  "trigger": "Apply increments the counter even when metric registration failed and left it nil",
+  "guard_missing": "no nil check before the counter use",
+  "root_cause": "no nil check before the counter use",
+  "example": "failed RegisterMetrics then Apply panics on the nil counter instead of skipping the metric",
+  "fix_example": "Add nil check before the counter use",
+  "trap": "registrations that always succeed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cybozu-go/contour-plus",
+    "pr_number": 132,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by chez-shanpu (Apache-2.0); verbatim comment not stored. Source: https://github.com/cybozu-go/contour-plus/pull/132#discussion_r2671242052 at controllers/httpproxy_controller.go:646.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

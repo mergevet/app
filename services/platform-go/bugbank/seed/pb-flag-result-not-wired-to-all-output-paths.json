@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-flag-result-not-wired-to-all-output-paths",
+  "bank": "production",
+  "language": "Go",
+  "class": "flag-result-not-wired-to-all-output-paths",
+  "category": "data-integrity",
+  "trigger": "markdown output ignores the computed compliance report",
+  "guard_missing": "report not passed to the markdown generator",
+  "root_cause": "report not passed to the markdown generator",
+  "example": "compliance flag with markdown format silently omits the section",
+  "fix_example": "Ensure report passed to the markdown generator",
+  "trap": "outputs that always render compliance",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rezmoss/sbomlyze",
+    "pr_number": 27,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rezmoss/sbomlyze/pull/27#discussion_r3357861089 at cmd/sbomlyze/main.go:256.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

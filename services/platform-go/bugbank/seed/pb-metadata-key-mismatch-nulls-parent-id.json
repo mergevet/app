@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-metadata-key-mismatch-nulls-parent-id",
+  "bank": "production",
+  "language": "Python",
+  "class": "metadata-key-mismatch-nulls-parent-id",
+  "category": "api-contract",
+  "trigger": "Git patch file written with base-git-parent-id header is read back",
+  "guard_missing": "Parser only recognizes the base-parent-id spelling of the key",
+  "root_cause": "Parser only recognizes the base-parent-id spelling of the key",
+  "example": "base_parent_id stays None so reconstruction pairs the wrong parents",
+  "fix_example": "Accept both spellings of the parent id key",
+  "trap": "Patches written by the reader's own spelling parse fine",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shiweijiezero/fore-rsi",
+    "pr_number": 211,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shiweijiezero (Apache-2.0); verbatim comment not stored. Source: https://github.com/shiweijiezero/fore-rsi/pull/211#discussion_r4983701832 at src/forersi/workflow_runtimes/workspace_patches.py:713.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

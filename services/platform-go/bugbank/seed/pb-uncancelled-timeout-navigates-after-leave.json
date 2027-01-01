@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-uncancelled-timeout-navigates-after-leave",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "uncancelled-timeout-navigates-after-leave",
+  "category": "concurrency",
+  "trigger": "module navigation timer never cleared on leaving the page",
+  "guard_missing": "no cleanup for the pending timeout",
+  "root_cause": "no cleanup for the pending timeout",
+  "example": "user leaves My Modules and 15 seconds later the app yanks them back to it",
+  "fix_example": "Add cleanup for the pending timeout",
+  "trap": "components that never unmount cannot observe it",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ius-csg/cslabs-webapp",
+    "pr_number": 73,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jasekiw (unknown); verbatim comment not stored. Source: https://github.com/ius-csg/cslabs-webapp/pull/73#discussion_r741550576 at src/components/LabEnvironment/LabEnvironment.tsx:97.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

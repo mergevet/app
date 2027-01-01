@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-insecure-format-warning-misses-legacy-paths",
+  "bank": "production",
+  "language": "Go",
+  "class": "insecure-format-warning-misses-legacy-paths",
+  "category": "api-contract",
+  "trigger": "insecure-algorithm warning added on one decrypt path only",
+  "guard_missing": "legacy aliases bypass the warning site",
+  "root_cause": "legacy aliases bypass the warning site",
+  "example": "legacy ciphertext-only MAC decrypt logs at DEBUG so audits miss unauthenticated decryption",
+  "fix_example": "Warn on the legacy alias paths too",
+  "trap": "callers that only use the new basic API",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Laisky/go-utils",
+    "pr_number": 159,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Laisky (MIT); verbatim comment not stored. Source: https://github.com/Laisky/go-utils/pull/159#discussion_r4802863132 at crypto/smtongsuo_sm4.go:176.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

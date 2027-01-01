@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-centerline-test-misjudges-edge-cuts",
+  "bank": "production",
+  "language": "Rust",
+  "class": "centerline-test-misjudges-edge-cuts",
+  "category": "error-handling",
+  "trigger": "Member centreline exits the face near its far end so the cut condition fires",
+  "guard_missing": "No per-edge intersection test before cutting the outline",
+  "root_cause": "No per-edge intersection test before cutting the outline",
+  "example": "Edges cut past the member end so the outline crosses itself and overshoots",
+  "fix_example": "Add per-edge intersection test before cutting the outline",
+  "trap": "Members whose centreline stays inside the face",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cadslate2d/cadslate2d",
+    "pr_number": 747,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by leo-aa88 (AGPL-3.0); verbatim comment not stored. Source: https://github.com/cadslate2d/cadslate2d/pull/747#discussion_r5098732241 at crates/cad-geometry/src/members.rs:303.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-loop-variable-defined-outside-branch-range",
+  "bank": "production",
+  "language": "Python",
+  "class": "loop-variable-defined-outside-branch-range",
+  "category": "ui-state",
+  "trigger": "smearing loop reads a variable defined only for high-pt jets",
+  "guard_missing": "index bound not matched to the variable definition",
+  "root_cause": "index bound not matched to the variable definition",
+  "example": "low-pt jet index hits an undefined jet_mass_nom and the run crashes",
+  "fix_example": "Ensure index bound matched to the variable definition",
+  "trap": "runs where every jet is high-pt",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cms-nanoAOD/nanoAOD-tools",
+    "pr_number": 232,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by AndreasAlbert (unknown); verbatim comment not stored. Source: https://github.com/cms-nanoAOD/nanoAOD-tools/pull/232#discussion_r376750730 at python/postprocessing/modules/jme/jetmetUncertainties.py:405.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

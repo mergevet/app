@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-predecessor-retained-after-exhaustion",
+  "bank": "production",
+  "language": "Rust",
+  "class": "predecessor-retained-after-exhaustion",
+  "category": "error-handling",
+  "trigger": "traversal keeps a predecessor after its ends stream is exhausted",
+  "guard_missing": "retained node not released or pruned",
+  "root_cause": "retained node not released or pruned",
+  "example": "large graphs retain whole predecessor chains and grow memory across queries",
+  "fix_example": "Ensure retained node released or pruned",
+  "trap": "small graphs with no retention risk",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "anguslees/razel",
+    "pr_number": 329,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/anguslees/razel/pull/329#discussion_r4792168369 at src/query.rs:350.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

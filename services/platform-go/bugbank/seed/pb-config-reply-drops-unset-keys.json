@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-config-reply-drops-unset-keys",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "config-reply-drops-unset-keys",
+  "category": "error-handling",
+  "trigger": "config GET omits unset keys instead of returning null entries",
+  "guard_missing": "reply shape not preserved for path queries",
+  "root_cause": "reply shape not preserved for path queries",
+  "example": "JSONPath consumer expecting one result gets zero for an unset serverKey",
+  "fix_example": "Ensure reply shape preserved for path queries",
+  "trap": "clients that read only set keys",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "karmaniverous/jeeves-meta",
+    "pr_number": 286,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jgs-jeeves (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/karmaniverous/jeeves-meta/pull/286#discussion_r5053775114 at packages/service/src/routes/config.ts:26.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

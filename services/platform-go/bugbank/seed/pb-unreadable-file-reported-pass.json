@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unreadable-file-reported-pass",
+  "bank": "production",
+  "language": "Python",
+  "class": "unreadable-file-reported-pass",
+  "category": "error-handling",
+  "trigger": "existence check treats an unreadable file as present and passes",
+  "guard_missing": "read failure swallowed instead of reported as a warning",
+  "root_cause": "read failure swallowed instead of reported as a warning",
+  "example": "permissions-broken config reports PASS while the checker cannot validate it",
+  "fix_example": "Report unreadable files as warnings",
+  "trap": "files that are always readable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jpoley/flowspec",
+    "pr_number": 1241,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/jpoley/flowspec/pull/1241#discussion_r3037508507 at src/flowspec_cli/doctor.py:359.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

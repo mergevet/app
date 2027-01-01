@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-capture-index-resolved-against-wrong-query",
+  "bank": "production",
+  "language": "Rust",
+  "class": "capture-index-resolved-against-wrong-query",
+  "category": "api-contract",
+  "trigger": "capture index resolved against individual listener queries",
+  "guard_missing": "resolution not deferred to the aggregated query",
+  "root_cause": "resolution not deferred to the aggregated query",
+  "example": "indexes differ between queries so only a subset of rules print violations",
+  "fix_example": "Ensure resolution deferred to the aggregated query",
+  "trap": "rules whose capture orders coincide",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "helixbass/tree-sitter-lint",
+    "pr_number": 29,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by helixbass (Unlicense); verbatim comment not stored. Source: https://github.com/helixbass/tree-sitter-lint/pull/29#discussion_r1285394141 at src/aggregated_queries.rs:47.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

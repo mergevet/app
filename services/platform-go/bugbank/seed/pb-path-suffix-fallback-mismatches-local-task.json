@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-path-suffix-fallback-mismatches-local-task",
+  "bank": "production",
+  "language": "Python",
+  "class": "path-suffix-fallback-mismatches-local-task",
+  "category": "error-handling",
+  "trigger": "User edits a local tasks/kaggle/house-prices-cpu.md and passes its path",
+  "guard_missing": "Fallback matches by path suffix with no existence or content check",
+  "root_cause": "Fallback matches by path suffix with no existence or content check",
+  "example": "Local data dir copied over the session and conflicting task flag accepted silently",
+  "fix_example": "Ensure fallback matches by path suffix with no existence or content check",
+  "trap": "Builtin names without a local file still resolve",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shiweijiezero/fore-rsi",
+    "pr_number": 201,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shiweijiezero (Apache-2.0); verbatim comment not stored. Source: https://github.com/shiweijiezero/fore-rsi/pull/201#discussion_r4980757197 at src/forersi/workflow_runtimes/starter_tasks.py:156.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-signed-shift-on-unsigned-value",
+  "bank": "production",
+  "language": "Python",
+  "class": "signed-shift-on-unsigned-value",
+  "category": "error-handling",
+  "trigger": "rowaddr shifted with a boxed signed scalar",
+  "guard_missing": "shift scalar not pinned to the uint64 type",
+  "root_cause": "shift scalar not pinned to the uint64 type",
+  "example": "high row addresses crash the shift with an arrow invalid cast",
+  "fix_example": "Ensure shift scalar pinned to the uint64 type",
+  "trap": "addresses that stay below two to the sixty-three",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lance-format/lance-ray",
+    "pr_number": 5348,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by LuciferYang (Apache-2.0); verbatim comment not stored. Source: https://github.com/lance-format/lance-ray/pull/5348#discussion_r5087975533 at lance_ray/io.py:1538.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

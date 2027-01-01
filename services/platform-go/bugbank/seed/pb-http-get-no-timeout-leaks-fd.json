@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-http-get-no-timeout-leaks-fd",
+  "bank": "production",
+  "language": "Go",
+  "class": "http-get-no-timeout-leaks-fd",
+  "category": "resource-lifecycle",
+  "trigger": "liveness probe uses bare http.Get without a timeout in a loop",
+  "guard_missing": "no client timeout and response body never closed on success",
+  "root_cause": "no client timeout and response body never closed on success",
+  "example": "unresponsive probe target hangs the shutdown loop and leaked descriptors accumulate",
+  "fix_example": "Ensure no client timeout and response body now closed on success",
+  "trap": "request paths with an explicit client and deferred body close",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openshift/baremetal-runtimecfg",
+    "pr_number": 396,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/openshift/baremetal-runtimecfg/pull/396#discussion_r3636753867 at pkg/monitor/dynkeepalived.go:203. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/letsencrypt/test-certs-site/pull/28#discussion_r2678371723 at acme/acme.go:102.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

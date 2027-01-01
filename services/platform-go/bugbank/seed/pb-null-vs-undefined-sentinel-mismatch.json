@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-null-vs-undefined-sentinel-mismatch",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "null-vs-undefined-sentinel-mismatch",
+  "category": "api-contract",
+  "trigger": "index check compares against undefined while the lookup returns null",
+  "guard_missing": "wrong sentinel in the containment test",
+  "root_cause": "wrong sentinel in the containment test",
+  "example": "selecting a folder without an index renders a nonexistent index.ttl#this instead of contents",
+  "fix_example": "Use the same sentinel the writer emits",
+  "trap": "folders that always have index documents",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SolidOS/folder-pane",
+    "pr_number": 313,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/SolidOS/folder-pane/pull/313#discussion_r4624496231 at src/components/folder-pane-view/FolderPaneView.ts:1026.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

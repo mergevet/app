@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-license-alias-normalization-incomplete",
+  "bank": "production",
+  "language": "Go",
+  "class": "license-alias-normalization-incomplete",
+  "category": "error-handling",
+  "trigger": "license key folding lacks plus-alias mapping",
+  "guard_missing": "or-later forms not normalized before the deny check",
+  "root_cause": "or-later forms not normalized before the deny check",
+  "example": "agpl-3.0+ bypasses the updated policy and ships",
+  "fix_example": "Ensure or-later forms normalized before the deny check",
+  "trap": "licenses that always map one-to-one",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rezmoss/sbomlyze",
+    "pr_number": 102,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rezmoss/sbomlyze/pull/102#discussion_r4994477598 at internal/sbom/license.go:49.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

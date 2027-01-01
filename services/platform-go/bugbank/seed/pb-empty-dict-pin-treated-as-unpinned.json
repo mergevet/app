@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-dict-pin-treated-as-unpinned",
+  "bank": "production",
+  "language": "Python",
+  "class": "empty-dict-pin-treated-as-unpinned",
+  "category": "error-handling",
+  "trigger": "pin_storage_route returns an empty dict for standard STS vending",
+  "guard_missing": "None and empty dict indistinguishable in namespace route checks",
+  "root_cause": "None and empty dict indistinguishable in namespace route checks",
+  "example": "Refresh silently injects aws_endpoint or proxy_url redirecting worker I/O",
+  "fix_example": "Distinguish an unset pin from an empty one",
+  "trap": "Routes pinned with real keys keep validating",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lance-format/lance-ray",
+    "pr_number": 5342,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by LuciferYang (Apache-2.0); verbatim comment not stored. Source: https://github.com/lance-format/lance-ray/pull/5342#discussion_r5117186719 at lance_ray/_managed.py:224.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

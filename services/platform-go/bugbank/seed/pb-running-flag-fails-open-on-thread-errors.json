@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-running-flag-fails-open-on-thread-errors",
+  "bank": "production",
+  "language": "Rust",
+  "class": "running-flag-fails-open-on-thread-errors",
+  "category": "data-integrity",
+  "trigger": "status reports running for any changed script",
+  "guard_missing": "thread errors not recorded as a failed state",
+  "root_cause": "thread errors not recorded as a failed state",
+  "example": "db failure leaves the UI polling running forever",
+  "fix_example": "Ensure thread errors recorded as a failed state",
+  "trap": "environments where the db always opens",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tznc/treq",
+    "pr_number": 702,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Ziinc (Apache-2.0); verbatim comment not stored. Source: https://github.com/tznc/treq/pull/702#discussion_r4170566988 at src-tauri/src/core/app_setup_script.rs:226.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

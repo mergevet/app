@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-io-error-collapsed-to-empty-default",
+  "bank": "production",
+  "language": "Rust",
+  "class": "io-error-collapsed-to-empty-default",
+  "category": "error-handling",
+  "trigger": "reimplementation collapses every read error to the empty default",
+  "guard_missing": "only NotFound should fall back",
+  "root_cause": "only NotFound should fall back",
+  "example": "unreadable CRL file treated as empty so the rebuild drops existing revocations",
+  "fix_example": "Ensure only NotFound should fall back",
+  "trap": "files that are always readable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ADORSYS-GIS/wazuh-cert-oauth2",
+    "pr_number": 306,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by stephane-segning (MIT); verbatim comment not stored. Source: https://github.com/ADORSYS-GIS/wazuh-cert-oauth2/pull/306#discussion_r3796205995 at crates/wazuh-cert-oauth2-server/src/shared/crl/mod.rs:128.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

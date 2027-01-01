@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-lookup-omits-page-key-wrong-reuse",
+  "bank": "production",
+  "language": "Python",
+  "class": "lookup-omits-page-key-wrong-reuse",
+  "category": "error-handling",
+  "trigger": "chunk lookup matches only parent document and coordinates",
+  "guard_missing": "page number not part of the lookup key",
+  "root_cause": "page number not part of the lookup key",
+  "example": "page two reuses the page one chunk and crops the wrong image for extraction",
+  "fix_example": "Ensure page number part of the lookup key",
+  "trap": "documents whose bboxes never repeat across pages",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "epam/badgerdoc",
+    "pr_number": 1099,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/epam/badgerdoc/pull/1099#discussion_r3188086965 at web/badgerdoc/chunk_xpath.py:55.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

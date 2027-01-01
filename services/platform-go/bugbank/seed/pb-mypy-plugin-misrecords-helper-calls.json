@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mypy-plugin-misrecords-helper-calls",
+  "bank": "production",
+  "language": "Python",
+  "class": "mypy-plugin-misrecords-helper-calls",
+  "category": "error-handling",
+  "trigger": "plugin records identifier true calls of any return type",
+  "guard_missing": "detection not limited to Protean field declarations",
+  "root_cause": "detection not limited to Protean field declarations",
+  "example": "label str default recorded as identifier so id reads report attr-defined",
+  "fix_example": "Ensure detection limited to Protean field declarations",
+  "trap": "calls that never pass identifier",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "proteanhq/protean",
+    "pr_number": 3342,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/proteanhq/protean/pull/3342#discussion_r5116999015 at src/protean/ext/mypy_plugin.py:590.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-option-conflict-unvalidated-crashes-workers",
+  "bank": "production",
+  "language": "Python",
+  "class": "option-conflict-unvalidated-crashes-workers",
+  "category": "concurrency",
+  "trigger": "scanner options validated without rejecting include_deleted_rows",
+  "guard_missing": "conflict with blob range requirements unchecked",
+  "root_cause": "conflict with blob range requirements unchecked",
+  "example": "driver accepts the combo and workers crash on None selector offsets",
+  "fix_example": "Validate the option conflict before starting workers",
+  "trap": "scans without deleted rows never pass None",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lance-format/lance-ray",
+    "pr_number": 5347,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by LuciferYang (Apache-2.0); verbatim comment not stored. Source: https://github.com/lance-format/lance-ray/pull/5347#discussion_r5109246705 at lance_ray/datasource.py:432.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

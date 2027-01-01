@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-day-of-week-used-as-date-compare",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "day-of-week-used-as-date-compare",
+  "category": "error-handling",
+  "trigger": "single-day check compares weekday numbers not dates",
+  "guard_missing": "same-weekday detection not replaced with isSameDay",
+  "root_cause": "same-weekday detection not replaced with isSameDay",
+  "example": "events starting and ending the same weekday in different weeks render the wrong time",
+  "fix_example": "Ensure same-weekday detection replaced with isSameDay",
+  "trap": "events that never span a week boundary",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "zextras/carbonio-calendars-ui",
+    "pr_number": 734,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/zextras/carbonio-calendars-ui/pull/734#discussion_r3079843945 at src/shared/invite-response/parts/appointment-card.tsx:24.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

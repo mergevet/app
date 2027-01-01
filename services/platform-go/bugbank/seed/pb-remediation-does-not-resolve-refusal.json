@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-remediation-does-not-resolve-refusal",
+  "bank": "production",
+  "language": "Go",
+  "class": "remediation-does-not-resolve-refusal",
+  "category": "error-handling",
+  "trigger": "stop option advises leaving consumers while the scope check still fails",
+  "guard_missing": "advice not updated to the offset or group deletion",
+  "root_cause": "advice not updated to the offset or group deletion",
+  "example": "rerunning after the documented stop still refuses with the same group-scope error",
+  "fix_example": "Ensure advice updated to the offset or group deletion",
+  "trap": "groups whose offsets pass the scope check",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "confluentinc/kcp",
+    "pr_number": 535,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/confluentinc/kcp/pull/535#discussion_r4979817460 at internal/services/migplan/reconcile/linkscope.go:363.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

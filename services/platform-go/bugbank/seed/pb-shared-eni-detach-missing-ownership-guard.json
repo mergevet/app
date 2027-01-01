@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shared-eni-detach-missing-ownership-guard",
+  "bank": "production",
+  "language": "Go",
+  "class": "shared-eni-detach-missing-ownership-guard",
+  "category": "error-handling",
+  "trigger": "requester-managed ENI skip placed before the account ownership check",
+  "guard_missing": "ordering from the earlier revision not preserved",
+  "root_cause": "ordering from the earlier revision not preserved",
+  "example": "participant endpoint in a shared subnet stays uncounted and cleanup detaches an ENI it does not own",
+  "fix_example": "Ensure ordering from the earlier revision preserved",
+  "trap": "single-account VPCs always pass the ownership comparison",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hortonworks/cloud-haunter",
+    "pr_number": 131,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kergyik (Apache-2.0); verbatim comment not stored. Source: https://github.com/hortonworks/cloud-haunter/pull/131#discussion_r4751525766 at aws/aws.go:1154.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

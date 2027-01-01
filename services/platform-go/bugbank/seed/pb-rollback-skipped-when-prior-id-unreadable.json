@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rollback-skipped-when-prior-id-unreadable",
+  "bank": "production",
+  "language": "Rust",
+  "class": "rollback-skipped-when-prior-id-unreadable",
+  "category": "data-integrity",
+  "trigger": "failed prior commit read skips bookmark restore",
+  "guard_missing": "unreadable prior id not treated as a fatal rollback error",
+  "root_cause": "unreadable prior id not treated as a fatal rollback error",
+  "example": "deleted workspace leaves a dangling bookmark pointing nowhere",
+  "fix_example": "Ensure unreadable prior id treated as a fatal rollback error",
+  "trap": "reads that always succeed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tznc/treq",
+    "pr_number": 674,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Ziinc (Apache-2.0); verbatim comment not stored. Source: https://github.com/tznc/treq/pull/674#discussion_r4170565864 at src-tauri/src/core/workspaces.rs:937.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

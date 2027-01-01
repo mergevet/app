@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-flag-cleared-hides-process-failure",
+  "bank": "production",
+  "language": "Go",
+  "class": "flag-cleared-hides-process-failure",
+  "category": "data-integrity",
+  "trigger": "engine failure handler clears the quota error flag unconditionally",
+  "guard_missing": "observer not preserving the flag until the final report",
+  "root_cause": "observer not preserving the flag until the final report",
+  "example": "process exits nonzero with quota state erased so ObserveFinal misses the quota cause",
+  "fix_example": "Ensure observer preserving the flag until the final report",
+  "trap": "runs that never hit a quota failure",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gke-labs/gemini-for-kubernetes-development",
+    "pr_number": 1655,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by reviewbot-robot (Apache-2.0); verbatim comment not stored. Source: https://github.com/gke-labs/gemini-for-kubernetes-development/pull/1655#discussion_r4126090501 at factory/pkg/geminitokens/geminitokens.go:690.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

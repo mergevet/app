@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-swallowed-reconcile-error-marks-stale-revert",
+  "bank": "production",
+  "language": "Rust",
+  "class": "swallowed-reconcile-error-marks-stale-revert",
+  "category": "data-integrity",
+  "trigger": "post-rewrite reconcile error discarded with a let-underscore",
+  "guard_missing": "error not propagated to the caller",
+  "root_cause": "error not propagated to the caller",
+  "example": "failed checkout leaves stale files the next snapshot records as a revert",
+  "fix_example": "Ensure error propagated to the caller",
+  "trap": "setups where reconcile cannot fail",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tznc/treq",
+    "pr_number": 672,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Ziinc (Apache-2.0); verbatim comment not stored. Source: https://github.com/tznc/treq/pull/672#discussion_r4170568918 at src-tauri/src/jj.rs:2800.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-logout-falls-back-to-other-tab-token",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "logout-falls-back-to-other-tab-token",
+  "category": "security",
+  "trigger": "token lookup falls back to stored session after in-memory logout",
+  "guard_missing": "fallback does not exclude sessions another tab owns",
+  "root_cause": "fallback does not exclude sessions another tab owns",
+  "example": "after tab A logs out, requests authenticate with tab B preserved bearer token",
+  "fix_example": "Ensure fallback does exclude sessions another tab owns",
+  "trap": "fallback is safe when only one session exists across tabs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nearai/private-chat",
+    "pr_number": 366,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by think-in-universe (NOASSERTION); verbatim comment not stored. Source: https://github.com/nearai/private-chat/pull/366#discussion_r4269317901 at src/api/base-client.ts:142.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "http-header-trust"
+    ]
+  }
+}

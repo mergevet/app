@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-validate-after-registration-blocks-retry",
+  "bank": "production",
+  "language": "Python",
+  "class": "validate-after-registration-blocks-retry",
+  "category": "concurrency",
+  "trigger": "location check raises after the catalog entry exists",
+  "guard_missing": "validation not performed before registration",
+  "root_cause": "validation not performed before registration",
+  "example": "namespace ignoring the requested location leaves a registered table and retry fails already-exists",
+  "fix_example": "Ensure validation performed before registration",
+  "trap": "namespaces that always honor the requested location",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lance-format/lance-ray",
+    "pr_number": 5328,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by yanghua (Apache-2.0); verbatim comment not stored. Source: https://github.com/lance-format/lance-ray/pull/5328#discussion_r4750324399 at lance_ray/datasink.py:268.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-fallback-fetch-drops-auth-token",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "fallback-fetch-drops-auth-token",
+  "category": "security",
+  "trigger": "fallback git fetch builds the URL without the provided token",
+  "guard_missing": "fallback path skips the makeAuthUrl token embedding",
+  "root_cause": "fallback path skips the makeAuthUrl token embedding",
+  "example": "private-repo head fetch fails authentication after the primary remote errors",
+  "fix_example": "Embed the token on the fallback path too",
+  "trap": "public repos and cached credentials fetch fine without a token",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "xbmc/kodiai-github-archived",
+    "pr_number": 135,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/xbmc/kodiai-github-archived/pull/135#discussion_r3204003880 at src/jobs/workspace.ts:591.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "http-header-trust"
+    ]
+  }
+}

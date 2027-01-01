@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-overlapping-spans-double-count-active-seconds",
+  "bank": "production",
+  "language": "Python",
+  "class": "overlapping-spans-double-count-active-seconds",
+  "category": "concurrency",
+  "trigger": "Launch turn overlaps a tracked background experiment in time",
+  "guard_missing": "Span end adds elapsed time without closing the shared marker",
+  "root_cause": "Span end adds elapsed time without closing the shared marker",
+  "example": "node_duration reports 75 seconds for 40 elapsed so budgets inflate",
+  "fix_example": "Close the shared marker before adding elapsed time",
+  "trap": "Non-overlapping spans sum exactly once",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shiweijiezero/fore-rsi",
+    "pr_number": 195,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shiweijiezero (Apache-2.0); verbatim comment not stored. Source: https://github.com/shiweijiezero/fore-rsi/pull/195#discussion_r4976843225 at src/forersi/workflow_runtimes/exploration_pool.py:999.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

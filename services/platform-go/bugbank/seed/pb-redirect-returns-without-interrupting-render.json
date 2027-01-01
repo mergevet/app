@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-redirect-returns-without-interrupting-render",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "redirect-returns-without-interrupting-render",
+  "category": "ui-state",
+  "trigger": "invalid domain returns after scheduling a navigation",
+  "guard_missing": "render not halted on the invalid path",
+  "root_cause": "render not halted on the invalid path",
+  "example": "page renders with null results and errors before navigation completes",
+  "fix_example": "Ensure render halted on the invalid path",
+  "trap": "flows that never hit invalid domains",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mission-apprentissage/tjp-pilotage",
+    "pr_number": 723,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/mission-apprentissage/tjp-pilotage/pull/723#discussion_r2599098762 at ui/app/(wrapped)/panorama/domaine-de-formation/[codeNsf]/page.client.tsx:113.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-inconsistent-tz-fields-in-payload",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "inconsistent-tz-fields-in-payload",
+  "category": "api-contract",
+  "trigger": "tz sent from the appointment while dates use the resolved fallback",
+  "guard_missing": "one resolved timezone not used for both fields",
+  "root_cause": "one resolved timezone not used for both fields",
+  "example": "undefined tz alongside timezone-specific strings makes the backend misread the window",
+  "fix_example": "Ensure one resolved timezone used for both fields",
+  "trap": "backends that ignore the tz field entirely",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "zextras/carbonio-calendars-ui",
+    "pr_number": 734,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/zextras/carbonio-calendars-ui/pull/734#discussion_r3085531746 at src/soap/counter-appointment-request.ts:58.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

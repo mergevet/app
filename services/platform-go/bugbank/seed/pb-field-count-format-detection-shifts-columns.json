@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-field-count-format-detection-shifts-columns",
+  "bank": "production",
+  "language": "Rust",
+  "class": "field-count-format-detection-shifts-columns",
+  "category": "api-contract",
+  "trigger": "CSV row with an extra trailing comma hits the field-count format heuristic",
+  "guard_missing": "No header marker or strict count validation before mapping columns by position",
+  "root_cause": "No header marker or strict count validation before mapping columns by position",
+  "example": "Detect format by header marker and reject rows with unexpected field counts",
+  "fix_example": "Detect the format by header marker and validate field counts",
+  "trap": "Input guaranteed to come from the same writer version",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ADORSYS-GIS/wazuh-cert-oauth2",
+    "pr_number": 320,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by stephane-segning (MIT); verbatim comment not stored. Source: https://github.com/ADORSYS-GIS/wazuh-cert-oauth2/pull/320#discussion_r3895105842 at crates/wazuh-cert-oauth2-server/src/shared/ledger/csv.rs:77.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

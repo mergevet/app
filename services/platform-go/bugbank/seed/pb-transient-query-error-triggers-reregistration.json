@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-transient-query-error-triggers-reregistration",
+  "bank": "production",
+  "language": "Go",
+  "class": "transient-query-error-triggers-reregistration",
+  "category": "api-contract",
+  "trigger": "QueryRegistration fails with a transient network or 5xx error",
+  "guard_missing": "Any query error mapped to account does not exist",
+  "root_cause": "Any query error mapped to account does not exist",
+  "example": "Account cleared and re-registered risking ACME rate limits",
+  "fix_example": "Ensure any query error mapped to account does exist",
+  "trap": "Definitive account-does-not-exist still re-registers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "letsencrypt/test-certs-site",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/letsencrypt/test-certs-site/pull/49#discussion_r2970676429 at acme/acme.go:134.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-in-flight-items-not-cleared-on-disconnect",
+  "bank": "production",
+  "language": "Python",
+  "class": "in-flight-items-not-cleared-on-disconnect",
+  "category": "error-handling",
+  "trigger": "App-server disconnects mid-tool leaving in_flight_items populated",
+  "guard_missing": "read_messages finally clears pending_inputs but not in-flight sets",
+  "root_cause": "read_messages finally clears pending_inputs but not in-flight sets",
+  "example": "Next queue send skips suspend and fails with a stale server error",
+  "fix_example": "Ensure read_messages finally clears pending_inputs but in-flight sets",
+  "trap": "Clean disconnects without in-flight items recover normally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shiweijiezero/fore-rsi",
+    "pr_number": 199,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shiweijiezero (Apache-2.0); verbatim comment not stored. Source: https://github.com/shiweijiezero/fore-rsi/pull/199#discussion_r4975737262 at src/forersi/agent_runtimes/codex/app_server.py:511.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

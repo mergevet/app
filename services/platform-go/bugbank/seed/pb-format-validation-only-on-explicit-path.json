@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-format-validation-only-on-explicit-path",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "format-validation-only-on-explicit-path",
+  "category": "api-contract",
+  "trigger": "opposite-extension validation only inside explicit-format saveAs",
+  "guard_missing": "implicit save path not validating the destination",
+  "root_cause": "implicit save path not validating the destination",
+  "example": "dxf bytes named plan.dwg write straight back through the bypassed check",
+  "fix_example": "Ensure implicit save path validating the destination",
+  "trap": "flows that always pass a format",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cadslate2d/cadslate2d",
+    "pr_number": 656,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by leo-aa88 (AGPL-3.0); verbatim comment not stored. Source: https://github.com/cadslate2d/cadslate2d/pull/656#discussion_r5057061374 at web/src/app/host-services.ts:278.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

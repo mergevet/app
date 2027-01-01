@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pending-feedback-not-consumed-in-audit",
+  "bank": "production",
+  "language": "Python",
+  "class": "pending-feedback-not-consumed-in-audit",
+  "category": "error-handling",
+  "trigger": "reference audit skips consuming pending operator feedback",
+  "guard_missing": "audit path does not restore pending_feedback like the publication path",
+  "root_cause": "audit path does not restore pending_feedback like the publication path",
+  "example": "steer feedback skipped during audit then leaks into a later publication batch",
+  "fix_example": "Ensure audit path does restore pending_feedback like the publication path",
+  "trap": "runs that never receive steer feedback",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shiweijiezero/fore-rsi",
+    "pr_number": 202,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shiweijiezero (Apache-2.0); verbatim comment not stored. Source: https://github.com/shiweijiezero/fore-rsi/pull/202#discussion_r4981078998 at src/forersi/workflows/sidecar/checker/agents/checker/agent.py:175.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

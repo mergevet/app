@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nested-legacy-blob-missed-by-type-check",
+  "bank": "production",
+  "language": "Python",
+  "class": "nested-legacy-blob-missed-by-type-check",
+  "category": "error-handling",
+  "trigger": "blob detection checks the extension name at top level only",
+  "guard_missing": "nested struct or list fields not inspected recursively",
+  "root_cause": "nested struct or list fields not inspected recursively",
+  "example": "legacy blob nested in an evolved struct gets descriptors instead of bytes",
+  "fix_example": "Ensure nested struct or list fields inspected recursively",
+  "trap": "flat schemas without nested blobs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lance-format/lance-ray",
+    "pr_number": 5347,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by LuciferYang (Apache-2.0); verbatim comment not stored. Source: https://github.com/lance-format/lance-ray/pull/5347#discussion_r5109246197 at lance_ray/datasource.py:427.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

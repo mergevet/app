@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-placeholder-id-substituted-for-null-result",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "placeholder-id-substituted-for-null-result",
+  "category": "api-contract",
+  "trigger": "null mutation result coalesced into an already-applied placeholder",
+  "guard_missing": "no op-specific handling of an ambiguous dispatch",
+  "root_cause": "no op-specific handling of an ambiguous dispatch",
+  "example": "undo discard calls RestoreSnapshot with the placeholder id and fails",
+  "fix_example": "Add op-specific handling of an ambiguous dispatch",
+  "trap": "mutations whose result is never consumed downstream",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tznc/treq",
+    "pr_number": 669,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Ziinc (Apache-2.0); verbatim comment not stored. Source: https://github.com/tznc/treq/pull/669#discussion_r4170569057 at src/lib/repository-adapter-mutations.ts:1.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

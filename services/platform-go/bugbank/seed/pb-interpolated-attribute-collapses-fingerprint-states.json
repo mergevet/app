@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-interpolated-attribute-collapses-fingerprint-states",
+  "bank": "production",
+  "language": "Go",
+  "class": "interpolated-attribute-collapses-fingerprint-states",
+  "category": "error-handling",
+  "trigger": "version attribute interpolated from config regardless of detection",
+  "guard_missing": "separate attributes not fingerprinted per non-default value",
+  "root_cause": "separate attributes not fingerprinted per non-default value",
+  "example": "constraint on driver.podman.version never matches the default interpolation",
+  "fix_example": "Ensure separate attributes fingerprinted per non-default value",
+  "trap": "fingerprinters that emit one attribute per value",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hashicorp/nomad-driver-podman",
+    "pr_number": 371,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tgross (MPL-2.0); verbatim comment not stored. Source: https://github.com/hashicorp/nomad-driver-podman/pull/371#discussion_r1778777615 at driver.go:356.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dedupe-resolves-before-job-committed",
+  "bank": "production",
+  "language": "Rust",
+  "class": "dedupe-resolves-before-job-committed",
+  "category": "data-integrity",
+  "trigger": "dedupe holder treats reservations as jobs",
+  "guard_missing": "pending submissions not distinguished from committed jobs",
+  "root_cause": "pending submissions not distinguished from committed jobs",
+  "example": "concurrent submit dedupes to an id that never becomes queryable",
+  "fix_example": "Ensure pending submissions distinguished from committed jobs",
+  "trap": "submissions that always commit",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "stephenc/qex",
+    "pr_number": 17,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/stephenc/qex/pull/17#discussion_r3739331830 at src/daemon.rs:395.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

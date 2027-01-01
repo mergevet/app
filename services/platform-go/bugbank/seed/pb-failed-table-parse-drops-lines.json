@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-table-parse-drops-lines",
+  "bank": "production",
+  "language": "Python",
+  "class": "failed-table-parse-drops-lines",
+  "category": "api-contract",
+  "trigger": "any pipe-delimited line starts table parsing and failed parses return None",
+  "guard_missing": "no fallback to plain text when the table parse fails",
+  "root_cause": "no fallback to plain text when the table parse fails",
+  "example": "single pipe line or header-only input is silently dropped from rendered output",
+  "fix_example": "Add fallback to plain text when the table parse fails",
+  "trap": "non-pipe text never enters the table parsing path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ForLegalAI/mcp-ms-office-documents",
+    "pr_number": 44,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/ForLegalAI/mcp-ms-office-documents/pull/44#discussion_r2955295213 at docx_tools/helpers.py:635.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

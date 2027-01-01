@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zero-rtt-rejected-contract",
+  "bank": "production",
+  "language": "Rust",
+  "class": "zero-rtt-rejected-contract",
+  "category": "api-contract",
+  "trigger": "Probe records a zero round-trip time as a reply per the contract",
+  "guard_missing": "Validation rejects zero along with negative values",
+  "root_cause": "Validation rejects zero along with negative values",
+  "example": "Valid reply samples dropped so latency percentiles skew high",
+  "fix_example": "Reject negative round trips while accepting zero",
+  "trap": "Negative RTTs stay rejected as invalid",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "zR-JB/graphite-meter",
+    "pr_number": 210,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by zR-JB (AGPL-3.0); verbatim comment not stored. Source: https://github.com/zR-JB/graphite-meter/pull/210#discussion_r4112775802 at rust/core/src/latency.rs:82.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

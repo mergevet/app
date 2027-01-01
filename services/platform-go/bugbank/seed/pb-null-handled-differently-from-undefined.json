@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-null-handled-differently-from-undefined",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "null-handled-differently-from-undefined",
+  "category": "api-contract",
+  "trigger": "validation skips null but the URL builder only omits undefined",
+  "guard_missing": "no null-to-undefined coercion before the parameter is appended",
+  "root_cause": "no null-to-undefined coercion before the parameter is appended",
+  "example": "integration passing null topLevelDomain builds topLevelDomain=null and breaks Apple Pay",
+  "fix_example": "Add null-to-undefined coercion before the parameter is appended",
+  "trap": "callers that can never pass null are unaffected",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "envelope-zero/frontend",
+    "pr_number": 1875,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by malfynnction (NOASSERTION); verbatim comment not stored. Source: https://github.com/envelope-zero/frontend/pull/1875#discussion_r1975133994 at src/components/MatchRuleList.tsx:267. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/gr4vy/gr4vy-embed/pull/556#discussion_r3714433009 at packages/embed/src/create-config.ts:42.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

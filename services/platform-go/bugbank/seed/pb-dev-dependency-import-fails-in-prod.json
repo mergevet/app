@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dev-dependency-import-fails-in-prod",
+  "bank": "production",
+  "language": "Python",
+  "class": "dev-dependency-import-fails-in-prod",
+  "category": "error-handling",
+  "trigger": "library imports pika which is only a dev dependency",
+  "guard_missing": "runtime dependency not declared in pyproject",
+  "root_cause": "runtime dependency not declared in pyproject",
+  "example": "users installing the package in production get ImportError on the exceptions module",
+  "fix_example": "Ensure runtime dependency declared in pyproject",
+  "trap": "environments that happen to have pika installed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rabbitmq/rabbitmq-amqp-python-client",
+    "pr_number": 87,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rabbitmq/rabbitmq-amqp-python-client/pull/87#discussion_r2574869220 at rabbitmq_amqp_python_client/consumer.py:4.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

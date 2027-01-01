@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-outstanding-delivery-count-races",
+  "bank": "production",
+  "language": "Python",
+  "class": "outstanding-delivery-count-races",
+  "category": "concurrency",
+  "trigger": "unpause computes outstanding from two unsynchronized counters",
+  "guard_missing": "transition not atomic between link and consumer locks",
+  "root_cause": "transition not atomic between link and consumer locks",
+  "example": "delivery in the gap grants excess credit and breaks flow control",
+  "fix_example": "Ensure transition atomic between link and consumer locks",
+  "trap": "single-threaded consumers without credit races",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rabbitmq/rabbitmq-amqp-python-client",
+    "pr_number": 137,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rabbitmq/rabbitmq-amqp-python-client/pull/137#discussion_r4069668977 at rabbitmq_amqp_python_client/consumer.py:1226.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

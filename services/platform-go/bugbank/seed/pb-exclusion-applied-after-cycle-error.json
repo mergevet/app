@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-exclusion-applied-after-cycle-error",
+  "bank": "production",
+  "language": "Rust",
+  "class": "exclusion-applied-after-cycle-error",
+  "category": "error-handling",
+  "trigger": "external exclusion checked after pattern expansion",
+  "guard_missing": "traversal not skipping the subtree before classification",
+  "root_cause": "traversal not skipping the subtree before classification",
+  "example": "symlink cycle to the tree root errors before the mandated exclusion applies",
+  "fix_example": "Ensure traversal skipping the subtree before classification",
+  "trap": "trees without symlink cycles",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "anguslees/razel",
+    "pr_number": 337,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/anguslees/razel/pull/337#discussion_r4929282517 at src/bazel/repo.rs:353.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

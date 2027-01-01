@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-decrypt-failure-returns-plaintext-original-rust",
+  "bank": "production",
+  "language": "Rust",
+  "class": "decrypt-failure-returns-plaintext-original",
+  "category": "error-handling",
+  "trigger": "decryption helper returns the input unchanged on any failure",
+  "guard_missing": "no error propagation or caller signal of decrypt failure",
+  "root_cause": "no error propagation or caller signal of decrypt failure",
+  "example": "wrong key stores ciphertext rows as plaintext and masks the key mismatch",
+  "fix_example": "Add error propagation or caller signal of decrypt failure",
+  "trap": "callers that deliberately accept mixed legacy plaintext",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "thu-HZML/SmartPaste",
+    "pr_number": 88,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/thu-HZML/SmartPaste/pull/88#discussion_r2635406847 at src-tauri/src/db/sync.rs:241. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kcp-dev/multicluster-provider/pull/87#discussion_r2923413636 at pkg/provider/provider.go:314.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

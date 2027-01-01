@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-enclosing-generic-scope-missed-in-check",
+  "bank": "production",
+  "language": "Python",
+  "class": "enclosing-generic-scope-missed-in-check",
+  "category": "error-handling",
+  "trigger": "nested class reads the enclosing type parameter",
+  "guard_missing": "annotation scopes not included in the read check",
+  "root_cause": "annotation scopes not included in the read check",
+  "example": "str T moved to module level raising NameError in nested classes",
+  "fix_example": "Ensure annotation scopes included in the read check",
+  "trap": "classes without generic parameters",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "proteanhq/protean",
+    "pr_number": 3337,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/proteanhq/protean/pull/3337#discussion_r5115917444 at src/protean/upgrade_rewrite/scope.py:537.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

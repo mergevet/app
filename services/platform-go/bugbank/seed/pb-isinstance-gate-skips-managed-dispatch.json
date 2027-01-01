@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-isinstance-gate-skips-managed-dispatch",
+  "bank": "production",
+  "language": "Python",
+  "class": "isinstance-gate-skips-managed-dispatch",
+  "category": "concurrency",
+  "trigger": "tag lookup dispatched on RestNamespace type only",
+  "guard_missing": "managed-versioning flag not consulted in the dispatch",
+  "root_cause": "managed-versioning flag not consulted in the dispatch",
+  "example": "DirectoryNamespace with version tracking reads diverged storage tags and backfills the wrong branch",
+  "fix_example": "Ensure managed-versioning flag consulted in the dispatch",
+  "trap": "plain REST namespaces dispatch correctly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lance-format/lance-ray",
+    "pr_number": 5342,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by LuciferYang (Apache-2.0); verbatim comment not stored. Source: https://github.com/lance-format/lance-ray/pull/5342#discussion_r5107087672 at lance_ray/datasource.py:166.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

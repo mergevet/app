@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sidebar-error-clears-open-content",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "sidebar-error-clears-open-content",
+  "category": "error-handling",
+  "trigger": "sidebar expansion failure clears the content target",
+  "guard_missing": "error shown without preserving the existing rendered resource",
+  "root_cause": "error shown without preserving the existing rendered resource",
+  "example": "dismissing the error leaves the content area blank instead of the open resource",
+  "fix_example": "Keep the rendered resource when showing the error",
+  "trap": "expansions that never fail",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SolidOS/folder-pane",
+    "pr_number": 279,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/SolidOS/folder-pane/pull/279#discussion_r4466822840 at src/components/folder-pane-view/FolderPaneView.ts:839.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

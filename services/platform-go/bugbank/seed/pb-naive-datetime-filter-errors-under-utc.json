@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-naive-datetime-filter-errors-under-utc",
+  "bank": "production",
+  "language": "Python",
+  "class": "naive-datetime-filter-errors-under-utc",
+  "category": "error-handling",
+  "trigger": "after parsed with fromisoformat yielding naive datetime",
+  "guard_missing": "aware comparison not enforced for the gte filter",
+  "root_cause": "aware comparison not enforced for the gte filter",
+  "example": "naive datetime with USE_TZ errors or shifts the window for every recent-files query",
+  "fix_example": "Ensure aware comparison enforced for the gte filter",
+  "trap": "inputs that always carry explicit offsets",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "epam/badgerdoc",
+    "pr_number": 1118,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/epam/badgerdoc/pull/1118#discussion_r3241212972 at web/badgerdoc/views/agent_log.py:142.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

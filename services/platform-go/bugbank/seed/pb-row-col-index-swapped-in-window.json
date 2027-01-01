@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-row-col-index-swapped-in-window",
+  "bank": "production",
+  "language": "Python",
+  "class": "row-col-index-swapped-in-window",
+  "category": "error-handling",
+  "trigger": "window sizes computed from the wrong index columns",
+  "guard_missing": "row and column roles not matched to width and height",
+  "root_cause": "row and column roles not matched to width and height",
+  "example": "swapped x and y sizes produce incorrect raster windows for polygon conversion",
+  "fix_example": "Ensure row and column roles matched to width and height",
+  "trap": "square extents where the swap is invisible",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "serapeum-org/pyramids-core",
+    "pr_number": 170,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/serapeum-org/pyramids-core/pull/170#discussion_r3012467450 at src/pyramids/dataset/ops/io.py:217.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

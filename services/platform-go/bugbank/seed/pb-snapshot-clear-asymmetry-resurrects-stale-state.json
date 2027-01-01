@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-snapshot-clear-asymmetry-resurrects-stale-state",
+  "bank": "production",
+  "language": "Python",
+  "class": "snapshot-clear-asymmetry-resurrects-stale-state",
+  "category": "data-integrity",
+  "trigger": "inbox clear handles two of three pending sources",
+  "guard_missing": "clear not extended to dispatched inbox and steers",
+  "root_cause": "clear not extended to dispatched inbox and steers",
+  "example": "concluded sessions re-snapshot stale notices at the final checkpoint",
+  "fix_example": "Ensure clear extended to dispatched inbox and steers",
+  "trap": "sessions that never pend notices",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shiweijiezero/fore-rsi",
+    "pr_number": 207,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shiweijiezero (Apache-2.0); verbatim comment not stored. Source: https://github.com/shiweijiezero/fore-rsi/pull/207#discussion_r4980738341 at src/forersi/workflow_runtimes/workgroup.py:346.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

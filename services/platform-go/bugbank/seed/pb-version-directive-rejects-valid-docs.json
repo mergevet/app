@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-version-directive-rejects-valid-docs",
+  "bank": "production",
+  "language": "Go",
+  "class": "version-directive-rejects-valid-docs",
+  "category": "api-contract",
+  "trigger": "parser rejects 1.2 directive documents",
+  "guard_missing": "caller error not mapped to the version problem",
+  "root_cause": "caller error not mapped to the version problem",
+  "example": "valid OpenAPI 3.1 YAML 1.2 doc import fails with a generic message",
+  "fix_example": "Ensure caller error mapped to the version problem",
+  "trap": "documents declared as 1.1",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rmorlok/authproxy",
+    "pr_number": 1246,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rmorlok (MIT); verbatim comment not stored. Source: https://github.com/rmorlok/authproxy/pull/1246#discussion_r5055133898 at internal/schema/common/bounded_yaml.go:33.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

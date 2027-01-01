@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-encoding-declaration-ignored-in-same-code",
+  "bank": "production",
+  "language": "Python",
+  "class": "encoding-declaration-ignored-in-same-code",
+  "category": "error-handling",
+  "trigger": "byte comparison strips coding comments",
+  "guard_missing": "source encoding changes not treated as semantic",
+  "root_cause": "source encoding changes not treated as semantic",
+  "example": "latin-1 declaration in a UTF-8 file keeps cafe and changes runtime strings",
+  "fix_example": "Ensure source encoding changes treated as semantic",
+  "trap": "files without coding cookies",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "proteanhq/protean",
+    "pr_number": 3316,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/proteanhq/protean/pull/3316#discussion_r5112376921 at scripts/classify_change.py:50.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

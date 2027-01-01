@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-guard-checks-prior-proxy-not-gradient",
+  "bank": "production",
+  "language": "Python",
+  "class": "guard-checks-prior-proxy-not-gradient",
+  "category": "error-handling",
+  "trigger": "Per-unit parameter has no prior so the proxy check passes",
+  "guard_missing": "Guard tests a prior proxy instead of the missing training gradient",
+  "root_cause": "Guard tests a prior proxy instead of the missing training gradient",
+  "example": "Held-out units stay untrained and the fit stops far from the MLE",
+  "fix_example": "Guard on the gradient availability directly",
+  "trap": "Parameters with an indexed prior are caught by the guard",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "liesel-devs/liesel",
+    "pr_number": 436,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jobrachem (MIT); verbatim comment not stored. Source: https://github.com/liesel-devs/liesel/pull/436#discussion_r4325344580 at src/liesel/optim/split.py:34.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

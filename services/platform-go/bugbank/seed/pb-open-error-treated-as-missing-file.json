@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-open-error-treated-as-missing-file",
+  "bank": "production",
+  "language": "Rust",
+  "class": "open-error-treated-as-missing-file",
+  "category": "error-handling",
+  "trigger": "reader open failure collapsed to not present",
+  "guard_missing": "fatal error classes not propagated",
+  "root_cause": "fatal error classes not propagated",
+  "example": "permission denied triggers a full src refetch and hides the real fault",
+  "fix_example": "Ensure fatal error classes propagated",
+  "trap": "reads that always have permission",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "stellar/rs-stellar-archivist",
+    "pr_number": 21,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/stellar/rs-stellar-archivist/pull/21#discussion_r3171728732 at src/repair_operation.rs:298.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-digest-lookup-unbatched",
+  "bank": "production",
+  "language": "Rust",
+  "class": "missing-digest-lookup-unbatched",
+  "category": "error-handling",
+  "trigger": "upload lookup sends every digest in one request",
+  "guard_missing": "lookup not size-bounded before batching",
+  "root_cause": "lookup not size-bounded before batching",
+  "example": "60000 cold blobs exceed the 4 MiB decode limit and fail before batching helps",
+  "fix_example": "Ensure lookup size-bounded before batching",
+  "trap": "small uploads well under the limit",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "anguslees/razel",
+    "pr_number": 337,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/anguslees/razel/pull/337#discussion_r4921421023 at src/rbe/client.rs:241.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

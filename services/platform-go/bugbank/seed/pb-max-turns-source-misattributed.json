@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-max-turns-source-misattributed",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "max-turns-source-misattributed",
+  "category": "error-handling",
+  "trigger": "dynamic risk logged as the source for tiny diff override",
+  "guard_missing": "source tag not reflecting the routing path",
+  "root_cause": "source tag not reflecting the routing path",
+  "example": "timeout incident diagnosis misled by the wrong max turns source",
+  "fix_example": "Ensure source tag reflecting the routing path",
+  "trap": "reviews without small diff routing",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "xbmc/kodiai-github-archived",
+    "pr_number": 127,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/xbmc/kodiai-github-archived/pull/127#discussion_r3177114507 at src/handlers/review.ts:3637.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

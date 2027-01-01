@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unaligned-dump-slices-straddle-pages",
+  "bank": "production",
+  "language": "Python",
+  "class": "unaligned-dump-slices-straddle-pages",
+  "category": "error-handling",
+  "trigger": "memory dump sliced at fixed offsets from zero",
+  "guard_missing": "slices not aligned to host page boundaries",
+  "root_cause": "slices not aligned to host page boundaries",
+  "example": "buffer at plus 256 bytes straddles two pages so the comparison finds no match",
+  "fix_example": "Ensure slices aligned to host page boundaries",
+  "trap": "dumps that are already page-aligned",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ROCm/MAD",
+    "pr_number": 370,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by cluk-amd (MIT); verbatim comment not stored. Source: https://github.com/ROCm/MAD/pull/370#discussion_r5106873901 at tools/numeric-doctor/scripts/page_search.py:20.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

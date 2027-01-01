@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unconditional-dep-breaks-supported-python",
+  "bank": "production",
+  "language": "Python",
+  "class": "unconditional-dep-breaks-supported-python",
+  "category": "concurrency",
+  "trigger": "extra requires IDDEFIX 0.4.0 with no environment marker",
+  "guard_missing": "python constraint of the dependency not honored",
+  "root_cause": "python constraint of the dependency not honored",
+  "example": "wakis all install fails on supported Python 3.10",
+  "fix_example": "Ensure python constraint of the dependency honored",
+  "trap": "environments already on 3.11",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ImpedanCEI/Wakis",
+    "pr_number": 132,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/ImpedanCEI/Wakis/pull/132#discussion_r4823731355 at setup.py:66.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

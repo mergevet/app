@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rebase-retry-skips-metadata-conflict-check",
+  "bank": "production",
+  "language": "Python",
+  "class": "rebase-retry-skips-metadata-conflict-check",
+  "category": "concurrency",
+  "trigger": "retry gate checks fragment existence only",
+  "guard_missing": "touched metadata not compared against the baseline",
+  "root_cause": "touched metadata not compared against the baseline",
+  "example": "concurrent delete commits over old metadata and deleted rows resurface",
+  "fix_example": "Ensure touched metadata compared against the baseline",
+  "trap": "conflict-free single-writer tables",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lance-format/lance-ray",
+    "pr_number": 5282,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by hfutatzhanghb (Apache-2.0); verbatim comment not stored. Source: https://github.com/lance-format/lance-ray/pull/5282#discussion_r3987309609 at lance_ray/merge_into.py:507.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

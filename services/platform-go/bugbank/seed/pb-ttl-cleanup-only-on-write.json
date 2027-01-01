@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ttl-cleanup-only-on-write",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "ttl-cleanup-only-on-write",
+  "category": "resource-lifecycle",
+  "trigger": "candidate cleanup runs only in set",
+  "guard_missing": "stale candidates not purged before reads or confirmation",
+  "root_cause": "stale candidates not purged before reads or confirmation",
+  "example": "old candidate confirmed after its TTL and the nudge fires wrongly",
+  "fix_example": "Ensure stale candidates purged before reads or confirmation",
+  "trap": "sessions that set candidates frequently",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tloncorp/openclaw-tlon",
+    "pr_number": 130,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/tloncorp/openclaw-tlon/pull/130#discussion_r3075777785 at src/nudge-candidate.ts:111.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

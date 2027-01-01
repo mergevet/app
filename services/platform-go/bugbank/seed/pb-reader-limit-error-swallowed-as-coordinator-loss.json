@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-reader-limit-error-swallowed-as-coordinator-loss",
+  "bank": "production",
+  "language": "Rust",
+  "class": "reader-limit-error-swallowed-as-coordinator-loss",
+  "category": "error-handling",
+  "trigger": "wait helper maps a passed reader limit onto the coordinator-loss fallback",
+  "guard_missing": "limit error not classified before the fallback branch",
+  "root_cause": "limit error not classified before the fallback branch",
+  "example": "reader limit ends the wait but the client reports the coordinator stopped and reconnects",
+  "fix_example": "Ensure limit error classified before the fallback branch",
+  "trap": "waits that never hit the reader limit",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "stephenc/qex",
+    "pr_number": 138,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/stephenc/qex/pull/138#discussion_r4045716993 at src/commands.rs:2023.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

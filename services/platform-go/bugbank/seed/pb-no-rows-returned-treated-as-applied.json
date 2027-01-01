@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-no-rows-returned-treated-as-applied",
+  "bank": "production",
+  "language": "Rust",
+  "class": "no-rows-returned-treated-as-applied",
+  "category": "error-handling",
+  "trigger": "assignment finalize treats zero affected rows as Applied",
+  "guard_missing": "no error on an unexpected empty result",
+  "root_cause": "no error on an unexpected empty result",
+  "example": "wrong WHERE clause or permissions lets billing proceed although no state changed",
+  "fix_example": "Add error on an unexpected empty result",
+  "trap": "queries that always match at least one row",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "404-Repo/gateway-rs",
+    "pr_number": 76,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/404-Repo/gateway-rs/pull/76#discussion_r3056004018 at src/db/task_lifecycle.rs:384.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

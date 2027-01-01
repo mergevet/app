@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-group-validation-deferred-to-agent",
+  "bank": "production",
+  "language": "Rust",
+  "class": "group-validation-deferred-to-agent",
+  "category": "resource-lifecycle",
+  "trigger": "token validation checks only syntax, not group existence on the manager",
+  "guard_missing": "no cross-check of groups with the manager API",
+  "root_cause": "no cross-check of groups with the manager API",
+  "example": "client exits zero and retries enrollment while the token stays unused",
+  "fix_example": "Add cross-check of groups with the manager API",
+  "trap": "managers that cannot be queried at token time",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ADORSYS-GIS/wazuh-cert-oauth2",
+    "pr_number": 446,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mbiti2 (MIT); verbatim comment not stored. Source: https://github.com/ADORSYS-GIS/wazuh-cert-oauth2/pull/446#discussion_r5086142437 at crates/wazuh-cert-oauth2-server/src/handlers/enrollment_token.rs:53.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

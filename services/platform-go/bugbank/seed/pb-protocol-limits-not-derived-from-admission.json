@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-protocol-limits-not-derived-from-admission",
+  "bank": "production",
+  "language": "Rust",
+  "class": "protocol-limits-not-derived-from-admission",
+  "category": "api-contract",
+  "trigger": "QUIC stream and header limits fixed instead of derived from admission",
+  "guard_missing": "per-client connection share not configured",
+  "root_cause": "per-client connection share not configured",
+  "example": "any client can open 516 streams of 32 KiB headers and crowd out other tenants",
+  "fix_example": "Ensure per-client connection share configured",
+  "trap": "single-tenant deployments with no admission",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "zR-JB/graphite-meter",
+    "pr_number": 210,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by zR-JB (AGPL-3.0); verbatim comment not stored. Source: https://github.com/zR-JB/graphite-meter/pull/210#discussion_r4112775735 at rust/server/src/http_quic.rs:11.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

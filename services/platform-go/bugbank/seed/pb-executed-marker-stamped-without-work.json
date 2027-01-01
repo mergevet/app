@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-executed-marker-stamped-without-work",
+  "bank": "production",
+  "language": "Python",
+  "class": "executed-marker-stamped-without-work",
+  "category": "error-handling",
+  "trigger": "audit planes stamped on every routine pulse",
+  "guard_missing": "stamping not conditioned on the inspected content",
+  "root_cause": "stamping not conditioned on the inspected content",
+  "example": "empty notes still marked ceiling and sota so coverage looks complete",
+  "fix_example": "Ensure stamping conditioned on the inspected content",
+  "trap": "audits that always fill every note",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shiweijiezero/fore-rsi",
+    "pr_number": 209,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shiweijiezero (Apache-2.0); verbatim comment not stored. Source: https://github.com/shiweijiezero/fore-rsi/pull/209#discussion_r4981762512 at src/forersi/workflows/sidecar/watchdog/agents/auditor/agent.py:285.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

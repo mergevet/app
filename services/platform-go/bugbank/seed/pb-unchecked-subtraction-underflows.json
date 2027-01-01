@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unchecked-subtraction-underflows",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unchecked-subtraction-underflows",
+  "category": "error-handling",
+  "trigger": "block-range arithmetic subtracts without checking overlap",
+  "guard_missing": "no saturating_sub or overlap guard before subtraction",
+  "root_cause": "no saturating_sub or overlap guard before subtraction",
+  "example": "non-overlapping query wraps u64 so the refund check never fires and debug builds panic",
+  "fix_example": "Add saturating_sub or overlap guard before subtraction",
+  "trap": "queries that always overlap the chunk",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "subsquid/worker-rs",
+    "pr_number": 54,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mo4islona (AGPL-3.0); verbatim comment not stored. Source: https://github.com/subsquid/worker-rs/pull/54#discussion_r3175347210 at src/controller/p2p.rs:473.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

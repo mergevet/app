@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-state-dependent-init-runs-before-load-completes",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "state-dependent-init-runs-before-load-completes",
+  "category": "error-handling",
+  "trigger": "status checks dispatched immediately after the env load call",
+  "guard_missing": "no wait or conditional on the loaded env",
+  "root_cause": "no wait or conditional on the loaded env",
+  "example": "first mount calls the status check with an undefined env",
+  "fix_example": "Add wait or conditional on the loaded env",
+  "trap": "reloads where env is already in state",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hermeznetwork/wallet-ui",
+    "pr_number": 804,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by elias-garcia (AGPL-3.0); verbatim comment not stored. Source: https://github.com/hermeznetwork/wallet-ui/pull/804#discussion_r790831416 at src/views/app.view.tsx:82.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

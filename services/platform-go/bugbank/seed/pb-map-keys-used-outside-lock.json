@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-map-keys-used-outside-lock",
+  "bank": "production",
+  "language": "Go",
+  "class": "map-keys-used-outside-lock",
+  "category": "concurrency",
+  "trigger": "namespace key set is read and iterated outside the mutex",
+  "guard_missing": "keys not copied to a local slice while holding the lock",
+  "root_cause": "keys not copied to a local slice while holding the lock",
+  "example": "concurrent missing-namespace handling mutates the map mid-iteration and panics",
+  "fix_example": "Ensure keys copied to a local slice while holding the lock",
+  "trap": "single-goroutine syncers have no concurrent reader to race",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "submariner-io/admiral",
+    "pr_number": 1451,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tpantelis (Apache-2.0); verbatim comment not stored. Source: https://github.com/submariner-io/admiral/pull/1451#discussion_r4669221397 at pkg/syncer/namespace.go:69.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

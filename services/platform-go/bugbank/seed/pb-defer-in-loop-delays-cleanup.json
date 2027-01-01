@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-defer-in-loop-delays-cleanup",
+  "bank": "production",
+  "language": "Go",
+  "class": "defer-in-loop-delays-cleanup",
+  "category": "resource-lifecycle",
+  "trigger": "CLI uploads many artifacts in one command run",
+  "guard_missing": "Defer schedules RemoveAll only at function exit",
+  "root_cause": "Defer schedules RemoveAll only at function exit",
+  "example": "Temporary dirs accumulate during the run exhausting disk space",
+  "fix_example": "Ensure defer schedules RemoveAll only at function exit",
+  "trap": "Few artifacts clean up at function exit anyway",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Vulnesis/cli",
+    "pr_number": 137,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/Vulnesis/cli/pull/137#discussion_r2652199477 at cmd/gha.go:183.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

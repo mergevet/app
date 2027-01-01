@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-provider-cache-recursion-overflows-stack",
+  "bank": "production",
+  "language": "Rust",
+  "class": "provider-cache-recursion-overflows-stack",
+  "category": "data-integrity",
+  "trigger": "analysis cache re-enters provided on cyclic filegroups",
+  "guard_missing": "cycle not detected before the recursive call",
+  "root_cause": "cycle not detected before the recursive call",
+  "example": "mutually dependent aliases overflow the stack during analysis",
+  "fix_example": "Ensure cycle detected before the recursive call",
+  "trap": "acyclic dependency graphs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "anguslees/razel",
+    "pr_number": 336,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/anguslees/razel/pull/336#discussion_r4896686724 at src/aquery.rs:592.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

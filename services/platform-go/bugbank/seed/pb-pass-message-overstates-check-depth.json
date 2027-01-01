@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pass-message-overstates-check-depth",
+  "bank": "production",
+  "language": "Python",
+  "class": "pass-message-overstates-check-depth",
+  "category": "error-handling",
+  "trigger": "doctor check validates YAML syntax only",
+  "guard_missing": "semantic workflow validation not run before PASS",
+  "root_cause": "semantic workflow validation not run before PASS",
+  "example": "syntactically valid but invalid workflow config reports PASS and valid",
+  "fix_example": "Ensure semantic workflow validation run before PASS",
+  "trap": "checks that document their own scope",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jpoley/flowspec",
+    "pr_number": 1248,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/jpoley/flowspec/pull/1248#discussion_r3292533070 at src/flowspec_cli/doctor/checks.py:144.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

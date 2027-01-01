@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shared-message-wrong-target-context",
+  "bank": "production",
+  "language": "Rust",
+  "class": "shared-message-wrong-target-context",
+  "category": "concurrency",
+  "trigger": "pause lock message reused the queue sentence",
+  "guard_missing": "target-specific text not derived per request type",
+  "root_cause": "target-specific text not derived per request type",
+  "example": "two pause lock requests show queue copy and mislead the operator",
+  "fix_example": "Ensure target-specific text derived per request type",
+  "trap": "flows with a single request type",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "stephenc/qex",
+    "pr_number": 144,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/stephenc/qex/pull/144#discussion_r4053089401 at src/commands.rs:3180.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

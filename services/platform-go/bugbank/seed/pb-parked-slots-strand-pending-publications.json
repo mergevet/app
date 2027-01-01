@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-parked-slots-strand-pending-publications",
+  "bank": "production",
+  "language": "Python",
+  "class": "parked-slots-strand-pending-publications",
+  "category": "error-handling",
+  "trigger": "All quota slots park on awaiting_experiment_id with zero working slots",
+  "guard_missing": "Wake and claim paths ignore pending_baseline_publications for parked slots",
+  "root_cause": "Wake and claim paths ignore pending_baseline_publications for parked slots",
+  "example": "Ready publications strand with an idle Checker until an unrelated event wakes",
+  "fix_example": "Wake parked slots when publications are pending",
+  "trap": "Slots with live experiments keep the pool cycling",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shiweijiezero/fore-rsi",
+    "pr_number": 202,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shiweijiezero (Apache-2.0); verbatim comment not stored. Source: https://github.com/shiweijiezero/fore-rsi/pull/202#discussion_r4977827515 at src/forersi/workflows/task/default/subflows/explorer_pool.py:652.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

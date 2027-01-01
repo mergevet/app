@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fragmented-delivery-over-advances-window",
+  "bank": "production",
+  "language": "Python",
+  "class": "fragmented-delivery-over-advances-window",
+  "category": "error-handling",
+  "trigger": "incoming id advanced for continuation frames",
+  "guard_missing": "frame not checked as delivery-final before advancing",
+  "root_cause": "frame not checked as delivery-final before advancing",
+  "example": "fragmented transfer makes the window run ahead and breaks the peer window",
+  "fix_example": "Ensure frame checked as delivery-final before advancing",
+  "trap": "deliveries that never fragment",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rabbitmq/rabbitmq-amqp-python-client",
+    "pr_number": 142,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rabbitmq/rabbitmq-amqp-python-client/pull/142#discussion_r4130984612 at rabbitmq_amqp_python_client/session.py:445.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

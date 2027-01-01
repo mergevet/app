@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unbounded-error-body-read",
+  "bank": "production",
+  "language": "Go",
+  "class": "unbounded-error-body-read",
+  "category": "api-contract",
+  "trigger": "error body fully buffered before truncation",
+  "guard_missing": "read not limited while inspecting errors",
+  "root_cause": "read not limited while inspecting errors",
+  "example": "streamed gateway error exhausts memory on a background context",
+  "fix_example": "Ensure read limited while inspecting errors",
+  "trap": "gateways with short bodies",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "smartcontractkit/cre-cli",
+    "pr_number": 628,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/smartcontractkit/cre-cli/pull/628#discussion_r4452118894 at internal/client/graphqlclient/status_transport.go:46.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

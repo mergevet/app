@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-booking-blocks-mode-change",
+  "bank": "production",
+  "language": "Python",
+  "class": "stale-booking-blocks-mode-change",
+  "category": "data-integrity",
+  "trigger": "mode change validated against any booking with a meeting",
+  "guard_missing": "check not limited to future or active bookings",
+  "root_cause": "check not limited to future or active bookings",
+  "example": "confirmed past booking blocks the resource selector and the error blames untouched bookings",
+  "fix_example": "Ensure check limited to future or active bookings",
+  "trap": "types that never had bookings",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OCA/calendar",
+    "pr_number": 238,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by rrebollo (AGPL-3.0); verbatim comment not stored. Source: https://github.com/OCA/calendar/pull/238#discussion_r4591063250 at resource_booking/models/resource_booking.py:197.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

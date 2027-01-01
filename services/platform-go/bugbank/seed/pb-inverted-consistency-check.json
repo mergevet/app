@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-inverted-consistency-check",
+  "bank": "production",
+  "language": "Go",
+  "class": "inverted-consistency-check",
+  "category": "error-handling",
+  "trigger": "filter consistency returns true when create and update filters differ",
+  "guard_missing": "comparison not matching the documented semantics",
+  "root_cause": "comparison not matching the documented semantics",
+  "example": "mismatched filters pass validation and the resource diverges between create and update",
+  "fix_example": "Ensure comparison matching the documented semantics",
+  "trap": "providers whose filters always match",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "logzio/terraform-provider-logzio",
+    "pr_number": 211,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/logzio/terraform-provider-logzio/pull/211#discussion_r2269537622 at logzio/resource_drop_metrics.go:293.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

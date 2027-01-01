@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-native-rule-kwargs-silently-dropped",
+  "bank": "production",
+  "language": "Rust",
+  "class": "native-rule-kwargs-silently-dropped",
+  "category": "error-handling",
+  "trigger": "native constructors discard unknown rule kwargs",
+  "guard_missing": "label attributes not modeled for common built-ins",
+  "root_cause": "label attributes not modeled for common built-ins",
+  "example": "cc_library srcs load but the package graph omits the source targets",
+  "fix_example": "Ensure label attributes modeled for common built-ins",
+  "trap": "rules that declare their attributes fully",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "anguslees/razel",
+    "pr_number": 224,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/anguslees/razel/pull/224#discussion_r3833916155 at src/starlark/globals/build.rs:99.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stream-errors-misclassified-as-absent",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stream-errors-misclassified-as-absent",
+  "category": "error-handling",
+  "trigger": "only stream open errors use the fetch error",
+  "guard_missing": "later range errors not mapped to the incomplete tree error",
+  "root_cause": "later range errors not mapped to the incomplete tree error",
+  "example": "CAS eviction mid-read reports a file absent instead of an incomplete tree",
+  "fix_example": "Ensure later range errors mapped to the incomplete tree error",
+  "trap": "reads that never hit mid-stream errors",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "anguslees/razel",
+    "pr_number": 337,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/anguslees/razel/pull/337#discussion_r4921421113 at src/rbe/file_store.rs:382.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

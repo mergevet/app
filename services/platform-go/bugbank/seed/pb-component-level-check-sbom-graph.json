@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-component-level-check-sbom-graph",
+  "bank": "production",
+  "language": "Go",
+  "class": "component-level-check-sbom-graph",
+  "category": "error-handling",
+  "trigger": "dependency relationship check requires every component to have deps",
+  "guard_missing": "check not evaluated at the sbom level",
+  "root_cause": "check not evaluated at the sbom level",
+  "example": "leaf components make the check always fail with typical graphs",
+  "fix_example": "Ensure check evaluated at the sbom level",
+  "trap": "single-component sboms",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rezmoss/sbomlyze",
+    "pr_number": 27,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rezmoss/sbomlyze/pull/27#discussion_r3357860902 at internal/compliance/compliance.go:327.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

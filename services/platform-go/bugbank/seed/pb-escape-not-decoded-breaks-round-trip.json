@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-escape-not-decoded-breaks-round-trip",
+  "bank": "production",
+  "language": "Rust",
+  "class": "escape-not-decoded-breaks-round-trip",
+  "category": "security",
+  "trigger": "control escape written by the exporter not decoded on read",
+  "guard_missing": "reader leaves the escape as literal text",
+  "root_cause": "reader leaves the escape as literal text",
+  "example": "line break becomes backslash-escaped text and the second export differs",
+  "fix_example": "Decode the escape sequence before returning the text",
+  "trap": "files without control escapes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cadslate2d/cadslate2d",
+    "pr_number": 506,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by leo-aa88 (AGPL-3.0); verbatim comment not stored. Source: https://github.com/cadslate2d/cadslate2d/pull/506#discussion_r4525100553 at crates/cad-dxf/src/export.rs:832.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

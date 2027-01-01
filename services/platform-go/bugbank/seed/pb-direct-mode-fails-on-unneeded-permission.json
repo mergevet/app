@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-direct-mode-fails-on-unneeded-permission",
+  "bank": "production",
+  "language": "Go",
+  "class": "direct-mode-fails-on-unneeded-permission",
+  "category": "data-integrity",
+  "trigger": "direct mode reads partition counts only when group probes pass",
+  "guard_missing": "unused group reads not skipped for direct mirroring",
+  "root_cause": "unused group reads not skipped for direct mirroring",
+  "example": "denied group DESCRIBE with sufficient topic access refuses every mirror",
+  "fix_example": "Ensure unused group reads skipped for direct mirroring",
+  "trap": "migrations that always move groups",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "confluentinc/kcp",
+    "pr_number": 535,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/confluentinc/kcp/pull/535#discussion_r4979817367 at internal/services/migplan/reconcile/convert.go:130.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

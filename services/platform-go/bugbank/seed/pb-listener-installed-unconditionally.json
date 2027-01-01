@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-listener-installed-unconditionally",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "listener-installed-unconditionally",
+  "category": "ui-state",
+  "trigger": "touch navigation handler attached for every install",
+  "guard_missing": "condition not checked before adding the listener",
+  "root_cause": "condition not checked before adding the listener",
+  "example": "touch handler overrides the mouse wheel on desktop and breaks scrolling",
+  "fix_example": "Ensure condition checked before adding the listener",
+  "trap": "environments without touch support",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "epam/badgerdoc",
+    "pr_number": 1097,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/epam/badgerdoc/pull/1097#discussion_r3258027796 at web/frontend/src/components/collection-viewer/use-touch-navigation.ts:74.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

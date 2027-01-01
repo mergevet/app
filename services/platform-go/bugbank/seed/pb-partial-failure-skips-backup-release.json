@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-partial-failure-skips-backup-release",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "partial-failure-skips-backup-release",
+  "category": "resource-lifecycle",
+  "trigger": "Promise.all rejects on the first failed slot cleanup",
+  "guard_missing": "selection and release not run for already-claimed backups",
+  "root_cause": "selection and release not run for already-claimed backups",
+  "example": "one failed read leaves valid backups claimed so later runs never offer them",
+  "fix_example": "Ensure selection and release run for already-claimed backups",
+  "trap": "slots that never fail",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cadslate2d/cadslate2d",
+    "pr_number": 658,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by leo-aa88 (AGPL-3.0); verbatim comment not stored. Source: https://github.com/cadslate2d/cadslate2d/pull/658#discussion_r5057061303 at web/src/app/autosave.ts:73.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

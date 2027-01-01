@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-partial-reuse-timestamps-final-out-of-order",
+  "bank": "production",
+  "language": "Python",
+  "class": "partial-reuse-timestamps-final-out-of-order",
+  "category": "error-handling",
+  "trigger": "take dates a final with the discarded partial's old timestamp",
+  "guard_missing": "stale partial timestamps not reset on empty commits",
+  "root_cause": "stale partial timestamps not reset on empty commits",
+  "example": "final Yes sorts ahead of the question Are you there so the answer precedes it",
+  "fix_example": "Ensure stale partial timestamps reset on empty commits",
+  "trap": "partials that are always followed by other partials",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "timbal-ai/timbal",
+    "pr_number": 525,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by berges99 (Apache-2.0); verbatim comment not stored. Source: https://github.com/timbal-ai/timbal/pull/525#discussion_r5045250056 at python/timbal/voice/listening.py:187.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

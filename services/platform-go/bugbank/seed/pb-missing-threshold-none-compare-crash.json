@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-threshold-none-compare-crash",
+  "bank": "production",
+  "language": "Python",
+  "class": "missing-threshold-none-compare-crash",
+  "category": "error-handling",
+  "trigger": "License scan runs with the vulnerability threshold left unset",
+  "guard_missing": "No default or validation before the >= comparison",
+  "root_cause": "No default or validation before the >= comparison",
+  "example": "Engine crashes with TypeError comparing int to None so scans never complete",
+  "fix_example": "Add default or validation before the >= comparison",
+  "trap": "Threshold set through config compares normally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bancolombia/devsecops-engine-tools",
+    "pr_number": 660,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jcamilomolinar (AGPL-3.0); verbatim comment not stored. Source: https://github.com/bancolombia/devsecops-engine-tools/pull/660#discussion_r3422519240 at tools/devsecops_engine_tools/engine_sca/engine_license/src/applications/runner_license_scan.py:79.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

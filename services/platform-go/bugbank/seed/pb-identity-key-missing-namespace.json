@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-identity-key-missing-namespace",
+  "bank": "production",
+  "language": "Go",
+  "class": "identity-key-missing-namespace",
+  "category": "data-integrity",
+  "trigger": "registry sync dedups entries by plugin name alone",
+  "guard_missing": "namespace not included in the identity key",
+  "root_cause": "namespace not included in the identity key",
+  "example": "org.a and org.b versions of foo collide and one is dropped",
+  "fix_example": "Ensure namespace included in the identity key",
+  "trap": "namespaces that are globally unique",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "stacklok/toolhive-registry-server",
+    "pr_number": 859,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by samuv (Apache-2.0); verbatim comment not stored. Source: https://github.com/stacklok/toolhive-registry-server/pull/859#discussion_r3673525792 at internal/sync/writer/db.go:1233.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

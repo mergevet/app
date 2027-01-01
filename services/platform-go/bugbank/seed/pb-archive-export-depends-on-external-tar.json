@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-archive-export-depends-on-external-tar",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "archive-export-depends-on-external-tar",
+  "category": "error-handling",
+  "trigger": "snapshot export pipes through external tar",
+  "guard_missing": "no in-process or git-only fallback",
+  "root_cause": "no in-process or git-only fallback",
+  "example": "minimal images without tar break snapshot export entirely",
+  "fix_example": "Add in-process or git-only fallback",
+  "trap": "environments that always ship gnu tar",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "xbmc/kodiai-github-archived",
+    "pr_number": 130,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/xbmc/kodiai-github-archived/pull/130#discussion_r3179775060 at src/execution/executor.ts:255.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

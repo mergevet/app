@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-writer-without-chunk-breaks-backends",
+  "bank": "production",
+  "language": "Rust",
+  "class": "writer-without-chunk-breaks-backends",
+  "category": "error-handling",
+  "trigger": "staged writer created without a chunk configuration",
+  "guard_missing": "backends not supporting oneshot writers not handled",
+  "root_cause": "backends not supporting oneshot writers not handled",
+  "example": "swift write fails with unsupported on the second write",
+  "fix_example": "Ensure backends supporting oneshot writers handled",
+  "trap": "backends with oneshot writers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "stellar/rs-stellar-archivist",
+    "pr_number": 32,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by SirTyson (Apache-2.0); verbatim comment not stored. Source: https://github.com/stellar/rs-stellar-archivist/pull/32#discussion_r3798691514 at src/storage.rs:822.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

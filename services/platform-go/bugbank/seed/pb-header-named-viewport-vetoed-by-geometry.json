@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-header-named-viewport-vetoed-by-geometry",
+  "bank": "production",
+  "language": "Rust",
+  "class": "header-named-viewport-vetoed-by-geometry",
+  "category": "security",
+  "trigger": "camera geometry can veto the header-named own viewport",
+  "guard_missing": "identification not given precedence over the height comparison",
+  "root_cause": "identification not given precedence over the height comparison",
+  "example": "header names viewport 1 but group 45 twice 41 keeps it as an active model window",
+  "fix_example": "Ensure identification given precedence over the height comparison",
+  "trap": "files that never name the paper viewport",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cadslate2d/cadslate2d",
+    "pr_number": 665,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by leo-aa88 (AGPL-3.0); verbatim comment not stored. Source: https://github.com/cadslate2d/cadslate2d/pull/665#discussion_r5058907143 at crates/cad-dxf/src/import.rs:2694.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust",
+      "http-header-trust"
+    ]
+  }
+}

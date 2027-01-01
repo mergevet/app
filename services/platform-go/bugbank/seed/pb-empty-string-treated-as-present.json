@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-string-treated-as-present",
+  "bank": "production",
+  "language": "Python",
+  "class": "empty-string-treated-as-present",
+  "category": "error-handling",
+  "trigger": "empty-string nonce passes presence gates but fails scalar validation",
+  "guard_missing": "handlers do not normalize falsy nonce to None",
+  "root_cause": "handlers do not normalize falsy nonce to None",
+  "example": "quote succeeds with empty nonce then execute fails and reports recover for a transfer never sent",
+  "fix_example": "Ensure handlers do normalize falsy nonce to None",
+  "trap": "callers that always send a real nonce",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ProvableHQ/python-sdk",
+    "pr_number": 85,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by iamalwaysuncomfortable (GPL-3.0); verbatim comment not stored. Source: https://github.com/ProvableHQ/python-sdk/pull/85#discussion_r4645541784 at bridge-sdk/python/aleo_bridge/agent.py:411.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

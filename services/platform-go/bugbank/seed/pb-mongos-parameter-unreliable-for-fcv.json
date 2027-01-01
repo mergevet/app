@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mongos-parameter-unreliable-for-fcv",
+  "bank": "production",
+  "language": "Go",
+  "class": "mongos-parameter-unreliable-for-fcv",
+  "category": "api-contract",
+  "trigger": "mongos getParameter reports the binary FCV not the cluster FCV",
+  "guard_missing": "mongos path not distinguished from the mongod source",
+  "root_cause": "mongos path not distinguished from the mongod source",
+  "example": "8.0 mongos at FCV 7.0 reports 8.0 and a wrong-version source passes the gate",
+  "fix_example": "Ensure mongos path distinguished from the mongod source",
+  "trap": "topologies without mongos",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "percona/percona-clustersync-mongodb",
+    "pr_number": 301,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by chupe (Apache-2.0); verbatim comment not stored. Source: https://github.com/percona/percona-clustersync-mongodb/pull/301#discussion_r4606985673 at mdb/version.go:232.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

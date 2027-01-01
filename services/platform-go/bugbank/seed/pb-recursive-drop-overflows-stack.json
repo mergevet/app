@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-recursive-drop-overflows-stack",
+  "bank": "production",
+  "language": "Rust",
+  "class": "recursive-drop-overflows-stack",
+  "category": "error-handling",
+  "trigger": "incompatibility chain destruction is recursive",
+  "guard_missing": "drop not made iterative like the existing path step",
+  "root_cause": "drop not made iterative like the existing path step",
+  "example": "long chain aborts the process with a stack overflow on release",
+  "fix_example": "Ensure drop made iterative like the existing path step",
+  "trap": "chains too short to overflow",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "anguslees/razel",
+    "pr_number": 336,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/anguslees/razel/pull/336#discussion_r4928445376 at src/aquery.rs:358.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

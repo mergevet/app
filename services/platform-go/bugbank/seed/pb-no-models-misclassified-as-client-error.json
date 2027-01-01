@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-no-models-misclassified-as-client-error",
+  "bank": "production",
+  "language": "Rust",
+  "class": "no-models-misclassified-as-client-error",
+  "category": "error-handling",
+  "trigger": "resolve maps an empty model catalog to a 400-style unsupported error",
+  "guard_missing": "no distinction between unknown model and unavailable kind",
+  "root_cause": "no distinction between unknown model and unavailable kind",
+  "example": "clients retry model strings that can never work instead of backing off",
+  "fix_example": "Add distinction between unknown model and unavailable kind",
+  "trap": "catalogs that always keep active models",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "404-Repo/gateway-rs",
+    "pr_number": 87,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/404-Repo/gateway-rs/pull/87#discussion_r3682378765 at src/db/model_catalog.rs:67.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

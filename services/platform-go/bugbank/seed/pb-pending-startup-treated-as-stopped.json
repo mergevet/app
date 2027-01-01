@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pending-startup-treated-as-stopped",
+  "bank": "production",
+  "language": "Go",
+  "class": "pending-startup-treated-as-stopped",
+  "category": "error-handling",
+  "trigger": "stop treats not-running as finished before run goroutine schedules",
+  "guard_missing": "pending start not coordinated with the stop path",
+  "root_cause": "pending start not coordinated with the stop path",
+  "example": "delete during startup releases ports and an untracked child keeps running",
+  "fix_example": "Ensure pending start coordinated with the stop path",
+  "trap": "starts that complete before any stop",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "longhorn/longhorn-instance-manager",
+    "pr_number": 1847,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/longhorn/longhorn-instance-manager/pull/1847#discussion_r4509239344 at pkg/process/process.go:254.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

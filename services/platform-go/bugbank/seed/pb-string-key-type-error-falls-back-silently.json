@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-string-key-type-error-falls-back-silently",
+  "bank": "production",
+  "language": "Python",
+  "class": "string-key-type-error-falls-back-silently",
+  "category": "error-handling",
+  "trigger": "layout result indexed with string ids from dot parsing",
+  "guard_missing": "keys not normalized before dict indexing",
+  "root_cause": "keys not normalized before dict indexing",
+  "example": "graphviz layout silently replaced by kamada for every graph",
+  "fix_example": "Ensure keys normalized before dict indexing",
+  "trap": "graphs whose ids round-trip as ints",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "liesel-devs/liesel",
+    "pr_number": 394,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/liesel-devs/liesel/pull/394#discussion_r3990699867 at src/liesel/model/viz.py:146.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

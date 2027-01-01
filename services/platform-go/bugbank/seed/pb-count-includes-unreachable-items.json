@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-count-includes-unreachable-items",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "count-includes-unreachable-items",
+  "category": "error-handling",
+  "trigger": "total count includes items the capped, unpaginated list cannot return",
+  "guard_missing": "count and reachable list never reconciled or paginated",
+  "root_cause": "count and reachable list never reconciled or paginated",
+  "example": "signed-out visitor is told 51 videos exist but only 50 are reachable",
+  "fix_example": "Ensure count and reachable list now reconciled or paginated",
+  "trap": "paginated lists where every counted item is reachable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "boardsesh/boardsesh",
+    "pr_number": 9454,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by marcodejongh (Apache-2.0); verbatim comment not stored. Source: https://github.com/boardsesh/boardsesh/pull/9454#discussion_r5070917948 at packages/web/app/components/climb-videos/climb-videos-disclosure.tsx:191.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

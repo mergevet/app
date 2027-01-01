@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-gpg-stderr-discarded-generic-error",
+  "bank": "production",
+  "language": "Python",
+  "class": "gpg-stderr-discarded-generic-error",
+  "category": "ui-state",
+  "trigger": "GPG list-secret-keys fails with a corrupt keyring or permission error",
+  "guard_missing": "stdout-only capture discards stderr before raising any error",
+  "root_cause": "stdout-only capture discards stderr before raising any error",
+  "example": "Every failure reports secret key not found hiding the real cause",
+  "fix_example": "Capture stderr and include it in the raised error",
+  "trap": "Zero-exit commands never reach the error path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jpoley/flowspec",
+    "pr_number": 1241,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/jpoley/flowspec/pull/1241#discussion_r3037508519 at src/flowspec_cli/signing.py:192.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}
