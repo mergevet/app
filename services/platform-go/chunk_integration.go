@@ -442,12 +442,189 @@ func maskMultilineCredentials(content string) string {
 // masking the dispatched contents again changes nothing, and the raw
 // contents the caller passes in are never mutated: secrets stay out of
 // admission errors, logs, and stored jobs.
+// maskStagedCredentials masks credentials in a file staged into the
+// offline sandbox for execution. Unlike provider-bound review masking,
+// staged code must stay syntactically valid and semantically intact:
+// only credential values are replaced (string/comment-aware, value-only),
+// known token formats and PEM bodies are masked wherever they appear,
+// and ordinary literals, keyword arguments, and comparisons are left
+// alone. The entropy-based literal heuristics used for provider-bound
+// text are deliberately not applied here: they rewrite ordinary staged
+// code (regex literals, role names, keyword arguments) and break the
+// very module the proof needs to import.
+func maskStagedCredentials(content string) string {
+	if content == "" {
+		return content
+	}
+	masked := content
+	if containsSensitiveKeyword(content) {
+		masked = maskCredentialAssignments(content, true)
+	}
+	masked = maskPEMPrivateKeys(masked)
+	return redactKnownSecretsInText(masked)
+}
+
 func maskedReviewContents(contents []ReviewContentItem) []ReviewContentItem {
 	masked := make([]ReviewContentItem, len(contents))
 	for i, item := range contents {
 		masked[i] = ReviewContentItem{Path: item.Path, Content: maskMultilineCredentials(item.Content)}
 	}
 	return masked
+}
+
+// lexicalSpan is one string-literal or comment span in the content,
+// delimiters included. Assignment matches whose value lies inside such
+// a span are prose (a warning string telling the user to export a key,
+// a comment example), not code: only the value token inside the span
+// may be masked, never the surrounding quotes, indentation, or the
+// following lines. Treating the prose match as a code assignment used
+// to eat the closing quote and the next lines' indentation, corrupting
+// staged syntax (term_search.py BioPortal warning, line 472).
+type lexicalSpan struct{ start, end int }
+
+// lexicalSpans scans content once for string literals and comments.
+// Single/double-quoted literals end at the line break when unclosed so
+// one stray apostrophe cannot swallow the rest of the file; triple
+// quotes and backticks may span lines. An apostrophe inside a word
+// (don't) never opens a literal.
+func lexicalSpans(content string) []lexicalSpan {
+	var spans []lexicalSpan
+	for i := 0; i < len(content); {
+		c := content[i]
+		switch {
+		case c == '/' && i+1 < len(content) && content[i+1] == '/' && (i == 0 || content[i-1] != ':'):
+			end := strings.IndexByte(content[i:], '\n')
+			if end < 0 {
+				end = len(content)
+			} else {
+				end += i
+			}
+			spans = append(spans, lexicalSpan{i, end})
+			i = end
+		case c == '/' && i+1 < len(content) && content[i+1] == '*':
+			end := strings.Index(content[i+2:], "*/")
+			if end < 0 {
+				end = len(content)
+			} else {
+				end += i + 4
+			}
+			spans = append(spans, lexicalSpan{i, end})
+			i = end
+		case c == '#' && (i == 0 || strings.ContainsRune(" \t\r\n;({[,=<>!&|+-*/%?:", rune(content[i-1]))):
+			end := strings.IndexByte(content[i:], '\n')
+			if end < 0 {
+				end = len(content)
+			} else {
+				end += i
+			}
+			spans = append(spans, lexicalSpan{i, end})
+			i = end
+		case c == '"' || c == '\'' || c == '`':
+			if c == '\'' && i > 0 && i+1 < len(content) && isMaskAlnum(content[i-1]) && isMaskAlnum(content[i+1]) {
+				i++
+				continue
+			}
+			quoteLen := 1
+			if c != '`' && i+2 < len(content) && content[i+1] == c && content[i+2] == c {
+				quoteLen = 3
+			}
+			end := indexUnescaped(content, i+quoteLen, strings.Repeat(string(c), quoteLen))
+			if end < 0 {
+				if quoteLen == 1 && c != '`' {
+					if nl := strings.IndexByte(content[i:], '\n'); nl >= 0 {
+						end = i + nl
+					} else {
+						end = len(content)
+					}
+				} else {
+					end = len(content)
+				}
+			} else {
+				end += quoteLen
+			}
+			// A single/double-quoted literal never spans a physical
+			// line in the languages staged here; if the closing quote
+			// found is past a line break, the opener was prose.
+			if quoteLen == 1 && c != '`' {
+				if nl := strings.IndexByte(content[i:end], '\n'); nl >= 0 {
+					end = i + nl
+				}
+			}
+			spans = append(spans, lexicalSpan{i, end})
+			i = end
+		default:
+			i++
+		}
+	}
+	return spans
+}
+
+func isMaskAlnum(c byte) bool {
+	return c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '_'
+}
+
+// spanContaining returns the lexical span strictly containing pos, or
+// nil. A value starting exactly at a span start is the literal itself
+// (code assignment), not prose inside it.
+func spanContaining(spans []lexicalSpan, pos int) *lexicalSpan {
+	lo, hi := 0, len(spans)-1
+	for lo <= hi {
+		mid := (lo + hi) / 2
+		switch {
+		case pos <= spans[mid].start:
+			hi = mid - 1
+		case pos >= spans[mid].end:
+			lo = mid + 1
+		default:
+			return &spans[mid]
+		}
+	}
+	return nil
+}
+
+// maskProseCredentialValue masks only the value token of a sensitive
+// assignment that sits inside a string literal or comment, preserving
+// every surrounding byte. Placeholder values (your_key_here) stay
+// visible. It returns the scan position just past the value.
+func maskProseCredentialValue(b *strings.Builder, content string, valueStart int, span *lexicalSpan) int {
+	if valueStart >= span.end {
+		return valueStart
+	}
+	// Quoted value inside prose: mask the inner text only.
+	if q := content[valueStart]; q == '"' || q == '\'' || q == '`' {
+		end := indexUnescaped(content, valueStart+1, string(q))
+		if end < 0 || end >= span.end {
+			b.WriteString(content[valueStart:span.end])
+			return span.end
+		}
+		inner := content[valueStart+1 : end]
+		b.WriteByte(q)
+		if isPlaceholderSecretValue(inner) {
+			b.WriteString(inner)
+		} else {
+			b.WriteString(maskSecretSpan(inner))
+		}
+		b.WriteByte(q)
+		return end + 1
+	}
+	end := valueStart
+	for end < span.end {
+		c := content[end]
+		if c == ' ' || c == '\t' || c == '\r' || c == '\n' || c == '"' || c == '\'' || c == '`' ||
+			c == ',' || c == ';' || c == ')' || c == ']' || c == '}' || c == '<' || c == '>' {
+			break
+		}
+		end++
+	}
+	token := content[valueStart:end]
+	trimmed := strings.TrimRight(token, ".!?")
+	if trimmed == "" || isPlaceholderSecretValue(trimmed) {
+		b.WriteString(token)
+		return end
+	}
+	b.WriteString("[REDACTED]")
+	b.WriteString(token[len(trimmed):])
+	return end
 }
 
 // maskMultilineCredentialAssignments walks the content and masks the value
@@ -457,8 +634,15 @@ func maskedReviewContents(contents []ReviewContentItem) []ReviewContentItem {
 // break, and the continued statements of both quoted and bare values
 // (parenthesized or operator-continued concatenation). The scan resumes
 // after every handled value, so a value that is itself not multiline never
-// hides a later multiline secret from the scan.
+// hides a later multiline secret from the scan. Assignments inside
+// string literals or comments are prose: only their value token is
+// masked. Comparisons (==, !=, <=, >=, =>) are never assignments.
 func maskMultilineCredentialAssignments(content string) string {
+	return maskCredentialAssignments(content, false)
+}
+
+func maskCredentialAssignments(content string, staged bool) string {
+	spans := lexicalSpans(content)
 	var b strings.Builder
 	b.Grow(len(content))
 	pos := 0
@@ -469,18 +653,51 @@ func maskMultilineCredentialAssignments(content string) string {
 			break
 		}
 		valueStart := pos + loc[1]
+		// Comparison operators are not assignments: role_key == "unit"
+		// must keep its literal. The prefix regex matches the first
+		// "=" of "==" (and of "=>"); detect and skip those matches.
+		if isComparisonPrefix(content[pos+loc[0]:valueStart], content[valueStart:]) {
+			b.WriteString(content[pos:valueStart])
+			pos = valueStart
+			continue
+		}
 		b.WriteString(content[pos:valueStart])
+		if span := spanContaining(spans, valueStart); span != nil {
+			pos = maskProseCredentialValue(&b, content, valueStart, span)
+			continue
+		}
 		if envEnd := envReferenceSpan(content[valueStart:]); envEnd > 0 {
 			// Environment lookup trap: preserve the lookup verbatim.
 			// Continuation scanning still masks any fallback literal
-			// after it on the statement.
+			// after it on the statement (placeholder fallbacks such as
+			// "" stay verbatim so staged truthiness is unchanged).
 			b.WriteString(content[valueStart : valueStart+envEnd])
-			pos = maskContinuationLines(&b, content, valueStart+envEnd, &continuationState{depth: openBracketDepth(content[valueStart : valueStart+envEnd])})
+			pos = maskContinuationLines(&b, content, valueStart+envEnd, &continuationState{depth: openBracketDepth(content[valueStart : valueStart+envEnd]), staged: staged, maskAllLiterals: true})
 			continue
 		}
-		pos = maskCredentialValue(&b, content, valueStart)
+		pos = maskCredentialValue(&b, content, valueStart, staged)
 	}
 	return b.String()
+}
+
+// isComparisonPrefix reports whether an assignment-prefix match is
+// really a comparison: the operator is "==" or "=>" (value starts with
+// "=" or ">"), or the "=" is preceded by "!", "<", ">" or "=".
+func isComparisonPrefix(prefix, rest string) bool {
+	trimmed := strings.TrimRight(prefix, " \t\r\n")
+	if !strings.HasSuffix(trimmed, "=") {
+		return false
+	}
+	if strings.HasPrefix(rest, "=") || strings.HasPrefix(rest, ">") {
+		return true
+	}
+	if len(trimmed) >= 2 {
+		switch trimmed[len(trimmed)-2] {
+		case '!', '<', '>', '=':
+			return true
+		}
+	}
+	return false
 }
 
 // openBracketDepth counts unclosed brackets in a copied span so the
@@ -531,6 +748,13 @@ type continuationState struct {
 	lineCodeEnd     int
 	pendingOperator bool
 	carriedOperator bool
+	// staged: the file will be executed in the sandbox, so ordinary
+	// literals in a bare expression (item.get("key")) stay verbatim;
+	// only secret-shaped literals are masked. maskAllLiterals forces
+	// masking of every non-placeholder literal (concatenated credential
+	// fragments and environment-lookup fallbacks).
+	staged          bool
+	maskAllLiterals bool
 }
 
 // continuationOperators are the line-final operators that continue a
@@ -627,7 +851,15 @@ func maskContinuationLine(b *strings.Builder, line string, state *continuationSt
 				i = len(line)
 				continue
 			}
-			b.WriteString(maskSecretSpan(line[i:end]))
+			inner := line[i:end]
+			if state.staged && !state.maskAllLiterals && !state.triple &&
+				!isSecretShapedLiteralValue(inner) {
+				b.WriteString(inner)
+			} else if isPlaceholderSecretValue(inner) || (state.staged && isInterpolatedLiteral(inner)) {
+				b.WriteString(inner)
+			} else {
+				b.WriteString(maskSecretSpan(inner))
+			}
 			b.WriteString(quote)
 			i = end + len(quote)
 			state.quote, state.triple = 0, false
@@ -722,7 +954,7 @@ func maskContinuationLines(b *strings.Builder, content string, pos int, state *c
 // maskCredentialValue masks the credential value that starts at valueStart,
 // writes the result to b, and returns the scan position just past the
 // handled value.
-func maskCredentialValue(b *strings.Builder, content string, valueStart int) int {
+func maskCredentialValue(b *strings.Builder, content string, valueStart int, staged bool) int {
 	rest := content[valueStart:]
 	switch {
 	case strings.HasPrefix(rest, `"""`), strings.HasPrefix(rest, "'''"):
@@ -752,8 +984,12 @@ func maskCredentialValue(b *strings.Builder, content string, valueStart int) int
 			b.WriteString("`")
 			return end + 1
 		}
-		b.WriteString(content[innerStart : end+1])
-		return maskContinuationLines(b, content, end+1, &continuationState{})
+		if staged && !isPlaceholderSecretValue(content[innerStart:end]) && !isInterpolatedLiteral(content[innerStart:end]) {
+			b.WriteString("[REDACTED]`")
+		} else {
+			b.WriteString(content[innerStart : end+1])
+		}
+		return maskContinuationLines(b, content, end+1, &continuationState{staged: staged, maskAllLiterals: true})
 	case strings.HasPrefix(rest, `"`), strings.HasPrefix(rest, "'"):
 		quote := rest[:1]
 		b.WriteString(quote)
@@ -770,15 +1006,21 @@ func maskCredentialValue(b *strings.Builder, content string, valueStart int) int
 			b.WriteString(quote)
 			return end + 1
 		}
-		// Closed within the excerpt without a line break: the Python
-		// per-chunk redaction masks the value itself. Copy it verbatim,
-		// then mask the rest of the statement — further literals on the
-		// same line and bare string-literal continuations on later lines
+		// Closed within the excerpt without a line break. Provider-bound
+		// masking leaves the value to the Python per-chunk redaction;
+		// staged masking replaces the value itself (value-only, quotes
+		// kept) unless it is a placeholder. Either way the rest of the
+		// statement is scanned: further literals on the same line and
+		// bare string-literal continuations on later lines
 		// (parenthesized or operator-continued concatenation) carry no
-		// assignment for the per-chunk redaction to match. The scan
-		// resumes where the statement ends.
-		b.WriteString(content[innerStart : end+1])
-		return maskContinuationLines(b, content, end+1, &continuationState{})
+		// assignment for the per-chunk redaction to match.
+		if staged && !isPlaceholderSecretValue(content[innerStart:end]) && !isInterpolatedLiteral(content[innerStart:end]) {
+			b.WriteString("[REDACTED]")
+			b.WriteString(quote)
+		} else {
+			b.WriteString(content[innerStart : end+1])
+		}
+		return maskContinuationLines(b, content, end+1, &continuationState{staged: staged, maskAllLiterals: true})
 	default:
 		// No quoted opener: the value is a bare expression. Its
 		// single-line form is masked by the Python per-chunk redaction,
@@ -787,9 +1029,89 @@ func maskCredentialValue(b *strings.Builder, content string, valueStart int) int
 		// literals that reach a chunk without the assignment. Mask the
 		// literals from here on and resume the assignment scan where the
 		// statement ends, so a bare value never hides a later multiline
-		// secret from the scan.
-		return maskContinuationLines(b, content, valueStart, &continuationState{})
+		// secret from the scan. Staged masking additionally replaces a
+		// bare hard-coded token value (value-only) while preserving
+		// expressions such as item.get("key") or config lookups.
+		if staged {
+			if end, ok := bareCredentialTokenEnd(content, valueStart); ok {
+				b.WriteString(`"[REDACTED]"`)
+				return maskContinuationLines(b, content, end, &continuationState{staged: true, maskAllLiterals: true})
+			}
+		}
+		return maskContinuationLines(b, content, valueStart, &continuationState{staged: staged})
 	}
+}
+
+// isInterpolatedLiteral reports whether a quoted value is a template
+// with interpolation (f"{ontology}@{digest}", "${host}/x"): the value
+// is computed at runtime, not a hard-coded credential, and masking it
+// to a constant breaks staged semantics (cache keys, URLs). Known
+// token formats inside it are still masked separately.
+func isInterpolatedLiteral(inner string) bool {
+	return strings.Contains(inner, "{") && strings.Contains(inner, "}")
+}
+
+// bareCredentialTokenEnd returns the end of a bare hard-coded credential
+// token at valueStart (api_key = hunter2, token: abc123xyz) when the
+// token is the whole value: the next non-space byte ends the statement
+// or the argument. Pure identifiers are variable references, not
+// hard-coded secrets, and expressions (calls, subscripts, attributes)
+// are preserved; known token formats are masked separately wherever
+// they appear.
+func bareCredentialTokenEnd(content string, valueStart int) (int, bool) {
+	rest := content[valueStart:]
+	// Go walrus: the prefix matched the colon, the value follows "=".
+	if strings.HasPrefix(rest, "=") {
+		return 0, false
+	}
+	end := 0
+	for end < len(rest) {
+		c := rest[end]
+		if isMaskAlnum(c) || c == '+' || c == '/' || c == '=' || c == '-' || c == '.' {
+			end++
+			continue
+		}
+		break
+	}
+	if end == 0 {
+		return 0, false
+	}
+	token := rest[:end]
+	if isPlaceholderSecretValue(token) {
+		return 0, false
+	}
+	// Pure identifier (letters/underscores, optionally trailing digits
+	// handled below): a variable reference. A token with digits mixed
+	// into letters or with symbol characters is a hard-coded value.
+	hasDigit, hasLetter, hasSymbol := false, false, false
+	for i := 0; i < len(token); i++ {
+		switch {
+		case token[i] >= '0' && token[i] <= '9':
+			hasDigit = true
+		case isMaskAlnum(token[i]):
+			hasLetter = true
+		default:
+			hasSymbol = true
+		}
+	}
+	if hasLetter && !hasDigit && !hasSymbol {
+		return 0, false
+	}
+	if !hasDigit && !hasSymbol {
+		return 0, false
+	}
+	next := end
+	for next < len(rest) && (rest[next] == ' ' || rest[next] == '\t') {
+		next++
+	}
+	if next < len(rest) {
+		switch rest[next] {
+		case '\n', '\r', ',', ';', ')', ']', '}', '#':
+		default:
+			return 0, false
+		}
+	}
+	return valueStart + end, true
 }
 
 // maskPEMPrivateKeys masks bare PEM private-key blocks: the body between
