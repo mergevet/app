@@ -735,7 +735,7 @@ func stageSandboxFiles(entrypoint, script string, finding AuditFinding, bundleFi
 		if strings.ContainsRune(f.Content, '\x00') {
 			continue
 		}
-		content := maskMultilineCredentials(f.Content)
+		content := maskStagedCredentials(f.Content)
 		if utf8.RuneCountInString(content) > maxCodingFileChars {
 			content = truncateUTF8Runes(content, maxCodingFileChars, "")
 		}

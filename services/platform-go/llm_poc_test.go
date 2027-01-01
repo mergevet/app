@@ -190,3 +190,47 @@ func TestGenerateLlmPocRecordsFallbackGenerator(t *testing.T) {
 		t.Fatalf("usage lost: %+v", gen.Usage)
 	}
 }
+
+func TestLlmPocWrapperImportFailureIsInconclusiveNeverNotProven(t *testing.T) {
+	wrapper := llmPocWrapperHarness("VF_POC_CANARY_0123456789abcdef", "python", false)
+	for _, marker := range []string{"llm_poc_import_failed", "import_failed", "syntaxerror"} {
+		if !strings.Contains(wrapper, marker) {
+			t.Fatalf("wrapper missing import-failure handling %q", marker)
+		}
+	}
+}
+
+func TestLlmPocContextTrimsUnrelatedFiles(t *testing.T) {
+	finding := llmPocTestFinding()
+	files := append(llmPocTestFiles(),
+		ReviewContentItem{Path: "other/unrelated.py", Content: strings.Repeat("x = 1\n", 2000)},
+		ReviewContentItem{Path: "docs/notes.md", Content: "unrelated notes\n"},
+	)
+	ctx := llmPocContext(finding, files)
+	if strings.Contains(ctx, "unrelated.py") || strings.Contains(ctx, "unrelated notes") {
+		t.Fatalf("context kept unrelated files: %q", ctx)
+	}
+	if !strings.Contains(ctx, "caller.py") {
+		t.Fatalf("context dropped the caller: %q", ctx)
+	}
+	if len(ctx) > 12000 {
+		t.Fatalf("context exceeds trimmed cap: %d chars", len(ctx))
+	}
+}
+
+func TestLlmPocErrorClassSuffixNamesParseClass(t *testing.T) {
+	body := []byte(`{"error":"invalid_poc_output","message":"model PoC output was not valid JSON (parse_class=invalid_json)"}`)
+	if got := llmPocErrorClassSuffix(body); got != " (invalid_poc_output:parse_invalid_json)" {
+		t.Fatalf("suffix = %q", got)
+	}
+	if got := llmPocParseClassOf(errString("llm poc generation returned HTTP 503 (invalid_poc_output:parse_invalid_json)")); got != "parse_invalid_json" {
+		t.Fatalf("parse class = %q", got)
+	}
+	if got := llmPocErrorClassSuffix([]byte(`{"error":"whatever","message":"secret body"}`)); got != "" {
+		t.Fatalf("unknown error must not echo body, got %q", got)
+	}
+}
+
+type errString string
+
+func (e errString) Error() string { return string(e) }

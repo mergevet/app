@@ -38,3 +38,17 @@ func containsSensitiveKeyword(text string) bool {
 func redactKnownSecretsInText(text string) string {
 	return secretredact.RedactKnownSecrets(text)
 }
+
+// isPlaceholderSecretValue reports whether value is an obvious
+// placeholder trap (your_key_here, changeme, ...) that masking must
+// preserve verbatim.
+func isPlaceholderSecretValue(value string) bool {
+	return secretredact.IsPlaceholderValue(value)
+}
+
+// isSecretShapedLiteralValue reports whether a plain literal looks like
+// a secret value on shape alone (entropy/classes), with no assignment
+// context. Staged masking uses it to leave ordinary literals intact.
+func isSecretShapedLiteralValue(value string) bool {
+	return secretredact.IsSecretShapedLiteral(value, "", "")
+}

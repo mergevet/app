@@ -2470,3 +2470,74 @@ func TestSinglePassAnalyzeMasksCredentialsBeforeDispatch(t *testing.T) {
 		})
 	}
 }
+
+// BioPortal regression (term_search.py line 472): a warning string that
+// tells the user to export BIOPORTAL_APIKEY=your_key_here is prose, not
+// a code assignment. Masking must keep the string, its closing quote,
+// and the following lines' indentation intact, or the staged module
+// fails to import with SyntaxError and the proof dies as NOT_PROVEN.
+func TestMaskStagedCredentialsBioPortalWarningKeepsSyntax(t *testing.T) {
+	input := "def _search_bioportal(query, role):\n" +
+		"    apikey = os.getenv(\"BIOPORTAL_APIKEY\", \"\")\n" +
+		"    if not apikey:\n" +
+		"        warnings.warn(\n" +
+		"            \"BioPortal API key missing; set env BIOPORTAL_APIKEY and restart your session. \"\n" +
+		"            \"Example (bash/zsh): export BIOPORTAL_APIKEY=your_key_here \"\n" +
+		"            \"Persist it in ~/.Renviron or ~/.zshrc with a line: BIOPORTAL_APIKEY=your_key_here \"\n" +
+		"            \"Get a key at https://bioportal.bioontology.org/register. \"\n" +
+		"            \"Do not paste keys into chat; keep them in your environment.\",\n" +
+		"            RuntimeWarning,\n" +
+		"        )\n" +
+		"        return []\n"
+	if masked := maskStagedCredentials(input); masked != input {
+		t.Fatalf("staged BioPortal warning prose was altered:\ninput:  %q\nmasked: %q", input, masked)
+	}
+	// Provider-bound masking may redact literal contents, but it must
+	// never eat quotes or indentation: no line may start with the
+	// marker outside a string (the original SyntaxError shape).
+	masked := maskMultilineCredentials(input)
+	for _, line := range strings.Split(masked, "\n") {
+		if strings.HasPrefix(line, "[REDACTED]") {
+			t.Fatalf("masking ate indentation/quote, line starts with marker: %q\nfull: %q", line, masked)
+		}
+	}
+	assertMaskingKeepsLineStructure(t, input, masked)
+}
+
+func TestMaskStagedCredentialsValueOnly(t *testing.T) {
+	input := "api_key = \"live-secret-value-123\"\n" +
+		"token = hunter2pass\n" +
+		"key = item.get(\"key\")\n" +
+		"role_key = \"unit\"\n" +
+		"if role_key == \"unit\":\n" +
+		"    pass\n" +
+		"index = fetch(url, fallback_urls=_FALLBACK_URLS, iri_pattern=_IRI_PATTERN)\n" +
+		"pattern = r\"[^a-z0-9]+\"\n" +
+		"# example: export API_KEY=comment-secret-456\n" +
+		"hint = \"export API_KEY=string-secret-789 now\"\n" +
+		"placeholder = \"your_key_here\"\n" +
+		"other_secret = \"your_key_here\"\n" +
+		"cache_key = f\"{ontology}@{digest}\"\n"
+	masked := maskStagedCredentials(input)
+	for _, leaked := range []string{"live-secret-value-123", "hunter2pass", "comment-secret-456", "string-secret-789"} {
+		if strings.Contains(masked, leaked) {
+			t.Fatalf("staged secret %q survived masking: %q", leaked, masked)
+		}
+	}
+	for _, keep := range []string{
+		"api_key = \"[REDACTED]\"\n",
+		"key = item.get(\"key\")\n",
+		"if role_key == \"unit\":\n",
+		"fallback_urls=_FALLBACK_URLS, iri_pattern=_IRI_PATTERN",
+		"pattern = r\"[^a-z0-9]+\"\n",
+		"# example: export API_KEY=[REDACTED]\n",
+		"hint = \"export API_KEY=[REDACTED] now\"\n",
+		"other_secret = \"your_key_here\"\n",
+		"cache_key = f\"{ontology}@{digest}\"\n",
+	} {
+		if !strings.Contains(masked, keep) {
+			t.Fatalf("staged masking altered ordinary code, missing %q in %q", keep, masked)
+		}
+	}
+	assertMaskingKeepsLineStructure(t, input, masked)
+}

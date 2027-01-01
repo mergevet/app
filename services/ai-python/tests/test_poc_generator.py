@@ -93,6 +93,54 @@ class PocGeneratorTests(unittest.TestCase):
         result = generate_poc({"title": "boom", "file": "a.py"}, adapter)
         self.assertEqual(result["attempt"], 1)
         self.assertEqual(adapter.calls[0][1]["timeout_seconds"], 45.0)
+        # Physically consistent budget: 2,500 tokens, minimal reasoning.
+        self.assertEqual(adapter.calls[0][1]["max_tokens"], 2500)
+        self.assertEqual(adapter.calls[0][1]["reasoning_effort"], "minimal")
+
+    def test_parse_classes_are_named(self):
+        cases = [
+            ("no json here", "no_json_object"),
+            ('{"oracle": ', "no_json_object"),
+            ('{"oracle": "harm", "script": "print(1)"}', "script_no_verdict"),
+            ('{"oracle": "", "script": "POC_RESULT:PROVEN:x"}', "oracle_missing_or_oversized"),
+        ]
+        for text, parse_class in cases:
+            with self.subTest(parse_class=parse_class):
+                with self.assertRaises(PocModelError) as ctx:
+                    parse_poc_response(text)
+                self.assertEqual(ctx.exception.parse_class, parse_class)
+                self.assertIn(f"parse_class={parse_class}", ctx.exception.message)
+
+    def test_fallback_on_parse_invalid_primary(self):
+        fallback = UsageAdapter(GOOD, model_name="fallback-model")
+        result = generate_poc(
+            {"title": "boom", "file": "a.py"},
+            FakeAdapter("not json at all"),
+            fallback_adapter=fallback,
+            environ={},
+        )
+        self.assertEqual(result["generator"], "fallback")
+        self.assertEqual(result["fallback_reason"], "primary_parse_no_json_object")
+        self.assertEqual(len(fallback.calls), 1)
+
+    def test_parse_invalid_both_models_names_both_classes(self):
+        with self.assertRaises(PocModelError) as ctx:
+            generate_poc(
+                {"title": "boom", "file": "a.py"},
+                FakeAdapter("not json"),
+                fallback_adapter=FakeAdapter('{"oracle": "harm", "script": "print(1)"}'),
+                environ={},
+            )
+        self.assertEqual(ctx.exception.code, "invalid_poc_output")
+        self.assertEqual(ctx.exception.parse_class, "script_no_verdict")
+        self.assertIn("primary parse_no_json_object", ctx.exception.message)
+        self.assertIn("fallback parse_script_no_verdict", ctx.exception.message)
+
+    def test_prompt_import_failure_is_inconclusive_never_not_proven(self):
+        req = validate_poc_request({"title": "boom", "file": "a.py", "line": 3})
+        system = build_messages(req)[0]["content"]
+        self.assertIn("INCONCLUSIVE:import_failed", system)
+        self.assertIn("never NOT_PROVEN", system)
 
     def test_generate_without_adapter_fails_closed(self):
         with self.assertRaises(PocModelError):
