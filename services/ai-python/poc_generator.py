@@ -22,7 +22,7 @@ LOGGER = logging.getLogger("veriforge.ai.poc")
 
 # Bounded generation budget: one primary call plus at most one fallback
 # call per generation attempt, each with its own timeout cap. Repair
-# attempts stay capped by the platform (<=3), so total generation calls
+# attempts stay capped by the platform (1 initial + <=3 repairs = 4), so total generation calls
 # per finding are bounded and a slow primary cannot starve the fallback.
 POC_PRIMARY_TIMEOUT_SECONDS = 45.0
 POC_FALLBACK_TIMEOUT_SECONDS = 45.0
@@ -171,8 +171,8 @@ def validate_poc_request(value: Any) -> dict[str, Any]:
     if isinstance(line, bool) or not isinstance(line, int) or line < 0 or line > 10_000_000:
         raise InvalidPocRequest("line must be a non-negative integer")
     attempt = value.get("attempt", 1)
-    if isinstance(attempt, bool) or not isinstance(attempt, int) or attempt < 1 or attempt > 3:
-        raise InvalidPocRequest("attempt must be an integer in 1..3")
+    if isinstance(attempt, bool) or not isinstance(attempt, int) or attempt < 1 or attempt > 4:
+        raise InvalidPocRequest("attempt must be an integer in 1..4")
     return {
         "title": _require_str(value.get("title"), "title", max_chars=500, min_chars=1),
         "evidence": _require_str(value.get("evidence", ""), "evidence", max_chars=4_000),
@@ -203,8 +203,9 @@ def build_messages(req: dict[str, Any]) -> list[dict[str, str]]:
         parts.append(f"Staged context (callers, guards, docs):\n{redact_comprehensive(req['context'])}")
     if req["feedback"]:
         parts.append(
-            "Your previous script failed validation or execution. Repair it; "
-            f"keep the same oracle unless the oracle itself was unreachable:\n{redact_comprehensive(req['feedback'])}"
+            "Your previous script failed validation or execution. Repair the script only: "
+            "return a changed script, keep the same oracle verbatim, and keep intent_documented unchanged:\n"
+            f"{redact_comprehensive(req['feedback'])}"
         )
     return [
         {"role": "system", "content": SYSTEM_PROMPT},

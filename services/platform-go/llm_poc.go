@@ -22,10 +22,11 @@ import (
 // A stub-assisted proof never makes a finding strict on its own.
 
 const (
-	llmPocFlagEnv     = "MERGEVET_LLM_POC"
-	llmPocURLEnv      = "MERGEVET_LLM_POC_URL"
-	llmPocScriptPath  = "__veriforge_llm_poc__"
-	maxLlmPocAttempts = 3
+	llmPocFlagEnv    = "MERGEVET_LLM_POC"
+	llmPocURLEnv     = "MERGEVET_LLM_POC_URL"
+	llmPocScriptPath = "__veriforge_llm_poc__"
+	// One initial generation plus up to three classified repairs.
+	maxLlmPocAttempts = 4
 	maxLlmPocSessions = 256
 	llmPocSessionTTL  = 15 * time.Minute
 	// One generation call may run the primary model (45s cap in the AI
@@ -76,6 +77,7 @@ func llmPocURLFromEnv() string {
 type llmPocSession struct {
 	mu               sync.Mutex
 	script           string
+	lastScript       string
 	language         string
 	oracle           string
 	oracleHash       string
@@ -84,6 +86,7 @@ type llmPocSession struct {
 	generator        string
 	stubAssisted     bool
 	intentDocumented bool
+	intentLocked     bool
 	intentCitation   string
 	headDone         bool
 	repairClasses    []string
@@ -648,13 +651,31 @@ if proc.returncode != 0:
     import re as _re
     _crash = out[-2000:] + " " + err[-2000:]
     _missing = _re.search(r"No module named ['\"]([A-Za-z_][A-Za-z0-9_.]*)['\"]", _crash)
+    _go_missing = _re.search(r"no required module provides package ([A-Za-z0-9_.~/-]+)", _crash)
+    _rust_missing = _re.search(r"unresolved import .?([A-Za-z0-9_:]+)", _crash)
     if _missing:
         print("VERIFORGE_POC_VERDICT:INCONCLUSIVE:llm_poc_import_failed:missing_module:" + _missing.group(1))
+        sys.exit(20)
+    if _go_missing:
+        print("VERIFORGE_POC_VERDICT:INCONCLUSIVE:llm_poc_import_failed:missing_module:" + _go_missing.group(1))
+        sys.exit(20)
+    if _rust_missing:
+        print("VERIFORGE_POC_VERDICT:INCONCLUSIVE:llm_poc_import_failed:missing_module:" + _rust_missing.group(1))
         sys.exit(20)
     if "attempted relative import" in _crash:
         print("VERIFORGE_POC_VERDICT:INCONCLUSIVE:llm_poc_import_failed:relative_import_without_package")
         sys.exit(20)
-    print("VERIFORGE_POC_VERDICT:INCONCLUSIVE:llm_poc_driver_crash")
+    if _re.search(r"found packages [A-Za-z0-9_]+( \([^)]+\))? and [A-Za-z0-9_]+|package [A-Za-z0-9_-]+ is not a main package|package main is not|expected ['\"]?package['\"]?|is not in package main|main package must", _crash):
+        _crash_class = "missing_package_main"
+    elif _re.search(r"\b(ModuleNotFoundError|ImportError)\b|error\[E0432\]|error\[E0433\]", _crash):
+        _crash_class = "import_error"
+    elif _re.search(r"\b(SyntaxError|IndentationError|TabError)\b|error\[E0425\]|error: expected|syntax error: unexpected|expected operand|expected declaration|expected statement", _crash):
+        _crash_class = "syntax_error"
+    elif _re.search(r"\bAssertionError\b|assertion failed|panicked at .*assert", _crash):
+        _crash_class = "assertion_failure"
+    else:
+        _crash_class = "driver_harness_error"
+    print("VERIFORGE_POC_VERDICT:INCONCLUSIVE:llm_poc_driver_crash:" + _crash_class)
     sys.exit(20)
 verdict = None
 detail = ""
@@ -712,6 +733,69 @@ func (s *pocProverService) llmSessionHasScript(ctx context.Context) bool {
 	sess.mu.Lock()
 	defer sess.mu.Unlock()
 	return sess.script != ""
+}
+
+var (
+	llmPocDriverCrashClassRe = regexp.MustCompile(`llm_poc_driver_crash:([a-z_]+)`)
+	llmPocImportFailureRe    = regexp.MustCompile(`llm_poc_import_failed:([^\r\n]+)`)
+)
+
+func llmPocImportFailureDetail(stdout string) string {
+	m := llmPocImportFailureRe.FindAllStringSubmatch(stdout, -1)
+	if len(m) == 0 {
+		return ""
+	}
+	return strings.TrimSpace(redactSecretsInText(truncateUTF8Runes(m[len(m)-1][1], 120, "...")))
+}
+
+// llmPocDriverCrashClass splits the wrapper's classified driver crash into a
+// repair class (driver_crash:<class>) and the bare class name.
+func llmPocDriverCrashClass(stdout string) (string, string) {
+	m := llmPocDriverCrashClassRe.FindAllStringSubmatch(stdout, -1)
+	if len(m) == 0 {
+		return "driver_crash", ""
+	}
+	class := m[len(m)-1][1]
+	return "driver_crash:" + class, class
+}
+
+// llmPocRepairFeedback turns a classified failure into bounded repair
+// instructions: the script may change, the oracle and intent may not.
+func llmPocRepairFeedback(repairClass, crashDetail, oracle, stdout, stderr string) string {
+	base := repairClass
+	sub := ""
+	if strings.HasPrefix(repairClass, "driver_crash:") {
+		base = "driver_crash"
+		sub = strings.TrimPrefix(repairClass, "driver_crash:")
+	}
+	head := "Script failed to execute the staged code (" + repairClass
+	if crashDetail != "" && crashDetail != sub {
+		head += ": " + crashDetail
+	}
+	head += "). "
+	guide := ""
+	switch {
+	case sub == "missing_package_main":
+		guide = "Go driver compile failure: the generated Go driver/test file must declare package main (or the exact package of the staged target) and compile with go test; fix the package clause and imports."
+	case sub == "syntax_error":
+		guide = "Syntax error in the driver script or a generated source file: fix the file and line named in the compiler or traceback output."
+	case sub == "import_error" || base == "import_failed":
+		guide = "Import failure: import only staged files or modules installed in the sandbox; if the staged target genuinely cannot be imported, print POC_RESULT:INCONCLUSIVE:import_failed:<why>, never NOT_PROVEN."
+	case sub == "assertion_failure":
+		guide = "The driver raised AssertionError before printing a POC_RESULT verdict: fix the setup so assertions run after the staged code produces its result and the script prints POC_RESULT:PROVEN/NOT_PROVEN/INCONCLUSIVE."
+	case sub == "driver_harness_error":
+		guide = "The driver script crashed (see traceback tails): fix the crash so the script reaches a POC_RESULT verdict."
+	case base == "driver_timeout":
+		guide = "The driver exceeded the sandbox timeout: reduce input size or work so it finishes in time."
+	case base == "no_verdict":
+		guide = "The script exited without printing POC_RESULT: call the staged code and print POC_RESULT:PROVEN:<detail> only when the oracle holds, otherwise POC_RESULT:NOT_PROVEN:<detail> or POC_RESULT:INCONCLUSIVE:<detail>."
+	default:
+		guide = "Fix the driver script so it runs the staged code and prints a POC_RESULT verdict."
+	}
+	return head + guide + " Change the script; keep the oracle verbatim: " + oracle +
+		" and keep intent_documented=false. Never print NOT_PROVEN when the staged code failed to import or compile. Stdout tail:\n" +
+		truncateUTF8Runes(redactSecretsInText(stdout), 1200, "...") + "\nStderr tail:\n" +
+		truncateUTF8Runes(redactSecretsInText(stderr), 1200, "...")
 }
 
 func (s *pocProverService) runLlmPocOnce(ctx context.Context, finding AuditFinding, bundleFiles []ReviewContentItem, templateOutcome pocRunOutcome) (pocRunOutcome, bool) {
@@ -788,6 +872,21 @@ func (s *pocProverService) runLlmPocOnce(ctx context.Context, finding AuditFindi
 			}
 			sess.oracle = gen.Oracle
 			sess.oracleHash = sha256Hex(gen.Oracle)[:16]
+			if !gen.IntentDocumented {
+				sess.intentLocked = true
+			}
+			if sess.intentLocked && gen.IntentDocumented {
+				// Intent is locked to the first generation: a repair must not
+				// switch the verdict to documented_intent.
+				sess.recordRepairClass("intent_changed")
+				feedback = feedback + "\nintent_documented changed across repair attempts; keep intent_documented=false, keep the locked oracle exactly: " + sess.oracle + " and repair the script only."
+				continue
+			}
+			if sess.lastScript != "" && gen.Script == sess.lastScript {
+				sess.recordRepairClass("identical_repair")
+				feedback = feedback + "\nThe repaired script is byte-identical to the failed one. Return a changed script that fixes the reported failure class; keep the locked oracle exactly: " + sess.oracle + " and intent_documented=false."
+				continue
+			}
 			if gen.IntentDocumented {
 				sess.headDone = true
 				out := templateOutcome
@@ -859,25 +958,24 @@ func (s *pocProverService) runLlmPocOnce(ctx context.Context, finding AuditFindi
 		// inconclusive: the real code never ran, so the script gets a
 		// bounded repair attempt with the failure as feedback.
 		repairClass := ""
+		crashDetail := ""
 		if verdict == PocVerdictInconclusive {
 			switch {
 			case strings.Contains(sbxResp.Stdout, "llm_poc_import_failed"):
 				repairClass = "import_failed"
+				crashDetail = llmPocImportFailureDetail(sbxResp.Stdout)
 			case strings.Contains(sbxResp.Stdout, "llm_poc_no_verdict"):
 				repairClass = "no_verdict"
 			case strings.Contains(sbxResp.Stdout, "llm_poc_driver_timeout"):
 				repairClass = "driver_timeout"
 			case strings.Contains(sbxResp.Stdout, "llm_poc_driver_crash"):
-				repairClass = "driver_crash"
+				repairClass, crashDetail = llmPocDriverCrashClass(sbxResp.Stdout)
 			}
 		}
 		if isHeadRun && repairClass != "" && sess.attempts < maxLlmPocAttempts {
 			sess.recordRepairClass(repairClass)
-			feedback = "Script failed to execute the staged code (" + repairClass + "). " +
-				"If the staged target cannot be imported or compiled, print POC_RESULT:INCONCLUSIVE:import_failed:<why>, never NOT_PROVEN. " +
-				"Fix the import/setup path and keep the same oracle. Stdout tail:\n" +
-				truncateUTF8Runes(sbxResp.Stdout, 1500, "...") + "\nStderr tail:\n" +
-				truncateUTF8Runes(sbxResp.Stderr, 1500, "...")
+			sess.lastScript = sess.script
+			feedback = llmPocRepairFeedback(repairClass, crashDetail, sess.oracle, sbxResp.Stdout, sbxResp.Stderr)
 			sess.script = ""
 			continue
 		}
