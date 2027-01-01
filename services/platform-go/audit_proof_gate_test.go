@@ -1430,3 +1430,81 @@ func TestApplyMissingProofDependencyOutcomeKeepsIndependentRefutation(t *testing
 		}
 	}
 }
+
+func TestStageProofDependenciesFetchesExistingAncestorInitModules(t *testing.T) {
+	files := []ReviewContentItem{
+		{Path: "pkg/target.py", Content: "from .helper import run\n"},
+		{Path: "pkg/helper.py", Content: "def run():\n    return 1\n"},
+	}
+	contents := map[string]string{
+		"pkg/__init__.py": "from .setup import ready\n",
+		"pkg/setup.py":    "ready = True\n",
+	}
+	fetch, requested := proofDepTestMapFetcher(contents)
+	out, missing := stageProofDependenciesWithFetcher(context.Background(), files, []string{"pkg/target.py"}, fetch, proofDepStageLimits{})
+	if len(missing) != 0 {
+		t.Fatalf("existing ancestor __init__ closure must not report missing modules, got %v", missing)
+	}
+	byPath := make(map[string]string, len(out))
+	for _, f := range out {
+		byPath[f.Path] = f.Content
+	}
+	if !strings.Contains(byPath["pkg/__init__.py"], "from .setup import ready") {
+		t.Fatalf("unstaged existing pkg/__init__.py must be fetched and staged, got %q", byPath["pkg/__init__.py"])
+	}
+	if !strings.Contains(byPath["pkg/setup.py"], "ready = True") {
+		t.Fatalf("imports of the fetched ancestor __init__ must be staged, got %q", byPath["pkg/setup.py"])
+	}
+	foundInit := false
+	for _, req := range *requested {
+		if req == "pkg/__init__.py" {
+			foundInit = true
+		}
+	}
+	if !foundInit {
+		t.Fatalf("ancestor __init__ fetch must be attempted, requested %v", *requested)
+	}
+}
+
+func TestStageProofDependenciesAllowsNamespacePackageWithoutInit(t *testing.T) {
+	files := []ReviewContentItem{{Path: "pkg/target.py", Content: "value = 1\n"}}
+	fetch, requested := proofDepTestMapFetcher(map[string]string{})
+	_, missing := stageProofDependenciesWithFetcher(context.Background(), files, []string{"pkg/target.py"}, fetch, proofDepStageLimits{})
+	if len(missing) != 0 {
+		t.Fatalf("absent ancestor __init__ is a namespace package and must not be named missing, got %v", missing)
+	}
+	foundInit := false
+	for _, req := range *requested {
+		if req == "pkg/__init__.py" {
+			foundInit = true
+		}
+	}
+	if !foundInit {
+		t.Fatalf("ancestor __init__ lookup must be attempted once, requested %v", *requested)
+	}
+}
+
+func TestStageProofDependenciesCountsStagedSiblingsInBudget(t *testing.T) {
+	target := "from .sib import a\n"
+	sib := "from .helper import b\n" + strings.Repeat("#", 40)
+	files := []ReviewContentItem{
+		{Path: "target.py", Content: target},
+		{Path: "sib.py", Content: sib},
+	}
+	helper := "b = 1\n" + strings.Repeat("#", 60)
+	fetch, _ := proofDepTestMapFetcher(map[string]string{"helper.py": helper})
+	limit := len(target) + len(sib) + 10
+	out, missing := stageProofDependenciesWithFetcher(context.Background(), files, []string{"target.py"}, fetch, proofDepStageLimits{
+		MaxFiles:      20,
+		MaxFileChars:  95000,
+		MaxTotalChars: limit,
+	})
+	if !strings.Contains(strings.Join(missing["target.py"], ","), "helper") {
+		t.Fatalf("fetched dep exceeding bundle budget with staged sibling must be named missing, got %v", missing)
+	}
+	for _, f := range out {
+		if f.Path == "helper.py" {
+			t.Fatalf("dep over budget (%d + %d + %d > %d) must not be staged", len(target), len(sib), len(helper), limit)
+		}
+	}
+}

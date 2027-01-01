@@ -104,6 +104,9 @@ func TestPythonHarnessStagesImportClosureAndNamesMissingModule(t *testing.T) {
 	if !strings.Contains(script, "module_import_error:{exc.name") {
 		t.Fatal("python harness must name the missing module")
 	}
+	if !strings.Contains(script, "    if _pkg_mod:\n        try:\n            mod = importlib.import_module(_pkg_mod)") {
+		t.Fatal("module import must be separated from path resolution so a target ValueError is not retried bare")
+	}
 }
 
 func TestDocumentedIntentNegationDoesNotExempt(t *testing.T) {

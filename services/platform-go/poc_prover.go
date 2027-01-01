@@ -806,31 +806,34 @@ def _run_poc():
         if _p not in sys.path:
             sys.path.insert(0, _p)
     mod = None
+    _pkg_mod = ""
     try:
         _rel = target.resolve().relative_to(cwd.resolve()).with_suffix("")
         _parts = list(_rel.parts)
         if _parts and _parts[-1] == "__init__":
             _parts = _parts[:-1]
         _pkg_mod = ".".join([cwd.name] + _parts) if _parts else cwd.name
-        mod = importlib.import_module(_pkg_mod)
     except ValueError:
-        mod = None
-    except ModuleNotFoundError as exc:
-        _missing = exc.name or ""
-        if _missing and (_pkg_mod == _missing or _pkg_mod.startswith(_missing + ".")):
-            mod = None
-        else:
-            print(f"Module import raised ModuleNotFoundError: {exc}")
-            print(f"VERIFORGE_POC_VERDICT:INCONCLUSIVE:module_import_error:{exc.name or 'unknown'}")
+        _pkg_mod = ""
+    if _pkg_mod:
+        try:
+            mod = importlib.import_module(_pkg_mod)
+        except ModuleNotFoundError as exc:
+            _missing = exc.name or ""
+            if _missing and (_pkg_mod == _missing or _pkg_mod.startswith(_missing + ".")):
+                mod = None
+            else:
+                print(f"Module import raised ModuleNotFoundError: {exc}")
+                print(f"VERIFORGE_POC_VERDICT:INCONCLUSIVE:module_import_error:{exc.name or 'unknown'}")
+                sys.exit(20)
+        except Exception as exc:
+            print(f"Module import raised {type(exc).__name__}: {exc}")
+            _detail = getattr(exc, "name", None) or ("relative_import_without_package" if "attempted relative import" in str(exc) else "")
+            if _detail:
+                print(f"VERIFORGE_POC_VERDICT:INCONCLUSIVE:module_import_error:{_detail}")
+            else:
+                print("VERIFORGE_POC_VERDICT:INCONCLUSIVE:module_import_error")
             sys.exit(20)
-    except Exception as exc:
-        print(f"Module import raised {type(exc).__name__}: {exc}")
-        _detail = getattr(exc, "name", None) or ("relative_import_without_package" if "attempted relative import" in str(exc) else "")
-        if _detail:
-            print(f"VERIFORGE_POC_VERDICT:INCONCLUSIVE:module_import_error:{_detail}")
-        else:
-            print("VERIFORGE_POC_VERDICT:INCONCLUSIVE:module_import_error")
-        sys.exit(20)
     if mod is None:
         spec = importlib.util.spec_from_file_location("vf_target_mod", str(target))
         mod = importlib.util.module_from_spec(spec)
