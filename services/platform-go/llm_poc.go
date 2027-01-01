@@ -111,24 +111,27 @@ func (sess *llmPocSession) repairClassSuffix() string {
 }
 
 type llmPocGenerateRequest struct {
-	Title         string `json:"title"`
-	Evidence      string `json:"evidence"`
-	File          string `json:"file"`
-	Line          int    `json:"line"`
-	TargetExcerpt string `json:"target_excerpt"`
-	Context       string `json:"context"`
-	NearestTest   string `json:"nearest_test"`
-	Feedback      string `json:"feedback"`
-	Attempt       int    `json:"attempt"`
+	Title          string `json:"title"`
+	Evidence       string `json:"evidence"`
+	File           string `json:"file"`
+	Line           int    `json:"line"`
+	TargetExcerpt  string `json:"target_excerpt"`
+	Context        string `json:"context"`
+	NearestTest    string `json:"nearest_test"`
+	Feedback       string `json:"feedback"`
+	Attempt        int    `json:"attempt"`
+	DriverTemplate string `json:"driver_template,omitempty"`
 }
 
 type llmPocGenerateResponse struct {
-	Oracle           string `json:"oracle"`
-	IntentDocumented bool   `json:"intent_documented"`
-	IntentCitation   string `json:"intent_citation"`
-	Language         string `json:"language"`
-	Script           string `json:"script"`
-	Attempt          int    `json:"attempt"`
+	Oracle           string   `json:"oracle"`
+	IntentDocumented bool     `json:"intent_documented"`
+	IntentCitation   string   `json:"intent_citation"`
+	Language         string   `json:"language"`
+	Script           string   `json:"script"`
+	Trigger          string   `json:"trigger"`
+	Imports          []string `json:"imports"`
+	Attempt          int      `json:"attempt"`
 	// Generator is "primary" or "fallback" (role only, safe for proof
 	// reasons). Model is internal metadata and must never be copied
 	// into a public reason or comment.
@@ -501,15 +504,16 @@ func llmPocContext(finding AuditFinding, files []ReviewContentItem) string {
 
 func (s *pocProverService) generateLlmPoc(ctx context.Context, finding AuditFinding, files []ReviewContentItem, feedback string, attempt int) (llmPocGenerateResponse, error) {
 	reqBody, err := json.Marshal(llmPocGenerateRequest{
-		Title:         redactSecretsInText(finding.Title),
-		Evidence:      redactSecretsInText(truncateUTF8Runes(finding.Evidence, 4000, "...")),
-		File:          finding.File,
-		Line:          finding.Line,
-		TargetExcerpt: maskMultilineCredentials(llmPocTargetExcerpt(finding, files)),
-		Context:       maskMultilineCredentials(llmPocContext(finding, files)),
-		NearestTest:   maskMultilineCredentials(llmPocNearestTest(finding, files)),
-		Feedback:      redactSecretsInText(truncateUTF8Runes(feedback, 4000, "...")),
-		Attempt:       attempt,
+		Title:          redactSecretsInText(finding.Title),
+		Evidence:       redactSecretsInText(truncateUTF8Runes(finding.Evidence, 4000, "...")),
+		File:           finding.File,
+		Line:           finding.Line,
+		TargetExcerpt:  maskMultilineCredentials(llmPocTargetExcerpt(finding, files)),
+		Context:        maskMultilineCredentials(llmPocContext(finding, files)),
+		NearestTest:    maskMultilineCredentials(llmPocNearestTest(finding, files)),
+		Feedback:       redactSecretsInText(truncateUTF8Runes(feedback, 4000, "...")),
+		Attempt:        attempt,
+		DriverTemplate: pocDriverTemplateLanguage(finding.File),
 	})
 	if err != nil {
 		return llmPocGenerateResponse{}, err
@@ -565,7 +569,8 @@ func (s *pocProverService) generateLlmPoc(ctx context.Context, finding AuditFind
 	if err := json.Unmarshal(body, &out); err != nil {
 		return llmPocGenerateResponse{}, fmt.Errorf("decode llm poc generation: %w", err)
 	}
-	if strings.TrimSpace(out.Script) == "" || strings.TrimSpace(out.Oracle) == "" {
+	if strings.TrimSpace(out.Oracle) == "" ||
+		(strings.TrimSpace(out.Script) == "" && strings.TrimSpace(out.Trigger) == "") {
 		return llmPocGenerateResponse{}, fmt.Errorf("llm poc generation returned empty script or oracle")
 	}
 	if out.Language != "node" {
@@ -845,7 +850,7 @@ func (s *pocProverService) runLlmPocOnce(ctx context.Context, finding AuditFindi
 				// feedback instead of failing closed on attempt one.
 				if class := llmPocParseClassOf(err); class != "" && isHeadRun && sess.attempts < maxLlmPocAttempts {
 					sess.recordRepairClass(class)
-					feedback = "Previous generation output was invalid (" + class + "). Return ONLY the JSON object with oracle, intent_documented, intent_citation, language, and script; no fences, no prose."
+					feedback = "Previous generation output was invalid (" + class + "). Return ONLY the JSON object with " + llmPocResponseFieldHint(finding.File) + "; no fences, no prose."
 					continue
 				}
 				if class := llmPocParseClassOf(err); class != "" {
@@ -897,13 +902,27 @@ func (s *pocProverService) runLlmPocOnce(ctx context.Context, finding AuditFindi
 				out.probeCompleted = true
 				return out, true
 			}
-			stubAssisted, verr := validateLlmPocScript(gen.Script, finding, bundleFiles)
+			script := gen.Script
+			if lang := pocDriverTemplateLanguage(finding.File); lang != "" {
+				assembled, terr := buildFixedPocDriverScript(lang, finding, bundleFiles, gen.Trigger, gen.Imports)
+				if terr != nil {
+					sess.recordRepairClass("validation")
+					feedback = "Fixed driver template rejected the trigger: " + terr.Error()
+					continue
+				}
+				script = assembled
+			} else if strings.TrimSpace(script) == "" {
+				sess.recordRepairClass("validation")
+				feedback = "Response must include a non-empty script."
+				continue
+			}
+			stubAssisted, verr := validateLlmPocScript(script, finding, bundleFiles)
 			if verr != nil {
 				sess.recordRepairClass("validation")
 				feedback = "Validation rejected the script: " + verr.Error()
 				continue
 			}
-			sess.script = gen.Script
+			sess.script = script
 			sess.language = gen.Language
 			sess.stubAssisted = stubAssisted
 		}
@@ -975,7 +994,18 @@ func (s *pocProverService) runLlmPocOnce(ctx context.Context, finding AuditFindi
 		if isHeadRun && repairClass != "" && sess.attempts < maxLlmPocAttempts {
 			sess.recordRepairClass(repairClass)
 			sess.lastScript = sess.script
-			feedback = llmPocRepairFeedback(repairClass, crashDetail, sess.oracle, sbxResp.Stdout, sbxResp.Stderr)
+			if pocDriverTemplateLanguage(finding.File) != "" {
+				feedback = "The fixed driver trigger failed to execute the staged code (" + repairClass + "). " +
+					"Fix only the trigger (statements only, no package/import/func declarations); report the verdict through the supplied helper, never a raw POC_RESULT line, and keep the same oracle. Stdout tail:\n" +
+					truncateUTF8Runes(sbxResp.Stdout, 1500, "...") + "\nStderr tail:\n" +
+					truncateUTF8Runes(sbxResp.Stderr, 1500, "...")
+			} else {
+				feedback = llmPocRepairFeedback(repairClass, crashDetail, sess.oracle, sbxResp.Stdout, sbxResp.Stderr) + "\n" + "Script failed to execute the staged code (" + repairClass + "). " +
+					"If the staged target cannot be imported or compiled, print POC_RESULT:INCONCLUSIVE:import_failed:<why>, never NOT_PROVEN. " +
+					"Fix the import/setup path and keep the same oracle. Stdout tail:\n" +
+					truncateUTF8Runes(sbxResp.Stdout, 1500, "...") + "\nStderr tail:\n" +
+					truncateUTF8Runes(sbxResp.Stderr, 1500, "...")
+			}
 			sess.script = ""
 			continue
 		}
