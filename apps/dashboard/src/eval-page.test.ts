@@ -315,17 +315,17 @@ describe('formatRound4Note honesty', () => {
   })
 })
 
-describe('daily benchmark aggregate (1 Jan 2027)', () => {
+describe('daily benchmark aggregate (2 Jan 2027)', () => {
   it('embeds the published dated aggregate verbatim with no per-case rows', () => {
     const published = JSON.parse(
-      readFileSync(new URL('../../../benchmarks/daily/2027-01-01.json', import.meta.url), 'utf8'),
+      readFileSync(new URL('../../../benchmarks/daily/2027-01-02.json', import.meta.url), 'utf8'),
     )
     expect(EVAL_RESULTS.daily_benchmark).toEqual(published)
     expect(published.status).toBe('complete')
-    expect(published.date).toBe('2027-01-01')
+    expect(published.date).toBe('2027-01-02')
     expect(published.freeze.sample_count).toBe(22)
     expect(published.freeze.config.single_run).toBe(true)
-    const raw = readFileSync(new URL('../../../benchmarks/daily/2027-01-01.json', import.meta.url), 'utf8')
+    const raw = readFileSync(new URL('../../../benchmarks/daily/2027-01-02.json', import.meta.url), 'utf8')
     expect(raw).not.toContain('mr1-')
     expect(raw).not.toContain('r4-01-')
     expect(raw).not.toContain('diff_hunk')
@@ -337,16 +337,16 @@ describe('daily benchmark aggregate (1 Jan 2027)', () => {
     const rows = buildDailyBenchmarkTableRows(EVAL_RESULTS)
     const byLabel = new Map(rows.map((r) => [r[0]!, r]))
     expect(rows.every((row) => row.length === 2)).toBe(true)
-    expect(byLabel.get('Known bugs caught (recall)')![1]).toBe('12 / 12 (100%)')
+    expect(byLabel.get('Known bugs caught (recall)')![1]).toBe('11 / 12 (91.7%)')
     expect(byLabel.get('Trap false positives (strict)')![1]).toBe('1 / 10')
     expect(byLabel.get('Trap false positives (mechanism-targeted)')![1]).toBe('0 / 10')
-    expect(byLabel.get('Missed known bugs')![1]).toBe('0')
-    expect(byLabel.get('Hints delivered')![1]).toBe('22 / 22 cases with hints (74 total, max 5 per case)')
+    expect(byLabel.get('Missed known bugs')![1]).toBe('1')
+    expect(byLabel.get('Hints delivered')![1]).toBe('22 / 22 cases with hints (77 total, max 5 per case)')
     const on = EVAL_RESULTS.daily_benchmark.modes.on
-    expect(formatDailyAdjudicatedPrecision(on)).toBe('100% (15/15 findings)')
+    expect(formatDailyAdjudicatedPrecision(on)).toBe('93.8% (15/16 findings)')
     expect(formatDailyAdjudicatedPrecision(undefined)).toBe('— (not adjudicated)')
     expect(formatDailyAdjudicatedPrecision({ ...on, adjudicated_precision: { status: 'not_adjudicated', precision: null, tp: 0, fp: 0, note: '' } })).toBe('— (not adjudicated)')
-    expect(buildDailyBenchmarkDeltaLine(EVAL_RESULTS)).toContain('2026-12-31')
+    expect(buildDailyBenchmarkDeltaLine(EVAL_RESULTS)).toContain('2027-01-01')
     expect(buildDailyBenchmarkDeltaLine(EVAL_RESULTS)).toContain('trap FP strict 0')
     const withPrevious = JSON.parse(JSON.stringify(EVAL_RESULTS))
     withPrevious.daily_benchmark.delta.comparison = 'previous_dated_run'
