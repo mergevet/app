@@ -2,12 +2,12 @@
   "schema_version": 1,
   "daily_benchmark": {
     "benchmark": "veriforge-daily-benchmark",
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "delta": {
       "bank_totals": {
-        "bug": 2596,
+        "bug": 1523,
         "hard_negative": null,
-        "outcome": 2,
+        "outcome": 4,
         "security": 0
       },
       "comparison": "previous_dated_run",
@@ -18,38 +18,38 @@
       },
       "modes": {
         "on": {
-          "precision": 0.0667,
-          "precision_fp": -1,
-          "precision_tp": 1,
-          "recall_caught": 0,
-          "recall_rate": 0.0,
+          "precision": -0.0625,
+          "precision_fp": 1,
+          "precision_tp": 0,
+          "recall_caught": -1,
+          "recall_rate": -0.0833,
           "recall_total": 12,
-          "total_findings": 0,
+          "total_findings": 1,
           "trap_fp_mechanism_targeted": 0,
           "trap_fp_strict": 0
         }
       },
       "note": "delta vs the previous published dated result's bank-ON numbers",
-      "previous_commit": "2d6b719dd3b6aad1a52fcaf61e32447df7a7c7c5",
-      "previous_date": "2026-12-31"
+      "previous_commit": "529c6e01cba9e3d0569de55e7334620949eaea82",
+      "previous_date": "2027-01-01"
     },
-    "finalized_at": "2026-12-31T23:07:30Z",
+    "finalized_at": "2027-01-01T23:08:33Z",
     "freeze": {
       "bank_totals": {
-        "bug": 18099,
+        "bug": 19622,
         "hard_negative": null,
-        "outcome": 49,
+        "outcome": 53,
         "security": 22692
       },
-      "captured_at": "2026-12-31T23:00:18Z",
-      "commit": "529c6e01cba9e3d0569de55e7334620949eaea82",
+      "captured_at": "2027-01-01T23:01:09Z",
+      "commit": "e72b2ac52b332f76b31341f5b45946a743066fac",
       "config": {
         "label": "default",
         "mode": "review",
         "single_run": true,
         "temperature": "provider-default"
       },
-      "date": "2027-01-01",
+      "date": "2027-01-02",
       "sample_benchmark_id": "miss-audit-21dec",
       "sample_cases_sha256": "a654f4e5d9395432e7ccd441cdeed2b4210a4b90ea8c4b001301bdab094d6974",
       "sample_count": 22,
@@ -66,7 +66,7 @@
       },
       "sample_manifest_sha256": "ba8e1f7ea218ef9d530be854850e144c3f144394aa92db87ac82919ce78c97d5"
     },
-    "generated_at": "2026-12-31T23:00:18Z",
+    "generated_at": "2027-01-01T23:01:09Z",
     "historical": {
       "label": "16 Dec held-out recall",
       "note": "historical, different sample; reported for context only and never compared to the daily sample",
@@ -75,9 +75,9 @@
     "modes": {
       "on": {
         "adjudicated_precision": {
-          "fp": 0,
+          "fp": 1,
           "note": "",
-          "precision": 1.0,
+          "precision": 0.9375,
           "status": "adjudicated",
           "tp": 15
         },
@@ -85,26 +85,26 @@
           "cases": 22,
           "cases_with_usage": 22,
           "status": "measured",
-          "tokens": 399418,
-          "usd": 0.023845
+          "tokens": 171557,
+          "usd": 0.006064
         },
         "hint_stats": {
           "cases_with_hints": 22,
           "max_hints_per_case": 5,
-          "total_hints": 74
+          "total_hints": 77
         },
         "hints": true,
         "latency_ms": {
-          "mean": 5746.22,
-          "median": 3123.82,
+          "mean": 2643.05,
+          "median": 2246.25,
           "n": 22,
-          "p95": 14292.23
+          "p95": 4526.57
         },
         "recall": {
-          "caught": 12,
+          "caught": 11,
           "errored": 0,
-          "label": "12/12",
-          "rate": 1.0,
+          "label": "11/12",
+          "rate": 0.9167,
           "total": 12
         },
         "taxonomy": {
@@ -113,13 +113,13 @@
             "context_file_incomplete": 0,
             "deterministic_checker_missing": 0,
             "hint_selected_but_dismissed": 0,
-            "other": 0,
+            "other": 1,
             "retrieval_hint_not_selected": 0,
             "trap_discipline_over_suppressed": 0
           },
-          "total_misses": 0
+          "total_misses": 1
         },
-        "total_findings": 15,
+        "total_findings": 16,
         "trap_fp_mechanism_targeted": {
           "false_positives": 0,
           "label": "0/10",

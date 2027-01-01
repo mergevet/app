@@ -1054,11 +1054,11 @@ describe('true zero-code SaaS product homepage', () => {
       expect(dailyBlock).toHaveLength(1)
       const calibrationBlock = findStubElements(main, (node) => (node.getAttribute('class') ?? node.className ?? '').includes('vf-calibration-bench'))
       expect(calibrationBlock).toHaveLength(1)
-      expect(mainText).toContain('Internal frozen fixture benchmark · 1 Jan 2027')
-      expect(mainText).toContain('12 / 12')
+      expect(mainText).toContain('Internal frozen fixture benchmark · 2 Jan 2027')
+      expect(mainText).toContain('11 / 12')
       expect(mainText).toContain('1 / 10')
-      expect(mainText).toContain('126s')
-      expect(mainText).toContain('399,418')
+      expect(mainText).toContain('58s')
+      expect(mainText).toContain('171,557')
       expect(mainText).toContain('Bug Patterns Bank on')
       expect(mainText).not.toContain('Bank off')
       expect(mainText).not.toContain('Daily benchmark')
@@ -1629,10 +1629,10 @@ describe('status page freshness and FAQ fragment navigation', () => {
 describe('landing calibration benchmark', () => {
   it('publishes the stable clean-twin rounds with bank-on definitions', () => {
     expect(LANDING_CALIBRATION_BENCHMARK.stats.map((stat) => stat.value)).toEqual([
-      '12 / 12',
+      '11 / 12',
       '1 / 10',
-      '126s',
-      '399,418',
+      '58s',
+      '171,557',
     ])
     expect(LANDING_CALIBRATION_BENCHMARK.note).toContain('Bug Patterns Bank on')
     expect(LANDING_CALIBRATION_BENCHMARK.note).toContain('not real-world pull-request precision')

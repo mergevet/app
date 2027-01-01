@@ -1035,9 +1035,9 @@ export const LANDING_CALIBRATION_BENCHMARK = {
   stats: [
     {
       label: 'Known bugs caught',
-      value: '12 / 12',
+      value: '11 / 12',
       accent: true,
-      caption: 'Frozen sample, bank hints on, 1 Jan 2027.',
+      caption: 'Frozen sample, bank hints on, 2 Jan 2027.',
     },
     {
       label: 'Clean traps flagged',
@@ -1046,16 +1046,16 @@ export const LANDING_CALIBRATION_BENCHMARK = {
     },
     {
       label: 'Wall time, 22 cases',
-      value: '126s',
-      caption: 'Sequential harness run; median 3.1s per case.',
+      value: '58s',
+      caption: 'Sequential harness run; median 2.2s per case.',
     },
     {
       label: 'Model tokens',
-      value: '399,418',
-      caption: 'Total tokens for the full 22-case run, 15 findings.',
+      value: '171,557',
+      caption: 'Total tokens for the full 22-case run, 16 findings.',
     },
   ] as readonly LandingProofStat[],
-  note: 'Internal frozen fixture results · Bug Patterns Bank on · every finding adjudicated (15/15 true positives). These are internal-sample numbers, not real-world pull-request precision; external random-PR calibration is reported separately at /eval.',
+  note: 'Internal frozen fixture results · Bug Patterns Bank on · every finding adjudicated (15/16 true positives). These are internal-sample numbers, not real-world pull-request precision; external random-PR calibration is reported separately at /eval.',
 } as const
 
 export type LandingStoryBlock = Readonly<{
@@ -1589,7 +1589,7 @@ function buildBenchmarkProofBand(signal: AbortSignal, onNavigate?: (path: string
   const calibrationBlock = el('div', undefined, 'vf-daily-bench vf-calibration-bench')
   calibrationBlock.dataset.reveal = ''
   calibrationBlock.append(
-    el('h3', 'Internal frozen fixture benchmark · 1 Jan 2027', 'vf-bench-subhead'),
+    el('h3', 'Internal frozen fixture benchmark · 2 Jan 2027', 'vf-bench-subhead'),
     buildBenchmarkStatsGrid(LANDING_CALIBRATION_BENCHMARK.stats, 'vf-daily-grid vf-calibration-grid'),
     el('p', LANDING_CALIBRATION_BENCHMARK.note, 'vf-daily-freeze'),
   )
