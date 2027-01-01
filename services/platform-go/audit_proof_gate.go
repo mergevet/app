@@ -216,6 +216,7 @@ type auditProofGate struct {
 	timeout        time.Duration
 	runTimeout     time.Duration
 	concurrency    int
+	depFetch       proofDepFetchFunc
 }
 
 var errAuditProofSandboxUnavailable = errors.New("sandbox proof runner is not configured")
@@ -425,6 +426,7 @@ func (g *auditProofGate) apply(ctx context.Context, job ReviewJob, findings []Re
 	totalTimeout := g.effectiveTimeout()
 	gateCtx, cancel := context.WithTimeout(ctx, totalTimeout)
 	defer cancel()
+	files, missingDeps := stageProofDependenciesUsing(gateCtx, job, findings, files, g.depFetch)
 
 	type gateOutcome struct {
 		index   int
@@ -445,6 +447,9 @@ func (g *auditProofGate) apply(ctx context.Context, job ReviewJob, findings []Re
 				return
 			}
 			finding, meta := g.evaluate(gateCtx, original, files, diff, idx)
+			if missing := missingDeps[proofDepTargetKey(original.File)]; len(missing) > 0 {
+				finding, meta = applyMissingProofDependencyOutcome(finding, meta, missing)
+			}
 			meta.DurationMS = time.Since(started).Milliseconds()
 			finding.ProofGate = &meta
 			results <- gateOutcome{index: idx, finding: finding}

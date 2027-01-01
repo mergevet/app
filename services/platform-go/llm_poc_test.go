@@ -234,3 +234,68 @@ func TestLlmPocErrorClassSuffixNamesParseClass(t *testing.T) {
 type errString string
 
 func (e errString) Error() string { return string(e) }
+
+func TestValidateLlmPocScriptAcceptsRealStagedPackageImportWithoutStub(t *testing.T) {
+	finding := llmPocTestFinding()
+	files := append(llmPocTestFiles(),
+		ReviewContentItem{Path: "pkg/ontology_fetch.py", Content: "def fetch_terms():\n    return ['term']\n"},
+	)
+	script := strings.Join([]string{
+		"import importlib, os, sys",
+		"# target file: pkg/term_search.py",
+		"sys.path.insert(0, os.path.dirname(os.getcwd()))",
+		"mod = importlib.import_module(os.path.basename(os.getcwd()) + '.pkg.term_search')",
+		"result = mod.resolve([])",
+		"if result is None:",
+		"    print('POC_RESULT:PROVEN:empty index accepted')",
+		"else:",
+		"    print('POC_RESULT:NOT_PROVEN:rejected')",
+	}, "\n")
+	stubAssisted, err := validateLlmPocScript(script, finding, files)
+	if err != nil {
+		t.Fatalf("real staged sibling package import must validate, got %v", err)
+	}
+	if stubAssisted {
+		t.Fatal("importing real staged sibling modules is not stub-assisted")
+	}
+}
+
+func TestLlmPocWrapperNamesMissingModuleOnDriverCrash(t *testing.T) {
+	wrapper := llmPocWrapperHarness("VF_POC_CANARY_0123456789abcdef", "python", false)
+	for _, marker := range []string{"missing_module:", "No module named", "llm_poc_import_failed", "attempted relative import"} {
+		if !strings.Contains(wrapper, marker) {
+			t.Fatalf("wrapper must name missing modules on import crash, missing %q", marker)
+		}
+	}
+}
+
+func TestPythonHarnessLoadsTargetAsRepoPackage(t *testing.T) {
+	script := generatePythonPocHarness(llmPocTestFinding(), "VF_POC_CANARY_0123456789abcdef")
+	for _, marker := range []string{"importlib.import_module(_pkg_mod)", "cwd.parent", "relative_import_without_package", "module_import_error:{exc.name"} {
+		if !strings.Contains(script, marker) {
+			t.Fatalf("python harness must load package-relative targets and name the failing module, missing %q", marker)
+		}
+	}
+}
+
+func TestValidateLlmPocScriptRejectsStubbingStagedRepoSibling(t *testing.T) {
+	finding := llmPocTestFinding()
+	files := append(llmPocTestFiles(),
+		ReviewContentItem{Path: "pkg/ontology_fetch.py", Content: "def fetch_terms():\n    return []\n"},
+	)
+	good := "import term_search\nprint('POC_RESULT:PROVEN:boom')\nprint('POC_RESULT:NOT_PROVEN:ok')\n"
+	stubbed := "import sys, types\nsys.modules['ontology_fetch'] = types.ModuleType('ontology_fetch')\n" + good
+	if _, err := validateLlmPocScript(stubbed, finding, files); err == nil ||
+		!strings.Contains(err.Error(), "fabricates staged repo module ontology_fetch") {
+		t.Fatalf("stubbing a staged real repo sibling must be rejected, got %v", err)
+	}
+	// Without the staged sibling the same stub is only stub-assisted, so the
+	// proof is downgraded rather than accepted as strict.
+	stubAssisted, err := validateLlmPocScript(stubbed, finding, llmPocTestFiles())
+	if err != nil {
+		t.Fatalf("unstaged sibling stub should validate as stub-assisted: %v", err)
+	}
+	if !stubAssisted {
+		t.Fatal("unstaged sibling stub must mark the proof stub-assisted")
+	}
+}

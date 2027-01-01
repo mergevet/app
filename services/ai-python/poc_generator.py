@@ -60,6 +60,15 @@ Rules, all mandatory:
    Do not re-implement the logic and do not copy-paste a modified function.
    Start from the nearest existing test when one is provided: reuse its setup
    and call shape, changing only the input that triggers the claim.
+   Package-relative imports: the target's staged repo-internal modules (its
+   import closure at their repo paths) are real staged code. When the target
+   uses relative imports ('from .sibling import ...'), load it as a module of
+   the staged repo directory, never as a bare file and never as a stub: put
+   the parent of the working directory on sys.path and call
+   importlib.import_module('<workdir-basename>.<target path with dots>') (the
+   staged repo directory is a namespace package, no __init__.py needed; for
+   target pkg/foo.py that is '<basename>.pkg.foo', for a repo-root foo.py it
+   is '<basename>.foo').
 3. Reachable inputs only: use only inputs, argument shapes, flags, callers and
    environments that exist in the staged files. Do NOT invent flags, parameters,
    APIs, callers, or unsupported runtimes. If every real caller guards the claimed
@@ -78,6 +87,10 @@ Rules, all mandatory:
    Never stub, mock, or monkeypatch the target module/function or anything on
    the call path under test. Stubs for unrelated external services only, and
    then the script must also print the line STUB_ASSISTED.
+   Never fabricate a repo-internal module with types.ModuleType, sys.modules[...]
+   or a fake class/namespace: that is a stub and is downgraded to inconclusive.
+   When a repo-internal dependency is genuinely absent from the staged files,
+   print INCONCLUSIVE:import_failed:missing_module:<module_name> naming it.
 6. The script prints exactly one verdict line:
    'POC_RESULT:PROVEN:<observed bad output>' only if the oracle harm actually
    happens through the reachable path;
