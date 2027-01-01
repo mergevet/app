@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-removed-logs-reach-reactor-without-gate",
+  "bank": "production",
+  "language": "Go",
+  "class": "removed-logs-reach-reactor-without-gate",
+  "category": "data-integrity",
+  "trigger": "confirmation delay zero and chain reorg emits removed log",
+  "guard_missing": "drop removed logs when handler is raw reactor not gate",
+  "root_cause": "Confirmation delay is zero and a chain reorg emits a removed log",
+  "example": "reorg removal parsed as normal log creates wrong state",
+  "fix_example": "Drop removed logs when the handler is the raw reactor, not the gate",
+  "trap": "reactor ignores removed flag on all incoming logs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "layer-3/nitrolite",
+    "pr_number": 832,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ihsraham (MIT); verbatim comment not stored. Source: https://github.com/layer-3/nitrolite/pull/832#discussion_r3398681183 at pkg/blockchain/evm/listener.go:450.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

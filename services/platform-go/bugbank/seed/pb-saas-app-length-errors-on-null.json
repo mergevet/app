@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-saas-app-length-errors-on-null",
+  "bank": "production",
+  "language": "Go",
+  "class": "saas-app-length-errors-on-null",
+  "category": "error-handling",
+  "trigger": "non saas access application with null saas app migrates",
+  "guard_missing": "emit migration warning for whole saas app refs inside length",
+  "root_cause": "Non-SaaS access application with null saas_app migrates through length checks",
+  "example": "plan errors evaluating length of null saas app list",
+  "fix_example": "Emit a migration warning for whole-saas-app refs inside length",
+  "trap": "saas app attribute always defaults to empty list not null",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cloudflare/tf-migrate",
+    "pr_number": 381,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by vaishakdinesh (Apache-2.0); verbatim comment not stored. Source: https://github.com/cloudflare/tf-migrate/pull/381#discussion_r5009725108 at internal/resources/zero_trust_access_application/v4_to_v5.go:48.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

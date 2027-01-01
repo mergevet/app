@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cmdline-less-addon-rebuilt-losing-payload",
+  "bank": "production",
+  "language": "Go",
+  "class": "cmdline-less-addon-rebuilt-losing-payload",
+  "category": "data-integrity",
+  "trigger": "base image addon has no command line but carries devicetree",
+  "guard_missing": "retain base layout validation before rebuilding addon or preserve intact",
+  "root_cause": "Base image addon has no command line but carries a devicetree",
+  "example": "addon rebuilt as cmdline only loses its devicetree payload",
+  "fix_example": "Retain base layout validation before rebuilding or preserve it intact",
+  "trap": "get uki layout rejects addons without command line during rebuild",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/azure-linux-image-tools",
+    "pr_number": 978,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/azure-linux-image-tools/pull/978#discussion_r4544243564 at toolkit/tools/pkg/imagecustomizerlib/customizeuki.go:709. Merged near-duplicate pattern: Generalized pattern from public PR review comment by liulanze (MIT); verbatim comment not stored. Source: https://github.com/microsoft/azure-linux-image-tools/pull/978#discussion_r4556762616 at toolkit/tools/pkg/imagecustomizerlib/partitionutils.go:1113.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

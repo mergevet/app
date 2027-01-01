@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tag-lookup-failure-falls-through-passed",
+  "bank": "production",
+  "language": "Go",
+  "class": "tag-lookup-failure-falls-through-passed",
+  "category": "error-handling",
+  "trigger": "tag lookup fails with rate limit forbidden error",
+  "guard_missing": "return needs review on tag lookup failure like releases",
+  "root_cause": "Tag lookup fails with a rate-limit forbidden error",
+  "example": "rate limited scan reports passed for tamper check",
+  "fix_example": "Return needs-review on tag lookup failure like releases",
+  "trap": "github signals rate limit exhaustion with status 429",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ossf/pvtr-github-repo-scanner",
+    "pr_number": 468,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jmeridth (Apache-2.0); verbatim comment not stored. Source: https://github.com/ossf/pvtr-github-repo-scanner/pull/468#discussion_r3890174012 at evaluation_plans/osps/legal/steps.go:240.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

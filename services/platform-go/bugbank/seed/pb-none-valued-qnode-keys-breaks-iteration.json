@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-none-valued-qnode-keys-breaks-iteration",
+  "bank": "production",
+  "language": "Python",
+  "class": "none-valued-qnode-keys-breaks-iteration",
+  "category": "error-handling",
+  "trigger": "node has qnode keys attribute explicitly set to none",
+  "guard_missing": "coalesce qnode keys and categories with or empty list",
+  "root_cause": "Node has qnode keys attribute explicitly set to None",
+  "example": "fisher exact overlay raises type error iterating none",
+  "fix_example": "Coalesce qnode keys and categories with an empty list",
+  "trap": "node attributes are omitted rather than set to none",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "RTXteam/RTX",
+    "pr_number": 2718,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/RTXteam/RTX/pull/2718#discussion_r3047723465 at code/ARAX/ARAXQuery/Overlay/fisher_exact_test.py:182. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/RTXteam/RTX/pull/2718#discussion_r3047723420 at code/ARAX/ARAXQuery/Expand/expand_utilities.py:42.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

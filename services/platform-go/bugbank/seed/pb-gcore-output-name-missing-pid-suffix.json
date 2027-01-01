@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-gcore-output-name-missing-pid-suffix",
+  "bank": "production",
+  "language": "Rust",
+  "class": "gcore-output-name-missing-pid-suffix",
+  "category": "error-handling",
+  "trigger": "forensic snapshot collects core dump from running pid",
+  "guard_missing": "archive glob or captured filename with pid suffix",
+  "root_cause": "Forensic snapshot collects a core dump from a running pid, but the archive path misses the pid suffix",
+  "example": "core dump silently missing from forensic bundle archive",
+  "fix_example": "Archive the glob or captured filename with the pid suffix",
+  "trap": "gcore writes exact output path without suffix",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OtowoOrg/Stellar-K8s",
+    "pr_number": 291,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/OtowoOrg/Stellar-K8s/pull/291#discussion_r2983852588 at src/controller/forensic_snapshot.rs:193.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

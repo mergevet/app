@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-uid-allocation-trusts-lagging-local-hash",
+  "bank": "production",
+  "language": "Go",
+  "class": "uid-allocation-trusts-lagging-local-hash",
+  "category": "data-integrity",
+  "trigger": "pre-seeded posix identity not yet in cache leads duplicate uid",
+  "guard_missing": "confirm username against api server before allocating new uid",
+  "root_cause": "Pre-seeded POSIX identity missing from the lagging cache leads to a duplicate UID",
+  "example": "user gets second uid and every later request fails conflict",
+  "fix_example": "Confirm the username against the API server before allocating a new UID",
+  "trap": "cache guaranteed consistent with apiserver reads",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jupyter-infra/jupyter-k8s",
+    "pr_number": 513,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by andrii-i (MIT); verbatim comment not stored. Source: https://github.com/jupyter-infra/jupyter-k8s/pull/513#discussion_r4563272996 at internal/posixidentity/allocator.go:47.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

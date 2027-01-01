@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-memo-bytes-cast-accepts-fractional-value",
+  "bank": "production",
+  "language": "Go",
+  "class": "memo-bytes-cast-accepts-fractional-value",
+  "category": "data-integrity",
+  "trigger": "float view response fractional or huge value cast blindly",
+  "guard_missing": "validate integral range before converting to uint64",
+  "root_cause": "Fractional or huge float view value is cast blindly to uint64",
+  "example": "fractional memo length truncated to wrong limit",
+  "fix_example": "Validate integral range before converting to uint64",
+  "trap": "view always returns integer strings",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aptos-labs/aptos-go-sdk",
+    "pr_number": 219,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/aptos-labs/aptos-go-sdk/pull/219#discussion_r3507586249 at v2/confidentialasset/views.go:253.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

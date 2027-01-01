@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-compose-stderr-leaks-env-file-values",
+  "bank": "production",
+  "language": "Go",
+  "class": "compose-stderr-leaks-env-file-values",
+  "category": "security",
+  "trigger": "compose config parse fails while reading local env file",
+  "guard_missing": "exclude compose stderr from returned error and reports",
+  "root_cause": "Compose config parse fails while reading a local env file, leaking secret values in stderr",
+  "example": "env file secret values echoed into configuration report and logs",
+  "fix_example": "Exclude compose stderr from returned errors and reports",
+  "trap": "redaction list covers values read only from env files",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "qbee-io/qbee-agent",
+    "pr_number": 209,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/qbee-io/qbee-agent/pull/209#discussion_r4912789237 at app/configuration/compose.go:127.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "token-redaction"
+    ]
+  }
+}

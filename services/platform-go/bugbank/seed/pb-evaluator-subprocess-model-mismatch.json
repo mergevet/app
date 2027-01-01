@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-evaluator-subprocess-model-mismatch",
+  "bank": "production",
+  "language": "Python",
+  "class": "evaluator-subprocess-model-mismatch",
+  "category": "api-contract",
+  "trigger": "Trainfile selects custom chat model",
+  "guard_missing": "pass chat model and trainer to evaluator",
+  "root_cause": "Trainfile selects a custom chat model for evaluation",
+  "example": "evaluation reloads project model and miscompares",
+  "fix_example": "Pass the chat model and trainer to the evaluator",
+  "trap": "evaluator inherits server model",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bandr-ai/opentrain",
+    "pr_number": 106,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Alex-Hunterz (Apache-2.0); verbatim comment not stored. Source: https://github.com/bandr-ai/opentrain/pull/106#discussion_r4872651671 at src/opentrain/kernel/tools/train.py:35.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

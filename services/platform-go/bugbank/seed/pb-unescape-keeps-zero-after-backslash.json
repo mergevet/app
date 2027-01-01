@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unescape-keeps-zero-after-backslash",
+  "bank": "production",
+  "language": "Go",
+  "class": "unescape-keeps-zero-after-backslash",
+  "category": "data-integrity",
+  "trigger": "double quoted env value contains invalid escape like backslash zero one two",
+  "guard_missing": "write backslash plus remaining slice on unquote failure",
+  "root_cause": "Double-quoted env value contains an invalid escape like backslash zero",
+  "example": "dotenv parses backslash zero one two three differently than compose",
+  "fix_example": "Write backslash plus the remaining slice on unquote failure",
+  "trap": "compose never fails unquote for sequences in our files",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OrcaCD/orca-cd",
+    "pr_number": 702,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by timokoessler (MIT); verbatim comment not stored. Source: https://github.com/OrcaCD/orca-cd/pull/702#discussion_r4994156040 at backend/internal/shared/dotenv/parse.go:269.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

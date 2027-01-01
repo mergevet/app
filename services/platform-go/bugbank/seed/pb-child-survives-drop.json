@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-child-survives-drop",
+  "bank": "production",
+  "language": "Rust",
+  "class": "child-survives-drop",
+  "category": "resource-lifecycle",
+  "trigger": "runner panics or CI kills it",
+  "guard_missing": "set parent-death signal before exec",
+  "root_cause": "Runner panics or CI kills it, leaving the child process alive",
+  "example": "started groups keep running as orphans",
+  "fix_example": "Set parent-death signal before exec",
+  "trap": "dropping child terminates it",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "scylladb/e2etest-rs",
+    "pr_number": 20,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by QuerthDP (Apache-2.0); verbatim comment not stored. Source: https://github.com/scylladb/e2etest-rs/pull/20#discussion_r4515067510 at crates/e2etest/src/unshare.rs:204.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-runtime-identity-callback-not-wired",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "runtime-identity-callback-not-wired",
+  "category": "data-integrity",
+  "trigger": "production database open omits identity callback so sessions store nulls",
+  "guard_missing": "pass active user and org identity at app boot",
+  "root_cause": "Production database open omits the identity callback, so sessions store null identities",
+  "example": "desktop sessions sync without user id or organization",
+  "fix_example": "Pass active user and org identity at app boot",
+  "trap": "identity injected by database factory default",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "closedloop-ai/closedloop-electron",
+    "pr_number": 275,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mikeangstadt (Apache-2.0); verbatim comment not stored. Source: https://github.com/closedloop-ai/closedloop-electron/pull/275#discussion_r3373419158 at apps/desktop/src/main/app.ts:1447. Merged near-duplicate pattern: Generalized pattern from public PR review comment by mikeangstadt (Apache-2.0); verbatim comment not stored. Source: https://github.com/closedloop-ai/closedloop-electron/pull/275#discussion_r3371239424 at apps/desktop/src/main/agent-dashboard-design-system-runtime.ts:83.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

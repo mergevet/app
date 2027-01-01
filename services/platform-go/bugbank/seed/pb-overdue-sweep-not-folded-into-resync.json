@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-overdue-sweep-not-folded-into-resync",
+  "bank": "production",
+  "language": "Rust",
+  "class": "overdue-sweep-not-folded-into-resync",
+  "category": "concurrency",
+  "trigger": "explicit resync popped after pair sweep deadline passed",
+  "guard_missing": "fold overdue sweep into explicit sync job for one pass",
+  "root_cause": "Explicit resync is popped after the pair sweep deadline passed",
+  "example": "next pop requests another full walk right after resync",
+  "fix_example": "Fold the overdue sweep into the explicit sync job for one pass",
+  "trap": "run job re-arms sweep after every job cause including resync",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "osirison/proton-drive-sync-engine",
+    "pr_number": 430,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/osirison/proton-drive-sync-engine/pull/430#discussion_r4202839572 at src/due_queue.rs:110.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

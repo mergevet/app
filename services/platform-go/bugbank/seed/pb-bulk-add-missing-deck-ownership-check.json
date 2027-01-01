@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-bulk-add-missing-deck-ownership-check",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "bulk-add-missing-deck-ownership-check",
+  "category": "security",
+  "trigger": "authenticated user uploads cards to another users deck",
+  "guard_missing": "verify deck author id matches requesting user",
+  "root_cause": "Authenticated user uploads cards to another user's deck",
+  "example": "any user can append flashcards to any deck by id",
+  "fix_example": "Verify the deck author id matches the requesting user",
+  "trap": "deck lookup scoped to author by service method",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amel-tech/madrasah-backend",
+    "pr_number": 67,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/amel-tech/madrasah-backend/pull/67#discussion_r2647207015 at apps/tedrisat/src/flashcard/flashcard-bulk.service.ts:30.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

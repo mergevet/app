@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-probe-missing-grace-period",
+  "bank": "production",
+  "language": "Go",
+  "class": "probe-missing-grace-period",
+  "category": "api-contract",
+  "trigger": "user sets terminationGracePeriodSeconds",
+  "guard_missing": "copy termination grace onto default probe",
+  "root_cause": "User sets terminationGracePeriodSeconds on the pod",
+  "example": "configured grace period ignored",
+  "fix_example": "Copy termination grace onto the default probe",
+  "trap": "default probe inherits pod grace period",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OpenLiberty/open-liberty-operator",
+    "pr_number": 800,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by leochr (EPL-2.0); verbatim comment not stored. Source: https://github.com/OpenLiberty/open-liberty-operator/pull/800#discussion_r2550571785 at utils/utils.go:1080.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

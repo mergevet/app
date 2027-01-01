@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-refresh-expiry-layout-mismatch",
+  "bank": "production",
+  "language": "Go",
+  "class": "refresh-expiry-layout-mismatch",
+  "category": "api-contract",
+  "trigger": "refresh endpoint returns rfc3339 utc access expiry with z suffix",
+  "guard_missing": "normalize expiry to layout expected by cached parse",
+  "root_cause": "Refresh endpoint returns RFC3339 UTC access expiry with a Z suffix",
+  "example": "next cli invocation fails parsing cached expiry and locks user",
+  "fix_example": "Normalize expiry to the layout expected by the cached parse",
+  "trap": "cached expiry parse accepts both z and numeric offset formats",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kionsoftware/kion-cli",
+    "pr_number": 112,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bshutterkion (MIT); verbatim comment not stored. Source: https://github.com/kionsoftware/kion-cli/pull/112#discussion_r3343949363 at lib/kion/auth.go:140.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fork-request-missing-required-fields-500",
+  "bank": "production",
+  "language": "Go",
+  "class": "fork-request-missing-required-fields-500",
+  "category": "api-contract",
+  "trigger": "client posts fork request with neither script nor address",
+  "guard_missing": "require one of script or address in binding tags",
+  "root_cause": "Client posts a fork request with neither script nor address",
+  "example": "missing fields cause unknown network internals error and sentry alert",
+  "fix_example": "Require one of script or address in the binding tags",
+  "trap": "binding validator enforces at least one of the two fields",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "baking-bad/bcdhub",
+    "pr_number": 1130,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by k-karuna (MIT); verbatim comment not stored. Source: https://github.com/baking-bad/bcdhub/pull/1130#discussion_r4839543473 at cmd/api/handlers/fork.go:55.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-enum-default-resolved-before-budget-charge",
+  "bank": "production",
+  "language": "Rust",
+  "class": "enum-default-resolved-before-budget-charge",
+  "category": "resource-lifecycle",
+  "trigger": "exhausted package budget meets uncached zero masked enum",
+  "guard_missing": "charge budget before constructing the enum default",
+  "root_cause": "Exhausted package budget meets an uncached zero-masked enum",
+  "example": "allocation failure aborts read instead of stopping at budget",
+  "fix_example": "Charge the budget before constructing the enum default",
+  "trap": "resolving default enum does not allocate any memo entry",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "r6e/paksmith",
+    "pr_number": 1334,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/r6e/paksmith/pull/1334#discussion_r5026269907 at crates/paksmith-core/src/asset/property/unversioned.rs:507.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

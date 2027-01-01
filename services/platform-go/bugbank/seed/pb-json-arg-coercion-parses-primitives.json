@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-json-arg-coercion-parses-primitives",
+  "bank": "production",
+  "language": "Python",
+  "class": "json-arg-coercion-parses-primitives",
+  "category": "api-contract",
+  "trigger": "string true or 123 coerced to bool or number unexpectedly",
+  "guard_missing": "coerce only strings starting with brace or bracket",
+  "root_cause": "String argument true or 123 is coerced to bool or number unexpectedly",
+  "example": "id argument 123 sent as number instead of string",
+  "fix_example": "Coerce only strings starting with a brace or bracket",
+  "trap": "schema validation rejects wrong primitive types",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dmeiser/nextdns-mcp",
+    "pr_number": 101,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/dmeiser/nextdns-mcp/pull/101#discussion_r3488623116 at src/nextdns_mcp/server.py:440.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-resolv-mount-without-namespace",
+  "bank": "production",
+  "language": "Rust",
+  "class": "resolv-mount-without-namespace",
+  "category": "security",
+  "trigger": "DNS actor running with run_without_unshare",
+  "guard_missing": "require private namespace or skip mount",
+  "root_cause": "DNS actor runs with run_without_unshare",
+  "example": "panics or replaces host resolv.conf",
+  "fix_example": "Require a private namespace or skip the mount",
+  "trap": "mount over resolv.conf stays private",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "scylladb/e2etest-rs",
+    "pr_number": 21,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by knowack1 (Apache-2.0); verbatim comment not stored. Source: https://github.com/scylladb/e2etest-rs/pull/21#discussion_r4646362419 at crates/e2etest-dns/src/lib.rs:136.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

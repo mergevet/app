@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-generated-tools-doc-missing-entry",
+  "bank": "production",
+  "language": "Go",
+  "class": "generated-tools-doc-missing-entry",
+  "category": "api-contract",
+  "trigger": "generated docs verification run in continuous integration",
+  "guard_missing": "regenerate and commit tools documentation with new tool",
+  "root_cause": "Generated docs verification runs in continuous integration",
+  "example": "verify generated docs check fails because tools md out of date",
+  "fix_example": "Regenerate and commit the tools documentation with the new tool",
+  "trap": "tools md updated automatically during normal go build",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rancher/rancher-ai-mcp",
+    "pr_number": 200,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rancher/rancher-ai-mcp/pull/200#discussion_r4511541909 at pkg/toolsets/core/projects/tools.go:100.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

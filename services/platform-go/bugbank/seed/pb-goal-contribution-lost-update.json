@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-goal-contribution-lost-update",
+  "bank": "production",
+  "language": "Python",
+  "class": "goal-contribution-lost-update",
+  "category": "concurrency",
+  "trigger": "two contributions posted concurrently to same savings goal",
+  "guard_missing": "update current amount atomically in database or lock row",
+  "root_cause": "Two contributions are posted concurrently to the same savings goal",
+  "example": "one contribution lost when concurrent updates race on goal",
+  "fix_example": "Update the current amount atomically in the database or lock the row",
+  "trap": "flask request handlers serialize database writes in one transaction",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rohitdash08/FinMind",
+    "pr_number": 608,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/rohitdash08/FinMind/pull/608#discussion_r2971591622 at packages/backend/app/services/goals.py:64.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

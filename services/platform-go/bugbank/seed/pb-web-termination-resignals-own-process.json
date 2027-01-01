@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-web-termination-resignals-own-process",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "web-termination-resignals-own-process",
+  "category": "concurrency",
+  "trigger": "web mode run awaits termination then re sends sigterm to itself",
+  "guard_missing": "return exit code after graceful shutdown without killing self",
+  "root_cause": "Web mode run awaits termination then re-sends SIGTERM to its own process",
+  "example": "process dies by default signal before caller reads returned exit code",
+  "fix_example": "Return the exit code after graceful shutdown without killing self",
+  "trap": "signal handler installed makes resend take custom exit path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hasharchives/brunch",
+    "pr_number": 427,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/hasharchives/brunch/pull/427#discussion_r3795359967 at src/app/brunch.ts:85.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

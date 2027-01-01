@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-basic-auth-userinfo-restored-too-late",
+  "bank": "production",
+  "language": "Go",
+  "class": "basic-auth-userinfo-restored-too-late",
+  "category": "security",
+  "trigger": "round tripper restores url userinfo after client auth header creation",
+  "guard_missing": "set basic authorization header on cloned request",
+  "root_cause": "RoundTripper restores URL userinfo after the client already created the Authorization header",
+  "example": "base url with credentials yields 401 on datasource lookup",
+  "fix_example": "Set the basic Authorization header on the cloned request explicitly",
+  "trap": "authorization header always configured separately",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "perses/mcp-server",
+    "pr_number": 154,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/perses/mcp-server/pull/154#discussion_r4839541109 at sdk/runtime/resolver.go:284.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-ssrf-blocklist-misses-ipv4-multicast",
+  "bank": "production",
+  "language": "Rust",
+  "class": "ssrf-blocklist-misses-ipv4-multicast",
+  "category": "security",
+  "trigger": "blocked ip check omits 224 multicast range",
+  "guard_missing": "include ipv4 multicast in prohibited ranges",
+  "root_cause": "Blocked IP check omits the 224 multicast range, allowing requests to multicast targets",
+  "example": "connection test targets ipv4 multicast local services",
+  "fix_example": "Include IPv4 multicast in the prohibited target ranges",
+  "trap": "multicast targets already unreachable from service",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "paninfracon/stormchaser",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/paninfracon/stormchaser/pull/49#discussion_r3470209042 at crates/stormchaser-api/src/routes/connections/validate.rs:25. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/paninfracon/stormchaser/pull/45#discussion_r3352999065 at crates/stormchaser-api/src/routes/connections/validate.rs:26.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust",
+      "url-allowlist"
+    ]
+  }
+}

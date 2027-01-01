@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-chunk-mismatch-loads-full-dataset",
+  "bank": "production",
+  "language": "Python",
+  "class": "chunk-mismatch-loads-full-dataset",
+  "category": "data-integrity",
+  "trigger": "pre-split chunk count differs from expected and full exposure loads",
+  "guard_missing": "warn or fail when chunk count mismatches",
+  "root_cause": "Pre-split chunk count differs from expected, yet the full exposure still loads",
+  "example": "old chunk layout loads full dataset causing oom again",
+  "fix_example": "Warn or fail when the chunk count mismatches",
+  "trap": "mismatch impossible with matching versions",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OasisLMF/OasisPlatform",
+    "pr_number": 1493,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by benhayes21 (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/OasisLMF/OasisPlatform/pull/1493#discussion_r4411077214 at src/model_execution_worker/distributed_tasks.py:176.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

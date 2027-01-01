@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-oauth-buttons-enabled-without-handler",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "oauth-buttons-enabled-without-handler",
+  "category": "ui-state",
+  "trigger": "button meant to be disabled renders enabled with pointer cursor",
+  "guard_missing": "render button disabled when handler absent",
+  "root_cause": "OAuth button renders enabled with pointer cursor even when its click handler is absent",
+  "example": "clicking oauth button appears active but does nothing",
+  "fix_example": "Render the button disabled when no handler is provided",
+  "trap": "buttons intentionally placeholder in prototype",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "42-Istanbul-Community/community-management-system",
+    "pr_number": 101,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/42-Istanbul-Community/community-management-system/pull/101#discussion_r3795447281 at services/frontend/srcs/src/features/auth/components/OAuthButtons/OAuthButtons.tsx:12.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

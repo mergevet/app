@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shutdown-blocks-on-uncancellable-background-timeout",
+  "bank": "production",
+  "language": "Go",
+  "class": "shutdown-blocks-on-uncancellable-background-timeout",
+  "category": "concurrency",
+  "trigger": "stop waits for operation using background context with long timeout",
+  "guard_missing": "derive operation context from poller cancellable context",
+  "root_cause": "Stop waits on an operation using a background context with a long timeout",
+  "example": "agent shutdown hangs ten minutes during image pull",
+  "fix_example": "Derive the operation context from the cancellable poller context",
+  "trap": "operations short or stop uses bounded wait",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OrcaCD/orca-cd",
+    "pr_number": 701,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by timokoessler (MIT); verbatim comment not stored. Source: https://github.com/OrcaCD/orca-cd/pull/701#discussion_r4994039374 at backend/internal/agent/docker/image_poller.go:190.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

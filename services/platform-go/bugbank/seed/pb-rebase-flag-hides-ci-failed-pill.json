@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rebase-flag-hides-ci-failed-pill",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "rebase-flag-hides-ci-failed-pill",
+  "category": "ui-state",
+  "trigger": "state ci failed with rebase requested shows conflicts pill instead",
+  "guard_missing": "show ci failed pill regardless of pending rebase flag",
+  "root_cause": "CI-failed state with a rebase requested shows the conflicts pill instead",
+  "example": "broken ci hidden behind amber conflicts pill until rebase",
+  "fix_example": "Show the CI-failed pill regardless of the pending rebase flag",
+  "trap": "github marks ci gate pending when conflicts appear",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "roblambell/ninthwave",
+    "pr_number": 698,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by roblambell (Apache-2.0); verbatim comment not stored. Source: https://github.com/roblambell/ninthwave/pull/698#discussion_r3254921832 at core/orchestrator-types.ts:861.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-identity-backfill-missing-for-existing-rows",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "identity-backfill-missing-for-existing-rows",
+  "category": "data-integrity",
+  "trigger": "user joins account after sessions already existed without identity",
+  "guard_missing": "add idempotent backfill migration for existing session rows",
+  "root_cause": "User joins an account after sessions already existed without identity",
+  "example": "existing sessions stay null user id contrary to schema comment",
+  "fix_example": "Add an idempotent backfill migration for existing session rows",
+  "trap": "account creation rewrites all prior session rows elsewhere",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "closedloop-ai/closedloop-electron",
+    "pr_number": 274,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shafty023 (Apache-2.0); verbatim comment not stored. Source: https://github.com/closedloop-ai/closedloop-electron/pull/274#discussion_r3367921014 at apps/desktop/src/main/database/schema.ts:128.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

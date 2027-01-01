@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cross-filesystem-checkpoint-hardlink-fails",
+  "bank": "production",
+  "language": "Rust",
+  "class": "cross-filesystem-checkpoint-hardlink-fails",
+  "category": "error-handling",
+  "trigger": "online backup targets different filesystem than source storage",
+  "guard_missing": "create temporary checkpoint on source filesystem then copy",
+  "root_cause": "Online backup targets a different filesystem than source storage",
+  "example": "backup fails with exdev once shard has sst file",
+  "fix_example": "Create a temporary checkpoint on the source filesystem then copy",
+  "trap": "hard links work across separate mounted filesystems",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rustfs/metadb",
+    "pr_number": 16,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rustfs/metadb/pull/16#discussion_r4623524180 at crates/metadb-raft/src/backup.rs:857.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

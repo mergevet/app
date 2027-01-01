@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-config-files-label-missing-from-baseline",
+  "bank": "production",
+  "language": "Go",
+  "class": "config-files-label-missing-from-baseline",
+  "category": "data-integrity",
+  "trigger": "project recreated from another compose file with same service hash",
+  "guard_missing": "record config files labels in deployment baseline comparison",
+  "root_cause": "Project is recreated from another compose file with the same service hash",
+  "example": "container on wrong named volume undetected after recreate",
+  "fix_example": "Record config-files labels in the deployment baseline comparison",
+  "trap": "service hash changes whenever a different compose file is used",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "qbee-io/qbee-agent",
+    "pr_number": 209,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/qbee-io/qbee-agent/pull/209#discussion_r4915811949 at app/configuration/compose.go:430.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

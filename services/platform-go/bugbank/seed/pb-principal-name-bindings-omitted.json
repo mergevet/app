@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-principal-name-bindings-omitted",
+  "bank": "production",
+  "language": "Go",
+  "class": "principal-name-bindings-omitted",
+  "category": "data-integrity",
+  "trigger": "binding grants role to user principal name not user name",
+  "guard_missing": "index user principal name subjects alongside plain user names",
+  "root_cause": "Binding grants a role to a user principal name, not a plain user name",
+  "example": "direct role assigned to external principal missing from getUser",
+  "fix_example": "Index user-principal-name subjects alongside plain user names",
+  "trap": "rancher stores external principal roles under user name field",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rancher/rancher-ai-mcp",
+    "pr_number": 201,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rancher/rancher-ai-mcp/pull/201#discussion_r4512041462 at pkg/toolsets/core/rbac/user_helpers.go:95.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

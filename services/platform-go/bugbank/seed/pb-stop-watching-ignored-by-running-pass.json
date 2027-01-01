@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stop-watching-ignored-by-running-pass",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stop-watching-ignored-by-running-pass",
+  "category": "concurrency",
+  "trigger": "user clicks stop watching during large folder upload",
+  "guard_missing": "reload config before publish and run original removal",
+  "root_cause": "User clicks stop watching during a large folder upload",
+  "example": "originals keep uploading and deleted after user stopped watching",
+  "fix_example": "Reload config before publish and run the original removal",
+  "trap": "config changes cancel running folder passes automatically",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bielxdh3/Rust-TeleFS",
+    "pr_number": 39,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bielxdh3 (MIT); verbatim comment not stored. Source: https://github.com/bielxdh3/Rust-TeleFS/pull/39#discussion_r5090732482 at crates/agent/src/agent.rs:4451.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

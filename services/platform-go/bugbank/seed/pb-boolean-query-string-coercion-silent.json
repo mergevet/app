@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-boolean-query-string-coercion-silent",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "boolean-query-string-coercion-silent",
+  "category": "api-contract",
+  "trigger": "client passes non boolean is public query value",
+  "guard_missing": "parse boolean query with validation pipe or return bad request",
+  "root_cause": "Client passes a non-boolean is_public query value",
+  "example": "invalid filter value silently returns private decks only",
+  "fix_example": "Parse the boolean query with a validation pipe or return bad request",
+  "trap": "swagger boolean query always arrives as true or false strings",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "amel-tech/madrasah-backend",
+    "pr_number": 76,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/amel-tech/madrasah-backend/pull/76#discussion_r3154994567 at apps/tedrisat/src/flashcard/flashcard-deck.controller.ts:114.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

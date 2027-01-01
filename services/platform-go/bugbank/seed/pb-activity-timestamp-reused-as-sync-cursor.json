@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-activity-timestamp-reused-as-sync-cursor",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "activity-timestamp-reused-as-sync-cursor",
+  "category": "data-integrity",
+  "trigger": "cursor advances past older imported transcripts with smaller updated_at",
+  "guard_missing": "separate source timestamp from sync cursor or enqueue import",
+  "root_cause": "Sync cursor advances past older imported transcripts whose updated_at is smaller than the latest activity",
+  "example": "historical transcript copied after sync never queued for cloud",
+  "fix_example": "Separate source timestamp from sync cursor or enqueue imported transcripts for delivery",
+  "trap": "all imports precede first sync cursor snapshot",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "closedloop-ai/closedloop-electron",
+    "pr_number": 277,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shafty023 (Apache-2.0); verbatim comment not stored. Source: https://github.com/closedloop-ai/closedloop-electron/pull/277#discussion_r3367914391 at apps/desktop/src/main/collectors/import-session.ts:230.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

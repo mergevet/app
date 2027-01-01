@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dangling-authors-banner-on-no-data",
+  "bank": "production",
+  "language": "Go",
+  "class": "dangling-authors-banner-on-no-data",
+  "category": "ui-state",
+  "trigger": "contributor collection fails or returns no authors",
+  "guard_missing": "print section title only after non empty data",
+  "root_cause": "Contributor collection fails or returns no authors, yet the section title still prints",
+  "example": "output shows authors header and spinner with no rows",
+  "fix_example": "Print the section title only after non-empty data",
+  "trap": "section printer handles empty data internally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "steffen/git-metrics",
+    "pr_number": 123,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/steffen/git-metrics/pull/123#discussion_r2932328947 at main.go:368. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/steffen/git-metrics/pull/122#discussion_r2926841499 at main.go:361.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

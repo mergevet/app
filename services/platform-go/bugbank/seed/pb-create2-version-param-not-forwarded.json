@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-create2-version-param-not-forwarded",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "create2-version-param-not-forwarded",
+  "category": "api-contract",
+  "trigger": "developer deploys create two factory with version two option",
+  "guard_missing": "forward version argument into deploy contract helper call",
+  "root_cause": "Developer deploys the CREATE2 factory with a version-two option that is not forwarded",
+  "example": "factory contract deployed with wrong version despite requested two",
+  "fix_example": "Forward the version argument into the deploy contract helper call",
+  "trap": "deploy contract defaults read version from global config",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kadena-io/hardhat-kadena-plugin",
+    "pr_number": 10,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by hswopeams (unknown); verbatim comment not stored. Source: https://github.com/kadena-io/hardhat-kadena-plugin/pull/10#discussion_r2092058956 at packages/hardhat-create2-proxy/src/deployContracts.ts:44.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

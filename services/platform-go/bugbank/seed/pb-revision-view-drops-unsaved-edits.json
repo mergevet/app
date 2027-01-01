@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-revision-view-drops-unsaved-edits",
+  "bank": "production",
+  "language": "Rust",
+  "class": "revision-view-drops-unsaved-edits",
+  "category": "data-integrity",
+  "trigger": "user views revision while skill editor has unsaved edits",
+  "guard_missing": "refuse revision load while skill dirty like skill open",
+  "root_cause": "User views a revision while the skill editor has unsaved edits",
+  "example": "typed skill text discarded silently when history revision loads",
+  "fix_example": "Refuse revision load while the skill is dirty like skill open",
+  "trap": "revision buttons hidden while the editor has unsaved changes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nisfeb/lattice",
+    "pr_number": 532,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nisfeb (NOASSERTION); verbatim comment not stored. Source: https://github.com/nisfeb/lattice/pull/532#discussion_r4700602093 at rune-ui/src/lib.rs:19637.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

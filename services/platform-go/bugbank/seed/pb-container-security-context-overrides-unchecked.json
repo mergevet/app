@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-container-security-context-overrides-unchecked",
+  "bank": "production",
+  "language": "Go",
+  "class": "container-security-context-overrides-unchecked",
+  "category": "security",
+  "trigger": "unlocked container overrides set runasuser to colleague uid or zero",
+  "guard_missing": "require container identity fields unset or equal to pod",
+  "root_cause": "Unlocked container overrides can set runAsUser to another UID or zero",
+  "example": "user edits workspace to run as another teammate uid",
+  "fix_example": "Require container identity fields to be unset or equal to the pod",
+  "trap": "container overrides field never enabled in templates",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jupyter-infra/jupyter-k8s",
+    "pr_number": 513,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bhanderig (MIT); verbatim comment not stored. Source: https://github.com/jupyter-infra/jupyter-k8s/pull/513#discussion_r4553448907 at internal/webhook/v1alpha1/identity_validator.go:90.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sanitizer-strips-fewer-leaf-keys",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "sanitizer-strips-fewer-leaf-keys",
+  "category": "security",
+  "trigger": "claude hook event contains file edit diff keys during sync",
+  "guard_missing": "keep old string new string patch arguments in stripped keys",
+  "root_cause": "Sanitizer strips fewer leaf keys than the hook event contains during sync",
+  "example": "pre and post file content synced to cloud relay unredacted",
+  "fix_example": "Keep old_string, new_string, and patch arguments in stripped keys",
+  "trap": "those hook event keys never contain user content",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "closedloop-ai/closedloop-electron",
+    "pr_number": 275,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mikeangstadt (Apache-2.0); verbatim comment not stored. Source: https://github.com/closedloop-ai/closedloop-electron/pull/275#discussion_r3371199565 at apps/desktop/src/main/agent-session-sync-service.ts:742.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

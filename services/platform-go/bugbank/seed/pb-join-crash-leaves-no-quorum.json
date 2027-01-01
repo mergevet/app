@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-join-crash-leaves-no-quorum",
+  "bank": "production",
+  "language": "Rust",
+  "class": "join-crash-leaves-no-quorum",
+  "category": "data-integrity",
+  "trigger": "crash after promotion before joined membership installed",
+  "guard_missing": "persist recoverable join intent before requesting promotion",
+  "root_cause": "Crash after promotion before the joined membership is installed",
+  "example": "restarted joiner rejects its voting id and group loses quorum",
+  "fix_example": "Persist a recoverable join intent before requesting promotion",
+  "trap": "joined membership persisted before voter promotion request is sent",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rustfs/metadb",
+    "pr_number": 9,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rustfs/metadb/pull/9#discussion_r4585337843 at crates/metadb-server/src/lib.rs:1011.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

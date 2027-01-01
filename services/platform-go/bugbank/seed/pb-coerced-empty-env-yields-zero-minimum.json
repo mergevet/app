@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-coerced-empty-env-yields-zero-minimum",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "coerced-empty-env-yields-zero-minimum",
+  "category": "security",
+  "trigger": "empty password length env coerced to zero disables minimum requirement",
+  "guard_missing": "require positive integer and treat empty string as unset",
+  "root_cause": "Empty password-length env is coerced to zero, disabling the minimum length requirement",
+  "example": "deployment with empty strength variable accepts one character passwords",
+  "fix_example": "Require a positive integer and treat the empty string as unset",
+  "trap": "env loader drops empty strings before parsing",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "RongDuJiKsp/napflow",
+    "pr_number": 30,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/RongDuJiKsp/napflow/pull/30#discussion_r3059147910 at apps/web/app/components/_base/constants.ts:5.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

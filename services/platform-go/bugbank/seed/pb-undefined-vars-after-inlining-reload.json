@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-undefined-vars-after-inlining-reload",
+  "bank": "production",
+  "language": "Python",
+  "class": "undefined-vars-after-inlining-reload",
+  "category": "error-handling",
+  "trigger": "reload callback runs after weight loader inlining",
+  "guard_missing": "reference self config server and self server variables",
+  "root_cause": "Reload callback runs after weight loader inlining removes its variable definitions",
+  "example": "name error raised when reload function executes",
+  "fix_example": "Reference self.config.server and self.server variables",
+  "trap": "server config and server are module level globals in scope",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "marin-community/levanter",
+    "pr_number": 1270,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/marin-community/levanter/pull/1270#discussion_r2457272905 at src/levanter/main/inference_repl.py:266. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/marin-community/levanter/pull/1270#discussion_r2446579082 at src/levanter/main/inference_repl.py:266. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/marin-community/levanter/pull/1270#discussion_r2441421299 at src/levanter/main/inference_repl.py:266.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mixed-quantity-plot-stale-axis-label",
+  "bank": "production",
+  "language": "Python",
+  "class": "mixed-quantity-plot-stale-axis-label",
+  "category": "ui-state",
+  "trigger": "axes already labeled then mixed quantities branch skips label clear",
+  "guard_missing": "clear axis label when plotting mixed quantities",
+  "root_cause": "Mixed-quantity plotting branch skips clearing the axis label set by earlier plots",
+  "example": "plot labels mixed units with previous quantity name",
+  "fix_example": "Clear the axis label when plotting mixed quantities",
+  "trap": "new figure axes always have no existing label",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "DHI/mikeio1d",
+    "pr_number": 155,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/DHI/mikeio1d/pull/155#discussion_r4145912789 at src/mikeio1d/result_network/result_location.py:212.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-network-id-from-string-panics",
+  "bank": "production",
+  "language": "Rust",
+  "class": "network-id-from-string-panics",
+  "category": "error-handling",
+  "trigger": "invalid network id string converted through from impl",
+  "guard_missing": "implement try from returning error instead of panic",
+  "root_cause": "Invalid network id string is converted through the infallible From impl",
+  "example": "cli crashes with panic on mistyped network id argument",
+  "fix_example": "Implement TryFrom returning an error instead of panicking",
+  "trap": "network id strings validated before calling from conversion",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "o1-labs/mina-multi-sig",
+    "pr_number": 122,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/o1-labs/mina-multi-sig/pull/122#discussion_r2679467161 at frost-bluepallas/src/transactions/network_id.rs:50.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

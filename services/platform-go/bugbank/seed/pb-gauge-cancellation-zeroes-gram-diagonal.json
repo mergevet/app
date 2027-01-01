@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-gauge-cancellation-zeroes-gram-diagonal",
+  "bank": "production",
+  "language": "Rust",
+  "class": "gauge-cancellation-zeroes-gram-diagonal",
+  "category": "data-integrity",
+  "trigger": "large positive and negative bond gauges cancel under squaring",
+  "guard_missing": "rebalance gauges or factorized stable contraction",
+  "root_cause": "Large positive and negative bond gauges cancel under squaring, zeroing the Gram diagonal",
+  "example": "bell pair valid state returns invalid state instead of entropy",
+  "fix_example": "Rebalance gauges or use a factorized stable contraction",
+  "trap": "gauge magnitudes normalized before squaring",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Oichkatzelesfrettschen/gororoba-open",
+    "pr_number": 271,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-2.0); verbatim comment not stored. Source: https://github.com/Oichkatzelesfrettschen/gororoba-open/pull/271#discussion_r4583955193 at crates/quantum_core/src/tensor_networks.rs:353.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

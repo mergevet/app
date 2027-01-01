@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-order-valid-next-mismatches-protocol",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "order-valid-next-mismatches-protocol",
+  "category": "api-contract",
+  "trigger": "validation of message kind following an order",
+  "guard_missing": "set order valid next to orderstatus close cancel",
+  "root_cause": "Validation of the message kind following an order does not match the protocol",
+  "example": "order reply rejected or wrong next kinds accepted across sdks",
+  "fix_example": "Set order-valid-next to orderstatus, close, and cancel",
+  "trap": "tbdex spec changed order next kinds to orderinstructions",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "TBD54566975/tbdex-js",
+    "pr_number": 268,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jiyoonie9 (Apache-2.0); verbatim comment not stored. Source: https://github.com/TBD54566975/tbdex-js/pull/268#discussion_r1710025537 at packages/protocol/src/message-kinds/order.ts:19.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "protocol-spec"
+    ]
+  }
+}

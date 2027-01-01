@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-know-href-breaks-new-tab-open",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "know-href-breaks-new-tab-open",
+  "category": "ui-state",
+  "trigger": "user control clicks know row to open in new tab",
+  "guard_missing": "link to app viewer with encoded entry path and ship",
+  "root_cause": "User control-clicks the Know row to open it in a new tab",
+  "example": "new tab redirects to vault path and explore fails with 504",
+  "fix_example": "Link to the app viewer with the encoded entry path and ship",
+  "trap": "html reader handles know vault paths and serves explore page",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nisfeb/lattice",
+    "pr_number": 537,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nisfeb (NOASSERTION); verbatim comment not stored. Source: https://github.com/nisfeb/lattice/pull/537#discussion_r4727983889 at ui-src/lattice/69x-follow.js:115.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-joint-names-after-gripper-staging",
+  "bank": "production",
+  "language": "Python",
+  "class": "stale-joint-names-after-gripper-staging",
+  "category": "data-integrity",
+  "trigger": "gripper stages added to hand without clearing init qpos joint names",
+  "guard_missing": "clear init qpos joint names when staging joints",
+  "root_cause": "Gripper stages are added to the hand without clearing init qpos joint names",
+  "example": "sim prepare raises value error from mismatched dof joint names",
+  "fix_example": "Clear init qpos joint names when staging joints",
+  "trap": "prepare recomputes joint names from articulation definition",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "DexForce/EmbodiChain",
+    "pr_number": 1487,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by yuecideng (Apache-2.0); verbatim comment not stored. Source: https://github.com/DexForce/EmbodiChain/pull/1487#discussion_r5113104497 at extensions/src/embodichain/extensions/robots/_gripper_pads.py:102.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

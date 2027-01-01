@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fallback-rewind-skips-value-budget",
+  "bank": "production",
+  "language": "Rust",
+  "class": "fallback-rewind-skips-value-budget",
+  "category": "data-integrity",
+  "trigger": "typed head consumes remaining value budget then native tail fails",
+  "guard_missing": "snapshot and rewind value budget around typed attempt",
+  "root_cause": "Typed head consumes the remaining value budget, then the native tail fails",
+  "example": "fallback returns empty tree instead of complete head",
+  "fix_example": "Snapshot and rewind the value budget around the typed attempt",
+  "trap": "typed attempt never consumes budget during fallback path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "r6e/paksmith",
+    "pr_number": 1339,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/r6e/paksmith/pull/1339#discussion_r5039005853 at crates/paksmith-core/src/asset/package.rs:1592.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

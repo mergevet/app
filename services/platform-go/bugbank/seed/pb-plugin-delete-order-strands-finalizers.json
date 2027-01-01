@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-plugin-delete-order-strands-finalizers",
+  "bank": "production",
+  "language": "Go",
+  "class": "plugin-delete-order-strands-finalizers",
+  "category": "resource-lifecycle",
+  "trigger": "operator deleted before plugin owning its custom resources",
+  "guard_missing": "reverse delete order within each plugin group",
+  "root_cause": "Plugin is deleted before the operator owning its custom resources, so finalizers never run",
+  "example": "uninstall hangs until timeout waiting on finalizers",
+  "fix_example": "Reverse delete order within each plugin group",
+  "trap": "cluster deletes custom resources independently",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sighupio/furyctl",
+    "pr_number": 834,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ralgozino (Apache-2.0); verbatim comment not stored. Source: https://github.com/sighupio/furyctl/pull/834#discussion_r5085248999 at internal/apis/kfd/v1alpha2/common/create/plugins.go:443.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

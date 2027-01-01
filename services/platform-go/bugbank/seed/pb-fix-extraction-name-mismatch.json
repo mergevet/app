@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fix-extraction-name-mismatch",
+  "bank": "production",
+  "language": "Go",
+  "class": "fix-extraction-name-mismatch",
+  "category": "data-integrity",
+  "trigger": "libssl3 finding matched against binary openssl",
+  "guard_missing": "extract fixes source-name-aware",
+  "root_cause": "Libssl3 finding is matched against the binary openssl",
+  "example": "advertised fix dropped by ignore-unfixed",
+  "fix_example": "Make fix extraction source-name aware",
+  "trap": "affected name equals binary name",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "temporalio/deputy",
+    "pr_number": 415,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/temporalio/deputy/pull/415#discussion_r4415068753 at internal/analysis/osv/query.go:933.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

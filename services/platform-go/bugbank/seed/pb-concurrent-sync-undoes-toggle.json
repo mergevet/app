@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-concurrent-sync-undoes-toggle",
+  "bank": "production",
+  "language": "Go",
+  "class": "concurrent-sync-undoes-toggle",
+  "category": "concurrency",
+  "trigger": "commit sync races API toggle",
+  "guard_missing": "include auto-update column in update guard",
+  "root_cause": "Commit sync races the API toggle",
+  "example": "toggle silently reverted",
+  "fix_example": "Include the auto-update column in the update guard",
+  "trap": "mutex covers sync and toggle",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OrcaCD/orca-cd",
+    "pr_number": 682,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by maximbigler (MIT); verbatim comment not stored. Source: https://github.com/OrcaCD/orca-cd/pull/682#discussion_r4988693315 at backend/internal/hub/routes/application_release_age.go:340.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

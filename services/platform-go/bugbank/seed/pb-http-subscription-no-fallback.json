@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-http-subscription-no-fallback",
+  "bank": "production",
+  "language": "Rust",
+  "class": "http-subscription-no-fallback",
+  "category": "error-handling",
+  "trigger": "HTTP subscription on primary fails",
+  "guard_missing": "try fallback providers on subscribe failure",
+  "root_cause": "HTTP subscription on the primary fails",
+  "example": "subscription errors with no failover",
+  "fix_example": "Try fallback providers on subscribe failure",
+  "trap": "fallback only applies to single calls",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OpenZeppelin/Robust-Provider",
+    "pr_number": 32,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by 0xNeshi (MIT); verbatim comment not stored. Source: https://github.com/OpenZeppelin/Robust-Provider/pull/32#discussion_r2793103270 at src/robust_provider/provider.rs:347.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

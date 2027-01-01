@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-partial-promotion-skips-remaining-shards",
+  "bank": "production",
+  "language": "Rust",
+  "class": "partial-promotion-skips-remaining-shards",
+  "category": "data-integrity",
+  "trigger": "scale promotion succeeds on one shard then fails on another",
+  "guard_missing": "resume idempotent scaling for incomplete joins with ensure node id",
+  "root_cause": "Scale promotion succeeds on one shard then fails on another",
+  "example": "remaining shards never retried even after transient fault clears",
+  "fix_example": "Resume idempotent scaling for incomplete joins with ensure node id",
+  "trap": "seed has us any check means every shard already promoted node",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rustfs/metadb",
+    "pr_number": 15,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rustfs/metadb/pull/15#discussion_r4615367159 at crates/metadb-server/src/lib.rs:1188.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

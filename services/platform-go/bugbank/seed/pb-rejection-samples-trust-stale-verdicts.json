@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rejection-samples-trust-stale-verdicts",
+  "bank": "production",
+  "language": "Python",
+  "class": "rejection-samples-trust-stale-verdicts",
+  "category": "data-integrity",
+  "trigger": "training row reference corrected after rejection eval passed",
+  "guard_missing": "revalidate rejection verdicts against current row and grader",
+  "root_cause": "Training row reference is corrected after rejection evaluation passed",
+  "example": "stale accepted answer emitted as training target after correction",
+  "fix_example": "Revalidate rejection verdicts against the current row and grader",
+  "trap": "dataset rows immutable once an evaluation sealed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bandr-ai/opentrain",
+    "pr_number": 117,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Alex-Hunterz (Apache-2.0); verbatim comment not stored. Source: https://github.com/bandr-ai/opentrain/pull/117#discussion_r4872704924 at src/opentrain/data/datasets.py:1038.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

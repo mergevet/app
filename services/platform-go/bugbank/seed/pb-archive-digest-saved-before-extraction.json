@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-archive-digest-saved-before-extraction",
+  "bank": "production",
+  "language": "Go",
+  "class": "archive-digest-saved-before-extraction",
+  "category": "data-integrity",
+  "trigger": "extraction interrupted after context digest saved",
+  "guard_missing": "record pending deployment before unpacking context archive",
+  "root_cause": "Extraction is interrupted after the context digest was saved",
+  "example": "next run skips archive and old deployment keeps running",
+  "fix_example": "Record the pending deployment before unpacking the context archive",
+  "trap": "digest saved before extraction rolled back when unpack fails",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "qbee-io/qbee-agent",
+    "pr_number": 209,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/qbee-io/qbee-agent/pull/209#discussion_r4912789101 at app/configuration/bundle_docker_compose.go:238.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

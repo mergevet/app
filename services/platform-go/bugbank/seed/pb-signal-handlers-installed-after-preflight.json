@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-signal-handlers-installed-after-preflight",
+  "bank": "production",
+  "language": "Python",
+  "class": "signal-handlers-installed-after-preflight",
+  "category": "resource-lifecycle",
+  "trigger": "sigterm arrives during secret preflight before handlers registered",
+  "guard_missing": "register signal handlers before running preflight",
+  "root_cause": "SIGTERM arriving during secret preflight is missed because handlers are registered afterward",
+  "example": "shutdown during secret lookup skips cleanup and finally logic",
+  "fix_example": "Register signal handlers before running preflight",
+  "trap": "preflight fast or signals blocked until ready",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ChiefGyk3D/Stream-Daemon",
+    "pr_number": 367,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/ChiefGyk3D/Stream-Daemon/pull/367#discussion_r5004268490 at stream-daemon.py:259.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

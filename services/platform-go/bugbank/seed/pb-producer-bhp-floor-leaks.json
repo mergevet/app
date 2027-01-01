@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-producer-bhp-floor-leaks",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "producer-bhp-floor-leaks",
+  "category": "data-integrity",
+  "trigger": "explicit well without schedule bhpLimit",
+  "guard_missing": "scope legacy default to legacy producers",
+  "root_cause": "Explicit well has no schedule bhpLimit",
+  "example": "80 bar case delivers wrong rate",
+  "fix_example": "Scope the legacy default to legacy producers",
+  "trap": "top-level producerBhp applies only legacy",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sergeyfarin/ressim",
+    "pr_number": 300,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sergeyfarin (AGPL-3.0); verbatim comment not stored. Source: https://github.com/sergeyfarin/ressim/pull/300#discussion_r5100430470 at src/lib/workers/configureSimulator.ts:250.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

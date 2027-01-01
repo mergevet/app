@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shared-backup-names-overwrite-on-downgrade",
+  "bank": "production",
+  "language": "Rust",
+  "class": "shared-backup-names-overwrite-on-downgrade",
+  "category": "data-integrity",
+  "trigger": "new version writes backup cursor under names older version reads",
+  "guard_missing": "version-scope backup state or migrate on downgrade",
+  "root_cause": "New version writes backup cursor under names an older version reads, overwriting state on downgrade",
+  "example": "rolling back to prior release discards newer backup",
+  "fix_example": "Version-scope backup state or migrate it on downgrade",
+  "trap": "state names versioned per schema",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bielxdh3/Rust-TeleFS",
+    "pr_number": 39,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bielxdh3 (MIT); verbatim comment not stored. Source: https://github.com/bielxdh3/Rust-TeleFS/pull/39#discussion_r5077882683 at crates/core/src/db.rs:47.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

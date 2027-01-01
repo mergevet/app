@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-dir-keeps-stale-skipped-notices",
+  "bank": "production",
+  "language": "Rust",
+  "class": "failed-dir-keeps-stale-skipped-notices",
+  "category": "error-handling",
+  "trigger": "directory read fails after emitting skipped notices for entries",
+  "guard_missing": "truncate skipped notices back on failed directory rollback",
+  "root_cause": "Directory read fails after emitting skipped notices for entries",
+  "example": "report includes extra notices from directory later dropped as unreadable",
+  "fix_example": "Truncate skipped notices back on failed directory rollback",
+  "trap": "read dir rolls back both files and skipped notice lists on failure",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "r6e/paksmith",
+    "pr_number": 1261,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/r6e/paksmith/pull/1261#discussion_r4894870764 at crates/paksmith-core/src/container/discover.rs:550.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

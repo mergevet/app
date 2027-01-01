@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unsupported-expression-emitted-as-null",
+  "bank": "production",
+  "language": "Go",
+  "class": "unsupported-expression-emitted-as-null",
+  "category": "data-integrity",
+  "trigger": "migration expression walker hits splat produces literal null",
+  "guard_missing": "fall back to source bytes or warn on unsupported nodes",
+  "root_cause": "Migration expression walker emits a literal null for splat expressions",
+  "example": "policy comparing splat becomes null comparison matching all users",
+  "fix_example": "Fall back to source bytes or warn on unsupported nodes",
+  "trap": "all input expressions in supported node subset",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cloudflare/tf-migrate",
+    "pr_number": 398,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by vaishakdinesh (Apache-2.0); verbatim comment not stored. Source: https://github.com/cloudflare/tf-migrate/pull/398#discussion_r5007207937 at internal/resources/zero_trust_access_policy/v4_to_v5.go:1284.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

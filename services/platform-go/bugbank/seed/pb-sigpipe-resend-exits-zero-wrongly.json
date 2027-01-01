@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sigpipe-resend-exits-zero-wrongly",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "sigpipe-resend-exits-zero-wrongly",
+  "category": "error-handling",
+  "trigger": "go binary dies from sigpipe while stdout pipe closed",
+  "guard_missing": "set nonzero fallback exit status before self signalling",
+  "root_cause": "Go binary dies from SIGPIPE while the stdout pipe is closed",
+  "example": "wrapper exits success though child terminated by broken pipe",
+  "fix_example": "Set a nonzero fallback exit status before self-signalling",
+  "trap": "node process terminates when sigpipe sent to itself",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "enonic/cli-enonic",
+    "pr_number": 738,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/enonic/cli-enonic/pull/738#discussion_r4785463330 at index.js:98.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-myanmar-cache-key-omits-current-year",
+  "bank": "production",
+  "language": "Python",
+  "class": "myanmar-cache-key-omits-current-year",
+  "category": "data-integrity",
+  "trigger": "server stays up across january first for myanmar endpoint",
+  "guard_missing": "include reference date in cache key like bazi endpoint",
+  "root_cause": "Server stays up across January first for the Myanmar endpoint",
+  "example": "year overlay served stale from previous year after new year",
+  "fix_example": "Include the reference date in the cache key like the Bazi endpoint",
+  "trap": "server cache expires automatically at year boundary",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kentang2017/kinastro",
+    "pr_number": 513,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/kentang2017/kinastro/pull/513#discussion_r3352366131 at api_server.py:790.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tradeoff-guard-skips-capability",
+  "bank": "production",
+  "language": "Python",
+  "class": "tradeoff-guard-skips-capability",
+  "category": "error-handling",
+  "trigger": "multilex on DD parametric or interval model",
+  "guard_missing": "add sparse non-parametric capability guard",
+  "root_cause": "Multilex on DD parametric or interval model",
+  "example": "unsupported model reaches generic verify path",
+  "fix_example": "Add a sparse non-parametric capability guard",
+  "trap": "only_initial_states is the only check",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "stormchecker/stormpy",
+    "pr_number": 530,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/stormchecker/stormpy/pull/530#discussion_r4844718085 at lib/stormpy/core/_modelchecking.py:92.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

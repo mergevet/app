@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-splitlines-splits-shebang-on-formfeed",
+  "bank": "production",
+  "language": "Python",
+  "class": "splitlines-splits-shebang-on-formfeed",
+  "category": "error-handling",
+  "trigger": "python splitlines treats formfeed in quoted shebang as line break",
+  "guard_missing": "split only on newline when locating shebang line",
+  "root_cause": "Python splitlines treats a formfeed inside a quoted shebang as a line break",
+  "example": "spdx header inserted inside quoted shebang breaking script",
+  "fix_example": "Split only on newline when locating the shebang line",
+  "trap": "shebang arguments never contain control whitespace",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "complytime/complyctl",
+    "pr_number": 1032,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gxmiranda (Apache-2.0); verbatim comment not stored. Source: https://github.com/complytime/complyctl/pull/1032#discussion_r4947682574 at scripts/check-and-fix-spdx.py:100.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

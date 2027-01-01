@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-suppressed-flag-not-cleared",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "suppressed-flag-not-cleared",
+  "category": "ui-state",
+  "trigger": "abandon suppressed choice then choose without scrollTo",
+  "guard_missing": "clear suppressed inside abandonChoice",
+  "root_cause": "User abandons a suppressed choice then chooses without scrollTo",
+  "example": "geometry updates stay blocked forever",
+  "fix_example": "Clear suppressed inside abandonChoice",
+  "trap": "stopping timers resets suppression state",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rwdocs/rw",
+    "pr_number": 778,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rwdocs/rw/pull/778#discussion_r3702080691 at packages/viewer/src/lib/ui/hooks/useActiveHeading.svelte.ts:158.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

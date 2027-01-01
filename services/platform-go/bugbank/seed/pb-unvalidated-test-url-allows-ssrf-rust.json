@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-unvalidated-test-url-allows-ssrf-rust",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unvalidated-test-url-allows-ssrf",
+  "category": "security",
+  "trigger": "authenticated endpoint fetches user-supplied base url without validation",
+  "guard_missing": "block loopback link-local and private address targets",
+  "root_cause": "Authenticated test endpoint fetches user-supplied base URL without validating host, allowing SSRF to internal addresses",
+  "example": "attacker supplied url probes cloud metadata service from server",
+  "fix_example": "Validate the user-supplied URL and block loopback, link-local, and private address targets",
+  "trap": "url restricted to trusted admin configuration",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "paninfracon/stormchaser",
+    "pr_number": 43,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/paninfracon/stormchaser/pull/43#discussion_r3314782226 at crates/stormchaser-api/src/routes/connections/validate.rs:97. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/bounswe/bounswe2025group9/pull/667#discussion_r2554297176 at backend/foods/migrations/0012_remove_broken_image_links.py:19.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust",
+      "url-allowlist"
+    ]
+  }
+}

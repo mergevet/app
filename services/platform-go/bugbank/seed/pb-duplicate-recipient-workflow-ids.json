@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-duplicate-recipient-workflow-ids",
+  "bank": "production",
+  "language": "Go",
+  "class": "duplicate-recipient-workflow-ids",
+  "category": "api-contract",
+  "trigger": "notifier request repeats same recipient",
+  "guard_missing": "include task index or de-duplicate recipients",
+  "root_cause": "Notifier request repeats the same recipient",
+  "example": "parallel child fails already-started error",
+  "fix_example": "Include the task index or de-duplicate recipients",
+  "trap": "parser de-duplicates To recipients",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "thand-io/agent",
+    "pr_number": 331,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/thand-io/agent/pull/331#discussion_r3254263704 at internal/workflows/tasks/providers/thand/notify.go:212.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

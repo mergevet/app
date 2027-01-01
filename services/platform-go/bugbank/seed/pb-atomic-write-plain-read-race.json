@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-atomic-write-plain-read-race",
+  "bank": "production",
+  "language": "Go",
+  "class": "atomic-write-plain-read-race",
+  "category": "concurrency",
+  "trigger": "connection counter updated atomically but read as plain field",
+  "guard_missing": "read counter with matching atomic load operation",
+  "root_cause": "Counter is updated atomically but read as a plain field, creating a data race",
+  "example": "race detector flags active connections check under load",
+  "fix_example": "Read the counter with a matching atomic load operation",
+  "trap": "counter only accessed under shared mutex",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mittwald/mittnite",
+    "pr_number": 108,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/mittwald/mittnite/pull/108#discussion_r3588700839 at pkg/proc/job_lazy.go:105.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

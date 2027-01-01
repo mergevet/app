@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-explicit-null-yaml-root-now-rejected",
+  "bank": "production",
+  "language": "Go",
+  "class": "explicit-null-yaml-root-now-rejected",
+  "category": "api-contract",
+  "trigger": "yaml file whose sole document is null no longer parses as {}",
+  "guard_missing": "treat explicit null root as empty or document breaking change",
+  "root_cause": "YAML document with an explicit null root no longer parses as an empty object",
+  "example": "existing config containing ~ fails expected json object error",
+  "fix_example": "Treat an explicit null root as empty or document the breaking change",
+  "trap": "top-level yaml always mappings in valid configs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dakusui/jqplusplus",
+    "pr_number": 162,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dakusui (MIT); verbatim comment not stored. Source: https://github.com/dakusui/jqplusplus/pull/162#discussion_r4853560892 at internal/json.go:146.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

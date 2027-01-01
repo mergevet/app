@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-late-announcement-results-not-reconciled",
+  "bank": "production",
+  "language": "Python",
+  "class": "late-announcement-results-not-reconciled",
+  "category": "concurrency",
+  "trigger": "announcement finishes after timeout and caller never records late result id",
+  "guard_missing": "wire late result map into production caller and reconcile ids",
+  "root_cause": "Announcement finishes after timeout and the caller never records the late result id",
+  "example": "end post for late live announcement cannot thread to started post",
+  "fix_example": "Wire the late result map into the production caller and reconcile ids",
+  "trap": "timeout path always cancels underlying announcement task",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ChiefGyk3D/Stream-Daemon",
+    "pr_number": 368,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/ChiefGyk3D/Stream-Daemon/pull/368#discussion_r5004270244 at stream_daemon/publisher.py:180.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

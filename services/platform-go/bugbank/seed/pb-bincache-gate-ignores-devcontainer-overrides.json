@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-bincache-gate-ignores-devcontainer-overrides",
+  "bank": "production",
+  "language": "Go",
+  "class": "bincache-gate-ignores-devcontainer-overrides",
+  "category": "data-integrity",
+  "trigger": "dev image missing from bincache with local devcontainer file supplied",
+  "guard_missing": "preserve devcontainer source overrides before bincache skip decision",
+  "root_cause": "Dev image is missing from bincache while a local devcontainer override file is supplied",
+  "example": "valid local devcontainer run aborted by bincache requirement gate",
+  "fix_example": "Preserve devcontainer source overrides before the bincache skip decision",
+  "trap": "devcontainer flags only used with release images present in bincache",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "flatcar/mantle",
+    "pr_number": 1009,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/flatcar/mantle/pull/1009#discussion_r4549514385 at kola/harness.go:421.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

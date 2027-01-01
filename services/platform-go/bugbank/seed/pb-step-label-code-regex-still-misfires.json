@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-step-label-code-regex-still-misfires",
+  "bank": "production",
+  "language": "Python",
+  "class": "step-label-code-regex-still-misfires",
+  "category": "ui-state",
+  "trigger": "agent plan step label contains slash separated numbers or model names",
+  "guard_missing": "delete heuristic check and let agent name steps",
+  "root_cause": "Agent plan step label contains slash-separated numbers or model names",
+  "example": "plan rejected over punctuation in a natural step label",
+  "fix_example": "Delete the heuristic check and let the agent name steps",
+  "trap": "step labels with slashes always denote file paths",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bandr-ai/opentrain",
+    "pr_number": 305,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Alex-Hunterz (Apache-2.0); verbatim comment not stored. Source: https://github.com/bandr-ai/opentrain/pull/305#discussion_r5097472265 at src/opentrain/kernel/plan.py:606.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

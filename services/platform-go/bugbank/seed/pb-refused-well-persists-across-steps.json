@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-refused-well-persists-across-steps",
+  "bank": "production",
+  "language": "Rust",
+  "class": "refused-well-persists-across-steps",
+  "category": "data-integrity",
+  "trigger": "other continuation changes accepted state",
+  "guard_missing": "clear refused flags after accepted continuation",
+  "root_cause": "Other continuation changes accepted state while refused flags persist",
+  "example": "order-dependent over-target result",
+  "fix_example": "Clear refused flags after an accepted continuation",
+  "trap": "refused well stays invalid all step",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sergeyfarin/ressim",
+    "pr_number": 317,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sergeyfarin (AGPL-3.0); verbatim comment not stored. Source: https://github.com/sergeyfarin/ressim/pull/317#discussion_r5094626775 at src/lib/ressim/src/compositional/newton.rs:1343.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-announcement-posted-after-deadline-race",
+  "bank": "production",
+  "language": "Python",
+  "class": "announcement-posted-after-deadline-race",
+  "category": "concurrency",
+  "trigger": "message generation finishes after deadline but before caller sets expired event",
+  "guard_missing": "track monotonic deadline and check right before posting",
+  "root_cause": "Message generation finishes after the deadline but before the caller sets the expired event",
+  "example": "timed out announcement still sent to social platform",
+  "fix_example": "Track a monotonic deadline and check right before posting",
+  "trap": "caller sets deadline event before as completed returns timeout",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ChiefGyk3D/Stream-Daemon",
+    "pr_number": 368,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/ChiefGyk3D/Stream-Daemon/pull/368#discussion_r5004270127 at stream_daemon/publisher.py:124.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-terminal-reconnect-bypasses-mutation-guard",
+  "bank": "production",
+  "language": "Rust",
+  "class": "terminal-reconnect-bypasses-mutation-guard",
+  "category": "security",
+  "trigger": "reconnect called on pod terminal under read only guard",
+  "guard_missing": "route reconnect exec through mutation guard run exec",
+  "root_cause": "Reconnect is called on the pod terminal while under the read-only guard",
+  "example": "shell opens around read only restriction via reconnect action",
+  "fix_example": "Route reconnect exec through the mutation-guard run exec",
+  "trap": "exec service enforces read only check itself for all callers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "karan-vk/Oxikube",
+    "pr_number": 536,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by karan-vk (GPL-3.0); verbatim comment not stored. Source: https://github.com/karan-vk/Oxikube/pull/536#discussion_r4204293066 at crates/ui/oxikube_terminal/src/view/terminal_view.rs:113.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

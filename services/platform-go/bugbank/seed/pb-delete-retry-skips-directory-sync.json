@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-delete-retry-skips-directory-sync",
+  "bank": "production",
+  "language": "Go",
+  "class": "delete-retry-skips-directory-sync",
+  "category": "data-integrity",
+  "trigger": "retry deletes state file already unlinked by crashed process",
+  "guard_missing": "sync directory even when file not found on delete",
+  "root_cause": "Retry deletes a state file already unlinked by a crashed process",
+  "example": "power loss resurrects deleted state and reruns completed command",
+  "fix_example": "Sync the directory even when the file is not found on delete",
+  "trap": "unlinked file removed from directory before power loss is durable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "qbee-io/qbee-agent",
+    "pr_number": 208,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/qbee-io/qbee-agent/pull/208#discussion_r4931203810 at app/utils/state/files.go:123.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

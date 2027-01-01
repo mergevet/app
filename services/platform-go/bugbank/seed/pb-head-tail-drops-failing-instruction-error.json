@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-head-tail-drops-failing-instruction-error",
+  "bank": "production",
+  "language": "Go",
+  "class": "head-tail-drops-failing-instruction-error",
+  "category": "error-handling",
+  "trigger": "verbose instruction prints many matching lines before final error",
+  "guard_missing": "reserve tail space for failing instruction final output",
+  "root_cause": "Verbose instruction prints many matching lines before the final error",
+  "example": "failure reason missing from both log excerpts in report",
+  "fix_example": "Reserve tail space for the failing instruction's final output",
+  "trap": "context section tail always includes the failing instruction error",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rancher/rancher-ai-mcp",
+    "pr_number": 222,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rancher/rancher-ai-mcp/pull/222#discussion_r4698802886 at pkg/toolsets/provisioning/investigate_failed_provisioning_plan_application.go:338.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

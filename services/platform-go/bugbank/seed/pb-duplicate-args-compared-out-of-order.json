@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-duplicate-args-compared-out-of-order",
+  "bank": "production",
+  "language": "Go",
+  "class": "duplicate-args-compared-out-of-order",
+  "category": "api-contract",
+  "trigger": "active addon repeats same kernel argument with different values reversed",
+  "guard_missing": "compare ordered arguments per name allowing reordering between names",
+  "root_cause": "Active addon repeats the same kernel argument with different values reversed",
+  "example": "semantically different addon copied over shared template silently",
+  "fix_example": "Compare ordered arguments per name, allowing reordering between names",
+  "trap": "argument order never changes effective setting for repeated names",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/azure-linux-image-tools",
+    "pr_number": 978,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/azure-linux-image-tools/pull/978#discussion_r4544677187 at toolkit/tools/pkg/imagecustomizerlib/aclukiaddon.go:260.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

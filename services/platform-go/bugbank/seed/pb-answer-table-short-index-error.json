@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-answer-table-short-index-error",
+  "bank": "production",
+  "language": "Python",
+  "class": "answer-table-short-index-error",
+  "category": "error-handling",
+  "trigger": "answers table has fewer letters than index lookup requires",
+  "guard_missing": "validate expected table length before indexing letter answers",
+  "root_cause": "Answers table has fewer letters than the index lookup requires",
+  "example": "empty table causes index error instead of clear message",
+  "fix_example": "Validate expected table length before indexing letter answers",
+  "trap": "answers table always exactly sixteen per row",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kentang2017/kinastro",
+    "pr_number": 517,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/kentang2017/kinastro/pull/517#discussion_r3361395118 at astro/napoleon_oraculum/data.py:104.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

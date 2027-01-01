@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-circular-import-partial-module",
+  "bank": "production",
+  "language": "Python",
+  "class": "circular-import-partial-module",
+  "category": "error-handling",
+  "trigger": "two Python modules import names from each other",
+  "guard_missing": "break cycle with local import or move shared code",
+  "root_cause": "Two Python modules import names from each other at module load",
+  "example": "ImportError cannot import name from partially initialized module",
+  "fix_example": "Break the cycle with a local import or move shared code",
+  "trap": "sys.modules entry is fully initialized before import",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "pyrovue.com",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (pyrovue.com); verbatim page text not stored. Source: https://pyrovue.com/blog/python-circular-imports.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "python"
+    ]
+  }
+}

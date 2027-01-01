@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-logical-click-first-monitor",
+  "bank": "production",
+  "language": "Rust",
+  "class": "logical-click-first-monitor",
+  "category": "ui-state",
+  "trigger": "two same-scale monitors logical click on second",
+  "guard_missing": "use reference monitor origin and size properly",
+  "root_cause": "Two same-scale monitors receive a logical click on the second",
+  "example": "logical clicks misclassified as physical",
+  "fix_example": "Use reference monitor origin and size properly",
+  "trap": "global logical coords fit first monitor",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "osirison/proton-drive-sync-engine",
+    "pr_number": 396,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by osirison (Apache-2.0); verbatim comment not stored. Source: https://github.com/osirison/proton-drive-sync-engine/pull/396#discussion_r4000817911 at gui/src-tauri/src/panel.rs:602. Merged near-duplicate pattern: Generalized pattern from public PR review comment by osirison (Apache-2.0); verbatim comment not stored. Source: https://github.com/osirison/proton-drive-sync-engine/pull/396#discussion_r4000817916 at gui/src-tauri/src/panel.rs:604. Merged near-duplicate pattern: Generalized pattern from public PR review comment by osirison (Apache-2.0); verbatim comment not stored. Source: https://github.com/osirison/proton-drive-sync-engine/pull/396#discussion_r4004306533 at gui/src-tauri/src/panel.rs:716.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

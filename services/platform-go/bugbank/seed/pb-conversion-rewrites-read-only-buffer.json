@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-conversion-rewrites-read-only-buffer",
+  "bank": "production",
+  "language": "Rust",
+  "class": "conversion-rewrites-read-only-buffer",
+  "category": "concurrency",
+  "trigger": "user toggles read only while background conversion runs",
+  "guard_missing": "re check read only before applying conversion result",
+  "root_cause": "User toggles read-only while a background conversion runs",
+  "example": "converted text overwrites buffer after user set read only",
+  "fix_example": "Re-check read-only before applying the conversion result",
+  "trap": "read only toggle cancels pending conversion state",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "karan-vk/Oxikube",
+    "pr_number": 641,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by karan-vk (GPL-3.0); verbatim comment not stored. Source: https://github.com/karan-vk/Oxikube/pull/641#discussion_r4239688478 at crates/ui/oxikube_editor/src/view/convert.rs:75.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

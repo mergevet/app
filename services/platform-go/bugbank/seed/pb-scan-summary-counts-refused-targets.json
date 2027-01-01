@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-scan-summary-counts-refused-targets",
+  "bank": "production",
+  "language": "Go",
+  "class": "scan-summary-counts-refused-targets",
+  "category": "api-contract",
+  "trigger": "target definition bindings fail so evaluator excluded from build",
+  "guard_missing": "summarize only accepted results or mark refused separately",
+  "root_cause": "Target definition bindings fail, so the evaluator is excluded from the build",
+  "example": "terminal summary counts refused requirement among healthy targets",
+  "fix_example": "Summarize only accepted results or mark refused separately",
+  "trap": "build evaluators keeps every target in assessment list",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "complytime/complyctl",
+    "pr_number": 1015,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gxmiranda (Apache-2.0); verbatim comment not stored. Source: https://github.com/complytime/complyctl/pull/1015#discussion_r4890447257 at cmd/complyctl/cli/scan.go:513.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-entity-removal-panics-missing-component-index",
+  "bank": "production",
+  "language": "Rust",
+  "class": "entity-removal-panics-missing-component-index",
+  "category": "error-handling",
+  "trigger": "one system adds components while another removes same entities",
+  "guard_missing": "avoid expect on component index for removed entities",
+  "root_cause": "One system adds components while another removes the same entities",
+  "example": "ecs crashes with expect panic during system tick",
+  "fix_example": "Avoid expect on the component index for removed entities",
+  "trap": "archetype component index always exists for established entities",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "martinjonsson01/recs",
+    "pr_number": 119,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by JacobBredin (unknown); verbatim comment not stored. Source: https://github.com/martinjonsson01/recs/pull/119#discussion_r1183755826 at crates/ecs/src/systems/command_buffers.rs:550. Merged near-duplicate pattern: Generalized pattern from public PR review comment by EdvinNilsson (unknown); verbatim comment not stored. Source: https://github.com/martinjonsson01/recs/pull/119#discussion_r1183462731 at crates/ecs/src/systems/command_buffers.rs:744.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

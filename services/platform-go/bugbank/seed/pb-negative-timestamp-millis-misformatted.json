@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-negative-timestamp-millis-misformatted",
+  "bank": "production",
+  "language": "Rust",
+  "class": "negative-timestamp-millis-misformatted",
+  "category": "data-integrity",
+  "trigger": "negative non-whole-second timestamp formatted with euclid remainders",
+  "guard_missing": "format sign separately from absolute seconds and millis",
+  "root_cause": "Negative non-whole-second timestamp formats remainders incorrectly with Euclidean division",
+  "example": "timestamp minus 1.5 seconds becomes -2.5 in query",
+  "fix_example": "Format the sign separately from absolute seconds and milliseconds",
+  "trap": "timestamps passed to prometheus are always positive",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "karan-vk/Oxikube",
+    "pr_number": 649,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by karan-vk (GPL-3.0); verbatim comment not stored. Source: https://github.com/karan-vk/Oxikube/pull/649#discussion_r4240962501 at crates/adapters/oxikube_prometheus/src/url.rs:63.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

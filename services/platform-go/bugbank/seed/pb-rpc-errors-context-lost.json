@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rpc-errors-context-lost",
+  "bank": "production",
+  "language": "Rust",
+  "class": "rpc-errors-context-lost",
+  "category": "error-handling",
+  "trigger": "conversion fails and defaults to Timeout",
+  "guard_missing": "convert underlying error preserving context",
+  "root_cause": "Conversion fails and the error defaults to Timeout",
+  "example": "RpcErrors reported as Timeout",
+  "fix_example": "Convert the underlying error preserving context",
+  "trap": "Timeout encompasses all rpc errors",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OpenZeppelin/Robust-Provider",
+    "pr_number": 32,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by 0xNeshi (MIT); verbatim comment not stored. Source: https://github.com/OpenZeppelin/Robust-Provider/pull/32#discussion_r2793072753 at src/robust_provider/provider.rs:345.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

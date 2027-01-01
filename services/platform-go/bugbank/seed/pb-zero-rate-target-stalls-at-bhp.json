@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zero-rate-target-stalls-at-bhp",
+  "bank": "production",
+  "language": "Rust",
+  "class": "zero-rate-target-stalls-at-bhp",
+  "category": "data-integrity",
+  "trigger": "producer with zero rate target",
+  "guard_missing": "include zero targets in bounded solve",
+  "root_cause": "Producer has a zero rate target",
+  "example": "every trial cut by fixed factor",
+  "fix_example": "Include zero targets in the bounded solve",
+  "trap": "zero target needs no rate solve",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sergeyfarin/ressim",
+    "pr_number": 312,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sergeyfarin (AGPL-3.0); verbatim comment not stored. Source: https://github.com/sergeyfarin/ressim/pull/312#discussion_r5096146191 at src/lib/ressim/src/impes/wells.rs:444.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

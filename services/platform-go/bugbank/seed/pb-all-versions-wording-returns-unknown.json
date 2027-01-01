@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-all-versions-wording-returns-unknown",
+  "bank": "production",
+  "language": "Python",
+  "class": "all-versions-wording-returns-unknown",
+  "category": "error-handling",
+  "trigger": "npm advisory report says all versions and no fix",
+  "guard_missing": "treat all versions wording as matching every installed version",
+  "root_cause": "NPM advisory report says all versions and no fix, which returns unknown",
+  "example": "confirmed affected package downgraded to unknown in triage",
+  "fix_example": "Treat all-versions wording as matching every installed version",
+  "trap": "prompt always specifies numeric version range wording",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NVIDIA-AI-Blueprints/vulnerability-analysis",
+    "pr_number": 219,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by efajardo-nv (Apache-2.0); verbatim comment not stored. Source: https://github.com/NVIDIA-AI-Blueprints/vulnerability-analysis/pull/219#discussion_r4918389428 at src/vuln_analysis/utils/pre_triage.py:2198.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

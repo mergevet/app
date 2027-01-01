@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-provider-background-contexts-ignore-plugin-ctx",
+  "bank": "production",
+  "language": "Go",
+  "class": "provider-background-contexts-ignore-plugin-ctx",
+  "category": "concurrency",
+  "trigger": "plugin shut down while fingerprint or get vm call running",
+  "guard_missing": "derive provider contexts from plugin context passed to constructor",
+  "root_cause": "Plugin shuts down while fingerprint or get-VM call is running",
+  "example": "provider goroutines keep running after plugin context canceled",
+  "fix_example": "Derive provider contexts from the plugin context passed to the constructor",
+  "trap": "background contexts canceled when driver process exits",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hashicorp/nomad-driver-virt",
+    "pr_number": 233,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gulducat (MPL-2.0); verbatim comment not stored. Source: https://github.com/hashicorp/nomad-driver-virt/pull/233#discussion_r3364309557 at plugin/driver.go:143.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

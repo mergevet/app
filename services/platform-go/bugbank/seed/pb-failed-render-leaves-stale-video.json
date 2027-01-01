@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-render-leaves-stale-video",
+  "bank": "production",
+  "language": "Python",
+  "class": "failed-render-leaves-stale-video",
+  "category": "resource-lifecycle",
+  "trigger": "render fails after an earlier successful video exists",
+  "guard_missing": "remove stale output files before rendering",
+  "root_cause": "Render fails after an earlier successful video exists",
+  "example": "verify passes old video after failed render with exit zero",
+  "fix_example": "Remove stale output files before rendering",
+  "trap": "render overwrites or removes previous output file on failure",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mthines/reaper-mcp",
+    "pr_number": 407,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mthines (MIT); verbatim comment not stored. Source: https://github.com/mthines/reaper-mcp/pull/407#discussion_r5109494432 at .claude/skills/clip/scripts/clipvideo/reaper.py:573.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

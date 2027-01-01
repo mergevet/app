@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-link-repair-misses-older-saved-parents",
+  "bank": "production",
+  "language": "Python",
+  "class": "link-repair-misses-older-saved-parents",
+  "category": "data-integrity",
+  "trigger": "previously saved run has false parent link from old command parsing",
+  "guard_missing": "recompute all links from stored run data not reason text",
+  "root_cause": "Previously saved run has a false parent link from old command parsing",
+  "example": "old grpo script keeps false parent and base model after upgrade",
+  "fix_example": "Recompute all links from stored run data, not reason text",
+  "trap": "all wrong links carry its command uses reason wording",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bandr-ai/opentrain",
+    "pr_number": 305,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Alex-Hunterz (Apache-2.0); verbatim comment not stored. Source: https://github.com/bandr-ai/opentrain/pull/305#discussion_r5097472262 at src/opentrain/kernel/training_runs.py:227.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

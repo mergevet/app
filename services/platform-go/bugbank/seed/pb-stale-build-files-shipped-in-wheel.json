@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-build-files-shipped-in-wheel",
+  "bank": "production",
+  "language": "Python",
+  "class": "stale-build-files-shipped-in-wheel",
+  "category": "data-integrity",
+  "trigger": "removed package data pruned only for directories with init file",
+  "guard_missing": "prune staging build directory of removed sources",
+  "root_cause": "Pruning removed package data only handles directories with an init file, so deleted sources ship in the wheel",
+  "example": "incremental wheel still contains retired plugin files",
+  "fix_example": "Clean the staging build directory of removed sources before building the wheel",
+  "trap": "clean build directory used for every wheel",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "DexForce/EmbodiChain",
+    "pr_number": 1411,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by yuecideng (Apache-2.0); verbatim comment not stored. Source: https://github.com/DexForce/EmbodiChain/pull/1411#discussion_r5094706874 at setup.py:147.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

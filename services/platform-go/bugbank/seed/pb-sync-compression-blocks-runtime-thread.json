@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sync-compression-blocks-runtime-thread",
+  "bank": "production",
+  "language": "Rust",
+  "class": "sync-compression-blocks-runtime-thread",
+  "category": "concurrency",
+  "trigger": "large marked file compression runs on tokio worker thread",
+  "guard_missing": "move set compressed into spawn blocking like request handler",
+  "root_cause": "Large marked-file compression runs on a Tokio worker thread",
+  "example": "runtime thread occupied for whole compression ignoring cancellation",
+  "fix_example": "Move set_compressed into spawn_blocking like the request handler",
+  "trap": "compression syscall returns immediately for large files",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bielxdh3/Rust-TeleFS",
+    "pr_number": 39,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bielxdh3 (MIT); verbatim comment not stored. Source: https://github.com/bielxdh3/Rust-TeleFS/pull/39#discussion_r5105218239 at crates/core/src/volume/offline.rs:204.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

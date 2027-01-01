@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-cancel-continues-vpn-setup",
+  "bank": "production",
+  "language": "Go",
+  "class": "stale-cancel-continues-vpn-setup",
+  "category": "concurrency",
+  "trigger": "request starts near deadline after waiting for service mutex",
+  "guard_missing": "propagate context through setup and roll back expired work",
+  "root_cause": "Request starts near its deadline after waiting on the service mutex",
+  "example": "interface and routes activated while cli reports connect failure",
+  "fix_example": "Propagate the context through setup and roll back expired work",
+  "trap": "rpc server waits for handler completion before closing connection",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Malwarebytes/mbvpn-linux",
+    "pr_number": 88,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/Malwarebytes/mbvpn-linux/pull/88#discussion_r4738698684 at internal/daemon/service.go:123.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

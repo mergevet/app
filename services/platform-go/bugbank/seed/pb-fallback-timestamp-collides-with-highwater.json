@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fallback-timestamp-collides-with-highwater",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "fallback-timestamp-collides-with-highwater",
+  "category": "data-integrity",
+  "trigger": "appended event without timestamp falls back to startedAt already passed",
+  "guard_missing": "stable per-event identity for fallback timestamp events",
+  "root_cause": "Event without timestamp falls back to startedAt, already below the high-water mark",
+  "example": "second import permanently drops new events of same type",
+  "fix_example": "Give fallback timestamp events a stable per-event identity",
+  "trap": "timestamp always present in newer exports",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "closedloop-ai/closedloop-electron",
+    "pr_number": 277,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by shafty023 (Apache-2.0); verbatim comment not stored. Source: https://github.com/closedloop-ai/closedloop-electron/pull/277#discussion_r3367914557 at apps/desktop/src/main/collectors/import-session.ts:291.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

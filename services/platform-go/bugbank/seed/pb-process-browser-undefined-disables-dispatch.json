@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-process-browser-undefined-disables-dispatch",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "process-browser-undefined-disables-dispatch",
+  "category": "error-handling",
+  "trigger": "nextjs bundle evaluates process browser condition at runtime",
+  "guard_missing": "check typeof window not undefined instead",
+  "root_cause": "Next.js bundle evaluates the process.browser condition at runtime",
+  "example": "event log dispatcher never fires in bundled nextjs app",
+  "fix_example": "Check typeof window is not undefined instead",
+  "trap": "nextjs webpack polyfills process browser boolean",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "getnacelle/nacelle-react",
+    "pr_number": 34,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by NWRichmond (unknown); verbatim comment not stored. Source: https://github.com/getnacelle/nacelle-react/pull/34#discussion_r585597566 at examples/nextjs/providers/EventDispatcher.js:22.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

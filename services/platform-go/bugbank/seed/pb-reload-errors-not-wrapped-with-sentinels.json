@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-reload-errors-not-wrapped-with-sentinels",
+  "bank": "production",
+  "language": "Go",
+  "class": "reload-errors-not-wrapped-with-sentinels",
+  "category": "error-handling",
+  "trigger": "caller checks errors is against config callback sentinel after reload",
+  "guard_missing": "wrap config callback errors and return nil sentinel consistently",
+  "root_cause": "Caller checks errors.Is against the config callback sentinel after reload",
+  "example": "errors is check fails for callback failure returned by runner reload",
+  "fix_example": "Wrap config callback errors and return the nil sentinel consistently",
+  "trap": "reload path goes through get config that wraps sentinels",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "robbyt/go-supervisor",
+    "pr_number": 133,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/robbyt/go-supervisor/pull/133#discussion_r3255536193 at runnables/composite/reload.go:115. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/robbyt/go-supervisor/pull/133#discussion_r3255476563 at runnables/httpserver/reload.go:57.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

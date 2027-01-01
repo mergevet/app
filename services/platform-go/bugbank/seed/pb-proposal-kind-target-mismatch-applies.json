@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-proposal-kind-target-mismatch-applies",
+  "bank": "production",
+  "language": "Rust",
+  "class": "proposal-kind-target-mismatch-applies",
+  "category": "error-handling",
+  "trigger": "approved proposal targets wrong table type than its kind expects",
+  "guard_missing": "validate kind target prefix pairing before materializing",
+  "root_cause": "Approved proposal targets a different table type than its kind expects",
+  "example": "modify right targeting principle id alters wrong table rows",
+  "fix_example": "Validate the kind-target prefix pairing before materializing",
+  "trap": "proposals validated at intake against constitution schema",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mandubian/autonoetic",
+    "pr_number": 1315,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/mandubian/autonoetic/pull/1315#discussion_r3940887253 at autonoetic-gateway/src/constitution_materializer.rs:230.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

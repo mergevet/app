@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-timestamp-decode-error-defaults-to-now",
+  "bank": "production",
+  "language": "Rust",
+  "class": "timestamp-decode-error-defaults-to-now",
+  "category": "data-integrity",
+  "trigger": "invalid stored timestamp decoded then silently replaced with current time",
+  "guard_missing": "propagate decode error or fixed sentinel instead of now",
+  "root_cause": "Decode error for stored timestamp is swallowed and replaced with current time, corrupting ordering",
+  "example": "corrupt millisecond value becomes current time breaking pagination",
+  "fix_example": "Propagate the decode error or return a fixed sentinel instead of defaulting to now",
+  "trap": "fallback explicitly documented and harmless",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rumblefishdev/soroban-block-explorer",
+    "pr_number": 226,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/rumblefishdev/soroban-block-explorer/pull/226#discussion_r3324444397 at crates/api/src/ledgers/queries_ch.rs:266.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}
