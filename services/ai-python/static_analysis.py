@@ -1,0 +1,752 @@
+"""Deterministic static-analysis runner for linters and SAST tools.
+
+The runner detects locally installed tools (ruff, semgrep, eslint, biome,
+go vet, cargo clippy, shellcheck, gitleaks) with ``shutil.which`` (falling
+back to ``python -m`` for the two Python-based tools), runs each one only
+on the files changed in the review job under a per-tool timeout, and
+normalizes every tool's output into the shared finding shape used by the
+postfinders (``severity``/``file``/``line``/``title``/``evidence``/
+``validated`` plus ``tool`` and ``code``).
+
+Every failure mode fails open and never raises: a tool that is absent, is
+not applicable to any changed file, exits with an error status, prints
+unparseable output, or exceeds its timeout is simply skipped and recorded
+in the report's ``missing``/``failed`` lists.  Findings are deduplicated
+per ``(file, line, tool, code, evidence)`` and pre-existing issues are
+suppressed when no diff-added line lies within ``proximity`` lines of the
+finding, so only findings that sit on or next to the changed lines reach
+the review pipeline.  Static analysis is a hint source only: it never
+promotes a finding by itself.
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import os
+import posixpath
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+
+__all__ = [
+    "TOOL_SPECS",
+    "DEFAULT_TIMEOUT_SECONDS",
+    "DEFAULT_PROXIMITY",
+    "MAX_FINDINGS",
+    "detect_tools",
+    "dedupe_findings",
+    "parse_unified_diff_lines",
+    "run_static_analysis",
+    "suppress_by_diff_proximity",
+]
+
+DEFAULT_TIMEOUT_SECONDS = 120.0
+DEFAULT_PROXIMITY = 3
+MAX_FINDINGS = 200
+MAX_FILES_PER_TOOL = 500
+_SEVERITY_RANK = {"high": 0, "medium": 1, "low": 2}
+_DIFF_HUNK_RE = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@")
+_GOVET_RE = re.compile(r"^(?P<file>.+?):(?P<line>\d+):(?:(?P<col>\d+):)? (?P<msg>.*)$")
+
+
+def _normalize_path(path: str) -> str:
+    cleaned = str(path).replace("\\", "/").strip()
+    if cleaned.startswith("./"):
+        cleaned = cleaned[2:]
+    cleaned = posixpath.normpath(cleaned)
+    return "" if cleaned in (".", "") else cleaned
+
+
+def _relativize(path: str, root: str | None) -> str:
+    cleaned = _normalize_path(path)
+    if root and os.path.isabs(cleaned):
+        try:
+            cleaned = os.path.relpath(cleaned, root).replace(os.sep, "/")
+        except ValueError:
+            return cleaned
+    return _normalize_path(cleaned)
+
+
+def _truncate(text: str, limit: int = 300) -> str:
+    text = str(text).strip()
+    return text if len(text) <= limit else text[: limit - 1] + "\u2026"
+
+
+def _coerce_line(value) -> int:
+    try:
+        line = int(value)
+    except (TypeError, ValueError):
+        return 0
+    return line if line > 0 else 0
+
+
+def _make_finding(
+    tool: str, file: str, line: int, code: str, message: str, severity: str
+) -> dict:
+    return {
+        "severity": severity if severity in _SEVERITY_RANK else "low",
+        "file": file,
+        "line": _coerce_line(line),
+        "title": _truncate(message, 140),
+        "evidence": _truncate(message),
+        "validated": False,
+        "tool": tool,
+        "code": str(code) if code else "",
+    }
+
+
+def _json_or_none(text: str):
+    try:
+        return json.loads(text)
+    except (json.JSONDecodeError, TypeError, ValueError):
+        return None
+
+
+def _parse_ruff(stdout: str, contents: dict) -> list[dict]:
+    data = _json_or_none(stdout)
+    if not isinstance(data, list):
+        return None
+    findings = []
+    for entry in data:
+        if not isinstance(entry, dict):
+            continue
+        location = entry.get("location") or {}
+        findings.append(
+            _make_finding(
+                "ruff",
+                entry.get("filename", ""),
+                location.get("row", 0),
+                entry.get("code", ""),
+                entry.get("message", ""),
+                _ruff_severity(entry.get("code")),
+            )
+        )
+    return findings
+
+
+def _ruff_severity(code) -> str:
+    code = str(code or "")
+    if code == "E501":
+        return "low"
+    if code[:1] in ("F", "B", "S"):
+        return "high"
+    if code[:1] == "E":
+        return "medium"
+    return "low"
+
+
+def _parse_semgrep(stdout: str, contents: dict) -> list[dict]:
+    data = _json_or_none(stdout)
+    if not isinstance(data, dict):
+        return None
+    findings = []
+    for result in data.get("results") or []:
+        if not isinstance(result, dict):
+            continue
+        start = result.get("start") or {}
+        extra = result.get("extra") or {}
+        findings.append(
+            _make_finding(
+                "semgrep",
+                result.get("path", ""),
+                start.get("line", 0),
+                result.get("check_id", ""),
+                extra.get("message", ""),
+                _semgrep_severity(extra.get("severity")),
+            )
+        )
+    return findings
+
+
+def _semgrep_severity(level) -> str:
+    return {"ERROR": "high", "WARNING": "medium"}.get(str(level or "").upper(), "low")
+
+
+def _parse_eslint(stdout: str, contents: dict) -> list[dict]:
+    data = _json_or_none(stdout)
+    if not isinstance(data, list):
+        return None
+    findings = []
+    for report in data:
+        if not isinstance(report, dict):
+            continue
+        for message in report.get("messages") or []:
+            if not isinstance(message, dict):
+                continue
+            findings.append(
+                _make_finding(
+                    "eslint",
+                    report.get("filePath", ""),
+                    message.get("line", 0),
+                    message.get("ruleId") or "",
+                    message.get("message", ""),
+                    "high" if message.get("severity") == 2 else "medium",
+                )
+            )
+    return findings
+
+
+def _parse_biome(stdout: str, contents: dict) -> list[dict]:
+    data = _json_or_none(stdout)
+    if not isinstance(data, dict):
+        return None
+    findings = []
+    for diagnostic in data.get("diagnostics") or []:
+        if not isinstance(diagnostic, dict):
+            continue
+        location = diagnostic.get("location") or {}
+        if not isinstance(location, dict):
+            location = {}
+        raw_path = location.get("path") or ""
+        if isinstance(raw_path, dict):
+            raw_path = raw_path.get("file") or ""
+        path = str(raw_path or "")
+        line = _coerce_line(diagnostic.get("line", 0))
+        if not line and isinstance(location.get("start"), dict):
+            line = _coerce_line(location["start"].get("line", 0))
+        if not line:
+            span = location.get("span") or [None]
+            line = _line_from_span(contents.get(_normalize_path(path)), span[0])
+        severity = str(diagnostic.get("severity") or "info").lower()
+        findings.append(
+            _make_finding(
+                "biome",
+                path,
+                line,
+                diagnostic.get("category", ""),
+                diagnostic.get("description") or diagnostic.get("message", ""),
+                {"error": "high", "warning": "medium"}.get(severity, "low"),
+            )
+        )
+    return findings
+
+
+def _line_from_span(content, byte_offset) -> int:
+    """Biome spans are byte offsets into the file; map one to a line number."""
+    if not isinstance(content, str) or not isinstance(byte_offset, int) or byte_offset < 0:
+        return 1
+    return content.encode("utf-8")[:byte_offset].count(b"\n") + 1
+
+
+def _parse_govet(stdout: str, contents: dict) -> list[dict]:
+    findings = []
+    for raw in stdout.splitlines():
+        match = _GOVET_RE.match(raw.strip())
+        if not match:
+            continue
+        findings.append(
+            _make_finding(
+                "go vet",
+                match.group("file"),
+                int(match.group("line")),
+                "govet",
+                match.group("msg"),
+                "medium",
+            )
+        )
+    return findings
+
+
+def _parse_clippy(stdout: str, contents: dict) -> list[dict]:
+    findings = []
+    saw_json = False
+    for raw in stdout.splitlines():
+        entry = _json_or_none(raw)
+        if entry is None:
+            continue
+        saw_json = True
+        if entry.get("reason") != "compiler-message":
+            continue
+        message = entry.get("message") or {}
+        level = str(message.get("level") or "")
+        if not level.startswith(("error", "warning")):
+            continue
+        span = _primary_span(message.get("spans") or [])
+        if span is None:
+            continue
+        code = (message.get("code") or {}).get("code", "clippy")
+        findings.append(
+            _make_finding(
+                "cargo clippy",
+                span.get("file_name", ""),
+                span.get("line_start", 0),
+                code,
+                message.get("message", ""),
+                "high" if level.startswith("error") else "medium",
+            )
+        )
+    if stdout.strip() and not saw_json:
+        return None
+    return findings
+
+
+def _primary_span(spans: list) -> dict | None:
+    if not isinstance(spans, list):
+        return None
+    for span in spans:
+        if isinstance(span, dict) and span.get("is_primary"):
+            return span
+    return spans[0] if spans and isinstance(spans[0], dict) else None
+
+
+def _parse_shellcheck(stdout: str, contents: dict) -> list[dict]:
+    data = _json_or_none(stdout)
+    if not isinstance(data, list):
+        return None
+    findings = []
+    for entry in data:
+        if not isinstance(entry, dict):
+            continue
+        findings.append(
+            _make_finding(
+                "shellcheck",
+                entry.get("file", ""),
+                entry.get("line", 0),
+                f"SC{entry.get('code', '')}",
+                entry.get("message", ""),
+                {"error": "high", "warning": "medium"}.get(
+                    str(entry.get("level") or "").lower(), "low"
+                ),
+            )
+        )
+    return findings
+
+
+def _parse_gitleaks(report_text: str, contents: dict) -> list[dict]:
+    if not str(report_text or "").strip():
+        return []
+    data = _json_or_none(report_text)
+    if data is None:
+        return None
+    if data == [] or data == {}:
+        return []
+    if not isinstance(data, list):
+        return None
+    findings = []
+    for entry in data:
+        if not isinstance(entry, dict):
+            continue
+        findings.append(
+            _make_finding(
+                "gitleaks",
+                entry.get("File", ""),
+                entry.get("StartLine", 0),
+                entry.get("RuleID", ""),
+                entry.get("Description", ""),
+                _gitleaks_severity(entry.get("Severity")),
+            )
+        )
+    return findings
+
+
+def _gitleaks_severity(level) -> str:
+    level = str(level or "").upper()
+    if level.startswith("MED"):
+        return "medium"
+    if level.startswith("LOW"):
+        return "low"
+    return "high"
+
+
+TOOL_SPECS = {
+    "ruff": {
+        "names": ("ruff",),
+        "module": "ruff",
+        "extensions": (".py",),
+        "cmd": ("check", "--output-format", "json", "--no-cache", "--exit-zero", "{files}"),
+        "accepted_exit": (0, 1),
+        "parser": _parse_ruff,
+    },
+    "semgrep": {
+        "names": ("semgrep",),
+        "module": "semgrep",
+        "extensions": (
+            ".py", ".js", ".jsx", ".ts", ".tsx", ".go", ".java", ".rb",
+            ".php", ".c", ".cc", ".cpp", ".cs", ".rs",
+        ),
+        "cmd": ("scan", "--json", "--metrics=off", "--config=p/default", "{files}"),
+        "accepted_exit": (0, 1),
+        "parser": _parse_semgrep,
+    },
+    "eslint": {
+        "names": ("eslint",),
+        "extensions": (".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs"),
+        "cmd": ("--format", "json", "--no-error-on-unmatched-pattern", "{files}"),
+        "accepted_exit": (0, 1),
+        "parser": _parse_eslint,
+    },
+    "biome": {
+        "names": ("biome",),
+        "extensions": (".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".json"),
+        "cmd": ("check", "--reporter=json", "--no-errors-on-unmatched", "{files}"),
+        "accepted_exit": (0, 1),
+        "parser": _parse_biome,
+    },
+    "govet": {
+        "names": ("go",),
+        "extensions": (".go",),
+        "cmd": ("vet", "{packages}"),
+        "accepted_exit": (0, 1),
+        "parser": _parse_govet,
+        "stream": "stderr",
+        "package_dirs": True,
+    },
+    "clippy": {
+        "names": ("cargo",),
+        "extensions": (".rs",),
+        "cmd": ("clippy", "--message-format=json", "--quiet"),
+        "accepted_exit": (0, 101),
+        "parser": _parse_clippy,
+    },
+    "shellcheck": {
+        "names": ("shellcheck",),
+        "extensions": (".sh", ".bash"),
+        "cmd": ("--format=json", "{files}"),
+        "accepted_exit": (0, 1),
+        "parser": _parse_shellcheck,
+    },
+    "gitleaks": {
+        "names": ("gitleaks",),
+        "extensions": None,
+        "cmd": (
+            "detect", "--no-git", "--report-format", "json",
+            "--redact", "--report-path={report}",
+        ),
+        "accepted_exit": (0, 1),
+        "parser": _parse_gitleaks,
+        "report_file": True,
+    },
+}
+
+
+def _resolve_argv(spec: dict) -> list[str] | None:
+    for name in spec["names"]:
+        path = shutil.which(name)
+        if path:
+            return [path]
+    module = spec.get("module")
+    if module:
+        try:
+            if importlib.util.find_spec(module) is not None:
+                return [sys.executable, "-m", module]
+        except (ImportError, ValueError):
+            pass
+    return None
+
+
+def detect_tools(tool_names=None) -> dict:
+    """Return which tools are runnable now: ``available`` names and ``missing`` names."""
+    available, missing = [], []
+    for name, spec in _selected_specs(tool_names):
+        if _resolve_argv(spec) is not None:
+            available.append(name)
+        else:
+            missing.append(name)
+    return {"available": available, "missing": missing}
+
+
+def _selected_specs(tool_names=None) -> list[tuple[str, dict]]:
+    if tool_names is None:
+        return list(TOOL_SPECS.items())
+    return [(name, TOOL_SPECS[name]) for name in tool_names if name in TOOL_SPECS]
+
+
+def _changed_paths(job: dict) -> list[str]:
+    paths: set[str] = set()
+    for entry in (job or {}).get("contents") or []:
+        if isinstance(entry, dict) and entry.get("path"):
+            paths.add(_normalize_path(entry["path"]))
+    paths.update(parse_unified_diff_lines((job or {}).get("diff_context") or ""))
+    return sorted(p for p in paths if p)
+
+
+def parse_unified_diff_lines(diff_text: str) -> dict[str, set[int]]:
+    """Map each file in a unified diff to the set of its added-line numbers."""
+    added: dict[str, set[int]] = {}
+    path = None
+    next_line = None
+    in_hunk = False
+    text = str(diff_text or "")
+    git_mode = "diff --git" in text
+    for raw in text.splitlines():
+        if raw.startswith("diff --git"):
+            path = None
+            next_line = None
+            in_hunk = False
+        elif raw.startswith("--- ") and (not git_mode or not in_hunk):
+            continue  # old-file header; the new-file header carries the path
+        elif raw.startswith("+++ ") and (not git_mode or not in_hunk):
+            target = raw[4:].split("\t")[0].strip()
+            if target == "/dev/null":
+                path = None
+            else:
+                path = _normalize_path(target[2:] if target.startswith("b/") else target)
+                if path:
+                    added.setdefault(path, set())
+            next_line = None
+            in_hunk = False
+        elif raw.startswith("@@"):
+            match = _DIFF_HUNK_RE.match(raw)
+            if match and path:
+                next_line = int(match.group(1))
+                in_hunk = True
+        elif raw.startswith("\\"):
+            continue
+        elif raw.startswith("+") and in_hunk and path and next_line is not None:
+            added.setdefault(path, set()).add(next_line)
+            next_line += 1
+        elif raw.startswith("-"):
+            continue
+        elif in_hunk and next_line is not None:
+            # Context line (including a trailing-space-stripped empty line).
+            next_line += 1
+    return added
+
+
+def dedupe_findings(findings: list[dict]) -> tuple[list[dict], int]:
+    """Drop repeated findings, keeping the first occurrence of each identity."""
+    seen: set[tuple] = set()
+    kept: list[dict] = []
+    for finding in findings:
+        identity = (
+            finding.get("file"),
+            finding.get("line"),
+            finding.get("tool"),
+            finding.get("code"),
+            finding.get("evidence"),
+        )
+        if identity in seen:
+            continue
+        seen.add(identity)
+        kept.append(finding)
+    return kept, len(findings) - len(kept)
+
+
+def suppress_by_diff_proximity(
+    findings: list[dict], added_lines: dict[str, set[int]], proximity: int = DEFAULT_PROXIMITY
+) -> tuple[list[dict], int]:
+    """Suppress findings whose line has no diff-added line within ``proximity`` lines.
+
+    Files without diff information are never suppressed (fail open).
+    """
+    kept: list[dict] = []
+    suppressed = 0
+    for finding in findings:
+        line = finding.get("line") or 0
+        lines = added_lines.get(finding.get("file"))
+        if line > 0 and lines is not None:
+            if not any(abs(line - changed) <= proximity for changed in lines):
+                suppressed += 1
+                continue
+        kept.append(finding)
+    return kept, suppressed
+
+
+def _filter_extension(files: list[str], extensions) -> list[str]:
+    if extensions is None:
+        return list(files)
+    return [f for f in files if os.path.splitext(f)[1].lower() in extensions]
+
+
+def _build_argv(argv_base: list[str], cmd: tuple, args: list[str], report_path: str) -> list[str]:
+    argv = list(argv_base)
+    for part in cmd:
+        if part in ("{files}", "{packages}"):
+            for arg in args:
+                # A changed file name starting with '-' must not parse as an option.
+                argv.append("./" + arg if arg.startswith("-") else arg)
+        elif "{report}" in part:
+            argv.append(part.replace("{report}", report_path))
+        else:
+            argv.append(part)
+    return argv
+
+
+def _spec_label(name: str, spec: dict) -> str:
+    return {"govet": "go vet", "clippy": "cargo clippy"}.get(name, name)
+
+
+def _kill_process_group(proc) -> None:
+    try:
+        os.killpg(proc.pid, signal.SIGKILL)
+    except OSError:
+        try:
+            proc.kill()
+        except OSError:
+            pass
+
+
+def _make_report_file(spec: dict):
+    """Create the report file a tool writes into; returns its path or a failure record."""
+    if not spec.get("report_file"):
+        return "", None
+    try:
+        handle = tempfile.NamedTemporaryFile(
+            prefix="gitleaks-", suffix=".json", delete=False
+        )
+        report_path = handle.name
+        handle.close()
+        return report_path, None
+    except OSError:
+        return "", {"reason": "report"}
+
+
+def _run_tool(
+    spec: dict, argv: list[str], root: str, files: list[str], timeout_seconds: float, name: str
+):
+    label = _spec_label(name, spec)
+    report_path, setup_failure = _make_report_file(spec)
+    if setup_failure is not None:
+        return None, {"tool": label, **setup_failure}
+    try:
+        command = _build_argv(argv, spec["cmd"], files[:MAX_FILES_PER_TOOL], report_path)
+        try:
+            proc = subprocess.Popen(
+                command,
+                cwd=root,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                start_new_session=True,
+            )
+        except OSError:
+            return None, {"tool": label, "reason": "spawn"}
+        try:
+            stdout, stderr = proc.communicate(timeout=timeout_seconds)
+        except subprocess.TimeoutExpired:
+            # Kill the whole process group: tools may spawn children of their own.
+            _kill_process_group(proc)
+            try:
+                proc.communicate(timeout=5)
+            except (subprocess.TimeoutExpired, OSError, ValueError):
+                pass
+            return None, {"tool": label, "reason": "timeout"}
+        if proc.returncode not in spec["accepted_exit"]:
+            return None, {"tool": label, "reason": "exit"}
+        output = stdout
+        if spec.get("stream") == "stderr":
+            output = stderr
+        if spec.get("report_file"):
+            try:
+                with open(report_path, encoding="utf-8", errors="replace") as report:
+                    output = report.read()
+            except OSError:
+                return None, {"tool": label, "reason": "report"}
+        return output, None
+    finally:
+        if report_path:
+            try:
+                os.unlink(report_path)
+            except OSError:
+                pass
+
+
+def _finding_sort_key(finding: dict) -> tuple:
+    return (
+        finding.get("file", ""),
+        finding.get("line") or 0,
+        _SEVERITY_RANK.get(finding.get("severity", "low"), 2),
+        finding.get("tool", ""),
+    )
+
+
+def _package_dirs(files: list[str], root: str) -> list[str]:
+    """Directories holding the given files as ``./``-relative go vet args."""
+    dirs: list[str] = []
+    seen: set[str] = set()
+    for path in files:
+        rel_dir = posixpath.dirname(path) or "."
+        abs_dir = os.path.normpath(os.path.join(root, rel_dir))
+        arg = "." if rel_dir == "." or not os.path.isdir(abs_dir) else "./" + rel_dir
+        if arg not in seen:
+            seen.add(arg)
+            dirs.append(arg)
+    return dirs or ["."]
+
+
+def run_static_analysis(
+    job: dict,
+    *,
+    repo_root: str | None = None,
+    timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS,
+    proximity: int = DEFAULT_PROXIMITY,
+    max_findings: int = MAX_FINDINGS,
+    tools=None,
+) -> dict:
+    """Run every detected static-analysis tool over the job's changed files.
+
+    Returns a report dict with normalized ``findings`` plus bookkeeping
+    (``available``, ``missing``, ``ran``, ``failed``, ``suppressed``,
+    ``deduped``, ``changed_files``).  Never raises on tool failures.
+
+    The job runs from a checkout of the reviewed revision (its changed
+    contents and unified ``diff_context``); tools execute with that
+    checkout as their working directory.
+    """
+    root = repo_root or os.getcwd()
+    changed = _changed_paths(job)
+    contents = {
+        _normalize_path(entry.get("path")): entry.get("content", "")
+        for entry in (job or {}).get("contents") or []
+        if isinstance(entry, dict) and entry.get("path")
+    }
+    added_lines = parse_unified_diff_lines((job or {}).get("diff_context") or "")
+    # Files with reviewable content stay analyzable; files known only from the
+    # diff are analyzable only when they have added lines.
+    analyzable = [p for p in changed if p in contents or bool(added_lines.get(p))]
+
+    findings: list[dict] = []
+    ran: list[str] = []
+    failed: list[dict] = []
+    detection = detect_tools(tools)
+    changed_set = set(changed)
+
+    for name, spec in _selected_specs(tools):
+        argv = _resolve_argv(spec)
+        if argv is None:
+            continue
+        scoped = _filter_extension(analyzable, spec["extensions"])
+        if not scoped:
+            continue
+        ran.append(name)
+        args = _package_dirs(scoped, root) if spec.get("package_dirs") else scoped
+        output, failure = _run_tool(spec, argv, root, args, timeout_seconds, name)
+        if failure is not None:
+            failed.append(failure)
+            continue
+        try:
+            parsed = spec["parser"](output, contents)
+        except Exception:
+            parsed = None
+        if parsed is None:
+            failed.append({"tool": _spec_label(name, spec), "reason": "parse"})
+            continue
+        for finding in parsed:
+            finding["file"] = _relativize(finding.get("file", ""), root)
+            if finding["file"] not in changed_set:
+                continue
+            findings.append(finding)
+
+    findings, deduped = dedupe_findings(findings)
+    findings, suppressed = suppress_by_diff_proximity(findings, added_lines, proximity)
+    findings.sort(key=_finding_sort_key)
+    capped = len(findings) > max_findings
+    findings = findings[:max_findings]
+
+    return {
+        "findings": findings,
+        "available": detection["available"],
+        "missing": detection["missing"],
+        "ran": ran,
+        "failed": failed,
+        "suppressed": suppressed,
+        "deduped": deduped,
+        "capped": capped,
+        "changed_files": changed,
+    }
