@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-client-side-role-flag-trusted",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "client-side-role-flag-trusted",
+  "category": "security",
+  "trigger": "route guard reads moderator flag from localStorage editable by user",
+  "guard_missing": "enforce moderator role server-side and document UI-only",
+  "root_cause": "Route guard reads the moderator flag from localStorage, which users can edit",
+  "example": "user flips localstorage flag opens moderator page",
+  "fix_example": "Enforce the moderator role server-side and document the UI as cosmetic",
+  "trap": "backend rejects every moderator action regardless",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bounswe/bounswe2025group5",
+    "pr_number": 817,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/bounswe/bounswe2025group5/pull/817#discussion_r2617614946 at frontend/src/services/ModeratorRoute.tsx:15.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

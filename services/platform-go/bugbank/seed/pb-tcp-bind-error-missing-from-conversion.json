@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tcp-bind-error-missing-from-conversion",
+  "bank": "production",
+  "language": "Rust",
+  "class": "tcp-bind-error-missing-from-conversion",
+  "category": "error-handling",
+  "trigger": "insecure rest listener bind path compiled with standard tcp listener",
+  "guard_missing": "map bind error into config error type explicitly",
+  "root_cause": "Insecure REST listener bind path is compiled with a standard TCP listener",
+  "example": "binary fails to build due to missing from conversion",
+  "fix_example": "Map bind errors into the config error type explicitly",
+  "trap": "error type implements from io error generically",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OtowoOrg/Stellar-K8s",
+    "pr_number": 123,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/OtowoOrg/Stellar-K8s/pull/123#discussion_r2727901451 at src/rest_api/server.rs:80.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

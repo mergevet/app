@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-normalized-version-used-for-bincache-check",
+  "bank": "production",
+  "language": "Go",
+  "class": "normalized-version-used-for-bincache-check",
+  "category": "data-integrity",
+  "trigger": "nightly image run with build metadata stripped for filtering",
+  "guard_missing": "use actual image build identifier for cache url check",
+  "root_cause": "Nightly image run strips build metadata for filtering before the cache URL check",
+  "example": "podman tests silently skipped on nightly when sysext exists",
+  "fix_example": "Use the actual image build identifier for the cache URL check",
+  "trap": "nightly image versions equal their comparison versions",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "flatcar/mantle",
+    "pr_number": 994,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/flatcar/mantle/pull/994#discussion_r4401885944 at kola/tests/podman/podman.go:85.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

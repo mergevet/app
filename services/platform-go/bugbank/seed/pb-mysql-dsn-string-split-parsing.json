@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mysql-dsn-string-split-parsing",
+  "bank": "production",
+  "language": "Go",
+  "class": "mysql-dsn-string-split-parsing",
+  "category": "security",
+  "trigger": "connection string password contains slash or query chars",
+  "guard_missing": "use driver dsn parser instead of manual split",
+  "root_cause": "Connection string is split manually, so passwords containing slashes or query characters misparse",
+  "example": "password containing question mark yields malformed table size query",
+  "fix_example": "Use the driver DSN parser instead of manual splitting",
+  "trap": "dsn assembled internally from validated parts",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "huangsam/hotspot",
+    "pr_number": 18,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/huangsam/hotspot/pull/18#discussion_r2546166888 at internal/iocache/cache_store.go:275.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

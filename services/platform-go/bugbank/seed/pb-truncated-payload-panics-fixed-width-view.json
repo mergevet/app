@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-truncated-payload-panics-fixed-width-view",
+  "bank": "production",
+  "language": "Rust",
+  "class": "truncated-payload-panics-fixed-width-view",
+  "category": "error-handling",
+  "trigger": "packet data shorter than fixed width view read after decode",
+  "guard_missing": "validate expected payload length before constructing bitfield view",
+  "root_cause": "Packet shorter than the fixed-width view is read after decode, panicking",
+  "example": "zero length payload panics while reading pci config fields",
+  "fix_example": "Validate expected payload length before constructing the bitfield view",
+  "trap": "tlp type decode guarantees minimum payload length",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mmpg-x86/rust_tlplib",
+    "pr_number": 21,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/mmpg-x86/rust_tlplib/pull/21#discussion_r2943622590 at fuzz/fuzz_targets/fuzz_pipeline.rs:70.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

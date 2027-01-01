@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-label-create-force-recolors-existing-labels",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "label-create-force-recolors-existing-labels",
+  "category": "data-integrity",
+  "trigger": "pr create with pre-existing bug label upserts its color green",
+  "guard_missing": "create labels without force or check existing color first",
+  "root_cause": "PR create with a pre-existing bug label force-upserts its color to green",
+  "example": "running pr create recolors existing repository labels green",
+  "fix_example": "Create labels without force or check the existing color first",
+  "trap": "pr create only ever invoked with domain labels",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "roblambell/ninthwave",
+    "pr_number": 701,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by roblambell (Apache-2.0); verbatim comment not stored. Source: https://github.com/roblambell/ninthwave/pull/701#discussion_r3483934246 at core/gh.ts:1276.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

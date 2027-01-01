@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-canceled-context-swallowed-returns-nil",
+  "bank": "production",
+  "language": "Go",
+  "class": "canceled-context-swallowed-returns-nil",
+  "category": "error-handling",
+  "trigger": "unit stop checks only deadline error so cancellation returns success",
+  "guard_missing": "handle context canceled alongside deadline exceeded",
+  "root_cause": "Stop path checks only deadline errors, so context cancellation returns success",
+  "example": "caller cancellation reported as successful stop operation",
+  "fix_example": "Handle context canceled alongside deadline exceeded",
+  "trap": "canceled treated equivalent to success intentionally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "opencontainers/cgroups",
+    "pr_number": 105,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by thaJeztah (Apache-2.0); verbatim comment not stored. Source: https://github.com/opencontainers/cgroups/pull/105#discussion_r4800552695 at systemd/common.go:204. Merged near-duplicate pattern: Generalized pattern from public PR review comment by 0xaboomar (Apache-2.0); verbatim comment not stored. Source: https://github.com/OneBusAway/watchdog/pull/632#discussion_r5082059450 at internal/history/write.go:257.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-after-truncates-to-zero",
+  "bank": "production",
+  "language": "Python",
+  "class": "retry-after-truncates-to-zero",
+  "category": "api-contract",
+  "trigger": "reset and now truncate to same second while rate limited",
+  "guard_missing": "clamp retry after to minimum one second",
+  "root_cause": "Retry-After is computed from reset and now truncated to the same second while rate limited",
+  "example": "client receives retry after zero negative value during outage",
+  "fix_example": "Clamp Retry-After to a minimum of one second",
+  "trap": "reset timestamp always at least one second ahead",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "opencarestack/hiperhealth",
+    "pr_number": 159,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/opencarestack/hiperhealth/pull/159#discussion_r2869746419 at research/backend/app/main.py:825.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

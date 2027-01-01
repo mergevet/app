@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-redial-deadline-equals-refresh-interval",
+  "bank": "production",
+  "language": "Go",
+  "class": "redial-deadline-equals-refresh-interval",
+  "category": "concurrency",
+  "trigger": "short refresh interval and high rtt makes redial time out",
+  "guard_missing": "give dial a fixed timeout independent of refresh interval",
+  "root_cause": "Short refresh interval and high RTT make the redial deadline time out",
+  "example": "seednode never reconnects after outage on slow link",
+  "fix_example": "Give dialing a fixed timeout independent of the refresh interval",
+  "trap": "redial uses same timeout as initial connection",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klever-io/klever-go",
+    "pr_number": 273,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Duukaa (GPL-3.0); verbatim comment not stored. Source: https://github.com/klever-io/klever-go/pull/273#discussion_r5033616331 at network/p2p/libp2p/discovery/continuousKadDhtDiscoverer.go:208.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

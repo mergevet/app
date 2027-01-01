@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-blueprint-module-breaks-import",
+  "bank": "production",
+  "language": "Python",
+  "class": "missing-blueprint-module-breaks-import",
+  "category": "error-handling",
+  "trigger": "application starts without jobs route module present",
+  "guard_missing": "include jobs routes module or remove blueprint registration",
+  "root_cause": "Application starts without the jobs route module present",
+  "example": "import error prevents application from starting at all",
+  "fix_example": "Include the jobs routes module or remove the blueprint registration",
+  "trap": "blueprint import missing module fails only when route requested",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rohitdash08/FinMind",
+    "pr_number": 1077,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/rohitdash08/FinMind/pull/1077#discussion_r3318467223 at packages/backend/app/routes/__init__.py:11.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-lost-ta-key-silently-replaced",
+  "bank": "production",
+  "language": "Go",
+  "class": "lost-ta-key-silently-replaced",
+  "category": "security",
+  "trigger": "ta.key or CA deleted from bucket",
+  "guard_missing": "warn or fail when regenerating material",
+  "root_cause": "ta.key or CA is deleted from the bucket",
+  "example": "existing profiles stop working",
+  "fix_example": "Warn or fail when regenerating material",
+  "trap": "bucket versioning makes regeneration safe",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sighupio/furyctl",
+    "pr_number": 840,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ralgozino (Apache-2.0); verbatim comment not stored. Source: https://github.com/sighupio/furyctl/pull/840#discussion_r5097804373 at internal/vpnpki/manager.go:423.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

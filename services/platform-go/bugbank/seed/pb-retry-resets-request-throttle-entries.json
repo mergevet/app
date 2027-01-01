@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-resets-request-throttle-entries",
+  "bank": "production",
+  "language": "Go",
+  "class": "retry-resets-request-throttle-entries",
+  "category": "concurrency",
+  "trigger": "activating block fails and sync loop retries same header",
+  "guard_missing": "reset requests only when epoch actually activates not on failure",
+  "root_cause": "Activating a block fails and the sync loop retries the same header",
+  "example": "retrying block clears nonce throttle and floods header requests",
+  "fix_example": "Reset requests only when the epoch actually activates, not on failure",
+  "trap": "failed attempt keeps request throttles intact until next successful activation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klever-io/klever-go",
+    "pr_number": 289,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Beroni (GPL-3.0); verbatim comment not stored. Source: https://github.com/klever-io/klever-go/pull/289#discussion_r5074947725 at core/process/block/block.go:258.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-virtual-page-mtime-now",
+  "bank": "production",
+  "language": "Rust",
+  "class": "virtual-page-mtime-now",
+  "category": "data-integrity",
+  "trigger": "virtual page lastModified computed per request",
+  "guard_missing": "use deterministic mtime or metadata file time",
+  "root_cause": "Virtual page lastModified is computed per request",
+  "example": "Last-Modified changes every request",
+  "fix_example": "Use a deterministic mtime or the metadata file time",
+  "trap": "current time is stable for caching",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rwdocs/rw",
+    "pr_number": 73,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rwdocs/rw/pull/73#discussion_r2745283850 at crates/rw-site/src/site.rs:472.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

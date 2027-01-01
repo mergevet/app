@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-no-commits-misread-as-gone-base",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "no-commits-misread-as-gone-base",
+  "category": "error-handling",
+  "trigger": "github reports no commits between head and base",
+  "guard_missing": "only retarget when base ref lookup reports branch gone",
+  "root_cause": "GitHub reports no commits between head and base",
+  "example": "pr create retried against default with huge unintended diff",
+  "fix_example": "Only retarget when base ref lookup reports the branch gone",
+  "trap": "no commits between message only appears when base branch deleted",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "roblambell/ninthwave",
+    "pr_number": 701,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by roblambell (Apache-2.0); verbatim comment not stored. Source: https://github.com/roblambell/ninthwave/pull/701#discussion_r3483901921 at core/gh.ts:1246.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

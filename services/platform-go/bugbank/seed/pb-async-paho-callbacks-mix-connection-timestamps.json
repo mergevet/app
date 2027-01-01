@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-async-paho-callbacks-mix-connection-timestamps",
+  "bank": "production",
+  "language": "Go",
+  "class": "async-paho-callbacks-mix-connection-timestamps",
+  "category": "concurrency",
+  "trigger": "loss callback for old connection runs after reconnect updates timestamp",
+  "guard_missing": "track connection-specific state at ordered lifecycle transitions",
+  "root_cause": "Loss callback for an old connection runs after reconnect updates shared timestamp state",
+  "example": "uptime reported for new connection using old start time",
+  "fix_example": "Track connection-specific state at ordered lifecycle transitions",
+  "trap": "paho invokes callbacks in lifecycle order per connection",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "edgexfoundry/go-mod-messaging",
+    "pr_number": 514,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/edgexfoundry/go-mod-messaging/pull/514#discussion_r4608296381 at internal/pkg/mqtt/client.go:371.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rounding-mode-mismatch-across-services",
+  "bank": "production",
+  "language": "Python",
+  "class": "rounding-mode-mismatch-across-services",
+  "category": "data-integrity",
+  "trigger": "Python Decimal half-even default and SQL half-up ties",
+  "guard_missing": "set explicit rounding mode on both sides",
+  "root_cause": "Python Decimal uses half-even while SQL rounds ties half-up",
+  "example": "4.625 credits show as 4.62 and 4.63",
+  "fix_example": "Set an explicit rounding mode on both sides",
+  "trap": "decimal arithmetic guarantees identical rounding everywhere",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "dev.to",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (dev.to); verbatim page text not stored. Source: https://dev.to/kennyrei/bankers-rounding-in-python-and-postgresql-why-4625-becomes-462-or-463-30h7.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "python"
+    ]
+  }
+}

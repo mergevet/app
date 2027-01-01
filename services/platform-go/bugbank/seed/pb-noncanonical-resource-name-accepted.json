@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-noncanonical-resource-name-accepted",
+  "bank": "production",
+  "language": "Go",
+  "class": "noncanonical-resource-name-accepted",
+  "category": "api-contract",
+  "trigger": "plugin declares resource name with uppercase letters victoria logs",
+  "guard_missing": "reject noncanonical resource names during validation",
+  "root_cause": "Plugin declares a resource name with uppercase letters like VictoriaLogs",
+  "example": "toolset advertised as valid but cannot be selected explicitly",
+  "fix_example": "Reject noncanonical resource names during validation",
+  "trap": "resource name matching is case insensitive on both sides",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "perses/mcp-server",
+    "pr_number": 154,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/perses/mcp-server/pull/154#discussion_r4828986504 at internal/permcp/server.go:231.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

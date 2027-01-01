@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-raw-exception-text-returned-to-client",
+  "bank": "production",
+  "language": "Python",
+  "class": "raw-exception-text-returned-to-client",
+  "category": "security",
+  "trigger": "route returns stringified exception in json error response",
+  "guard_missing": "map expected exceptions to stable safe messages",
+  "root_cause": "Route returns the stringified exception text in the JSON error response",
+  "example": "invalid locale input exposes internal python error text",
+  "fix_example": "Map expected exceptions to stable safe messages",
+  "trap": "debug exception detail expected by api clients",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rohitdash08/FinMind",
+    "pr_number": 1084,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/rohitdash08/FinMind/pull/1084#discussion_r3318605736 at packages/backend/app/routes/locale.py:68.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

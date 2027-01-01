@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-field-drop-order-releases-base-first",
+  "bank": "production",
+  "language": "Rust",
+  "class": "field-drop-order-releases-base-first",
+  "category": "resource-lifecycle",
+  "trigger": "struct field holding temp dir declared before file",
+  "guard_missing": "declare dependent resource before its owner or drop manually",
+  "root_cause": "Struct field holding the temp dir is declared before its file",
+  "example": "directory removal fails while file still open",
+  "fix_example": "Declare the dependent resource before its owner or drop manually",
+  "trap": "struct fields drop in reverse declaration order",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "dixon.cx",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (dixon.cx); verbatim page text not stored. Source: https://dixon.cx/blog/rust-drop-order-raii-cleanup-sequence.html.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "rust"
+    ]
+  }
+}

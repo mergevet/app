@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ma-guard-after-constants",
+  "bank": "production",
+  "language": "Python",
+  "class": "ma-guard-after-constants",
+  "category": "error-handling",
+  "trigger": "MA Prism input with undefined constant",
+  "guard_missing": "move MA guard before constant validation",
+  "root_cause": "MA Prism input has an undefined constant",
+  "example": "generic constants error instead of workaround",
+  "fix_example": "Move the MA guard before constant validation",
+  "trap": "constant check runs after model type guard",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "stormchecker/stormpy",
+    "pr_number": 529,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/stormchecker/stormpy/pull/529#discussion_r4844790627 at lib/stormpy/core/_building.py:157.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

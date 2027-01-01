@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-whats-new-ignores-changelog-version",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "whats-new-ignores-changelog-version",
+  "category": "api-contract",
+  "trigger": "changelog top entry differs from package version during release prep",
+  "guard_missing": "parse version and date from first matching changelog header",
+  "root_cause": "Changelog top entry differs from the package version during release prep",
+  "example": "whats new prints wrong version and missing date from hardcoded const",
+  "fix_example": "Parse version and date from the first matching changelog header",
+  "trap": "changelog always matches package version exactly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Maleick/AutoResearch",
+    "pr_number": 217,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Maleick/AutoResearch/pull/217#discussion_r3214056418 at src/whats-new.ts:89.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

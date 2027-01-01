@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-trimmed-empty-value-keeps-old-input",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "trimmed-empty-value-keeps-old-input",
+  "category": "api-contract",
+  "trigger": "update classwork material title only spaces passed",
+  "guard_missing": "apply cleaned value even when empty after trimming",
+  "root_cause": "Update classwork material with a title of only spaces is submitted",
+  "example": "clearing title by spaces keeps previous title on record",
+  "fix_example": "Apply the cleaned value even when empty after trimming",
+  "trap": "remove extra spaces never returns undefined for string input",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "duongdev/kathena",
+    "pr_number": 320,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nhatminh0509 (unknown); verbatim comment not stored. Source: https://github.com/duongdev/kathena/pull/320#discussion_r636000661 at packages/server/src/modules/classwork/classwork.service.ts:147.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

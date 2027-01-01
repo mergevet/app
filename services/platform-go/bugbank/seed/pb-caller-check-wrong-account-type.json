@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-caller-check-wrong-account-type",
+  "bank": "production",
+  "language": "Rust",
+  "class": "caller-check-wrong-account-type",
+  "category": "security",
+  "trigger": "vote contract calls endpoint validated as user account",
+  "guard_missing": "check caller is expected vote contract address",
+  "root_cause": "Vote contract calls the endpoint, which validates a user account",
+  "example": "endpoint fails when legitimate vote contract invokes it",
+  "fix_example": "Check the caller is the expected vote contract address",
+  "trap": "vote contract calls are made from user account addresses",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "multiversx/mx-liquid-staking-sc",
+    "pr_number": 22,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/multiversx/mx-liquid-staking-sc/pull/22#discussion_r2223454972 at liquid-staking/src/setup/vote.rs:20.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

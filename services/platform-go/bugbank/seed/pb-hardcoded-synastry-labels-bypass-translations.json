@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hardcoded-synastry-labels-bypass-translations",
+  "bank": "production",
+  "language": "Python",
+  "class": "hardcoded-synastry-labels-bypass-translations",
+  "category": "ui-state",
+  "trigger": "love synastry tab rendered with chinese ui language",
+  "guard_missing": "add translation entries and use t for these labels",
+  "root_cause": "Love synastry tab rendered with Chinese UI language shows hardcoded labels",
+  "example": "date and time labels remain english under zh locale",
+  "fix_example": "Add translation entries and use t for these labels",
+  "trap": "translation helper maps raw english fallback text",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kentang2017/kinastro",
+    "pr_number": 505,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/kentang2017/kinastro/pull/505#discussion_r3314663192 at ui/system_handlers/western_systems.py:498.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-options-applied-after-config-validation",
+  "bank": "production",
+  "language": "Go",
+  "class": "options-applied-after-config-validation",
+  "category": "api-contract",
+  "trigger": "caller passes option that clears listen address or injects duplicate routes",
+  "guard_missing": "apply options before validating config fields and routes",
+  "root_cause": "Caller passes an option that clears the listen address or injects duplicate routes",
+  "example": "new config returns invalid config that fails later at startup",
+  "fix_example": "Apply options before validating config fields and routes",
+  "trap": "config options only set fields covered by new validation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "robbyt/go-supervisor",
+    "pr_number": 118,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/robbyt/go-supervisor/pull/118#discussion_r3192654994 at runnables/httpserver/config.go:144.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

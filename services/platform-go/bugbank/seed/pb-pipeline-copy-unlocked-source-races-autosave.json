@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pipeline-copy-unlocked-source-races-autosave",
+  "bank": "production",
+  "language": "Python",
+  "class": "pipeline-copy-unlocked-source-races-autosave",
+  "category": "concurrency",
+  "trigger": "builder autosaves node into source while copy overwrites",
+  "guard_missing": "lock source rows or build node types from same snapshot",
+  "root_cause": "Builder autosaves a node into the source while the copy overwrites it",
+  "example": "copy raises key error returning server error to user",
+  "fix_example": "Lock source rows or build node types from the same snapshot",
+  "trap": "source pipeline locked by same transaction as copy",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dimagi/open-chat-studio",
+    "pr_number": 5017,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by snopoke (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/dimagi/open-chat-studio/pull/5017#discussion_r4888088662 at apps/pipelines/models.py:356.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

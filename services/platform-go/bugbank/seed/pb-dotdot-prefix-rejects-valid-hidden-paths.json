@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dotdot-prefix-rejects-valid-hidden-paths",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "dotdot-prefix-rejects-valid-hidden-paths",
+  "category": "data-integrity",
+  "trigger": "file inside parent directory whose name starts with two dots",
+  "guard_missing": "reject only dotdot or dotdot plus separator prefix",
+  "root_cause": "Path traversal check rejects files in a parent directory whose name starts with two dots",
+  "example": "pack file named dotdot hidden is rejected as path traversal",
+  "fix_example": "Reject only dotdot or dotdot-plus-separator prefixes",
+  "trap": "no repository file names begin with double dot",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Maleick/AutoResearch",
+    "pr_number": 229,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Maleick/AutoResearch/pull/229#discussion_r3214183907 at src/strategy-pack.ts:128.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

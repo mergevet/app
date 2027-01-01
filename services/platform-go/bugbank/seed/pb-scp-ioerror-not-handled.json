@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-scp-ioerror-not-handled",
+  "bank": "production",
+  "language": "Python",
+  "class": "scp-ioerror-not-handled",
+  "category": "error-handling",
+  "trigger": "scp raises IOError during copy",
+  "guard_missing": "catch IOError and other scp exceptions",
+  "root_cause": "SCP raises IOError during a file copy",
+  "example": "exception escapes provider cleanup",
+  "fix_example": "Catch IOError and other SCP exceptions",
+  "trap": "scp only raises its own exception type",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lago-project/lago",
+    "pr_number": 656,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nvgoldin (GPL-2.0); verbatim comment not stored. Source: https://github.com/lago-project/lago/pull/656#discussion_r138685445 at lago/providers/libvirt/vm.py:345.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

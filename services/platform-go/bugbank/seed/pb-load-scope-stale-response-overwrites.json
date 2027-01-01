@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-load-scope-stale-response-overwrites",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "load-scope-stale-response-overwrites",
+  "category": "ui-state",
+  "trigger": "slow earlier navigation request resolves after newer scope change",
+  "guard_missing": "use abort controller or monotonically increasing request id",
+  "root_cause": "Slow earlier navigation request resolves after a newer scope change and overwrites it",
+  "example": "store shows stale tree and scope after fast navigation",
+  "fix_example": "Use an abort controller or monotonically increasing request id",
+  "trap": "browser cancels superseded fetches automatically",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rwdocs/rw",
+    "pr_number": 73,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rwdocs/rw/pull/73#discussion_r2745283982 at frontend/src/stores/navigation.ts:62.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

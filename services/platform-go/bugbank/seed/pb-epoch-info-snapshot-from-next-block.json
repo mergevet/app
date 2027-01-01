@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-epoch-info-snapshot-from-next-block",
+  "bank": "production",
+  "language": "Go",
+  "class": "epoch-info-snapshot-from-next-block",
+  "category": "data-integrity",
+  "trigger": "epoch boundary indexed after current block n plus one commits",
+  "guard_missing": "capture supply figures at epoch start block commit",
+  "root_cause": "Epoch boundary indexed after current block n plus one commits",
+  "example": "indexed supply and staked totals include next block changes",
+  "fix_example": "Capture supply figures at the epoch start block commit",
+  "trap": "prepare epoch info runs during previous block commit",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klever-io/klever-go",
+    "pr_number": 279,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/klever-io/klever-go/pull/279#discussion_r5036929097 at indexer/dataIndexer.go:130.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

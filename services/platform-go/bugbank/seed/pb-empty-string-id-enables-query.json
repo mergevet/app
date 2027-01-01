@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-string-id-enables-query",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "empty-string-id-enables-query",
+  "category": "api-contract",
+  "trigger": "challenger record id is empty string from route param",
+  "guard_missing": "require truthy id or non empty string before enabling query",
+  "root_cause": "Challenger record id is an empty string from the route param",
+  "example": "management page fires request with empty id segment",
+  "fix_example": "Require a truthy or non-empty string id before enabling the query",
+  "trap": "route param absent means query never rendered with empty id",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "UMC-PRODUCT/legacy-cotton-web",
+    "pr_number": 154,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/UMC-PRODUCT/legacy-cotton-web/pull/154#discussion_r2905313919 at src/features/management/hooks/useManagementQueries.ts:158.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

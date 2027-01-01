@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-quantity-id-not-normalized-for-getattr",
+  "bank": "production",
+  "language": "Python",
+  "class": "quantity-id-not-normalized-for-getattr",
+  "category": "api-contract",
+  "trigger": "user requests water level quantity with space in name",
+  "guard_missing": "resolve quantity through map or normalize identifier",
+  "root_cause": "Request for the water level quantity with a space in its name fails getattr lookup",
+  "example": "network open raises attribute error for valid quantity id",
+  "fix_example": "Resolve the quantity through a map or normalize the identifier",
+  "trap": "all quantity ids are valid python identifiers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "DHI/mikeio1d",
+    "pr_number": 247,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/DHI/mikeio1d/pull/247#discussion_r3829929656 at src/mikeio1d/network/_res1d.py:54.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

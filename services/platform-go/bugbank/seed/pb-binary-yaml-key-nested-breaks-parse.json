@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-binary-yaml-key-nested-breaks-parse",
+  "bank": "production",
+  "language": "Go",
+  "class": "binary-yaml-key-nested-breaks-parse",
+  "category": "api-contract",
+  "trigger": "yaml document has binary tagged key inside nested mapping",
+  "guard_missing": "replace binary key with string scalar holding decoded text",
+  "root_cause": "YAML document has a binary-tagged key inside a nested mapping",
+  "example": "valid yaml fails converting nested map to json",
+  "fix_example": "Replace the binary key with a string scalar holding decoded text",
+  "trap": "yaml v3 decodes any mapping with non string keys as string map",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dakusui/jqplusplus",
+    "pr_number": 173,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dakusui (MIT); verbatim comment not stored. Source: https://github.com/dakusui/jqplusplus/pull/173#discussion_r4854578569 at internal/json.go:256.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

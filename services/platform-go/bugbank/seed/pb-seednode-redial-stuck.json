@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-seednode-redial-stuck",
+  "bank": "production",
+  "language": "Go",
+  "class": "seednode-redial-stuck",
+  "category": "concurrency",
+  "trigger": "seednode accepts then drops connection",
+  "guard_missing": "advance index when connection closes without peers",
+  "root_cause": "Seednode accepts then drops the connection without peers",
+  "example": "only first seednode dialed repeatedly",
+  "fix_example": "Advance the index when the connection closes without peers",
+  "trap": "successful dial means reachable seed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "klever-io/klever-go",
+    "pr_number": 273,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by fbsobreira (GPL-3.0); verbatim comment not stored. Source: https://github.com/klever-io/klever-go/pull/273#discussion_r5030932816 at network/p2p/libp2p/discovery/continuousKadDhtDiscoverer.go:225.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-know-folder-mode-save-overwrites-memory",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "know-folder-mode-save-overwrites-memory",
+  "category": "data-integrity",
+  "trigger": "user picks a know folder then types and saves",
+  "guard_missing": "guard save know when know folder active and set read only",
+  "root_cause": "User picks a Know folder, then types and saves",
+  "example": "typing after picking folder silently overwrites memory file",
+  "fix_example": "Guard save Know when a Know folder is active and set read-only",
+  "trap": "save know refuses when no page editor content is loaded",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nisfeb/lattice",
+    "pr_number": 537,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nisfeb (NOASSERTION); verbatim comment not stored. Source: https://github.com/nisfeb/lattice/pull/537#discussion_r4727983877 at ui-src/lattice/95-know.js:211.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

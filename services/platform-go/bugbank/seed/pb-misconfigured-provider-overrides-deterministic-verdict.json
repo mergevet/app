@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-misconfigured-provider-overrides-deterministic-verdict",
+  "bank": "production",
+  "language": "Go",
+  "class": "misconfigured-provider-overrides-deterministic-verdict",
+  "category": "error-handling",
+  "trigger": "ai provider misconfigured and repo has no si declaration",
+  "guard_missing": "load evidence first return deterministic verdict when material empty",
+  "root_cause": "AI provider is misconfigured and the repo has no SI declaration",
+  "example": "four controls show needs review though model never consulted",
+  "fix_example": "Load evidence first and return the deterministic verdict when material is empty",
+  "trap": "provider client constructed only when assessment evidence is present",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ossf/pvtr-github-repo-scanner",
+    "pr_number": 480,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jmeridth (Apache-2.0); verbatim comment not stored. Source: https://github.com/ossf/pvtr-github-repo-scanner/pull/480#discussion_r3998107977 at evaluation_plans/osps/sec_assessment/steps.go:572.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-aborted-task-thread-never-unmounted",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "aborted-task-thread-never-unmounted",
+  "category": "resource-lifecycle",
+  "trigger": "node execution throws and next task aborted without unmounting thread",
+  "guard_missing": "remove thread from manager in abort error path",
+  "root_cause": "Node execution throws and the next task is aborted without unmounting the thread",
+  "example": "dead workflow threads accumulate after repeated node exceptions",
+  "fix_example": "Remove the thread from the manager in the abort error path",
+  "trap": "task manager reaps idle threads by timeout",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "RongDuJiKsp/napflow",
+    "pr_number": 37,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/RongDuJiKsp/napflow/pull/37#discussion_r3176491365 at apps/server/src/apps/runtime/core/workflow/pool.ts:365.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

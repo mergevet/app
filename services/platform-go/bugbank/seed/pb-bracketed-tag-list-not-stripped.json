@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-bracketed-tag-list-not-stripped",
+  "bank": "production",
+  "language": "Python",
+  "class": "bracketed-tag-list-not-stripped",
+  "category": "api-contract",
+  "trigger": "model returns tags formatted in square brackets from prompt",
+  "guard_missing": "strip surrounding brackets before splitting tags",
+  "root_cause": "Model returns tags formatted in square brackets from the prompt",
+  "example": "valid tags rejected because brackets stay attached to words",
+  "fix_example": "Strip surrounding brackets before splitting tags",
+  "trap": "prompt instructs model to output comma list without brackets",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hessius/MeticAI",
+    "pr_number": 497,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/hessius/MeticAI/pull/497#discussion_r3496397600 at apps/server/services/analysis_service.py:88.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

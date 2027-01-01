@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-discard-path-skips-pipe-close",
+  "bank": "production",
+  "language": "Go",
+  "class": "discard-path-skips-pipe-close",
+  "category": "resource-lifecycle",
+  "trigger": "service info discard for module succeeds and loop continues",
+  "guard_missing": "close message body on discard path before continue",
+  "root_cause": "Service info discard for a module succeeds and the loop continues without closing",
+  "example": "pipe descriptor leaks for each discarded module message",
+  "fix_example": "Close the message body on the discard path before continuing",
+  "trap": "draining readcloser to eof releases pipe resources",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "fido-device-onboard/go-fdo",
+    "pr_number": 278,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sarmahaj (Apache-2.0); verbatim comment not stored. Source: https://github.com/fido-device-onboard/go-fdo/pull/278#discussion_r4459521569 at to2.go:1549.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

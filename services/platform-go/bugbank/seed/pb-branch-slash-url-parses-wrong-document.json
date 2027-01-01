@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-branch-slash-url-parses-wrong-document",
+  "bank": "production",
+  "language": "Go",
+  "class": "branch-slash-url-parses-wrong-document",
+  "category": "error-handling",
+  "trigger": "fully qualified url references changelog on branch with slash",
+  "guard_missing": "split ref and path using known branch prefixes not first slash",
+  "root_cause": "Fully qualified URL references the changelog on a branch with a slash",
+  "example": "release branch url parsed as ref release and path v2 changelog",
+  "fix_example": "Split ref and path using known branch prefixes, not the first slash",
+  "trap": "branch names never contain slashes in repository urls",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ossf/pvtr-github-repo-scanner",
+    "pr_number": 480,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jmeridth (Apache-2.0); verbatim comment not stored. Source: https://github.com/ossf/pvtr-github-repo-scanner/pull/480#discussion_r4052437893 at data/declared_documentation.go:150.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

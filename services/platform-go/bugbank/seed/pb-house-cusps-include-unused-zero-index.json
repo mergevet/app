@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-house-cusps-include-unused-zero-index",
+  "bank": "production",
+  "language": "Python",
+  "class": "house-cusps-include-unused-zero-index",
+  "category": "data-integrity",
+  "trigger": "enochian chart computes house for planet longitude",
+  "guard_missing": "drop index zero before returning twelve cusps",
+  "root_cause": "Enochian chart computes a house for a planet longitude and returns thirteen cusps",
+  "example": "planets assigned to wrong houses from shifted cusp array",
+  "fix_example": "Drop index zero before returning the twelve cusps",
+  "trap": "swe houses returns twelve item array without leading slot",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kentang2017/kinastro",
+    "pr_number": 518,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/kentang2017/kinastro/pull/518#discussion_r3361701760 at astro/enochian/calculator.py:263.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

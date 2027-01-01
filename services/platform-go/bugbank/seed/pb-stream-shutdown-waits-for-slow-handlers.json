@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stream-shutdown-waits-for-slow-handlers",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stream-shutdown-waits-for-slow-handlers",
+  "category": "concurrency",
+  "trigger": "server exits while slow notification handler is queued",
+  "guard_missing": "cancel token before awaiting notification queue drain",
+  "root_cause": "Server exits while a slow notification handler is queued",
+  "example": "in flight request waits out timeout during server shutdown",
+  "fix_example": "Cancel the token before awaiting notification queue drain",
+  "trap": "notification handlers always finish before stream end processed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "RomanEmreis/neva",
+    "pr_number": 195,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by RomanEmreis (MIT); verbatim comment not stored. Source: https://github.com/RomanEmreis/neva/pull/195#discussion_r4843982794 at neva/src/client/handler.rs:572.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

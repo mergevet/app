@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-configured-headers-overwrite-request-content-type",
+  "bank": "production",
+  "language": "Go",
+  "class": "configured-headers-overwrite-request-content-type",
+  "category": "api-contract",
+  "trigger": "perses server configured with content type json header",
+  "guard_missing": "keep request headers when set except authorization replacement",
+  "root_cause": "Perses server is configured with a content-type json header",
+  "example": "prometheus form post sent with json header and fails",
+  "fix_example": "Keep request headers when set, except authorization replacement",
+  "trap": "configured headers only fill headers absent from the request",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "perses/mcp-server",
+    "pr_number": 154,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/perses/mcp-server/pull/154#discussion_r4965287283 at sdk/toolruntime/datasource.go:211.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

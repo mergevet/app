@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-profile-list-skips-read-acl",
+  "bank": "production",
+  "language": "Python",
+  "class": "profile-list-skips-read-acl",
+  "category": "security",
+  "trigger": "readable subset configured but profiles listing returns every profile",
+  "guard_missing": "filter listing to readable profile ids",
+  "root_cause": "Profiles listing returns every profile even when a readable subset is configured",
+  "example": "restricted token lists unreadable profile ids and names",
+  "fix_example": "Filter the listing to readable profile ids",
+  "trap": "api endpoint filters profiles by key permissions",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dmeiser/nextdns-mcp",
+    "pr_number": 103,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/dmeiser/nextdns-mcp/pull/103#discussion_r3532773069 at src/nextdns_mcp/server.py:1024. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/dmeiser/nextdns-mcp/pull/103#discussion_r3532036395 at src/nextdns_mcp/server.py:1024. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/dmeiser/nextdns-mcp/pull/103#discussion_r3531103403 at src/nextdns_mcp/server.py:1024.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pack-export-drops-goal-path-argument",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "pack-export-drops-goal-path-argument",
+  "category": "api-contract",
+  "trigger": "user runs pack export with custom goal path option",
+  "guard_missing": "pass goal path option as third export pack argument",
+  "root_cause": "User runs pack export with a custom goal path option that is never passed",
+  "example": "pack exported without goal document from custom path",
+  "fix_example": "Pass the goal path option as the third export-pack argument",
+  "trap": "export pack reads goal path from state file instead",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Maleick/AutoResearch",
+    "pr_number": 242,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Maleick/AutoResearch/pull/242#discussion_r3219291903 at src/cli-commands.ts:1316.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

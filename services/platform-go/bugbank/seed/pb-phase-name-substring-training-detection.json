@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-phase-name-substring-training-detection",
+  "bank": "production",
+  "language": "Python",
+  "class": "phase-name-substring-training-detection",
+  "category": "data-integrity",
+  "trigger": "training run phase named sft or grpo without method",
+  "guard_missing": "use recorded method or output model instead of substring",
+  "root_cause": "Training run phase named sft or grpo without a method",
+  "example": "sft run with loss readings not shown as training",
+  "fix_example": "Use the recorded method or output model instead of a substring",
+  "trap": "all training phases contain the word train",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bandr-ai/opentrain",
+    "pr_number": 304,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Alex-Hunterz (Apache-2.0); verbatim comment not stored. Source: https://github.com/bandr-ai/opentrain/pull/304#discussion_r5097472642 at src/opentrain/kernel/training_runs.py:63.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-no-space-download-treated-as-success",
+  "bank": "production",
+  "language": "Rust",
+  "class": "no-space-download-treated-as-success",
+  "category": "error-handling",
+  "trigger": "marked offline file larger than free disk reserve",
+  "guard_missing": "return retryable no space error instead of ok false",
+  "root_cause": "Marked offline file is larger than the free disk reserve",
+  "example": "agent downloads and discards sixteen blocks every five seconds",
+  "fix_example": "Return a retryable no-space error instead of ok false",
+  "trap": "cache put clean block reports no space as hard error",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bielxdh3/Rust-TeleFS",
+    "pr_number": 39,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bielxdh3 (MIT); verbatim comment not stored. Source: https://github.com/bielxdh3/Rust-TeleFS/pull/39#discussion_r5075080138 at crates/core/src/volume/offline.rs:171.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

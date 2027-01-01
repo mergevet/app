@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nonexistent-configfile-silent",
+  "bank": "production",
+  "language": "Python",
+  "class": "nonexistent-configfile-silent",
+  "category": "error-handling",
+  "trigger": "config file path does not exist",
+  "guard_missing": "error when config file missing",
+  "root_cause": "Config file path passed on the command line does not exist",
+  "example": "list ignores invalid config path",
+  "fix_example": "Error when the config file is missing",
+  "trap": "missing config file means defaults",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "zeek/package-manager",
+    "pr_number": 234,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bbannier (NOASSERTION); verbatim comment not stored. Source: https://github.com/zeek/package-manager/pull/234#discussion_r3803514159 at zeekpkg/config.py:372.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

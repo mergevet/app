@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-compat-flag-validation-contradicts-help",
+  "bank": "production",
+  "language": "Go",
+  "class": "compat-flag-validation-contradicts-help",
+  "category": "api-contract",
+  "trigger": "user passes compat value like 7.x accepted by help text",
+  "guard_missing": "align validation with compatible mode predicate and help",
+  "root_cause": "User passes a compat value like 7.x that the help text accepts",
+  "example": "valid 7.x flag rejected with invalid argument fatal",
+  "fix_example": "Align validation with the compatible-mode predicate and help",
+  "trap": "compat values always numeric or numeric dot numeric",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "enonic/cli-enonic",
+    "pr_number": 693,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/enonic/cli-enonic/pull/693#discussion_r3914139481 at internal/app/commands/export/import.go:55.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

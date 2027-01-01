@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cutout-side-passes-probe",
+  "bank": "production",
+  "language": "Python",
+  "class": "cutout-side-passes-probe",
+  "category": "data-integrity",
+  "trigger": "one side cuts out after a moment within nine decibels",
+  "guard_missing": "check mute sides from analysis when picking quiet sides",
+  "root_cause": "One side cuts out after a moment within nine decibels",
+  "example": "probe passes cutout side and mix fails without moving track",
+  "fix_example": "Check mute sides from the analysis when picking quiet sides",
+  "trap": "dropped side always exceeds the decibel gap threshold in probe",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mthines/reaper-mcp",
+    "pr_number": 407,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mthines (MIT); verbatim comment not stored. Source: https://github.com/mthines/reaper-mcp/pull/407#discussion_r5109801550 at .claude/skills/clip/scripts/clipvideo/reaper.py:547.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

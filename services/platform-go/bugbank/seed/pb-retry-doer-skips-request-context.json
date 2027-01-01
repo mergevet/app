@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-doer-skips-request-context",
+  "bank": "production",
+  "language": "Go",
+  "class": "retry-doer-skips-request-context",
+  "category": "concurrency",
+  "trigger": "custom httpdoer reads request context not separate parameter",
+  "guard_missing": "attach ctx to request cloned context before call",
+  "root_cause": "Custom HTTPDoer reads the request context, not the separate context parameter",
+  "example": "retry request ignores cancellation when doer uses request context",
+  "fix_example": "Attach ctx to the cloned request context before the call",
+  "trap": "httpdoer interfaces always honored via parameter",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aptos-labs/aptos-go-sdk",
+    "pr_number": 226,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/aptos-labs/aptos-go-sdk/pull/226#discussion_r3329101268 at v2/retry.go:138.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

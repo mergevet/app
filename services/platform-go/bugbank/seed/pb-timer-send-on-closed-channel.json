@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-timer-send-on-closed-channel",
+  "bank": "production",
+  "language": "Go",
+  "class": "timer-send-on-closed-channel",
+  "category": "concurrency",
+  "trigger": "shutdown while timer fires",
+  "guard_missing": "stop timer before closing channel",
+  "root_cause": "Shutdown arrives while the timer fires",
+  "example": "panic sending on closed channel",
+  "fix_example": "Stop the timer before closing the channel",
+  "trap": "closing channel ends timer sender",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sigstore/model-validation-operator",
+    "pr_number": 172,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sampras343 (Apache-2.0); verbatim comment not stored. Source: https://github.com/sigstore/model-validation-operator/pull/172#discussion_r4027349421 at internal/watcher/watcher.go:61.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

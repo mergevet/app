@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-parallel-diff-connects-race-same-cluster",
+  "bank": "production",
+  "language": "Rust",
+  "class": "parallel-diff-connects-race-same-cluster",
+  "category": "concurrency",
+  "trigger": "cross namespace diff runs on cluster not yet connected",
+  "guard_missing": "connect cluster once before joining two reader futures",
+  "root_cause": "Cross-namespace diff runs on a cluster not yet connected",
+  "example": "same cluster diff fails with not connected on first attempt",
+  "fix_example": "Connect the cluster once before joining the two reader futures",
+  "trap": "session connect deduplicates concurrent connecting callers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "karan-vk/Oxikube",
+    "pr_number": 795,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by karan-vk (GPL-3.0); verbatim comment not stored. Source: https://github.com/karan-vk/Oxikube/pull/795#discussion_r4416533276 at crates/app/oxikube_app/src/diff/service.rs:93.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

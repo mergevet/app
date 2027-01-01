@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-surrogate-seeds-independent-across-identical-copies",
+  "bank": "production",
+  "language": "Rust",
+  "class": "surrogate-seeds-independent-across-identical-copies",
+  "category": "data-integrity",
+  "trigger": "bitwise identical z copies seeded with same cell index",
+  "guard_missing": "share transformations across verified identical z copies",
+  "root_cause": "Bitwise-identical z copies are seeded with the same cell index",
+  "example": "surrogate variance reduction attributed to temporal ordering not spatial replication",
+  "fix_example": "Share transformations across verified identical z copies",
+  "trap": "identical z copies are statistically independent samples",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Oichkatzelesfrettschen/gororoba-open",
+    "pr_number": 288,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-2.0); verbatim comment not stored. Source: https://github.com/Oichkatzelesfrettschen/gororoba-open/pull/288#discussion_r4586292028 at crates/gororoba_cli_physics/src/bin/lbm_late_failure_precursor/forecast_null.rs:1354.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

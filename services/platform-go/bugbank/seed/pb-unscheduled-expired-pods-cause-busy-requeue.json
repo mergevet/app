@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unscheduled-expired-pods-cause-busy-requeue",
+  "bank": "production",
+  "language": "Go",
+  "class": "unscheduled-expired-pods-cause-busy-requeue",
+  "category": "concurrency",
+  "trigger": "all expired pods have no node name assigned yet",
+  "guard_missing": "track unscheduled pods and requeue with longer backoff and warning",
+  "root_cause": "All expired pods have no node name assigned yet, so requeue stays busy",
+  "example": "controller requeues every second deleting nothing indefinitely",
+  "fix_example": "Track unscheduled pods and requeue with longer backoff and a warning",
+  "trap": "unscheduled pod status always includes zone for filtering",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "humio/humio-operator",
+    "pr_number": 1051,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by barkardk (Apache-2.0); verbatim comment not stored. Source: https://github.com/humio/humio-operator/pull/1051#discussion_r3748817822 at internal/controller/humiocluster_controller.go:2238.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

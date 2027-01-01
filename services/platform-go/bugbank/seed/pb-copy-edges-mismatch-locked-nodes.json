@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-copy-edges-mismatch-locked-nodes",
+  "bank": "production",
+  "language": "Python",
+  "class": "copy-edges-mismatch-locked-nodes",
+  "category": "concurrency",
+  "trigger": "builder save commits between caller loading pipeline and clone lock",
+  "guard_missing": "remap edges from copy data read under same lock",
+  "root_cause": "Builder save commits between the caller loading the pipeline and the clone lock",
+  "example": "copied pipeline edges reference removed or unremapped node ids",
+  "fix_example": "Remap edges from copy data read under the same lock",
+  "trap": "caller working data always matches latest committed pipeline",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dimagi/open-chat-studio",
+    "pr_number": 5052,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by snopoke (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/dimagi/open-chat-studio/pull/5052#discussion_r4900141370 at apps/pipelines/versioning.py:33.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

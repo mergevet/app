@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-novalue-set-on-missing-key-indexerror",
+  "bank": "production",
+  "language": "Python",
+  "class": "novalue-set-on-missing-key-indexerror",
+  "category": "error-handling",
+  "trigger": "set none for absent metadata key enters add branch and indexes",
+  "guard_missing": "fail fast before appending key when value absent",
+  "root_cause": "Setting None for an absent metadata key enters the add branch and indexes a missing entry",
+  "example": "setting none on new metadata key raises index error mid mutation",
+  "fix_example": "Fail fast before appending when the key value is absent",
+  "trap": "keys pre-created before novalue updates",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "KamitaniLab/bdpy",
+    "pr_number": 134,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/KamitaniLab/bdpy/pull/134#discussion_r3372811378 at bdpy/bdata/metadata.py:132.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

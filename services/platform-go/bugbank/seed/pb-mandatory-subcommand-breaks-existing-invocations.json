@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mandatory-subcommand-breaks-existing-invocations",
+  "bank": "production",
+  "language": "Rust",
+  "class": "mandatory-subcommand-breaks-existing-invocations",
+  "category": "api-contract",
+  "trigger": "deployment template invokes operator binary with only flag arguments",
+  "guard_missing": "provide default run subcommand or update chart template",
+  "root_cause": "Deployment template invokes the operator binary with only flag arguments",
+  "example": "deployed operator exits with parse error after upgrade",
+  "fix_example": "Provide a default run subcommand or update the chart template",
+  "trap": "chart template already passes new run subcommand",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OtowoOrg/Stellar-K8s",
+    "pr_number": 123,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/OtowoOrg/Stellar-K8s/pull/123#discussion_r2727901417 at src/main.rs:22.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

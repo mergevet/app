@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-skill-actions-supersede-save-reply",
+  "bank": "production",
+  "language": "Rust",
+  "class": "skill-actions-supersede-save-reply",
+  "category": "concurrency",
+  "trigger": "user clicks history or delete while skill save in flight",
+  "guard_missing": "ignore other skills actions while cur saving is true",
+  "root_cause": "User clicks history or delete while a skill save is in flight",
+  "example": "skill stays saving and disabled until cancel and reopen",
+  "fix_example": "Ignore other skill actions while cur-saving is true",
+  "trap": "any skills answer clears the saving flag on the view",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nisfeb/lattice",
+    "pr_number": 532,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nisfeb (NOASSERTION); verbatim comment not stored. Source: https://github.com/nisfeb/lattice/pull/532#discussion_r4700602141 at rune-ui/src/lib.rs:19385.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

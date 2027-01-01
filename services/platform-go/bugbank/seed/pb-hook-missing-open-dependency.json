@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hook-missing-open-dependency",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "hook-missing-open-dependency",
+  "category": "ui-state",
+  "trigger": "props.open toggles after mount",
+  "guard_missing": "add props.open to dependency array",
+  "root_cause": "Props.open toggles after the component mounts",
+  "example": "keydown listener not attached or torn down",
+  "fix_example": "Add props.open to the dependency array",
+  "trap": "empty deps effect sees latest props",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "xiduzo/microflow-prototype",
+    "pr_number": 103,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/xiduzo/microflow-prototype/pull/103#discussion_r2601615189 at apps/electron-app/src/render/components/react-flow/nodes/Hotkey.tsx:135.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

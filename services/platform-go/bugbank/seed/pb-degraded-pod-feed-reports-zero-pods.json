@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-degraded-pod-feed-reports-zero-pods",
+  "bank": "production",
+  "language": "Rust",
+  "class": "degraded-pod-feed-reports-zero-pods",
+  "category": "data-integrity",
+  "trigger": "watch budget admits cluster pod feed as degraded metadata",
+  "guard_missing": "treat partial pod resources as unknown not unplaced",
+  "root_cause": "Watch budget admits the cluster pod feed as degraded metadata",
+  "example": "every node shows zero pods when pod feed is degraded",
+  "fix_example": "Treat partial pod resources as unknown, not unplaced",
+  "trap": "degraded feed holds no complete pod objects at all",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "karan-vk/Oxikube",
+    "pr_number": 664,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by karan-vk (GPL-3.0); verbatim comment not stored. Source: https://github.com/karan-vk/Oxikube/pull/664#discussion_r4241779742 at crates/app/oxikube_app/src/store/nodes/lease.rs:114.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

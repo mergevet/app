@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cache-dropped-before-durable-commit",
+  "bank": "production",
+  "language": "Rust",
+  "class": "cache-dropped-before-durable-commit",
+  "category": "data-integrity",
+  "trigger": "later node removal fails after earlier cached entries dropped",
+  "guard_missing": "defer cache removal until after transaction commits durably",
+  "root_cause": "Later node removal fails after earlier cached entries were dropped",
+  "example": "jobs fail with cache file missing after rolled back upload batch",
+  "fix_example": "Defer cache removal until after the transaction commits durably",
+  "trap": "failed commit restores dropped cache blocks from memory",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bielxdh3/Rust-TeleFS",
+    "pr_number": 34,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bielxdh3 (MIT); verbatim comment not stored. Source: https://github.com/bielxdh3/Rust-TeleFS/pull/34#discussion_r5087833149 at crates/core/src/volume/upload_progress.rs:343.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

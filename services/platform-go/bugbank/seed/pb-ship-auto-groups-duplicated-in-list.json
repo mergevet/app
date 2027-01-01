@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ship-auto-groups-duplicated-in-list",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "ship-auto-groups-duplicated-in-list",
+  "category": "ui-state",
+  "trigger": "share groups include per ship auto groups from endpoint",
+  "guard_missing": "exclude ship auto groups and nested groups from perm groups",
+  "root_cause": "Share groups include per-ship auto groups from the endpoint",
+  "example": "ship auto group shown twice and clicking none unshares it silently",
+  "fix_example": "Exclude ship auto groups and nested groups from permission groups",
+  "trap": "share groups endpoint omits per ship auto groups from its list",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nisfeb/lattice",
+    "pr_number": 537,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nisfeb (NOASSERTION); verbatim comment not stored. Source: https://github.com/nisfeb/lattice/pull/537#discussion_r4727983886 at ui-src/lattice/66-share.js:574.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

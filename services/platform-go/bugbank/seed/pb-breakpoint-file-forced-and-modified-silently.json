@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-breakpoint-file-forced-and-modified-silently",
+  "bank": "production",
+  "language": "Python",
+  "class": "breakpoint-file-forced-and-modified-silently",
+  "category": "data-integrity",
+  "trigger": "user runs debugger without breakpoint option after earlier session",
+  "guard_missing": "make breakpoint file optional and warn before modifying default",
+  "root_cause": "Debugger run without a breakpoint option after an earlier session modifies the default file",
+  "example": "previous breakpoint file rewritten without user noticing on new session",
+  "fix_example": "Make the breakpoint file optional and warn before modifying the default",
+  "trap": "debugger refuses to start when no breakpoint file given",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cse-cst/spartacus",
+    "pr_number": 35,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by pg-cse (GPL-2.0); verbatim comment not stored. Source: https://github.com/cse-cst/spartacus/pull/35#discussion_r237062404 at Debugger.py:117.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

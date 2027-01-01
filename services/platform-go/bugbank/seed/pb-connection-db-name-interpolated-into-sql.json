@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-connection-db-name-interpolated-into-sql",
+  "bank": "production",
+  "language": "Go",
+  "class": "connection-db-name-interpolated-into-sql",
+  "category": "security",
+  "trigger": "connection string database name contains quote characters",
+  "guard_missing": "parameterize schema and table name placeholders in query",
+  "root_cause": "Connection string database name containing quotes is interpolated into SQL",
+  "example": "malicious db name executes injected sql statement",
+  "fix_example": "Parameterize schema and table name placeholders in the query",
+  "trap": "db name always plain identifier from operator config",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "huangsam/hotspot",
+    "pr_number": 18,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/huangsam/hotspot/pull/18#discussion_r2546166836 at internal/iocache/cache_store.go:277.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-view-iterates-all-proposals",
+  "bank": "production",
+  "language": "Rust",
+  "class": "view-iterates-all-proposals",
+  "category": "resource-lifecycle",
+  "trigger": "large proposal set view call",
+  "guard_missing": "bound iteration or paginate",
+  "root_cause": "View call runs over a large proposal set",
+  "example": "out of gas error on view",
+  "fix_example": "Bound the iteration or paginate",
+  "trap": "view methods do not consume gas",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "near-ndc/voting-v1",
+    "pr_number": 128,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by robert-zaremba (NOASSERTION); verbatim comment not stored. Source: https://github.com/near-ndc/voting-v1/pull/128#discussion_r1376070829 at voting_body/src/view.rs:124.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

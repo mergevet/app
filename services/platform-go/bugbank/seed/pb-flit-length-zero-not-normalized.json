@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-flit-length-zero-not-normalized",
+  "bank": "production",
+  "language": "Rust",
+  "class": "flit-length-zero-not-normalized",
+  "category": "api-contract",
+  "trigger": "flit mode tlp arrives with length field value zero",
+  "guard_missing": "normalize length zero to one thousand twenty four dwords",
+  "root_cause": "FLIT-mode TLP arrives with a length field value of zero",
+  "example": "payload size calculated as zero for full length flit tlp",
+  "fix_example": "Normalize length zero to one thousand twenty-four dwords",
+  "trap": "length field zero in flit header means no payload data",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mmpg-x86/rust_tlplib",
+    "pr_number": 16,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/mmpg-x86/rust_tlplib/pull/16#discussion_r2936157316 at src/lib.rs:890.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

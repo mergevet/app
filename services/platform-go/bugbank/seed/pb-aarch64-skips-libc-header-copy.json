@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-aarch64-skips-libc-header-copy",
+  "bank": "production",
+  "language": "Rust",
+  "class": "aarch64-skips-libc-header-copy",
+  "category": "error-handling",
+  "trigger": "aarch64 build compiles dependency using cc or bindgen",
+  "guard_missing": "copy arch specific include dir for aarch64 as well",
+  "root_cause": "aarch64 build compiles a dependency using cc or bindgen",
+  "example": "c dependency fails missing stdio h on aarch64 target",
+  "fix_example": "Copy the arch-specific include dir for aarch64 as well",
+  "trap": "aarch64 sysroot relies on system libc headers from host",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hyperlight-dev/cargo-hyperlight",
+    "pr_number": 32,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/hyperlight-dev/cargo-hyperlight/pull/32#discussion_r3312709715 at src/toolchain.rs:104.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

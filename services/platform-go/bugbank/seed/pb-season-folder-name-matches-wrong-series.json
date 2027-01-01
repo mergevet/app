@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-season-folder-name-matches-wrong-series",
+  "bank": "production",
+  "language": "Rust",
+  "class": "season-folder-name-matches-wrong-series",
+  "category": "data-integrity",
+  "trigger": "torrent sits in season folder and series id is empty",
+  "guard_missing": "match season folder only under its own show folder",
+  "root_cause": "Torrent sits in a season folder and the series id is empty",
+  "example": "torrent for moon garden linked to quiet harbor season folder",
+  "fix_example": "Match a season folder only under its own show folder",
+  "trap": "season folder name alone uniquely identifies the series",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "marcusbandit/Anibeam",
+    "pr_number": 2305,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by marcusbandit (GPL-3.0); verbatim comment not stored. Source: https://github.com/marcusbandit/Anibeam/pull/2305#discussion_r5112355388 at crates/host/src/targets.rs:650.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-composite-mode-lacks-metrics-metadata",
+  "bank": "production",
+  "language": "Go",
+  "class": "composite-mode-lacks-metrics-metadata",
+  "category": "api-contract",
+  "trigger": "metrics output rendered for composite mode via all scoring modes list",
+  "guard_missing": "exclude composites from scoring metadata list or load composite definitions",
+  "root_cause": "Metrics output for composite mode is rendered via the all-scoring-modes list",
+  "example": "composite metrics row shows empty purpose and hot default weights",
+  "fix_example": "Exclude composites from the scoring metadata list or load composite definitions",
+  "trap": "composites yaml merged into scoring config metadata loader",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "huangsam/hotspot",
+    "pr_number": 58,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/huangsam/hotspot/pull/58#discussion_r3208346897 at schema/constants.go:85.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

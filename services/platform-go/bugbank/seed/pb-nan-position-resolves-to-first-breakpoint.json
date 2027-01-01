@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nan-position-resolves-to-first-breakpoint",
+  "bank": "production",
+  "language": "Python",
+  "class": "nan-position-resolves-to-first-breakpoint",
+  "category": "data-integrity",
+  "trigger": "nan address position passed to bisect returns index zero",
+  "guard_missing": "reject non-finite positions before named lookup",
+  "root_cause": "NaN address position passed to bisect returns index zero, selecting the first breakpoint",
+  "example": "missing measurement position reads wrong series silently",
+  "fix_example": "Reject non-finite positions before the named lookup",
+  "trap": "address positions validated by caller always finite",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "DHI/mikeio1d",
+    "pr_number": 256,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/DHI/mikeio1d/pull/256#discussion_r4142472208 at src/mikeio1d/network/_naming.py:142.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

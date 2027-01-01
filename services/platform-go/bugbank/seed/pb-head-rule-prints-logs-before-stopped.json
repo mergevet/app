@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-head-rule-prints-logs-before-stopped",
+  "bank": "production",
+  "language": "Go",
+  "class": "head-rule-prints-logs-before-stopped",
+  "category": "ui-state",
+  "trigger": "execution fails within first head lines then periodic logs printed",
+  "guard_missing": "move stopped next rule before head rule",
+  "root_cause": "Execution fails within the first head lines, then periodic logs are still printed",
+  "example": "failed plan excerpt mixes unrelated periodic applyinator logs",
+  "fix_example": "Move the stopped next-rule before the head rule",
+  "trap": "log gather script emits stopped marker last always",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rancher/rancher-ai-mcp",
+    "pr_number": 222,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rancher/rancher-ai-mcp/pull/222#discussion_r4699033381 at pkg/toolsets/provisioning/investigate_failed_provisioning_plan_application.go:370.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

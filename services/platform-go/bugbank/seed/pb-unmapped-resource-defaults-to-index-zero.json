@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unmapped-resource-defaults-to-index-zero",
+  "bank": "production",
+  "language": "Go",
+  "class": "unmapped-resource-defaults-to-index-zero",
+  "category": "error-handling",
+  "trigger": "resource missing from map returns zero value application index",
+  "guard_missing": "check lookup ok and panic or error on missing",
+  "root_cause": "Missing map entry returns the zero application index instead of failing",
+  "example": "new permission resource silently granted as application access",
+  "fix_example": "Check the lookup result and panic or error when missing",
+  "trap": "init panics for every resource in list",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OrcaCD/orca-cd",
+    "pr_number": 702,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by timokoessler (MIT); verbatim comment not stored. Source: https://github.com/OrcaCD/orca-cd/pull/702#discussion_r4994156046 at backend/internal/hub/rbac/permissions.go:294.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-deleted-pod-status-not-cleared",
+  "bank": "production",
+  "language": "Go",
+  "class": "deleted-pod-status-not-cleared",
+  "category": "resource-lifecycle",
+  "trigger": "ready TLS pod deleted with unchanged secret",
+  "guard_missing": "clear connection status before requeuing",
+  "root_cause": "Ready TLS pod is deleted with an unchanged secret",
+  "example": "old endpoint advertised throughout termination",
+  "fix_example": "Clear connection status before requeuing",
+  "trap": "secret match proves pod still exists",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "seatgeek/buildkit-operator",
+    "pr_number": 175,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/seatgeek/buildkit-operator/pull/175#discussion_r4486788304 at internal/controllers/buildkit/reconciler.go:129. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/seatgeek/buildkit-operator/pull/175#discussion_r4495281907 at internal/controllers/buildkit/reconciler.go:273.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

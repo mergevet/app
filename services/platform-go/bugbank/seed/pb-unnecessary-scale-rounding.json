@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unnecessary-scale-rounding",
+  "bank": "production",
+  "language": "Python",
+  "class": "unnecessary-scale-rounding",
+  "category": "data-integrity",
+  "trigger": "value multiplied then divided by powers of ten",
+  "guard_missing": "cancel units in algebra before computing",
+  "root_cause": "Value is multiplied then divided by powers of ten, losing precision",
+  "example": "rounding errors in converted values",
+  "fix_example": "Cancel units in algebra before computing",
+  "trap": "multiply then divide is exact",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openego/eDisGo",
+    "pr_number": 411,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by birgits (AGPL-3.0); verbatim comment not stored. Source: https://github.com/openego/eDisGo/pull/411#discussion_r1696612067 at edisgo/tools/tools.py:231.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

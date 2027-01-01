@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-all-pairs-stop-races-shutdown",
+  "bank": "production",
+  "language": "Rust",
+  "class": "all-pairs-stop-races-shutdown",
+  "category": "concurrency",
+  "trigger": "all pairs stop run after pair count guard is lifted",
+  "guard_missing": "send one shutdown request instead of iterating pairs",
+  "root_cause": "All-pairs stop runs after the pair count guard is lifted",
+  "example": "second pair request fails after first shutdown stops daemon",
+  "fix_example": "Send one shutdown request instead of iterating pairs",
+  "trap": "daemon handles stop control command per selected folder pair",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "osirison/proton-drive-sync-engine",
+    "pr_number": 409,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/osirison/proton-drive-sync-engine/pull/409#discussion_r4053637730 at src/bin/proton-sync.rs:411.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

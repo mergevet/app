@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-conf-check-not-trimmed-before-compare",
+  "bank": "production",
+  "language": "Python",
+  "class": "conf-check-not-trimmed-before-compare",
+  "category": "error-handling",
+  "trigger": "spark conf value has spaces around true string",
+  "guard_missing": "strip value and run check before table creation loop",
+  "root_cause": "Spark conf value has spaces around the true string",
+  "example": "legacy partition setting enabled while check passes and analyze fails later",
+  "fix_example": "Strip the value and run the check before the table creation loop",
+  "trap": "spark normalizes surrounding spaces in config values",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NVIDIA/cudf-spark-benchmarks",
+    "pr_number": 295,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gerashegalov (Apache-2.0); verbatim comment not stored. Source: https://github.com/NVIDIA/cudf-spark-benchmarks/pull/295#discussion_r4328913963 at nds/nds_power.py:106.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

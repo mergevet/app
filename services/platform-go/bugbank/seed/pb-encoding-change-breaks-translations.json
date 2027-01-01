@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-encoding-change-breaks-translations",
+  "bank": "production",
+  "language": "Python",
+  "class": "encoding-change-breaks-translations",
+  "category": "data-integrity",
+  "trigger": "import translations with accented characters",
+  "guard_missing": "keep windows-1252 or fix accent encoding",
+  "root_cause": "Translations with accented characters are imported under the new encoding",
+  "example": "French and German translations garbled",
+  "fix_example": "Keep windows-1252 or fix accent encoding",
+  "trap": "UTF-8 reads windows-1252 files fine",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OCA/intrastat-extrastat",
+    "pr_number": 255,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by luc-demeyer (AGPL-3.0); verbatim comment not stored. Source: https://github.com/OCA/intrastat-extrastat/pull/255#discussion_r1583122353 at intrastat_product_hscodes_import/wizards/intrastat_hscodes_import_installer.py:83.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sync-channel-nine-rejected-by-range",
+  "bank": "production",
+  "language": "Rust",
+  "class": "sync-channel-nine-rejected-by-range",
+  "category": "api-contract",
+  "trigger": "device config configures sync channel as channel nine",
+  "guard_missing": "allow channel nine in row local channel range check",
+  "root_cause": "Device config configures the sync channel as channel nine",
+  "example": "assertion rejects valid sync channel nine configuration",
+  "fix_example": "Allow channel nine in the row-local channel range check",
+  "trap": "sync channel always configured as channel zero in device section",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "moonshot-nagayama-pj/tdc_toolkit",
+    "pr_number": 35,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by auspicacious (NOASSERTION); verbatim comment not stored. Source: https://github.com/moonshot-nagayama-pj/tdc_toolkit/pull/35#discussion_r2390148914 at src/multiharp/device.rs:384.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

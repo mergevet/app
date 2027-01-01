@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-never-union-defeats-default",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "never-union-defeats-default",
+  "category": "api-contract",
+  "trigger": "overrides option provided to prepareForReuse",
+  "guard_missing": "remove never constraint from union",
+  "root_cause": "Overrides option is provided to prepareForReuse",
+  "example": "default false not applied to undefined",
+  "fix_example": "Remove the never constraint from the union",
+  "trap": "destructuring default fills never branch",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "apollographql/apollo-client-integrations",
+    "pr_number": 536,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/apollographql/apollo-client-integrations/pull/536#discussion_r2662246807 at packages/client-react-streaming/src/transportedQueryRef.ts:128.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-electional-params-class-header-removed",
+  "bank": "production",
+  "language": "Python",
+  "class": "electional-params-class-header-removed",
+  "category": "api-contract",
+  "trigger": "api server module imported after inserting goetia endpoint",
+  "guard_missing": "restore electional params class line above its fields",
+  "root_cause": "API server module loses the ElectionalParams class header above its fields",
+  "example": "electional params fields left dangling at module scope breaking model",
+  "fix_example": "Restore the ElectionalParams class line above its fields",
+  "trap": "fields remain valid inside preceding endpoint function",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kentang2017/kinastro",
+    "pr_number": 522,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/kentang2017/kinastro/pull/522#discussion_r3366780635 at api_server.py:1322.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

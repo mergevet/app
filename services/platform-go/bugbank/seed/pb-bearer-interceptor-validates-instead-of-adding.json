@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-bearer-interceptor-validates-instead-of-adding",
+  "bank": "production",
+  "language": "Rust",
+  "class": "bearer-interceptor-validates-instead-of-adding",
+  "category": "security",
+  "trigger": "client interceptor requires existing authorization header instead of inserting",
+  "guard_missing": "insert bearer header on outbound requests from shared secret",
+  "root_cause": "Client interceptor requires an existing Authorization header instead of inserting the bearer token",
+  "example": "cluster join fails locally with missing authorization header",
+  "fix_example": "Insert the bearer header on outbound requests from the shared secret",
+  "trap": "interceptor also checks credentials and fails locally",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rustfs/metadb",
+    "pr_number": 9,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rustfs/metadb/pull/9#discussion_r4585337882 at crates/metadb-server/src/lib.rs:922.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

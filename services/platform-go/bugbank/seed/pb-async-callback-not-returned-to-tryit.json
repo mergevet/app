@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-async-callback-not-returned-to-tryit",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "async-callback-not-returned-to-tryit",
+  "category": "api-contract",
+  "trigger": "fetch call rejects asynchronously after send by fetch returns",
+  "guard_missing": "return fetch promise to tryit or use catch handler",
+  "root_cause": "Fetch call rejects asynchronously after the send-by-fetch returns",
+  "example": "data report helper reports success though request failed",
+  "fix_example": "Return the fetch promise to tryit or attach a catch handler",
+  "trap": "fetch throws synchronously on network failure",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "RongDuJiKsp/napflow",
+    "pr_number": 35,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/RongDuJiKsp/napflow/pull/35#discussion_r3159704449 at apps/web/utils/data-report/client/index.ts:22. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/RongDuJiKsp/napflow/pull/35#discussion_r3154465844 at apps/web/utils/data-report/client/index.ts:15.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

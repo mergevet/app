@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-trapped-worker-reused-without-fallback",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "trapped-worker-reused-without-fallback",
+  "category": "security",
+  "trigger": "wasm variant pinned by query param and worker traps during parse",
+  "guard_missing": "discard worker on trap regardless of fallback mode",
+  "root_cause": "WASM variant pinned by query param traps during parse, and the worker is reused",
+  "example": "next file inherits corrupted state and allocations from crashed worker",
+  "fix_example": "Discard the worker on trap regardless of fallback mode",
+  "trap": "worker recycled when memory growth below threshold is safe",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "dsafdsaf132/wasm-gerber-viewer",
+    "pr_number": 112,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dsafdsaf132 (MIT); verbatim comment not stored. Source: https://github.com/dsafdsaf132/wasm-gerber-viewer/pull/112#discussion_r4177440338 at js/core/viewer.js:855.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

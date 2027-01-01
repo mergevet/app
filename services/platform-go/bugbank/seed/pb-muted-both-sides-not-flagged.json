@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-muted-both-sides-not-flagged",
+  "bank": "production",
+  "language": "Python",
+  "class": "muted-both-sides-not-flagged",
+  "category": "data-integrity",
+  "trigger": "both sides of a doubled part go mute in mix",
+  "guard_missing": "mark part dropped when all sides are quiet",
+  "root_cause": "Both sides of a doubled part go mute in the mix",
+  "example": "render exits zero and mp3 lacks doubled part",
+  "fix_example": "Mark the part dropped when all sides are quiet",
+  "trap": "quiet sides set alone flags a part whose sides are all mute",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mthines/reaper-mcp",
+    "pr_number": 407,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mthines (MIT); verbatim comment not stored. Source: https://github.com/mthines/reaper-mcp/pull/407#discussion_r5109494419 at .claude/skills/clip/scripts/clipvideo/reaper.py:422.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

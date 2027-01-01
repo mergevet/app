@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-add-all-skips-initramfs-regeneration",
+  "bank": "production",
+  "language": "Go",
+  "class": "add-all-skips-initramfs-regeneration",
+  "category": "data-integrity",
+  "trigger": "partition customization on image with pre generated initrd skips dracut rebuild",
+  "guard_missing": "force initramfs regeneration after kernel or verity changes",
+  "root_cause": "Partition customization on an image with a pre-generated initrd skips the dracut rebuild",
+  "example": "stale initramfs contents after overlay or verity customization",
+  "fix_example": "Force initramfs regeneration after kernel or verity changes",
+  "trap": "add all option guarantees initramfs regeneration",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "microsoft/azure-linux-image-tools",
+    "pr_number": 1041,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/microsoft/azure-linux-image-tools/pull/1041#discussion_r4937236431 at toolkit/tools/pkg/imagecustomizerlib/distrohandler_fedora.go:315.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

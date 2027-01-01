@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-context-hook-silently-noop-without-provider",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "context-hook-silently-noop-without-provider",
+  "category": "error-handling",
+  "trigger": "component calls hook outside provider and setter becomes noop",
+  "guard_missing": "throw descriptive error when context value missing",
+  "root_cause": "Component calls the hook outside its provider, so the setter becomes a noop",
+  "example": "state update ignored silently when provider omitted",
+  "fix_example": "Throw a descriptive error when the context value is missing",
+  "trap": "hooks not exported outside internal scope",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "RongDuJiKsp/napflow",
+    "pr_number": 29,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/RongDuJiKsp/napflow/pull/29#discussion_r3051543406 at apps/web/utils/react-wrap.tsx:9.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

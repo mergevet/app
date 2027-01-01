@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cli-main-catches-only-notfound",
+  "bank": "production",
+  "language": "Python",
+  "class": "cli-main-catches-only-notfound",
+  "category": "error-handling",
+  "trigger": "missing csv columns raise valueerror uncaught in script main",
+  "guard_missing": "catch valueerror and importerror return exit code one",
+  "root_cause": "Missing CSV columns raise ValueError uncaught in the CLI main function",
+  "example": "evaluate script prints traceback instead of clear message",
+  "fix_example": "Catch ValueError and ImportError and return exit code one",
+  "trap": "top-level wrapper catches every exception",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aistairc/aiaccel",
+    "pr_number": 515,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/aistairc/aiaccel/pull/515#discussion_r3143431460 at aiaccel/hpo/modelbridge/evaluate.py:136.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

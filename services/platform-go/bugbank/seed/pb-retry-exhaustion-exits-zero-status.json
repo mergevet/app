@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-exhaustion-exits-zero-status",
+  "bank": "production",
+  "language": "Go",
+  "class": "retry-exhaustion-exits-zero-status",
+  "category": "error-handling",
+  "trigger": "polling gives up after max retries and calls os exit zero",
+  "guard_missing": "return non-zero exit status and propagate error",
+  "root_cause": "Polling gives up after the maximum retries and exits with zero status",
+  "example": "ciscripts pass despite lost server connection during deploy",
+  "fix_example": "Return a non-zero exit status and propagate the error",
+  "trap": "caller converts result to failure independently",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "enonic/cli-enonic",
+    "pr_number": 653,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/enonic/cli-enonic/pull/653#discussion_r2994304822 at internal/app/commands/common/task.go:172.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

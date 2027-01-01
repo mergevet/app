@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-split-child-join-without-snapshot",
+  "bank": "production",
+  "language": "Rust",
+  "class": "split-child-join-without-snapshot",
+  "category": "data-integrity",
+  "trigger": "joining existing split child receives log replay without snapshot",
+  "guard_missing": "require complete snapshot transfer before promoting joining replica",
+  "root_cause": "Joining existing split child receives log replay without a snapshot",
+  "example": "replica promoted with missing inherited keys and wrong range version",
+  "fix_example": "Require complete snapshot transfer before promoting the joining replica",
+  "trap": "log replay reconstructs keys seeded directly into sstables at index zero",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rustfs/metadb",
+    "pr_number": 9,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/rustfs/metadb/pull/9#discussion_r4585337714 at crates/metadb-cluster/src/cell_manager.rs:392.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

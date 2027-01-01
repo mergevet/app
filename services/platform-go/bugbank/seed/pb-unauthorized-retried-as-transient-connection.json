@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unauthorized-retried-as-transient-connection",
+  "bank": "production",
+  "language": "Go",
+  "class": "unauthorized-retried-as-transient-connection",
+  "category": "error-handling",
+  "trigger": "http 401 retried as transient then reported as lost connection",
+  "guard_missing": "distinguish authentication failure from network retry exhaustion",
+  "root_cause": "Retry loop treats repeated 401 Unauthorized responses as transient failures and reports lost connection",
+  "example": "wrong credentials produce ten retries then lost connection message",
+  "fix_example": "Distinguish authentication failures from exhausted network retries and surface the 401 error",
+  "trap": "server returns 401 transiently by design",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "enonic/cli-enonic",
+    "pr_number": 653,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/enonic/cli-enonic/pull/653#discussion_r2994304802 at internal/app/commands/common/task.go:173.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

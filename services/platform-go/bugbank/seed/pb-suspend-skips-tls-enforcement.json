@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-suspend-skips-tls-enforcement",
+  "bank": "production",
+  "language": "Go",
+  "class": "suspend-skips-tls-enforcement",
+  "category": "security",
+  "trigger": "tenant suspends plaintext instance before TLS",
+  "guard_missing": "enforce TLS independently of suspension",
+  "root_cause": "Tenant suspends a plaintext instance before TLS",
+  "example": "unauthenticated builds still accepted",
+  "fix_example": "Enforce TLS independently of suspension",
+  "trap": "webhook blocks metadata-only suspend",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "seatgeek/buildkit-operator",
+    "pr_number": 175,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/seatgeek/buildkit-operator/pull/175#discussion_r4497035996 at internal/controllers/buildkit/reconciler.go:517.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

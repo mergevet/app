@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-injector-opening-iteration-budget",
+  "bank": "production",
+  "language": "Rust",
+  "class": "injector-opening-iteration-budget",
+  "category": "data-integrity",
+  "trigger": "seventeen or more injectors open in one step",
+  "guard_missing": "handle multiple openings in one Newton iteration",
+  "root_cause": "Seventeen or more injectors open in one step exceed the iteration budget",
+  "example": "step exhausts twenty iteration budget",
+  "fix_example": "Handle multiple openings in one Newton iteration",
+  "trap": "one opening per iteration is fine",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sergeyfarin/ressim",
+    "pr_number": 310,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sergeyfarin (AGPL-3.0); verbatim comment not stored. Source: https://github.com/sergeyfarin/ressim/pull/310#discussion_r5085521400 at src/lib/ressim/src/compositional/newton.rs:1312.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

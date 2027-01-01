@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-request-context-not-propagated-to-lookup",
+  "bank": "production",
+  "language": "Go",
+  "class": "request-context-not-propagated-to-lookup",
+  "category": "concurrency",
+  "trigger": "canceled call keeps waiting for perses lookup requests",
+  "guard_missing": "propagate handler context through resolver into http requests",
+  "root_cause": "Canceled call keeps waiting for Perses lookup requests because handler context is not propagated",
+  "example": "timed out tool call still occupies handler until lookup finishes",
+  "fix_example": "Propagate the handler context through the resolver into HTTP requests",
+  "trap": "http client timeout bounds every lookup",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "perses/mcp-server",
+    "pr_number": 154,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/perses/mcp-server/pull/154#discussion_r4828986618 at sdk/runtime/runtime.go:129.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

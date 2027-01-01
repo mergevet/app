@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-optional-import-fallback-type-mismatch",
+  "bank": "production",
+  "language": "Python",
+  "class": "optional-import-fallback-type-mismatch",
+  "category": "api-contract",
+  "trigger": "strict type check analyzes optional dependency fallback assignments",
+  "guard_missing": "annotate symbols as any before try or ignore assignment",
+  "root_cause": "Strict type check analyzes optional-dependency fallback assignments",
+  "example": "mypy ci job fails on incompatible assignment in fallback",
+  "fix_example": "Annotate symbols as any before the try or ignore the assignment",
+  "trap": "mypy excludes optional dependency modules from checks",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "aistairc/aiaccel",
+    "pr_number": 515,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/aistairc/aiaccel/pull/515#discussion_r3143431453 at aiaccel/modelbridge/apps/fit_model.py:47.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

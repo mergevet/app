@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-truncated-cache-blob-not-redownloaded",
+  "bank": "production",
+  "language": "Go",
+  "class": "truncated-cache-blob-not-redownloaded",
+  "category": "data-integrity",
+  "trigger": "interrupted cache write leaves truncated blob returning unexpected eof",
+  "guard_missing": "treat unexpected eof like digest mismatch and refetch",
+  "root_cause": "Interrupted cache write leaves a truncated blob that returns unexpected EOF",
+  "example": "furyctl fails every run until cache directory manually deleted",
+  "fix_example": "Treat unexpected EOF like a digest mismatch and refetch",
+  "trap": "cache blobs always complete before use",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "sighupio/furyctl",
+    "pr_number": 837,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by marcopaggioro (Apache-2.0); verbatim comment not stored. Source: https://github.com/sighupio/furyctl/pull/837#discussion_r5014483554 at internal/x/go-getter/oci_getter.go:189.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-type-netting-hides-positive-balance",
+  "bank": "production",
+  "language": "Python",
+  "class": "type-netting-hides-positive-balance",
+  "category": "data-integrity",
+  "trigger": "two credit card accounts with one positive and one negative balance",
+  "guard_missing": "classify assets and liabilities per individual account",
+  "root_cause": "Two credit card accounts with one positive and one negative balance",
+  "example": "positive account balance hidden from assets by type netting",
+  "fix_example": "Classify assets and liabilities per individual account",
+  "trap": "account type totals have one consistent sign across accounts",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "rohitdash08/FinMind",
+    "pr_number": 1085,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/rohitdash08/FinMind/pull/1085#discussion_r3318673310 at packages/backend/app/services/accounts.py:79.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

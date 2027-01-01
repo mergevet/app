@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-client-mode-bypasses-remote-proxy",
+  "bank": "production",
+  "language": "Go",
+  "class": "client-mode-bypasses-remote-proxy",
+  "category": "api-contract",
+  "trigger": "client mode config creates local provider instance instead of proxy",
+  "guard_missing": "exclude client mode from local provider creation branch",
+  "root_cause": "Client-mode config creates a local provider instance instead of the remote proxy",
+  "example": "client initialization fails when synced metadata omits local secrets",
+  "fix_example": "Exclude client mode from the local provider creation branch",
+  "trap": "client mode remote proxy branch handles unsupported providers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "thand-io/agent",
+    "pr_number": 331,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-01T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/thand-io/agent/pull/331#discussion_r3254263528 at internal/config/providers.go:506.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}
