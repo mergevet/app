@@ -342,6 +342,9 @@ class ContextSnippet:
     tokens: int
     truncated: bool
     symbol: str = ""
+    # Head-side line the window centers on when the snippet must shrink
+    # again at fill time.
+    anchor_line: int | None = None
 
 
 @dataclasses.dataclass(frozen=True)
@@ -447,6 +450,9 @@ class _Cand:
     tokens: int
     truncated: bool
     symbol: str = ""
+    # Head-side line the window centers on when the snippet must shrink
+    # again at fill time.
+    anchor_line: int | None = None
 
 
 def _language_for_path(path: str) -> str:
@@ -709,10 +715,13 @@ def _new_entry(path: str | None) -> dict[str, Any]:
 
 def _read_source(abs_path: str, config: RepoContextConfig) -> str | None:
     try:
-        with open(abs_path, "r", encoding="utf-8", errors="replace") as fh:
-            return fh.read(config.max_file_bytes + 1)
+        with open(abs_path, "rb") as fh:
+            raw = fh.read(config.max_file_bytes + 1)
     except OSError:
         return None
+    # The byte cap is enforced before any decoding: a multibyte file could
+    # otherwise decode past the intended limit.
+    return raw.decode("utf-8", "replace")
 
 
 def _is_inside_root(abs_path: str, root: str) -> bool:
@@ -1074,12 +1083,13 @@ def _scan_repository(
             if os.path.islink(abs_path):
                 # A symlink whose target resolves outside the repository
                 # must not become a read path: repo data never selects what
-                # leaves the checkout (CWE-22).
+                # leaves the checkout (CWE-22). Compare canonical paths:
+                # the root itself may be reached through a symlinked path.
                 try:
                     resolved = os.path.realpath(abs_path)
                 except OSError:
                     resolved = abs_path
-                if not resolved.startswith(root.rstrip(os.sep) + os.sep):
+                if not resolved.startswith(os.path.realpath(root).rstrip(os.sep) + os.sep):
                     warn(f"symlink escapes repository root, skipped: {rel}")
                     continue
             if _language_for_path(rel) == "text":
@@ -1153,11 +1163,11 @@ def _change_anchors(entry: _ChangedEntry) -> list[int]:
     anchors = set(_added_lines(entry))
     total = len(entry.lines)
     for hunk in entry.file.hunks:
-        if hunk.added_lines:
-            continue
-        if hunk.removed_count:
-            anchor = hunk.removed_anchor or hunk.new_start
-            anchors.add(min(max(anchor, 1), max(total, 1)))
+        if hunk.removed_count and hunk.removed_anchor:
+            # A hunk that both adds and removes lines may move code out of
+            # one position and into another; the removal position anchors
+            # the changed region too.
+            anchors.add(min(max(hunk.removed_anchor, 1), max(total, 1)))
     return sorted(a for a in anchors if 1 <= a <= total)
 
 
@@ -1470,6 +1480,17 @@ def _make_cand(
                     lo -= 1
                     used += left
             cut = "\n".join(body_lines[lo:hi])
+            # The grown window can still exceed the character budget by a
+            # line; drop a line at the far edge (away from the anchor),
+            # never the anchor side.
+            while cut and len(cut) > config.max_snippet_tokens * _TOKEN_CHARS and len(body_lines) > 1:
+                if lo < center:
+                    lo += 1
+                elif hi - 1 > center and hi > 1:
+                    hi -= 1
+                else:
+                    break
+                cut = "\n".join(body_lines[lo:hi])
             start = start + lo
         else:
             cut = _cut_text(content, config.max_snippet_tokens * _TOKEN_CHARS)
@@ -1496,6 +1517,7 @@ def _make_cand(
         tokens=tokens,
         truncated=truncated,
         symbol=symbol,
+        anchor_line=min(anchors) if anchors else None,
     )
 
 
@@ -1516,12 +1538,14 @@ def _code_candidates(entries: list[_ChangedEntry], config: RepoContextConfig) ->
                 cands.append(cand)
             continue
         regions = _group_regions(entry.defs, added, total, _REGION_FALLBACK_PAD)
-        anchor_tuple = tuple(added)
         for start, end, name in regions:
+            # A window centers on the anchors of THIS region; an anchor from
+            # another region would drag the cut towards unrelated code.
+            region_anchors = tuple(a for a in added if start <= a <= end)
             cand = _make_cand(
                 "code", "changed_region", f.path, start, end,
                 _slice_lines(lines, start, end), name, config,
-                anchors=anchor_tuple,
+                anchors=region_anchors,
             )
             if cand:
                 cands.append(cand)
@@ -1670,6 +1694,53 @@ def _context_candidates(
     return ordered
 
 
+def _fill_window(cand: _Cand, budget_chars: int) -> str:
+    """Shrink a candidate to *budget_chars*, keeping its change anchor.
+
+    A second cut at fill time must not discard the lines the diff touched:
+    when the candidate carries an anchor, grow a line window around it
+    (same shape as the _make_cand cut) instead of slicing from the top.
+    """
+    content = cand.content
+    if len(content) <= budget_chars:
+        return content
+    if cand.anchor_line is None:
+        cut = _cut_text(content, budget_chars)
+        newline = cut.rfind("\n")
+        if newline > 0:
+            cut = cut[:newline]
+        return cut
+    body_lines = content.split("\n")
+    center = min(
+        max(cand.anchor_line - cand.start_line, 0), max(len(body_lines) - 1, 0)
+    )
+    lo = center
+    hi = center + 1
+    used = len(body_lines[center].encode("utf-8", "surrogatepass")) if center < len(body_lines) else 0
+    while (lo > 0 or hi < len(body_lines)) and used < budget_chars:
+        left = len(body_lines[lo - 1].encode("utf-8", "surrogatepass")) + 1 if lo > 0 else budget_chars + 1
+        right = len(body_lines[hi].encode("utf-8", "surrogatepass")) + 1 if hi < len(body_lines) else budget_chars + 1
+        if left <= right and lo > 0:
+            lo -= 1
+            used += left
+        elif hi < len(body_lines):
+            hi += 1
+            used += right
+        else:
+            lo -= 1
+            used += left
+    cut = "\n".join(body_lines[lo:hi])
+    while cut and len(cut) > budget_chars and len(body_lines) > 1:
+        if lo < center:
+            lo += 1
+        elif hi - 1 > center and hi > 1:
+            hi -= 1
+        else:
+            break
+        cut = "\n".join(body_lines[lo:hi])
+    return cut
+
+
 def _fill(
     cands: list[_Cand], half_tokens: int
 ) -> tuple[tuple[ContextSnippet, ...], int, int]:
@@ -1697,10 +1768,7 @@ def _fill(
             )
             used += cand.tokens
             continue
-        content = _cut_text(cand.content, remaining * _TOKEN_CHARS)
-        newline = content.rfind("\n")
-        if newline > 0:
-            content = content[:newline]
+        content = _fill_window(cand, remaining * _TOKEN_CHARS)
         tokens = estimate_tokens(content)
         if tokens <= 0 or tokens > remaining:
             omitted += 1
