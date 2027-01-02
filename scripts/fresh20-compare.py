@@ -57,6 +57,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -368,11 +369,39 @@ def materialize_pr_worktree(pr: dict, target: Path) -> list[str]:
     git("commit", "-q", "--allow-empty", "-m", f"base of {pr['repo']}#{pr['number']}")
     for entry in pr.get("files", []):
         status = entry.get("status") or "modified"
-        if status == "removed" or (entry.get("content") is None and entry.get("base_content") is not None):
+        content = entry.get("content")
+        if status == "removed":
             contained_path(entry["path"]).unlink(missing_ok=True)
             continue
-        content = entry.get("content")
         if content is None:
+            # A modified file missing its head snapshot can be reconstructed
+            # from its unified patch (+ lines are the head content) when the
+            # patch covers the file from the first line; splicing a partial
+            # patch into unknown surrounding content would fabricate code.
+            # Without a usable snapshot the review would run over an empty
+            # staged diff and report a clean PR, so that is an error.
+            if status == "added" and entry.get("base_content") is None and not entry.get("patch"):
+                raise RunError(
+                    f"PR {pr['repo']}#{pr['number']} added file {entry['path']!r} "
+                    "has no content or patch"
+                )
+            reconstructed = _head_content_from_patch(entry.get("patch") or "")
+            if reconstructed is not None and status != "added":
+                write(entry["path"], reconstructed)
+                warnings.append(
+                    f"reconstructed {entry['path']} head content from its patch"
+                )
+                continue
+            if reconstructed is not None:
+                write(entry["path"], reconstructed)
+                continue
+            if entry.get("base_content") is not None and status != "added":
+                # base present, head absent, no usable patch: the fixture
+                # cannot describe this modification honestly.
+                raise RunError(
+                    f"PR {pr['repo']}#{pr['number']} modified file {entry['path']!r} "
+                    "has no content or usable patch"
+                )
             warnings.append(
                 f"skipping {entry['path']}: no content and status {status!r}"
             )
@@ -382,7 +411,42 @@ def materialize_pr_worktree(pr: dict, target: Path) -> list[str]:
     return warnings
 
 
-def cli_review(repo_dir: Path, base_url: str, api_key: str | None, mode: str) -> dict:
+def _head_content_from_patch(patch: str) -> str | None:
+    """Rebuild head-side file content from a unified patch of a whole file.
+
+    Returns None when the patch does not cover the file from the first line
+    (hunk start > 1 or multiple hunks), because splicing a partial patch
+    into unknown surrounding content would fabricate code.
+    """
+    lines: list[str] = []
+    start = None
+    hunk_count = 0
+    for raw in patch.splitlines():
+        if raw.startswith("@@ "):
+            hunk_count += 1
+            match = re.match(r"@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@", raw)
+            if not match:
+                return None
+            start = int(match.group(1))
+            if hunk_count > 1 or start > 1:
+                return None
+            continue
+        if start is None or raw[:1] in ("diff ", "index ", "--- ", "+++ "):
+            continue
+        if raw.startswith("+"):
+            lines.append(raw[1:])
+        elif raw.startswith("-"):
+            continue
+        elif raw.startswith(" ") or raw == "":
+            lines.append(raw[1:] if raw else "")
+    if start is None:
+        return None
+    return "\n".join(lines) + ("\n" if lines else "")
+
+
+def cli_review(
+    repo_dir: Path, base_url: str, api_key: str | None, mode: str, wait_seconds: int
+) -> dict:
     command = ["mergevet", "review", "--staged", "--json", "--base-url", base_url, "--mode", mode]
     environment = dict(os.environ)
     if api_key:
@@ -395,7 +459,7 @@ def cli_review(repo_dir: Path, base_url: str, api_key: str | None, mode: str) ->
         env=environment,
         capture_output=True,
         text=True,
-        timeout=3600,
+        timeout=wait_seconds,
     )
     if completed.returncode not in (0, 1):
         raise RunError(
@@ -481,7 +545,7 @@ def review_pr(
                 )
                 record["result"] = {"status": "completed", "findings": []}
                 return record
-            result = cli_review(repo_dir, base_url, api_key, "review")
+            result = cli_review(repo_dir, base_url, api_key, "review", wait_seconds)
     except (RunError, subprocess.SubprocessError, OSError) as exc:
         record["status"] = "error"
         record["error"] = str(exc)[:500]
@@ -599,6 +663,7 @@ def build_ledger_template(
     entries: list[dict] = []
     seen: set[tuple] = set()
     current: set[tuple] = set()
+    failed_prs: set[tuple] = set()
     previous = {}
     if existing:
         for entry in existing.get("entries", []):
@@ -609,6 +674,12 @@ def build_ledger_template(
             continue
         for record in raw.get("prs", []):
             pr = {"repo": record["repo"], "number": record["number"]}
+            # A failed rerun produces no findings of its own; treating it as
+            # "the PR no longer reports these findings" would silently drop
+            # human adjudication. Failed PRs keep their previous entries.
+            if record.get("status") == "error":
+                failed_prs.add((mode, pr["repo"], pr["number"]))
+                continue
             for finding in record.get("findings", []):
                 identity = finding_identity(mode, pr, finding)
                 current.add(_entry_key(identity))
@@ -617,6 +688,8 @@ def build_ledger_template(
         if mode not in rebuildable:
             continue
         for record in raw.get("prs", []):
+            if record.get("status") == "error":
+                continue
             pr = {"repo": record["repo"], "number": record["number"]}
             for finding in record.get("findings", []):
                 identity = finding_identity(mode, pr, finding)
@@ -635,9 +708,16 @@ def build_ledger_template(
                 )
     for key, entry in previous.items():
         # modes being rebuilt here follow the fresh raw results (stale entries
-        # from PRs that no longer produce findings are dropped); entries of
-        # untouched or unavailable modes are kept as-is
+        # from PRs that no longer produce findings are dropped, but a PR whose
+        # rerun failed keeps its adjudication); entries of untouched or
+        # unavailable modes are kept as-is
         if key[0] not in rebuildable and key not in seen:
+            entries.append(entry)
+        elif (
+            key[0] in rebuildable
+            and (key[0], key[1], key[2]) in failed_prs
+            and key not in seen
+        ):
             entries.append(entry)
     return {
         "version": LEDGER_VERSION,
@@ -863,6 +943,9 @@ def build_comparison(
                     f"{mode}: INVALID - the response reported bug-bank assistance; "
                     "the server was not running with the bank disabled"
                 )
+            for note in verification.get("notes") or []:
+                if note and note not in notes:
+                    notes.append(f"{mode}: {note}")
             adjudicated = (
                 modes[mode]["true"] + modes[mode]["weak"] + modes[mode]["false"]
             )
@@ -872,10 +955,14 @@ def build_comparison(
                     "findings; precision uses every finding as denominator and is "
                     "provisional until the ledger is complete"
                 )
-            if modes[mode]["proof_source"] is None:
+            proof_supplied = any(
+                modes[mode].get(key) is not None
+                for key in ("proof_rows", "proof_matched", "strict_true", "trap_prs", "inconclusive")
+            )
+            if not proof_supplied:
                 notes.append(
                     f"{mode}: no proof results supplied; strict_true/trap/inconclusive "
-                    "are unknown (pass --proof-results {mode}=PATH after a proof run)"
+                    f"are unknown (pass --proof-results {mode}=PATH after a proof run)"
                 )
             elif modes[mode].get("proof_matched", 0) < modes[mode]["findings"]:
                 notes.append(

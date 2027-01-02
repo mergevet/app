@@ -40,7 +40,7 @@ def make_pr(number: int, repo: str = "acme/widget") -> dict:
         "files": [
             {
                 "path": f"pkg/file{number}.go",
-                "patch": "@@ -1,1 +1,1 @@\n-old\n-new",
+                "patch": "@@ -1,1 +1,1 @@\n-old\n+new",
                 "content": "new\n",
                 "base_content": "old\n",
                 "status": "modified",
@@ -215,7 +215,7 @@ class EndpointTests(unittest.TestCase):
         self.assertEqual(
             payload["diff"],
             "diff --git a/pkg/file9.go b/pkg/file9.go\n"
-            "--- a/pkg/file9.go\n+++ b/pkg/file9.go\n@@ -1,1 +1,1 @@\n-old\n-new",
+            "--- a/pkg/file9.go\n+++ b/pkg/file9.go\n@@ -1,1 +1,1 @@\n-old\n+new",
         )
         self.assertEqual(payload["full_files"], [{"path": "pkg/file9.go", "content": "new\n"}])
         self.assertTrue(payload["wait"])
@@ -712,7 +712,7 @@ class RunFlowTests(unittest.TestCase):
     def test_run_cli_driver_end_to_end(self):
         original = harness.cli_review
         state = {"repo_dirs": []}
-        harness.cli_review = lambda repo_dir, base_url, api_key, mode: self.fake_cli_review(
+        harness.cli_review = lambda repo_dir, base_url, api_key, mode, wait_seconds: self.fake_cli_review(
             repo_dir, base_url, api_key, mode, state
         )
         try:
@@ -777,7 +777,7 @@ class RunFlowTests(unittest.TestCase):
             harness.cli_review = original
 
     def test_run_pr_error_is_partial_not_fake_success(self):
-        def flaky(repo_dir, base_url, api_key, mode):
+        def flaky(repo_dir, base_url, api_key, mode, wait_seconds):
             number = int(repo_dir.name.rsplit("-", 1)[1])
             if number == 7:
                 raise harness.RunError("mergevet review failed (exit 2): boom")
@@ -1091,6 +1091,145 @@ class LedgerCommandTests(unittest.TestCase):
             self.assertEqual(code, 2)
             stored = json.loads((work / "ledger.json").read_text())
             self.assertEqual(stored["pr_set_digest"], "d" * 64)  # untouched
+
+
+
+class Round2FixTests(unittest.TestCase):
+    """Regression tests for the round-2 review findings."""
+
+    def test_failed_pr_rerun_preserves_ledger_entries(self):
+        prs = [make_pr(i) for i in range(1, 21)]
+        digest = "d" * 64
+        raw1 = make_raw_mode("bank-on", [make_record(pr, [make_finding(i, f"t{i}")]) for i, pr in enumerate(prs, 1)])
+        existing = harness.build_ledger_template({"bank-on": raw1}, digest, None)
+        for entry in existing["entries"]:
+            entry["label"] = "TRUE"
+            entry["adjudicated_by"] = "human"
+        # rerun: PR 5 fails, others still report their finding
+        records2 = []
+        for i, pr in enumerate(prs, 1):
+            records2.append(
+                make_record(pr, [], status="error", error="boom")
+                if i == 5
+                else make_record(pr, [make_finding(i, f"t{i}")])
+            )
+        raw2 = make_raw_mode("bank-on", records2)
+        rebuilt = harness.build_ledger_template({"bank-on": raw2}, digest, existing)
+        keys = {(e["repo"], e["number"], e["title"]) for e in rebuilt["entries"]}
+        # failed PR keeps its adjudication
+        self.assertIn(("acme/widget", 5, "t5"), keys)
+        e5 = next(e for e in rebuilt["entries"] if e["number"] == 5)
+        self.assertEqual(e5["label"], "TRUE")
+        # completed PR that no longer reports a finding is still dropped
+        records3 = [make_record(pr, []) for pr in prs]
+        raw3 = make_raw_mode("bank-on", records3)
+        rebuilt3 = harness.build_ledger_template({"bank-on": raw3}, digest, existing)
+        self.assertEqual(
+            [e for e in rebuilt3["entries"] if e["mode"] == "bank-on" and e["label"]], []
+        )
+
+    def test_modified_file_without_content_is_reconstructed_from_patch(self):
+        pr = make_pr(1)
+        pr["files"][0]["content"] = None
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "repo"
+            warnings = harness.materialize_pr_worktree(pr, target)
+            self.assertTrue(any("reconstructed" in w for w in warnings))
+            staged = (target / "pkg" / "file1.go").read_text()
+            self.assertEqual(staged, "new\n")
+
+    def test_modified_file_without_any_snapshot_is_an_error(self):
+        pr = make_pr(1)
+        pr["files"][0]["content"] = None
+        pr["files"][0]["patch"] = None
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(harness.RunError, "no content"):
+                harness.materialize_pr_worktree(pr, Path(tmp) / "repo")
+
+    def test_partial_patch_is_not_spliced(self):
+        # A patch starting after line 1 covers unknown surrounding content;
+        # splicing it would fabricate code, so this must error instead.
+        pr = make_pr(1)
+        pr["files"][0]["content"] = None
+        pr["files"][0]["patch"] = "@@ -5,2 +5,2 @@\n-old\n+new"
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(harness.RunError, "usable patch"):
+                harness.materialize_pr_worktree(pr, Path(tmp) / "repo")
+
+    def test_cli_driver_honours_wait_seconds(self):
+        seen = {}
+        original = harness.cli_review
+
+        def spy(repo_dir, base_url, api_key, mode, wait_seconds):
+            seen["wait"] = wait_seconds
+            return {"status": "completed", "findings": []}
+
+        harness.cli_review = spy
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                tmp = Path(tmp)
+                pr_set = write_json(tmp / "pr-set.json", [make_pr(i) for i in range(1, 21)])
+                code = harness.main([
+                    "run", "--modes", "bank-on", "--driver", "cli",
+                    "--work-dir", str(tmp / "work"), "--pr-set", str(pr_set),
+                    "--workers", "1", "--base-url", "http://127.0.0.1:1",
+                    "--wait-seconds", "30",
+                ])
+                self.assertEqual(code, 0)
+                self.assertEqual(seen["wait"], 30)
+        finally:
+            harness.cli_review = original
+
+    def test_verification_notes_reach_the_comparison_notes(self):
+        prs = [make_pr(i) for i in range(1, 21)]
+        digest = "d" * 64
+        records = [make_record(pr, [make_finding(i, f"t{i}")]) for i, pr in enumerate(prs, 1)]
+        raw = make_raw_mode("bank-on", records)
+        # bank-on with zero observed assistance emits a check-instruction note
+        for r in raw["prs"]:
+            r["bank_assisted"] = False
+        raw["verification"]["notes"].append("no response reported bug-bank assistance")
+        comparison = harness.build_comparison(
+            {"bank-on": raw}, harness.build_ledger_template({"bank-on": raw}, digest, None),
+            {}, digest, ["bank-on"],
+        )
+        self.assertTrue(
+            any("no response reported bug-bank assistance" in n for n in comparison["notes"]),
+            comparison["notes"],
+        )
+
+    def test_proof_results_without_source_field_are_detected(self):
+        prs = [make_pr(i) for i in range(1, 21)]
+        digest = "d" * 64
+        records = [make_record(pr, [make_finding(i, f"t{i}")]) for i, pr in enumerate(prs, 1)]
+        raw = make_raw_mode("bank-on", records)
+        ledger = harness.build_ledger_template({"bank-on": raw}, digest, None)
+        for entry in ledger["entries"]:
+            entry["label"] = "TRUE"
+        # proof file with matching results but NO `source` field
+        proof = {"results": [proof_item(1, "t1", True)]}
+        comparison = harness.build_comparison(
+            {"bank-on": raw}, ledger, {"bank-on": proof}, digest, ["bank-on"],
+        )
+        self.assertFalse(
+            any("no proof results supplied" in n for n in comparison["notes"]),
+            comparison["notes"],
+        )
+        self.assertEqual(comparison["modes"]["bank-on"]["strict_true"], 1)
+
+    def test_proof_results_instruction_names_the_mode(self):
+        prs = [make_pr(i) for i in range(1, 21)]
+        digest = "d" * 64
+        records = [make_record(pr, [make_finding(i, f"t{i}")]) for i, pr in enumerate(prs, 1)]
+        raw = make_raw_mode("bank-on", records)
+        comparison = harness.build_comparison(
+            {"bank-on": raw}, harness.build_ledger_template({"bank-on": raw}, digest, None),
+            {}, digest, ["bank-on"],
+        )
+        self.assertTrue(
+            any("--proof-results bank-on=PATH" in n for n in comparison["notes"]),
+            comparison["notes"],
+        )
 
 
 def subprocess_git_diff_cached(repo_dir: Path) -> str:
