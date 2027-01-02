@@ -282,6 +282,17 @@ def result_for(job: dict[str, Any]) -> dict[str, Any]:
     return PIPELINE.run(job)
 
 
+def combine_probe_public() -> dict[str, Any]:
+    """Combine-mode readiness for the harness probe (no job content)."""
+    from combine_mode import combine_enabled
+
+    root = str(os.environ.get("MERGEVET_AI_REPO_ROOT", "") or "").strip()
+    return {
+        "enabled": combine_enabled(),
+        "repo_root_configured": bool(root),
+    }
+
+
 def _coding_adapters() -> tuple[Any | None, Any | None]:
     if not PIPELINE._model_configured:
         return None, None
@@ -331,6 +342,12 @@ class Handler(BaseHTTPRequestHandler):
             if self.path == "/healthz":
                 self.send_json(HTTPStatus.OK, {"service": "ai-python", "status": "ok"})
                 return
+            if self.path == "/v1/combine/probe":
+                # Combine-mode readiness for the fresh20 harness probe:
+                # whether the mode is enabled and a repo checkout is
+                # configured. Keys and booleans only, never content.
+                self.send_json(HTTPStatus.OK, combine_probe_public())
+                return
             self.send_json(HTTPStatus.NOT_FOUND, {"error": "not found"})
         except Exception as exc:
             self._handle_unhandled_exception(exc)
@@ -369,7 +386,7 @@ class Handler(BaseHTTPRequestHandler):
     def _sentry_request_tags(self) -> dict[str, str]:
         method = self.command if self.command in ("GET", "POST") else "OTHER"
         path = (self.path or "").split("?", 1)[0]
-        route = path if path in ("/healthz", "/v1/analyze", "/v1/code", "/v1/poc") else "unmatched"
+        route = path if path in ("/healthz", "/v1/analyze", "/v1/code", "/v1/poc", "/v1/combine/probe") else "unmatched"
         return {"http.method": method, "http.route": route}
 
     def _handle_code(self) -> None:
