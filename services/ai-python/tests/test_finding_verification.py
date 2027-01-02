@@ -362,6 +362,110 @@ class VerifierTests(unittest.TestCase):
         self.assertIsNone(reasons)
         self.assertEqual(len(report["kept"]), 1)
 
+    def test_two_quoted_lines_each_holding_a_string_literal(self):
+        # "f1, _ := os.Open("a")" and "f2, _ := os.Open("b")" in one
+        # sentence: the outermost reading swallows prose, alternating pairs
+        # give fragments; every bounded pairing is a candidate so the two
+        # complete lines are found.
+        diff = (
+            "diff --git a/leak.go b/leak.go\n"
+            "--- a/leak.go\n"
+            "+++ b/leak.go\n"
+            "@@ -1,1 +1,3 @@\n"
+            " import os\n"
+            "+f1, _ := os.Open(\"a\")\n"
+            "+f2, _ := os.Open(\"b\")\n"
+        )
+        finding = {
+            "severity": "high",
+            "file": "leak.go",
+            "line": 2,
+            "title": "Two opened files leak on the error path",
+            "evidence": (
+                'The calls "f1, _ := os.Open(\"a\")" and '
+                '"f2, _ := os.Open(\"b\")" both leak.'
+            ),
+            "reproduction": "Trigger the error return and observe both handles left open.",
+        }
+        report, reasons = _rejected_reasons(finding, diff)
+        self.assertIsNone(reasons)
+        self.assertEqual(len(report["kept"]), 1)
+
+    def test_hedge_between_two_quotations_is_seen(self):
+        # A hedge sitting between two separately quoted diff lines is prose
+        # in the matching reading and must be flagged.
+        diff = (
+            "diff --git a/cleanup.go b/cleanup.go\n"
+            "--- a/cleanup.go\n"
+            "+++ b/cleanup.go\n"
+            "@@ -1,3 +1,3 @@\n"
+            " f, err := os.Create(path)\n"
+            "-if err != nil {\n"
+            "+if err != nil { return err }\n"
+        )
+        finding = {
+            "severity": "high",
+            "file": "cleanup.go",
+            "line": 3,
+            "title": "Cleanup may be skipped",
+            "evidence": (
+                'The calls "f, err := os.Create(path)" might bypass cleanup '
+                'before "return err".'
+            ),
+            "reproduction": "Trigger the error path and observe the file handle left open.",
+        }
+        report, reasons = _rejected_reasons(finding, diff)
+        self.assertIn("vague-wording", reasons)
+        self.assertEqual(report["kept"], [])
+
+    def test_matching_interpretation_gets_the_quote_bonus(self):
+        # The gate matches the complete statement reading; the fragments of
+        # the other reading must not cancel the evidence-strength bonus.
+        diff = (
+            "diff --git a/input.go b/input.go\n"
+            "--- a/input.go\n"
+            "+++ b/input.go\n"
+            "@@ -1,1 +1,2 @@\n"
+            " import fmt\n"
+            '+\treturn fmt.Errorf("bad input")\n'
+        )
+        finding = {
+            "severity": "high",
+            "file": "input.go",
+            "line": 2,
+            "title": "Input validation rejects valid requests",
+            "evidence": (
+                'The statement "return fmt.Errorf("bad input")" rejects every '
+                "valid request."
+            ),
+            "reproduction": "Call the handler with a normal payload and observe the rejection.",
+        }
+        report = verification_report([finding], diff)
+        self.assertEqual(len(report["kept"]), 1)
+
+    def test_deletion_only_hunk_location_is_indexed(self):
+        # @@ -10 +9,0 @@ removes validate(user) with no added lines; a
+        # finding anchored at the insertion point (line 9) must pass the
+        # location check and its removed-line quote must match.
+        diff = (
+            "diff --git a/auth.go b/auth.go\n"
+            "--- a/auth.go\n"
+            "+++ b/auth.go\n"
+            "@@ -9,1 +8,0 @@\n"
+            "-validate(user)\n"
+        )
+        finding = {
+            "severity": "high",
+            "file": "auth.go",
+            "line": 8,
+            "title": "User validation dropped from the login path",
+            "evidence": 'The removed "validate(user)" call lets unverified users in.',
+            "reproduction": "Call login with an invalid user and observe success.",
+        }
+        report, reasons = _rejected_reasons(finding, diff)
+        self.assertIsNone(reasons)
+        self.assertEqual(len(report["kept"]), 1)
+
     def test_factual_consider_is_not_hedging(self):
         # "does not consider the payments directory" is a definite claim, not
         # advisory wording; only advisory "consider <action>" is a hedge.

@@ -155,6 +155,7 @@ def index_diff(diff: str) -> DiffIndex:
                     index.added_text.append(text)
                 new_ln += 1
                 remaining_new -= 1
+                hunk_added += 1
             elif raw.startswith("-"):
                 text = _norm_line(raw[1:])
                 if text:
@@ -172,6 +173,11 @@ def index_diff(diff: str) -> DiffIndex:
             # can exhaust the new-side count while removed lines of the same
             # hunk still follow, and their quotes are valid evidence.
             if remaining_new <= 0 and remaining_old <= 0:
+                # A deletion-only hunk (@@ -10 +9,0 @@) records the removed
+                # text but no new-side location; index the insertion point
+                # so findings anchored there pass the location check.
+                if not hunk_added and hunk_start_ln:
+                    index.hunk_lines[current].add(hunk_start_ln)
                 in_hunk = False
             continue
         in_hunk = False
@@ -197,6 +203,8 @@ def index_diff(diff: str) -> DiffIndex:
             new_ln = int(match.group(3))
             remaining_new = int(match.group(4)) if match.group(4) is not None else 1
             remaining_old = int(match.group(2)) if match.group(2) is not None else 1
+            hunk_added = 0
+            hunk_start_ln = new_ln
             in_hunk = True
             continue
     return index
@@ -269,6 +277,12 @@ def _spans_from_text(text: str) -> list[str]:
     candidates: list[str] = []
     if text.count('"') >= 4:
         candidates.extend(_outermost_quoted_spans(text))
+        # Separate quotations that each contain a string literal ("f1 :=
+        # os.Open("a")" and "f2 := os.Open("b")") have no single correct
+        # pairing: alternating pairs give fragments, one outermost region
+        # swallows the prose between them. With a bounded number of quotes
+        # every non-overlapping pairing is a candidate.
+        candidates.extend(_pairing_candidates(text))
     candidates.extend(match.group(1) for match in _QUOTE_SPAN.finditer(text))
     unique: list[str] = []
     for span in candidates:
@@ -276,6 +290,29 @@ def _spans_from_text(text: str) -> list[str]:
         if normalized and normalized not in unique:
             unique.append(normalized)
     return unique
+
+
+def _pairing_candidates(text: str, max_pairs: int = 3) -> list[str]:
+    """All non-overlapping pairings of up to *max_pairs* quote pairs."""
+    positions = [i for i, c in enumerate(text) if c == '"']
+    results: list[str] = []
+    total = len(positions)
+    for start in range(0, total - 1, 2):
+        open_pos = positions[start]
+        for close_idx in range(start + 1, total, 2):
+            span = text[open_pos + 1 : positions[close_idx]]
+            if not span.strip():
+                continue
+            results.append(span)
+            # Nested reading: this pair stays open and the inner quotes
+            # pair among themselves; continue from the inner quotes.
+            inner = [
+                p
+                for p in positions[start + 1 : close_idx]
+            ]
+            if len(inner) >= 2 and len(results) < max_pairs * 4:
+                results.extend(_pairing_candidates(text[open_pos + 1 : positions[close_idx]]))
+    return results
 
 
 def _outermost_quoted_spans(text: str) -> list[str]:
@@ -411,25 +448,26 @@ _NEGATION = re.compile(
 )
 
 
-def _strip_quoted(text: str) -> str:
-    """Remove quotations from prose before the wording scan.
+def _strip_quoted(text: str, matched: Iterable[str] = ()) -> str:
+    """Remove quoted code from prose before the wording scan.
 
-    Quoted code often contains double quotes itself (``The statement
-    "return fmt.Errorf("may")" rejects ...``). Removing only alternating
-    pairs would leave the inner ``may`` in the prose and misread a definite
-    claim as hedging, so when the first-to-last region spans nested quotes
-    the complete quotation is removed whole.
+    Quoting is ambiguous when quoted code itself contains double quotes, so
+    the removal is driven by what the quote gate actually matched: exactly
+    the spans that match the diff are stripped. Quoted code that matched a
+    diff line cannot be prose, and the remaining prose - including a hedge
+    sitting between two separately quoted statements - is what the wording
+    scan must judge. Unmatched quotation marks are dropped as delimiters.
     """
-    first = text.find('"')
-    last = text.rfind('"')
-    if first != -1 and last > first and '"' in text[first + 1 : last]:
-        text = text[:first] + " " + text[last + 1 :]
+    for span in matched:
+        for variant in (span, span.replace("\n", " ")):
+            if variant and variant in text:
+                text = text.replace(variant, " ")
     return _QUOTE_SPAN.sub(" ", text)
 
 
-def _wording_issues(texts: list[str]) -> list[str]:
+def _wording_issues(texts: list[str], matched: Iterable[str] = ()) -> list[str]:
     issues: list[str] = []
-    joined = " ".join(_strip_quoted(text) for text in texts)
+    joined = " ".join(_strip_quoted(text, matched) for text in texts)
     if _HEDGE.search(joined) or _WEAK_NOTE.search(joined):
         issues.append(_VAGUE_WORDING)
     return issues
@@ -471,6 +509,7 @@ def reject_reasons(finding: Mapping[str, Any], index: DiffIndex) -> list[str]:
 
     inline = _inline_quote_spans(finding)
     declared = _declared_quote_spans(finding)
+    matched_spans = [span for span in inline if _quote_matches(span, index.body_lines)]
     if not inline and not declared:
         reasons.append(_MISSING_QUOTE)
     else:
@@ -482,7 +521,7 @@ def reject_reasons(finding: Mapping[str, Any], index: DiffIndex) -> list[str]:
         if declared and not all(_quote_matches(span, index.body_lines) for span in declared):
             reasons.append(_QUOTE_NOT_IN_DIFF)
 
-    reasons.extend(_wording_issues([title, evidence]))
+    reasons.extend(_wording_issues([title, evidence], matched_spans))
 
     if title and _NON_FINDING.search(title) and not _NEGATION.search(title):
         reasons.append(_NON_FINDING_CLAIM)
@@ -503,10 +542,20 @@ def reject_reasons(finding: Mapping[str, Any], index: DiffIndex) -> list[str]:
 
 def _evidence_strength(finding: Mapping[str, Any], index: DiffIndex) -> int:
     score = 0
-    spans = _inline_quote_spans(finding) + _declared_quote_spans(finding)
+    # Score the interpretation that matched the diff, not every candidate
+    # extraction: an inline statement whose quotation also admits fragment
+    # readings must not lose its quote-strength bonus because the
+    # fragments (which match nothing) are in the candidate list too.
+    matched_inline = [
+        span for span in _inline_quote_spans(finding) if _quote_matches(span, index.body_lines)
+    ]
+    matched_declared = [
+        span for span in _declared_quote_spans(finding) if _quote_matches(span, index.body_lines)
+    ]
+    spans = matched_inline + matched_declared
     if spans and all(_quote_matches(span, index.added_text) for span in spans):
         score += 6
-    elif spans and all(_quote_matches(span, index.body_lines) for span in spans):
+    elif spans:
         score += 3
     file_name = _norm_path(str(finding.get("file") or ""))
     line_no = _line_number(finding)
