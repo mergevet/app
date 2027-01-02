@@ -812,17 +812,24 @@ def _cargo_workspace_root(root: str, marker_dir: str) -> str:
     that root.
     """
     current = marker_dir
+    topmost = marker_dir
     while True:
         manifest = os.path.join(root, current, "Cargo.toml")
         try:
             with open(manifest, "r", encoding="utf-8", errors="replace") as handle:
                 text = handle.read(65536)
         except OSError:
-            return marker_dir
+            # An intermediate directory without a manifest does not end the
+            # search: the workspace root can still sit above it.
+            if current in (".", ""):
+                return topmost
+            current = posixpath.dirname(current) or "."
+            continue
+        topmost = current
         if re.search(r"^\s*\[workspace\]", text, re.MULTILINE):
             return current
         if current in (".", ""):
-            return marker_dir
+            return topmost
         current = posixpath.dirname(current) or "."
 
 
@@ -887,8 +894,15 @@ def run_static_analysis(
         # fully reviewed instead of silently truncated.
         units: list[tuple[str, list[str]]] = []
         if spec.get("source_dir"):
+            # The scan root is passed as an absolute positional and the
+            # working directory stays at the checkout root: gitleaks
+            # discovers its configuration from the working directory, so
+            # running inside the changed directory would lose a
+            # repository-level .gitleaks.toml.
             for rel_dir in _package_dirs(scoped, root):
-                units.append((rel_dir, [rel_dir or "."]))
+                source_arg = rel_dir or "."
+                abs_source = os.path.normpath(os.path.join(root, source_arg))
+                units.append((None, [abs_source]))
         elif spec.get("package_dirs") and name in _MARKER_DIRS:
             # Go resolves the active module from the working directory and
             # Cargo selects packages from the manifest at or above the
@@ -906,16 +920,9 @@ def run_static_analysis(
                 by_dir.setdefault(marker_dir, set()).add(package)
             for marker_dir in sorted(by_dir):
                 packages = sorted(by_dir[marker_dir])
-                # Cargo compiles workspace members from the workspace root;
-                # spans come back relative to that root.
-                scope_dir = (
-                    _cargo_workspace_root(root, marker_dir)
-                    if name == "clippy"
-                    else marker_dir
-                )
                 for start in range(0, len(packages), MAX_FILES_PER_TOOL):
                     units.append(
-                        (scope_dir, packages[start : start + MAX_FILES_PER_TOOL])
+                        (marker_dir, packages[start : start + MAX_FILES_PER_TOOL])
                     )
             if not units:
                 units.append((".", ["."]))
@@ -958,6 +965,8 @@ def run_static_analysis(
                 # the checkout root; the invocation directory is the
                 # primary base (a root-level main.go and a changed
                 # svc/api/main.go would otherwise collide on "main.go").
+                # Cargo compiles workspace members from the workspace root,
+                # so a clippy span may also be relative to that root.
                 raw_file = str(finding.get("file") or "")
                 candidates = []
                 if cwd != root and not os.path.isabs(raw_file):
@@ -965,6 +974,17 @@ def run_static_analysis(
                         os.path.normpath(os.path.join(cwd, raw_file)), root
                     ).replace(os.sep, "/")
                     candidates.append(_normalize_path(joined))
+                if name == "clippy" and not os.path.isabs(raw_file):
+                    workspace = _cargo_workspace_root(root, _owning_marker_dir(
+                        next((p for p in scoped if p.endswith(raw_file)), raw_file),
+                        root, "Cargo.toml",
+                    ))
+                    if workspace not in (".", ""):
+                        joined_ws = os.path.relpath(
+                            os.path.normpath(os.path.join(root, workspace, raw_file)), root
+                        ).replace(os.sep, "/")
+                        if _normalize_path(joined_ws) not in candidates:
+                            candidates.append(_normalize_path(joined_ws))
                 candidates.append(_relativize(raw_file, root))
                 resolved = next((c for c in candidates if c in changed_set), None)
                 if resolved is None:

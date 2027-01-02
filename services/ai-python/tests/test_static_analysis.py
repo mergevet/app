@@ -583,9 +583,12 @@ class StaticAnalysisTest(unittest.TestCase):
         )
         report = self._run(job, tools=("gitleaks",))
         argv = self._argv_log().splitlines()
-        self.assertIn("./config", argv)
-        # The checkout root itself is not scanned as the source.
+        # The source is the changed directory (absolute), and the working
+        # directory stays at the checkout root so a repository-level
+        # .gitleaks.toml is still discovered.
+        self.assertIn(os.path.join(self.tmp, "config"), argv)
         self.assertNotIn(".", argv)
+        self.assertNotIn("./config", argv)
         self.assertEqual(len(report["findings"]), 1)
         self.assertEqual(report["findings"][0]["file"], "config/.env")
 
@@ -851,6 +854,64 @@ class StaticAnalysisTest(unittest.TestCase):
         )
         added = sa.parse_unified_diff_lines(header + "@@ -1,1 +1,1 @@\n-old\n+new\n")
         self.assertEqual(added, {"café.py": {1}})
+
+    def test_workspace_root_search_continues_past_manifestless_dirs(self):
+        # backend/Cargo.toml is a workspace; backend/crates/api is a member
+        # reached through a manifest-less backend/crates directory.
+        os.makedirs(os.path.join(self.tmp, "backend", "crates", "api"), exist_ok=True)
+        with open(os.path.join(self.tmp, "backend", "Cargo.toml"), "w", encoding="utf-8") as h:
+            h.write("[workspace]\nmembers = [\"crates/*\"]\n")
+        with open(os.path.join(self.tmp, "backend", "crates", "api", "Cargo.toml"), "w", encoding="utf-8") as h:
+            h.write("[package]\nname = \"api\"\n")
+        self.assertEqual(
+            sa._cargo_workspace_root(self.tmp, os.path.join("backend", "crates", "api")),
+            os.path.join("backend"),
+        )
+
+    def test_clippy_span_resolves_against_the_workspace_root(self):
+        # A workspace member's changed file, with clippy reporting the span
+        # relative to the workspace root: crates/api/src/lib.rs.
+        os.makedirs(os.path.join(self.tmp, "backend", "crates", "api", "src"), exist_ok=True)
+        with open(os.path.join(self.tmp, "backend", "Cargo.toml"), "w", encoding="utf-8") as h:
+            h.write("[workspace]\nmembers = [\"crates/*\"]\n")
+        with open(os.path.join(self.tmp, "backend", "crates", "api", "Cargo.toml"), "w", encoding="utf-8") as h:
+            h.write("[package]\nname = \"api\"\n")
+        _write_tool(
+            self.bin_dir,
+            "cargo",
+            "cat <<'JSON'\n"
+            '{"reason":"compiler-message","message":{"level":"warning",'
+            '"message":"unused","code":{"code":"unused_variables"},'
+            '"spans":[{"file_name":"crates/api/src/lib.rs","is_primary":true,"line_start":5}]}}\n'
+            "JSON\n",
+        )
+        job = _job(contents=[{"path": "backend/crates/api/src/lib.rs", "content": CONTENT}], diff="")
+        report = self._run(job, tools=("clippy",))
+        self.assertEqual(len(report["findings"]), 1)
+        self.assertEqual(report["findings"][0]["file"], "backend/crates/api/src/lib.rs")
+
+    def test_gitleaks_run_stays_at_the_checkout_root(self):
+        # A repository-level .gitleaks.toml is discovered from the working
+        # directory; the fake records the cwd via $PWD.
+        os.makedirs(os.path.join(self.tmp, "config"), exist_ok=True)
+        _write_tool(
+            self.bin_dir,
+            "gitleaks",
+            'printf "%s\\n" "$PWD" >> "$FAKE_LOG"\n'
+            'for a in "$@"; do case "$a" in --report-path=*) printf \'%s\' "$GITLEAKS_REPORT" > "${a#--report-path=}" ;; esac; done\n'
+            "exit 1\n",
+        )
+        os.environ["GITLEAKS_REPORT"] = json.dumps(
+            [{"File": "config/.env", "StartLine": 1, "RuleID": "aws-access-token",
+              "Description": "AWS access key", "Severity": "MEDIUM"}]
+        )
+        job = _job(
+            contents=[{"path": "config/.env", "content": "AWS_KEY=abcd\n"}],
+            diff="",
+        )
+        report = self._run(job, tools=("gitleaks",))
+        self.assertEqual(self._argv_log().splitlines()[0], self.tmp)
+        self.assertEqual(len(report["findings"]), 1)
 
     # --- caps ---------------------------------------------------------------------
 
