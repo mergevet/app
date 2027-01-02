@@ -191,9 +191,19 @@ def verify_ledger_digest(ledger: dict, digest: str) -> None:
 
 
 def review_findings(result: dict) -> list[dict]:
-    """PR-review findings of a result; hardening/audit scopes are not PR findings."""
+    """PR-review findings of a result; hardening/audit scopes are not PR findings.
+
+    Raises RunError for a malformed findings list: review_pr calls this
+    inside its per-PR error boundary, so one malformed response fails one
+    PR instead of aborting the whole mode.
+    """
+    raw = result.get("findings")
+    if raw is not None and not isinstance(raw, list):
+        raise RunError(f"review response findings is not a list: {str(raw)[:120]!r}")
     findings = []
-    for finding in result.get("findings") or []:
+    for finding in raw or []:
+        if not isinstance(finding, dict):
+            raise RunError(f"review response finding is not an object: {str(finding)[:120]!r}")
         if finding.get("scope") not in REVIEW_SCOPES:
             continue
         findings.append(finding)
@@ -422,10 +432,27 @@ def materialize_pr_worktree(pr: dict, target: Path) -> list[str]:
 
     def write(path: str, content: str) -> Path:
         resolved = contained_path(path)
+        if resolved.is_dir():
+            # A head file may replace a path that is a directory in the
+            # base snapshot (file-to-directory and directory-to-file
+            # transitions are ordinary in PRs).
+            shutil.rmtree(resolved)
         resolved.parent.mkdir(parents=True, exist_ok=True)
         resolved.write_text(content, encoding="utf-8")
         return resolved
 
+    # Removals run before any head write: a PR may delete pkg/item.txt and
+    # add a regular file named pkg, and an unremoved directory would make
+    # the later write fail.
+    for entry in pr.get("files", []):
+        status = entry.get("status") or "modified"
+        if status == "removed":
+            removed = contained_path(entry["path"])
+            removed.unlink(missing_ok=True)
+            parent = removed.parent
+            while parent != target and parent.is_dir() and not any(parent.iterdir()):
+                parent.rmdir()
+                parent = parent.parent
     for entry in pr.get("files", []):
         base = entry.get("base_content")
         if base is None and (entry.get("status") or "modified") != "added":
@@ -448,8 +475,7 @@ def materialize_pr_worktree(pr: dict, target: Path) -> list[str]:
         status = entry.get("status") or "modified"
         content = entry.get("content")
         if status == "removed":
-            contained_path(entry["path"]).unlink(missing_ok=True)
-            continue
+            continue  # handled in the removal pass above
         if content is None:
             # A modified file missing its head snapshot can be reconstructed
             # from its unified patch (+ lines are the head content) when the
@@ -471,6 +497,22 @@ def materialize_pr_worktree(pr: dict, target: Path) -> list[str]:
                 f"PR {pr['repo']}#{pr['number']} file {entry['path']!r} "
                 f"has no content or usable patch (status {status!r})"
             )
+        # A supplied head snapshot must agree with the supplied patch: a
+        # contradiction means the fixture mis-describes the PR and the
+        # review would silently use whichever side is wrong.
+        if entry.get("patch"):
+            base_side = _base_content_from_patch(
+                entry["patch"], "\\ No newline at end of file" in entry["patch"]
+            )
+            if base_side is not None and entry.get("base_content") == base_side:
+                expected_head = _head_content_from_patch(
+                    entry["patch"], entry.get("base_content")
+                )
+                if expected_head is not None and expected_head != content:
+                    raise RunError(
+                        f"PR {pr['repo']}#{pr['number']} file {entry['path']!r} "
+                        "patch contradicts the supplied head snapshot"
+                    )
         write(entry["path"], content)
     git("add", "-A", "-f")
     return warnings
@@ -489,6 +531,7 @@ def _head_content_from_patch(patch: str, base_content: str | None = None) -> str
     hunk_new_count = None
     consumed_new = 0
     saw_any = False
+    no_newline_at_eof = False
     for raw in patch.splitlines():
         if raw.startswith("@@ "):
             if hunk_start is not None:
@@ -500,6 +543,11 @@ def _head_content_from_patch(patch: str, base_content: str | None = None) -> str
             hunk_new_count = int(match.group(2)) if match.group(2) is not None else 1
             if hunk_start > 1:
                 return None
+            continue
+        if raw.startswith("\\"):
+            # \ No newline at end of file: the reconstruction must not gain
+            # a trailing newline the real file never had.
+            no_newline_at_eof = True
             continue
         if hunk_start is None or raw[:1] in ("diff ", "index ", "--- ", "+++ "):
             continue
@@ -518,18 +566,20 @@ def _head_content_from_patch(patch: str, base_content: str | None = None) -> str
     # patch leaves an unknown trailing part of the file out.
     if consumed_new != hunk_new_count:
         return None
-    head = "\n".join(lines) + ("\n" if lines else "")
+    head = "\n".join(lines)
+    if head and not no_newline_at_eof:
+        head += "\n"
     if base_content is not None:
         # A hunk count describes the hunk, not the file: with the base
         # snapshot available the patch is a whole-file patch only when its
         # old side reproduces that base exactly; otherwise the patch omits
         # unchanged content and reconstruction would silently delete it.
-        if _base_content_from_patch(patch) != base_content:
+        if _base_content_from_patch(patch, no_newline_at_eof) != base_content:
             return None
     return head
 
 
-def _base_content_from_patch(patch: str) -> str | None:
+def _base_content_from_patch(patch: str, no_newline_at_eof: bool = False) -> str | None:
     """Rebuild base-side file content from a unified patch of a whole file.
 
     Same whole-file contract as :func:`_head_content_from_patch`, reading
@@ -552,6 +602,9 @@ def _base_content_from_patch(patch: str) -> str | None:
             if hunk_start > 1:
                 return None
             continue
+        if raw.startswith("\\"):
+            no_newline_at_eof = True
+            continue
         if hunk_start is None or raw[:1] in ("diff ", "index ", "--- ", "+++ "):
             continue
         saw_any = True
@@ -567,7 +620,10 @@ def _base_content_from_patch(patch: str) -> str | None:
         return None
     if consumed_old != hunk_old_count:
         return None
-    return "\n".join(lines) + ("\n" if lines else "")
+    base = "\n".join(lines)
+    if base and not no_newline_at_eof:
+        base += "\n"
+    return base
 
 
 def cli_review(
@@ -656,6 +712,8 @@ def review_pr(
         if driver == "endpoint":
             payload = build_endpoint_payload(pr, wait_seconds)
             result = endpoint_submit(base_url, api_key, payload)
+            pr_findings = review_findings(result)
+            record["bank_assisted"] = bank_assisted(result)
         else:
             repo_dir = work_dir / "repos" / mode / f"{pr['repo'].replace('/', '__')}-{pr['number']}"
             if repo_dir.exists():
@@ -674,6 +732,10 @@ def review_pr(
                 record["result"] = {"status": "completed", "findings": []}
                 return record
             result = cli_review(repo_dir, base_url, api_key, "review", wait_seconds)
+            # Finding validation stays inside the per-PR boundary: one
+            # malformed response must fail one PR, not the whole mode.
+            pr_findings = review_findings(result)
+            record["bank_assisted"] = bank_assisted(result)
     except (RunError, subprocess.SubprocessError, OSError) as exc:
         record["status"] = "error"
         record["error"] = str(exc)[:500]
@@ -684,8 +746,7 @@ def review_pr(
         if result.get("status") == "failed":
             record["error"] = f"review job failed: {str(result.get('warnings'))[:300]}"
         return record
-    record["findings"] = review_findings(result)
-    record["bank_assisted"] = bank_assisted(result)
+    record["findings"] = pr_findings
     record["result"] = result
     return record
 

@@ -719,8 +719,9 @@ class RunFlowTests(unittest.TestCase):
             with tempfile.TemporaryDirectory() as tmp:
                 tmp = Path(tmp)
                 prs = [make_pr(i) for i in range(1, 21)]
-                # PR 20: base and head content identical -> empty staged diff,
-                # the CLI driver must skip it with a warning, not call the CLI
+                # PR 20: head equals base while the patch still declares an
+                # old->new change - a contradicting fixture must fail that
+                # PR, not report a clean zero-finding review.
                 prs[19]["files"][0]["content"] = prs[19]["files"][0]["base_content"]
                 pr_set = write_json(tmp / "pr-set.json", prs)
                 work = tmp / "work"
@@ -730,18 +731,20 @@ class RunFlowTests(unittest.TestCase):
                     "--workers", "1", "--base-url", "http://127.0.0.1:1",
                     "--allow-shared-server",
                 ])
-                self.assertEqual(code, 0)
+                self.assertEqual(code, 1)  # partial: PR 20 errored in both modes
                 raw_on = json.loads((work / "raw" / "bank-on.json").read_text())
-                self.assertEqual(raw_on["status"], "ran")
+                self.assertEqual(raw_on["status"], "partial")
                 self.assertEqual(len(raw_on["prs"]), 20)
                 self.assertEqual(raw_on["verification"]["bank_observable_prs"], 19)
-                # PR 20 never reached a server: no diff to review, warning recorded
                 pr20 = next(r for r in raw_on["prs"] if r["number"] == 20)
-                self.assertTrue(any("empty staged diff" in w for w in pr20["warnings"]))
+                self.assertEqual(pr20["status"], "error")
+                self.assertIn("contradicts", pr20["error"])
                 findings_total = sum(len(r["findings"]) for r in raw_on["prs"])
-                self.assertEqual(findings_total, 21)  # 2 PRs x2 + 17 x1 + 1 empty PR
-                warnings = [w for r in raw_on["prs"] for w in r["warnings"]]
-                self.assertTrue(any("empty staged diff" in w for w in warnings))
+                self.assertEqual(findings_total, 21)  # 2 PRs x2 + 17 x1 + 1 errored
+                self.assertTrue(
+                    any("contradicts" in e for e in raw_on["errors"]),
+                    raw_on["errors"],
+                )
                 ledger = json.loads((work / "ledger.json").read_text())
                 self.assertEqual(len(ledger["entries"]), 42)  # 21 findings x 2 modes
                 self.assertTrue(all(e["label"] is None for e in ledger["entries"]))
@@ -1364,6 +1367,78 @@ class Round2FixTests(unittest.TestCase):
                 self.assertEqual(executed, [])
         finally:
             harness.probe_combine = original
+
+
+    def test_file_to_directory_transition_materializes(self) -> None:
+        # A PR can delete pkg/item.txt and add a regular file named pkg.
+        pr = make_pr(1)
+        pr["files"] = [
+            {"path": "pkg/item.txt", "patch": None, "content": None,
+             "base_content": "data\n", "status": "removed"},
+            {"path": "pkg", "patch": None, "content": "loader\n",
+             "base_content": None, "status": "added"},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "repo"
+            harness.materialize_pr_worktree(pr, target)
+            self.assertTrue((target / "pkg").is_file())
+            self.assertEqual((target / "pkg").read_text(), "loader\n")
+
+    def test_directory_to_file_transition_materializes(self) -> None:
+        pr = make_pr(1)
+        pr["files"] = [
+            {"path": "pkg", "patch": None, "content": "loader\n",
+             "base_content": None, "status": "added"},
+            {"path": "pkg/inner.txt", "patch": None, "content": None,
+             "base_content": "data\n", "status": "removed"},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "repo"
+            harness.materialize_pr_worktree(pr, target)
+            self.assertTrue((target / "pkg").is_file())
+
+    def test_reconstruction_preserves_missing_trailing_newline(self) -> None:
+        self.assertEqual(
+            harness._head_content_from_patch("@@ -1,1 +1,1 @@\n-old\n+new\n\\ No newline at end of file\n"),
+            "new",
+        )
+        self.assertEqual(
+            harness._base_content_from_patch("@@ -1,1 +1,1 @@\n-old\n+new\n\\ No newline at end of file\n", True),
+            "old",
+        )
+
+    def test_malformed_findings_fail_the_pr_not_the_mode(self) -> None:
+        original = harness.cli_review
+
+        def bad(repo_dir, base_url, api_key, mode, wait_seconds):
+            return {"status": "completed", "findings": [None]}
+
+        harness.cli_review = bad
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                tmp = Path(tmp)
+                pr_set = write_json(tmp / "pr-set.json", [make_pr(i) for i in range(1, 21)])
+                code = harness.main([
+                    "run", "--modes", "bank-off", "--driver", "cli",
+                    "--work-dir", str(tmp / "work"), "--pr-set", str(pr_set),
+                    "--workers", "1", "--base-url", "http://127.0.0.1:1",
+                ])
+                self.assertEqual(code, 1)
+                raw = json.loads((tmp / "work" / "raw" / "bank-off.json").read_text())
+                self.assertEqual(raw["status"], "failed")
+                self.assertTrue(all(r["status"] == "error" for r in raw["prs"]))
+                self.assertTrue(all("not an object" in (r["error"] or "") for r in raw["prs"]))
+        finally:
+            harness.cli_review = original
+
+    def test_patch_contradicting_head_snapshot_fails_the_pr(self) -> None:
+        # head content present but different from what the whole-file patch
+        # implies: the fixture mis-describes the PR.
+        pr = make_pr(1)
+        pr["files"][0]["content"] = "totally different\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(harness.RunError, "contradicts"):
+                harness.materialize_pr_worktree(pr, Path(tmp) / "repo")
 
 
 def subprocess_git_diff_cached(repo_dir: Path) -> str:
