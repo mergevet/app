@@ -53,8 +53,46 @@ _DIFF_HUNK_RE = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@")
 _GOVET_RE = re.compile(r"^(?P<file>.+?):(?P<line>\d+):(?:(?P<col>\d+):)? (?P<msg>.*)$")
 
 
+def _decode_git_path(path: str) -> str:
+    """Decode Git's C-style path quoting (``"b/caf\\303\\251.py"``).
+
+    Git quotes paths containing unusual bytes; without decoding, the
+    quotes survive into the normalized name, the escape backslashes turn
+    into separators, and the changed file no longer matches its own diff
+    entry (extension filter, contents key, proximity scope).
+    """
+    cleaned = str(path).strip()
+    if len(cleaned) >= 2 and cleaned.startswith('"') and cleaned.endswith('"'):
+        inner = cleaned[1:-1]
+        decoded = bytearray()
+        i = 0
+        while i < len(inner):
+            char = inner[i]
+            if char == "\\" and i + 1 < len(inner):
+                nxt = inner[i + 1]
+                triple = inner[i + 1 : i + 4]
+                if triple.isdigit() and len(triple) == 3:
+                    # Git emits octal byte escapes for non-ASCII path bytes;
+                    # they are raw bytes (\303\251 = UTF-8 'é'), not code points.
+                    decoded += bytes([int(triple, 8) & 0xFF])
+                    i += 4
+                    continue
+                escapes = {
+                    "a": "\a", "b": "\b", "f": "\f", "n": "\n",
+                    "r": "\r", "t": "\t", "v": "\v",
+                    '"': '"', "\\": "\\",
+                }
+                decoded += escapes.get(nxt, nxt).encode("utf-8")
+                i += 2
+                continue
+            decoded += char.encode("utf-8")
+            i += 1
+        cleaned = bytes(decoded).decode("utf-8", "replace")
+    return cleaned
+
+
 def _normalize_path(path: str) -> str:
-    cleaned = str(path).replace("\\", "/").strip()
+    cleaned = _decode_git_path(str(path)).replace("\\", "/").strip()
     if cleaned.startswith("./"):
         cleaned = cleaned[2:]
     cleaned = posixpath.normpath(cleaned)
@@ -238,7 +276,7 @@ def _line_from_span(content, byte_offset) -> int:
     return content.encode("utf-8")[:byte_offset].count(b"\n") + 1
 
 
-def _parse_govet(stdout: str, contents: dict) -> list[dict]:
+def _parse_govet(stdout: str, contents: dict, *, govet_failed: bool = False) -> list[dict]:
     findings = []
     for raw in stdout.splitlines():
         match = _GOVET_RE.match(raw.strip())
@@ -254,19 +292,25 @@ def _parse_govet(stdout: str, contents: dict) -> list[dict]:
                 "medium",
             )
         )
+    # go vet exits 1 both for reported diagnostics and for setup errors
+    # ("go: go.mod file not found ...") that match no diagnostic line; a
+    # failing run with no parsed diagnostics is a failed scan, not a clean
+    # one.
+    if govet_failed and not findings:
+        return None
     return findings
 
 
 def _parse_clippy(stdout: str, contents: dict, *, clippy_failed: bool = False) -> list[dict]:
     findings = []
-    saw_json = False
+    saw_diagnostics = False
     for raw in stdout.splitlines():
         entry = _json_or_none(raw)
         if entry is None:
             continue
-        saw_json = True
         if entry.get("reason") != "compiler-message":
             continue
+        saw_diagnostics = True
         message = entry.get("message") or {}
         level = str(message.get("level") or "")
         if not level.startswith(("error", "warning")):
@@ -285,14 +329,21 @@ def _parse_clippy(stdout: str, contents: dict, *, clippy_failed: bool = False) -
                 "high" if level.startswith("error") else "medium",
             )
         )
-    if stdout.strip() and not saw_json:
+    if stdout.strip() and not saw_diagnostics:
         return None
     # Exit status 101 is cargo's "failed to complete". A run that ended in
     # that status without producing any compiler-message JSON is a setup or
     # build failure, not a clean scan: returning [] would record it as a
     # successful empty scan, so the parser rejects instead and the caller
-    # records the tool under "failed".
-    if clippy_failed and not saw_json:
+    # records the tool under "failed". A build-finished event with
+    # success=false is cargo's own report of the same thing even when other
+    # JSON lines were present.
+    build_failed = False
+    for raw in stdout.splitlines():
+        entry = _json_or_none(raw)
+        if isinstance(entry, dict) and entry.get("reason") == "build-finished":
+            build_failed = entry.get("success") is False
+    if (clippy_failed and not saw_diagnostics) or (build_failed and not saw_diagnostics):
         return None
     return findings
 
@@ -776,6 +827,7 @@ def run_static_analysis(
             # whole checkout for a one-file review; findings outside the
             # changed set are dropped below anyway.
             dirs = _package_dirs(scoped, root)
+            batches = None
         elif spec.get("package_dirs") and name in _MARKER_DIRS:
             # One run per owning module / workspace manifest directory: Go
             # resolves the active module from the working directory, and
@@ -788,9 +840,19 @@ def run_static_analysis(
                 marker_dir = _owning_marker_dir(path, root, marker)
                 units.setdefault(marker_dir, []).append(path)
             dirs = sorted(units)
+            batches = None
+        elif spec.get("package_dirs"):
+            dirs = _package_dirs(scoped, root)
+            batches = None
         else:
-            dirs = [None]
-        for rel_dir in dirs:
+            # File-list tools run in bounded batches so a 501-file diff is
+            # fully reviewed instead of silently truncated at the cap.
+            batches = [
+                scoped[i : i + MAX_FILES_PER_TOOL]
+                for i in range(0, len(scoped), MAX_FILES_PER_TOOL)
+            ] or [[]]
+            dirs = [None] * len(batches)
+        for batch_index, rel_dir in enumerate(dirs):
             cwd = os.path.normpath(os.path.join(root, rel_dir)) if rel_dir else root
             if spec.get("source_dir"):
                 # The scan root is the trailing positional (gitleaks has no
@@ -810,7 +872,7 @@ def run_static_analysis(
                     }
                 )
             else:
-                args = scoped
+                args = batches[batch_index] if batches is not None else scoped
             output, failure, returncode = _run_tool(
                 spec, argv, root, args, timeout_seconds, name, cwd=cwd
             )
@@ -822,6 +884,10 @@ def run_static_analysis(
                     parsed = spec["parser"](
                         output, contents, clippy_failed=returncode == 101
                     )
+                elif name == "govet":
+                    parsed = spec["parser"](
+                        output, contents, govet_failed=returncode not in (0, None)
+                    )
                 else:
                     parsed = spec["parser"](output, contents)
             except Exception:
@@ -830,9 +896,22 @@ def run_static_analysis(
                 failed.append({"tool": _spec_label(name, spec), "reason": "parse"})
                 continue
             for finding in parsed:
-                finding["file"] = _relativize(finding.get("file", ""), root)
-                if finding["file"] not in changed_set:
+                # Tools with a per-directory working directory (go vet in
+                # its module, cargo clippy in its manifest directory)
+                # rewrite diagnostic paths relative to that directory, not
+                # the checkout root; try both bases before dropping a
+                # finding as out-of-scope.
+                raw_file = str(finding.get("file") or "")
+                candidates = [_relativize(raw_file, root)]
+                if cwd != root and not os.path.isabs(raw_file):
+                    joined = os.path.relpath(
+                        os.path.normpath(os.path.join(cwd, raw_file)), root
+                    ).replace(os.sep, "/")
+                    candidates.append(_normalize_path(joined))
+                resolved = next((c for c in candidates if c in changed_set), None)
+                if resolved is None:
                     continue
+                finding["file"] = resolved
                 findings.append(finding)
 
     findings, deduped = dedupe_findings(findings)

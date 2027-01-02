@@ -651,6 +651,96 @@ class StaticAnalysisTest(unittest.TestCase):
         self.assertEqual(report["findings"][0]["line"], 0)
         self.assertEqual(report["suppressed"], 0)
 
+    # --- round-3 fixes (CodeRabbit round 2) ---------------------------------------
+
+    def test_git_quoted_diff_path_is_decoded(self):
+        # Git quotes paths with unusual bytes: +++ "b/caf\303\251.py" is
+        # café.py. Without decoding the quotes survive, the escapes become
+        # separators, and the changed file no longer matches its diff entry.
+        header_bytes = 'diff --git a/b/caf\\303\\251.py b/b/caf\\303\\251.py\n'
+        header_bytes += '--- "a/b/caf\\303\\251.py"\n'
+        header_bytes += '+++ "b/caf\\303\\251.py"\n'
+        diff = header_bytes + "@@ -1,1 +1,1 @@\n-old\n+new\n"
+        _write_tool(
+            self.bin_dir,
+            "ruff",
+            "cat <<'JSON'\n"
+            '[{"code":"F401","message":"one","filename":"b/caf\u00e9.py",'
+            '"location":{"row":1,"column":1}}]\n'
+            "JSON\n",
+        )
+        job = _job(contents=[], diff=diff)
+        report = self._run(job, tools=("ruff",))
+        self.assertEqual(report["ran"], ["ruff"])
+        self.assertEqual(len(report["findings"]), 1)
+        self.assertEqual(report["findings"][0]["file"], "b/café.py")
+        self.assertEqual(report["findings"][0]["line"], 1)
+
+    def test_clippy_build_finished_failure_is_a_failed_scan(self):
+        # A build-finished event with success=false is cargo's own failure
+        # report even when other JSON lines exist; without diagnostics this
+        # is a failed scan, not a clean one.
+        _write_tool(
+            self.bin_dir,
+            "cargo",
+            "printf '%s\\n' '{\"reason\":\"build-finished\",\"success\":false}'\n"
+            "exit 101\n",
+        )
+        report = self._run(_job(contents=[{"path": "lib.rs", "content": CONTENT}], diff=""), tools=("clippy",))
+        self.assertEqual(report["findings"], [])
+        self.assertIn({"tool": "cargo clippy", "reason": "parse"}, report["failed"])
+
+    def test_govet_setup_error_is_a_failed_scan(self):
+        # go vet exits 1 for setup errors ("go: go.mod file not found ...")
+        # that match no diagnostic line; a failing run with zero parsed
+        # findings is a failed scan.
+        _write_tool(
+            self.bin_dir,
+            "go",
+            'printf "go: go.mod file not found in current directory\n" >&2\n'
+            "exit 1\n",
+        )
+        report = self._run(_job(contents=[{"path": "main.go", "content": CONTENT}], diff=""), tools=("govet",))
+        self.assertEqual(report["findings"], [])
+        self.assertIn({"tool": "go vet", "reason": "parse"}, report["failed"])
+
+    def test_file_list_tools_batch_past_the_per_call_cap(self):
+        # 501 changed files: two ruff invocations, all findings reviewed,
+        # nothing silently dropped after the first 500.
+        contents = [{"path": f"pkg/f{i}.py", "content": CONTENT} for i in range(501)]
+        calls = {"n": 0}
+
+        script = (
+            'for a in "$@"; do case "$a" in --*) ;; *) echo "reached" >> "$FAKE_LOG"; break ;; esac; done\n'
+            "cat <<'JSON'\n"
+            '[{"code":"F401","message":"one","filename":"pkg/f500.py",'
+            '"location":{"row":2,"column":1}}]\n'
+            "JSON\n"
+        )
+        _write_tool(self.bin_dir, "ruff", script)
+        report = self._run(_job(contents=contents, diff=""), tools=("ruff",))
+        self.assertEqual(self._argv_log().count("reached"), 2)
+        self.assertEqual(len(report["findings"]), 1)
+        self.assertEqual(report["findings"][0]["file"], "pkg/f500.py")
+
+    def test_govet_diagnostics_resolve_against_the_module_directory(self):
+        # go vet in a child module reports paths relative to that module
+        # directory; the finding must resolve to svc/api/main.go, not be
+        # dropped as out-of-scope.
+        os.makedirs(os.path.join(self.tmp, "svc", "api"), exist_ok=True)
+        with open(os.path.join(self.tmp, "svc", "api", "go.mod"), "w", encoding="utf-8") as h:
+            h.write("module example.com/api\n\ngo 1.22\n")
+        _write_tool(
+            self.bin_dir,
+            "go",
+            'printf "main.go:6: bad\n" >&2\n'
+            "exit 0\n",
+        )
+        job = _job(contents=[{"path": "svc/api/main.go", "content": CONTENT}], diff="")
+        report = self._run(job, tools=("govet",))
+        self.assertEqual(len(report["findings"]), 1)
+        self.assertEqual(report["findings"][0]["file"], "svc/api/main.go")
+
     # --- caps ---------------------------------------------------------------------
 
     def test_max_findings_cap(self):
