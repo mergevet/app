@@ -176,8 +176,10 @@ def index_diff(diff: str) -> DiffIndex:
                 # A deletion-only hunk (@@ -10 +9,0 @@) records the removed
                 # text but no new-side location; index the insertion point
                 # so findings anchored there pass the location check.
-                if not hunk_added and hunk_start_ln:
-                    index.hunk_lines[current].add(hunk_start_ln)
+                if not hunk_added and remaining_new == 0:
+                    # A zero-context deletion at the file start
+                    # (@@ -1 +0,0 @@) has new_start 0; anchor at the top.
+                    index.hunk_lines[current].add(max(hunk_start_ln, 1))
                 in_hunk = False
             continue
         in_hunk = False
@@ -255,7 +257,10 @@ def _norm_title(title: str) -> str:
 # --- quote checks ----------------------------------------------------------
 
 _QUOTE_SPAN = re.compile(r'"([^"]+)"')
-_QUOTE_PREFIX = re.compile(r"^(?:[+\->\s]|\d+\s*[:.)])+")
+# A diff-line prefix is at most one marker character (a list marker is
+# digits plus one ':'/'.'/')'). Long runs of minus signs are code operators
+# ("--remaining;"), not prefixes, and must stay inside the quote.
+_QUOTE_PREFIX = re.compile(r"^(?:[+\->]|\d{1,4}\s*[:.)])")
 _QUOTE_LIST_FIELDS = ("quotes", "quoted_lines")
 # Sentence punctuation that may trail a quotation inside prose; closing
 # brackets stay because they can be part of the code itself.
@@ -292,9 +297,16 @@ def _spans_from_text(text: str) -> list[str]:
     return unique
 
 
-def _pairing_candidates(text: str, max_pairs: int = 3) -> list[str]:
-    """All non-overlapping pairings of up to *max_pairs* quote pairs."""
-    positions = [i for i, c in enumerate(text) if c == '"']
+def _pairing_candidates(text: str, max_quotes: int = 8) -> list[str]:
+    """All non-overlapping pairings of the first *max_quotes* quote marks.
+
+    The quote count of a hostile evidence string is unbounded, so the
+    enumeration is bounded: positions past *max_quotes* are ignored (a
+    cap of 8 quotes bounds the work to 16 pairings and every retained
+    slice is a substring of the input, so storage stays linear in the
+    evidence size).
+    """
+    positions = [i for i, c in enumerate(text) if c == '"'][:max_quotes]
     results: list[str] = []
     total = len(positions)
     for start in range(0, total - 1, 2):
@@ -306,11 +318,7 @@ def _pairing_candidates(text: str, max_pairs: int = 3) -> list[str]:
             results.append(span)
             # Nested reading: this pair stays open and the inner quotes
             # pair among themselves; continue from the inner quotes.
-            inner = [
-                p
-                for p in positions[start + 1 : close_idx]
-            ]
-            if len(inner) >= 2 and len(results) < max_pairs * 4:
+            if close_idx - start > 2 and len(results) < 16:
                 results.extend(_pairing_candidates(text[open_pos + 1 : positions[close_idx]]))
     return results
 
@@ -516,10 +524,16 @@ def reject_reasons(finding: Mapping[str, Any], index: DiffIndex) -> list[str]:
         # Prose quoting is ambiguous, so any inline candidate matching the
         # diff satisfies the gate; a quote the finding declares explicitly
         # must always match.
-        if inline and not any(_quote_matches(span, index.body_lines) for span in inline):
-            reasons.append(_QUOTE_NOT_IN_DIFF)
-        if declared and not all(_quote_matches(span, index.body_lines) for span in declared):
-            reasons.append(_QUOTE_NOT_IN_DIFF)
+        if declared and all(_quote_matches(span, index.body_lines) for span in declared):
+            # Declared quotes that all match are sufficient evidence; an
+            # incidental prose quotation in the evidence must not veto a
+            # finding whose quotes field is correct.
+            pass
+        else:
+            if inline and not any(_quote_matches(span, index.body_lines) for span in inline):
+                reasons.append(_QUOTE_NOT_IN_DIFF)
+            if declared and not all(_quote_matches(span, index.body_lines) for span in declared):
+                reasons.append(_QUOTE_NOT_IN_DIFF)
 
     reasons.extend(_wording_issues([title, evidence], matched_spans))
 
