@@ -271,6 +271,11 @@ class DiffHunk:
     new_count: int
     added_lines: tuple[int, ...]
     removed_count: int
+    # Head-side line of the first removed line's position in the surviving
+    # file (None when the hunk removes nothing). A removal-only hunk can
+    # start inside the preceding function, so anchoring at new_start alone
+    # would attach the change to the wrong function.
+    removed_anchor: int | None = None
 
 
 @dataclasses.dataclass(frozen=True)
@@ -537,6 +542,7 @@ def _parse_diff(diff: str, warnings: list[str]) -> tuple[ChangedFile, ...]:
                 new_count=h["new_count"],
                 added_lines=tuple(h["added_lines"]),
                 removed_count=h["removed"],
+                removed_anchor=h.get("removed_anchor"),
             )
             for h in current["hunks"]
         )
@@ -570,6 +576,12 @@ def _parse_diff(diff: str, warnings: list[str]) -> tuple[ChangedFile, ...]:
                 hunk["new_seen"] += 1
                 current["added"] += 1
             elif tag == "-":
+                # The head-side position of the removed content is where the
+                # new-side pointer currently stands; a removal-only hunk can
+                # start inside the preceding function, so this - not the
+                # hunk start - is the anchor for the changed region.
+                if hunk["removed_anchor"] is None:
+                    hunk["removed_anchor"] = hunk["new_line"]
                 hunk["removed"] += 1
                 hunk["old_seen"] += 1
                 current["removed"] += 1
@@ -668,6 +680,7 @@ def _parse_diff(diff: str, warnings: list[str]) -> tuple[ChangedFile, ...]:
                     "new_seen": 0,
                     "added_lines": [],
                     "removed": 0,
+                    "removed_anchor": None,
                 }
             )
             current["in_hunk"] = True
@@ -1058,6 +1071,17 @@ def _scan_repository(
                 continue
             abs_path = os.path.join(dirpath, filename)
             rel = os.path.relpath(abs_path, root).replace(os.sep, "/")
+            if os.path.islink(abs_path):
+                # A symlink whose target resolves outside the repository
+                # must not become a read path: repo data never selects what
+                # leaves the checkout (CWE-22).
+                try:
+                    resolved = os.path.realpath(abs_path)
+                except OSError:
+                    resolved = abs_path
+                if not resolved.startswith(root.rstrip(os.sep) + os.sep):
+                    warn(f"symlink escapes repository root, skipped: {rel}")
+                    continue
             if _language_for_path(rel) == "text":
                 continue
             try:
@@ -1132,7 +1156,8 @@ def _change_anchors(entry: _ChangedEntry) -> list[int]:
         if hunk.added_lines:
             continue
         if hunk.removed_count:
-            anchors.add(min(max(hunk.new_start, 1), max(total, 1)))
+            anchor = hunk.removed_anchor or hunk.new_start
+            anchors.add(min(max(anchor, 1), max(total, 1)))
     return sorted(a for a in anchors if 1 <= a <= total)
 
 
@@ -1414,14 +1439,43 @@ def _make_cand(
     content: str,
     symbol: str,
     config: RepoContextConfig,
+    anchors: tuple[int, ...] = (),
 ) -> _Cand | None:
     tokens = estimate_tokens(content)
     truncated = False
     if tokens > config.max_snippet_tokens:
-        cut = _cut_text(content, config.max_snippet_tokens * _TOKEN_CHARS)
-        newline = cut.rfind("\n")
-        if newline > 0:
-            cut = cut[:newline]
+        # A changed-code region larger than the per-snippet budget is cut as
+        # a window around its change anchors, not from the top: a blind
+        # prefix cut can retain only a huge function's unchanged beginning
+        # and drop every line the diff actually touched.
+        if anchors and role == "code":
+            body_lines = content.split("\n")
+            budget = config.max_snippet_tokens * _TOKEN_CHARS
+            center = min(max(min(anchors) - start, 0), max(len(body_lines) - 1, 0))
+            # Grow a line window around the change anchor until the
+            # character budget is used, so the cut keeps the changed lines.
+            lo = center
+            hi = center + 1
+            used = len(body_lines[center].encode("utf-8", "surrogatepass")) if center < len(body_lines) else 0
+            while (lo > 0 or hi < len(body_lines)) and used < budget:
+                left = len(body_lines[lo - 1].encode("utf-8", "surrogatepass")) + 1 if lo > 0 else budget + 1
+                right = len(body_lines[hi].encode("utf-8", "surrogatepass")) + 1 if hi < len(body_lines) else budget + 1
+                if left <= right and lo > 0:
+                    lo -= 1
+                    used += left
+                elif hi < len(body_lines):
+                    hi += 1
+                    used += right
+                else:
+                    lo -= 1
+                    used += left
+            cut = "\n".join(body_lines[lo:hi])
+            start = start + lo
+        else:
+            cut = _cut_text(content, config.max_snippet_tokens * _TOKEN_CHARS)
+            newline = cut.rfind("\n")
+            if newline > 0:
+                cut = cut[:newline]
         content = cut
         tokens = estimate_tokens(content)
         truncated = True
@@ -1462,10 +1516,12 @@ def _code_candidates(entries: list[_ChangedEntry], config: RepoContextConfig) ->
                 cands.append(cand)
             continue
         regions = _group_regions(entry.defs, added, total, _REGION_FALLBACK_PAD)
+        anchor_tuple = tuple(added)
         for start, end, name in regions:
             cand = _make_cand(
                 "code", "changed_region", f.path, start, end,
                 _slice_lines(lines, start, end), name, config,
+                anchors=anchor_tuple,
             )
             if cand:
                 cands.append(cand)

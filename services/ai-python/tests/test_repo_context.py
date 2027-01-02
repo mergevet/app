@@ -1278,11 +1278,8 @@ class Round3FixTests(RepoContextTestBase):
             "diff --git a/guard.py b/guard.py\n"
             "--- a/guard.py\n"
             "+++ b/guard.py\n"
-            "@@ -1,2 +1,2 @@\n"
-            " def check(x):\n"
+            "@@ -2,1 +2,0 @@\n"
             "-    if not x:\n"
-            "-        return False\n"
-            "+    return x\n"
         )
         ctx = build_repo_context(diff, self.root)
         self.assertTrue(ctx.snippets)
@@ -1291,18 +1288,22 @@ class Round3FixTests(RepoContextTestBase):
 
     def test_truncated_snippet_reports_the_retained_range(self) -> None:
         # A snippet cut to the token budget must not claim lines its
-        # content does not include.
+        # content does not include, and the cut must keep the changed
+        # lines: a tail edit in a huge function cannot be reviewed from a
+        # prefix cut of that function's beginning.
         config = RepoContextConfig(max_total_tokens=400, max_snippet_tokens=40)
         body = "".join(f"    line{i} = {i}\n" for i in range(1, 61))
-        self.write("big.py", "def big():\n" + body)
+        # file lines: 1 = def, 2..61 = line1..line60, 62 = return changed
+        # the on-disk file is the post-change (head) state
+        self.write("big.py", "def big():\n" + body + "    return changed(marker)\n")
         diff = (
             "diff --git a/big.py b/big.py\n"
             "--- a/big.py\n"
             "+++ b/big.py\n"
-            "@@ -1,2 +1,3 @@\n"
-            " def big():\n"
-            "+    marker = 1\n"
-            "     line1 = 1\n"
+            "@@ -61,2 +61,2 @@\n"
+            "     line60 = 60\n"
+            "-    return changed\n"
+            "+    return changed(marker)\n"
         )
         ctx = build_repo_context(diff, self.root, config=config)
         truncated = [s for s in ctx.snippets if s.truncated]
@@ -1315,6 +1316,10 @@ class Round3FixTests(RepoContextTestBase):
                 snippet.end_line, snippet.start_line + content_lines,
                 (snippet.path, snippet.start_line, snippet.end_line),
             )
+        self.assertTrue(
+            any("changed(marker)" in s.content for s in ctx.snippets),
+            "the changed line must survive truncation",
+        )
 
     def test_resolved_callee_source_is_included_despite_definition_cap(self) -> None:
         # Two same-named defs in different modules; the resolved callee (the
