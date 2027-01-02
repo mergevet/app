@@ -556,11 +556,16 @@ def parse_unified_diff_lines(diff_text: str) -> dict[str, set[int]]:
         if in_hunk and hunk_remaining > 0 and raw[:1] in ("+", "-", " ", "\\"):
             if raw.startswith("\\"):
                 continue
+            if raw.startswith("-"):
+                # Removed lines consume the OLD side, never the new-side
+                # count: decrementing here would end the hunk early and
+                # drop the following added lines.
+                continue
             hunk_remaining -= 1
             if raw.startswith("+") and path and next_line is not None:
                 added.setdefault(path, set()).add(next_line)
                 next_line += 1
-            elif not raw.startswith("-"):
+            else:
                 next_line += 1
             continue
         if raw.startswith("diff --git"):
@@ -798,6 +803,29 @@ _MARKER_DIRS = {
 }
 
 
+def _cargo_workspace_root(root: str, marker_dir: str) -> str:
+    """Workspace root that owns *marker_dir*, repo-relative.
+
+    Cargo compiles workspace members with the workspace root as the
+    compiler working directory, which may be above the member manifest
+    that owns the changed file; clippy spans must be resolved against
+    that root.
+    """
+    current = marker_dir
+    while True:
+        manifest = os.path.join(root, current, "Cargo.toml")
+        try:
+            with open(manifest, "r", encoding="utf-8", errors="replace") as handle:
+                text = handle.read(65536)
+        except OSError:
+            return marker_dir
+        if re.search(r"^\s*\[workspace\]", text, re.MULTILINE):
+            return current
+        if current in (".", ""):
+            return marker_dir
+        current = posixpath.dirname(current) or "."
+
+
 
 
 
@@ -878,10 +906,16 @@ def run_static_analysis(
                 by_dir.setdefault(marker_dir, set()).add(package)
             for marker_dir in sorted(by_dir):
                 packages = sorted(by_dir[marker_dir])
-                cwd_dir = os.path.normpath(os.path.join(root, marker_dir))
+                # Cargo compiles workspace members from the workspace root;
+                # spans come back relative to that root.
+                scope_dir = (
+                    _cargo_workspace_root(root, marker_dir)
+                    if name == "clippy"
+                    else marker_dir
+                )
                 for start in range(0, len(packages), MAX_FILES_PER_TOOL):
                     units.append(
-                        (marker_dir, packages[start : start + MAX_FILES_PER_TOOL])
+                        (scope_dir, packages[start : start + MAX_FILES_PER_TOOL])
                     )
             if not units:
                 units.append((".", ["."]))

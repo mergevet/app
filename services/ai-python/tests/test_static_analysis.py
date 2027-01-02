@@ -726,7 +726,7 @@ class StaticAnalysisTest(unittest.TestCase):
         calls = {"n": 0}
 
         script = (
-            'for a in "$@"; do case "$a" in --*) ;; *) echo "reached" >> "$FAKE_LOG"; break ;; esac; done\n'
+            'for a in "$@"; do case "$a" in --*) ;; *) echo "$a" >> "$FAKE_LOG" ;; esac; done\n'
             "cat <<'JSON'\n"
             '[{"code":"F401","message":"one","filename":"pkg/f500.py",'
             '"location":{"row":2,"column":1}}]\n'
@@ -734,7 +734,14 @@ class StaticAnalysisTest(unittest.TestCase):
         )
         _write_tool(self.bin_dir, "ruff", script)
         report = self._run(_job(contents=contents, diff=""), tools=("ruff",))
-        self.assertEqual(self._argv_log().count("reached"), 2)
+        # The union of both batches must cover every changed file exactly
+        # once; lexical sort puts f500 in the FIRST batch, so the last
+        # entry (f99) must appear too or the tail was silently dropped.
+        file_args = [line for line in self._argv_log().splitlines() if line.startswith("pkg/")]
+        self.assertGreaterEqual(len(file_args), 501)
+        self.assertIn("pkg/f500.py", file_args)
+        self.assertIn("pkg/f99.py", file_args)
+        self.assertEqual(len(set(file_args)), len(file_args))
         self.assertEqual(len(report["findings"]), 1)
         self.assertEqual(report["findings"][0]["file"], "pkg/f500.py")
 
