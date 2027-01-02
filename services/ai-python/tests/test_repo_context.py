@@ -1168,5 +1168,185 @@ class ReviewRound2FixTests(RepoContextTestBase):
             self.assertNotIn(forbidden, source)
 
 
+
+class Round3FixTests(RepoContextTestBase):
+    """Regression tests for the round-3 review findings."""
+
+    def test_deeply_nested_expression_fails_soft(self) -> None:
+        # A long addition chain nests the AST deeply enough to exhaust the
+        # interpreter stack; one hostile file must degrade to a warning,
+        # never abort the whole build.
+        source = "x = " + "(" * 4000 + "1" + ")" * 4000 + "\n"
+        self.write("deep.py", source)
+        diff = (
+            "diff --git a/deep.py b/deep.py\n"
+            "--- a/deep.py\n"
+            "+++ b/deep.py\n"
+            "@@ -1,1 +1,1 @@\n"
+            "-x = 1\n"
+            "+x = 2\n"
+        )
+        self.write("deep.py", "x = 2\n" + source)
+        ctx = build_repo_context(diff, self.root)
+        self.assertTrue(
+            any("deep.py" in w or "failed to parse" in w for w in ctx.warnings),
+            ctx.warnings,
+        )
+
+    def test_plain_diff_dev_null_addition_is_added(self) -> None:
+        diff = (
+            "--- /dev/null\n"
+            "+++ b/new.py\n"
+            "@@ -0,0 +1,2 @@\n"
+            "+value = 1\n"
+            "+print(value)\n"
+        )
+        ctx = build_repo_context(diff, self.root)
+        self.assertEqual([f.status for f in ctx.files], ["added"])
+        self.assertEqual(ctx.files[0].path, "new.py")
+
+    def test_mode_only_git_patch_is_modified(self) -> None:
+        diff = (
+            "diff --git a/run.sh b/run.sh\n"
+            "old mode 100644\n"
+            "new mode 100755\n"
+        )
+        ctx = build_repo_context(diff, self.root)
+        self.assertEqual([f.status for f in ctx.files], ["modified"])
+        self.assertEqual(ctx.files[0].path, "run.sh")
+
+    def test_plain_diff_consecutive_files_keep_their_own_hunks(self) -> None:
+        diff = (
+            "--- a/one.py\n"
+            "+++ b/one.py\n"
+            "@@ -1,1 +1,2 @@\n"
+            " a = 1\n"
+            "+b = 2\n"
+            "--- a/two.py\n"
+            "+++ b/two.py\n"
+            "@@ -1,1 +1,2 @@\n"
+            " c = 3\n"
+            "+d = 4\n"
+        )
+        ctx = build_repo_context(diff, self.root)
+        self.assertEqual([f.path for f in ctx.files], ["one.py", "two.py"])
+        by_path = {f.path: f for f in ctx.files}
+        self.assertEqual(by_path["one.py"].hunks[0].added_lines, (2,))
+        self.assertEqual(by_path["two.py"].hunks[0].added_lines, (2,))
+
+    def test_git_quoted_path_gets_code_context(self) -> None:
+        # +++ "b/caf\303\251.py" is café.py; keeping the quotes broke
+        # language detection and the file contributed no code context.
+        header = (
+            'diff --git a/caf\\303\\251.py b/caf\\303\\251.py\n'
+            '--- "a/caf\\303\\251.py"\n'
+            '+++ "b/caf\\303\\251.py"\n'
+        )
+        self.write("café.py", "def CAFE():\n    return 1\n    return 2\n")
+        diff = header + "@@ -1,1 +1,2 @@\n def CAFE():\n+    return 2\n"
+        ctx = build_repo_context(diff, self.root)
+        self.assertEqual([f.path for f in ctx.files], ["café.py"])
+        self.assertEqual([f.language for f in ctx.files], ["python"])
+        self.assertTrue(
+            any(s.path == "café.py" for s in ctx.snippets),
+            [s.path for s in ctx.snippets],
+        )
+
+    def test_embedded_nul_in_diff_path_is_rejected(self) -> None:
+        diff = (
+            "diff --git a/bad\x00.py b/bad\x00.py\n"
+            "--- a/bad\x00.py\n"
+            "+++ b/bad\x00.py\n"
+            "@@ -1,1 +1,1 @@\n"
+            "-x = 1\n"
+            "+x = 2\n"
+        )
+        ctx = build_repo_context(diff, self.root)
+        self.assertEqual(ctx.files, ())
+        self.assertTrue(
+            any("unsafe diff path" in w for w in ctx.warnings), ctx.warnings
+        )
+
+    def test_removal_only_hunk_keeps_context_anchors(self) -> None:
+        # Removing a guard from a surviving function still needs the
+        # surrounding function region and its callers as context.
+        self.write(
+            "guard.py",
+            "def check(x):\n    return x\n\n\ndef run(x):\n    return check(x)\n",
+        )
+        diff = (
+            "diff --git a/guard.py b/guard.py\n"
+            "--- a/guard.py\n"
+            "+++ b/guard.py\n"
+            "@@ -1,2 +1,2 @@\n"
+            " def check(x):\n"
+            "-    if not x:\n"
+            "-        return False\n"
+            "+    return x\n"
+        )
+        ctx = build_repo_context(diff, self.root)
+        self.assertTrue(ctx.snippets)
+        code_paths = [s.path for s in ctx.code_snippets]
+        self.assertIn("guard.py", code_paths)
+
+    def test_truncated_snippet_reports_the_retained_range(self) -> None:
+        # A snippet cut to the token budget must not claim lines its
+        # content does not include.
+        config = RepoContextConfig(max_total_tokens=400, max_snippet_tokens=40)
+        body = "".join(f"line{i} = {i}\n" for i in range(1, 61))
+        self.write("big.py", "def big():\n" + body)
+        diff = (
+            "diff --git a/big.py b/big.py\n"
+            "--- a/big.py\n"
+            "+++ b/big.py\n"
+            "@@ -1,2 +1,3 @@\n"
+            " def big():\n"
+            "+    marker = 1\n"
+            "     line1 = 1\n"
+        )
+        ctx = build_repo_context(diff, self.root)
+        for snippet in ctx.snippets:
+            if snippet.truncated:
+                content_lines = snippet.content.count("\n") + (
+                    1 if snippet.content and not snippet.content.endswith("\n") else 0
+                )
+                self.assertLessEqual(
+                    snippet.end_line, snippet.start_line + content_lines,
+                    (snippet.path, snippet.start_line, snippet.end_line),
+                )
+
+    def test_resolved_callee_source_is_included_despite_definition_cap(self) -> None:
+        # Two same-named defs in different modules; the resolved callee (the
+        # second by path order) must still contribute its source even when
+        # the definition cap keeps only the first.
+        self.write(
+            "alpha.py",
+            "def util_fn():\n    return 1\n",
+        )
+        self.write(
+            "beta.py",
+            "def util_fn():\n    return 2\n",
+        )
+        self.write(
+            "caller.py",
+            "from beta import util_fn\n\ndef main():\n    return util_fn()\n    util_fn()\n",
+        )
+        diff = (
+            "diff --git a/caller.py b/caller.py\n"
+            "--- a/caller.py\n"
+            "+++ b/caller.py\n"
+            "@@ -2,2 +2,3 @@\n"
+            " \n"
+            " def main():\n"
+            "+    util_fn()\n"
+        )
+        config = RepoContextConfig(max_definitions_per_symbol=1)
+        ctx = build_repo_context(diff, self.root, config=config)
+        snippet_paths = [s.path for s in ctx.snippets if s.source in ("callee", "definition")]
+        # The cap keeps only alpha.py in `definitions`; the resolved callee
+        # beta.py must still contribute its source.
+        self.assertIn("beta.py", snippet_paths, snippet_paths)
+
+
 if __name__ == "__main__":  # pragma: no cover
     unittest.main()

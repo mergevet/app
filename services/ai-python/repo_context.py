@@ -462,9 +462,9 @@ def _language_for_path(path: str) -> str:
 
 
 def _safe_rel_path(path: str, warnings: list[str]) -> str | None:
-    """Normalize a diff path; reject absolute paths and traversal."""
+    """Normalize a diff path; reject absolute paths, traversal and NUL bytes."""
 
-    if not path or path.startswith("/") or path.startswith("\\"):
+    if not path or "\x00" in path or path.startswith("/") or path.startswith("\\"):
         warnings.append(f"unsafe diff path skipped: {path}")
         return None
     parts = path.replace("\\", "/").split("/")
@@ -478,6 +478,41 @@ def _strip_diff_prefix(path: str) -> str:
     if path.startswith("a/") or path.startswith("b/"):
         return path[2:]
     return path
+
+
+def _decode_git_path(path: str) -> str:
+    """Decode Git's C-style path quoting before prefix stripping.
+
+    Git quotes paths with unusual bytes (``"b/caf\\303\\251.py"``);
+    keeping quotes and escapes breaks prefix stripping and language
+    detection, so the quoted file silently contributes no code context.
+    Octal escapes are raw bytes and decode through UTF-8.
+    """
+    cleaned = path.strip()
+    if len(cleaned) >= 2 and cleaned.startswith('"') and cleaned.endswith('"'):
+        inner = cleaned[1:-1]
+        decoded = bytearray()
+        i = 0
+        while i < len(inner):
+            char = inner[i]
+            if char == "\\" and i + 1 < len(inner):
+                triple = inner[i + 1 : i + 4]
+                if triple.isdigit() and len(triple) == 3:
+                    decoded += bytes([int(triple, 8) & 0xFF])
+                    i += 4
+                    continue
+                escapes = {
+                    "a": "\a", "b": "\b", "f": "\f", "n": "\n",
+                    "r": "\r", "t": "\t", "v": "\v",
+                    '"': '"', "\\": "\\",
+                }
+                decoded += escapes.get(inner[i + 1], inner[i + 1]).encode("utf-8")
+                i += 2
+                continue
+            decoded += char.encode("utf-8")
+            i += 1
+        cleaned = bytes(decoded).decode("utf-8", "replace")
+    return cleaned
 
 
 def _parse_diff(diff: str, warnings: list[str]) -> tuple[ChangedFile, ...]:
@@ -509,7 +544,10 @@ def _parse_diff(diff: str, warnings: list[str]) -> tuple[ChangedFile, ...]:
             ChangedFile(
                 path=current["path"],
                 language=_language_for_path(current["path"]),
-                status=current["status"],
+                # A header-only change (e.g. a mode-only Git patch with no
+                # +++ line) leaves the status unknown; the contract only
+                # allows added/modified/deleted.
+                status="modified" if current["status"] == "unknown" else current["status"],
                 added_count=current["added"],
                 removed_count=current["removed"],
                 hunks=hunks,
@@ -557,21 +595,37 @@ def _parse_diff(diff: str, warnings: list[str]) -> tuple[ChangedFile, ...]:
             if marker > 0:
                 # The " b/" slice already removes the b/ metadata prefix;
                 # stripping again would corrupt paths that start with "a/".
-                safe = _safe_rel_path(rest[marker + 3:], warnings)
+                safe = _safe_rel_path(_decode_git_path(rest[marker + 3:]), warnings)
                 current = _new_entry(safe)
             else:
                 current = _new_entry(None)
             continue
         if line.startswith("--- "):
-            old_side = line[4:].split("\t")[0]
+            old_side = _decode_git_path(line[4:].split("\t")[0])
+            if (
+                current is not None
+                and current["path"] is not None
+                and (current["hunks"] or current["status"] != "unknown")
+            ):
+                # A plain unified diff has no "diff --git" header between
+                # file sections; the next "---" finalizes the previous one
+                # so its hunks cannot attach to the following file. A Git
+                # diff just opened this entry (diff --git already set the
+                # path, no hunks yet), so it must not be split here.
+                finalize()
+                current = _new_entry(None)
             if current is None:
                 current = _new_entry(None)
-            if old_side != "/dev/null" and current["path"] is None:
+            if old_side == "/dev/null":
+                # A plain unified diff marks an addition with --- /dev/null;
+                # it needs no "new file mode" metadata line.
+                current["a_is_null"] = True
+            elif current["path"] is None:
                 safe = _safe_rel_path(_strip_diff_prefix(old_side), warnings)
                 current["path"] = safe
             continue
         if line.startswith("+++ "):
-            new_side = line[4:].split("\t")[0]
+            new_side = _decode_git_path(line[4:].split("\t")[0])
             if current is None:
                 current = _new_entry(None)
             if new_side == "/dev/null":
@@ -681,11 +735,23 @@ def _signature(lines: list[str], line: int) -> str:
 
 
 def _python_parse(source: str, rel: str) -> tuple[tuple[Definition, ...], tuple[_CallSite, ...], Any]:
-    """Parse one Python file into definitions and call sites."""
+    """Parse one Python file into definitions and call sites.
+
+    RecursionError from a deeply nested tree (parse or traversal) degrades
+    to the same fail-soft result as a syntax error: one hostile file must
+    never abort the whole scan.
+    """
 
     try:
+        return _python_parse_inner(source, rel)
+    except RecursionError:
+        return (), (), None
+
+
+def _python_parse_inner(source: str, rel: str) -> tuple[tuple[Definition, ...], tuple[_CallSite, ...], Any]:
+    try:
         tree = ast.parse(source)
-    except SyntaxError:
+    except (SyntaxError, MemoryError, ValueError):
         return (), (), None
 
     defs: list[Definition] = []
@@ -1048,6 +1114,24 @@ def _added_lines(entry: _ChangedEntry) -> list[int]:
     return sorted(numbers)
 
 
+def _change_anchors(entry: _ChangedEntry) -> list[int]:
+    """Head-side line anchors of the change, including removal-only hunks.
+
+    A hunk that only deletes lines has no added line numbers, but the
+    surviving head-side lines around the deletion still anchor the changed
+    region: the surrounding function and its callers are exactly the
+    context a reviewer needs to judge a removed guard.
+    """
+    anchors = set(_added_lines(entry))
+    total = len(entry.lines)
+    for hunk in entry.file.hunks:
+        if hunk.added_lines:
+            continue
+        if hunk.removed_count:
+            anchors.add(min(max(hunk.new_start, 1), max(total, 1)))
+    return sorted(a for a in anchors if 1 <= a <= total)
+
+
 def _extract_changed_symbols(
     entries: list[_ChangedEntry],
     defs_by_name: dict[str, list[Definition]],
@@ -1057,7 +1141,7 @@ def _extract_changed_symbols(
         f = entry.file
         if f.status == "deleted" or f.language == "text" or entry.source is None:
             continue
-        added = _added_lines(entry)
+        added = _change_anchors(entry)
         if not added:
             continue
         keywords = _KEYWORDS[f.language]
@@ -1187,7 +1271,7 @@ def _find_relations(
         f = entry.file
         if f.status == "deleted" or f.language == "text" or entry.source is None:
             continue
-        added = set(_added_lines(entry))
+        added = set(_change_anchors(entry))
         if not added:
             continue
         keywords = _KEYWORDS[f.language]
@@ -1255,7 +1339,13 @@ def _find_relations(
             )
             callee_count += 1
 
-    return tuple(sorted(relations, key=lambda r: (r.kind, r.symbol, r.caller_path, r.caller_line, r.target_path)))
+    return tuple(sorted(
+        relations,
+        # target_line completes the key: same-named overloads in one file
+        # produce relations equal on every other field, and set iteration
+        # order must not leak into the output.
+        key=lambda r: (r.kind, r.symbol, r.caller_path, r.caller_line, r.target_path, r.target_line),
+    ))
 
 
 def _group_regions(
@@ -1331,6 +1421,11 @@ def _make_cand(
         content = cut
         tokens = estimate_tokens(content)
         truncated = True
+        # The retained text ends where it ends: keeping the original end
+        # line would make the snippet claim lines its content does not
+        # include.
+        kept_lines = content.count("\n") + (1 if content and not content.endswith("\n") else 0)
+        end = start + max(kept_lines, 1) - 1
     if tokens <= 0:
         return None
     return _Cand(
@@ -1352,7 +1447,7 @@ def _code_candidates(entries: list[_ChangedEntry], config: RepoContextConfig) ->
         f = entry.file
         if f.status == "deleted" or f.language == "text" or entry.source is None:
             continue
-        added = _added_lines(entry)
+        added = _change_anchors(entry)
         if not added:
             continue
         lines = entry.lines
@@ -1486,7 +1581,13 @@ def _context_candidates(
     for rel in relations:
         if rel.kind != "callee":
             continue
+        # The relation carries the exact resolved target; the published
+        # `definitions` list is capped per symbol, so the resolved callee
+        # may not be in it. Look the target up in the full repo index.
         target_defs = [
+            d for d in index.defs.get(rel.target_path, ())
+            if d.name == rel.symbol and d.line == rel.target_line
+        ] or [
             d for d in definitions
             if d.name == rel.symbol and d.path == rel.target_path and d.line == rel.target_line
         ]
