@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-epoch-check-races-fifo-write",
+  "bank": "production",
+  "language": "Rust",
+  "class": "epoch-check-races-fifo-write",
+  "category": "concurrency",
+  "trigger": "replacement agent reopens FIFO while write still pending",
+  "guard_missing": "epoch compared before write without locking or recheck",
+  "root_cause": "epoch compared before write without locking or recheck",
+  "example": "hold lock across epoch check, write and flush of FIFO message",
+  "fix_example": "Ensure epoch compared before write without locking or recheck",
+  "trap": "single writer owns FIFO for lifetime so epoch never changes mid-write",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eclipse-ankaios/ank-sdk-rust",
+    "pr_number": 114,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/eclipse-ankaios/ank-sdk-rust/pull/114#discussion_r4913000066 at src/components/connection/control_interface.rs:297.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

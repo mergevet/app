@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-equal-timestamp-skipped-by-freshness-check",
+  "bank": "production",
+  "language": "Python",
+  "class": "equal-timestamp-skipped-by-freshness-check",
+  "category": "error-handling",
+  "trigger": "encrypted and source files share identical modification timestamp",
+  "guard_missing": "greater-or-equal check treats tie as up to date and skips encryption",
+  "root_cause": "greater-or-equal check treats tie as up to date and skips encryption",
+  "example": "require encrypted timestamp strictly greater than the source timestamp",
+  "fix_example": "Ensure greater-or-equal check treats tie as up to date and skips encryption",
+  "trap": "filesystem timestamps always differ after regeneration",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "WDGPH/ImmuKnow",
+    "pr_number": 21,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/WDGPH/ImmuKnow/pull/21#discussion_r2445460353 at scripts/encrypt_notice.py:64.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

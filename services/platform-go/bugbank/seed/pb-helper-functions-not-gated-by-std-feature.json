@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-helper-functions-not-gated-by-std-feature",
+  "bank": "production",
+  "language": "Rust",
+  "class": "helper-functions-not-gated-by-std-feature",
+  "category": "error-handling",
+  "trigger": "build aggregator crate with default features disabled",
+  "guard_missing": "fs imported only under std feature but helpers use it unconditionally",
+  "root_cause": "fs imported only under std feature but helpers use it unconditionally",
+  "example": "gate the helpers behind std feature or make std required",
+  "fix_example": "Ensure fs imported only under std feature but helpers use it unconditionally",
+  "trap": "crate is always built with default features including std",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Quantus-Network/qp-zk-circuits",
+    "pr_number": 96,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Quantus-Network/qp-zk-circuits/pull/96#discussion_r2917516561 at wormhole/aggregator/src/aggregator.rs:20.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

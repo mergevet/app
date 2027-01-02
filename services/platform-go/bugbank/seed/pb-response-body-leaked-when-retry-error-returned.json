@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-response-body-leaked-when-retry-error-returned",
+  "bank": "production",
+  "language": "Go",
+  "class": "response-body-leaked-when-retry-error-returned",
+  "category": "api-contract",
+  "trigger": "context expires after inner Do returns response headers",
+  "guard_missing": "error handler passes response through without closing body",
+  "root_cause": "error handler passes response through without closing body",
+  "example": "response body left open and discarded leaking connection",
+  "fix_example": "Ensure error handler passes response through without closing body",
+  "trap": "RetryPolicy closes response body on context errors",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "coreweave/terraform-provider-coreweave",
+    "pr_number": 614,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by AndresRCB (MIT); verbatim comment not stored. Source: https://github.com/coreweave/terraform-provider-coreweave/pull/614#discussion_r4980427088 at coreweave/client.go:73.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

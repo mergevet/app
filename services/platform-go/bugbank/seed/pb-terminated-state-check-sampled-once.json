@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-terminated-state-check-sampled-once",
+  "bank": "production",
+  "language": "Rust",
+  "class": "terminated-state-check-sampled-once",
+  "category": "concurrency",
+  "trigger": "supervisor transitions to terminated after terminated check passes",
+  "guard_missing": "termination state sampled once so wait never notices transition",
+  "root_cause": "termination state sampled once so wait never notices transition",
+  "example": "subscribe to state changes or recheck termination inside wait loop",
+  "fix_example": "Ensure termination state sampled once so wait now notices transition",
+  "trap": "supervisor sets terminated before wait is ever invoked",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OHDSI/trex-runtime",
+    "pr_number": 157,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/OHDSI/trex-runtime/pull/157#discussion_r3254695617 at crates/base/src/runtime/mod.rs:1746.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

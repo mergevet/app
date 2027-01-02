@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fixed-width-decode-without-length-check",
+  "bank": "production",
+  "language": "Go",
+  "class": "fixed-width-decode-without-length-check",
+  "category": "api-contract",
+  "trigger": "stored value byte slice shorter than eight bytes",
+  "guard_missing": "uint64 decode indexes bytes before any length validation",
+  "root_cause": "uint64 decode indexes bytes before any length validation",
+  "example": "check len(val) at least 8 before decoding uint64",
+  "fix_example": "Ensure uint64 decode indexes bytes before any length validation",
+  "trap": "stored values always written by code enforcing eight bytes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "omalloc/tavern",
+    "pr_number": 35,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/omalloc/tavern/pull/35#discussion_r2712494485 at plugin/purge/purge.go:62. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/omalloc/tavern/pull/35#discussion_r2712494546 at plugin/purge/purge.go:63.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-suppressed-error-leaves-cached-headers-stale",
+  "bank": "production",
+  "language": "Go",
+  "class": "suppressed-error-leaves-cached-headers-stale",
+  "category": "security",
+  "trigger": "internal cache error flagged while file changed on subrequest",
+  "guard_missing": "branch suppresses proxyErr without updating cached response headers",
+  "root_cause": "branch suppresses proxyErr without updating cached response headers",
+  "example": "refresh cached headers whenever proxy error branch suppresses failure",
+  "fix_example": "Ensure branch suppresses proxyErr without updating cached response headers",
+  "trap": "headers intentionally immutable and independent of suppressed proxy error",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "omalloc/tavern",
+    "pr_number": 39,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/omalloc/tavern/pull/39#discussion_r2764012148 at server/middleware/caching/caching.go:403.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "http-header-trust"
+    ]
+  }
+}

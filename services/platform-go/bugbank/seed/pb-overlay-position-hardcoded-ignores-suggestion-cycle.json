@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-overlay-position-hardcoded-ignores-suggestion-cycle",
+  "bank": "production",
+  "language": "Rust",
+  "class": "overlay-position-hardcoded-ignores-suggestion-cycle",
+  "category": "error-handling",
+  "trigger": "new suggestion arrives requiring overlay reposition near cursor",
+  "guard_missing": "window created once at fixed coordinates and never moved",
+  "root_cause": "window created once at fixed coordinates and never moved",
+  "example": "reposition overlay window for each suggestion before showing it",
+  "fix_example": "Ensure window created once at fixed coordinates and now moved",
+  "trap": "single static overlay intentionally centered for whole session",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jbabin91/autocomplete-rs",
+    "pr_number": 38,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/jbabin91/autocomplete-rs/pull/38#discussion_r2785845212 at src/overlay/app.rs:151.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-numeric-option-silently-truncated-without-validation",
+  "bank": "production",
+  "language": "Go",
+  "class": "numeric-option-silently-truncated-without-validation",
+  "category": "api-contract",
+  "trigger": "lua script passes fractional or oversized max steps value",
+  "guard_missing": "cast truncates number without whole-number or range validation",
+  "root_cause": "cast truncates number without whole-number or range validation",
+  "example": "validate positive whole number in int range or raise lua error",
+  "fix_example": "Ensure cast truncates number without whole-number or range validation",
+  "trap": "max steps always arrives as small positive integer from trusted callers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wippyai/runtime",
+    "pr_number": 536,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/wippyai/runtime/pull/536#discussion_r3679605043 at runtime/lua/modules/eval/runner/module.go:368.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

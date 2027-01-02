@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nil-codec-function-called-without-guard",
+  "bank": "production",
+  "language": "Go",
+  "class": "nil-codec-function-called-without-guard",
+  "category": "error-handling",
+  "trigger": "spec result codec FromJSON nil for resultless service tool",
+  "guard_missing": "nil function value invoked directly without presence check",
+  "root_cause": "nil function value invoked directly without presence check",
+  "example": "guard nil FromJSON and skip decoding or return explicit error",
+  "fix_example": "Ensure nil function value invoked directly without presence check",
+  "trap": "codec always populated by validation before checkpoint handling",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "goadesign/goa-ai",
+    "pr_number": 531,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by NeenuAVarghese (MIT); verbatim comment not stored. Source: https://github.com/goadesign/goa-ai/pull/531#discussion_r4777618217 at runtime/agent/runtime/registered_root_checkpoint.go:204.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

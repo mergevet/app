@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-state-updated-before-retry-eligibility-check",
+  "bank": "production",
+  "language": "Go",
+  "class": "state-updated-before-retry-eligibility-check",
+  "category": "concurrency",
+  "trigger": "slow first reply from previously unseen non-http destination",
+  "guard_missing": "last seen timestamp updated despite failed known destination check",
+  "root_cause": "last seen timestamp updated despite failed known destination check",
+  "example": "update destination state only after retry eligibility check passes",
+  "fix_example": "Ensure last seen timestamp updated despite failed known destination check",
+  "trap": "state update intentionally always recorded regardless of retry outcome",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "getlantern/lantern-box",
+    "pr_number": 527,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/getlantern/lantern-box/pull/527#discussion_r5114024370 at protocol/group/autoselect/retry.go:504.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

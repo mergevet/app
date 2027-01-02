@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-coverage-count-ignored-in-completion-check",
+  "bank": "production",
+  "language": "Python",
+  "class": "coverage-count-ignored-in-completion-check",
+  "category": "error-handling",
+  "trigger": "geometry result covers fewer placements than occurrence count",
+  "guard_missing": "completion policy never checks connection coverage complete count",
+  "root_cause": "completion policy never checks connection coverage complete count",
+  "example": "incomplete connector evidence still eligible to pass",
+  "fix_example": "Ensure completion policy now checks connection coverage complete count",
+  "trap": "complete flag always matches occurrence coverage count",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "for-real-labs/brickbuilder-ai",
+    "pr_number": 209,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/for-real-labs/brickbuilder-ai/pull/209#discussion_r4225925987 at backend/nova-service/build_review.py:94.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

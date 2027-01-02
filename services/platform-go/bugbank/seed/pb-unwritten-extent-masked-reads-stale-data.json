@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unwritten-extent-masked-reads-stale-data",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unwritten-extent-masked-reads-stale-data",
+  "category": "data-integrity",
+  "trigger": "preallocated ext4 extent is marked unwritten without data",
+  "guard_missing": "unwritten bit masked off so location points at stale disk blocks",
+  "root_cause": "unwritten bit masked off so location points at stale disk blocks",
+  "example": "keep the unwritten flag and return zeroes or no location",
+  "fix_example": "Ensure unwritten bit masked off so location points at stale disk blocks",
+  "trap": "unwritten extents never exist because files are written sequentially",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "JackDanger/isomage",
+    "pr_number": 13,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/JackDanger/isomage/pull/13#discussion_r3232088448 at src/formats/ext.rs:397.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

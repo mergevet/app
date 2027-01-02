@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stalled-configmap-response-leaves-lease-renewing",
+  "bank": "production",
+  "language": "Go",
+  "class": "stalled-configmap-response-leaves-lease-renewing",
+  "category": "error-handling",
+  "trigger": "configmap response body stalls mid-read during standalone recovery",
+  "guard_missing": "no read timeout so recovery keeps renewing lease indefinitely",
+  "root_cause": "no read timeout so recovery keeps renewing lease indefinitely",
+  "example": "bound response body read with timeout and stop lease renewal on failure",
+  "fix_example": "Add read timeout so recovery keeps renewing lease indefinitely",
+  "trap": "response body reads always bounded by client transport timeout",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Netcracker/qubership-profiler-agent",
+    "pr_number": 1452,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by denifilatoff (Apache-2.0); verbatim comment not stored. Source: https://github.com/Netcracker/qubership-profiler-agent/pull/1452#discussion_r5101936724 at tools/load-generator/runner/recover.go:94.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

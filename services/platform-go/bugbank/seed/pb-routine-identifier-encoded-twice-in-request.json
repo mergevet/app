@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-routine-identifier-encoded-twice-in-request",
+  "bank": "production",
+  "language": "Rust",
+  "class": "routine-identifier-encoded-twice-in-request",
+  "category": "api-contract",
+  "trigger": "RoutineControlRequest built with ProtocolRoutinePayload payload",
+  "guard_missing": "request encoder writes routine id and payload writes id again",
+  "root_cause": "request encoder writes routine id and payload writes id again",
+  "example": "request bytes carry routine identifier twice with wrong size",
+  "fix_example": "Ensure request encoder writes routine id and payload writes id again",
+  "trap": "payload encoder only serializes non-identifier data",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "luminartech/uds_protocol",
+    "pr_number": 43,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/luminartech/uds_protocol/pull/43#discussion_r3414694766 at src/protocol_definitions.rs:200.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

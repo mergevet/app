@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-export-deadline-cancels-slow-successful-builds",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "export-deadline-cancels-slow-successful-builds",
+  "category": "ui-state",
+  "trigger": "export makes several slow sequential asset requests within timeout",
+  "guard_missing": "single overall deadline aborts export though each request succeeds",
+  "root_cause": "single overall deadline aborts export though each request succeeds",
+  "example": "use per-request timeout or extend deadline across successful requests",
+  "fix_example": "Ensure single overall deadline aborts export though each request succeeds",
+  "trap": "deadline intentionally bounds total work and partial export acceptable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Netcracker/qubership-profiler-agent",
+    "pr_number": 1406,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by denifilatoff (Apache-2.0); verbatim comment not stored. Source: https://github.com/Netcracker/qubership-profiler-agent/pull/1406#discussion_r5100364254 at apps/ui/src/export/build-export.ts:259.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

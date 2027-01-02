@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-phase-callbacks-delivered-out-of-order",
+  "bank": "production",
+  "language": "Go",
+  "class": "phase-callbacks-delivered-out-of-order",
+  "category": "concurrency",
+  "trigger": "Degraded and Ready transitions occur in quick succession",
+  "guard_missing": "callback dispatched after mutex released without sequencing",
+  "root_cause": "callback dispatched after mutex released without sequencing",
+  "example": "grpc health reports NOT_SERVING while tracker phase ready",
+  "fix_example": "Ensure callback dispatched after mutex released without sequencing",
+  "trap": "callback execution order matches transition order",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kyverno/kyverno-authz",
+    "pr_number": 259,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kyverno/kyverno-authz/pull/259#discussion_r4569106024 at pkg/state/state.go:133.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

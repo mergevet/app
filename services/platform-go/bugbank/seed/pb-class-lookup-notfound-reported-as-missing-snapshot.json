@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-class-lookup-notfound-reported-as-missing-snapshot",
+  "bank": "production",
+  "language": "Go",
+  "class": "class-lookup-notfound-reported-as-missing-snapshot",
+  "category": "data-integrity",
+  "trigger": "VolumeSnapshotClass deleted while snapshot still exists",
+  "guard_missing": "class lookup failure maps to NotFound same as snapshot",
+  "root_cause": "class lookup failure maps to NotFound same as snapshot",
+  "example": "caller treats missing class as missing requested snapshot",
+  "fix_example": "Ensure class lookup failure maps to NotFound same as snapshot",
+  "trap": "class lookup only fails when the snapshot is absent",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kubernetes-csi/external-snapshot-metadata",
+    "pr_number": 295,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kubernetes-csi/external-snapshot-metadata/pull/295#discussion_r4625092844 at pkg/internal/server/grpc/snapshotter_secret.go:89.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-build-script-symlink-target-already-exists",
+  "bank": "production",
+  "language": "Rust",
+  "class": "build-script-symlink-target-already-exists",
+  "category": "ui-state",
+  "trigger": "build script runs in crate with existing src dir",
+  "guard_missing": "symlink destination set to src root not schema",
+  "root_cause": "symlink destination set to src root not schema",
+  "example": "cargo build fails with file exists error",
+  "fix_example": "Ensure symlink destination set to src root schema",
+  "trap": "src directory is absent before build script runs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "raviqqe/muffy",
+    "pr_number": 773,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/raviqqe/muffy/pull/773#discussion_r2900846037 at validation-macro/build.rs:16.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

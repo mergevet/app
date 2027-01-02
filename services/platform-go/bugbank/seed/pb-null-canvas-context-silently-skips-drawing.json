@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-null-canvas-context-silently-skips-drawing",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "null-canvas-context-silently-skips-drawing",
+  "category": "api-contract",
+  "trigger": "canvas getContext returns null because context unsupported",
+  "guard_missing": "optional chaining skips draw silently leaving blank canvas",
+  "root_cause": "optional chaining skips draw silently leaving blank canvas",
+  "example": "guard null context and surface fallback or error state",
+  "fix_example": "Ensure optional chaining skips draw silently leaving blank canvas",
+  "trap": "drawing is purely decorative and canvas has non-canvas fallback",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "candiedoperation/PeoplePortalUI",
+    "pr_number": 11,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/candiedoperation/PeoplePortalUI/pull/11#discussion_r2738435392 at src/pages/UserOnboarding.tsx:419.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

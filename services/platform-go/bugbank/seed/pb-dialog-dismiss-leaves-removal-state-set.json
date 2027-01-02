@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dialog-dismiss-leaves-removal-state-set",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "dialog-dismiss-leaves-removal-state-set",
+  "category": "error-handling",
+  "trigger": "remove member dialog closed by escape or outside click",
+  "guard_missing": "onOpenChange close path never clears pending removal state",
+  "root_cause": "onOpenChange close path never clears pending removal state",
+  "example": "reset pending removal info whenever dialog closes regardless of cause",
+  "fix_example": "Ensure onOpenChange close path now clears pending removal state",
+  "trap": "dialog can only close via confirm button which clears state",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "candiedoperation/PeoplePortalUI",
+    "pr_number": 6,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/candiedoperation/PeoplePortalUI/pull/6#discussion_r2692617215 at src/components/fabric/DashboardTeamInfo.tsx:294.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

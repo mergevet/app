@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-translation-null-conflicts-with-prop-type",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "translation-null-conflicts-with-prop-type",
+  "category": "api-contract",
+  "trigger": "translation returns null for placeholder prop typed string or undefined",
+  "guard_missing": "prop type excludes null although translation helper can return null",
+  "root_cause": "prop type excludes null although translation helper can return null",
+  "example": "allow null in prop type or coalesce translation null to undefined",
+  "fix_example": "Ensure prop type excludes null although translation helper can return null",
+  "trap": "translation helper never returns null for these translation keys",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Shift3/boilerplate-client-react",
+    "pr_number": 762,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by coreyshuman (unknown); verbatim comment not stored. Source: https://github.com/Shift3/boilerplate-client-react/pull/762#discussion_r1202876073 at src/features/auth/components/LoginForm.tsx:68.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

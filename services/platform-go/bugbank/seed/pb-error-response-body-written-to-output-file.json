@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-error-response-body-written-to-output-file",
+  "bank": "production",
+  "language": "Python",
+  "class": "error-response-body-written-to-output-file",
+  "category": "api-contract",
+  "trigger": "download endpoint answers with an http error page body",
+  "guard_missing": "stream writes body to disk without raise_for_status or closing response",
+  "root_cause": "stream writes body to disk without raise_for_status or closing response",
+  "example": "call raise_for_status and close the response before streaming to file",
+  "fix_example": "Ensure stream writes body to disk without raise_for_status or closing response",
+  "trap": "download server never returns non-success status for file requests",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "titom73/eos-downloader",
+    "pr_number": 227,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/titom73/eos-downloader/pull/227#discussion_r3610779388 at eos_downloader/helpers/__init__.py:396.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

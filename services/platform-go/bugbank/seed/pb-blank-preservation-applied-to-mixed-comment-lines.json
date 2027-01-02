@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-blank-preservation-applied-to-mixed-comment-lines",
+  "bank": "production",
+  "language": "Go",
+  "class": "blank-preservation-applied-to-mixed-comment-lines",
+  "category": "error-handling",
+  "trigger": "line has visible text plus inline html comment",
+  "guard_missing": "skip branch preserves prevBlank for any comment line",
+  "root_cause": "skip branch preserves prevBlank for any comment line",
+  "example": "missing blank line before heading not reported",
+  "fix_example": "Ensure skip branch preserves prevBlank for any comment line",
+  "trap": "comment lines never carry visible markdown content",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shinagawa-web/gomarklint",
+    "pr_number": 333,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/shinagawa-web/gomarklint/pull/333#discussion_r3463708919 at internal/rule/blanks_around_fences.go:26. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/shinagawa-web/gomarklint/pull/333#discussion_r3463708938 at internal/rule/blanks_around_fences_test.go:128.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

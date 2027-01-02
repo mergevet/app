@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-env-vars-fail-obscurely-typescript",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "missing-env-vars-fail-obscurely",
+  "category": "error-handling",
+  "trigger": "required Airtable environment variables undefined at request time",
+  "guard_missing": "no startup validation so failure surfaces as unclear runtime error",
+  "root_cause": "no startup validation so failure surfaces as unclear runtime error",
+  "example": "validate required environment variables and fail with named message",
+  "fix_example": "Add startup validation so failure surfaces as unclear runtime error",
+  "trap": "configuration validated by shared env loader before handler runs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hackclub/aces",
+    "pr_number": 14,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/hackclub/aces/pull/14#discussion_r2481364884 at src/pages/api/rsvp.ts:8. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/BaizeAI/dataset/pull/63#discussion_r2767776801 at internal/pkg/datasources/datasource_database.go:72. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/BaizeAI/dataset/pull/63#discussion_r2767776730 at internal/pkg/datasources/datasource_hadoop.go:48. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/BaizeAI/dataset/pull/63#discussion_r2767776858 at internal/controller/dataset/dataset_controller.go:826. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/BrightSec/sectester-js/pull/289#discussion_r2945198699 at packages/reporter/src/reporters/bitbucket/api/register.ts:26.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

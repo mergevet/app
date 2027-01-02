@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dual-relative-paths-collide-under-no-compile",
+  "bank": "production",
+  "language": "Rust",
+  "class": "dual-relative-paths-collide-under-no-compile",
+  "category": "error-handling",
+  "trigger": "same relative artifact path exists under config dir and source root",
+  "guard_missing": "accepted lists both interpretations and directory ownership check skipped",
+  "root_cause": "accepted lists both interpretations and directory ownership check skipped",
+  "example": "resolve source against one root or enforce ownership without compiling",
+  "fix_example": "Ensure accepted lists both interpretations and directory ownership check skipped",
+  "trap": "config dir and source root never share relative artifact paths",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OpenZeppelin/compact-tools",
+    "pr_number": 237,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by pepebndc (MIT); verbatim comment not stored. Source: https://github.com/OpenZeppelin/compact-tools/pull/237#discussion_r4873905530 at crates/compact-lint/src/fill.rs:114.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-inline-comment-line-marked-fully-comment",
+  "bank": "production",
+  "language": "Go",
+  "class": "inline-comment-line-marked-fully-comment",
+  "category": "error-handling",
+  "trigger": "multiline html comment closes mid-line with trailing text",
+  "guard_missing": "scanner marks every continuing comment line in comment",
+  "root_cause": "scanner marks every continuing comment line in comment",
+  "example": "rule skips prose after closing comment marker",
+  "fix_example": "Ensure scanner marks every continuing comment line in comment",
+  "trap": "html comment lines always contain only comment text",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shinagawa-web/gomarklint",
+    "pr_number": 343,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/shinagawa-web/gomarklint/pull/343#discussion_r3487415997 at internal/preprocess/preprocess.go:122.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

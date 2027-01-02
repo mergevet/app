@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nil-slice-elements-dereferenced-without-validation",
+  "bank": "production",
+  "language": "Go",
+  "class": "nil-slice-elements-dereferenced-without-validation",
+  "category": "error-handling",
+  "trigger": "cluster request built from slice containing nil record element",
+  "guard_missing": "dereferences slice elements without checking each element nil",
+  "root_cause": "dereferences slice elements without checking each element nil",
+  "example": "validate each record and BaseRecord non-nil before building request",
+  "fix_example": "Ensure dereferences slice elements without checking each element nil",
+  "trap": "records slice type guarantees non-nil elements by construction",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "github/deployment-tracker",
+    "pr_number": 90,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/github/deployment-tracker/pull/90#discussion_r3416566752 at pkg/deploymentrecord/client.go:591.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

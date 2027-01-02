@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-removal-functions-ignore-entry-kind",
+  "bank": "production",
+  "language": "Rust",
+  "class": "removal-functions-ignore-entry-kind",
+  "category": "error-handling",
+  "trigger": "remove_dir called on regular file path",
+  "guard_missing": "removal delegates to opfs remove entry without kind check",
+  "root_cause": "removal delegates to opfs remove entry without kind check",
+  "example": "remove_dir on a.txt silently deletes the file",
+  "fix_example": "Ensure removal delegates to opfs remove entry without kind check",
+  "trap": "opfs removal ops enforce entry kind",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "utooland/opfs-project",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by fireairforce (MIT); verbatim comment not stored. Source: https://github.com/utooland/opfs-project/pull/49#discussion_r5105724303 at src/project.rs:163.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

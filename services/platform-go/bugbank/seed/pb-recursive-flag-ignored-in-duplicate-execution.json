@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-recursive-flag-ignored-in-duplicate-execution",
+  "bank": "production",
+  "language": "Rust",
+  "class": "recursive-flag-ignored-in-duplicate-execution",
+  "category": "data-integrity",
+  "trigger": "duplicates command runs with recursive option",
+  "guard_missing": "recursive parameter prefixed underscore and never forwarded",
+  "root_cause": "recursive parameter prefixed underscore and never forwarded",
+  "example": "recursive deletion scans ignore requested depth setting",
+  "fix_example": "Ensure recursive parameter prefixed underscore and now forwarded",
+  "trap": "detector always scans recursively regardless of flag",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "glitchySid/noentropy",
+    "pr_number": 29,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/glitchySid/noentropy/pull/29#discussion_r3581890518 at src/files/duplicate/mod.rs:55. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/glitchySid/noentropy/pull/29#discussion_r3581890489 at src/files/duplicate/mod.rs:22.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-msvc-link-arg-applied-to-windows-gnu",
+  "bank": "production",
+  "language": "Rust",
+  "class": "msvc-link-arg-applied-to-windows-gnu",
+  "category": "error-handling",
+  "trigger": "fuzz crate builds on windows gnu target",
+  "guard_missing": "build script gates only on target os not env",
+  "root_cause": "build script gates only on target os not env",
+  "example": "windows gnu link fails on MSVC style include argument",
+  "fix_example": "Ensure build script gates only on target os env",
+  "trap": "windows targets in CI always use the msvc toolchain",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "luminartech/uds_protocol",
+    "pr_number": 43,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/luminartech/uds_protocol/pull/43#discussion_r3406923932 at fuzz/build.rs:9.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

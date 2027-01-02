@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-connection-state-check-races-with-drop",
+  "bank": "production",
+  "language": "Rust",
+  "class": "connection-state-check-races-with-drop",
+  "category": "resource-lifecycle",
+  "trigger": "connection drops between connected check and request write",
+  "guard_missing": "state checked then connection snapshot taken separately without lock",
+  "root_cause": "state checked then connection snapshot taken separately without lock",
+  "example": "hold lock across connection check and request write",
+  "fix_example": "Ensure state checked then connection snapshot taken separately without lock",
+  "trap": "single owner serializes writes so connection cannot drop mid-request",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eclipse-ankaios/ank-sdk-rust",
+    "pr_number": 106,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by krucod3 (Apache-2.0); verbatim comment not stored. Source: https://github.com/eclipse-ankaios/ank-sdk-rust/pull/106#discussion_r4525037878 at src/components/connection/command_interface.rs:878.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

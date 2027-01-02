@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-non-atomic-pair-inserts-leave-maps-inconsistent",
+  "bank": "production",
+  "language": "Rust",
+  "class": "non-atomic-pair-inserts-leave-maps-inconsistent",
+  "category": "concurrency",
+  "trigger": "remove runs between the two directional map inserts",
+  "guard_missing": "two dashmap inserts not atomic as one unit",
+  "root_cause": "two dashmap inserts not atomic as one unit",
+  "example": "socket map has entry missing from reverse ssl map",
+  "fix_example": "Ensure two dashmap inserts atomic as one unit",
+  "trap": "dashmap guarantees atomicity across separate maps",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ggielly/fish_11",
+    "pr_number": 48,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/ggielly/fish_11/pull/48#discussion_r2590972801 at fish_11_inject/src/ssl_mapping.rs:46.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dropped-pending-read-panics-on-borrow",
+  "bank": "production",
+  "language": "Rust",
+  "class": "dropped-pending-read-panics-on-borrow",
+  "category": "error-handling",
+  "trigger": "pending read future dropped while probe replaced or cache cleared",
+  "guard_missing": "drop path borrows link cache already borrowed",
+  "root_cause": "drop path borrows link cache already borrowed",
+  "example": "refcell already borrowed panic in chromium worker",
+  "fix_example": "Ensure drop path borrows link cache already borrowed",
+  "trap": "reads are always polled to completion before drop",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "utooland/opfs-project",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by fireairforce (MIT); verbatim comment not stored. Source: https://github.com/utooland/opfs-project/pull/49#discussion_r5106021360 at src/fuse_fs.rs:1215.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

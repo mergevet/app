@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stdout-logging-corrupts-stdio-transport-stream",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stdout-logging-corrupts-stdio-transport-stream",
+  "category": "error-handling",
+  "trigger": "MCP stdio server writes log lines to stdout during request",
+  "guard_missing": "diagnostics sent to stdout instead of stderr mixing protocol frames",
+  "root_cause": "diagnostics sent to stdout instead of stderr mixing protocol frames",
+  "example": "send all logs to stderr; reserve stdout for protocol messages",
+  "fix_example": "Ensure diagnostics sent to stdout instead of stderr mixing protocol frames",
+  "trap": "HTTP transport server logging to stdout does not corrupt frames",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Moonsong-Labs/substrate-mcp",
+    "pr_number": 16,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by elfedy (Apache-2.0); verbatim comment not stored. Source: https://github.com/Moonsong-Labs/substrate-mcp/pull/16#discussion_r2290729967 at src/polkadot_sdk_releases.rs:233.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

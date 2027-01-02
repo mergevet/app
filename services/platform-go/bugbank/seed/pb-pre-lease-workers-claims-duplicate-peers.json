@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pre-lease-workers-claims-duplicate-peers",
+  "bank": "production",
+  "language": "Rust",
+  "class": "pre-lease-workers-claims-duplicate-peers",
+  "category": "data-integrity",
+  "trigger": "max queries per worker configured above one",
+  "guard_missing": "worker selection not deduplicated by peer id",
+  "root_cause": "worker selection not deduplicated by peer id",
+  "example": "same peer leased several times defeating retry diversity",
+  "fix_example": "Ensure worker selection deduplicated by peer id",
+  "trap": "find_worker never returns same peer twice",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "subsquid/sqd-portal",
+    "pr_number": 91,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/subsquid/sqd-portal/pull/91#discussion_r3297156533 at src/controller/stream.rs:674.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shed-aim-ignores-fraction-cap",
+  "bank": "production",
+  "language": "Go",
+  "class": "shed-aim-ignores-fraction-cap",
+  "category": "error-handling",
+  "trigger": "shed fraction caps release below required pressure drop",
+  "guard_missing": "futile-shed check compares against uncapped aim",
+  "root_cause": "futile-shed check compares against uncapped aim",
+  "example": "successful capped sheds trigger backoff above pressure 0.90",
+  "fix_example": "Ensure futile-shed check compares against uncapped aim",
+  "trap": "shed can always free the full aimed amount",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "getlantern/lantern-box",
+    "pr_number": 523,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/getlantern/lantern-box/pull/523#discussion_r5073650130 at internal/overload/overload.go:1215.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fetch-path-uses-bucket-creating-client",
+  "bank": "production",
+  "language": "Go",
+  "class": "fetch-path-uses-bucket-creating-client",
+  "category": "error-handling",
+  "trigger": "runner fetch with list-and-read-only credentials or misspelled bucket",
+  "guard_missing": "storage constructor issues make bucket on the read path",
+  "root_cause": "storage constructor issues make bucket on the read path",
+  "example": "use the read-only s3 client for fetch and keep creation for uploads",
+  "fix_example": "Ensure storage constructor issues make bucket on the read path",
+  "trap": "credentials always include bucket creation permission on every run",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Netcracker/qubership-profiler-agent",
+    "pr_number": 1452,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by denifilatoff (Apache-2.0); verbatim comment not stored. Source: https://github.com/Netcracker/qubership-profiler-agent/pull/1452#discussion_r4958429107 at tools/load-generator/runner/fetch.go:27.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

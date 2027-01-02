@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-legacy-fallback-swallows-real-storage-errors",
+  "bank": "production",
+  "language": "Go",
+  "class": "legacy-fallback-swallows-real-storage-errors",
+  "category": "error-handling",
+  "trigger": "valkey connection failure during refresh token metadata read",
+  "guard_missing": "fallback runs on every error not only not-found sentinel",
+  "root_cause": "fallback runs on every error not only not-found sentinel",
+  "example": "storage outage reported as token family not found",
+  "fix_example": "Ensure fallback runs on every error only not-found sentinel",
+  "trap": "metadata read can only fail with the not-found sentinel",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "giantswarm/mcp-oauth",
+    "pr_number": 431,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by QuentinBisson (Apache-2.0); verbatim comment not stored. Source: https://github.com/giantswarm/mcp-oauth/pull/431#discussion_r3355243615 at storage/valkey/security.go:239.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

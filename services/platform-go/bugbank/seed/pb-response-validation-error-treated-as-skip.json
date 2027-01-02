@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-response-validation-error-treated-as-skip",
+  "bank": "production",
+  "language": "Python",
+  "class": "response-validation-error-treated-as-skip",
+  "category": "error-handling",
+  "trigger": "configured tool returns malformed response failing pydantic validation",
+  "guard_missing": "generic exception fallback catches validation error and skips checks",
+  "root_cause": "generic exception fallback catches validation error and skips checks",
+  "example": "smoke run reports success although write tool response broken",
+  "fix_example": "Ensure generic exception fallback catches validation error and skips checks",
+  "trap": "response validation only fails on transport errors",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mcp-box/mcpscore",
+    "pr_number": 303,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/mcp-box/mcpscore/pull/303#discussion_r5058243234 at mcpscore/smoke.py:516.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

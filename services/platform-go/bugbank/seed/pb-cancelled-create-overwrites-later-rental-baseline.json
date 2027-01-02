@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cancelled-create-overwrites-later-rental-baseline",
+  "bank": "production",
+  "language": "Python",
+  "class": "cancelled-create-overwrites-later-rental-baseline",
+  "category": "concurrency",
+  "trigger": "create cancelled after another rental set newer GPU power baseline",
+  "guard_missing": "delayed cleanup writes stale baseline without rechecking ownership",
+  "root_cause": "delayed cleanup writes stale baseline without rechecking ownership",
+  "example": "scope baseline write to original rental id or recheck before overwriting",
+  "fix_example": "Ensure delayed cleanup writes stale baseline without rechecking ownership",
+  "trap": "only one rental can own a GPU at a time by scheduling invariant",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Datura-ai/lium-io",
+    "pr_number": 3096,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by millerserhii (MIT); verbatim comment not stored. Source: https://github.com/Datura-ai/lium-io/pull/3096#discussion_r5099867051 at neurons/validators/src/services/docker_service.py:15064.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

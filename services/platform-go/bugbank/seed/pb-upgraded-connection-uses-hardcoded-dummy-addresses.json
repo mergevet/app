@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-upgraded-connection-uses-hardcoded-dummy-addresses",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "upgraded-connection-uses-hardcoded-dummy-addresses",
+  "category": "resource-lifecycle",
+  "trigger": "websocket upgrade handler reads remote address or local port",
+  "guard_missing": "upgraded connection built with dummy 0.0.0.0:9999 addresses",
+  "root_cause": "upgraded connection built with dummy 0.0.0.0:9999 addresses",
+  "example": "thread real conn remote and local addresses into the upgrade path",
+  "fix_example": "Ensure upgraded connection built with dummy 0.0.0.0:9999 addresses",
+  "trap": "downstream handlers never inspect socket address properties",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OHDSI/trex-runtime",
+    "pr_number": 155,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/OHDSI/trex-runtime/pull/155#discussion_r3212579742 at ext/runtime/js/http.js:429.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

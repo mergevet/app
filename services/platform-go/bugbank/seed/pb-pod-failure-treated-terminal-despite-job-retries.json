@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pod-failure-treated-terminal-despite-job-retries",
+  "bank": "production",
+  "language": "Go",
+  "class": "pod-failure-treated-terminal-despite-job-retries",
+  "category": "error-handling",
+  "trigger": "precheck pod terminates unsuccessfully while job retries remain",
+  "guard_missing": "done check ignores job failure condition and fails snapshot permanently",
+  "root_cause": "done check ignores job failure condition and fails snapshot permanently",
+  "example": "wait for job failed condition before marking snapshot terminal",
+  "fix_example": "Ensure done check ignores job failure condition and fails snapshot permanently",
+  "trap": "precheck jobs are configured without retries so pod failure is final",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shopware/shopware-operator",
+    "pr_number": 317,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/shopware/shopware-operator/pull/317#discussion_r4784609010 at internal/controller/storesnapshot_base_reconciler.go:348.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

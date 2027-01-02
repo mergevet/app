@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-planned-deactivation-skipped-when-replica-lags",
+  "bank": "production",
+  "language": "Go",
+  "class": "planned-deactivation-skipped-when-replica-lags",
+  "category": "error-handling",
+  "trigger": "service account deactivated while replica still reports active",
+  "guard_missing": "update checks only replica active state not plan",
+  "root_cause": "update checks only replica active state not plan",
+  "example": "terraform applies plan but account stays active",
+  "fix_example": "Ensure update checks only replica active state plan",
+  "trap": "replica state always reflects latest update immediately",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "coreweave/terraform-provider-coreweave",
+    "pr_number": 577,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by scotchneat (MIT); verbatim comment not stored. Source: https://github.com/coreweave/terraform-provider-coreweave/pull/577#discussion_r4791467233 at coreweave/iam/resource_service_account.go:520.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

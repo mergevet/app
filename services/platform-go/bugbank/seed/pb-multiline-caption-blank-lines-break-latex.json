@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-multiline-caption-blank-lines-break-latex",
+  "bank": "production",
+  "language": "Python",
+  "class": "multiline-caption-blank-lines-break-latex",
+  "category": "error-handling",
+  "trigger": "continued caption contains blank line paragraph break",
+  "guard_missing": "caption emitted verbatim into latex caption command with paragraph break",
+  "root_cause": "caption emitted verbatim into latex caption command with paragraph break",
+  "example": "collapse blank lines or split caption into separate paragraphs before emitting",
+  "fix_example": "Ensure caption emitted verbatim into latex caption command with paragraph break",
+  "trap": "single-line caption without blank lines is valid latex content",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "HenriquesLab/rxiv-maker",
+    "pr_number": 325,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/HenriquesLab/rxiv-maker/pull/325#discussion_r3758158383 at src/rxiv_maker/converters/figure_processor.py:434.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

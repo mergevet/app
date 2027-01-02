@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-error-response-written-after-headers-flushed",
+  "bank": "production",
+  "language": "Go",
+  "class": "error-response-written-after-headers-flushed",
+  "category": "security",
+  "trigger": "json Encoder Encode fails after header already written",
+  "guard_missing": "error path calls writeJSONError writing headers again into body",
+  "root_cause": "error path calls writeJSONError writing headers again into body",
+  "example": "client receives truncated JSON followed by error JSON",
+  "fix_example": "Ensure error path calls writeJSONError writing headers again into body",
+  "trap": "Encode failure occurs before any headers are sent",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "did-method-plc/go-didplc",
+    "pr_number": 24,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/did-method-plc/go-didplc/pull/24#discussion_r2746071263 at replica/server.go:150. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/did-method-plc/go-didplc/pull/24#discussion_r2746071177 at replica/server.go:228. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/did-method-plc/go-didplc/pull/24#discussion_r2746071163 at replica/server.go:198. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/did-method-plc/go-didplc/pull/24#discussion_r2746071154 at replica/server.go:174. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/did-method-plc/go-didplc/pull/24#discussion_r2746071143 at replica/server.go:104.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "http-header-trust"
+    ]
+  }
+}

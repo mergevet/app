@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-service-ownership-guard-blocks-ownerless-adoption",
+  "bank": "production",
+  "language": "Go",
+  "class": "service-ownership-guard-blocks-ownerless-adoption",
+  "category": "concurrency",
+  "trigger": "store service exists without controller reference",
+  "guard_missing": "shared guard rejects any service not controlled by owner",
+  "root_cause": "shared guard rejects any service not controlled by owner",
+  "example": "orphaned service never adopted and reconciliation errors",
+  "fix_example": "Ensure shared guard rejects any service controlled by owner",
+  "trap": "all store services always carry controller references",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shopware/shopware-operator",
+    "pr_number": 295,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/shopware/shopware-operator/pull/295#discussion_r4511382463 at internal/k8s/utils.go:640.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-diagnostic-spans-point-to-wrong-source-file",
+  "bank": "production",
+  "language": "Rust",
+  "class": "diagnostic-spans-point-to-wrong-source-file",
+  "category": "error-handling",
+  "trigger": "generated script from ddl path fails to parse",
+  "guard_missing": "source name set to ddl path not generated script",
+  "root_cause": "source name set to ddl path not generated script",
+  "example": "parse error span references ddl file instead of script",
+  "fix_example": "Ensure source name set to ddl path generated script",
+  "trap": "ddl path and generated script path match",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "partiql/partiql-beamline",
+    "pr_number": 77,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/partiql/partiql-beamline/pull/77#discussion_r3599290156 at partiql-beamline-cliargs/src/sim_spec.rs:129.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

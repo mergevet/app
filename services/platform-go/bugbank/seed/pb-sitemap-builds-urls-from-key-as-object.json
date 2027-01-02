@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sitemap-builds-urls-from-key-as-object",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "sitemap-builds-urls-from-key-as-object",
+  "category": "ui-state",
+  "trigger": "sitemap handler maps product keys",
+  "guard_missing": "keys used as objects and slug read from string",
+  "root_cause": "keys used as objects and slug read from string",
+  "example": "product sitemap entries all read products undefined",
+  "fix_example": "Ensure keys used as objects and slug read from string",
+  "trap": "product map keys are objects with slug fields",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "highlight/highlight.io",
+    "pr_number": 190,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by vadim-korolik (Apache-2.0); verbatim comment not stored. Source: https://github.com/highlight/highlight.io/pull/190#discussion_r1043659068 at pages/api/sitemap.ts:66.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

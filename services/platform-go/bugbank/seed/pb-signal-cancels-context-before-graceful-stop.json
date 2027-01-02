@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-signal-cancels-context-before-graceful-stop",
+  "bank": "production",
+  "language": "Go",
+  "class": "signal-cancels-context-before-graceful-stop",
+  "category": "concurrency",
+  "trigger": "shutdown signal arrives while server handles requests",
+  "guard_missing": "signal handler cancels app context immediately",
+  "root_cause": "signal handler cancels app context immediately",
+  "example": "in flight requests canceled instead of draining",
+  "fix_example": "Ensure signal handler cancels app context immediately",
+  "trap": "graceful shutdown only needs context cancellation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wippyai/runtime",
+    "pr_number": 345,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by skhaz (MPL-2.0); verbatim comment not stored. Source: https://github.com/wippyai/runtime/pull/345#discussion_r3414259747 at cmd/wippy/cmd/run_pack.go:497.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

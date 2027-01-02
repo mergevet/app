@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-client-error-path-drops-read-response-body",
+  "bank": "production",
+  "language": "Go",
+  "class": "client-error-path-drops-read-response-body",
+  "category": "api-contract",
+  "trigger": "non-rate-limited 4xx response in doWithRetry",
+  "guard_missing": "error return passes nil body after body already read",
+  "root_cause": "error return passes nil body after body already read",
+  "example": "caller logs empty resp_msg for client errors",
+  "fix_example": "Ensure error return passes nil body after body already read",
+  "trap": "callers do not log the returned response body",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "github/deployment-tracker",
+    "pr_number": 90,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/github/deployment-tracker/pull/90#discussion_r3416566732 at pkg/deploymentrecord/client.go:507. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/github/deployment-tracker/pull/90#discussion_r3398507829 at pkg/deploymentrecord/client.go:375.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

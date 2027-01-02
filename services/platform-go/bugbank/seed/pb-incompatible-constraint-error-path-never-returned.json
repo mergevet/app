@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-incompatible-constraint-error-path-never-returned",
+  "bank": "production",
+  "language": "Go",
+  "class": "incompatible-constraint-error-path-never-returned",
+  "category": "api-contract",
+  "trigger": "constraints mix label with semver range",
+  "guard_missing": "label parsed by semver constraint producing raw error",
+  "root_cause": "label parsed by semver constraint producing raw error",
+  "example": "conflict message omits requesters on invalid label constraint",
+  "fix_example": "Ensure label parsed by semver constraint producing raw error",
+  "trap": "constraints always contain only semver ranges",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wippyai/runtime",
+    "pr_number": 521,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/wippyai/runtime/pull/521#discussion_r3652692554 at boot/deps/hub/resolve.go:404.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

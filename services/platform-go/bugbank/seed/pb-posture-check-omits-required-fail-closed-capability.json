@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-posture-check-omits-required-fail-closed-capability",
+  "bank": "production",
+  "language": "Python",
+  "class": "posture-check-omits-required-fail-closed-capability",
+  "category": "ui-state",
+  "trigger": "strict posture with mirror backend lacking fail closed",
+  "guard_missing": "validation checks only immutable retention capability",
+  "root_cause": "validation checks only immutable retention capability",
+  "example": "non fail closed backend accepted in production posture",
+  "fix_example": "Ensure validation checks only immutable retention capability",
+  "trap": "all mirror backends declaring retention are fail closed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "veritasfuji-japan/veritas_os",
+    "pr_number": 1941,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/veritasfuji-japan/veritas_os/pull/1941#discussion_r3342792142 at veritas_os/core/posture.py:634. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/veritasfuji-japan/veritas_os/pull/1943#discussion_r3343188469 at veritas_os/core/posture.py:649.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

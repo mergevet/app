@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-esm-export-in-commonjs-config-breaks-loading",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "esm-export-in-commonjs-config-breaks-loading",
+  "category": "error-handling",
+  "trigger": "commitlint loads commitlint.config.js in commonjs package",
+  "guard_missing": "package lacks type module yet config uses export default",
+  "root_cause": "package lacks type module yet config uses export default",
+  "example": "commit hooks fail because config cannot be loaded",
+  "fix_example": "Ensure package lacks type module yet config uses export default",
+  "trap": "tooling package declares type module in package.json",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kubeet-labs/ambitwin-backend",
+    "pr_number": 182,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/kubeet-labs/ambitwin-backend/pull/182#discussion_r3299999441 at tooling/commitlint.config.js:3.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-token-path-skips-audit-log-write",
+  "bank": "production",
+  "language": "Python",
+  "class": "token-path-skips-audit-log-write",
+  "category": "security",
+  "trigger": "artifact fetched through token-authenticated raw endpoint",
+  "guard_missing": "audit row only written in signed-url route, not token path",
+  "root_cause": "audit row only written in signed-url route, not token path",
+  "example": "emit same audit record for token-authenticated raw artifact requests",
+  "fix_example": "Ensure audit row only written in signed-url route, token path",
+  "trap": "public unauthenticated artifact reads require no attribution row",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "suiflex/suitest",
+    "pr_number": 222,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by badrus123 (Apache-2.0); verbatim comment not stored. Source: https://github.com/suiflex/suitest/pull/222#discussion_r4057070641 at apps/api/src/suitest_api/routers/runs.py:855.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python",
+      "http-header-trust"
+    ]
+  }
+}

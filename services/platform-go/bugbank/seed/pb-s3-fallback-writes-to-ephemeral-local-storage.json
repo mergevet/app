@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-s3-fallback-writes-to-ephemeral-local-storage",
+  "bank": "production",
+  "language": "Python",
+  "class": "s3-fallback-writes-to-ephemeral-local-storage",
+  "category": "error-handling",
+  "trigger": "s3 put fails in kubernetes deployment",
+  "guard_missing": "fallback silently stores artifact on local disk",
+  "root_cause": "fallback silently stores artifact on local disk",
+  "example": "api on another host cannot serve recorded artifact",
+  "fix_example": "Ensure fallback silently stores artifact on local disk",
+  "trap": "api service shares the runner disk",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "suiflex/suitest",
+    "pr_number": 237,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mulhamna (Apache-2.0); verbatim comment not stored. Source: https://github.com/suiflex/suitest/pull/237#discussion_r4081482789 at apps/runner/src/suitest_runner/storage.py:92.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

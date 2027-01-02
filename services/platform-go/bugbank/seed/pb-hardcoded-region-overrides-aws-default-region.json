@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hardcoded-region-overrides-aws-default-region",
+  "bank": "production",
+  "language": "Go",
+  "class": "hardcoded-region-overrides-aws-default-region",
+  "category": "error-handling",
+  "trigger": "environment sets AWS_DEFAULT_REGION only, snapshot config lacks region",
+  "guard_missing": "default region filled before SDK reads AWS_DEFAULT_REGION fallback",
+  "root_cause": "default region filled before SDK reads AWS_DEFAULT_REGION fallback",
+  "example": "leave region empty so AWS SDK resolves AWS_DEFAULT_REGION default",
+  "fix_example": "Ensure default region filled before SDK reads AWS_DEFAULT_REGION fallback",
+  "trap": "AWS_REGION always set explicitly in every supported deployment",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shopware/shopware-operator",
+    "pr_number": 286,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/shopware/shopware-operator/pull/286#discussion_r4482410945 at internal/snapshot/precheck.go:37.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

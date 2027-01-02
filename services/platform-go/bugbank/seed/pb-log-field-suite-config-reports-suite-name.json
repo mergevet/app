@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-log-field-suite-config-reports-suite-name",
+  "bank": "production",
+  "language": "Rust",
+  "class": "log-field-suite-config-reports-suite-name",
+  "category": "api-contract",
+  "trigger": "run_test_discovery logs suite_config field for bazel suite",
+  "guard_missing": "field assigned suite_name instead of generated config path",
+  "root_cause": "field assigned suite_name instead of generated config path",
+  "example": "bazel suite logs misleading suite config path value",
+  "fix_example": "Ensure field assigned suite_name instead of generated config path",
+  "trap": "suite_name always equals the suite config path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mongodb/mongo-task-generator",
+    "pr_number": 116,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/mongodb/mongo-task-generator/pull/116#discussion_r3589853979 at src/resmoke/resmoke_proxy.rs:343.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

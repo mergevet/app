@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mixed-dependency-rule-judges-unknown-capabilities",
+  "bank": "production",
+  "language": "Python",
+  "class": "mixed-dependency-rule-judges-unknown-capabilities",
+  "category": "error-handling",
+  "trigger": "discover unread but tools collected with taskSupport optional",
+  "guard_missing": "all-none check returns false when tools present skips rule",
+  "root_cause": "all-none check returns false when tools present skips rule",
+  "example": "valid tool declaring taskSupport optional fails capability check",
+  "fix_example": "Ensure all-none check returns false when tools present skips rule",
+  "trap": "tool capabilities always populated when tools list is read",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mcp-box/mcpscore",
+    "pr_number": 314,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/mcp-box/mcpscore/pull/314#discussion_r5092152016 at mcpscore/mcp_auditor.py:665.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

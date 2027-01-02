@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-link-wrapped-menu-item-nested-interactive",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "link-wrapped-menu-item-nested-interactive",
+  "category": "ui-state",
+  "trigger": "menu item wraps link creating nested interactive elements",
+  "guard_missing": "missing asChild pattern breaks dropdown keyboard semantics",
+  "root_cause": "missing asChild pattern breaks dropdown keyboard semantics",
+  "example": "render link via asChild inside dropdown menu item",
+  "fix_example": "Ensure missing asChild pattern breaks dropdown keyboard semantics",
+  "trap": "standalone link styled as menu item has no parent menu semantics",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "candiedoperation/PeoplePortalUI",
+    "pr_number": 25,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/candiedoperation/PeoplePortalUI/pull/25#discussion_r2800518679 at src/components/nav-user.tsx:116.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nil-listers-dereferenced-when-resolver-empty",
+  "bank": "production",
+  "language": "Go",
+  "class": "nil-listers-dereferenced-when-resolver-empty",
+  "category": "ui-state",
+  "trigger": "resolver instantiated with nil listers and method called",
+  "guard_missing": "methods dereference lister fields without nil guard so panic",
+  "root_cause": "methods dereference lister fields without nil guard so panic",
+  "example": "check lister nil and return not-found or error before dereference",
+  "fix_example": "Ensure methods dereference lister fields without nil guard so panic",
+  "trap": "resolver always constructed through constructor requiring non-nil listers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "github/deployment-tracker",
+    "pr_number": 79,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/github/deployment-tracker/pull/79#discussion_r3084233511 at internal/workload/workload.go:96.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

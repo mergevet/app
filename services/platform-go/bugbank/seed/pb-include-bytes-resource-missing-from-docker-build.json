@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-include-bytes-resource-missing-from-docker-build",
+  "bank": "production",
+  "language": "Rust",
+  "class": "include-bytes-resource-missing-from-docker-build",
+  "category": "api-contract",
+  "trigger": "docker build compiles timestamp model module",
+  "guard_missing": "builder stage copies src and docs but not resources",
+  "root_cause": "builder stage copies src and docs but not resources",
+  "example": "cargo build fails with missing file error",
+  "fix_example": "Ensure builder stage copies src and docs but resources",
+  "trap": "docker build context mirrors full repository layout",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "subsquid/sqd-portal",
+    "pr_number": 197,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/subsquid/sqd-portal/pull/197#discussion_r4876528085 at src/timestamp_model.rs:16.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

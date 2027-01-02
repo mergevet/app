@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unbuffered-chunk-delivery-blocks-message-router",
+  "bank": "production",
+  "language": "Go",
+  "class": "unbuffered-chunk-delivery-blocks-message-router",
+  "category": "concurrency",
+  "trigger": "chunk send blocks while module has not yet read previous chunk",
+  "guard_missing": "delivery on sole router goroutine blocks console and uploads",
+  "root_cause": "delivery on sole router goroutine blocks console and uploads",
+  "example": "send chunks through buffered queue or separate goroutine",
+  "fix_example": "Ensure delivery on sole router goroutine blocks console and uploads",
+  "trap": "module always drains chunk channel before next message arrives",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "BlindspotSoftware/dutctl",
+    "pr_number": 369,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-2-Clause); verbatim comment not stored. Source: https://github.com/BlindspotSoftware/dutctl/pull/369#discussion_r4584732661 at internal/dutagent/session/worker.go:508.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

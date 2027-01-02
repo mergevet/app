@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-recovery-overwrites-next-run-replica-setting",
+  "bank": "production",
+  "language": "Go",
+  "class": "recovery-overwrites-next-run-replica-setting",
+  "category": "concurrency",
+  "trigger": "three replica run crashes during scale-to-zero then next run starts",
+  "guard_missing": "stale recovery record restores old replica count over new setting",
+  "root_cause": "stale recovery record restores old replica count over new setting",
+  "example": "scope recovery restore to run id or clear record before next run",
+  "fix_example": "Ensure stale recovery record restores old replica count over new setting",
+  "trap": "only one run can be active so next run always waits for recovery",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Netcracker/qubership-profiler-agent",
+    "pr_number": 1452,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by denifilatoff (Apache-2.0); verbatim comment not stored. Source: https://github.com/Netcracker/qubership-profiler-agent/pull/1452#discussion_r5101936698 at tools/load-generator/runner/run.go:546.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

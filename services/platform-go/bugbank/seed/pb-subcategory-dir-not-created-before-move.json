@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-subcategory-dir-not-created-before-move",
+  "bank": "production",
+  "language": "Rust",
+  "class": "subcategory-dir-not-created-before-move",
+  "category": "error-handling",
+  "trigger": "organization plan includes item with subcategory",
+  "guard_missing": "directory ensured only for category not target parent",
+  "root_cause": "directory ensured only for category not target parent",
+  "example": "moving file into category subcategory fails missing dir",
+  "fix_example": "Ensure directory ensured only for category target parent",
+  "trap": "build_target_path only ever uses category directory",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "glitchySid/noentropy",
+    "pr_number": 17,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/glitchySid/noentropy/pull/17#discussion_r2678808873 at src/files/mover/execution.rs:41.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

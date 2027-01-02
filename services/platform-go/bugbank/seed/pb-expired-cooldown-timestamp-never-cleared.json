@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-expired-cooldown-timestamp-never-cleared",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "expired-cooldown-timestamp-never-cleared",
+  "category": "error-handling",
+  "trigger": "cooldown expires and no further failure overwrites the value",
+  "guard_missing": "nothing clears cooldownUntil or checks it against now",
+  "root_cause": "nothing clears cooldownUntil or checks it against now",
+  "example": "authorized health output reports stale past cooldown forever",
+  "fix_example": "Ensure nothing clears cooldownUntil or checks it against now",
+  "trap": "cooldownUntil is only rendered while still in future",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "greenfield-inc/orchestra",
+    "pr_number": 103,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tbrownio (unknown); verbatim comment not stored. Source: https://github.com/greenfield-inc/orchestra/pull/103#discussion_r3626556823 at daemon/src/server.ts:247.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

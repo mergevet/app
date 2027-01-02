@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-module-full-passed-where-module-expected",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "module-full-passed-where-module-expected",
+  "category": "error-handling",
+  "trigger": "module info panel builds prerequisite tree",
+  "guard_missing": "full module object passed to nodify instead of plain module",
+  "root_cause": "full module object passed to nodify instead of plain module",
+  "example": "prerequisite tree built from wrong module shape",
+  "fix_example": "Ensure full module object passed to nodify instead of plain module",
+  "trap": "typescript structural check catches module mismatch",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "modtree/modtree",
+    "pr_number": 382,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by weiseng18 (MIT); verbatim comment not stored. Source: https://github.com/modtree/modtree/pull/382#discussion_r932392767 at apps/web/components/modals/module-info/contents.tsx:36.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-duplicate-event-listener-registration-fires-twice",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "duplicate-event-listener-registration-fires-twice",
+  "category": "data-integrity",
+  "trigger": "windowOpen event fires after both once and duplicate listener registered",
+  "guard_missing": "same listener registered twice so handler runs twice",
+  "root_cause": "same listener registered twice so handler runs twice",
+  "example": "register windowOpen listener once or remove duplicate block",
+  "fix_example": "Ensure same listener registered twice so handler runs twice",
+  "trap": "both listeners intentionally handle different concerns with separate callbacks",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SilkePilon/StorageBot",
+    "pr_number": 11,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/SilkePilon/StorageBot/pull/11#discussion_r2683575785 at backend/src/bot/types/storage/StorageBotInstance.ts:429.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

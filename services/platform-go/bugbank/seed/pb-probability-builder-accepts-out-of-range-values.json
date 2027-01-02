@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-probability-builder-accepts-out-of-range-values",
+  "bank": "production",
+  "language": "Rust",
+  "class": "probability-builder-accepts-out-of-range-values",
+  "category": "ui-state",
+  "trigger": "nullability set to negative or above one",
+  "guard_missing": "builder stores raw f64 without bounds validation",
+  "root_cause": "builder stores raw f64 without bounds validation",
+  "example": "negative nullability causes distribution build failure later",
+  "fix_example": "Ensure builder stores raw f64 without bounds validation",
+  "trap": "callers always pass probabilities within zero to one",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "partiql/partiql-beamline",
+    "pr_number": 77,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/partiql/partiql-beamline/pull/77#discussion_r3598062633 at partiql-beamline-sim/src/ddl_generator.rs:147.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

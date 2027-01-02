@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-directory-listing-truncated-at-first-metadata-block",
+  "bank": "production",
+  "language": "Rust",
+  "class": "directory-listing-truncated-at-first-metadata-block",
+  "category": "api-contract",
+  "trigger": "squashfs directory with many entries or long names",
+  "guard_missing": "parser reads single metadata block and caps size",
+  "root_cause": "parser reads single metadata block and caps size",
+  "example": "entries beyond first eight kib block silently dropped",
+  "fix_example": "Ensure parser reads single metadata block and caps size",
+  "trap": "directory metadata always fits within one block",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "JackDanger/isomage",
+    "pr_number": 14,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/JackDanger/isomage/pull/14#discussion_r3235684845 at src/formats/squashfs.rs:474.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

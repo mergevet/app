@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-storage-error-swallowed-into-size-fallback",
+  "bank": "production",
+  "language": "Python",
+  "class": "storage-error-swallowed-into-size-fallback",
+  "category": "error-handling",
+  "trigger": "object metadata fetch fails with non-404 storage error",
+  "guard_missing": "non-404 errors swallowed and fall back to recorded size",
+  "root_cause": "non-404 errors swallowed and fall back to recorded size",
+  "example": "propagate non-404 metadata errors; only missing 404 falls back to size",
+  "fix_example": "Ensure non-404 errors swallowed and fall back to recorded size",
+  "trap": "missing object 404 legitimately falls back to recorded file size",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "suiflex/suitest",
+    "pr_number": 222,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by badrus123 (Apache-2.0); verbatim comment not stored. Source: https://github.com/suiflex/suitest/pull/222#discussion_r4057064539 at apps/api/src/suitest_api/routers/runs.py:913.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

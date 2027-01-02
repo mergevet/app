@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nil-context-from-runtime-panics-registry-lookup",
+  "bank": "production",
+  "language": "Go",
+  "class": "nil-context-from-runtime-panics-registry-lookup",
+  "category": "resource-lifecycle",
+  "trigger": "lua context accessor returns nil for host module call",
+  "guard_missing": "context passed to registry lookup without nil check panics",
+  "root_cause": "context passed to registry lookup without nil check panics",
+  "example": "check context is nil and return lua internal error",
+  "fix_example": "Ensure context passed to registry lookup without nil check panics",
+  "trap": "runtime always attaches a non-nil context before module calls",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wippyai/runtime",
+    "pr_number": 547,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/wippyai/runtime/pull/547#discussion_r3704603101 at runtime/lua/modules/replayer/module.go:75.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

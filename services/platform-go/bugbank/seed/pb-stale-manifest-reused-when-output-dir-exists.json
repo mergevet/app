@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-manifest-reused-when-output-dir-exists",
+  "bank": "production",
+  "language": "Python",
+  "class": "stale-manifest-reused-when-output-dir-exists",
+  "category": "data-integrity",
+  "trigger": "output directory reused with different step or basetime",
+  "guard_missing": "existing manifest skipped instead of regenerated each run",
+  "root_cause": "existing manifest skipped instead of regenerated each run",
+  "example": "inputs resolve to previous run's file names",
+  "fix_example": "Ensure existing manifest skipped instead of regenerated each run",
+  "trap": "each output directory is used once per run configuration",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ecmwf/anemoi-inference",
+    "pr_number": 588,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by frazane (Apache-2.0); verbatim comment not stored. Source: https://github.com/ecmwf/anemoi-inference/pull/588#discussion_r4678070877 at src/anemoi/inference/outputs/raw.py:139.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-async-interval-overlaps-slow-activation-attempts",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "async-interval-overlaps-slow-activation-attempts",
+  "category": "concurrency",
+  "trigger": "activation attempt takes longer than the three second interval",
+  "guard_missing": "interval fires next attempt while previous one is still running",
+  "root_cause": "interval fires next attempt while previous one is still running",
+  "example": "track in-progress flag and skip ticks until the attempt completes",
+  "fix_example": "Ensure interval fires next attempt while previous one is still running",
+  "trap": "activation always finishes well under three seconds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SilkePilon/StorageBot",
+    "pr_number": 11,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/SilkePilon/StorageBot/pull/11#discussion_r2683575800 at backend/src/bot/types/storage/StorageBotInstance.ts:423.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

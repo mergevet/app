@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-extra-args-silently-dropped-with-deployment-lock",
+  "bank": "production",
+  "language": "Go",
+  "class": "extra-args-silently-dropped-with-deployment-lock",
+  "category": "concurrency",
+  "trigger": "wippy run module extra argument with lock present",
+  "guard_missing": "locked deployment branch resets command args to nil",
+  "root_cause": "locked deployment branch resets command args to nil",
+  "example": "extra greet argument ignored and default entrypoint restarted",
+  "fix_example": "Ensure locked deployment branch resets command args to nil",
+  "trap": "run arguments always belong to unlocked module invocation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wippyai/runtime",
+    "pr_number": 511,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/wippyai/runtime/pull/511#discussion_r3626387118 at cmd/wippy/cmd/run.go:164.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

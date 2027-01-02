@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-custom-ca-replaces-system-trust-store",
+  "bank": "production",
+  "language": "Go",
+  "class": "custom-ca-replaces-system-trust-store",
+  "category": "security",
+  "trigger": "dsn sets ssl cert while server chain relies on system ca",
+  "guard_missing": "root cas replaced with fresh pool dropping system trust store",
+  "root_cause": "root cas replaced with fresh pool dropping system trust store",
+  "example": "start from x509.SystemCertPool and append provided certificates",
+  "fix_example": "Ensure root cas replaced with fresh pool dropping system trust store",
+  "trap": "custom cert is always the full bundle of trusted authorities",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "adbc-drivers/trino",
+    "pr_number": 97,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/adbc-drivers/trino/pull/97#discussion_r3502387042 at go/db_factory.go:127.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

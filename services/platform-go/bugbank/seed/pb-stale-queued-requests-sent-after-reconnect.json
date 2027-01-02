@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-queued-requests-sent-after-reconnect",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stale-queued-requests-sent-after-reconnect",
+  "category": "data-integrity",
+  "trigger": "connection lost with requests still queued in writer buffer",
+  "guard_missing": "queued and buffered requests not discarded on agent loss",
+  "root_cause": "queued and buffered requests not discarded on agent loss",
+  "example": "old requests sent after reconnect ahead of new hello",
+  "fix_example": "Ensure queued and buffered requests discarded on agent loss",
+  "trap": "writer queue is empty whenever connection loss occurs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eclipse-ankaios/ank-sdk-rust",
+    "pr_number": 114,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/eclipse-ankaios/ank-sdk-rust/pull/114#discussion_r4798939541 at src/components/connection/control_interface.rs:664.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

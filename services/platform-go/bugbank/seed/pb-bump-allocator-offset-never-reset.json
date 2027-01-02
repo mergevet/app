@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-bump-allocator-offset-never-reset",
+  "bank": "production",
+  "language": "Rust",
+  "class": "bump-allocator-offset-never-reset",
+  "category": "api-contract",
+  "trigger": "allocator reused across multiple invocations without reset",
+  "guard_missing": "offset static never zeroed so memory grows unbounded",
+  "root_cause": "offset static never zeroed so memory grows unbounded",
+  "example": "reset bump offset at start of each invocation or deployment",
+  "fix_example": "Ensure offset static now zeroed so memory grows unbounded",
+  "trap": "allocator instance dropped and recreated for each invocation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "equilibriumco/polkavm-move",
+    "pr_number": 64,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/equilibriumco/polkavm-move/pull/64#discussion_r2206695923 at crates/polkavm-move-native/src/guest/allocator.rs:10.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

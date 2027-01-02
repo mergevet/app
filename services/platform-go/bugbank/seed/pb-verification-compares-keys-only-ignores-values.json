@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-verification-compares-keys-only-ignores-values",
+  "bank": "production",
+  "language": "Rust",
+  "class": "verification-compares-keys-only-ignores-values",
+  "category": "error-handling",
+  "trigger": "verify routine compares pubkey sets and lengths not account data",
+  "guard_missing": "stale account contents with matching keys pass verification",
+  "root_cause": "stale account contents with matching keys pass verification",
+  "example": "compare loaded lamports and data alongside keys",
+  "fix_example": "Ensure stale account contents with matching keys pass verification",
+  "trap": "accounts immutable so key equality implies content equality",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "marinade-finance/solana-snapshot-parser",
+    "pr_number": 55,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by janlegner (unknown); verbatim comment not stored. Source: https://github.com/marinade-finance/solana-snapshot-parser/pull/55#discussion_r3923351910 at snapshot-parser/src/account_scan.rs:181.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

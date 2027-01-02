@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-listen-error-silently-dropped-after-timeout",
+  "bank": "production",
+  "language": "Go",
+  "class": "listen-error-silently-dropped-after-timeout",
+  "category": "ui-state",
+  "trigger": "server listen fails just as timeout fires",
+  "guard_missing": "listenErr read only inside timeout select branch",
+  "root_cause": "listenErr read only inside timeout select branch",
+  "example": "port bind failure never logged or reported",
+  "fix_example": "Ensure listenErr read only inside timeout select branch",
+  "trap": "listen errors always arrive before any timeout",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "edgexfoundry/go-mod-bootstrap",
+    "pr_number": 727,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by cloudxxx8 (Apache-2.0); verbatim comment not stored. Source: https://github.com/edgexfoundry/go-mod-bootstrap/pull/727#discussion_r1673582051 at bootstrap/handlers/httpserver.go:231.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

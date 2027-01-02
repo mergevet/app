@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-tombstone-key-func-drops-delete-events",
+  "bank": "production",
+  "language": "Go",
+  "class": "tombstone-key-func-drops-delete-events",
+  "category": "error-handling",
+  "trigger": "delete event arrives as DeletedFinalStateUnknown tombstone",
+  "guard_missing": "MetaNamespaceKeyFunc used instead of deletion-handling variant",
+  "root_cause": "MetaNamespaceKeyFunc used instead of deletion-handling variant",
+  "example": "tombstone delete events silently dropped without enqueue",
+  "fix_example": "Ensure metaNamespaceKeyFunc used instead of deletion-handling variant",
+  "trap": "delete handler only ever receives plain objects",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "github/deployment-tracker",
+    "pr_number": 69,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/github/deployment-tracker/pull/69#discussion_r2977988745 at internal/controller/handlers.go:111.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

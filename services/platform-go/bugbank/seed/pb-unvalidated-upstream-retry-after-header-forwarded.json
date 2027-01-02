@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-unvalidated-upstream-retry-after-header-forwarded",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unvalidated-upstream-retry-after-header-forwarded",
+  "category": "security",
+  "trigger": "upstream thumbnail response has invalid Retry-After value",
+  "guard_missing": "header forwarded without validation unlike upload proxy path",
+  "root_cause": "header forwarded without validation unlike upload proxy path",
+  "example": "invalid retry-after sent to clients instead of fallback 5",
+  "fix_example": "Ensure header forwarded without validation unlike upload proxy path",
+  "trap": "upstream generator always sends valid Retry-After values",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "divinevideo/divine-blossom",
+    "pr_number": 404,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mbradley (MPL-2.0); verbatim comment not stored. Source: https://github.com/divinevideo/divine-blossom/pull/404#discussion_r4672234992 at experiments/bunny-blossom/app.ts:507.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "http-header-trust"
+    ]
+  }
+}

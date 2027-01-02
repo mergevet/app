@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-version-load-cached-as-zero",
+  "bank": "production",
+  "language": "Go",
+  "class": "failed-version-load-cached-as-zero",
+  "category": "data-integrity",
+  "trigger": "versions cache load returns error for node",
+  "guard_missing": "cache set zero stored before returning error",
+  "root_cause": "cache set zero stored before returning error",
+  "example": "later calls use wrong protocol version for that node",
+  "fix_example": "Ensure cache set zero stored before returning error",
+  "trap": "failed cache loads are never consulted again",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "zen-eth/shisui",
+    "pr_number": 118,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/zen-eth/shisui/pull/118#discussion_r2051324275 at portalwire/portal_protocol_v1.go:101.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

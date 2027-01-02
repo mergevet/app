@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-exposure-valuation-formula-ignores-exposure-level",
+  "bank": "production",
+  "language": "Rust",
+  "class": "exposure-valuation-formula-ignores-exposure-level",
+  "category": "ui-state",
+  "trigger": "short max calculation runs with asymmetric exposure levels",
+  "guard_missing": "exposure prime computed unconditionally from bond amount",
+  "root_cause": "exposure prime computed unconditionally from bond amount",
+  "example": "valuation wrong when exposure long or short is zero",
+  "fix_example": "Ensure exposure prime computed unconditionally from bond amount",
+  "trap": "exposure levels always balanced so formula holds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "delvtech/hyperdrive-rs",
+    "pr_number": 207,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dpaiton (Apache-2.0); verbatim comment not stored. Source: https://github.com/delvtech/hyperdrive-rs/pull/207#discussion_r1890624023 at crates/hyperdrive-math/src/short/max.rs:809.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

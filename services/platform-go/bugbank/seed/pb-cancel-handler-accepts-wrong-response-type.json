@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cancel-handler-accepts-wrong-response-type",
+  "bank": "production",
+  "language": "Rust",
+  "class": "cancel-handler-accepts-wrong-response-type",
+  "category": "concurrency",
+  "trigger": "EventsCancelAccepted response received where LogsCancelAccepted expected",
+  "guard_missing": "handler matches only content variant not response type name",
+  "root_cause": "handler matches only content variant not response type name",
+  "example": "wrong cancel response treated as success Ok",
+  "fix_example": "Ensure handler matches only content variant response type name",
+  "trap": "only the requested operation's cancel response can arrive",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eclipse-ankaios/ank-sdk-rust",
+    "pr_number": 115,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by GabyUnalaq (Apache-2.0); verbatim comment not stored. Source: https://github.com/eclipse-ankaios/ank-sdk-rust/pull/115#discussion_r4826115190 at src/ankaios.rs:453.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

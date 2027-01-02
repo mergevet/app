@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pagination-iteration-cap-silently-truncates-list",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "pagination-iteration-cap-silently-truncates-list",
+  "category": "api-contract",
+  "trigger": "pagination loop hits iteration cap with cursor still present",
+  "guard_missing": "cap exits loop silently returning partial list as complete",
+  "root_cause": "cap exits loop silently returning partial list as complete",
+  "example": "raise truncation error when page cap reached with cursor remaining",
+  "fix_example": "Ensure cap exits loop silently returning partial list as complete",
+  "trap": "cap unreachable because API guarantees final page cursor",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "candiedoperation/PeoplePortalUI",
+    "pr_number": 32,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/candiedoperation/PeoplePortalUI/pull/32#discussion_r3383997293 at src/pages/ArchiveTeams.tsx:223.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

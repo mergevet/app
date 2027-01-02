@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-existence-check-cache-only-false-negative",
+  "bank": "production",
+  "language": "Go",
+  "class": "existence-check-cache-only-false-negative",
+  "category": "data-integrity",
+  "trigger": "object exists in indexdb but not in memory cache after cold start",
+  "guard_missing": "Exist consults only LRU cache so evicted object looks absent",
+  "root_cause": "Exist consults only LRU cache so evicted object looks absent",
+  "example": "fall back to indexdb lookup when cache misses before reporting absence",
+  "fix_example": "Ensure exist consults only LRU cache so evicted object looks absent",
+  "trap": "cache preloaded with every indexdb entry before serving requests",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "omalloc/tavern",
+    "pr_number": 36,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/omalloc/tavern/pull/36#discussion_r2732120591 at storage/bucket/disk/disk.go:281.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

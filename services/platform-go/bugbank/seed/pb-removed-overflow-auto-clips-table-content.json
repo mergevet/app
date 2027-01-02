@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-removed-overflow-auto-clips-table-content",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "removed-overflow-auto-clips-table-content",
+  "category": "ui-state",
+  "trigger": "table wrapped by parent with overflow hidden",
+  "guard_missing": "container class dropped overflow-auto relied on by callers",
+  "root_cause": "container class dropped overflow-auto relied on by callers",
+  "example": "table columns clipped and unreachable on narrow screens",
+  "fix_example": "Ensure container class dropped overflow-auto relied on by callers",
+  "trap": "every table parent lets content expand freely",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "candiedoperation/PeoplePortalUI",
+    "pr_number": 28,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/candiedoperation/PeoplePortalUI/pull/28#discussion_r2867874867 at src/components/ui/table.tsx:9.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

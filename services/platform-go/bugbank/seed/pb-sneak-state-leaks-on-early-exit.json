@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sneak-state-leaks-on-early-exit",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "sneak-state-leaks-on-early-exit",
+  "category": "resource-lifecycle",
+  "trigger": "window open event or error fires after sneak enabled",
+  "guard_missing": "early return skips sneak release leaving bot stuck sneaking",
+  "root_cause": "early return skips sneak release leaving bot stuck sneaking",
+  "example": "release sneak in finally around sleep and activation",
+  "fix_example": "Ensure early return skips sneak release leaving bot stuck sneaking",
+  "trap": "every path through the function always reaches sneak release",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SilkePilon/StorageBot",
+    "pr_number": 11,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/SilkePilon/StorageBot/pull/11#discussion_r2683575713 at backend/src/bot/types/storage/StorageBotInstance.ts:406.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

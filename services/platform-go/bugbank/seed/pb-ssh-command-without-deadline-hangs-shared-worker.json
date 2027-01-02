@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ssh-command-without-deadline-hangs-shared-worker",
+  "bank": "production",
+  "language": "Python",
+  "class": "ssh-command-without-deadline-hangs-shared-worker",
+  "category": "concurrency",
+  "trigger": "retry runs on retained ssh session whose command never acknowledges",
+  "guard_missing": "no acknowledgement deadline so shared docker worker is held indefinitely",
+  "root_cause": "no acknowledgement deadline so shared docker worker is held indefinitely",
+  "example": "apply the ssh command acknowledgement deadline to the retained session",
+  "fix_example": "Add acknowledgement deadline so shared docker worker is held indefinitely",
+  "trap": "ssh commands always acknowledge promptly on the retained session",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Datura-ai/lium-io",
+    "pr_number": 3088,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by millerserhii (MIT); verbatim comment not stored. Source: https://github.com/Datura-ai/lium-io/pull/3088#discussion_r5092581250 at neurons/validators/src/services/rental_docker_sdk.py:2517.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

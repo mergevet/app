@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-select-race-prefers-timeout-over-success",
+  "bank": "production",
+  "language": "Go",
+  "class": "select-race-prefers-timeout-over-success",
+  "category": "concurrency",
+  "trigger": "context deadline and ready signal fire at same moment",
+  "guard_missing": "no success recheck after timeout case wins select",
+  "root_cause": "no success recheck after timeout case wins select",
+  "example": "New returns timeout although all ready events arrived",
+  "fix_example": "Add success recheck after timeout case wins select",
+  "trap": "ready signal strictly precedes deadline in all successes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "breml/go-uptime-kuma-client",
+    "pr_number": 272,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/breml/go-uptime-kuma-client/pull/272#discussion_r3213835315 at client.go:627.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

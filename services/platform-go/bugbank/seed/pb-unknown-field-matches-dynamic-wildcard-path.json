@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unknown-field-matches-dynamic-wildcard-path",
+  "bank": "production",
+  "language": "Go",
+  "class": "unknown-field-matches-dynamic-wildcard-path",
+  "category": "api-contract",
+  "trigger": "payload has undeclared property under dynamic records wildcard",
+  "guard_missing": "unknown_field issue not marked unsupported before metadata lookup",
+  "root_cause": "unknown_field issue not marked unsupported before metadata lookup",
+  "example": "error claims records.* violates contract for undeclared field",
+  "fix_example": "Ensure unknown_field issue marked unsupported before metadata lookup",
+  "trap": "unknown_field issues only reference declared static fields",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "goadesign/goa-ai",
+    "pr_number": 519,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by raphael (MIT); verbatim comment not stored. Source: https://github.com/goadesign/goa-ai/pull/519#discussion_r4469713408 at runtime/agent/model/tool_call_correction.go:134.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

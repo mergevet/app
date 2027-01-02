@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-prompt-cancel-treated-as-default-answer",
+  "bank": "production",
+  "language": "Python",
+  "class": "prompt-cancel-treated-as-default-answer",
+  "category": "concurrency",
+  "trigger": "user cancels confirm text or path prompt",
+  "guard_missing": "none return handled only for select prompt",
+  "root_cause": "none return handled only for select prompt",
+  "example": "wizard continues docker import after ctrl-c cancel",
+  "fix_example": "Ensure none return handled only for select prompt",
+  "trap": "prompt cancellation only occurs on select prompts",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "titom73/eos-downloader",
+    "pr_number": 230,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/titom73/eos-downloader/pull/230#discussion_r3613575437 at eos_downloader/cli/get/interactive.py:193.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

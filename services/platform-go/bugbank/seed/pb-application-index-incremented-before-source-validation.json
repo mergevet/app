@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-application-index-incremented-before-source-validation",
+  "bank": "production",
+  "language": "Go",
+  "class": "application-index-incremented-before-source-validation",
+  "category": "error-handling",
+  "trigger": "application source path skipped during registration",
+  "guard_missing": "index incremented before validation succeeds",
+  "root_cause": "index incremented before validation succeeds",
+  "example": "canonical application id never exists for later transitions",
+  "fix_example": "Ensure index incremented before validation succeeds",
+  "trap": "every listed application source validates and registers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wippyai/runtime",
+    "pr_number": 546,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/wippyai/runtime/pull/546#discussion_r3697413379 at cmd/internal/entries/loader.go:423.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

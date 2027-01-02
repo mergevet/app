@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-early-return-leaks-in-flight-marker",
+  "bank": "production",
+  "language": "Rust",
+  "class": "early-return-leaks-in-flight-marker",
+  "category": "resource-lifecycle",
+  "trigger": "link creation errors after inserting in-flight marker",
+  "guard_missing": "early return skips clearing marker so stale links stay pinned",
+  "root_cause": "early return skips clearing marker so stale links stay pinned",
+  "example": "clear in-flight marker on every exit path using guard or defer",
+  "fix_example": "Ensure early return skips clearing marker so stale links stay pinned",
+  "trap": "marker removed by background reaper when link creation fails",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "utooland/opfs-project",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by xusd320 (MIT); verbatim comment not stored. Source: https://github.com/utooland/opfs-project/pull/49#discussion_r5105704820 at src/fuse_fs.rs:866.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

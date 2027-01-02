@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-footer-size-exceeds-actual-file-length",
+  "bank": "production",
+  "language": "Rust",
+  "class": "footer-size-exceeds-actual-file-length",
+  "category": "error-handling",
+  "trigger": "fixed vhd footer current_size larger than actual file length",
+  "guard_missing": "claimed size used for file node without checking real length",
+  "root_cause": "claimed size used for file node without checking real length",
+  "example": "reject vhd when footer size exceeds actual backing file length",
+  "fix_example": "Ensure claimed size used for file node without checking real length",
+  "trap": "dynamic vhd legitimately grows beyond current footer size",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "JackDanger/isomage",
+    "pr_number": 15,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/JackDanger/isomage/pull/15#discussion_r3235753343 at src/formats/vhd.rs:268.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

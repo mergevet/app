@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-docs-link-base-ignores-router-basename",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "docs-link-base-ignores-router-basename",
+  "category": "error-handling",
+  "trigger": "app served under subpath with router basename configured",
+  "guard_missing": "link builds href from build-time base url unlike router basename",
+  "root_cause": "link builds href from build-time base url unlike router basename",
+  "example": "build the docs href from BASE_PATH like the router",
+  "fix_example": "Ensure link builds href from build-time base url unlike router basename",
+  "trap": "app is always served at the domain root",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OHDSI/trex-runtime",
+    "pr_number": 125,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/OHDSI/trex-runtime/pull/125#discussion_r2840186521 at core/web/src/components/Layout.tsx:42.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

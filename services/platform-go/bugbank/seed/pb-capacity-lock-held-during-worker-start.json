@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-capacity-lock-held-during-worker-start",
+  "bank": "production",
+  "language": "Python",
+  "class": "capacity-lock-held-during-worker-start",
+  "category": "concurrency",
+  "trigger": "cold worker starts while every request acquires global capacity lock",
+  "guard_missing": "lock held through slow worker startup serializing all requests",
+  "root_cause": "lock held through slow worker startup serializing all requests",
+  "example": "release global lock before starting worker or use per-worker lock",
+  "fix_example": "Ensure lock held through slow worker startup serializing all requests",
+  "trap": "worker startup fast and bounded so lock hold is negligible",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "for-real-labs/brickbuilder-ai",
+    "pr_number": 189,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/for-real-labs/brickbuilder-ai/pull/189#discussion_r4180454266 at backend/nova-service/gateway.py:115.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-placeholder-default-accepted-as-valid-test-id",
+  "bank": "production",
+  "language": "Go",
+  "class": "placeholder-default-accepted-as-valid-test-id",
+  "category": "error-handling",
+  "trigger": "shipped spec loaded without test id override",
+  "guard_missing": "placeholder passes validation after overrides and reaches k6 queries",
+  "root_cause": "placeholder passes validation after overrides and reaches k6 queries",
+  "example": "reject placeholder value after applying overrides before expanding queries",
+  "fix_example": "Ensure placeholder passes validation after overrides and reaches k6 queries",
+  "trap": "test id is always overridden explicitly on every run",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Netcracker/qubership-profiler-agent",
+    "pr_number": 1452,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by denifilatoff (Apache-2.0); verbatim comment not stored. Source: https://github.com/Netcracker/qubership-profiler-agent/pull/1452#discussion_r5100551593 at tools/load-generator/runner/spec.go:423.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

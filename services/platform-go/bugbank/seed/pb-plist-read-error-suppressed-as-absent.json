@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-plist-read-error-suppressed-as-absent",
+  "bank": "production",
+  "language": "Rust",
+  "class": "plist-read-error-suppressed-as-absent",
+  "category": "ui-state",
+  "trigger": "reading advertised xml plist fails with I/O error",
+  "guard_missing": "error suppressed and parser proceeds as if plist absent",
+  "root_cause": "error suppressed and parser proceeds as if plist absent",
+  "example": "propagate plist read errors distinct from genuinely missing plist",
+  "fix_example": "Ensure error suppressed and parser proceeds as if plist absent",
+  "trap": "missing plist resource is expected and synthesizing default is correct",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "JackDanger/isomage",
+    "pr_number": 22,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/JackDanger/isomage/pull/22#discussion_r3236105935 at src/formats/dmg.rs:351.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

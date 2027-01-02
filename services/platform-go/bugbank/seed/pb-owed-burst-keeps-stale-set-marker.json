@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-owed-burst-keeps-stale-set-marker",
+  "bank": "production",
+  "language": "Rust",
+  "class": "owed-burst-keeps-stale-set-marker",
+  "category": "data-integrity",
+  "trigger": "failed burst recovered by single unset reading",
+  "guard_missing": "existing owed marker not refreshed when later write succeeds",
+  "root_cause": "existing owed marker not refreshed when later write succeeds",
+  "example": "owe_last sends set none after retained set one",
+  "fix_example": "Ensure existing owed marker refreshed when later write succeeds",
+  "trap": "every recovery step replays the full original burst",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "semio-ai/arora-sdk",
+    "pr_number": 481,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/semio-ai/arora-sdk/pull/481#discussion_r5117799300 at crates/arora/src/runtime.rs:1133.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

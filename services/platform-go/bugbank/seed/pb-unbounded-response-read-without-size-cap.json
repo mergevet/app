@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unbounded-response-read-without-size-cap",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unbounded-response-read-without-size-cap",
+  "category": "concurrency",
+  "trigger": "peer sends a very large response line to console client",
+  "guard_missing": "read_line appends unbounded bytes into a String with no cap",
+  "root_cause": "read_line appends unbounded bytes into a String with no cap",
+  "example": "wrap the reader in take to cap maximum response size",
+  "fix_example": "Ensure read_line appends unbounded bytes into a String with no cap",
+  "trap": "responses are always short control messages from trusted master",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tinythings/sysinspect",
+    "pr_number": 144,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/tinythings/sysinspect/pull/144#discussion_r2952161624 at src/main.rs:91.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

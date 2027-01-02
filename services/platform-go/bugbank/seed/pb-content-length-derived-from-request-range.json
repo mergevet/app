@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-content-length-derived-from-request-range",
+  "bank": "production",
+  "language": "Python",
+  "class": "content-length-derived-from-request-range",
+  "category": "error-handling",
+  "trigger": "s3 returns fewer bytes than requested range due to clipped range",
+  "guard_missing": "content-length hard-coded from parsed range instead of response size",
+  "root_cause": "content-length hard-coded from parsed range instead of response size",
+  "example": "read content length from get_object response or verify streamed count",
+  "fix_example": "Ensure content-length hard-coded from parsed range instead of response size",
+  "trap": "s3 always returns exactly the requested byte range length",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "suiflex/suitest",
+    "pr_number": 222,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by badrus123 (Apache-2.0); verbatim comment not stored. Source: https://github.com/suiflex/suitest/pull/222#discussion_r4057065287 at apps/api/src/suitest_api/routers/runs.py:1009.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-write-drops-final-state-obligation",
+  "bank": "production",
+  "language": "Rust",
+  "class": "failed-write-drops-final-state-obligation",
+  "category": "error-handling",
+  "trigger": "unrelated sensor write fails while superseded burst holds pending state",
+  "guard_missing": "failed step keeps superseded burst but loses the final-state obligation",
+  "root_cause": "failed step keeps superseded burst but loses the final-state obligation",
+  "example": "preserve final-state obligation across failed steps and resolve after recovery",
+  "fix_example": "Ensure failed step keeps superseded burst but loses the final-state obligation",
+  "trap": "every write succeeds so the burst is always fully delivered",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "semio-ai/arora-sdk",
+    "pr_number": 481,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/semio-ai/arora-sdk/pull/481#discussion_r5117629691 at crates/arora/src/runtime.rs:1108.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

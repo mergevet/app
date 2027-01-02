@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mapping-support-added-in-injector-only",
+  "bank": "production",
+  "language": "Python",
+  "class": "mapping-support-added-in-injector-only",
+  "category": "security",
+  "trigger": "bibliography config uses mapping form allowed by injector",
+  "guard_missing": "validator declares string and command calls endswith on mapping",
+  "root_cause": "validator declares string and command calls endswith on mapping",
+  "example": "normalize bibliography filename in one shared helper for all consumers",
+  "fix_example": "Ensure validator declares string and command calls endswith on mapping",
+  "trap": "mapping-based bibliography config is never used by real users",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "HenriquesLab/rxiv-maker",
+    "pr_number": 332,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/HenriquesLab/rxiv-maker/pull/332#discussion_r3995349373 at src/rxiv_maker/utils/citation_utils.py:87.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

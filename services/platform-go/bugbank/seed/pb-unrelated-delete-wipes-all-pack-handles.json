@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unrelated-delete-wipes-all-pack-handles",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unrelated-delete-wipes-all-pack-handles",
+  "category": "error-handling",
+  "trigger": "build artifact deleted outside store root",
+  "guard_missing": "remove branch bumps epoch unconditionally for any path",
+  "root_cause": "remove branch bumps epoch unconditionally for any path",
+  "example": "every fused pack file reloaded after deleting dist file",
+  "fix_example": "Ensure remove branch bumps epoch unconditionally for any path",
+  "trap": "workspace deletions only touch store root paths",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "utooland/opfs-project",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by xusd320 (MIT); verbatim comment not stored. Source: https://github.com/utooland/opfs-project/pull/49#discussion_r5105704827 at src/fuse_fs.rs:704.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

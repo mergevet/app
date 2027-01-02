@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-url-sanitized-only-in-dry-run-log",
+  "bank": "production",
+  "language": "Python",
+  "class": "url-sanitized-only-in-dry-run-log",
+  "category": "security",
+  "trigger": "real request failure logs full URL while dry-run logs sanitized path",
+  "guard_missing": "exception and refusal paths carry raw URL without sanitization",
+  "root_cause": "exception and refusal paths carry raw URL without sanitization",
+  "example": "failed real request writes instance host into kept log",
+  "fix_example": "Ensure exception and refusal paths carry raw URL without sanitization",
+  "trap": "dry-run sanitization covers every logging path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bgaldino/rlm-base-dev",
+    "pr_number": 1501,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/bgaldino/rlm-base-dev/pull/1501#discussion_r5114033266 at tasks/rlm_context_service.py:667.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python",
+      "http-header-trust"
+    ]
+  }
+}

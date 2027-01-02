@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nil-userinfo-dereferenced-without-userinfo",
+  "bank": "production",
+  "language": "Go",
+  "class": "nil-userinfo-dereferenced-without-userinfo",
+  "category": "error-handling",
+  "trigger": "connection URI contains no userinfo credentials section",
+  "guard_missing": "parsed userinfo pointer used without nil check then panics",
+  "root_cause": "parsed userinfo pointer used without nil check then panics",
+  "example": "initialize empty userinfo when URI omits credentials block",
+  "fix_example": "Ensure parsed userinfo pointer used without nil check then panics",
+  "trap": "URI validation rejects missing userinfo before client construction",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "FerretDB/wire",
+    "pr_number": 135,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/FerretDB/wire/pull/135#discussion_r2200794218 at wireclient/wireclient.go:41.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

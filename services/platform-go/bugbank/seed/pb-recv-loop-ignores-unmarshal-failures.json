@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-recv-loop-ignores-unmarshal-failures",
+  "bank": "production",
+  "language": "Go",
+  "class": "recv-loop-ignores-unmarshal-failures",
+  "category": "api-contract",
+  "trigger": "server returns malformed app metadata in put result",
+  "guard_missing": "unmarshal error ignored so Close reports success",
+  "root_cause": "unmarshal error ignored so Close reports success",
+  "example": "record unmarshal error and return it from Close",
+  "fix_example": "Ensure unmarshal error ignored so Close reports success",
+  "trap": "metadata field empty or absent legitimately skips unmarshal",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GreptimeTeam/greptimedb-ingester-go",
+    "pr_number": 98,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/GreptimeTeam/greptimedb-ingester-go/pull/98#discussion_r2973952913 at bulk/bulk.go:107.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

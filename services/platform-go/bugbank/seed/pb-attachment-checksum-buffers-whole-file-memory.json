@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-attachment-checksum-buffers-whole-file-memory",
+  "bank": "production",
+  "language": "Go",
+  "class": "attachment-checksum-buffers-whole-file-memory",
+  "category": "error-handling",
+  "trigger": "large local file attached through ActiveStorage io object",
+  "guard_missing": "checksum computed by reading entire file into string",
+  "root_cause": "checksum computed by reading entire file into string",
+  "example": "two gigabyte excel export allocates two gigabytes and OOM kills worker",
+  "fix_example": "Ensure checksum computed by reading entire file into string",
+  "trap": "attached files are small enough to fit worker memory",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "www.devsolved.com",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (www.devsolved.com); verbatim page text not stored. Source: https://www.devsolved.com/incidents/ruby-on-rails-the-activestorage-bloat-oom-ms3gabib.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "go"
+    ]
+  }
+}

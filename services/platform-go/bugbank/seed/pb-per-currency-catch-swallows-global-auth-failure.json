@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-per-currency-catch-swallows-global-auth-failure",
+  "bank": "production",
+  "language": "Python",
+  "class": "per-currency-catch-swallows-global-auth-failure",
+  "category": "security",
+  "trigger": "ARCA connection or authentication fails for all currencies",
+  "guard_missing": "per-currency except logs info and continues silently",
+  "root_cause": "per-currency except logs info and continues silently",
+  "example": "rates silently fall back to ARS only with no warning",
+  "fix_example": "Ensure per-currency except logs info and continues silently",
+  "trap": "connection errors raise outside the per-currency loop",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ingadhoc/odoo-argentina-ee",
+    "pr_number": 1210,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by hav-adhoc (unknown); verbatim comment not stored. Source: https://github.com/ingadhoc/odoo-argentina-ee/pull/1210#discussion_r4362794265 at l10n_ar_currency_update/models/res_company.py:124.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

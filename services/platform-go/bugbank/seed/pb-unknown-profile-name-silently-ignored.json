@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unknown-profile-name-silently-ignored",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unknown-profile-name-silently-ignored",
+  "category": "error-handling",
+  "trigger": "requested profile name missing from index",
+  "guard_missing": "missing name skipped producing empty selector set",
+  "root_cause": "missing name skipped producing empty selector set",
+  "example": "artefacts unexpectedly removed after misconfigured sync",
+  "fix_example": "Ensure missing name skipped producing empty selector set",
+  "trap": "requested profile names always exist in index",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tinythings/sysinspect",
+    "pr_number": 144,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/tinythings/sysinspect/pull/144#discussion_r2935264968 at libmodpak/src/lib.rs:139.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

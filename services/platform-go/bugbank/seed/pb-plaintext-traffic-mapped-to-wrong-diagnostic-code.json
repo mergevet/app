@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-plaintext-traffic-mapped-to-wrong-diagnostic-code",
+  "bank": "production",
+  "language": "Rust",
+  "class": "plaintext-traffic-mapped-to-wrong-diagnostic-code",
+  "category": "error-handling",
+  "trigger": "pre-bootstrap plaintext peer traffic received",
+  "guard_missing": "generic error arm maps to unsupported version diagnostic",
+  "root_cause": "generic error arm maps to unsupported version diagnostic",
+  "example": "operator sees retryable version error for policy rejection",
+  "fix_example": "Ensure generic error arm maps to unsupported version diagnostic",
+  "trap": "plaintext rejection only happens during version negotiation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tinythings/sysinspect",
+    "pr_number": 146,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/tinythings/sysinspect/pull/146#discussion_r2990338065 at sysmaster/src/transport.rs:162.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

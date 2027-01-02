@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-strict-projection-omits-null-branch-for-oneof",
+  "bank": "production",
+  "language": "Go",
+  "class": "strict-projection-omits-null-branch-for-oneof",
+  "category": "api-contract",
+  "trigger": "optional tool property encoded with oneOf receives no null branch",
+  "guard_missing": "nullable helper handles anyOf and type but not oneOf",
+  "root_cause": "nullable helper handles anyOf and type but not oneOf",
+  "example": "strict schema forces model to always emit a union variant",
+  "fix_example": "Ensure nullable helper handles anyOf and type but oneOf",
+  "trap": "optional properties are never expressed with oneOf",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "goadesign/goa-ai",
+    "pr_number": 175,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/goadesign/goa-ai/pull/175#discussion_r3524400966 at features/model/openai/strict_schema.go:291.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

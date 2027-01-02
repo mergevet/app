@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-bucket-type-defaults-to-wrong-kind",
+  "bank": "production",
+  "language": "Go",
+  "class": "empty-bucket-type-defaults-to-wrong-kind",
+  "category": "error-handling",
+  "trigger": "bucket config omits type with migration disabled",
+  "guard_missing": "default warm type not routed by normal-only reinit",
+  "root_cause": "default warm type not routed by normal-only reinit",
+  "example": "configured bucket ignored leaving no selectable storage",
+  "fix_example": "Ensure default warm type routed by normal-only reinit",
+  "trap": "reinit treats warm and normal types equivalently",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "omalloc/tavern",
+    "pr_number": 40,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/omalloc/tavern/pull/40#discussion_r2793621672 at storage/builder.go:58.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

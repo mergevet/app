@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cache-timeout-skips-repository-fallback",
+  "bank": "production",
+  "language": "Go",
+  "class": "cache-timeout-skips-repository-fallback",
+  "category": "data-integrity",
+  "trigger": "cache lookup returns timeout or cancellation error",
+  "guard_missing": "early return on cache error skips repository fallback path",
+  "root_cause": "early return on cache error skips repository fallback path",
+  "example": "treat cache timeout as miss and continue to repository lookup",
+  "fix_example": "Ensure early return on cache error skips repository fallback path",
+  "trap": "cache error means repository is known unavailable and failure intended",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hitesh22rana/chronoverse",
+    "pr_number": 62,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/hitesh22rana/chronoverse/pull/62#discussion_r2280916376 at internal/service/jobs/jobs.go:278.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-early-return-skips-deactivation-of-created-account",
+  "bank": "production",
+  "language": "Go",
+  "class": "early-return-skips-deactivation-of-created-account",
+  "category": "error-handling",
+  "trigger": "inactive create returns response without uid and read-back fails",
+  "guard_missing": "metadata recovery failure returns before deactivation call",
+  "root_cause": "metadata recovery failure returns before deactivation call",
+  "example": "created service account stays active and can authenticate",
+  "fix_example": "Ensure metadata recovery failure returns before deactivation call",
+  "trap": "create responses always carry usable uid metadata",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "coreweave/terraform-provider-coreweave",
+    "pr_number": 577,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/coreweave/terraform-provider-coreweave/pull/577#discussion_r4834542991 at coreweave/iam/resource_service_account.go:478.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

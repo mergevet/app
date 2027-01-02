@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-new-exception-bypasses-callers-catch-hierarchy",
+  "bank": "production",
+  "language": "Python",
+  "class": "new-exception-bypasses-callers-catch-hierarchy",
+  "category": "error-handling",
+  "trigger": "aes backend fails during trust log append with new exception type",
+  "guard_missing": "exception inherits runtime error so existing encryption handlers miss the failure",
+  "root_cause": "exception inherits runtime error so existing encryption handlers miss the failure",
+  "example": "subclass the encryption failure hierarchy or update the catching callers",
+  "fix_example": "Ensure exception inherits runtime error so existing encryption handlers miss the failure",
+  "trap": "new exception is always caught by a broad except in the caller",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "veritasfuji-japan/veritas_os",
+    "pr_number": 1820,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/veritasfuji-japan/veritas_os/pull/1820#discussion_r3261953719 at veritas_os/logging/encryption.py:224.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-alternative-name-regex-misses-common-shapes",
+  "bank": "production",
+  "language": "Python",
+  "class": "alternative-name-regex-misses-common-shapes",
+  "category": "error-handling",
+  "trigger": "directive lists second tool as sendEmail or backticked name",
+  "guard_missing": "second-name pattern recognizes too few tool-name shapes",
+  "root_cause": "second-name pattern recognizes too few tool-name shapes",
+  "example": "bun serve or Gmail send_email alternative exempted without finding",
+  "fix_example": "Ensure second-name pattern recognizes too few tool-name shapes",
+  "trap": "second tool names always use dotted member syntax",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mcp-box/mcpscore",
+    "pr_number": 315,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/mcp-box/mcpscore/pull/315#discussion_r5100615569 at mcpscore/rules/catalog_security.py:1584.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

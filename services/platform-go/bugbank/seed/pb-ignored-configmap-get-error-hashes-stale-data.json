@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ignored-configmap-get-error-hashes-stale-data",
+  "bank": "production",
+  "language": "Go",
+  "class": "ignored-configmap-get-error-hashes-stale-data",
+  "category": "data-integrity",
+  "trigger": "ConfigMap fetch fails on missing or forbidden resource",
+  "guard_missing": "GetItem error discarded then Data map read anyway",
+  "root_cause": "GetItem error discarded then Data map read anyway",
+  "example": "config hash computed from empty stale config after fetch failure",
+  "fix_example": "Ensure getItem error discarded then Data map read anyway",
+  "trap": "GetItem always succeeds once client is initialized",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cloudamqp/lavinmq-operator",
+    "pr_number": 48,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/cloudamqp/lavinmq-operator/pull/48#discussion_r2079114663 at internal/reconciler/statefulset.go:253.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

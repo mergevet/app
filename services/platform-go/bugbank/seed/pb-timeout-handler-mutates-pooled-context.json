@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-timeout-handler-mutates-pooled-context",
+  "bank": "production",
+  "language": "Go",
+  "class": "timeout-handler-mutates-pooled-context",
+  "category": "resource-lifecycle",
+  "trigger": "wrapped handler still running when timeout handler returns early",
+  "guard_missing": "mutates echo context after return while pool reuses it",
+  "root_cause": "mutates echo context after return while pool reuses it",
+  "example": "wrap router with http.TimeoutHandler or use fresh non-pooled context",
+  "fix_example": "Ensure mutates echo context after return while pool reuses it",
+  "trap": "handler completes before timeout and context reused only afterwards",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "edgexfoundry/go-mod-bootstrap",
+    "pr_number": 953,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/edgexfoundry/go-mod-bootstrap/pull/953#discussion_r3097611530 at bootstrap/handlers/httpserver.go:200.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-absent-business-decision-forces-block",
+  "bank": "production",
+  "language": "Python",
+  "class": "absent-business-decision-forces-block",
+  "category": "concurrency",
+  "trigger": "request omits context business decision field",
+  "guard_missing": "none included in precedence and normalizes to unknown",
+  "root_cause": "none included in precedence and normalizes to unknown",
+  "example": "normal default path gate decision becomes block",
+  "fix_example": "Ensure none included in precedence and normalizes to unknown",
+  "trap": "precedence ignores absent decision values",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "veritasfuji-japan/veritas_os",
+    "pr_number": 1934,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/veritasfuji-japan/veritas_os/pull/1934#discussion_r3332108441 at veritas_os/core/pipeline/pipeline_response.py:729. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/veritasfuji-japan/veritas_os/pull/1936#discussion_r3333340111 at veritas_os/core/pipeline/pipeline_response.py:778. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/veritasfuji-japan/veritas_os/pull/1935#discussion_r3332699601 at veritas_os/core/pipeline/pipeline_response.py:729. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/veritasfuji-japan/veritas_os/pull/1933#discussion_r3331452642 at veritas_os/core/pipeline/pipeline_response.py:727. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/veritasfuji-japan/veritas_os/pull/1934#discussion_r3331731807 at veritas_os/policy/bind_core/core.py:601.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

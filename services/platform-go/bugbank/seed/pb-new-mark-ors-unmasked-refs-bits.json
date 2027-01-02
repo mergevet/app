@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-new-mark-ors-unmasked-refs-bits",
+  "bank": "production",
+  "language": "Go",
+  "class": "new-mark-ors-unmasked-refs-bits",
+  "category": "error-handling",
+  "trigger": "NewMark called with refs beyond mask range",
+  "guard_missing": "refs value ORed without masking to counter bits",
+  "root_cause": "refs value ORed without masking to counter bits",
+  "example": "clock bits corrupted when refs negative or large",
+  "fix_example": "Ensure refs value ORed without masking to counter bits",
+  "trap": "refs values always fit in configured bit width",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "omalloc/tavern",
+    "pr_number": 40,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/omalloc/tavern/pull/40#discussion_r2793621949 at api/defined/v1/storage/storage.go:157.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-partition-count-change-breaks-key-order",
+  "bank": "production",
+  "language": "Rust",
+  "class": "partition-count-change-breaks-key-order",
+  "category": "error-handling",
+  "trigger": "partition count increased on topic with keyed records",
+  "guard_missing": "default partitioner hashes key modulo partition count",
+  "root_cause": "default partitioner hashes key modulo partition count",
+  "example": "new record for key processed before older record in old partition",
+  "fix_example": "Ensure default partitioner hashes key modulo partition count",
+  "trap": "partition count stays fixed for topic lifetime",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "blog.oneenv.io",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (blog.oneenv.io); verbatim page text not stored. Source: https://blog.oneenv.io/articles/kafka-message-ordering-partition-keys-and-out-of-order-events.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "rust"
+    ]
+  }
+}

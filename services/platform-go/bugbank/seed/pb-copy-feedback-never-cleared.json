@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-copy-feedback-never-cleared",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "copy-feedback-never-cleared",
+  "category": "error-handling",
+  "trigger": "copy succeeds and feedback state is set",
+  "guard_missing": "no timeout or reset clears feedback after copy",
+  "root_cause": "no timeout or reset clears feedback after copy",
+  "example": "check icon stays forever and later copies show no feedback",
+  "fix_example": "Add timeout or reset clears feedback after copy",
+  "trap": "feedback is cleared when component re-renders",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ceilf6/code-tape",
+    "pr_number": 266,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/ceilf6/code-tape/pull/266#discussion_r3331188394 at apps/web/src/features/runtime-preview/RuntimeOutputPanel.tsx:78.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

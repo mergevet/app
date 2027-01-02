@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-legacy-event-nil-bounds-breaks-hydration",
+  "bank": "production",
+  "language": "Go",
+  "class": "legacy-event-nil-bounds-breaks-hydration",
+  "category": "error-handling",
+  "trigger": "hydrating tool output events recorded before bounds field existed",
+  "guard_missing": "dereferences bounds pointer without nil check for legacy events",
+  "root_cause": "dereferences bounds pointer without nil check for legacy events",
+  "example": "default bounds when hydrating legacy event whose bounds are nil",
+  "fix_example": "Ensure dereferences bounds pointer without nil check for legacy events",
+  "trap": "all stored events always carry bounds after migration",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "goadesign/goa-ai",
+    "pr_number": 149,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/goadesign/goa-ai/pull/149#discussion_r3349222970 at runtime/agent/runtime/tool_output_hydration.go:105.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

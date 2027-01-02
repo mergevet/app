@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-explicit-unknown-decision-skipped-bypasses-block",
+  "bank": "production",
+  "language": "Python",
+  "class": "explicit-unknown-decision-skipped-bypasses-block",
+  "category": "concurrency",
+  "trigger": "bind intent carries explicit gate decision value unknown",
+  "guard_missing": "extractor skips unknown so bind path falls back to eligible commit",
+  "root_cause": "extractor skips unknown so bind path falls back to eligible commit",
+  "example": "pass present unknown decision to shared resolver so it blocks",
+  "fix_example": "Ensure extractor skips unknown so bind path falls back to eligible commit",
+  "trap": "unknown decision value only appears through absent keys already skipped",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "veritasfuji-japan/veritas_os",
+    "pr_number": 1933,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/veritasfuji-japan/veritas_os/pull/1933#discussion_r3331452654 at veritas_os/policy/bind_core/core.py:594.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

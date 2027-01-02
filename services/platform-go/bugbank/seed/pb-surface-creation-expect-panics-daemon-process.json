@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-surface-creation-expect-panics-daemon-process",
+  "bank": "production",
+  "language": "Rust",
+  "class": "surface-creation-expect-panics-daemon-process",
+  "category": "resource-lifecycle",
+  "trigger": "environment without display server or permissions",
+  "guard_missing": "surface creation errors unwrapped with expect instead of handling",
+  "root_cause": "surface creation errors unwrapped with expect instead of handling",
+  "example": "daemon crashes on headless machine instead of degrading",
+  "fix_example": "Ensure surface creation errors unwrapped with expect instead of handling",
+  "trap": "overlay only initialized where window creation always succeeds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jbabin91/autocomplete-rs",
+    "pr_number": 38,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/jbabin91/autocomplete-rs/pull/38#discussion_r2785674898 at src/overlay/app.rs:176.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

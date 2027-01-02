@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pod-name-collision-with-previous-instance-uid",
+  "bank": "production",
+  "language": "Go",
+  "class": "pod-name-collision-with-previous-instance-uid",
+  "category": "ui-state",
+  "trigger": "instance recreated while previous pod terminating",
+  "guard_missing": "existing pod owned by old uid treated as permanent collision",
+  "root_cause": "existing pod owned by old uid treated as permanent collision",
+  "example": "new instance never recovers after old pod disappears",
+  "fix_example": "Ensure existing pod owned by old uid treated as permanent collision",
+  "trap": "garbage collection finishes before recreation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shopware/shopware-operator",
+    "pr_number": 295,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/shopware/shopware-operator/pull/295#discussion_r4473058488 at internal/controller/terminaldebuginstance_controller.go:150.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

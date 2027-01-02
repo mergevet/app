@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stdin-consumed-twice-breaks-fix-pass",
+  "bank": "production",
+  "language": "Go",
+  "class": "stdin-consumed-twice-breaks-fix-pass",
+  "category": "error-handling",
+  "trigger": "check command reads policy from stdin with fix",
+  "guard_missing": "first pass consumes reader before fixPolicyFile reads again",
+  "root_cause": "first pass consumes reader before fixPolicyFile reads again",
+  "example": "fix reports no workload policy found in dash",
+  "fix_example": "Ensure first pass consumes reader before fixPolicyFile reads again",
+  "trap": "stdin content is buffered once and replayed for each pass",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kubewarden/runtime-enforcer",
+    "pr_number": 1102,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kubewarden/runtime-enforcer/pull/1102#discussion_r5015592535 at internal/wpgen/check.go:127.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

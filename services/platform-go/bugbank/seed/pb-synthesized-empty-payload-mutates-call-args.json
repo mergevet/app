@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-synthesized-empty-payload-mutates-call-args",
+  "bank": "production",
+  "language": "Go",
+  "class": "synthesized-empty-payload-mutates-call-args",
+  "category": "api-contract",
+  "trigger": "agent tool call omits payload entirely",
+  "guard_missing": "call payload overwritten with empty object before decoding",
+  "root_cause": "call payload overwritten with empty object before decoding",
+  "example": "child tool args become empty object even when omitted",
+  "fix_example": "Ensure call payload overwritten with empty object before decoding",
+  "trap": "empty object and absent payload are interchangeable everywhere",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "goadesign/goa-ai",
+    "pr_number": 158,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/goadesign/goa-ai/pull/158#discussion_r3382875727 at runtime/agent/runtime/agent_tools.go:490.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

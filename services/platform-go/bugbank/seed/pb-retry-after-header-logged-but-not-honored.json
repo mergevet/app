@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-retry-after-header-logged-but-not-honored",
+  "bank": "production",
+  "language": "Go",
+  "class": "retry-after-header-logged-but-not-honored",
+  "category": "security",
+  "trigger": "rate-limited response includes Retry-After header",
+  "guard_missing": "sleep uses precomputed exponential backoff ignoring parsed header",
+  "root_cause": "sleep uses precomputed exponential backoff ignoring parsed header",
+  "example": "client retries immediately while still rate limited",
+  "fix_example": "Ensure sleep uses precomputed exponential backoff ignoring parsed header",
+  "trap": "exponential backoff always exceeds Retry-After value",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "github/deployment-tracker",
+    "pr_number": 60,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/github/deployment-tracker/pull/60#discussion_r2943083681 at pkg/deploymentrecord/client.go:292.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "http-header-trust"
+    ]
+  }
+}

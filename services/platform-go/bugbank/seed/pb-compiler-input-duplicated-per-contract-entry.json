@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-compiler-input-duplicated-per-contract-entry",
+  "bank": "production",
+  "language": "Rust",
+  "class": "compiler-input-duplicated-per-contract-entry",
+  "category": "data-integrity",
+  "trigger": "single assertion attached to twenty vaults",
+  "guard_missing": "full compiler input copied into every contract entry",
+  "root_cause": "full compiler input copied into every contract entry",
+  "example": "release body exceeds vercel limit and fails with opaque 413",
+  "fix_example": "Ensure full compiler input copied into every contract entry",
+  "trap": "compiler input shared once per assertion not per entry",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "phylaxsystems/pcl",
+    "pr_number": 146,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by fredo (NOASSERTION); verbatim comment not stored. Source: https://github.com/phylaxsystems/pcl/pull/146#discussion_r5077535911 at crates/pcl/core/src/apply.rs:650.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

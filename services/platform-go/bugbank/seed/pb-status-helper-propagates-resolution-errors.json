@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-status-helper-propagates-resolution-errors",
+  "bank": "production",
+  "language": "Python",
+  "class": "status-helper-propagates-resolution-errors",
+  "category": "error-handling",
+  "trigger": "posture resolution raises exception inside encryption status helper",
+  "guard_missing": "pure snapshot helper now calls throwing resolver without catching",
+  "root_cause": "pure snapshot helper now calls throwing resolver without catching",
+  "example": "catch posture resolution failure and return safe status fallback",
+  "fix_example": "Ensure pure snapshot helper now calls throwing resolver without catching",
+  "trap": "callers wrap helper in try except fallback at every call site",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "veritasfuji-japan/veritas_os",
+    "pr_number": 1817,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/veritasfuji-japan/veritas_os/pull/1817#discussion_r3258877602 at veritas_os/logging/encryption.py:563.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

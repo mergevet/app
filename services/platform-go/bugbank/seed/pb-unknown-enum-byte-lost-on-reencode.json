@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unknown-enum-byte-lost-on-reencode",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unknown-enum-byte-lost-on-reencode",
+  "category": "data-integrity",
+  "trigger": "decode unknown service id into unsupported variant losing raw byte",
+  "guard_missing": "reencode emits sentinel 0x7f instead of the original echoed byte",
+  "root_cause": "reencode emits sentinel 0x7f instead of the original echoed byte",
+  "example": "store raw byte in an Other variant to preserve roundtrip",
+  "fix_example": "Ensure reencode emits sentinel 0x7f instead of the original echoed byte",
+  "trap": "sentinel byte never appears as a valid request service id",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "luminartech/uds_protocol",
+    "pr_number": 42,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/luminartech/uds_protocol/pull/42#discussion_r3483457264 at src/services/negative_response.rs:16. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/luminartech/uds_protocol/pull/42#discussion_r3483390773 at src/services/negative_response.rs:16.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

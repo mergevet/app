@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-renamed-config-field-rejected-when-deserializing",
+  "bank": "production",
+  "language": "Rust",
+  "class": "renamed-config-field-rejected-when-deserializing",
+  "category": "api-contract",
+  "trigger": "existing toml config still uses the old field name",
+  "guard_missing": "deny unknown fields rejects old key now that field was renamed",
+  "root_cause": "deny unknown fields rejects old key now that field was renamed",
+  "example": "add serde alias for the old key or accept both names",
+  "fix_example": "Ensure deny unknown fields rejects old key now that field was renamed",
+  "trap": "config format has no external users or unknown fields allowed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "raviqqe/muffy",
+    "pr_number": 784,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/raviqqe/muffy/pull/784#discussion_r2902459085 at muffy/src/config/serde.rs:247. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/raviqqe/muffy/pull/786#discussion_r2902512861 at muffy/src/config/serde.rs:248.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

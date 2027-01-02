@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-captured-stderr-discarded-hides-extract-failure",
+  "bank": "production",
+  "language": "Python",
+  "class": "captured-stderr-discarded-hides-extract-failure",
+  "category": "ui-state",
+  "trigger": "bsdtar extraction fails extracting cidata file",
+  "guard_missing": "subprocess capture_output discards stderr on check failure",
+  "root_cause": "subprocess capture_output discards stderr on check failure",
+  "example": "tar error message never reaches user logs",
+  "fix_example": "Ensure subprocess capture_output discards stderr on check failure",
+  "trap": "called process stderr is inherited and logged by default",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nirs/vmnet-helper",
+    "pr_number": 263,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nirs (NOASSERTION); verbatim comment not stored. Source: https://github.com/nirs/vmnet-helper/pull/263#discussion_r3571614061 at testing/cidata.py:164.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

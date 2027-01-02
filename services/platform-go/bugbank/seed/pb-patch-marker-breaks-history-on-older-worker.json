@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-patch-marker-breaks-history-on-older-worker",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "patch-marker-breaks-history-on-older-worker",
+  "category": "concurrency",
+  "trigger": "2.1 workflow history replayed by 2.0 worker during rolling deploy",
+  "guard_missing": "patched marker recorded in history by live call",
+  "root_cause": "patched marker recorded in history by live call",
+  "example": "replay on older worker fails on unknown marker",
+  "fix_example": "Ensure patched marker recorded in history by live call",
+  "trap": "deployments always complete atomically with no mixed versions",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "temporalio/ai-integrations",
+    "pr_number": 808,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by DABH (MIT); verbatim comment not stored. Source: https://github.com/temporalio/ai-integrations/pull/808#discussion_r4985357621 at typescript/openai-agents/src/common/serialized-model.ts:52.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

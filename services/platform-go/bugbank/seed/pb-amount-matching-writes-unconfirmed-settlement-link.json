@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-amount-matching-writes-unconfirmed-settlement-link",
+  "bank": "production",
+  "language": "Python",
+  "class": "amount-matching-writes-unconfirmed-settlement-link",
+  "category": "resource-lifecycle",
+  "trigger": "gap amount equals many recurring retention amounts",
+  "guard_missing": "candidate matched by value without transaction identity check",
+  "root_cause": "candidate matched by value without transaction identity check",
+  "example": "unlinked tax settlement matched to unrelated gap",
+  "fix_example": "Ensure candidate matched by value without transaction identity check",
+  "trap": "retention amounts are unique enough to identify settlements",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ingadhoc/odoo-argentina-ee",
+    "pr_number": 1164,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by cav-adhoc (unknown); verbatim comment not stored. Source: https://github.com/ingadhoc/odoo-argentina-ee/pull/1164#discussion_r4073414405 at l10n_ar_account_tax_settlement/models/account_payment.py:50.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

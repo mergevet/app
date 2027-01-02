@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-poisoned-mutex-unwrap-fails-entire-discovery",
+  "bank": "production",
+  "language": "Rust",
+  "class": "poisoned-mutex-unwrap-fails-entire-discovery",
+  "category": "concurrency",
+  "trigger": "another discovery thread panicked holding suite cache lock",
+  "guard_missing": "lock unwrap turns poison into second panic aborting discovery",
+  "root_cause": "lock unwrap turns poison into second panic aborting discovery",
+  "example": "one panicking suite breaks discovery for all suites",
+  "fix_example": "Ensure lock unwrap turns poison into second panic aborting discovery",
+  "trap": "cache mutex can never be poisoned by code",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mongodb/mongo-task-generator",
+    "pr_number": 115,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/mongodb/mongo-task-generator/pull/115#discussion_r3589853479 at src/resmoke/resmoke_proxy.rs:164.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

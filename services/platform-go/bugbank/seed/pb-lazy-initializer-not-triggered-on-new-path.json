@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-lazy-initializer-not-triggered-on-new-path",
+  "bank": "production",
+  "language": "Rust",
+  "class": "lazy-initializer-not-triggered-on-new-path",
+  "category": "error-handling",
+  "trigger": "fresh runtime runs streaming query before any database access",
+  "guard_missing": "pool initializer tied to database lazy lock never runs for this operation",
+  "root_cause": "pool initializer tied to database lazy lock never runs for this operation",
+  "example": "initialize database or pool explicitly inside the streaming operation",
+  "fix_example": "Ensure pool initializer tied to database lazy lock now runs for this operation",
+  "trap": "every streaming query first touches the database elsewhere",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OHDSI/trex-runtime",
+    "pr_number": 133,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/OHDSI/trex-runtime/pull/133#discussion_r2882119315 at ext/trex/lib.rs:855.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

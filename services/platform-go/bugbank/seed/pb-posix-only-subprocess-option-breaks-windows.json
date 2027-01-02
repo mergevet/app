@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-posix-only-subprocess-option-breaks-windows",
+  "bank": "production",
+  "language": "Python",
+  "class": "posix-only-subprocess-option-breaks-windows",
+  "category": "resource-lifecycle",
+  "trigger": "status check runs on Windows platform",
+  "guard_missing": "start_new_session and killpg passed unconditionally",
+  "root_cause": "start_new_session and killpg passed unconditionally",
+  "example": "every installed provider reported disconnected on Windows",
+  "fix_example": "Ensure start_new_session and killpg passed unconditionally",
+  "trap": "provider CLIs only run on POSIX platforms",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "for-real-labs/brickbuilder-ai",
+    "pr_number": 185,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/for-real-labs/brickbuilder-ai/pull/185#discussion_r4173568049 at backend/src/utils/local_provider_connections.py:159. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/for-real-labs/brickbuilder-ai/pull/185#discussion_r4173568038 at backend/src/utils/local_provider_agent.py:104. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/for-real-labs/brickbuilder-ai/pull/185#discussion_r4173568069 at backend/src/utils/nova_toolkit.py:143.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

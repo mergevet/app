@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-snapshot-canonical-path-mismatch-on-outside-lib",
+  "bank": "production",
+  "language": "Rust",
+  "class": "snapshot-canonical-path-mismatch-on-outside-lib",
+  "category": "data-integrity",
+  "trigger": "remapped library outside project root or symlinked source",
+  "guard_missing": "materialize writes at canonical path flatten resolves from root",
+  "root_cause": "materialize writes at canonical path flatten resolves from root",
+  "example": "flatten fails with source hash mismatch though nothing changed",
+  "fix_example": "Ensure materialize writes at canonical path flatten resolves from root",
+  "trap": "all source libraries resolve inside the snapshot root",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "phylaxsystems/pcl",
+    "pr_number": 141,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by fredo (NOASSERTION); verbatim comment not stored. Source: https://github.com/phylaxsystems/pcl/pull/141#discussion_r5098228035 at crates/pcl/phoundry/src/build_and_flatten.rs:407.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

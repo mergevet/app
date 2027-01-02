@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ignored-links-checked-after-scheme-acceptance",
+  "bank": "production",
+  "language": "Rust",
+  "class": "ignored-links-checked-after-scheme-acceptance",
+  "category": "error-handling",
+  "trigger": "ignored link has accepted scheme",
+  "guard_missing": "ignored links branch runs only when scheme check fails",
+  "root_cause": "ignored links branch runs only when scheme check fails",
+  "example": "ignored link still fetched and can error",
+  "fix_example": "Ensure ignored links branch runs only when scheme check fails",
+  "trap": "ignored links are only http or other disallowed schemes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "raviqqe/muffy",
+    "pr_number": 839,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/raviqqe/muffy/pull/839#discussion_r2951240149 at muffy/src/web_validator.rs:245.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

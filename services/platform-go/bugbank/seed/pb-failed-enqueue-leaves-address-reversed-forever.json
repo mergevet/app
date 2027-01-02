@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-enqueue-leaves-address-reversed-forever",
+  "bank": "production",
+  "language": "Go",
+  "class": "failed-enqueue-leaves-address-reversed-forever",
+  "category": "concurrency",
+  "trigger": "new transaction from sender equal to from fails to enqueue",
+  "guard_missing": "unreverse skipped because address absent from one list stays reversed",
+  "root_cause": "unreverse skipped because address absent from one list stays reversed",
+  "example": "unreverse sender address on every enqueue failure path",
+  "fix_example": "Ensure unreverse skipped because address absent from one list stays reversed",
+  "trap": "sender always differs from from so unreverse branch never needed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ronin-chain/ronin",
+    "pr_number": 94,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by hao-phamSM (LGPL-3.0); verbatim comment not stored. Source: https://github.com/ronin-chain/ronin/pull/94#discussion_r2115424678 at core/txpool/legacypool/legacypool.go:1827.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

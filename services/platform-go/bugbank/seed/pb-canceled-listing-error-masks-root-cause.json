@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-canceled-listing-error-masks-root-cause",
+  "bank": "production",
+  "language": "Go",
+  "class": "canceled-listing-error-masks-root-cause",
+  "category": "ui-state",
+  "trigger": "one bucket listing fails and cancels shared context",
+  "guard_missing": "return first received error without joining listing errors",
+  "root_cause": "return first received error without joining listing errors",
+  "example": "access denied reported only as context canceled",
+  "fix_example": "Ensure return first received error without joining listing errors",
+  "trap": "both listing goroutines fail with same error",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shopware/shopware-operator",
+    "pr_number": 286,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/shopware/shopware-operator/pull/286#discussion_r4512695352 at internal/snapshot/precheck.go:113.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

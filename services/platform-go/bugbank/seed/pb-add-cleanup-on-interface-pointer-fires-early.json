@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-add-cleanup-on-interface-pointer-fires-early",
+  "bank": "production",
+  "language": "Go",
+  "class": "add-cleanup-on-interface-pointer-fires-early",
+  "category": "resource-lifecycle",
+  "trigger": "client interface variable goes out of scope while impl lives",
+  "guard_missing": "AddCleanup passed pointer to interface variable",
+  "root_cause": "AddCleanup passed pointer to interface variable",
+  "example": "context canceled immediately after client builder returns",
+  "fix_example": "Ensure addCleanup passed pointer to interface variable",
+  "trap": "client interface pointer aliases underlying implementation pointer",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "palantir/conjure-go-runtime",
+    "pr_number": 897,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tabboud (Apache-2.0); verbatim comment not stored. Source: https://github.com/palantir/conjure-go-runtime/pull/897#discussion_r2956037219 at conjure-go-client/httpclient/client_builder.go:175.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

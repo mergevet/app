@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-transfer-cancel-without-notifying-client",
+  "bank": "production",
+  "language": "Go",
+  "class": "transfer-cancel-without-notifying-client",
+  "category": "concurrency",
+  "trigger": "transfer-specific context cancelled between download steps",
+  "guard_missing": "transfer removed silently so RPC ends as success",
+  "root_cause": "transfer removed silently so RPC ends as success",
+  "example": "return cancellation error to client when transfer context ends",
+  "fix_example": "Ensure transfer removed silently so RPC ends as success",
+  "trap": "client already received explicit cancel acknowledgement from other path",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "BlindspotSoftware/dutctl",
+    "pr_number": 369,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-2-Clause); verbatim comment not stored. Source: https://github.com/BlindspotSoftware/dutctl/pull/369#discussion_r4584732604 at internal/dutagent/session/session.go:380.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-transient-verification-failure-permanently-cached",
+  "bank": "production",
+  "language": "Go",
+  "class": "transient-verification-failure-permanently-cached",
+  "category": "data-integrity",
+  "trigger": "token verification returns timeout or 429 or 5xx response",
+  "guard_missing": "any GetAPIKey error cached permanently as invalid credential",
+  "root_cause": "any GetAPIKey error cached permanently as invalid credential",
+  "example": "cache only definitive auth rejections and retry transient failures",
+  "fix_example": "Ensure any GetAPIKey error cached permanently as invalid credential",
+  "trap": "verification responses always definitive and network retries handled elsewhere",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "datarobot-oss/cli",
+    "pr_number": 493,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/datarobot-oss/cli/pull/493#discussion_r4848804438 at internal/drapi/client.go:59.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

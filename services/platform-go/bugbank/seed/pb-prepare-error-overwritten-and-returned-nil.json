@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-prepare-error-overwritten-and-returned-nil",
+  "bank": "production",
+  "language": "Go",
+  "class": "prepare-error-overwritten-and-returned-nil",
+  "category": "error-handling",
+  "trigger": "statement prepare fails for query",
+  "guard_missing": "prepare error overwritten by later cache store and return nil",
+  "root_cause": "prepare error overwritten by later cache store and return nil",
+  "example": "caller gets nil statement with nil error",
+  "fix_example": "Ensure prepare error overwritten by later cache store and return nil",
+  "trap": "prepare never fails for validated queries",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "meoying/dbproxy",
+    "pr_number": 56,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by longyue0521 (unknown); verbatim comment not stored. Source: https://github.com/meoying/dbproxy/pull/56#discussion_r1712919500 at internal/datasource/internal/statement/delay_statement.go:50. Merged near-duplicate pattern: Generalized pattern from public PR review comment by gazenw (GPL-3.0); verbatim comment not stored. Source: https://github.com/gaze-network/gaze-indexer/pull/40#discussion_r1690177427 at modules/nodesale/processor.go:214.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

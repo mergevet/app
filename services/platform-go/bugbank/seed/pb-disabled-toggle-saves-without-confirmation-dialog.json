@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-disabled-toggle-saves-without-confirmation-dialog",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "disabled-toggle-saves-without-confirmation-dialog",
+  "category": "error-handling",
+  "trigger": "user disables retention toggle and expects confirmation dialog",
+  "guard_missing": "early return calls save directly before opening confirmation dialog",
+  "root_cause": "early return calls save directly before opening confirmation dialog",
+  "example": "open confirmation dialog for disable path before saving policy",
+  "fix_example": "Ensure early return calls save directly before opening confirmation dialog",
+  "trap": "disabling retention is non-destructive and intentionally needs no confirmation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Rootly-AI-Labs/on-call-health",
+    "pr_number": 535,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sylvainkalache (Apache-2.0); verbatim comment not stored. Source: https://github.com/Rootly-AI-Labs/on-call-health/pull/535#discussion_r4200427547 at frontend/src/app/management/components/DataRetentionSettings.tsx:254.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

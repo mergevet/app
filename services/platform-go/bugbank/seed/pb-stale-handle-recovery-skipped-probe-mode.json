@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-handle-recovery-skipped-probe-mode",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stale-handle-recovery-skipped-probe-mode",
+  "category": "data-integrity",
+  "trigger": "probe mode encounters InvalidStateError indicating stale directory handle",
+  "guard_missing": "stale error check gated behind not probe mode so handle kept",
+  "root_cause": "stale error check gated behind not probe mode so handle kept",
+  "example": "always clear stale handles on InvalidStateError even during probe mode",
+  "fix_example": "Ensure stale error check gated behind probe mode so handle kept",
+  "trap": "NotFoundError in probe mode should remain skipped to avoid cold thrash",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "utooland/opfs-project",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by xusd320 (MIT); verbatim comment not stored. Source: https://github.com/utooland/opfs-project/pull/49#discussion_r5105704859 at src/pack/opfs_io.rs:209.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

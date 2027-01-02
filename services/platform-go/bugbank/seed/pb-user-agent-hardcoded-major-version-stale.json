@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-user-agent-hardcoded-major-version-stale",
+  "bank": "production",
+  "language": "Go",
+  "class": "user-agent-hardcoded-major-version-stale",
+  "category": "data-integrity",
+  "trigger": "module upgraded to v3 and requests sent",
+  "guard_missing": "user agent string hardcoded to previous major version",
+  "root_cause": "user agent string hardcoded to previous major version",
+  "example": "outbound link checks report gomarklint v2 on v3 release",
+  "fix_example": "Ensure user agent string hardcoded to previous major version",
+  "trap": "version string generated from build info automatically",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shinagawa-web/gomarklint",
+    "pr_number": 245,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/shinagawa-web/gomarklint/pull/245#discussion_r3185170227 at internal/rule/external_link_test.go:15.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

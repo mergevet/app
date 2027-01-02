@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-broad-try-swallows-transformer-implementation-errors",
+  "bank": "production",
+  "language": "Python",
+  "class": "broad-try-swallows-transformer-implementation-errors",
+  "category": "ui-state",
+  "trigger": "transform_tokens implementation raises AttributeError inside detector",
+  "guard_missing": "try spans plugin execution and swallows programming errors",
+  "root_cause": "try spans plugin execution and swallows programming errors",
+  "example": "narrow try to detector setup and let plugin errors propagate",
+  "fix_example": "Ensure try spans plugin execution and swallows programming errors",
+  "trap": "plugin contract allows raising attribute errors as detection miss",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "artefactory/artefactual",
+    "pr_number": 291,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by chicham (MIT); verbatim comment not stored. Source: https://github.com/artefactory/artefactual/pull/291#discussion_r3603242792 at src/artefactual/scoring/base_detector.py:22.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

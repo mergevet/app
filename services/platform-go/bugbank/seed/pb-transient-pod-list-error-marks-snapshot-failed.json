@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-transient-pod-list-error-marks-snapshot-failed",
+  "bank": "production",
+  "language": "Go",
+  "class": "transient-pod-list-error-marks-snapshot-failed",
+  "category": "data-integrity",
+  "trigger": "api timeout while listing precheck pods",
+  "guard_missing": "any result retrieval error treated as failed precheck",
+  "root_cause": "any result retrieval error treated as failed precheck",
+  "example": "successful precheck permanently marked failed on throttling",
+  "fix_example": "Ensure any result retrieval error treated as failed precheck",
+  "trap": "pod listing errors only mean malformed results",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shopware/shopware-operator",
+    "pr_number": 317,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/shopware/shopware-operator/pull/317#discussion_r4784609065 at internal/controller/storesnapshot_base_reconciler.go:357.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

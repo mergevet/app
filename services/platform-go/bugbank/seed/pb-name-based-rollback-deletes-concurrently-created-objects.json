@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-name-based-rollback-deletes-concurrently-created-objects",
+  "bank": "production",
+  "language": "Go",
+  "class": "name-based-rollback-deletes-concurrently-created-objects",
+  "category": "data-integrity",
+  "trigger": "restore fails after another actor creates workflow configmap",
+  "guard_missing": "rollback deletes by name without UID precondition from snapshot",
+  "root_cause": "rollback deletes by name without UID precondition from snapshot",
+  "example": "new configmap created after snapshot removed by rollback",
+  "fix_example": "Ensure rollback deletes by name without UID precondition from snapshot",
+  "trap": "workflow names are unique and never reused concurrently",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "krkn-chaos/krknctl",
+    "pr_number": 195,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tsebastiani (Apache-2.0); verbatim comment not stored. Source: https://github.com/krkn-chaos/krknctl/pull/195#discussion_r4914609909 at pkg/backup/restore.go:685.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

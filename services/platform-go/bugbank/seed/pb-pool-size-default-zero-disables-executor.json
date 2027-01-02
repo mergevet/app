@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pool-size-default-zero-disables-executor",
+  "bank": "production",
+  "language": "Rust",
+  "class": "pool-size-default-zero-disables-executor",
+  "category": "resource-lifecycle",
+  "trigger": "environment omits connection pool size variable in production",
+  "guard_missing": "default value zero silently skips executor and pool initialization",
+  "root_cause": "default value zero silently skips executor and pool initialization",
+  "example": "choose non-zero default or fail fast when pool size unset",
+  "fix_example": "Ensure default value zero silently skips executor and pool initialization",
+  "trap": "pool intentionally opt-in and docs state feature disabled by default",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OHDSI/trex-runtime",
+    "pr_number": 142,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/OHDSI/trex-runtime/pull/142#discussion_r2963381813 at ext/trexas/src/lib.rs:43. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/OHDSI/trex-runtime/pull/142#discussion_r2963381794 at ext/trex/lib.rs:79.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-client-missing-max-length-validation-loops-register",
+  "bank": "production",
+  "language": "Go",
+  "class": "client-missing-max-length-validation-loops-register",
+  "category": "error-handling",
+  "trigger": "provider id longer than 512 characters configured",
+  "guard_missing": "local check tests only non-empty not registry max length",
+  "root_cause": "local check tests only non-empty not registry max length",
+  "example": "provider retries register and pong forever rejected by registry",
+  "fix_example": "Ensure local check tests only non-empty registry max length",
+  "trap": "registry accepts provider ids of any length",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "goadesign/goa-ai",
+    "pr_number": 159,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/goadesign/goa-ai/pull/159#discussion_r3385154122 at runtime/toolregistry/provider/provider.go:144.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

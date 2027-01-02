@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-key-on-wrapped-row-fragment",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "missing-key-on-wrapped-row-fragment",
+  "category": "error-handling",
+  "trigger": "rendered rows wrapped in fragment inside map without key",
+  "guard_missing": "fragment element lacks stable key so React warns and reorders",
+  "root_cause": "fragment element lacks stable key so React warns and reorders",
+  "example": "React key warnings appear when dynamic rows change",
+  "fix_example": "Ensure fragment element lacks stable key so React warns and reorders",
+  "trap": "separator children are always plain elements",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "candiedoperation/PeoplePortalUI",
+    "pr_number": 32,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/candiedoperation/PeoplePortalUI/pull/32#discussion_r3383997211 at src/pages/Settings.tsx:81.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

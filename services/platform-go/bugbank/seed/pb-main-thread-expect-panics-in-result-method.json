@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-main-thread-expect-panics-in-result-method",
+  "bank": "production",
+  "language": "Rust",
+  "class": "main-thread-expect-panics-in-result-method",
+  "category": "concurrency",
+  "trigger": "compute_position invoked from non-main thread",
+  "guard_missing": "expect used for main thread marker despite Result type",
+  "root_cause": "expect used for main thread marker despite Result type",
+  "example": "off-thread positioning panics entire daemon process",
+  "fix_example": "Ensure expect used for main thread marker despite Result type",
+  "trap": "compute_position only ever runs on the main thread",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jbabin91/autocomplete-rs",
+    "pr_number": 38,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/jbabin91/autocomplete-rs/pull/38#discussion_r2785674911 at src/overlay/macos.rs:45.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

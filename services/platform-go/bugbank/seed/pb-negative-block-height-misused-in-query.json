@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-negative-block-height-misused-in-query",
+  "bank": "production",
+  "language": "Go",
+  "class": "negative-block-height-misused-in-query",
+  "category": "api-contract",
+  "trigger": "transaction request uses block height below negative one",
+  "guard_missing": "only zero and minus one special cased by query",
+  "root_cause": "only zero and minus one special cased by query",
+  "example": "negative height queries empty or wrong block range",
+  "fix_example": "Ensure only zero and minus one special cased by query",
+  "trap": "client never sends heights below minus one",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gaze-network/gaze-indexer",
+    "pr_number": 28,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Planxnx (GPL-3.0); verbatim comment not stored. Source: https://github.com/gaze-network/gaze-indexer/pull/28#discussion_r1660115559 at modules/runes/api/httphandler/get_transactions.go:137.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cancelled-glb-job-leaks-heartbeat-task",
+  "bank": "production",
+  "language": "Python",
+  "class": "cancelled-glb-job-leaks-heartbeat-task",
+  "category": "resource-lifecycle",
+  "trigger": "glb to bricks task cancelled while heartbeat running",
+  "guard_missing": "heartbeat cancelled only on success or inside except Exception",
+  "root_cause": "heartbeat cancelled only on success or inside except Exception",
+  "example": "stop heartbeat task in finally before re-raising CancelledError",
+  "fix_example": "Ensure heartbeat cancelled only on success or inside except Exception",
+  "trap": "heartbeat cancelled by outer shutdown independent of task outcome",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "for-real-labs/brickbuilder-ai",
+    "pr_number": 159,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/for-real-labs/brickbuilder-ai/pull/159#discussion_r4151584216 at backend/src/requests/glbToBricks.py:255. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/for-real-labs/brickbuilder-ai/pull/159#discussion_r4151584245 at backend/src/requests/imageToBricks.py:476. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/for-real-labs/brickbuilder-ai/pull/159#discussion_r4151584285 at backend/src/requests/textToBricks.py:398. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/for-real-labs/brickbuilder-ai/pull/159#discussion_r4151584266 at backend/src/requests/promptEditModel.py:395.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

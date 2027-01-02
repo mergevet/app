@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unvalidated-json-body-returns-server-error",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unvalidated-json-body-returns-server-error",
+  "category": "api-contract",
+  "trigger": "client posts invalid json or wrong field types to launch endpoint",
+  "guard_missing": "body cast without validation falls into generic catch returning 500",
+  "root_cause": "body cast without validation falls into generic catch returning 500",
+  "example": "validate body with shared parser and return 400 for bad input",
+  "fix_example": "Ensure body cast without validation falls into generic catch returning 500",
+  "trap": "request is always produced by the dashboard with the correct shape",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "CorvidLabs/corvid-agent",
+    "pr_number": 1789,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/CorvidLabs/corvid-agent/pull/1789#discussion_r3024996999 at server/routes/ollama.ts:504.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

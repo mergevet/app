@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-custom-codec-invoked-while-holding-runtime-lock",
+  "bank": "production",
+  "language": "Go",
+  "class": "custom-codec-invoked-while-holding-runtime-lock",
+  "category": "concurrency",
+  "trigger": "validateToolSpecRegistrations compiles specs under RLock",
+  "guard_missing": "payload codec runs while runtime mutex held blocking writers",
+  "root_cause": "payload codec runs while runtime mutex held blocking writers",
+  "example": "custom codec re-enters runtime and deadlocks the registration",
+  "fix_example": "Ensure payload codec runs while runtime mutex held blocking writers",
+  "trap": "payload codecs are pure functions that never touch the runtime",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "goadesign/goa-ai",
+    "pr_number": 298,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/goadesign/goa-ai/pull/298#discussion_r3922961758 at runtime/agent/runtime/registration_tool_specs.go:31.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

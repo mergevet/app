@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-container-open-skips-safe-helper-checks",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "container-open-skips-safe-helper-checks",
+  "category": "error-handling",
+  "trigger": "chest interaction path opens container without safe helper guards",
+  "guard_missing": "lookAt and wait added inline but stale container checks omitted",
+  "root_cause": "lookAt and wait added inline but stale container checks omitted",
+  "example": "route chest opening through safeOpenContainer helper to reuse guards",
+  "fix_example": "Ensure lookAt and wait added inline but stale container checks omitted",
+  "trap": "inline path operates on freshly validated chest reference only",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SilkePilon/StorageBot",
+    "pr_number": 8,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/SilkePilon/StorageBot/pull/8#discussion_r2683028588 at backend/src/bot/utils/chest.ts:123.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

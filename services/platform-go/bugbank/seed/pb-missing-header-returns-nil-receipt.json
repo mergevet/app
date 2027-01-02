@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-missing-header-returns-nil-receipt",
+  "bank": "production",
+  "language": "Go",
+  "class": "missing-header-returns-nil-receipt",
+  "category": "security",
+  "trigger": "receipt exists but header missing on pruned node",
+  "guard_missing": "GetReceipts returns nil early on missing header",
+  "root_cause": "GetReceipts returns nil early on missing header",
+  "example": "receipts unavailable for old blocks even though stored",
+  "fix_example": "Ensure getReceipts returns nil early on missing header",
+  "trap": "header always present whenever receipt exists",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ronin-chain/ronin",
+    "pr_number": 120,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by hao-phamSM (LGPL-3.0); verbatim comment not stored. Source: https://github.com/ronin-chain/ronin/pull/120#discussion_r2250612791 at core/rawdb/accessors_chain.go:622.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "http-header-trust"
+    ]
+  }
+}

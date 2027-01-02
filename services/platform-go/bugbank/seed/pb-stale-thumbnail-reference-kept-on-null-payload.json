@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-thumbnail-reference-kept-on-null-payload",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "stale-thumbnail-reference-kept-on-null-payload",
+  "category": "data-integrity",
+  "trigger": "thumbnail payload preparation returns null on failure",
+  "guard_missing": "caller keeps previously written thumbnailBlobId instead of clearing",
+  "root_cause": "caller keeps previously written thumbnailBlobId instead of clearing",
+  "example": "recording still references old thumbnail after regeneration fails",
+  "fix_example": "Ensure caller keeps previously written thumbnailBlobId instead of clearing",
+  "trap": "failed thumbnail generation happens only on new recordings",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ceilf6/code-tape",
+    "pr_number": 270,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ceilf6 (unknown); verbatim comment not stored. Source: https://github.com/ceilf6/code-tape/pull/270#discussion_r3331471566 at apps/web/src/features/library/recordingStore.ts:542.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

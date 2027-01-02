@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sub-task-index-misused-as-target-index",
+  "bank": "production",
+  "language": "Rust",
+  "class": "sub-task-index-misused-as-target-index",
+  "category": "error-handling",
+  "trigger": "multiversion fuzzer task has several sub tasks",
+  "guard_missing": "sub task index directly indexes multiversion target list",
+  "root_cause": "sub task index directly indexes multiversion target list",
+  "example": "wrong bazel target built for sub task",
+  "fix_example": "Ensure sub task index directly indexes multiversion target list",
+  "trap": "sub task index and target index stay in lockstep",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mongodb/mongo-task-generator",
+    "pr_number": 108,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sleaux (unknown); verbatim comment not stored. Source: https://github.com/mongodb/mongo-task-generator/pull/108#discussion_r2211371150 at src/task_types/fuzzer_tasks.rs:326.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

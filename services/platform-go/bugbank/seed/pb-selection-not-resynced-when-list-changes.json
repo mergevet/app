@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-selection-not-resynced-when-list-changes",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "selection-not-resynced-when-list-changes",
+  "category": "ui-state",
+  "trigger": "props subteams list changes while selection already set",
+  "guard_missing": "effect only initializes when selection undefined never resyncs",
+  "root_cause": "effect only initializes when selection undefined never resyncs",
+  "example": "dialog shows subteam removed from refreshed list",
+  "fix_example": "Ensure effect only initializes when selection undefined now resyncs",
+  "trap": "subteams prop never changes after initial mount",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "candiedoperation/PeoplePortalUI",
+    "pr_number": 6,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/candiedoperation/PeoplePortalUI/pull/6#discussion_r2692617245 at src/components/fabric/DashboardTeamInfo.tsx:677.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

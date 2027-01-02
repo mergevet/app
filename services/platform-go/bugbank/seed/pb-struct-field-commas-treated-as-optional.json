@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-struct-field-commas-treated-as-optional",
+  "bank": "production",
+  "language": "Rust",
+  "class": "struct-field-commas-treated-as-optional",
+  "category": "api-contract",
+  "trigger": "struct fields without comma between them",
+  "guard_missing": "parser accepts next field without requiring comma",
+  "root_cause": "parser accepts next field without requiring comma",
+  "example": "malformed struct declaration parsed without error",
+  "fix_example": "Ensure parser accepts next field without requiring comma",
+  "trap": "ddl input is always well formed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "partiql/partiql-beamline",
+    "pr_number": 77,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/partiql/partiql-beamline/pull/77#discussion_r3599290114 at partiql-beamline-sim/src/ddl_to_script.rs:332. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/partiql/partiql-beamline/pull/77#discussion_r3599290079 at partiql-beamline-sim/src/ddl_to_script.rs:135. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/partiql/partiql-beamline/pull/77#discussion_r3599290131 at partiql-beamline-sim/src/ddl_to_script.rs:361.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

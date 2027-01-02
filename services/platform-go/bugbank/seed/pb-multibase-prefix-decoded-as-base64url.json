@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-multibase-prefix-decoded-as-base64url",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "multibase-prefix-decoded-as-base64url",
+  "category": "api-contract",
+  "trigger": "stream data carries multibase prefix u before base64url payload",
+  "guard_missing": "decoder strips neither prefix nor validates multibase encoding",
+  "root_cause": "decoder strips neither prefix nor validates multibase encoding",
+  "example": "document state decode misparses or fails on prefixed data",
+  "fix_example": "Ensure decoder strips neither prefix nor validates multibase encoding",
+  "trap": "stream data is raw base64url without multibase prefix",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ceramicnetwork/ceramic-sdk",
+    "pr_number": 38,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nathanielc (NOASSERTION); verbatim comment not stored. Source: https://github.com/ceramicnetwork/ceramic-sdk/pull/38#discussion_r1876409144 at packages/model-instance-client/src/client.ts:97.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

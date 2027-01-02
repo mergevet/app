@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-settings-load-error-silently-swallowed",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "settings-load-error-silently-swallowed",
+  "category": "error-handling",
+  "trigger": "settings fetch fails and enters catch block",
+  "guard_missing": "catch path continues with defaults and no error feedback",
+  "root_cause": "catch path continues with defaults and no error feedback",
+  "example": "bad JSON or server error leaves user on defaults silently",
+  "fix_example": "Ensure catch path continues with defaults and no error feedback",
+  "trap": "settings load never fails once the server responds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "candiedoperation/PeoplePortalUI",
+    "pr_number": 32,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/candiedoperation/PeoplePortalUI/pull/32#discussion_r3383997233 at src/pages/Settings.tsx:118.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

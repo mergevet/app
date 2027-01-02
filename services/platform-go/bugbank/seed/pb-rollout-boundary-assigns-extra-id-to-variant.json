@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rollout-boundary-assigns-extra-id-to-variant",
+  "bank": "production",
+  "language": "Rust",
+  "class": "rollout-boundary-assigns-extra-id-to-variant",
+  "category": "ui-state",
+  "trigger": "rollout percentage boundary evaluated for ids",
+  "guard_missing": "comparison changed from less than to less or equal",
+  "root_cause": "comparison changed from less than to less or equal",
+  "example": "one extra id in hundred included at each percentage",
+  "fix_example": "Ensure comparison changed from less than to less or equal",
+  "trap": "sentry uses strictly less than comparison",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "getsentry/sentry-options",
+    "pr_number": 162,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kenzoengineer (Apache-2.0); verbatim comment not stored. Source: https://github.com/getsentry/sentry-options/pull/162#discussion_r3685452803 at clients/rust/src/features.rs:231.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

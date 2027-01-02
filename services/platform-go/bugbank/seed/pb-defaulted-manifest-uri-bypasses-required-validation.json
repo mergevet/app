@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-defaulted-manifest-uri-bypasses-required-validation",
+  "bank": "production",
+  "language": "Go",
+  "class": "defaulted-manifest-uri-bypasses-required-validation",
+  "category": "ui-state",
+  "trigger": "release config omits manifestURI so parser fills configuration directory",
+  "guard_missing": "nonempty default assigned before required validation lets invalid pass",
+  "root_cause": "nonempty default assigned before required validation lets invalid pass",
+  "example": "preserve empty manifestURI so required-field validation rejects config early",
+  "fix_example": "Ensure nonempty default assigned before required validation lets invalid pass",
+  "trap": "omitted manifestURI documented to default to configuration directory",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SUSE/elemental",
+    "pr_number": 666,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/SUSE/elemental/pull/666#discussion_r4635856435 at internal/config/v0/config.go:204.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

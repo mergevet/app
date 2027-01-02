@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-import-parser-rejects-documented-organization-id",
+  "bank": "production",
+  "language": "Go",
+  "class": "import-parser-rejects-documented-organization-id",
+  "category": "api-contract",
+  "trigger": "terraform import given organization ID as documented",
+  "guard_missing": "parser accepts only full resource name and errors",
+  "root_cause": "parser accepts only full resource name and errors",
+  "example": "import by organization ID always fails with parse error",
+  "fix_example": "Ensure parser accepts only full resource name and errors",
+  "trap": "import always receives the full canonical resource name",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "coreweave/terraform-provider-coreweave",
+    "pr_number": 593,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/coreweave/terraform-provider-coreweave/pull/593#discussion_r4795054076 at coreweave/iam/resource_idp_config.go:1084.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

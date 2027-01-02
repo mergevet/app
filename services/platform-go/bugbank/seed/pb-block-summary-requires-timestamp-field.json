@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-block-summary-requires-timestamp-field",
+  "bank": "production",
+  "language": "Rust",
+  "class": "block-summary-requires-timestamp-field",
+  "category": "api-contract",
+  "trigger": "early solana block header omits timestamp",
+  "guard_missing": "deserialization requires u64 timestamp field",
+  "root_cause": "deserialization requires u64 timestamp field",
+  "example": "valid modelled lookup turns into a miss",
+  "fix_example": "Ensure deserialization requires u64 timestamp field",
+  "trap": "every solana block header carries a timestamp",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "subsquid/sqd-portal",
+    "pr_number": 197,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/subsquid/sqd-portal/pull/197#discussion_r4876373771 at src/utils/internal_query.rs:57.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}
