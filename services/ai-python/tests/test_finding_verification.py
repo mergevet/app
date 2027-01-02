@@ -277,6 +277,91 @@ class VerifierTests(unittest.TestCase):
         self.assertIn("quote-not-in-diff", reasons)
         self.assertEqual(report["kept"], [])
 
+    def test_two_separate_quoted_lines_both_match(self):
+        # Two separately quoted diff lines in one sentence are two quotes,
+        # not one spanning region: the alternating reading is a candidate
+        # alongside the outermost reading and the gate accepts a finding
+        # whose quotes both match the diff.
+        diff = (
+            "diff --git a/cleanup.go b/cleanup.go\n"
+            "--- a/cleanup.go\n"
+            "+++ b/cleanup.go\n"
+            "@@ -1,3 +1,3 @@\n"
+            " if err != nil {\n"
+            "-\treturn err\n"
+            "+\treturn err // cleanup skipped\n"
+            " }\n"
+        )
+        finding = {
+            "severity": "high",
+            "file": "cleanup.go",
+            "line": 2,
+            "title": "Error return skips the deferred cleanup",
+            "evidence": (
+                'The statements "if err != nil {" and "return err" skip '
+                "cleanup when the error fires."
+            ),
+            "reproduction": "Trigger the error path and observe the file handle left open.",
+        }
+        report, reasons = _rejected_reasons(finding, diff)
+        self.assertIsNone(reasons)
+        self.assertEqual(len(report["kept"]), 1)
+
+    def test_same_title_different_line_is_not_a_duplicate(self):
+        # Two functions in one file can fail the same way twice; identical
+        # titles only deduplicate at the same location.
+        diff = (
+            "diff --git a/leak.go b/leak.go\n"
+            "--- a/leak.go\n"
+            "+++ b/leak.go\n"
+            "@@ -1,2 +1,4 @@\n"
+            " import os\n"
+            "+f1, _ := os.Open(\"a\")\n"
+            "+f2, _ := os.Open(\"b\")\n"
+            " return\n"
+        )
+        first = {
+            "severity": "high",
+            "file": "leak.go",
+            "line": 2,
+            "title": "File descriptor leaks on the error path",
+            "evidence": 'The call "f1, _ := os.Open("a")" leaks the descriptor.',
+            "reproduction": "Open a missing file and observe the leaked handle.",
+        }
+        second = dict(first, line=3, evidence='The call "f2, _ := os.Open("b")" leaks the descriptor.')
+        report = verification_report([first, second], diff)
+        self.assertEqual(len(report["kept"]), 2)
+        self.assertEqual(
+            [r["reasons"] for r in report["rejected"] if r["finding"] is second],
+            [],
+        )
+
+    def test_quoted_hedge_word_is_not_prose(self):
+        # A diff line that contains a hedge word must not leak into the
+        # wording scan when the whole quoted statement is removed first.
+        diff = (
+            "diff --git a/resp.go b/resp.go\n"
+            "--- a/resp.go\n"
+            "+++ b/resp.go\n"
+            "@@ -1,1 +1,2 @@\n"
+            " import fmt\n"
+            '+return fmt.Errorf("may")\n'
+        )
+        finding = {
+            "severity": "high",
+            "file": "resp.go",
+            "line": 2,
+            "title": "Handler returns a malformed error literal",
+            "evidence": (
+                'The statement "return fmt.Errorf("may")" rejects valid '
+                "input by returning a bare string."
+            ),
+            "reproduction": "Call the handler and observe the malformed error value.",
+        }
+        report, reasons = _rejected_reasons(finding, diff)
+        self.assertIsNone(reasons)
+        self.assertEqual(len(report["kept"]), 1)
+
     def test_factual_consider_is_not_hedging(self):
         # "does not consider the payments directory" is a definite claim, not
         # advisory wording; only advisory "consider <action>" is a hedge.

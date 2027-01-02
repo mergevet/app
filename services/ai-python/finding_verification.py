@@ -255,27 +255,27 @@ _TRAILING_PROSE = "\"'.,;:!?"
 
 
 def _spans_from_text(text: str) -> list[str]:
-    """Quoted regions of *text*, outermost spans preferred.
+    """Candidate quoted regions of *text*, both readings included.
 
-    Inline evidence often wraps an exact diff line that itself contains
+    Inline evidence quotes code, and quoted code often itself contains
     double quotes (``The statement "raise ValueError("bad input")" rejects
-    ...``). Pairing every quote character splits that into fragments like
-    ``raise ValueError(`` that match nothing, and because every declared
-    quote must match the diff, the fragments would reject a finding whose
-    ``quotes`` field carries the correct line. Scanning with nesting
-    instead keeps the whole outermost quoted region as one span, and any
-    well-formed inner span is still produced for texts without a spanning
-    outer pair.
+    ...``), so one text has two defensible readings: alternating quote
+    pairs (two separate quoted lines: ``"if err != nil {" and "return
+    err"``) or one outermost region holding nested quotes. Neither reading
+    can be decided locally, so both are returned as candidates and the
+    quote gate accepts the finding when any candidate matches the diff;
+    prose never becomes a quote either way.
     """
-    if text.count('"') >= 2:
-        outer = _outermost_quoted_spans(text)
-        if outer:
-            return [span for span in (_norm_line(span) for span in outer) if span]
-    return [
-        span
-        for span in (_norm_line(match.group(1)) for match in _QUOTE_SPAN.finditer(text))
-        if span
-    ]
+    candidates: list[str] = []
+    if text.count('"') >= 4:
+        candidates.extend(_outermost_quoted_spans(text))
+    candidates.extend(match.group(1) for match in _QUOTE_SPAN.finditer(text))
+    unique: list[str] = []
+    for span in candidates:
+        normalized = _norm_line(span)
+        if normalized and normalized not in unique:
+            unique.append(normalized)
+    return unique
 
 
 def _outermost_quoted_spans(text: str) -> list[str]:
@@ -316,18 +316,29 @@ def _outermost_quoted_spans(text: str) -> list[str]:
     return spans
 
 
-def _quoted_spans(finding: Mapping[str, Any]) -> list[str]:
+def _declared_quote_spans(finding: Mapping[str, Any]) -> list[str]:
+    """Quotes the finding declares explicitly in a ``quotes``-style field."""
     spans: list[str] = []
-    for key in ("title", "evidence"):
-        value = finding.get(key)
-        if isinstance(value, str) and value:
-            spans.extend(_spans_from_text(value))
     for key in _QUOTE_LIST_FIELDS:
         value = finding.get(key)
         items = [value] if isinstance(value, str) else value if isinstance(value, list) else []
         spans.extend(
             _norm_line(item) for item in items if isinstance(item, str) and _norm_line(item)
         )
+    unique: list[str] = []
+    for span in spans:
+        if span not in unique:
+            unique.append(span)
+    return unique
+
+
+def _inline_quote_spans(finding: Mapping[str, Any]) -> list[str]:
+    """Quoted regions found inside the title and evidence prose."""
+    spans: list[str] = []
+    for key in ("title", "evidence"):
+        value = finding.get(key)
+        if isinstance(value, str) and value:
+            spans.extend(_spans_from_text(value))
     unique: list[str] = []
     for span in spans:
         if span not in unique:
@@ -403,12 +414,15 @@ _NEGATION = re.compile(
 def _strip_quoted(text: str) -> str:
     """Remove quotations from prose before the wording scan.
 
-    A nested quotation such as ``The assignment "mode = "may"" overwrites``
-    leaves stray quote pairs when only alternating pairs are removed, so the
-    complete first-to-last quotation is removed whole in that case.
+    Quoted code often contains double quotes itself (``The statement
+    "return fmt.Errorf("may")" rejects ...``). Removing only alternating
+    pairs would leave the inner ``may`` in the prose and misread a definite
+    claim as hedging, so when the first-to-last region spans nested quotes
+    the complete quotation is removed whole.
     """
-    if text.count('"') >= 4 and '""' in text:
-        first, last = text.index('"'), text.rindex('"')
+    first = text.find('"')
+    last = text.rfind('"')
+    if first != -1 and last > first and '"' in text[first + 1 : last]:
         text = text[:first] + " " + text[last + 1 :]
     return _QUOTE_SPAN.sub(" ", text)
 
@@ -455,11 +469,18 @@ def reject_reasons(finding: Mapping[str, Any], index: DiffIndex) -> list[str]:
     if not title and not evidence:
         reasons.append(_INVALID_FINDING)
 
-    spans = _quoted_spans(finding)
-    if not spans:
+    inline = _inline_quote_spans(finding)
+    declared = _declared_quote_spans(finding)
+    if not inline and not declared:
         reasons.append(_MISSING_QUOTE)
-    elif not all(_quote_matches(span, index.body_lines) for span in spans):
-        reasons.append(_QUOTE_NOT_IN_DIFF)
+    else:
+        # Prose quoting is ambiguous, so any inline candidate matching the
+        # diff satisfies the gate; a quote the finding declares explicitly
+        # must always match.
+        if inline and not any(_quote_matches(span, index.body_lines) for span in inline):
+            reasons.append(_QUOTE_NOT_IN_DIFF)
+        if declared and not all(_quote_matches(span, index.body_lines) for span in declared):
+            reasons.append(_QUOTE_NOT_IN_DIFF)
 
     reasons.extend(_wording_issues([title, evidence]))
 
@@ -482,7 +503,7 @@ def reject_reasons(finding: Mapping[str, Any], index: DiffIndex) -> list[str]:
 
 def _evidence_strength(finding: Mapping[str, Any], index: DiffIndex) -> int:
     score = 0
-    spans = _quoted_spans(finding)
+    spans = _inline_quote_spans(finding) + _declared_quote_spans(finding)
     if spans and all(_quote_matches(span, index.added_text) for span in spans):
         score += 6
     elif spans and all(_quote_matches(span, index.body_lines) for span in spans):
@@ -528,7 +549,12 @@ def _is_duplicate(finding: Mapping[str, Any], accepted: list[Mapping[str, Any]])
         other_line = _line_number(other)
         other_title = _norm_title(_title(other))
         if file_name and file_name == other_file:
-            if title_norm and title_norm == other_title:
+            # An identical title is a duplicate only at the same location:
+            # two functions in one file can leak the same way twice, and the
+            # second report must survive when it points at different code.
+            same_line = line_no is not None and line_no == other_line
+            both_unlocated = line_no is None and other_line is None
+            if title_norm and title_norm == other_title and (same_line or both_unlocated):
                 return True
             if (
                 line_no is not None
