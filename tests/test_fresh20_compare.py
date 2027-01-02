@@ -1231,6 +1231,65 @@ class Round2FixTests(unittest.TestCase):
             comparison["notes"],
         )
 
+    def test_non_object_review_response_is_a_run_error(self):
+        # A valid-JSON non-object (null, [], a string) must fail the one PR,
+        # not abort the whole mode with AttributeError.
+        for body in ("null", "[]", '"ok"', "42"):
+            with self.assertRaisesRegex(harness.RunError, "not an object"):
+                harness._review_response(json.loads(body), "test", body)
+
+    def test_existing_file_without_base_content_is_reconstructed_or_errors(self):
+        # Modified file with head content but no base: reconstruct the base
+        # side from a whole-file patch; otherwise the CLI would review a
+        # full addition.
+        pr = make_pr(1)
+        pr["files"][0]["base_content"] = None
+        pr["files"][0]["patch"] = "@@ -1,1 +1,1 @@\n-old\n+new"
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "repo"
+            harness.materialize_pr_worktree(pr, target)
+            # staged diff must be a modification, not an addition
+            self.assertEqual(subprocess_git_diff_cached(target).count("+new"), 1)
+            self.assertIn("-old", subprocess_git_diff_cached(target))
+
+        pr2 = make_pr(2)
+        pr2["files"][0]["base_content"] = None
+        pr2["files"][0]["patch"] = "@@ -5,2 +5,2 @@\n-old\n+new"
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(harness.RunError, "no base_content"):
+                harness.materialize_pr_worktree(pr2, Path(tmp) / "repo2")
+
+    def test_removed_file_without_base_content_errors(self):
+        pr = make_pr(1)
+        pr["files"][0]["status"] = "removed"
+        pr["files"][0]["base_content"] = None
+        pr["files"][0]["content"] = None
+        pr["files"][0]["patch"] = None
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(harness.RunError, "no base_content"):
+                harness.materialize_pr_worktree(pr, Path(tmp) / "repo")
+
+    def test_first_line_hunk_that_omits_the_suffix_is_rejected(self):
+        # base 'old\nkeep\n' with patch replacing only line 1: the hunk
+        # starts at line 1 but does not reach the file end, so reconstruction
+        # would silently delete 'keep'.
+        self.assertIsNone(harness._head_content_from_patch("@@ -1 +1 @@\n-old\n+new\n@@ -2,1 +2,1 @@\n-keep\n+keep2\n"))
+        self.assertIsNone(harness._head_content_from_patch("@@ -1,2 +1,1 @@\n-old\n-keep\n+new\n+tail\n"))
+        # declared new count not reached by the body
+        self.assertIsNone(harness._head_content_from_patch("@@ -1,1 +1,2 @@\n-old\n+new\n"))
+
+    def test_unmaterializable_added_file_fails_the_pr(self):
+        # An added file with no content and an unusable patch must error, not
+        # warn-and-skip into a clean review.
+        pr = make_pr(1)
+        pr["files"][0]["status"] = "added"
+        pr["files"][0]["base_content"] = None
+        pr["files"][0]["content"] = None
+        pr["files"][0]["patch"] = "@@ -5,2 +5,2 @@\n-x\n+y"
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(harness.RunError, "no content or usable patch"):
+                harness.materialize_pr_worktree(pr, Path(tmp) / "repo")
+
 
 def subprocess_git_diff_cached(repo_dir: Path) -> str:
     completed = subprocess.run(

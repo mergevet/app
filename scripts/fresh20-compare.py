@@ -267,12 +267,13 @@ def endpoint_submit(
             "start the review server first (see --base-url)"
         ) from exc
     try:
-        result = json.loads(body)
+        decoded = json.loads(body)
     except json.JSONDecodeError as exc:
         raise RunError(
             f"review endpoint {url} returned malformed JSON on submit: {exc}; "
             f"body starts with: {body[:200]!r}"
         ) from exc
+    result = _review_response(decoded, f"review endpoint {url} on submit", body)
     wait_seconds = int(payload.get("wait_seconds") or 900)
     deadline = time.monotonic() + wait_seconds
     job_id = result.get("job_id")
@@ -290,12 +291,31 @@ def endpoint_submit(
         except (urllib.error.HTTPError, urllib.error.URLError) as exc:
             raise RunError(f"polling review job {job_id} failed: {exc}") from exc
         try:
-            result = json.loads(poll_body)
+            decoded = json.loads(poll_body)
         except json.JSONDecodeError as exc:
             raise RunError(
                 f"review endpoint returned malformed JSON while polling job {job_id}: {exc}"
             ) from exc
+        result = _review_response(decoded, f"review endpoint polling job {job_id}", poll_body)
     return result
+
+
+def _review_response(decoded: object, where: str, body: str) -> dict:
+    """Validate a review response is a JSON object before field access.
+
+    A valid-JSON non-object (``null``, ``[]``, a string) would otherwise
+    raise AttributeError inside the polling loop and abort the whole mode
+    instead of failing one PR.
+    """
+    try:
+        parsed = json.loads(body) if isinstance(decoded, str) else decoded
+    except json.JSONDecodeError as exc:
+        raise RunError(f"{where} returned malformed JSON: {exc}") from exc
+    if not isinstance(parsed, dict):
+        raise RunError(
+            f"{where} returned JSON that is not an object: {json.dumps(parsed)[:120]!r}"
+        )
+    return parsed
 
 
 def build_endpoint_payload(pr: dict, wait_seconds: int) -> dict:
@@ -363,6 +383,18 @@ def materialize_pr_worktree(pr: dict, target: Path) -> list[str]:
 
     for entry in pr.get("files", []):
         base = entry.get("base_content")
+        if base is None and (entry.get("status") or "modified") != "added":
+            # An existing file (modified or removed) without a base snapshot
+            # cannot produce an honest diff: the CLI would review a full
+            # addition instead of the change. Reconstruct the base side from
+            # a whole-file patch when possible, otherwise fail the PR.
+            base = _base_content_from_patch(entry.get("patch") or "")
+            if base is None:
+                raise RunError(
+                    f"PR {pr['repo']}#{pr['number']} file {entry['path']!r} "
+                    f"has no base_content or usable patch (status {entry.get('status') or 'modified'!r})"
+                )
+            warnings.append(f"reconstructed {entry['path']} base content from its patch")
         if base is not None:
             write(entry["path"], base)
     git("add", "-A", "-f")
@@ -380,32 +412,18 @@ def materialize_pr_worktree(pr: dict, target: Path) -> list[str]:
             # patch into unknown surrounding content would fabricate code.
             # Without a usable snapshot the review would run over an empty
             # staged diff and report a clean PR, so that is an error.
-            if status == "added" and entry.get("base_content") is None and not entry.get("patch"):
-                raise RunError(
-                    f"PR {pr['repo']}#{pr['number']} added file {entry['path']!r} "
-                    "has no content or patch"
-                )
             reconstructed = _head_content_from_patch(entry.get("patch") or "")
-            if reconstructed is not None and status != "added":
-                write(entry["path"], reconstructed)
-                warnings.append(
-                    f"reconstructed {entry['path']} head content from its patch"
-                )
-                continue
             if reconstructed is not None:
                 write(entry["path"], reconstructed)
+                if status != "added":
+                    warnings.append(
+                        f"reconstructed {entry['path']} head content from its patch"
+                    )
                 continue
-            if entry.get("base_content") is not None and status != "added":
-                # base present, head absent, no usable patch: the fixture
-                # cannot describe this modification honestly.
-                raise RunError(
-                    f"PR {pr['repo']}#{pr['number']} modified file {entry['path']!r} "
-                    "has no content or usable patch"
-                )
-            warnings.append(
-                f"skipping {entry['path']}: no content and status {status!r}"
+            raise RunError(
+                f"PR {pr['repo']}#{pr['number']} file {entry['path']!r} "
+                f"has no content or usable patch (status {status!r})"
             )
-            continue
         write(entry["path"], content)
     git("add", "-A", "-f")
     return warnings
@@ -414,32 +432,85 @@ def materialize_pr_worktree(pr: dict, target: Path) -> list[str]:
 def _head_content_from_patch(patch: str) -> str | None:
     """Rebuild head-side file content from a unified patch of a whole file.
 
-    Returns None when the patch does not cover the file from the first line
-    (hunk start > 1 or multiple hunks), because splicing a partial patch
-    into unknown surrounding content would fabricate code.
+    Returns None unless a single hunk starts at line 1 AND its body actually
+    reaches the declared new-side end: a first-line hunk can still omit an
+    unchanged file suffix, and splicing a partial patch into unknown
+    surrounding content would fabricate code.
     """
     lines: list[str] = []
-    start = None
-    hunk_count = 0
+    hunk_start = None
+    hunk_new_count = None
+    consumed_new = 0
+    saw_any = False
     for raw in patch.splitlines():
         if raw.startswith("@@ "):
-            hunk_count += 1
+            if hunk_start is not None:
+                return None  # second hunk: not a whole-file patch
             match = re.match(r"@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@", raw)
             if not match:
                 return None
-            start = int(match.group(1))
-            if hunk_count > 1 or start > 1:
+            hunk_start = int(match.group(1))
+            hunk_new_count = int(match.group(2)) if match.group(2) is not None else 1
+            if hunk_start > 1:
                 return None
             continue
-        if start is None or raw[:1] in ("diff ", "index ", "--- ", "+++ "):
+        if hunk_start is None or raw[:1] in ("diff ", "index ", "--- ", "+++ "):
             continue
+        saw_any = True
         if raw.startswith("+"):
             lines.append(raw[1:])
+            consumed_new += 1
         elif raw.startswith("-"):
             continue
         elif raw.startswith(" ") or raw == "":
             lines.append(raw[1:] if raw else "")
-    if start is None:
+            consumed_new += 1
+    if hunk_start is None or not saw_any:
+        return None
+    # The hunk body must reach the declared new-side end; otherwise the
+    # patch leaves an unknown trailing part of the file out.
+    if consumed_new != hunk_new_count:
+        return None
+    return "\n".join(lines) + ("\n" if lines else "")
+
+
+def _base_content_from_patch(patch: str) -> str | None:
+    """Rebuild base-side file content from a unified patch of a whole file.
+
+    Same whole-file contract as :func:`_head_content_from_patch`, reading
+    the ``-`` lines and context instead.
+    """
+    lines: list[str] = []
+    hunk_start = None
+    hunk_old_count = None
+    consumed_old = 0
+    saw_any = False
+    for raw in patch.splitlines():
+        if raw.startswith("@@ "):
+            if hunk_start is not None:
+                return None
+            match = re.match(r"@@ -(\d+)(?:,(\d+))? \+", raw)
+            if not match:
+                return None
+            hunk_start = int(match.group(1))
+            hunk_old_count = int(match.group(2)) if match.group(2) is not None else 1
+            if hunk_start > 1:
+                return None
+            continue
+        if hunk_start is None or raw[:1] in ("diff ", "index ", "--- ", "+++ "):
+            continue
+        saw_any = True
+        if raw.startswith("-"):
+            lines.append(raw[1:])
+            consumed_old += 1
+        elif raw.startswith("+"):
+            continue
+        elif raw.startswith(" ") or raw == "":
+            lines.append(raw[1:] if raw else "")
+            consumed_old += 1
+    if hunk_start is None or not saw_any:
+        return None
+    if consumed_old != hunk_old_count:
         return None
     return "\n".join(lines) + ("\n" if lines else "")
 
@@ -467,7 +538,9 @@ def cli_review(
             f"{completed.stderr.strip()[:300] or completed.stdout.strip()[:300]}"
         )
     try:
-        return json.loads(completed.stdout)
+        return _review_response(
+            json.loads(completed.stdout), "mergevet review", completed.stdout
+        )
     except json.JSONDecodeError as exc:
         raise RunError(
             f"mergevet review printed unparsable JSON: {exc}; "
