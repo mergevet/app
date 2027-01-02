@@ -141,6 +141,7 @@ def index_diff(diff: str) -> DiffIndex:
     new_ln = 0
     in_hunk = False
     remaining_new = 0
+    remaining_old = 0
     for raw in diff.splitlines():
         if in_hunk and current is not None and raw[:1] in ("+", "-", " ", "", "\\"):
             if raw.startswith("\\"):
@@ -158,6 +159,7 @@ def index_diff(diff: str) -> DiffIndex:
                 text = _norm_line(raw[1:])
                 if text:
                     index.body_lines.append(text)
+                remaining_old -= 1
             else:
                 text = _norm_line(raw[1:] if raw else "")
                 index.hunk_lines[current].add(new_ln)
@@ -165,7 +167,11 @@ def index_diff(diff: str) -> DiffIndex:
                     index.body_lines.append(text)
                 new_ln += 1
                 remaining_new -= 1
-            if remaining_new <= 0:
+                remaining_old -= 1
+            # A hunk ends only when BOTH sides are consumed: a context line
+            # can exhaust the new-side count while removed lines of the same
+            # hunk still follow, and their quotes are valid evidence.
+            if remaining_new <= 0 and remaining_old <= 0:
                 in_hunk = False
             continue
         in_hunk = False
@@ -190,6 +196,7 @@ def index_diff(diff: str) -> DiffIndex:
                 continue
             new_ln = int(match.group(3))
             remaining_new = int(match.group(4)) if match.group(4) is not None else 1
+            remaining_old = int(match.group(2)) if match.group(2) is not None else 1
             in_hunk = True
             continue
     return index
@@ -248,16 +255,65 @@ _TRAILING_PROSE = "\"'.,;:!?"
 
 
 def _spans_from_text(text: str) -> list[str]:
-    nested = text.count('"') >= 4 and '""' in text
-    if nested:
-        first, last = text.index('"'), text.rindex('"')
-        inner = _norm_line(text[first + 1 : last])
-        return [inner] if inner else []
+    """Quoted regions of *text*, outermost spans preferred.
+
+    Inline evidence often wraps an exact diff line that itself contains
+    double quotes (``The statement "raise ValueError("bad input")" rejects
+    ...``). Pairing every quote character splits that into fragments like
+    ``raise ValueError(`` that match nothing, and because every declared
+    quote must match the diff, the fragments would reject a finding whose
+    ``quotes`` field carries the correct line. Scanning with nesting
+    instead keeps the whole outermost quoted region as one span, and any
+    well-formed inner span is still produced for texts without a spanning
+    outer pair.
+    """
+    if text.count('"') >= 2:
+        outer = _outermost_quoted_spans(text)
+        if outer:
+            return [span for span in (_norm_line(span) for span in outer) if span]
     return [
         span
         for span in (_norm_line(match.group(1)) for match in _QUOTE_SPAN.finditer(text))
         if span
     ]
+
+
+def _outermost_quoted_spans(text: str) -> list[str]:
+    """Regions between an outer `"` and its matching close.
+
+    Code quoted inside prose often itself contains double quotes
+    (``"x = "secret""``). Pairing quote characters in order closes the
+    outer span early and yields a fragment that matches nothing, so when
+    the first-to-last region spans an even number of quotes the whole
+    region is treated as one quoted code block instead.
+    """
+    first = text.find('"')
+    last = text.rfind('"')
+    if first != -1 and last > first and text.count('"') % 2 == 0:
+        inner = text[first + 1 : last]
+        if '"' in inner and inner.strip():
+            return [inner]
+    spans: list[str] = []
+    depth = 0
+    start = 0
+    for index, char in enumerate(text):
+        if char != '"':
+            continue
+        if depth == 0:
+            depth = 1
+            start = index + 1
+        else:
+            depth = 0
+            span = text[start:index]
+            if span.strip():
+                spans.append(span)
+    # An unterminated outer quote contributes nothing; fall back to the
+    # plain pair scan.
+    if not spans:
+        for match in _QUOTE_SPAN.finditer(text):
+            if match.group(1).strip():
+                spans.append(match.group(1))
+    return spans
 
 
 def _quoted_spans(finding: Mapping[str, Any]) -> list[str]:
@@ -309,7 +365,13 @@ _HEDGE = re.compile(
     r"appear(?:s|ing)?(?:\s+to\s+be)?|seem(?:s|ing)?(?:\s+to\s+be|\s+like)?|"
     r"suggests?(?:\s+that)?|in\s+some\s+cases|there\s+(?:may|might|could)\s+be|"
     r"it\s+is\s+possible(?:\s+that)?|worth\s+(?:checking|looking|considering|reviewing)|"
-    r"looks?\s+into?|consider(?:\s+\w+)?|unclear(?:\s+(?:whether|if))?|"
+    r"looks?\s+into?|"
+    # Advisory "consider <action>" only. A bare consider* also matches
+    # factual statements such as "the call does not consider the payments
+    # directory", which are definite claims, not suggestions.
+    r"consider(?:s|ing)?\s+(?:adding|using|checking|handling|wrapping|validating|"
+    r"escaping|limiting|restricting|guarding|sanitizing|splitting|passing|setting)\b|"
+    r"unclear(?:\s+(?:whether|if))?|"
     r"not\s+sure\s+(?:whether|if)|should\s+probably"
     r")\b",
     re.IGNORECASE,

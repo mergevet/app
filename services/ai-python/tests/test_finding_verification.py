@@ -23,7 +23,7 @@ DIFF = (
     "diff --git a/services/pay.go b/services/pay.go\n"
     "--- a/services/pay.go\n"
     "+++ b/services/pay.go\n"
-    "@@ -10,7 +10,9 @@ func Pay(u User) error {\n"
+    "@@ -10,6 +10,10 @@ func Pay(u User) error {\n"
     " \tif u == nil {\n"
     " \t\treturn ErrNoUser\n"
     " \t}\n"
@@ -37,7 +37,7 @@ DIFF = (
     "diff --git a/internal/store.go b/internal/store.go\n"
     "--- a/internal/store.go\n"
     "+++ b/internal/store.go\n"
-    "@@ -40,4 +40,5 @@ func (s *Store) Get(k string) (string, bool) {\n"
+    "@@ -40,5 +40,6 @@ func (s *Store) Get(k string) (string, bool) {\n"
     " \ts.mu.Lock()\n"
     " \tdefer s.mu.Unlock()\n"
     "+\tv, ok := s.m[k]\n"
@@ -90,10 +90,29 @@ class DiffIndexTests(unittest.TestCase):
             index.added_lines["services/pay.go"], {13, 14, 15, 16}
         )
         self.assertEqual(
-            index.hunk_lines["services/pay.go"], {10, 11, 12, 13, 14, 15, 16, 17, 18}
+            index.hunk_lines["services/pay.go"], {10, 11, 12, 13, 14, 15, 16, 17, 18, 19}
         )
         self.assertEqual(index.added_lines["internal/store.go"], {42})
         self.assertIn("f, err := os.Create(u.Path)", index.added_text)
+
+    def test_removed_lines_after_exhausted_context_stay_indexed(self):
+        # A context line can exhaust the new-side count while removed lines
+        # of the same hunk still follow: the hunk may only end once BOTH
+        # sides are consumed, or a finding quoting the removed guard is
+        # wrongly rejected as quote-not-in-diff.
+        diff = (
+            "diff --git a/validate.go b/validate.go\n"
+            "--- a/validate.go\n"
+            "+++ b/validate.go\n"
+            "@@ -1,4 +1,1 @@\n"
+            " package validate\n"
+            "-func validate() error {\n"
+            "-\treturn nil\n"
+            "-}\n"
+        )
+        index = index_diff(diff)
+        self.assertIn("func validate() error {", index.body_lines)
+        self.assertIn("return nil", index.body_lines)  # tab normalised away
 
     def test_body_line_that_looks_like_a_header_is_not_misparsed(self):
         diff = (
@@ -201,7 +220,108 @@ class VerifierTests(unittest.TestCase):
         self.assertIsNone(reasons)
         self.assertEqual(len(report["kept"]), 1)
 
-    def test_quotes_field_is_unambiguous(self):
+    def test_quoted_code_containing_quotes_stays_one_span(self):
+        # Inline evidence that wraps a diff line which itself contains double
+        # quotes must be extracted as one outermost span. Pairing every quote
+        # character yields fragments ("raise ValueError(" and ")") that match
+        # nothing and would reject a valid finding whose evidence embeds the
+        # quoted line.
+        diff = (
+            "diff --git a/input.go b/input.go\n"
+            "--- a/input.go\n"
+            "+++ b/input.go\n"
+            "@@ -1,1 +1,2 @@\n"
+            " import fmt\n"
+            '+\treturn fmt.Errorf("bad input")\n'
+        )
+        finding = {
+            "severity": "high",
+            "file": "input.go",
+            "line": 2,
+            "title": "Input validation rejects valid requests",
+            "evidence": (
+                'The statement "return fmt.Errorf("bad input")" rejects every '
+                "valid request."
+            ),
+            "reproduction": "Call the handler with a normal payload and observe the rejection.",
+        }
+        report, reasons = _rejected_reasons(finding, diff)
+        self.assertIsNone(reasons)
+        self.assertEqual(len(report["kept"]), 1)
+
+    def test_fragment_in_quotes_field_is_still_rejected(self):
+        # Outermost-span extraction removes accidental inline fragments, but
+        # a fragment the model itself declares in the unambiguous `quotes`
+        # field stays subject to the every-quote-matches rule.
+        diff = (
+            "diff --git a/input.go b/input.go\n"
+            "--- a/input.go\n"
+            "+++ b/input.go\n"
+            "@@ -1,1 +1,2 @@\n"
+            " import fmt\n"
+            '+\treturn fmt.Errorf("bad input")\n'
+        )
+        finding = {
+            "severity": "high",
+            "file": "input.go",
+            "line": 2,
+            "title": "Input validation rejects valid requests",
+            "evidence": (
+                'The statement "return fmt.Errorf("bad input")" rejects every '
+                "valid request."
+            ),
+            "quotes": ["return fmt.Errorf("],
+            "reproduction": "Call the handler with a normal payload and observe the rejection.",
+        }
+        report, reasons = _rejected_reasons(finding, diff)
+        self.assertIn("quote-not-in-diff", reasons)
+        self.assertEqual(report["kept"], [])
+
+    def test_factual_consider_is_not_hedging(self):
+        # "does not consider the payments directory" is a definite claim, not
+        # advisory wording; only advisory "consider <action>" is a hedge.
+        diff = (
+            "diff --git a/paths.go b/paths.go\n"
+            "--- a/paths.go\n"
+            "+++ b/paths.go\n"
+            "@@ -1,1 +1,2 @@\n"
+            " import path\n"
+            "+root := path.Join(base, user.Name)\n"
+        )
+        finding = {
+            "severity": "high",
+            "file": "paths.go",
+            "line": 2,
+            "title": "User-controlled name escapes the uploads root",
+            "evidence": (
+                'The call "root := path.Join(base, user.Name)" does not consider '
+                "the uploads directory, so an absolute user name writes outside it."
+            ),
+            "reproduction": "Request a user name of ../../etc/cron.d/evil and observe the write.",
+        }
+        report, reasons = _rejected_reasons(finding, diff)
+        self.assertIsNone(reasons)
+        self.assertEqual(len(report["kept"]), 1)
+
+    def test_advisory_consider_is_still_hedging(self):
+        diff = (
+            "diff --git a/paths.go b/paths.go\n"
+            "--- a/paths.go\n"
+            "+++ b/paths.go\n"
+            "@@ -1,1 +1,2 @@\n"
+            " import path\n"
+            "+root := path.Join(base, user.Name)\n"
+        )
+        finding = dict(
+            TRUE_FINDING,
+            file="paths.go",
+            line=2,
+            evidence="Consider adding a guard before the join.",
+            quotes=["root := path.Join(base, user.Name)"],
+            reproduction="Call with an absolute user name.",
+        )
+        report, reasons = _rejected_reasons(finding, diff)
+        self.assertEqual(reasons, ["vague-wording"])
         finding = dict(
             TRUE_FINDING,
             evidence=(
