@@ -441,18 +441,6 @@ def materialize_pr_worktree(pr: dict, target: Path) -> list[str]:
         resolved.write_text(content, encoding="utf-8")
         return resolved
 
-    # Removals run before any head write: a PR may delete pkg/item.txt and
-    # add a regular file named pkg, and an unremoved directory would make
-    # the later write fail.
-    for entry in pr.get("files", []):
-        status = entry.get("status") or "modified"
-        if status == "removed":
-            removed = contained_path(entry["path"])
-            removed.unlink(missing_ok=True)
-            parent = removed.parent
-            while parent != target and parent.is_dir() and not any(parent.iterdir()):
-                parent.rmdir()
-                parent = parent.parent
     for entry in pr.get("files", []):
         base = entry.get("base_content")
         if base is None and (entry.get("status") or "modified") != "added":
@@ -471,11 +459,22 @@ def materialize_pr_worktree(pr: dict, target: Path) -> list[str]:
             write(entry["path"], base)
     git("add", "-A", "-f")
     git("commit", "-q", "--allow-empty", "-m", f"base of {pr['repo']}#{pr['number']}")
+    # Removals happen AFTER the base commit: deleting a file only reaches
+    # the staged diff when the file exists in the base commit. Directory
+    # cleanup keeps a file-to-directory transition writable.
+    for entry in pr.get("files", []):
+        if (entry.get("status") or "modified") == "removed":
+            removed = contained_path(entry["path"])
+            removed.unlink(missing_ok=True)
+            parent = removed.parent
+            while parent != target and parent.is_dir() and not any(parent.iterdir()):
+                parent.rmdir()
+                parent = parent.parent
     for entry in pr.get("files", []):
         status = entry.get("status") or "modified"
         content = entry.get("content")
         if status == "removed":
-            continue  # handled in the removal pass above
+            continue
         if content is None:
             # A modified file missing its head snapshot can be reconstructed
             # from its unified patch (+ lines are the head content) when the
@@ -500,6 +499,17 @@ def materialize_pr_worktree(pr: dict, target: Path) -> list[str]:
         # A supplied head snapshot must agree with the supplied patch: a
         # contradiction means the fixture mis-describes the PR and the
         # review would silently use whichever side is wrong.
+        if content is not None and entry.get("base_content") is None and entry.get("patch"):
+            base_side = _base_content_from_patch(
+                entry["patch"], "\\ No newline at end of file" in entry["patch"]
+            )
+            expected_head = _head_content_from_patch(entry["patch"], base_side)
+            if base_side is None or expected_head != content:
+                raise RunError(
+                    f"PR {pr['repo']}#{pr['number']} file {entry['path']!r} "
+                    "head content is not the patch's result; the fixture "
+                    "cannot describe this change honestly"
+                )
         if entry.get("patch"):
             base_side = _base_content_from_patch(
                 entry["patch"], "\\ No newline at end of file" in entry["patch"]
@@ -1323,6 +1333,24 @@ def cmd_run(args: argparse.Namespace) -> int:
             "Start one server per configuration and pass --mode-base-urls "
             "bank-on=URL1,bank-off=URL2, or pass --allow-shared-server explicitly "
             "to accept an invalid shared configuration."
+        )
+    # combine runs with the bank disabled on the same server, so it must not
+    # share a server with bank-on either.
+    if (
+        "combine" in modes
+        and "bank-on" in modes
+        and normalize_base_url(mode_urls["combine"])
+        == normalize_base_url(mode_urls["bank-on"])
+        and not args.allow_shared_server
+    ):
+        raise UsageError(
+            "combine and bank-on both point at "
+            f"{mode_urls['bank-on']}: combine runs with the bank disabled "
+            "(VERIFORGE_BUGBANK_ENABLED=false), so one server cannot serve "
+            "both modes. Start one server per configuration and pass "
+            "--mode-base-urls bank-on=URL1,combine=URL2, or pass "
+            "--allow-shared-server explicitly to accept an invalid shared "
+            "configuration."
         )
 
     if args.dry_run:

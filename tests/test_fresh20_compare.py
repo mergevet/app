@@ -1441,6 +1441,64 @@ class Round2FixTests(unittest.TestCase):
                 harness.materialize_pr_worktree(pr, Path(tmp) / "repo")
 
 
+    def test_removals_reach_the_staged_diff(self) -> None:
+        # A deletion must appear in the staged diff: the file exists in the
+        # base commit and is unlinked afterwards.
+        pr = make_pr(1)
+        pr["files"][0]["status"] = "removed"
+        pr["files"][0]["content"] = None
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "repo"
+            harness.materialize_pr_worktree(pr, target)
+            staged = subprocess_git_diff_cached(target)
+            self.assertIn("--- a/pkg/file1.go", staged)
+            self.assertIn("deleted file mode", staged)
+
+    def test_deletion_only_pr_is_not_clean(self) -> None:
+        original = harness.cli_review
+        harness.cli_review = lambda *a, **k: {"status": "completed", "findings": []}
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                tmp = Path(tmp)
+                prs = [make_pr(i) for i in range(1, 21)]
+                for pr in prs:
+                    pr["files"][0]["status"] = "removed"
+                    pr["files"][0]["content"] = None
+                pr_set = write_json(tmp / "pr-set.json", prs)
+                code = harness.main([
+                    "run", "--modes", "bank-off", "--driver", "cli",
+                    "--work-dir", str(tmp / "work"), "--pr-set", str(pr_set),
+                    "--workers", "1", "--base-url", "http://127.0.0.1:1",
+                ])
+                self.assertEqual(code, 0)
+                raw = json.loads((tmp / "work" / "raw" / "bank-off.json").read_text())
+                self.assertEqual(raw["status"], "ran")
+                self.assertEqual(len(raw["errors"]), 0)
+        finally:
+            harness.cli_review = original
+
+    def test_reconstructed_base_must_imply_the_supplied_head(self) -> None:
+        # head content "new\nkeep\n" with a patch that only rewrites line 1
+        # and no base snapshot: the patch cannot explain the file.
+        pr = make_pr(1)
+        pr["files"][0]["base_content"] = None
+        pr["files"][0]["content"] = "new\nkeep\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(harness.RunError, "cannot describe"):
+                harness.materialize_pr_worktree(pr, Path(tmp) / "repo")
+
+    def test_combine_and_bank_on_refuse_a_shared_server(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            pr_set = write_json(tmp / "pr-set.json", [make_pr(i) for i in range(1, 21)])
+            code = harness.main([
+                "run", "--modes", "bank-on,combine", "--work-dir", str(tmp / "work"),
+                "--pr-set", str(pr_set), "--workers", "1",
+                "--base-url", "http://127.0.0.1:1",
+            ])
+            self.assertEqual(code, 2)
+
+
 def subprocess_git_diff_cached(repo_dir: Path) -> str:
     completed = subprocess.run(
         ["git", "diff", "--cached"], cwd=repo_dir, capture_output=True, text=True, check=True
