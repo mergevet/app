@@ -109,6 +109,10 @@ _BUG_BANK_HINT_FIELDS = frozenset(_BUG_BANK_HINT_FIELD_LIMITS)
 MAX_FINDINGS = 50
 MAX_RESPONSE_BYTES = 1_048_576
 MAX_TOKENS = 130000
+# Hard-prompt cap for combine mode: the prompt is deterministic rules plus
+# hint rendering; a bound keeps a hostile job from inflating the system
+# role without bound.
+MAX_COMBINE_PROMPT_CHARS = 32_000
 # Ember capability controls (probed live 2026-12-20 against api.meta.ai):
 # reasoning_effort accepts minimal|low|medium|high|xhigh|max for
 # muse-ember-1.1 ("none" is rejected with HTTP 400), response_format
@@ -1048,6 +1052,7 @@ def _build_messages(
     hints: list[dict[str, str]] | None = None,
     context_files: list[dict[str, str]] | None = None,
     diff_context: str | None = None,
+    system_prompt: str | None = None,
 ) -> list[dict[str, str]]:
     validated_hints = _validated_bug_bank_hints(job.get("bug_bank_hints")) if hints is None else hints
     if len(validated_hints) > MAX_RENDERED_BUG_BANK_HINTS:
@@ -1171,8 +1176,13 @@ def _build_messages(
             "validation shown here that covers a suspected failure disproves it) ---\n"
             f"{_numbered(_redact_excerpt(item['content']))}"
         )
+    # Combine mode supplies the hard review prompt (quote the diff,
+    # cause-effect, reproduction, hints are hint-only); it replaces the
+    # default system prompt entirely so the model does not receive two
+    # competing instruction sets.
+    system = system_prompt if system_prompt else _SYSTEM_PROMPT
     return [
-        {"role": "system", "content": _SYSTEM_PROMPT},
+        {"role": "system", "content": system},
         {"role": "user", "content": "\n\n".join(parts)},
     ]
 
@@ -1886,6 +1896,11 @@ class EmberModelAdapter:
         diff_context = _validated_diff_context(job.get("diff_context"))
         if not contents:
             return []
+        combine_prompt = job.get("combine_prompt")
+        if not isinstance(combine_prompt, str) or not combine_prompt.strip():
+            combine_prompt = None
+        elif len(combine_prompt) > MAX_COMBINE_PROMPT_CHARS:
+            combine_prompt = combine_prompt[:MAX_COMBINE_PROMPT_CHARS]
         started = time.monotonic()
         # Classification, structured attempt, and plain retry share one
         # budget: provider timeout plus the pipeline headroom.
@@ -1902,6 +1917,7 @@ class EmberModelAdapter:
                 hints,
                 context_files=context_files,
                 diff_context=diff_context,
+                system_prompt=combine_prompt,
             ),
             "temperature": 0,
             "max_tokens": self.config.max_tokens,
