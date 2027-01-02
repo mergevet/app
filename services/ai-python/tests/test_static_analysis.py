@@ -434,9 +434,24 @@ class StaticAnalysisTest(unittest.TestCase):
             "exit 1\n",
         )
         os.environ["GITLEAKS_REPORT"] = ""
+        # gitleaks exits 1 when leaks are found; an empty report with a
+        # failing exit is a setup failure, not a completed clean scan.
         empty = self._run(_job(diff=""), tools=("gitleaks",))
         self.assertEqual(empty["findings"], [])
-        self.assertEqual(empty["failed"], [])
+        self.assertEqual(empty["failed"], [{"tool": "gitleaks", "reason": "report"}])
+
+        # A clean scan exits 0 with an empty report and no failure.
+        _write_tool(
+            self.bin_dir,
+            "gitleaks",
+            'for a in "$@"; do\n'
+            '  case "$a" in --report-path=*) printf \'%s\' "$GITLEAKS_REPORT" > "${a#--report-path=}" ;; esac\n'
+            "done\n"
+            "exit 0\n",
+        )
+        clean = self._run(_job(diff=""), tools=("gitleaks",))
+        self.assertEqual(clean["findings"], [])
+        self.assertEqual(clean["failed"], [])
 
         os.environ["GITLEAKS_REPORT"] = json.dumps(
             [
@@ -665,7 +680,7 @@ class StaticAnalysisTest(unittest.TestCase):
             self.bin_dir,
             "ruff",
             "cat <<'JSON'\n"
-            '[{"code":"F401","message":"one","filename":"b/caf\u00e9.py",'
+            '[{"code":"F401","message":"one","filename":"caf\u00e9.py",'
             '"location":{"row":1,"column":1}}]\n'
             "JSON\n",
         )
@@ -673,7 +688,7 @@ class StaticAnalysisTest(unittest.TestCase):
         report = self._run(job, tools=("ruff",))
         self.assertEqual(report["ran"], ["ruff"])
         self.assertEqual(len(report["findings"]), 1)
-        self.assertEqual(report["findings"][0]["file"], "b/café.py")
+        self.assertEqual(report["findings"][0]["file"], "café.py")
         self.assertEqual(report["findings"][0]["line"], 1)
 
     def test_clippy_build_finished_failure_is_a_failed_scan(self):
@@ -740,6 +755,95 @@ class StaticAnalysisTest(unittest.TestCase):
         report = self._run(job, tools=("govet",))
         self.assertEqual(len(report["findings"]), 1)
         self.assertEqual(report["findings"][0]["file"], "svc/api/main.go")
+
+    def test_clippy_clean_build_with_no_diagnostics_is_accepted(self):
+        # compiler-artifact + build-finished success=true without any
+        # compiler-message is a valid clean scan, not a parse failure.
+        _write_tool(
+            self.bin_dir,
+            "cargo",
+            "printf '%s\\n' '{\"reason\":\"compiler-artifact\",\"target\":{}}'\n"
+            "printf '%s\\n' '{\"reason\":\"build-finished\",\"success\":true}'\n"
+            "exit 0\n",
+        )
+        report = self._run(_job(contents=[{"path": "lib.rs", "content": CONTENT}], diff=""), tools=("clippy",))
+        self.assertEqual(report["findings"], [])
+        self.assertEqual(report["failed"], [])
+
+    def test_module_relative_path_wins_when_both_exist(self):
+        # main.go at the root AND svc/api/main.go both changed; a go vet run
+        # in svc/api reporting main.go must resolve to svc/api/main.go.
+        os.makedirs(os.path.join(self.tmp, "svc", "api"), exist_ok=True)
+        with open(os.path.join(self.tmp, "go.mod"), "w", encoding="utf-8") as h:
+            h.write("module example.com/app\n\ngo 1.22\n")
+        with open(os.path.join(self.tmp, "svc", "api", "go.mod"), "w", encoding="utf-8") as h:
+            h.write("module example.com/api\n\ngo 1.22\n")
+        _write_tool(
+            self.bin_dir,
+            "go",
+            'printf "main.go:6: bad\n" >&2\n'
+            "exit 0\n",
+        )
+        job = _job(
+            contents=[
+                {"path": "main.go", "content": CONTENT},
+                {"path": "svc/api/main.go", "content": CONTENT},
+            ],
+            diff="",
+        )
+        report = self._run(job, tools=("govet",))
+        # Two runs (root module and svc/api module); the svc/api run's
+        # "main.go" resolves to svc/api/main.go, not the root file.
+        files = sorted(f["file"] for f in report["findings"])
+        self.assertIn("svc/api/main.go", files)
+
+    def test_added_header_lookalike_line_stays_in_the_hunk(self):
+        # A JavaScript statement "++ counter;" renders as "+++ counter;" —
+        # a hunk body line, not a file header.
+        diff = (
+            "--- a/counter.js\n"
+            "+++ b/counter.js\n"
+            "@@ -1,1 +1,3 @@\n"
+            " let c = 0;\n"
+            "+++ counter;\n"
+            "+c = 1;\n"
+        )
+        added = sa.parse_unified_diff_lines(diff)
+        self.assertEqual(added, {"counter.js": {2, 3}})
+
+    def test_govet_packages_batch_past_the_per_call_cap(self):
+        # 501 changed packages under one module: two vet invocations, no
+        # silently dropped tail.
+        os.makedirs(os.path.join(self.tmp, "go.mod"), exist_ok=True) if False else None
+        with open(os.path.join(self.tmp, "go.mod"), "w", encoding="utf-8") as h:
+            h.write("module example.com/app\n\ngo 1.22\n")
+        for i in range(501):
+            d = os.path.join(self.tmp, f"pkg{i}")
+            os.makedirs(d, exist_ok=True)
+        _write_tool(
+            self.bin_dir,
+            "go",
+            'printf "invoked\n" >> "$FAKE_LOG"\n'
+            'for a in "$@"; do case "$a" in vet|.) ;; *) echo "$a" >> "$FAKE_LOG"; break ;; esac; done\n'
+            'for a in "$@"; do case "$a" in ./pkg0*) printf "pkg0/x.go:1: bad-zero\n" >&2 ;; '
+            './pkg500*) printf "pkg500/x.go:1: bad-last\n" >&2 ;; esac; done\n'
+            "exit 0\n",
+        )
+        contents = [{"path": f"pkg{i}/x.go", "content": CONTENT} for i in range(501)]
+        job = _job(contents=contents, diff="")
+        report = self._run(job, tools=("govet",))
+        self.assertEqual(self._argv_log().count("invoked"), 2)
+        self.assertEqual(len(report["findings"]), 2)
+
+    def test_quoted_prefix_is_decoded_before_stripping(self):
+        # +++ "b/caf\303\251.py": the b/ prefix sits inside the quotes.
+        header = (
+            'diff --git a/caf\\303\\251.py b/caf\\303\\251.py\n'
+            '--- "a/caf\\303\\251.py"\n'
+            '+++ "b/caf\\303\\251.py"\n'
+        )
+        added = sa.parse_unified_diff_lines(header + "@@ -1,1 +1,1 @@\n-old\n+new\n")
+        self.assertEqual(added, {"café.py": {1}})
 
     # --- caps ---------------------------------------------------------------------
 

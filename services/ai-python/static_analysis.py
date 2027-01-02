@@ -137,6 +137,10 @@ def _make_finding(
     }
 
 
+def _has_any_json_line(stdout: str) -> bool:
+    return any(_json_or_none(raw) is not None for raw in stdout.splitlines())
+
+
 def _json_or_none(text: str):
     try:
         return json.loads(text)
@@ -329,7 +333,10 @@ def _parse_clippy(stdout: str, contents: dict, *, clippy_failed: bool = False) -
                 "high" if level.startswith("error") else "medium",
             )
         )
-    if stdout.strip() and not saw_diagnostics:
+    # Output that carries no parseable JSON at all is not clippy output;
+    # structured messages without diagnostics (compiler-artifact,
+    # build-finished with success=true) are a clean scan.
+    if stdout.strip() and not _has_any_json_line(stdout):
         return None
     # Exit status 101 is cargo's "failed to complete". A run that ended in
     # that status without producing any compiler-message JSON is a setup or
@@ -541,7 +548,21 @@ def parse_unified_diff_lines(diff_text: str) -> dict[str, set[int]]:
     in_hunk = False
     text = str(diff_text or "")
     git_mode = "diff --git" in text
+    hunk_remaining = 0
     for raw in text.splitlines():
+        # A hunk body line can look exactly like a file header (a JavaScript
+        # statement "++ counter;" renders as "+++ counter;"); hunk line
+        # counts, not prefixes, decide what is a header.
+        if in_hunk and hunk_remaining > 0 and raw[:1] in ("+", "-", " ", "\\"):
+            if raw.startswith("\\"):
+                continue
+            hunk_remaining -= 1
+            if raw.startswith("+") and path and next_line is not None:
+                added.setdefault(path, set()).add(next_line)
+                next_line += 1
+            elif not raw.startswith("-"):
+                next_line += 1
+            continue
         if raw.startswith("diff --git"):
             path = None
             next_line = None
@@ -549,7 +570,7 @@ def parse_unified_diff_lines(diff_text: str) -> dict[str, set[int]]:
         elif raw.startswith("--- ") and (not git_mode or not in_hunk):
             continue  # old-file header; the new-file header carries the path
         elif raw.startswith("+++ ") and (not git_mode or not in_hunk):
-            target = raw[4:].split("\t")[0].strip()
+            target = _decode_git_path(raw[4:].split("\t")[0].strip())
             if target == "/dev/null":
                 path = None
             else:
@@ -563,16 +584,19 @@ def parse_unified_diff_lines(diff_text: str) -> dict[str, set[int]]:
             if match and path:
                 next_line = int(match.group(1))
                 in_hunk = True
+                hunk_remaining = int(match.group(2)) if match.group(2) is not None else 1
         elif raw.startswith("\\"):
             continue
         elif raw.startswith("+") and in_hunk and path and next_line is not None:
             added.setdefault(path, set()).add(next_line)
             next_line += 1
+            hunk_remaining -= 1
         elif raw.startswith("-"):
-            continue
+            hunk_remaining -= 1
         elif in_hunk and next_line is not None:
             # Context line (including a trailing-space-stripped empty line).
             next_line += 1
+            hunk_remaining -= 1
     return added
 
 
@@ -717,6 +741,11 @@ def _run_tool(
                     output = report.read()
             except OSError:
                 return None, {"tool": label, "reason": "report"}, None
+            # gitleaks exits 0 on a clean scan and 1 when leaks are found;
+            # a failing exit with an empty (or unwritten) report is a setup
+            # failure, not a completed scan with no leaks.
+            if proc.returncode != 0 and not output.strip():
+                return None, {"tool": label, "reason": "report"}, None
         # An accepted-but-failing exit status (cargo clippy uses 101 for
         # "failed to complete") must reach the parser: without it a failed
         # setup looks like a clean scan with zero findings.
@@ -822,57 +851,50 @@ def run_static_analysis(
         # owning module or manifest directory) run once per unit so a
         # checkout with several modules or a scan of the whole checkout for
         # one changed file does not produce silently wrong results.
+        # Invocation units: one (cwd, args) pair per actual tool run.
+        # Directory-scoped tools run once per directory (gitleaks --source,
+        # go vet / cargo clippy in their owning module or manifest
+        # directory, so multi-module checkouts are fully covered), and
+        # argument lists are batched at the per-call cap so a large diff is
+        # fully reviewed instead of silently truncated.
+        units: list[tuple[str, list[str]]] = []
         if spec.get("source_dir"):
-            # One run per changed directory keeps gitleaks from scanning the
-            # whole checkout for a one-file review; findings outside the
-            # changed set are dropped below anyway.
-            dirs = _package_dirs(scoped, root)
-            batches = None
+            for rel_dir in _package_dirs(scoped, root):
+                units.append((rel_dir, [rel_dir or "."]))
         elif spec.get("package_dirs") and name in _MARKER_DIRS:
-            # One run per owning module / workspace manifest directory: Go
-            # resolves the active module from the working directory, and
+            # Go resolves the active module from the working directory and
             # Cargo selects packages from the manifest at or above the
-            # invocation directory, so a multi-module checkout needs one
-            # run per module or child packages are silently unreviewed.
+            # invocation directory; one run per owning manifest directory
+            # keeps child packages from being silently unreviewed.
             marker = _MARKER_DIRS[name]
-            units: dict[str, list[str]] = {}
+            by_dir: dict[str, set[str]] = {}
             for path in scoped:
                 marker_dir = _owning_marker_dir(path, root, marker)
-                units.setdefault(marker_dir, []).append(path)
-            dirs = sorted(units)
-            batches = None
-        elif spec.get("package_dirs"):
-            dirs = _package_dirs(scoped, root)
-            batches = None
-        else:
-            # File-list tools run in bounded batches so a 501-file diff is
-            # fully reviewed instead of silently truncated at the cap.
-            batches = [
-                scoped[i : i + MAX_FILES_PER_TOOL]
-                for i in range(0, len(scoped), MAX_FILES_PER_TOOL)
-            ] or [[]]
-            dirs = [None] * len(batches)
-        for batch_index, rel_dir in enumerate(dirs):
-            cwd = os.path.normpath(os.path.join(root, rel_dir)) if rel_dir else root
-            if spec.get("source_dir"):
-                # The scan root is the trailing positional (gitleaks has no
-                # file-list mode).
-                args = [rel_dir or "."]
-            elif spec.get("package_dirs") and name in _MARKER_DIRS:
-                args = sorted(
-                    {
-                        (
-                            "."
-                            if posixpath.dirname(path) in ("", ".")
-                            else "./"
-                            + posixpath.relpath(posixpath.dirname(path), rel_dir)
-                        )
-                        for path in scoped
-                        if _owning_marker_dir(path, root, _MARKER_DIRS[name]) == rel_dir
-                    }
+                package = (
+                    "."
+                    if posixpath.dirname(path) in ("", ".")
+                    else "./" + posixpath.relpath(posixpath.dirname(path), marker_dir)
                 )
-            else:
-                args = batches[batch_index] if batches is not None else scoped
+                by_dir.setdefault(marker_dir, set()).add(package)
+            for marker_dir in sorted(by_dir):
+                packages = sorted(by_dir[marker_dir])
+                cwd_dir = os.path.normpath(os.path.join(root, marker_dir))
+                for start in range(0, len(packages), MAX_FILES_PER_TOOL):
+                    units.append(
+                        (marker_dir, packages[start : start + MAX_FILES_PER_TOOL])
+                    )
+            if not units:
+                units.append((".", ["."]))
+        elif spec.get("package_dirs"):
+            for rel_dir in _package_dirs(scoped, root):
+                units.append((rel_dir, scoped))
+        else:
+            for start in range(0, len(scoped), MAX_FILES_PER_TOOL) or [0]:
+                units.append((None, scoped[start : start + MAX_FILES_PER_TOOL]))
+            if not units:
+                units.append((None, []))
+        for rel_dir, args in units:
+            cwd = os.path.normpath(os.path.join(root, rel_dir)) if rel_dir else root
             output, failure, returncode = _run_tool(
                 spec, argv, root, args, timeout_seconds, name, cwd=cwd
             )
@@ -899,15 +921,17 @@ def run_static_analysis(
                 # Tools with a per-directory working directory (go vet in
                 # its module, cargo clippy in its manifest directory)
                 # rewrite diagnostic paths relative to that directory, not
-                # the checkout root; try both bases before dropping a
-                # finding as out-of-scope.
+                # the checkout root; the invocation directory is the
+                # primary base (a root-level main.go and a changed
+                # svc/api/main.go would otherwise collide on "main.go").
                 raw_file = str(finding.get("file") or "")
-                candidates = [_relativize(raw_file, root)]
+                candidates = []
                 if cwd != root and not os.path.isabs(raw_file):
                     joined = os.path.relpath(
                         os.path.normpath(os.path.join(cwd, raw_file)), root
                     ).replace(os.sep, "/")
                     candidates.append(_normalize_path(joined))
+                candidates.append(_relativize(raw_file, root))
                 resolved = next((c for c in candidates if c in changed_set), None)
                 if resolved is None:
                     continue
