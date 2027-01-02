@@ -497,7 +497,7 @@ def _decode_git_path(path: str) -> str:
             char = inner[i]
             if char == "\\" and i + 1 < len(inner):
                 triple = inner[i + 1 : i + 4]
-                if triple.isdigit() and len(triple) == 3:
+                if len(triple) == 3 and all(digit in "01234567" for digit in triple):
                     decoded += bytes([int(triple, 8) & 0xFF])
                     i += 4
                     continue
@@ -605,13 +605,15 @@ def _parse_diff(diff: str, warnings: list[str]) -> tuple[ChangedFile, ...]:
             if (
                 current is not None
                 and current["path"] is not None
-                and (current["hunks"] or current["status"] != "unknown")
+                and current["saw_header"]
             ):
                 # A plain unified diff has no "diff --git" header between
                 # file sections; the next "---" finalizes the previous one
                 # so its hunks cannot attach to the following file. A Git
                 # diff just opened this entry (diff --git already set the
-                # path, no hunks yet), so it must not be split here.
+                # path; mode metadata may have set the status but the
+                # section's own --- header has not arrived yet), so it must
+                # not be split here.
                 finalize()
                 current = _new_entry(None)
             if current is None:
@@ -623,6 +625,7 @@ def _parse_diff(diff: str, warnings: list[str]) -> tuple[ChangedFile, ...]:
             elif current["path"] is None:
                 safe = _safe_rel_path(_strip_diff_prefix(old_side), warnings)
                 current["path"] = safe
+            current["saw_header"] = True
             continue
         if line.startswith("+++ "):
             new_side = _decode_git_path(line[4:].split("\t")[0])
@@ -684,6 +687,7 @@ def _new_entry(path: str | None) -> dict[str, Any]:
         "a_is_null": False,
         "binary": False,
         "in_hunk": False,
+        "saw_header": False,
         "added": 0,
         "removed": 0,
         "hunks": [],

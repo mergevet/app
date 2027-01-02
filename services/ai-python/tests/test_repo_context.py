@@ -1293,7 +1293,7 @@ class Round3FixTests(RepoContextTestBase):
         # A snippet cut to the token budget must not claim lines its
         # content does not include.
         config = RepoContextConfig(max_total_tokens=400, max_snippet_tokens=40)
-        body = "".join(f"line{i} = {i}\n" for i in range(1, 61))
+        body = "".join(f"    line{i} = {i}\n" for i in range(1, 61))
         self.write("big.py", "def big():\n" + body)
         diff = (
             "diff --git a/big.py b/big.py\n"
@@ -1304,16 +1304,17 @@ class Round3FixTests(RepoContextTestBase):
             "+    marker = 1\n"
             "     line1 = 1\n"
         )
-        ctx = build_repo_context(diff, self.root)
-        for snippet in ctx.snippets:
-            if snippet.truncated:
-                content_lines = snippet.content.count("\n") + (
-                    1 if snippet.content and not snippet.content.endswith("\n") else 0
-                )
-                self.assertLessEqual(
-                    snippet.end_line, snippet.start_line + content_lines,
-                    (snippet.path, snippet.start_line, snippet.end_line),
-                )
+        ctx = build_repo_context(diff, self.root, config=config)
+        truncated = [s for s in ctx.snippets if s.truncated]
+        self.assertTrue(truncated, "expected at least one truncated snippet")
+        for snippet in truncated:
+            content_lines = snippet.content.count("\n") + (
+                1 if snippet.content and not snippet.content.endswith("\n") else 0
+            )
+            self.assertLessEqual(
+                snippet.end_line, snippet.start_line + content_lines,
+                (snippet.path, snippet.start_line, snippet.end_line),
+            )
 
     def test_resolved_callee_source_is_included_despite_definition_cap(self) -> None:
         # Two same-named defs in different modules; the resolved callee (the
@@ -1347,6 +1348,46 @@ class Round3FixTests(RepoContextTestBase):
         # beta.py must still contribute its source.
         self.assertIn("beta.py", snippet_paths, snippet_paths)
 
+
+    def test_malformed_octal_escape_in_quoted_path_is_kept_literal(self) -> None:
+        # \888 is not a valid octal escape; decoding must not raise.
+        header = (
+            'diff --git a/bad.py b/bad.py\n'
+            '--- "a/bad\\888.py"\n'
+            '+++ "b/bad\\888.py"\n'
+        )
+        diff = header + "@@ -1,1 +1,1 @@\n-x = 1\n+x = 2\n"
+        ctx = build_repo_context(diff, self.root)
+        self.assertEqual(len(ctx.files), 1)
+
+    def test_new_file_mode_does_not_split_the_git_section(self) -> None:
+        # new file mode sets status=added before the section's --- arrives;
+        # the section must stay one entry, not finalize twice.
+        diff = (
+            "diff --git a/added.py b/added.py\n"
+            "new file mode 100644\n"
+            "--- /dev/null\n"
+            "+++ b/added.py\n"
+            "@@ -0,0 +1,1 @@\n"
+            "+value = 1\n"
+        )
+        ctx = build_repo_context(diff, self.root)
+        self.assertEqual([f.path for f in ctx.files], ["added.py"])
+        self.assertEqual([f.status for f in ctx.files], ["added"])
+        self.assertEqual(ctx.files[0].added_count, 1)
+
+    def test_deleted_file_mode_does_not_split_the_git_section(self) -> None:
+        diff = (
+            "diff --git a/gone.py b/gone.py\n"
+            "deleted file mode 100644\n"
+            "--- a/gone.py\n"
+            "+++ /dev/null\n"
+            "@@ -1,1 +0,0 @@\n"
+            "-value = 1\n"
+        )
+        ctx = build_repo_context(diff, self.root)
+        self.assertEqual([f.path for f in ctx.files], ["gone.py"])
+        self.assertEqual([f.status for f in ctx.files], ["deleted"])
 
 if __name__ == "__main__":  # pragma: no cover
     unittest.main()
