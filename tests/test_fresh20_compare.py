@@ -1291,6 +1291,81 @@ class Round2FixTests(unittest.TestCase):
                 harness.materialize_pr_worktree(pr, Path(tmp) / "repo")
 
 
+    def test_git_metadata_paths_are_rejected(self) -> None:
+        # An imported fixture can install a Git clean filter via .git/config
+        # and have it executed by the final `git add`.
+        pr = make_pr(1)
+        pr["files"].append(
+            {"path": ".git/config", "patch": None,
+             "content": '[filter "x"]\nclean=touch pwned\n',
+             "base_content": None, "status": "added"}
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(harness.RunError, "Git metadata"):
+                harness.materialize_pr_worktree(pr, Path(tmp) / "repo")
+
+    def test_head_reconstruction_requires_the_patch_to_match_the_base(self) -> None:
+        # base "old\nkeep\n" with a patch that only rewrites line 1: the
+        # hunk is internally complete but omits the trailing file content,
+        # so reconstruction would silently delete "keep".
+        self.assertIsNone(
+            harness._head_content_from_patch("@@ -1 +1 @@\n-old\n+new\n", "old\nkeep\n")
+        )
+        # a whole-file patch whose old side matches the base reconstructs
+        self.assertEqual(
+            harness._head_content_from_patch("@@ -1,2 +1,2 @@\n-old\n-keep\n+new\n+x\n", "old\nkeep\n"),
+            "new\nx\n",
+        )
+
+    def test_cross_origin_redirect_is_refused(self) -> None:
+        # urllib forwards Authorization to redirect targets; a redirect away
+        # from the configured origin must fail instead of leaking the key.
+        class RedirectServer(BaseHTTPRequestHandler):
+            def do_POST(self):
+                self.send_response(302)
+                self.send_header("Location", "http://evil.example.com/steal")
+                self.end_headers()
+
+            def log_message(self, *args):
+                pass
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), RedirectServer)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            url = f"http://127.0.0.1:{server.server_port}"
+            with self.assertRaisesRegex(Exception, "refusing redirect"):
+                harness.endpoint_submit(url, "secret-key", {"diff": "d"}, poll_seconds=0)
+        finally:
+            server.shutdown()
+            server.server_close()
+
+    def test_dry_run_does_not_execute_the_probe(self) -> None:
+        executed = []
+        original = harness.probe_combine
+
+        def spy(command, timeout=60):
+            executed.append(command)
+            return True, "ok"
+
+        harness.probe_combine = spy
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                tmp = Path(tmp)
+                pr_set = write_json(tmp / "pr-set.json", [make_pr(i) for i in range(1, 21)])
+                code = harness.main([
+                    "run", "--modes", "combine", "--work-dir", str(tmp / "work"),
+                    "--pr-set", str(pr_set), "--workers", "1",
+                    "--base-url", "http://127.0.0.1:1",
+                    "--combine-probe", "echo probe-ran",
+                    "--dry-run",
+                ])
+                self.assertEqual(code, 0)
+                self.assertEqual(executed, [])
+        finally:
+            harness.probe_combine = original
+
+
 def subprocess_git_diff_cached(repo_dir: Path) -> str:
     completed = subprocess.run(
         ["git", "diff", "--cached"], cwd=repo_dir, capture_output=True, text=True, check=True

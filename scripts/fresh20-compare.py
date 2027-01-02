@@ -233,6 +233,42 @@ def finding_identity(mode: str, pr: dict, finding: dict) -> dict:
 # Transports
 
 
+class _NoCrossOriginRedirects(urllib.request.HTTPRedirectHandler):
+    """Refuse redirects that would leave the configured origin.
+
+    urllib forwards the Authorization header to a redirect target, so a
+    compromised endpoint (or its proxy) answering 302 to another host —
+    HTTPS or a cleartext downgrade — would receive the harness API key.
+    Any redirect away from the request origin, and any downgrade to HTTP,
+    fails the PR instead of leaking credentials.
+    """
+
+    def __init__(self, origin: str, sending_auth: bool) -> None:
+        super().__init__()
+        self._origin = urllib.parse.urlparse(origin)
+        self._sending_auth = sending_auth
+
+    def redirect_request(
+        self, req, fp, code, msg, headers, newurl: str
+    ):
+        target = urllib.parse.urlparse(newurl)
+        cross_host = (
+            (target.hostname or "").lower() != (self._origin.hostname or "").lower()
+        )
+        cross_port = target.port != self._origin.port
+        downgrade = (
+            target.scheme == "http"
+            and self._origin.scheme == "https"
+            and (target.hostname or "") not in ("127.0.0.1", "::1", "localhost")
+        )
+        if cross_host or cross_port or downgrade or self._sending_auth:
+            raise urllib.error.URLError(
+                f"refusing redirect to {newurl}: cross-origin or credential "
+                "forwarding is not allowed"
+            )
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def endpoint_submit(
     base_url: str,
     api_key: str | None,
@@ -255,8 +291,9 @@ def endpoint_submit(
     request = urllib.request.Request(
         url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST"
     )
+    opener = urllib.request.build_opener(_NoCrossOriginRedirects(url, bool(api_key)))
     try:
-        with urllib.request.urlopen(request, timeout=request_timeout) as response:
+        with opener.open(request, timeout=request_timeout) as response:
             body = response.read().decode("utf-8")
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", "replace")[:300]
@@ -286,7 +323,7 @@ def endpoint_submit(
         poll_url = f"{url}/{job_id}"
         poll_request = urllib.request.Request(poll_url, headers=headers, method="GET")
         try:
-            with urllib.request.urlopen(poll_request, timeout=request_timeout) as response:
+            with opener.open(poll_request, timeout=request_timeout) as response:
                 poll_body = response.read().decode("utf-8")
         except (urllib.error.HTTPError, urllib.error.URLError) as exc:
             raise RunError(f"polling review job {job_id} failed: {exc}") from exc
@@ -370,6 +407,14 @@ def materialize_pr_worktree(pr: dict, target: Path) -> list[str]:
     git("config", "commit.gpgsign", "false")
 
     def contained_path(path: str) -> Path:
+        segments = path.replace("\\", "/").split("/")
+        if any(segment == ".git" for segment in segments):
+            # A fixture path into .git (config, attributes, hooks) can
+            # install a clean-filter or smudge command that runs on the
+            # final `git add`; untrusted PR data must never reach it.
+            raise RunError(
+                f"PR {pr['repo']}#{pr['number']} file addresses Git metadata: {path}"
+            )
         resolved = (target / path).resolve()
         if not str(resolved).startswith(str(target.resolve()) + os.sep):
             raise RunError(f"PR {pr['repo']}#{pr['number']} file escapes worktree: {path}")
@@ -412,7 +457,9 @@ def materialize_pr_worktree(pr: dict, target: Path) -> list[str]:
             # patch into unknown surrounding content would fabricate code.
             # Without a usable snapshot the review would run over an empty
             # staged diff and report a clean PR, so that is an error.
-            reconstructed = _head_content_from_patch(entry.get("patch") or "")
+            reconstructed = _head_content_from_patch(
+                entry.get("patch") or "", entry.get("base_content")
+            )
             if reconstructed is not None:
                 write(entry["path"], reconstructed)
                 if status != "added":
@@ -429,7 +476,7 @@ def materialize_pr_worktree(pr: dict, target: Path) -> list[str]:
     return warnings
 
 
-def _head_content_from_patch(patch: str) -> str | None:
+def _head_content_from_patch(patch: str, base_content: str | None = None) -> str | None:
     """Rebuild head-side file content from a unified patch of a whole file.
 
     Returns None unless a single hunk starts at line 1 AND its body actually
@@ -471,7 +518,15 @@ def _head_content_from_patch(patch: str) -> str | None:
     # patch leaves an unknown trailing part of the file out.
     if consumed_new != hunk_new_count:
         return None
-    return "\n".join(lines) + ("\n" if lines else "")
+    head = "\n".join(lines) + ("\n" if lines else "")
+    if base_content is not None:
+        # A hunk count describes the hunk, not the file: with the base
+        # snapshot available the patch is a whole-file patch only when its
+        # old side reproduces that base exactly; otherwise the patch omits
+        # unchanged content and reconstruction would silently delete it.
+        if _base_content_from_patch(patch) != base_content:
+            return None
+    return head
 
 
 def _base_content_from_patch(patch: str) -> str | None:
@@ -1216,8 +1271,14 @@ def cmd_run(args: argparse.Namespace) -> int:
             f"api-key {'<set>' if api_key else '<anonymous>'}")
         for mode in modes:
             if mode == "combine":
-                available, detail = probe_combine(combine_probe)
-                log(f"combine probe: {'available' if available else 'NOT available'} - {detail}")
+                # A dry run sends and writes nothing: the probe is a real
+                # side effect (an HTTP request, or any command the operator
+                # configured), so it is only described here and executed on
+                # a real run.
+                if combine_probe:
+                    log(f"combine probe (not executed during a dry run): {combine_probe}")
+                else:
+                    log("combine probe: NOT configured - combine would be unavailable")
             else:
                 log(f"mode {mode}: expects the server at {mode_urls[mode]} started with "
                     f"VERIFORGE_BUGBANK_ENABLED={'true' if mode == 'bank-on' else 'false'}")
