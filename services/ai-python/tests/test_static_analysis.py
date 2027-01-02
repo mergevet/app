@@ -521,6 +521,136 @@ class StaticAnalysisTest(unittest.TestCase):
         self.assertEqual(finding["file"], "lib.rs")
         self.assertEqual(finding["line"], 5)
 
+    # --- round-2 fixes ------------------------------------------------------------
+
+    def test_clippy_exit_101_with_no_output_is_a_failure(self):
+        # cargo clippy exits 101 when the build fails to complete; without
+        # compiler-message JSON that is a setup failure, not a clean scan.
+        _write_tool(self.bin_dir, "cargo", "exit 101\n")
+        report = self._run(_job(contents=[{"path": "lib.rs", "content": CONTENT}], diff=""), tools=("clippy",))
+        self.assertEqual(report["findings"], [])
+        self.assertIn({"tool": "cargo clippy", "reason": "parse"}, report["failed"])
+
+    def test_clippy_exit_101_with_findings_is_kept(self):
+        _write_tool(
+            self.bin_dir,
+            "cargo",
+            "cat <<'JSON'\n"
+            '{"reason":"compiler-message","message":{"level":"warning",'
+            '"message":"unused variable","code":{"code":"unused_variables"},'
+            '"spans":[{"file_name":"lib.rs","is_primary":true,"line_start":5}]}}\n'
+            "JSON\n"
+            "exit 101\n",
+        )
+        report = self._run(_job(contents=[{"path": "lib.rs", "content": CONTENT}], diff=""), tools=("clippy",))
+        self.assertEqual(len(report["findings"]), 1)
+        self.assertEqual(report["failed"], [])
+
+    def test_gitleaks_scans_only_the_changed_directory(self):
+        # The fake gitleaks records its --source argument: a whole-checkout
+        # scan would put "." in the log; a scoped scan records the changed
+        # directory instead.
+        os.makedirs(os.path.join(self.tmp, "config"), exist_ok=True)
+        _write_tool(
+            self.bin_dir,
+            "gitleaks",
+            'for a in "$@"; do case "$a" in --*) ;; *) echo "$a" >> "$FAKE_LOG" ;; esac; done\n'
+            'for a in "$@"; do case "$a" in --report-path=*) printf \'%s\' "$GITLEAKS_REPORT" > "${a#--report-path=}" ;; esac; done\n'
+            "exit 1\n",
+        )
+        os.environ["GITLEAKS_REPORT"] = json.dumps(
+            [{"File": "config/.env", "StartLine": 1, "RuleID": "aws-access-token",
+              "Description": "AWS access key", "Severity": "MEDIUM"}]
+        )
+        job = _job(
+            contents=[{"path": "config/.env", "content": "AWS_KEY=abcd\n"}],
+            diff="",
+        )
+        report = self._run(job, tools=("gitleaks",))
+        argv = self._argv_log().splitlines()
+        self.assertIn("./config", argv)
+        # The checkout root itself is not scanned as the source.
+        self.assertNotIn(".", argv)
+        self.assertEqual(len(report["findings"]), 1)
+        self.assertEqual(report["findings"][0]["file"], "config/.env")
+
+    def test_govet_runs_from_the_owning_module_directory(self):
+        # Two modules in one checkout: only the module that owns the changed
+        # file is vetted, with the module directory as the working directory.
+        os.makedirs(os.path.join(self.tmp, "svc", "api"), exist_ok=True)
+        os.makedirs(os.path.join(self.tmp, "svc", "worker"), exist_ok=True)
+        for mod in ("api", "worker"):
+            with open(os.path.join(self.tmp, "svc", mod, "go.mod"), "w", encoding="utf-8") as h:
+                h.write("module example.com/" + mod + "\n\ngo 1.22\n")
+        log = os.path.join(self.tmp, "argv.log")
+        _write_tool(
+            self.bin_dir,
+            "go",
+            'printf "%s\\n" "$PWD" >> "$GO_LOG"\n'
+            'for a in "$@"; do echo "$a" >> "$GO_LOG"; done\n'
+            'case "$PWD" in */api) printf "svc/api/main.go:6: bad-api\\n" >&2 ;; '
+            '*) printf "svc/worker/run.go:3: bad-worker\\n" >&2 ;; esac\n'
+            "exit 0\n",
+        )
+        os.environ["GO_LOG"] = log
+        job = _job(
+            contents=[
+                {"path": "svc/api/main.go", "content": CONTENT},
+                {"path": "svc/worker/run.go", "content": CONTENT},
+            ],
+            diff="",
+        )
+        report = self._run(job, tools=("govet",))
+        text = open(log, encoding="utf-8").read()
+        # One run per module directory, each as the working directory.
+        self.assertIn(os.path.join(self.tmp, "svc", "api"), text)
+        self.assertIn(os.path.join(self.tmp, "svc", "worker"), text)
+        self.assertEqual(len(report["findings"]), 2)
+
+    def test_govet_single_module_keeps_root_behaviour(self):
+        os.makedirs(os.path.join(self.tmp, "cmd"), exist_ok=True)
+        with open(os.path.join(self.tmp, "go.mod"), "w", encoding="utf-8") as h:
+            h.write("module example.com/app\n\ngo 1.22\n")
+        log = os.path.join(self.tmp, "argv.log")
+        _write_tool(
+            self.bin_dir,
+            "go",
+            'printf "%s\\n" "$PWD" >> "$GO_LOG"\n'
+            'for a in "$@"; do echo "$a" >> "$GO_LOG"; done\n'
+            'printf "cmd/app/main.go:6: bad\\n" >&2\n'
+            "exit 0\n",
+        )
+        os.environ["GO_LOG"] = log
+        job = _job(contents=[{"path": "cmd/app/main.go", "content": CONTENT}], diff="")
+        report = self._run(job, tools=("govet",))
+        text = open(log, encoding="utf-8").read()
+        self.assertEqual(text.splitlines()[0], self.tmp)  # cwd is the root
+        self.assertIn("./cmd/app", text)
+        self.assertEqual(len(report["findings"]), 1)
+
+    def test_biome_unknown_span_stays_unknown(self):
+        # Without source contents a byte span cannot map to a line; the
+        # line stays 0 so diff-proximity filtering never suppresses on a
+        # guessed line 1.
+        _write_tool(
+            self.bin_dir,
+            "biome",
+            "cat <<'JSON'\n"
+            '{"diagnostics":[{"location":{"path":"app.js","span":[10,20]},'
+            '"category":"lint/x","description":"bad","severity":"warning"}]}\n'
+            "JSON\n",
+        )
+        # Diff-only job: no source contents on disk, so a byte span cannot
+        # map to a line and the line must stay unknown (0), not guessed 1.
+        job = _job(
+            contents=[],
+            diff="--- a/app.js\n+++ b/app.js\n@@ -1 +1 @@\n-old\n+code\n",
+        )
+        report = self._run(job, tools=("biome",))
+        self.assertEqual(len(report["findings"]), 1)
+        self.assertEqual(report["findings"][0]["line"], 0)
+        self.assertEqual(report["suppressed"], 0)
+
     # --- caps ---------------------------------------------------------------------
 
     def test_max_findings_cap(self):

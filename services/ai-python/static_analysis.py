@@ -226,9 +226,15 @@ def _parse_biome(stdout: str, contents: dict) -> list[dict]:
 
 
 def _line_from_span(content, byte_offset) -> int:
-    """Biome spans are byte offsets into the file; map one to a line number."""
+    """Biome spans are byte offsets into the file; map one to a line number.
+
+    Returns 0 when the source text or the span is unavailable: an unknown
+    line must stay unknown, otherwise a guessed line 1 can be suppressed
+    by diff-proximity filtering even though the real changed line is
+    elsewhere in the file.
+    """
     if not isinstance(content, str) or not isinstance(byte_offset, int) or byte_offset < 0:
-        return 1
+        return 0
     return content.encode("utf-8")[:byte_offset].count(b"\n") + 1
 
 
@@ -251,7 +257,7 @@ def _parse_govet(stdout: str, contents: dict) -> list[dict]:
     return findings
 
 
-def _parse_clippy(stdout: str, contents: dict) -> list[dict]:
+def _parse_clippy(stdout: str, contents: dict, *, clippy_failed: bool = False) -> list[dict]:
     findings = []
     saw_json = False
     for raw in stdout.splitlines():
@@ -280,6 +286,13 @@ def _parse_clippy(stdout: str, contents: dict) -> list[dict]:
             )
         )
     if stdout.strip() and not saw_json:
+        return None
+    # Exit status 101 is cargo's "failed to complete". A run that ended in
+    # that status without producing any compiler-message JSON is a setup or
+    # build failure, not a clean scan: returning [] would record it as a
+    # successful empty scan, so the parser rejects instead and the caller
+    # records the tool under "failed".
+    if clippy_failed and not saw_json:
         return None
     return findings
 
@@ -400,6 +413,7 @@ TOOL_SPECS = {
         "extensions": (".rs",),
         "cmd": ("clippy", "--message-format=json", "--quiet"),
         "accepted_exit": (0, 101),
+        "package_dirs": True,
         "parser": _parse_clippy,
     },
     "shellcheck": {
@@ -412,10 +426,14 @@ TOOL_SPECS = {
     "gitleaks": {
         "names": ("gitleaks",),
         "extensions": None,
+        # The trailing {files} placeholder carries the scan root: gitleaks
+        # detect --no-git has no file-list mode, and without a source it
+        # scans the whole checkout.
         "cmd": (
             "detect", "--no-git", "--report-format", "json",
-            "--redact", "--report-path={report}",
+            "--redact", "--no-banner", "--report-path={report}", "{files}",
         ),
+        "source_dir": True,
         "accepted_exit": (0, 1),
         "parser": _parse_gitleaks,
         "report_file": True,
@@ -552,7 +570,9 @@ def _filter_extension(files: list[str], extensions) -> list[str]:
     return [f for f in files if os.path.splitext(f)[1].lower() in extensions]
 
 
-def _build_argv(argv_base: list[str], cmd: tuple, args: list[str], report_path: str) -> list[str]:
+def _build_argv(
+    argv_base: list[str], cmd: tuple, args: list[str], report_path: str, *, extra: list[str] | None = None
+) -> list[str]:
     argv = list(argv_base)
     for part in cmd:
         if part in ("{files}", "{packages}"):
@@ -563,6 +583,8 @@ def _build_argv(argv_base: list[str], cmd: tuple, args: list[str], report_path: 
             argv.append(part.replace("{report}", report_path))
         else:
             argv.append(part)
+    for arg in extra or []:
+        argv.append(arg)
     return argv
 
 
@@ -596,18 +618,24 @@ def _make_report_file(spec: dict):
 
 
 def _run_tool(
-    spec: dict, argv: list[str], root: str, files: list[str], timeout_seconds: float, name: str
+    spec: dict,
+    argv: list[str],
+    root: str,
+    files: list[str],
+    timeout_seconds: float,
+    name: str,
+    cwd: str | None = None,
 ):
     label = _spec_label(name, spec)
     report_path, setup_failure = _make_report_file(spec)
     if setup_failure is not None:
-        return None, {"tool": label, **setup_failure}
+        return None, {"tool": label, **setup_failure}, None
     try:
         command = _build_argv(argv, spec["cmd"], files[:MAX_FILES_PER_TOOL], report_path)
         try:
             proc = subprocess.Popen(
                 command,
-                cwd=root,
+                cwd=cwd or root,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
                 text=True,
@@ -616,7 +644,7 @@ def _run_tool(
                 start_new_session=True,
             )
         except OSError:
-            return None, {"tool": label, "reason": "spawn"}
+            return None, {"tool": label, "reason": "spawn"}, None
         try:
             stdout, stderr = proc.communicate(timeout=timeout_seconds)
         except subprocess.TimeoutExpired:
@@ -626,9 +654,9 @@ def _run_tool(
                 proc.communicate(timeout=5)
             except (subprocess.TimeoutExpired, OSError, ValueError):
                 pass
-            return None, {"tool": label, "reason": "timeout"}
+            return None, {"tool": label, "reason": "timeout"}, None
         if proc.returncode not in spec["accepted_exit"]:
-            return None, {"tool": label, "reason": "exit"}
+            return None, {"tool": label, "reason": "exit"}, None
         output = stdout
         if spec.get("stream") == "stderr":
             output = stderr
@@ -637,8 +665,11 @@ def _run_tool(
                 with open(report_path, encoding="utf-8", errors="replace") as report:
                     output = report.read()
             except OSError:
-                return None, {"tool": label, "reason": "report"}
-        return output, None
+                return None, {"tool": label, "reason": "report"}, None
+        # An accepted-but-failing exit status (cargo clippy uses 101 for
+        # "failed to complete") must reach the parser: without it a failed
+        # setup looks like a clean scan with zero findings.
+        return output, None, proc.returncode
     finally:
         if report_path:
             try:
@@ -668,6 +699,26 @@ def _package_dirs(files: list[str], root: str) -> list[str]:
             seen.add(arg)
             dirs.append(arg)
     return dirs or ["."]
+
+
+def _owning_marker_dir(path: str, root: str, marker: str) -> str:
+    """Directory (repo-relative) of the nearest ancestor holding *marker*."""
+    current = posixpath.dirname(path) or "."
+    while True:
+        if os.path.isfile(os.path.join(root, current, marker)):
+            return current
+        if current in (".", ""):
+            return "."
+        current = posixpath.dirname(current) or "."
+
+
+_MARKER_DIRS = {
+    "govet": "go.mod",
+    "clippy": "Cargo.toml",
+}
+
+
+
 
 
 def run_static_analysis(
@@ -715,23 +766,74 @@ def run_static_analysis(
         if not scoped:
             continue
         ran.append(name)
-        args = _package_dirs(scoped, root) if spec.get("package_dirs") else scoped
-        output, failure = _run_tool(spec, argv, root, args, timeout_seconds, name)
-        if failure is not None:
-            failed.append(failure)
-            continue
-        try:
-            parsed = spec["parser"](output, contents)
-        except Exception:
-            parsed = None
-        if parsed is None:
-            failed.append({"tool": _spec_label(name, spec), "reason": "parse"})
-            continue
-        for finding in parsed:
-            finding["file"] = _relativize(finding.get("file", ""), root)
-            if finding["file"] not in changed_set:
+        # One invocation per invocation unit. Tools whose scope is a single
+        # directory (gitleaks with --source, go vet / cargo clippy with the
+        # owning module or manifest directory) run once per unit so a
+        # checkout with several modules or a scan of the whole checkout for
+        # one changed file does not produce silently wrong results.
+        if spec.get("source_dir"):
+            # One run per changed directory keeps gitleaks from scanning the
+            # whole checkout for a one-file review; findings outside the
+            # changed set are dropped below anyway.
+            dirs = _package_dirs(scoped, root)
+        elif spec.get("package_dirs") and name in _MARKER_DIRS:
+            # One run per owning module / workspace manifest directory: Go
+            # resolves the active module from the working directory, and
+            # Cargo selects packages from the manifest at or above the
+            # invocation directory, so a multi-module checkout needs one
+            # run per module or child packages are silently unreviewed.
+            marker = _MARKER_DIRS[name]
+            units: dict[str, list[str]] = {}
+            for path in scoped:
+                marker_dir = _owning_marker_dir(path, root, marker)
+                units.setdefault(marker_dir, []).append(path)
+            dirs = sorted(units)
+        else:
+            dirs = [None]
+        for rel_dir in dirs:
+            cwd = os.path.normpath(os.path.join(root, rel_dir)) if rel_dir else root
+            if spec.get("source_dir"):
+                # The scan root is the trailing positional (gitleaks has no
+                # file-list mode).
+                args = [rel_dir or "."]
+            elif spec.get("package_dirs") and name in _MARKER_DIRS:
+                args = sorted(
+                    {
+                        (
+                            "."
+                            if posixpath.dirname(path) in ("", ".")
+                            else "./"
+                            + posixpath.relpath(posixpath.dirname(path), rel_dir)
+                        )
+                        for path in scoped
+                        if _owning_marker_dir(path, root, _MARKER_DIRS[name]) == rel_dir
+                    }
+                )
+            else:
+                args = scoped
+            output, failure, returncode = _run_tool(
+                spec, argv, root, args, timeout_seconds, name, cwd=cwd
+            )
+            if failure is not None:
+                failed.append(failure)
                 continue
-            findings.append(finding)
+            try:
+                if name == "clippy":
+                    parsed = spec["parser"](
+                        output, contents, clippy_failed=returncode == 101
+                    )
+                else:
+                    parsed = spec["parser"](output, contents)
+            except Exception:
+                parsed = None
+            if parsed is None:
+                failed.append({"tool": _spec_label(name, spec), "reason": "parse"})
+                continue
+            for finding in parsed:
+                finding["file"] = _relativize(finding.get("file", ""), root)
+                if finding["file"] not in changed_set:
+                    continue
+                findings.append(finding)
 
     findings, deduped = dedupe_findings(findings)
     findings, suppressed = suppress_by_diff_proximity(findings, added_lines, proximity)
