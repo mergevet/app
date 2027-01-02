@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-unexpected-selector-returns-nil-header",
+  "bank": "production",
+  "language": "Go",
+  "class": "unexpected-selector-returns-nil-header",
+  "category": "security",
+  "trigger": "block header request key has unknown selector byte",
+  "guard_missing": "selector switch lacks else returning explicit error",
+  "root_cause": "selector switch lacks else returning explicit error",
+  "example": "caller dereferences nil header after lookup",
+  "fix_example": "Ensure selector switch lacks else returning explicit error",
+  "trap": "selectors only ever contain the two known constants",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "zen-eth/shisui",
+    "pr_number": 122,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/zen-eth/shisui/pull/122#discussion_r2051413229 at history/history_network.go:165.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "http-header-trust"
+    ]
+  }
+}

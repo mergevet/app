@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cancelled-unmount-skips-luks-close",
+  "bank": "production",
+  "language": "Go",
+  "class": "cancelled-unmount-skips-luks-close",
+  "category": "resource-lifecycle",
+  "trigger": "context cancelled while checking whether source is luks mapping",
+  "guard_missing": "context canceled error returned before cryptsetup close runs",
+  "root_cause": "context canceled error returned before cryptsetup close runs",
+  "example": "run luks close with non-cancellable context during unmount cleanup",
+  "fix_example": "Ensure context canceled error returned before cryptsetup close runs",
+  "trap": "unmount always runs with live context that never cancels early",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "cloudscale-ch/csi-cloudscale",
+    "pr_number": 174,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by alakae (NOASSERTION); verbatim comment not stored. Source: https://github.com/cloudscale-ch/csi-cloudscale/pull/174#discussion_r3959094231 at driver/mounter.go:309.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

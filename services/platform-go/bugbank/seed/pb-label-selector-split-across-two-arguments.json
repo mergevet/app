@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-label-selector-split-across-two-arguments",
+  "bank": "production",
+  "language": "Python",
+  "class": "label-selector-split-across-two-arguments",
+  "category": "concurrency",
+  "trigger": "gateway_service runs kubectl list with label selector",
+  "guard_missing": "selector passed as two argv items with trailing comma",
+  "root_cause": "selector passed as two argv items with trailing comma",
+  "example": "gateway service discovery fails parsing extra positional argument",
+  "fix_example": "Ensure selector passed as two argv items with trailing comma",
+  "trap": "kubectl joins adjacent arguments into one selector",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kyverno/kyverno-authz",
+    "pr_number": 249,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kyverno/kyverno-authz/pull/249#discussion_r4487365360 at examples/agentrouter/client/demo.py:88.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

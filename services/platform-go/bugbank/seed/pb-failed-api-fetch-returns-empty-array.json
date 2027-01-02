@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-api-fetch-returns-empty-array",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "failed-api-fetch-returns-empty-array",
+  "category": "api-contract",
+  "trigger": "backend API responds with non-200 error status",
+  "guard_missing": "error response mapped to empty list without propagating failure",
+  "root_cause": "error response mapped to empty list without propagating failure",
+  "example": "throw or return error when fetch response is not ok",
+  "fix_example": "Ensure error response mapped to empty list without propagating failure",
+  "trap": "empty list is legitimate success response for no records",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hackclub/aces",
+    "pr_number": 26,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/hackclub/aces/pull/26#discussion_r2646136543 at src/app/dashboard/page.tsx:43. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/hackclub/aces/pull/14#discussion_r2476300869 at src/pages/api/rsvp.ts:22. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/hackclub/aces/pull/13#discussion_r2465742375 at src/pages/api/git.tsx:12.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

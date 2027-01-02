@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-subdomain-created-without-matching-parent",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "subdomain-created-without-matching-parent",
+  "category": "error-handling",
+  "trigger": "parent domain missing or cased differently",
+  "guard_missing": "update result ignored so unmatched parent still succeeds",
+  "root_cause": "update result ignored so unmatched parent still succeeds",
+  "example": "orphaned subdomain link created silently on missing parent",
+  "fix_example": "Ensure update result ignored so unmatched parent still succeeds",
+  "trap": "parent domain lookup always matches one document",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kubeet-labs/ambitwin-backend",
+    "pr_number": 292,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/kubeet-labs/ambitwin-backend/pull/292#discussion_r3508901878 at server/auth-service/src/services/domain.ts:136.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

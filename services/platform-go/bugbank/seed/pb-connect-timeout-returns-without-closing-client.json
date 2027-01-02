@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-connect-timeout-returns-without-closing-client",
+  "bank": "production",
+  "language": "Go",
+  "class": "connect-timeout-returns-without-closing-client",
+  "category": "concurrency",
+  "trigger": "connect timeout fires while waiting for client ready state",
+  "guard_missing": "error return path skips closing already-connected socket client",
+  "root_cause": "error return path skips closing already-connected socket client",
+  "example": "close socket client before returning connect timeout error",
+  "fix_example": "Ensure error return path skips closing already-connected socket client",
+  "trap": "client not yet connected so nothing allocated to close",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "breml/go-uptime-kuma-client",
+    "pr_number": 272,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/breml/go-uptime-kuma-client/pull/272#discussion_r3213805082 at client.go:617.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

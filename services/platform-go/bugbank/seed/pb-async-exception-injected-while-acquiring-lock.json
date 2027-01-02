@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-async-exception-injected-while-acquiring-lock",
+  "bank": "production",
+  "language": "Python",
+  "class": "async-exception-injected-while-acquiring-lock",
+  "category": "security",
+  "trigger": "asynchronous exception injected into thread acquiring lock",
+  "guard_missing": "with block interrupt before try finally release registration",
+  "root_cause": "with block interrupt before try finally release registration",
+  "example": "lock stays held after injected exception and later acquires deadlock",
+  "fix_example": "Ensure with block interrupt before try finally release registration",
+  "trap": "injected exceptions only delivered at safe checkpoints outside context manager",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "discuss.python.org",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (discuss.python.org); verbatim page text not stored. Source: https://discuss.python.org/t/is-there-a-safe-way-to-use-pythreadstate-setasyncexc-without-causing-deadlocks/106637/3.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "python"
+    ]
+  }
+}

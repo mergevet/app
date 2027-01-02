@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-ready-allowed-directly-from-starting-state",
+  "bank": "production",
+  "language": "Go",
+  "class": "ready-allowed-directly-from-starting-state",
+  "category": "error-handling",
+  "trigger": "Refresh called before initial sync completes",
+  "guard_missing": "transition table permits Starting to Ready without Syncing",
+  "root_cause": "transition table permits Starting to Ready without Syncing",
+  "example": "server reports serving before policies finished loading",
+  "fix_example": "Ensure transition table permits Starting to Ready without Syncing",
+  "trap": "Ready is only reachable through the Syncing state",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kyverno/kyverno-authz",
+    "pr_number": 259,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kyverno/kyverno-authz/pull/259#discussion_r4733125526 at pkg/state/state.go:107.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

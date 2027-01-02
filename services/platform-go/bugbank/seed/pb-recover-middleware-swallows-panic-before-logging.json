@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-recover-middleware-swallows-panic-before-logging",
+  "bank": "production",
+  "language": "Go",
+  "class": "recover-middleware-swallows-panic-before-logging",
+  "category": "concurrency",
+  "trigger": "panic recovery middleware placed inside request logging middleware",
+  "guard_missing": "logger runs before recovery handles panic so status unlogged",
+  "root_cause": "logger runs before recovery handles panic so status unlogged",
+  "example": "ghost 500 responses logged without request id or panic error",
+  "fix_example": "Ensure logger runs before recovery handles panic so status unlogged",
+  "trap": "panic recovered at outermost middleware layer before logger runs",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "www.web-developpeur.com",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (www.web-developpeur.com); verbatim page text not stored. Source: https://www.web-developpeur.com/en/blog/go-middleware-best-practices-production.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "go"
+    ]
+  }
+}

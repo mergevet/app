@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-default-hides-missing-production-config",
+  "bank": "production",
+  "language": "Python",
+  "class": "empty-default-hides-missing-production-config",
+  "category": "error-handling",
+  "trigger": "production deploy omits aws bucket name from config",
+  "guard_missing": "env default empty string accepted without startup check",
+  "root_cause": "env default empty string accepted without startup check",
+  "example": "uploads fail only when feature used",
+  "fix_example": "Ensure env default empty string accepted without startup check",
+  "trap": "terraform always supplies the bucket name",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "zagaran/sample-django-app",
+    "pr_number": 48,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gracewhitney (MIT); verbatim comment not stored. Source: https://github.com/zagaran/sample-django-app/pull/48#discussion_r3125061851 at config/settings.py:59. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/for-real-labs/brickbuilder-ai/pull/174#discussion_r4160999545 at backend/src/mcp_server.py:80.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

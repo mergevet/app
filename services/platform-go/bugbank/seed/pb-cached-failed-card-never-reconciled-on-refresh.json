@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cached-failed-card-never-reconciled-on-refresh",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "cached-failed-card-never-reconciled-on-refresh",
+  "category": "data-integrity",
+  "trigger": "failed build resumed and completed in another browser",
+  "guard_missing": "refresh only rechecks active or preview-pending cached rows",
+  "root_cause": "refresh only rechecks active or preview-pending cached rows",
+  "example": "browser keeps old failure and Resume button forever",
+  "fix_example": "Ensure refresh only rechecks active or preview-pending cached rows",
+  "trap": "failed cards are always reconciled against latest revision",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "for-real-labs/brickbuilder-ai",
+    "pr_number": 189,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/for-real-labs/brickbuilder-ai/pull/189#discussion_r4180454344 at frontend/src/hooks/useGenerationActivity.ts:28.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

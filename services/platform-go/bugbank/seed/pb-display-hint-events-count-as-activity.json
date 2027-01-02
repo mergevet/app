@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-display-hint-events-count-as-activity",
+  "bank": "production",
+  "language": "Go",
+  "class": "display-hint-events-count-as-activity",
+  "category": "ui-state",
+  "trigger": "event carries display hint while activity check runs",
+  "guard_missing": "removed hint exclusion makes hint events count as genuine activity",
+  "root_cause": "removed hint exclusion makes hint events count as genuine activity",
+  "example": "restore early return for events with non-empty display hint",
+  "fix_example": "Ensure removed hint exclusion makes hint events count as genuine activity",
+  "trap": "display hint events intentionally count after contract update",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "goadesign/goa-ai",
+    "pr_number": 531,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by NeenuAVarghese (MIT); verbatim comment not stored. Source: https://github.com/goadesign/goa-ai/pull/531#discussion_r4777618196 at runtime/agent/runtime/hook_activity.go:943.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

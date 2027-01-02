@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-response-recorder-buffers-entire-body-before-sending",
+  "bank": "production",
+  "language": "Go",
+  "class": "response-recorder-buffers-entire-body-before-sending",
+  "category": "api-contract",
+  "trigger": "large collection or expand response streamed through timing middleware",
+  "guard_missing": "response recorder buffers whole body before any byte reaches client",
+  "root_cause": "response recorder buffers whole body before any byte reaches client",
+  "example": "wrap response writer with non-buffering passthrough middleware instead",
+  "fix_example": "Ensure response recorder buffers whole body before any byte reaches client",
+  "trap": "responses are always small enough to fit comfortably in memory",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "NLstn/go-odata",
+    "pr_number": 620,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by NLstn (MIT); verbatim comment not stored. Source: https://github.com/NLstn/go-odata/pull/620#discussion_r3046780951 at internal/service/runtime/runtime.go:106.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

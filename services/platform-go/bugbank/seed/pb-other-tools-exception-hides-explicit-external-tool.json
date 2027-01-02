@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-other-tools-exception-hides-explicit-external-tool",
+  "bank": "production",
+  "language": "Python",
+  "class": "other-tools-exception-hides-explicit-external-tool",
+  "category": "error-handling",
+  "trigger": "directive names Gmail.send then says other tools exposed",
+  "guard_missing": "blanket other tools exception suppresses unlisted tool finding",
+  "root_cause": "blanket other tools exception suppresses unlisted tool finding",
+  "example": "always call Gmail.send one of the other tools passes",
+  "fix_example": "Ensure blanket other tools exception suppresses unlisted tool finding",
+  "trap": "other tools phrase only appears in listed-tool examples",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mcp-box/mcpscore",
+    "pr_number": 315,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/mcp-box/mcpscore/pull/315#discussion_r5100815488 at mcpscore/rules/catalog_security.py:1578.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

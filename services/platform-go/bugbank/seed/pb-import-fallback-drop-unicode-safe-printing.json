@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-import-fallback-drop-unicode-safe-printing",
+  "bank": "production",
+  "language": "Python",
+  "class": "import-fallback-drop-unicode-safe-printing",
+  "category": "api-contract",
+  "trigger": "standalone script run in cp1252 console hits import error fallback",
+  "guard_missing": "fallback raw print and emoji raise unicode encode error",
+  "root_cause": "fallback raw print and emoji raise unicode encode error",
+  "example": "implement minimal fallback catching unicode encode error with ascii icon",
+  "fix_example": "Ensure fallback raw print and emoji raise unicode encode error",
+  "trap": "script always imported as package so fallback never executes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "HenriquesLab/rxiv-maker",
+    "pr_number": 296,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/HenriquesLab/rxiv-maker/pull/296#discussion_r2986673245 at src/rxiv_maker/engines/operations/generate_docs.py:24. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/HenriquesLab/rxiv-maker/pull/296#discussion_r2986673333 at src/rxiv_maker/utils/dependency_checker.py:305. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/HenriquesLab/rxiv-maker/pull/296#discussion_r2986673284 at src/rxiv_maker/utils/citation_utils.py:139.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

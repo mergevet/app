@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-numeric-input-validated-only-for-emptiness",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "numeric-input-validated-only-for-emptiness",
+  "category": "api-contract",
+  "trigger": "user enters non-numeric coordinate in edit dialog",
+  "guard_missing": "empty string check accepts text then parse yields nan sent to api",
+  "root_cause": "empty string check accepts text then parse yields nan sent to api",
+  "example": "validate coordinates parse to finite numbers before converting",
+  "fix_example": "Ensure empty string check accepts text then parse yields nan sent to api",
+  "trap": "form input type number blocks non-numeric text before submit",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SilkePilon/StorageBot",
+    "pr_number": 13,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/SilkePilon/StorageBot/pull/13#discussion_r2683812549 at frontend/components/edit-storage-dialog.tsx:77. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/candiedoperation/PeoplePortalUI/pull/32#discussion_r3383997171 at src/pages/ExecStats.tsx:187.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

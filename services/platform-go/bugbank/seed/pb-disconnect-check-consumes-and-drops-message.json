@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-disconnect-check-consumes-and-drops-message",
+  "bank": "production",
+  "language": "Rust",
+  "class": "disconnect-check-consumes-and-drops-message",
+  "category": "error-handling",
+  "trigger": "message arrives between try_iter collect and empty check",
+  "guard_missing": "try_recv called only to detect disconnected sender",
+  "root_cause": "try_recv called only to detect disconnected sender",
+  "example": "completion suggestion silently lost from overlay",
+  "fix_example": "Ensure try_recv called only to detect disconnected sender",
+  "trap": "channel never receives between collect and check",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jbabin91/autocomplete-rs",
+    "pr_number": 38,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/jbabin91/autocomplete-rs/pull/38#discussion_r2785875090 at src/overlay/app.rs:211.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

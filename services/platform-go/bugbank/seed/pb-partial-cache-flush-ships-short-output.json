@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-partial-cache-flush-ships-short-output",
+  "bank": "production",
+  "language": "Rust",
+  "class": "partial-cache-flush-ships-short-output",
+  "category": "data-integrity",
+  "trigger": "bank has unrooted writes when cache flush runs",
+  "guard_missing": "documented precondition unenforced and no post-flush cache check",
+  "root_cause": "documented precondition unenforced and no post-flush cache check",
+  "example": "stakes json missing accounts but pipeline treats complete",
+  "fix_example": "Ensure documented precondition unenforced and no post-flush cache check",
+  "trap": "accounts cache only ever holds rooted slots",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "marinade-finance/solana-snapshot-parser",
+    "pr_number": 46,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ochaloup (unknown); verbatim comment not stored. Source: https://github.com/marinade-finance/solana-snapshot-parser/pull/46#discussion_r3807722056 at snapshot-parser/src/account_scan.rs:31.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

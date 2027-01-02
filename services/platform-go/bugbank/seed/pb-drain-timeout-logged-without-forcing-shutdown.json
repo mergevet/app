@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-drain-timeout-logged-without-forcing-shutdown",
+  "bank": "production",
+  "language": "Rust",
+  "class": "drain-timeout-logged-without-forcing-shutdown",
+  "category": "concurrency",
+  "trigger": "in-flight requests exceed drain timeout",
+  "guard_missing": "timeout branch returns ok without closing listener",
+  "root_cause": "timeout branch returns ok without closing listener",
+  "example": "server logs closing listener but keeps serving",
+  "fix_example": "Ensure timeout branch returns ok without closing listener",
+  "trap": "dropping guard closes the listener automatically",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "subsquid/sqd-portal",
+    "pr_number": 113,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/subsquid/sqd-portal/pull/113#discussion_r3309327695 at src/http_server.rs:219.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-bulk-writer-goroutine-leaks-without-close",
+  "bank": "production",
+  "language": "Go",
+  "class": "bulk-writer-goroutine-leaks-without-close",
+  "category": "resource-lifecycle",
+  "trigger": "caller abandons bulk writer without calling Close",
+  "guard_missing": "background receive goroutine blocks forever with no cancellation",
+  "root_cause": "background receive goroutine blocks forever with no cancellation",
+  "example": "tie receive loop lifetime to context and ensure Close always cancels",
+  "fix_example": "Ensure background receive goroutine blocks forever with no cancellation",
+  "trap": "goroutine exits on context cancellation even when Close omitted",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GreptimeTeam/greptimedb-ingester-go",
+    "pr_number": 98,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/GreptimeTeam/greptimedb-ingester-go/pull/98#discussion_r2973952938 at bulk/bulk.go:85.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

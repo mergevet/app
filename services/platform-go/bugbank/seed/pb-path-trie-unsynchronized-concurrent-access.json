@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-path-trie-unsynchronized-concurrent-access",
+  "bank": "production",
+  "language": "Go",
+  "class": "path-trie-unsynchronized-concurrent-access",
+  "category": "concurrency",
+  "trigger": "concurrent requests search trie while purge inserts",
+  "guard_missing": "trie root mutated with no mutex protection",
+  "root_cause": "trie root mutated with no mutex protection",
+  "example": "data race crashes or corrupts path trie under load",
+  "fix_example": "Ensure trie root mutated with no mutex protection",
+  "trap": "purge operations run only during maintenance window",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "omalloc/tavern",
+    "pr_number": 33,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/omalloc/tavern/pull/33#discussion_r2703023592 at pkg/pathtrie/pathtrie.go:25.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

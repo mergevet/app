@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shared-lock-probe-fails-starting-coordinator",
+  "bank": "production",
+  "language": "Python",
+  "class": "shared-lock-probe-fails-starting-coordinator",
+  "category": "concurrency",
+  "trigger": "status probe takes shared lock while coordinator tries exclusive lock",
+  "guard_missing": "brief lock handoff causes coordinator ownership check to fail",
+  "root_cause": "brief lock handoff causes coordinator ownership check to fail",
+  "example": "retry ownership check or probe without holding blocking lock",
+  "fix_example": "Ensure brief lock handoff causes coordinator ownership check to fail",
+  "trap": "lock acquisition retries until timeout so transient probe harmless",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bgaldino/rlm-base-dev",
+    "pr_number": 1477,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by samcheck (Apache-2.0); verbatim comment not stored. Source: https://github.com/bgaldino/rlm-base-dev/pull/1477#discussion_r5099808669 at scripts/build_harness/isolated/launcher.py:85.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

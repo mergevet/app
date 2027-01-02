@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-relation-create-races-entity-delete",
+  "bank": "production",
+  "language": "Go",
+  "class": "relation-create-races-entity-delete",
+  "category": "concurrency",
+  "trigger": "entity deleted while relation referencing it is created",
+  "guard_missing": "relation create does not re-check entity existence atomically",
+  "root_cause": "relation create does not re-check entity existence atomically",
+  "example": "stored relation points at deleted source entity",
+  "fix_example": "Ensure relation create does re-check entity existence atomically",
+  "trap": "entities are deleted only after all relations are removed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "onosproject/onos-topo",
+    "pr_number": 260,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tomikazi (unknown); verbatim comment not stored. Source: https://github.com/onosproject/onos-topo/pull/260#discussion_r683009092 at pkg/store/store.go:159.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

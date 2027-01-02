@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-counter-shows-one-of-zero-when-empty",
+  "bank": "production",
+  "language": "Rust",
+  "class": "counter-shows-one-of-zero-when-empty",
+  "category": "data-integrity",
+  "trigger": "files tab rendered with zero files loaded",
+  "guard_missing": "index plus one displayed without checking total zero",
+  "root_cause": "index plus one displayed without checking total zero",
+  "example": "title reads Files (1/0) on empty list",
+  "fix_example": "Ensure index plus one displayed without checking total zero",
+  "trap": "list state index is only used when files exist",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "glitchySid/noentropy",
+    "pr_number": 22,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/glitchySid/noentropy/pull/22#discussion_r2724454494 at src/tui/ui.rs:101.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

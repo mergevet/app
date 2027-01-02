@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-netted-opening-amount-overwrites-debit-side",
+  "bank": "production",
+  "language": "Python",
+  "class": "netted-opening-amount-overwrites-debit-side",
+  "category": "resource-lifecycle",
+  "trigger": "account has debit and credit opening lines",
+  "guard_missing": "display nets sides but save applies to debit first",
+  "root_cause": "display nets sides but save applies to debit first",
+  "example": "valid debit 100 replaced by netted 50 on save",
+  "fix_example": "Ensure display nets sides but save applies to debit first",
+  "trap": "opening lines only exist on one side per account",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ingadhoc/odoo-argentina-ee",
+    "pr_number": 1127,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by cav-adhoc (unknown); verbatim comment not stored. Source: https://github.com/ingadhoc/odoo-argentina-ee/pull/1127#discussion_r3758744872 at account_balance_import/models/account_account.py:37.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

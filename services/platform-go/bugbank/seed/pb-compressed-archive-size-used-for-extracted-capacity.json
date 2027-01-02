@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-compressed-archive-size-used-for-extracted-capacity",
+  "bank": "production",
+  "language": "Go",
+  "class": "compressed-archive-size-used-for-extracted-capacity",
+  "category": "error-handling",
+  "trigger": "deflate compressed snapshot archive with high ratio",
+  "guard_missing": "object size measures compressed zip entries only",
+  "root_cause": "object size measures compressed zip entries only",
+  "example": "five gigabyte archive expanding to fifty gigabyte fails extraction",
+  "fix_example": "Ensure object size measures compressed zip entries only",
+  "trap": "zip compression ratio stays near one",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shopware/shopware-operator",
+    "pr_number": 317,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/shopware/shopware-operator/pull/317#discussion_r4784609249 at internal/snapshot/precheck.go:123. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/shopware/shopware-operator/pull/286#discussion_r4453352947 at internal/snapshot/archive.go:93.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

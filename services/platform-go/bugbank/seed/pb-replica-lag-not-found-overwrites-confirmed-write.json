@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-replica-lag-not-found-overwrites-confirmed-write",
+  "bank": "production",
+  "language": "Go",
+  "class": "replica-lag-not-found-overwrites-confirmed-write",
+  "category": "error-handling",
+  "trigger": "two resources same org created sequentially in one run",
+  "guard_missing": "create checks read replica instead of confirmed writes",
+  "root_cause": "create checks read replica instead of confirmed writes",
+  "example": "second create overwrites SSO activated by first resource",
+  "fix_example": "Ensure create checks read replica instead of confirmed writes",
+  "trap": "mutex guarantees replica reads see the prior write",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "coreweave/terraform-provider-coreweave",
+    "pr_number": 593,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/coreweave/terraform-provider-coreweave/pull/593#discussion_r4864442911 at coreweave/iam/resource_idp_config.go:543.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

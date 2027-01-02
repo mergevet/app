@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cancel-control-missing-during-save-polling",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "cancel-control-missing-during-save-polling",
+  "category": "concurrency",
+  "trigger": "voxel save or resize sets polling while not generation loading",
+  "guard_missing": "cancel action rendered only inside generation loading branch",
+  "root_cause": "cancel action rendered only inside generation loading branch",
+  "example": "user must reload page to cancel save or resize job",
+  "fix_example": "Ensure cancel action rendered only inside generation loading branch",
+  "trap": "save and resize never set polling with loading false",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "for-real-labs/brickbuilder-ai",
+    "pr_number": 159,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/for-real-labs/brickbuilder-ai/pull/159#discussion_r4151584346 at frontend/src/pages/GeneratedModel.tsx:1825.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

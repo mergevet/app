@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-workflow-loop-missing-iteration-limit",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "workflow-loop-missing-iteration-limit",
+  "category": "error-handling",
+  "trigger": "workflow definition contains circular dependency or unbounded loop",
+  "guard_missing": "executor has no step or depth limit to terminate loop",
+  "root_cause": "executor has no step or depth limit to terminate loop",
+  "example": "enforce maximum step count or recursion depth with timeout",
+  "fix_example": "Ensure executor has no step or depth limit to terminate loop",
+  "trap": "validated acyclic DAG with bounded node count before execution",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SilkePilon/StorageBot",
+    "pr_number": 7,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/SilkePilon/StorageBot/pull/7#discussion_r2682032790 at backend/src/workflows/WorkflowEngine.ts:609.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

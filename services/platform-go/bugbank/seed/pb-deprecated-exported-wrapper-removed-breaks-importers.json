@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-deprecated-exported-wrapper-removed-breaks-importers",
+  "bank": "production",
+  "language": "Go",
+  "class": "deprecated-exported-wrapper-removed-breaks-importers",
+  "category": "error-handling",
+  "trigger": "downstream module still calls deprecated Backup wrapper",
+  "guard_missing": "compatibility wrapper deleted in same change without deprecation cycle",
+  "root_cause": "compatibility wrapper deleted in same change without deprecation cycle",
+  "example": "dependent Go module fails to compile after update",
+  "fix_example": "Ensure compatibility wrapper deleted in same change without deprecation cycle",
+  "trap": "no downstream callers exist outside this repository",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "krkn-chaos/krknctl",
+    "pr_number": 198,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tsebastiani (Apache-2.0); verbatim comment not stored. Source: https://github.com/krkn-chaos/krknctl/pull/198#discussion_r4914870895 at pkg/backup/backup.go:186.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

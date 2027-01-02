@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-manual-module-path-parsing-misses-edge-cases",
+  "bank": "production",
+  "language": "Go",
+  "class": "manual-module-path-parsing-misses-edge-cases",
+  "category": "error-handling",
+  "trigger": "module path has gopkg.in suffix or v001-like version",
+  "guard_missing": "user agent name parsed by hand instead of module.SplitPathVersion",
+  "root_cause": "user agent name parsed by hand instead of module.SplitPathVersion",
+  "example": "wrong user agent name reported for gopkg.in modules",
+  "fix_example": "Ensure user agent name parsed by hand instead of module.SplitPathVersion",
+  "trap": "module paths always end with canonical major version suffix",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "palantir/conjure-go-runtime",
+    "pr_number": 1001,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nmiyake (Apache-2.0); verbatim comment not stored. Source: https://github.com/palantir/conjure-go-runtime/pull/1001#discussion_r4190192879 at conjure-go-client/httpclient/default_user_agent.go:57.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

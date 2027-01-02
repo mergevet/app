@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unchecked-marshal-error-corrupts-computed-size",
+  "bank": "production",
+  "language": "Go",
+  "class": "unchecked-marshal-error-corrupts-computed-size",
+  "category": "api-contract",
+  "trigger": "BSON marshal fails while computing serialized query size",
+  "guard_missing": "marshal error discarded and length from failed buffer used",
+  "root_cause": "marshal error discarded and length from failed buffer used",
+  "example": "check MarshalBinary error and propagate before computing size",
+  "fix_example": "Ensure marshal error discarded and length from failed buffer used",
+  "trap": "marshal cannot fail because value is fixed struct with primitive fields",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "FerretDB/wire",
+    "pr_number": 140,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/FerretDB/wire/pull/140#discussion_r2189545899 at op_query.go:144. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/FerretDB/wire/pull/140#discussion_r2189545913 at op_msg.go:203.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

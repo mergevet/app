@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-turn-cancellation-leaves-subprocess-running",
+  "bank": "production",
+  "language": "Python",
+  "class": "turn-cancellation-leaves-subprocess-running",
+  "category": "resource-lifecycle",
+  "trigger": "Nova turn cancelled while worker thread runs subprocess",
+  "guard_missing": "await cancellation does not stop thread or terminate subprocess",
+  "root_cause": "await cancellation does not stop thread or terminate subprocess",
+  "example": "track subprocess handle and terminate it when turn cancellation occurs",
+  "fix_example": "Ensure await cancellation does stop thread or terminate subprocess",
+  "trap": "subprocess completes quickly and thread daemonized with process exit cleanup",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "for-real-labs/brickbuilder-ai",
+    "pr_number": 238,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/for-real-labs/brickbuilder-ai/pull/238#discussion_r4276821775 at backend/nova-service/instruction_policy.py:65.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

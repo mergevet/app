@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sync-data-leaves-size-undurable",
+  "bank": "production",
+  "language": "Rust",
+  "class": "sync-data-leaves-size-undurable",
+  "category": "concurrency",
+  "trigger": "file extended by write then only sync_data called",
+  "guard_missing": "sync_data leaves file length change undurable until sync_all",
+  "root_cause": "sync_data leaves file length change undurable until sync_all",
+  "example": "power loss reverts appended file size and drops tail data",
+  "fix_example": "Ensure sync_data leaves file length change undurable until sync_all",
+  "trap": "file size was already persisted by an earlier sync_all",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "docs.rs",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (docs.rs); verbatim page text not stored. Source: https://docs.rs/pigeonhole-io/latest/src/pigeonhole_io/sim.rs.html.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "rust"
+    ]
+  }
+}

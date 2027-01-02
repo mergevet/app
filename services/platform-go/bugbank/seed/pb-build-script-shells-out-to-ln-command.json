@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-build-script-shells-out-to-ln-command",
+  "bank": "production",
+  "language": "Rust",
+  "class": "build-script-shells-out-to-ln-command",
+  "category": "ui-state",
+  "trigger": "crate built on windows or minimal container",
+  "guard_missing": "build script spawns ln without checking failure",
+  "root_cause": "build script spawns ln without checking failure",
+  "example": "schema symlink missing and generated code not rebuilt",
+  "fix_example": "Ensure build script spawns ln without checking failure",
+  "trap": "ln exists and supports symlinks on every build host",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "raviqqe/muffy",
+    "pr_number": 773,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/raviqqe/muffy/pull/773#discussion_r2900846043 at validation-macro/build.rs:18.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

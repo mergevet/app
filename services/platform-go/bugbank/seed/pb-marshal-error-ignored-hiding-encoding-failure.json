@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-marshal-error-ignored-hiding-encoding-failure",
+  "bank": "production",
+  "language": "Go",
+  "class": "marshal-error-ignored-hiding-encoding-failure",
+  "category": "api-contract",
+  "trigger": "reply encoding marshal fails while handling database command",
+  "guard_missing": "MarshalBinary error discarded without log or propagation",
+  "root_cause": "MarshalBinary error discarded without log or propagation",
+  "example": "check marshal error and return protocol error or log failure",
+  "fix_example": "Ensure marshalBinary error discarded without log or propagation",
+  "trap": "marshal failure impossible for fixed-shape reply struct",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "FerretDB/wire",
+    "pr_number": 140,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/FerretDB/wire/pull/140#discussion_r2189545879 at op_reply.go:120.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-flush-uses-already-cancelled-context",
+  "bank": "production",
+  "language": "Go",
+  "class": "flush-uses-already-cancelled-context",
+  "category": "concurrency",
+  "trigger": "context cancelled and cleanup flushes pending batch with same context",
+  "guard_missing": "commitBatch takes cancelled context so flush cannot complete",
+  "root_cause": "commitBatch takes cancelled context so flush cannot complete",
+  "example": "use fresh bounded context for cleanup flush after cancellation",
+  "fix_example": "Ensure commitBatch takes cancelled context so flush cannot complete",
+  "trap": "storage client ignores context cancellation for local buffer flush",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "did-method-plc/go-didplc",
+    "pr_number": 24,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/did-method-plc/go-didplc/pull/24#discussion_r2746071123 at replica/validate.go:107.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

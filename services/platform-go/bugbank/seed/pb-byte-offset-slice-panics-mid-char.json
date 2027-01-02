@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-byte-offset-slice-panics-mid-char",
+  "bank": "production",
+  "language": "Rust",
+  "class": "byte-offset-slice-panics-mid-char",
+  "category": "api-contract",
+  "trigger": "untrusted request provides cursor offset inside multibyte UTF-8 char",
+  "guard_missing": "slice index used without checking char boundary causes panic",
+  "root_cause": "slice index used without checking char boundary causes panic",
+  "example": "reject non-char-boundary offsets or floor to boundary before slicing",
+  "fix_example": "Ensure slice index used without checking char boundary causes panic",
+  "trap": "offsets validated as char boundaries before reaching tokenizer",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jbabin91/autocomplete-rs",
+    "pr_number": 39,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/jbabin91/autocomplete-rs/pull/39#discussion_r2785677932 at src/parser/tokenizer.rs:237.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

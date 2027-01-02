@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-service-type-default-breaks-existing-deployments",
+  "bank": "production",
+  "language": "Go",
+  "class": "service-type-default-breaks-existing-deployments",
+  "category": "error-handling",
+  "trigger": "swift proxy created without explicit service type",
+  "guard_missing": "kubebuilder default set to ClusterIP",
+  "root_cause": "kubebuilder default set to ClusterIP",
+  "example": "old load balancer proxy service becomes ClusterIP",
+  "fix_example": "Ensure kubebuilder default set to ClusterIP",
+  "trap": "manifests always specify load balancer service type",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Juniper/contrail-operator",
+    "pr_number": 476,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by kaweue (Apache-2.0); verbatim comment not stored. Source: https://github.com/Juniper/contrail-operator/pull/476#discussion_r535290584 at pkg/apis/contrail/v1alpha1/swiftproxy_types.go:81.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

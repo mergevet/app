@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-io-error-break-treated-as-eof",
+  "bank": "production",
+  "language": "Rust",
+  "class": "io-error-break-treated-as-eof",
+  "category": "error-handling",
+  "trigger": "block device read returns short read or I/O error during object scan",
+  "guard_missing": "error break from loop treated as normal end of object list",
+  "root_cause": "error break from loop treated as normal end of object list",
+  "example": "distinguish clean end from I/O error and reject truncated image",
+  "fix_example": "Ensure error break from loop treated as normal end of object list",
+  "trap": "short read at exact expected boundary is valid end of object map",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "JackDanger/isomage",
+    "pr_number": 23,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/JackDanger/isomage/pull/23#discussion_r3236126179 at src/formats/apfs.rs:211.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

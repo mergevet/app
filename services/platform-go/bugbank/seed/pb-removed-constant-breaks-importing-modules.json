@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-removed-constant-breaks-importing-modules",
+  "bank": "production",
+  "language": "Python",
+  "class": "removed-constant-breaks-importing-modules",
+  "category": "error-handling",
+  "trigger": "module imports BASE_URL_VAR removed from client module",
+  "guard_missing": "constant deleted without updating dependents in credentials sessions",
+  "root_cause": "constant deleted without updating dependents in credentials sessions",
+  "example": "unit job dies on import before any test runs",
+  "fix_example": "Ensure constant deleted without updating dependents in credentials sessions",
+  "trap": "hidden re-exports keep constant available to importers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hcompai/hai-agents-python",
+    "pr_number": 378,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by HCompany-JevgenijZ (MIT); verbatim comment not stored. Source: https://github.com/hcompai/hai-agents-python/pull/378#discussion_r4712033530 at src/hai_agents/client.py:40.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

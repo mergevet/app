@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-git-terminal-prompt-zero-misses-ssh-prompts",
+  "bank": "production",
+  "language": "Python",
+  "class": "git-terminal-prompt-zero-misses-ssh-prompts",
+  "category": "error-handling",
+  "trigger": "ssh submodule needs password passphrase or host key confirmation",
+  "guard_missing": "batch mode unset so ssh still prompts and blocks until timeout",
+  "root_cause": "batch mode unset so ssh still prompts and blocks until timeout",
+  "example": "set GIT_SSH_COMMAND with batch mode while preserving user command",
+  "fix_example": "Ensure batch mode unset so ssh still prompts and blocks until timeout",
+  "trap": "all submodules use https remotes without interactive ssh",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "HenriquesLab/rxiv-maker",
+    "pr_number": 339,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/HenriquesLab/rxiv-maker/pull/339#discussion_r4164949689 at src/rxiv_maker/utils/git_submodules.py:19.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

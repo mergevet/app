@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-validation-decrements-newer-counter",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "stale-validation-decrements-newer-counter",
+  "category": "data-integrity",
+  "trigger": "validation a completes after form reset while b pending",
+  "guard_missing": "stale async run decrements counters belonging to newer validation",
+  "root_cause": "stale async run decrements counters belonging to newer validation",
+  "example": "field reports not validating while new check still pending",
+  "fix_example": "Ensure stale async run decrements counters belonging to newer validation",
+  "trap": "form reset always cancels in-flight validations before counters change",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "source.tanstack.com",
+    "pr_number": 2385,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (source.tanstack.com); verbatim page text not stored. Source: https://source.tanstack.com/@TanStack/form/pull/2385.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "typescript"
+    ]
+  }
+}

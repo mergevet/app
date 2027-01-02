@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-config-migration-breaks-documented-old-format",
+  "bank": "production",
+  "language": "Go",
+  "class": "config-migration-breaks-documented-old-format",
+  "category": "data-integrity",
+  "trigger": "existing service uses documented suspend plus image resource configuration",
+  "guard_missing": "new rollout logic no longer recognizes old configuration form",
+  "root_cause": "new rollout logic no longer recognizes old configuration form",
+  "example": "keep honoring old suspend and image settings or migrate them",
+  "fix_example": "Ensure new rollout logic no longer recognizes old configuration form",
+  "trap": "deprecated configuration explicitly unsupported with validation error",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "platform-mesh/platform-mesh",
+    "pr_number": 908,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mjudeikis-bot (Apache-2.0); verbatim comment not stored. Source: https://github.com/platform-mesh/platform-mesh/pull/908#discussion_r4959271968 at operators/platform-mesh-operator/pkg/subroutines/rollout.go:359.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-second-trigger-drops-first-run-done-callback",
+  "bank": "production",
+  "language": "Python",
+  "class": "second-trigger-drops-first-run-done-callback",
+  "category": "concurrency",
+  "trigger": "new trigger reassigns task before previous done callback runs",
+  "guard_missing": "callback compares captured task identity against reassigned current task",
+  "root_cause": "callback compares captured task identity against reassigned current task",
+  "example": "capture task identity at start or emit done for every success",
+  "fix_example": "Ensure callback compares captured task identity against reassigned current task",
+  "trap": "trigger refuses reentry while a task is running",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jupyrdf/ipyelk",
+    "pr_number": 157,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dfreeman06 (BSD-3-Clause); verbatim comment not stored. Source: https://github.com/jupyrdf/ipyelk/pull/157#discussion_r4016160137 at src/ipyelk/tools/tool.py:217.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

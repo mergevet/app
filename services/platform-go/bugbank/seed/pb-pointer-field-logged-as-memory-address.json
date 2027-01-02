@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pointer-field-logged-as-memory-address",
+  "bank": "production",
+  "language": "Go",
+  "class": "pointer-field-logged-as-memory-address",
+  "category": "api-contract",
+  "trigger": "Postgres details logged with non-null DatabaseQuery pointer",
+  "guard_missing": "formatting prints pointer address instead of dereferenced string value",
+  "root_cause": "formatting prints pointer address instead of dereferenced string value",
+  "example": "dereference pointer in formatMonitor or add custom String rendering query",
+  "fix_example": "Ensure formatting prints pointer address instead of dereferenced string value",
+  "trap": "formatting uses full struct output so both pointer and value visible",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "breml/go-uptime-kuma-client",
+    "pr_number": 292,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/breml/go-uptime-kuma-client/pull/292#discussion_r3269263935 at monitor/monitor_postgres.go:95.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

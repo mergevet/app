@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-invalid-override-falls-back-to-default",
+  "bank": "production",
+  "language": "Go",
+  "class": "invalid-override-falls-back-to-default",
+  "category": "error-handling",
+  "trigger": "user supplies invalid connector override during sign-in",
+  "guard_missing": "override parse failure ignored and configured connector used instead",
+  "root_cause": "override parse failure ignored and configured connector used instead",
+  "example": "reject invalid connector override with explicit error instead of falling back",
+  "fix_example": "Ensure override parse failure ignored and configured connector used instead",
+  "trap": "override optional so unknown connector names intentionally ignored",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "giantswarm/mcp-oauth",
+    "pr_number": 659,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by marians (Apache-2.0); verbatim comment not stored. Source: https://github.com/giantswarm/mcp-oauth/pull/659#discussion_r4465675065 at providers/dex/dex.go:546.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

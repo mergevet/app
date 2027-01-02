@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-iso-reused-when-one-file-matches",
+  "bank": "production",
+  "language": "Python",
+  "class": "stale-iso-reused-when-one-file-matches",
+  "category": "data-integrity",
+  "trigger": "iso exists and only one of user data or network config matches",
+  "guard_missing": "reuse condition uses or between match flags rather than both",
+  "root_cause": "reuse condition uses or between match flags rather than both",
+  "example": "stale cidata iso reused after user data changed",
+  "fix_example": "Ensure reuse condition uses or between match flags rather than both",
+  "trap": "both files always change together so both conditions agree",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nirs/vmnet-helper",
+    "pr_number": 263,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nirs (NOASSERTION); verbatim comment not stored. Source: https://github.com/nirs/vmnet-helper/pull/263#discussion_r3546846917 at testing/cidata.py:71.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

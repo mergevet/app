@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-http-handler-panics-on-malformed-input",
+  "bank": "production",
+  "language": "Go",
+  "class": "http-handler-panics-on-malformed-input",
+  "category": "ui-state",
+  "trigger": "token list request triggers unexpected decoding state",
+  "guard_missing": "handler panics instead of returning internal error",
+  "root_cause": "handler panics instead of returning internal error",
+  "example": "single request crashes handler goroutine",
+  "fix_example": "Ensure handler panics instead of returning internal error",
+  "trap": "http handlers recover panics per request",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gaze-network/gaze-indexer",
+    "pr_number": 38,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Planxnx (GPL-3.0); verbatim comment not stored. Source: https://github.com/gaze-network/gaze-indexer/pull/38#discussion_r1789050352 at modules/runes/api/httphandler/get_token_list.go:109.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

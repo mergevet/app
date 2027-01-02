@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zero-timeout-flag-reinterpreted-differently-per-server",
+  "bank": "production",
+  "language": "Go",
+  "class": "zero-timeout-flag-reinterpreted-differently-per-server",
+  "category": "data-integrity",
+  "trigger": "shared shutdown timeout flag set to zero by configuration",
+  "guard_missing": "http substitutes default while grpc treats zero as unlimited",
+  "root_cause": "http substitutes default while grpc treats zero as unlimited",
+  "example": "reject zero or apply one documented zero-value semantics everywhere",
+  "fix_example": "Ensure http substitutes default while grpc treats zero as unlimited",
+  "trap": "both servers treat zero as the same default timeout",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kyverno/kyverno-authz",
+    "pr_number": 259,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kyverno/kyverno-authz/pull/259#discussion_r4569106188 at pkg/server/http.go:27.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

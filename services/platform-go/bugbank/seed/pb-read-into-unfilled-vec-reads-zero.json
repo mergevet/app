@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-read-into-unfilled-vec-reads-zero",
+  "bank": "production",
+  "language": "Rust",
+  "class": "read-into-unfilled-vec-reads-zero",
+  "category": "error-handling",
+  "trigger": "read called on vec created with with_capacity only",
+  "guard_missing": "read uses vec length zero not its capacity",
+  "root_cause": "read uses vec length zero not its capacity",
+  "example": "read returns ok with zero bytes and buffer stays empty",
+  "fix_example": "Ensure read uses vec length zero its capacity",
+  "trap": "vec length is set before passing to read",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "tensorust.com",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (tensorust.com); verbatim page text not stored. Source: https://tensorust.com/rust/clippy/read_zero_byte_vec.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "rust"
+    ]
+  }
+}

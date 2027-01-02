@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-get-marks-condition-false-not-unknown",
+  "bank": "production",
+  "language": "Go",
+  "class": "failed-get-marks-condition-false-not-unknown",
+  "category": "concurrency",
+  "trigger": "get etcd storage fails before status update",
+  "guard_missing": "error branch sets condition false unconditionally",
+  "root_cause": "error branch sets condition false unconditionally",
+  "example": "unknown state reported as not deployed to users",
+  "fix_example": "Ensure error branch sets condition false unconditionally",
+  "trap": "get failures always mean resource truly absent",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "xmudrii/etcdproxy-controller",
+    "pr_number": 40,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by deads2k (Apache-2.0); verbatim comment not stored. Source: https://github.com/xmudrii/etcdproxy-controller/pull/40#discussion_r200661286 at pkg/controller/etcdproxy/etcdproxy_controller.go:300.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

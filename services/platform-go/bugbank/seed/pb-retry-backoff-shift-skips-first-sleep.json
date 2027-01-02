@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-backoff-shift-skips-first-sleep",
+  "bank": "production",
+  "language": "Go",
+  "class": "retry-backoff-shift-skips-first-sleep",
+  "category": "concurrency",
+  "trigger": "first request failure triggers retry with exponent zero",
+  "guard_missing": "sleep duration computed from one shifted by numFailures",
+  "root_cause": "sleep duration computed from one shifted by numFailures",
+  "example": "first retry fires immediately with zero backoff",
+  "fix_example": "Ensure sleep duration computed from one shifted by numFailures",
+  "trap": "numFailures starts at one on first failure",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "src-d/identity-matching",
+    "pr_number": 40,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by vmarkovtsev (GPL-3.0); verbatim comment not stored. Source: https://github.com/src-d/identity-matching/pull/40#discussion_r312029311 at external/github.go:85.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

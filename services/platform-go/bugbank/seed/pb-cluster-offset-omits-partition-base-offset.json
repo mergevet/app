@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cluster-offset-omits-partition-base-offset",
+  "bank": "production",
+  "language": "Rust",
+  "class": "cluster-offset-omits-partition-base-offset",
+  "category": "api-contract",
+  "trigger": "non-resident ntfs data on volume embedded at nonzero image offset",
+  "guard_missing": "location computed as lcn times cluster size without adding base",
+  "root_cause": "location computed as lcn times cluster size without adding base",
+  "example": "add volume base offset to both resident and non-resident locations",
+  "fix_example": "Ensure location computed as lcn times cluster size without adding base",
+  "trap": "ntfs volume always starts at offset zero of the provided image",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "JackDanger/isomage",
+    "pr_number": 18,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/JackDanger/isomage/pull/18#discussion_r3235914427 at src/formats/ntfs.rs:549.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

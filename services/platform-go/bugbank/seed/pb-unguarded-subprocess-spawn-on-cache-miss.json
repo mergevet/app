@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unguarded-subprocess-spawn-on-cache-miss",
+  "bank": "production",
+  "language": "Python",
+  "class": "unguarded-subprocess-spawn-on-cache-miss",
+  "category": "data-integrity",
+  "trigger": "concurrent cache misses hit long timeout export endpoint",
+  "guard_missing": "no concurrency bound or request coalescing around subprocess",
+  "root_cause": "no concurrency bound or request coalescing around subprocess",
+  "example": "many geometry processes exhaust CPU memory and thread pool",
+  "fix_example": "Add concurrency bound or request coalescing around subprocess",
+  "trap": "cache misses are coalesced before spawning subprocesses",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "for-real-labs/brickbuilder-ai",
+    "pr_number": 232,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/for-real-labs/brickbuilder-ai/pull/232#discussion_r4248495431 at backend/nova-service/gateway.py:435.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

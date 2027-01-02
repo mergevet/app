@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-removed-omitempty-changes-json-payload-shape",
+  "bank": "production",
+  "language": "Go",
+  "class": "removed-omitempty-changes-json-payload-shape",
+  "category": "api-contract",
+  "trigger": "custom field definitions nil or empty serialized in response",
+  "guard_missing": "omitempty removed so nil emits null instead of being omitted",
+  "root_cause": "omitempty removed so nil emits null instead of being omitted",
+  "example": "keep omitempty or document nullable fields for clients",
+  "fix_example": "Ensure omitempty removed so nil emits null instead of being omitted",
+  "trap": "clients already tolerate null and empty arrays for these fields",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OctopusDeploy/go-octopusdeploy",
+    "pr_number": 410,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/OctopusDeploy/go-octopusdeploy/pull/410#discussion_r3061418659 at pkg/channels/channel.go:13. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/OctopusDeploy/go-octopusdeploy/pull/410#discussion_r3061418687 at pkg/channels/channel_custom_field_definition.go:5.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

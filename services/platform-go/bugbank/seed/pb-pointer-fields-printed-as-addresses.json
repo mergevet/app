@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pointer-fields-printed-as-addresses",
+  "bank": "production",
+  "language": "Go",
+  "class": "pointer-fields-printed-as-addresses",
+  "category": "api-contract",
+  "trigger": "struct String method prints pointer fields with default formatting",
+  "guard_missing": "format helper does not dereference pointers or handle nil",
+  "root_cause": "format helper does not dereference pointers or handle nil",
+  "example": "discord notification string shows hex pointer addresses for set fields",
+  "fix_example": "Ensure format helper does dereference pointers or handle nil",
+  "trap": "all optional fields are plain values not pointers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "breml/go-uptime-kuma-client",
+    "pr_number": 273,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/breml/go-uptime-kuma-client/pull/273#discussion_r3214974106 at notification/notification_discord.go:25.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

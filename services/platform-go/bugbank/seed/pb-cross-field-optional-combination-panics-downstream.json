@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cross-field-optional-combination-panics-downstream",
+  "bank": "production",
+  "language": "Go",
+  "class": "cross-field-optional-combination-panics-downstream",
+  "category": "api-contract",
+  "trigger": "service execution spec sets confirmation without result schema or vice versa",
+  "guard_missing": "no cross-field validation so impossible combination reaches code",
+  "root_cause": "no cross-field validation so impossible combination reaches code",
+  "example": "validate confirmation and result schema combinations together at admission",
+  "fix_example": "Add cross-field validation so impossible combination reaches code",
+  "trap": "schema validation guarantees when one field set other always set",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "goadesign/goa-ai",
+    "pr_number": 531,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by NeenuAVarghese (MIT); verbatim comment not stored. Source: https://github.com/goadesign/goa-ai/pull/531#discussion_r4777618211 at runtime/toolregistry/contract/execution.go:65.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

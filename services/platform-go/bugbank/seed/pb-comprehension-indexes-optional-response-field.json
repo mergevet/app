@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-comprehension-indexes-optional-response-field",
+  "bank": "production",
+  "language": "Python",
+  "class": "comprehension-indexes-optional-response-field",
+  "category": "api-contract",
+  "trigger": "network entry lacks name field in controller response",
+  "guard_missing": "dict comprehension indexes name instead of skipping missing entries",
+  "root_cause": "dict comprehension indexes name instead of skipping missing entries",
+  "example": "listing clients crashes when one network entry omits name",
+  "fix_example": "Ensure dict comprehension indexes name instead of skipping missing entries",
+  "trap": "controller always returns name for every network entry",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bjeans/homelab-mcp",
+    "pr_number": 60,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/bjeans/homelab-mcp/pull/60#discussion_r2837263149 at unifi_mcp_optimized.py:338. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/bjeans/homelab-mcp/pull/60#discussion_r2837263139 at unifi_mcp_optimized.py:635.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

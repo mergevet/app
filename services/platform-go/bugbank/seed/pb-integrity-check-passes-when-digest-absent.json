@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-integrity-check-passes-when-digest-absent",
+  "bank": "production",
+  "language": "Go",
+  "class": "integrity-check-passes-when-digest-absent",
+  "category": "error-handling",
+  "trigger": "older client uploads without a digest field",
+  "guard_missing": "verify returns nil on missing digest so damaged content passes",
+  "root_cause": "verify returns nil on missing digest so damaged content passes",
+  "example": "reject uploads missing a digest or verify against a trusted source",
+  "fix_example": "Ensure verify returns nil on missing digest so damaged content passes",
+  "trap": "clients always send digests except for explicitly trusted legacy versions",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "BlindspotSoftware/dutctl",
+    "pr_number": 387,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (BSD-2-Clause); verbatim comment not stored. Source: https://github.com/BlindspotSoftware/dutctl/pull/387#discussion_r4672381606 at pkg/module/module.go:117.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-upper-bound-constraint-allows-field-underflow",
+  "bank": "production",
+  "language": "Rust",
+  "class": "missing-upper-bound-constraint-allows-field-underflow",
+  "category": "api-contract",
+  "trigger": "volume fee exceeds ten thousand basis points in leaf input",
+  "guard_missing": "unconstrained subtraction underflows field producing huge fee complement",
+  "root_cause": "unconstrained subtraction underflows field producing huge fee complement",
+  "example": "constrain volume fee at or below ten thousand before subtracting",
+  "fix_example": "Ensure unconstrained subtraction underflows field producing huge fee complement",
+  "trap": "fee is validated off circuit and constrained elsewhere in the proof",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Quantus-Network/qp-zk-circuits",
+    "pr_number": 70,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/Quantus-Network/qp-zk-circuits/pull/70#discussion_r2710547524 at wormhole/circuit/src/storage_proof/mod.rs:142.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-invalid-traits-selector-silently-selects-nothing",
+  "bank": "production",
+  "language": "Rust",
+  "class": "invalid-traits-selector-silently-selects-nothing",
+  "category": "concurrency",
+  "trigger": "console command passes malformed traits selector",
+  "guard_missing": "get_context result defaulted to empty map on none",
+  "root_cause": "get_context result defaulted to empty map on none",
+  "example": "console reports success with zero minions selected",
+  "fix_example": "Ensure get_context result defaulted to empty map on none",
+  "trap": "traits selector always parses successfully",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tinythings/sysinspect",
+    "pr_number": 144,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/tinythings/sysinspect/pull/144#discussion_r2935250959 at sysmaster/src/master.rs:809.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

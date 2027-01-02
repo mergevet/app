@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-arch-fallback-reads-unrelated-context-length",
+  "bank": "production",
+  "language": "Python",
+  "class": "arch-fallback-reads-unrelated-context-length",
+  "category": "concurrency",
+  "trigger": "qwen2 architecture declares null context length",
+  "guard_missing": "parser falls back to other context_length from unrelated architecture",
+  "root_cause": "parser falls back to other context_length from unrelated architecture",
+  "example": "malformed metadata passes strict context preflight check",
+  "fix_example": "Ensure parser falls back to other context_length from unrelated architecture",
+  "trap": "declared architecture always provides its own context length",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hermes-labs-ai/little-canary",
+    "pr_number": 180,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/hermes-labs-ai/little-canary/pull/180#discussion_r4877974892 at little_canary/_local_transport.py:65.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

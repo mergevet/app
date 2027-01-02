@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cache-returns-shared-slice-without-copy",
+  "bank": "production",
+  "language": "Go",
+  "class": "cache-returns-shared-slice-without-copy",
+  "category": "data-integrity",
+  "trigger": "cache evicts role definitions while caller iterates slice",
+  "guard_missing": "GetRoleDefinitions returns internal slice directly",
+  "root_cause": "GetRoleDefinitions returns internal slice directly",
+  "example": "data race or mangled role definitions during concurrent update",
+  "fix_example": "Ensure getRoleDefinitions returns internal slice directly",
+  "trap": "cache entries are only replaced never mutated in place",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "platform-mesh/platform-mesh",
+    "pr_number": 320,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ntnn (Apache-2.0); verbatim comment not stored. Source: https://github.com/platform-mesh/platform-mesh/pull/320#discussion_r5045467884 at services/iam-service/pkg/fga/fga.go:102.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

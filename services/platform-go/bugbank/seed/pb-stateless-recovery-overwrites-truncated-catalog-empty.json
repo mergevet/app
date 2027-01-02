@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stateless-recovery-overwrites-truncated-catalog-empty",
+  "bank": "production",
+  "language": "Python",
+  "class": "stateless-recovery-overwrites-truncated-catalog-empty",
+  "category": "api-contract",
+  "trigger": "pagination stopped early then stateless probe returns empty",
+  "guard_missing": "recovery replaces partial catalog and clears incomplete flag",
+  "root_cause": "recovery replaces partial catalog and clears incomplete flag",
+  "example": "keep truncated catalog when stateless recovery returns no tools",
+  "fix_example": "Ensure recovery replaces partial catalog and clears incomplete flag",
+  "trap": "stateless probe returns complete catalog superset of truncated one",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mcp-box/mcpscore",
+    "pr_number": 299,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/mcp-box/mcpscore/pull/299#discussion_r5049841901 at mcpscore/rules/capabilities.py:362.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

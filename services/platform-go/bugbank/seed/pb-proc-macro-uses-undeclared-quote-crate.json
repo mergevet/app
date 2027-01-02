@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-proc-macro-uses-undeclared-quote-crate",
+  "bank": "production",
+  "language": "Rust",
+  "class": "proc-macro-uses-undeclared-quote-crate",
+  "category": "resource-lifecycle",
+  "trigger": "validation macro crate compiled standalone",
+  "guard_missing": "quote macro used with no dependency or import",
+  "root_cause": "quote macro used with no dependency or import",
+  "example": "cargo build fails resolving quote macro",
+  "fix_example": "Ensure quote macro used with no dependency or import",
+  "trap": "quote re-exported through another dependency",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "raviqqe/muffy",
+    "pr_number": 735,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/raviqqe/muffy/pull/735#discussion_r2868482536 at muffy-validation-macro/src/lib.rs:11. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/subsquid/sqd-portal/pull/114#discussion_r3317727081 at src/endpoints/stream.rs:49.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

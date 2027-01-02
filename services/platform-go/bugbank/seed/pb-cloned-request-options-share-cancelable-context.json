@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cloned-request-options-share-cancelable-context",
+  "bank": "production",
+  "language": "Go",
+  "class": "cloned-request-options-share-cancelable-context",
+  "category": "concurrency",
+  "trigger": "cloned request options cancel their context during retry",
+  "guard_missing": "clone copies context interface without deriving child context",
+  "root_cause": "clone copies context interface without deriving child context",
+  "example": "cancelling retry attempt also cancels original request context",
+  "fix_example": "Ensure clone copies context interface without deriving child context",
+  "trap": "each attempt uses a fresh context created by caller",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "recurly/recurly-client-go",
+    "pr_number": 69,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bmacnee (MIT); verbatim comment not stored. Source: https://github.com/recurly/recurly-client-go/pull/69#discussion_r529786598 at request_options.go:22.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

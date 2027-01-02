@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-create-without-truncate-leaves-stale-tail",
+  "bank": "production",
+  "language": "Rust",
+  "class": "create-without-truncate-leaves-stale-tail",
+  "category": "data-integrity",
+  "trigger": "file opened with create and write but no truncate",
+  "guard_missing": "existing larger file not truncated before shorter rewrite",
+  "root_cause": "existing larger file not truncated before shorter rewrite",
+  "example": "shorter config written leaves old tail bytes after new content",
+  "fix_example": "Ensure existing larger file truncated before shorter rewrite",
+  "trap": "every write always fills the whole existing file",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "tensorust.com",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (tensorust.com); verbatim page text not stored. Source: https://tensorust.com/rust/clippy/suspicious_open_options.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "rust"
+    ]
+  }
+}

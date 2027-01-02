@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-zero-index-omitted-from-serialized-thinking-block",
+  "bank": "production",
+  "language": "Go",
+  "class": "zero-index-omitted-from-serialized-thinking-block",
+  "category": "api-contract",
+  "trigger": "first thinking block has index zero",
+  "guard_missing": "omitempty drops index field whenever value equals zero",
+  "root_cause": "omitempty drops index field whenever value equals zero",
+  "example": "serialized reasoning block has no index causing ordering ambiguity",
+  "fix_example": "Ensure omitempty drops index field whenever value equals zero",
+  "trap": "thinking block indices always start at one",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "goadesign/goa-ai",
+    "pr_number": 166,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/goadesign/goa-ai/pull/166#discussion_r3499078608 at runtime/agent/telemetry/genai_messages.go:184.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

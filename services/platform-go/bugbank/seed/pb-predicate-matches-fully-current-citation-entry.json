@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-predicate-matches-fully-current-citation-entry",
+  "bank": "production",
+  "language": "Python",
+  "class": "predicate-matches-fully-current-citation-entry",
+  "category": "error-handling",
+  "trigger": "citation key exists and entry is fully current with latest fields",
+  "guard_missing": "predicate checks key presence only and forces re-citation",
+  "root_cause": "predicate checks key presence only and forces re-citation",
+  "example": "compare existing entry fields before deciding rewrite is needed",
+  "fix_example": "Ensure predicate checks key presence only and forces re-citation",
+  "trap": "any existing key intentionally always rewritten with new author format",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "HenriquesLab/rxiv-maker",
+    "pr_number": 331,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/HenriquesLab/rxiv-maker/pull/331#discussion_r3995278670 at src/rxiv_maker/utils/citation_utils.py:64.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

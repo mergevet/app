@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cancelled-terminal-status-treated-as-polling",
+  "bank": "production",
+  "language": "Python",
+  "class": "cancelled-terminal-status-treated-as-polling",
+  "category": "concurrency",
+  "trigger": "model cancelled from website while MCP tool polls",
+  "guard_missing": "polling branch includes cancelled status as non-terminal",
+  "root_cause": "polling branch includes cancelled status as non-terminal",
+  "example": "cancelled model keeps returning processing and poll tool",
+  "fix_example": "Ensure polling branch includes cancelled status as non-terminal",
+  "trap": "cancelled only occurs after result is available",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "for-real-labs/brickbuilder-ai",
+    "pr_number": 174,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/for-real-labs/brickbuilder-ai/pull/174#discussion_r4160999596 at backend/src/mcp_server.py:262.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

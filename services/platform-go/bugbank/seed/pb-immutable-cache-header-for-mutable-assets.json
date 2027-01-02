@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-immutable-cache-header-for-mutable-assets",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "immutable-cache-header-for-mutable-assets",
+  "category": "security",
+  "trigger": "docs repo updates image at same path",
+  "guard_missing": "asset responses cached for one year without hashing",
+  "root_cause": "asset responses cached for one year without hashing",
+  "example": "diagram shows stale content for a year",
+  "fix_example": "Ensure asset responses cached for one year without hashing",
+  "trap": "asset paths include content hashes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "onflow/developer-portal",
+    "pr_number": 579,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by schpet (Apache-2.0); verbatim comment not stored. Source: https://github.com/onflow/developer-portal/pull/579#discussion_r947176335 at app/routes/__docs/assets.$.ts:54.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "http-header-trust"
+    ]
+  }
+}

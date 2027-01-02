@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-swallowed-probe-error-silently-recreates-image",
+  "bank": "production",
+  "language": "Python",
+  "class": "swallowed-probe-error-silently-recreates-image",
+  "category": "error-handling",
+  "trigger": "archive inspection command fails with error other than missing",
+  "guard_missing": "all errors swallowed returning false so image always recreated",
+  "root_cause": "all errors swallowed returning false so image always recreated",
+  "example": "distinguish missing archive from tool failure and propagate latter",
+  "fix_example": "Ensure all errors swallowed returning false so image always recreated",
+  "trap": "missing archive file is expected signal to build new image",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nirs/vmnet-helper",
+    "pr_number": 263,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nirs (NOASSERTION); verbatim comment not stored. Source: https://github.com/nirs/vmnet-helper/pull/263#discussion_r3570901583 at testing/cidata.py:169.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

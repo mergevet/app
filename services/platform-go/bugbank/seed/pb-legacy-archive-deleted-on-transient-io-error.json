@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-legacy-archive-deleted-on-transient-io-error",
+  "bank": "production",
+  "language": "Rust",
+  "class": "legacy-archive-deleted-on-transient-io-error",
+  "category": "error-handling",
+  "trigger": "legacy migration fails with quota exceeded error",
+  "guard_missing": "error branch deletes archive for every pack write error",
+  "root_cause": "error branch deletes archive for every pack write error",
+  "example": "valid local archive destroyed before network fallback",
+  "fix_example": "Ensure error branch deletes archive for every pack write error",
+  "trap": "write errors only mean invalid archive content",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "utooland/opfs-project",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by xusd320 (MIT); verbatim comment not stored. Source: https://github.com/utooland/opfs-project/pull/49#discussion_r5105704845 at src/package_manager.rs:863. Merged near-duplicate pattern: Generalized pattern from public PR review comment by fireairforce (MIT); verbatim comment not stored. Source: https://github.com/utooland/opfs-project/pull/49#discussion_r5105724286 at src/package_manager.rs:882.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

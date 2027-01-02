@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-deleting-clustercidr-treated-as-active-at-bootstrap",
+  "bank": "production",
+  "language": "Go",
+  "class": "deleting-clustercidr-treated-as-active-at-bootstrap",
+  "category": "error-handling",
+  "trigger": "generation-one ClusterCIDR has DeletionTimestamp at startup",
+  "guard_missing": "termination state initialized from flag not DeletionTimestamp",
+  "root_cause": "termination state initialized from flag not DeletionTimestamp",
+  "example": "new node receives CIDR from range being deleted",
+  "fix_example": "Ensure termination state initialized from flag DeletionTimestamp",
+  "trap": "deleting ClusterCIDR is processed before node workers start",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kubernetes-sigs/node-ipam-controller",
+    "pr_number": 177,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kubernetes-sigs/node-ipam-controller/pull/177#discussion_r4501510298 at pkg/controller/ipam/multi_cidr_range_allocator.go:1299.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

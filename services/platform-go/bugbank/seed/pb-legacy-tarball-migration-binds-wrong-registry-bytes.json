@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-legacy-tarball-migration-binds-wrong-registry-bytes",
+  "bank": "production",
+  "language": "Rust",
+  "class": "legacy-tarball-migration-binds-wrong-registry-bytes",
+  "category": "data-integrity",
+  "trigger": "legacy archive reused after resolved host changes",
+  "guard_missing": "migration looks up archive by package name and url segment",
+  "root_cause": "migration looks up archive by package name and url segment",
+  "example": "install returns registry a archive with zero requests to b",
+  "fix_example": "Ensure migration looks up archive by package name and url segment",
+  "trap": "legacy archive verified digest matches full url",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "utooland/opfs-project",
+    "pr_number": 49,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by fireairforce (MIT); verbatim comment not stored. Source: https://github.com/utooland/opfs-project/pull/49#discussion_r5105724284 at src/package_manager.rs:647.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-metric-updated-from-rejected-snapshot-candidate",
+  "bank": "production",
+  "language": "Go",
+  "class": "metric-updated-from-rejected-snapshot-candidate",
+  "category": "data-integrity",
+  "trigger": "strict mode refresh fails compile for previously valid policy",
+  "guard_missing": "gauge set before snapshot publish succeeds or rejection check",
+  "root_cause": "gauge set before snapshot publish succeeds or rejection check",
+  "example": "compile errors gauge reports excluded policy still enforced",
+  "fix_example": "Ensure gauge set before snapshot publish succeeds or rejection check",
+  "trap": "metrics are only updated after snapshot publication succeeds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kyverno/kyverno-authz",
+    "pr_number": 259,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kyverno/kyverno-authz/pull/259#discussion_r4796842776 at pkg/engine/snapshot/snapshot.go:133.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

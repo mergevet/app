@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-comment-only-yaml-file-derived-as-none",
+  "bank": "production",
+  "language": "Rust",
+  "class": "comment-only-yaml-file-derived-as-none",
+  "category": "api-contract",
+  "trigger": "master.cfg contains only comment lines",
+  "guard_missing": "deserialize option treats comments as missing document",
+  "root_cause": "deserialize option treats comments as missing document",
+  "example": "unable to load custom traits error logged every load",
+  "fix_example": "Ensure deserialize option treats comments as missing document",
+  "trap": "yaml files always contain at least one key",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tinythings/sysinspect",
+    "pr_number": 144,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/tinythings/sysinspect/pull/144#discussion_r2935264949 at libsysinspect/src/traits/systraits.rs:225.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

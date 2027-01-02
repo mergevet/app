@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-load-finished-flag-unset-on-error",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "load-finished-flag-unset-on-error",
+  "category": "data-integrity",
+  "trigger": "JSON-RPC error response received during initial engine load",
+  "guard_missing": "error branch never sets finishedInitialLoad flag for consumers",
+  "root_cause": "error branch never sets finishedInitialLoad flag for consumers",
+  "example": "set finishedInitialLoad on error branch so waiting consumers resolve",
+  "fix_example": "Ensure error branch now sets finishedInitialLoad flag for consumers",
+  "trap": "consumers treat error event separately and never await load flag",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "WalletConnect/notify-client-js",
+    "pr_number": 93,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bkrem (Apache-2.0); verbatim comment not stored. Source: https://github.com/WalletConnect/notify-client-js/pull/93#discussion_r1447668359 at packages/notify-client/src/controllers/engine.ts:899.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

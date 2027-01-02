@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-version-branch-misselects-renamed-package",
+  "bank": "production",
+  "language": "Go",
+  "class": "version-branch-misselects-renamed-package",
+  "category": "api-contract",
+  "trigger": "gke 1.38 node labeled preview client version 2.16 upgrades",
+  "guard_missing": "branch picks lustre-client-drivers-pre that no longer exists for 2.16",
+  "root_cause": "branch picks lustre-client-drivers-pre that no longer exists for 2.16",
+  "example": "try candidate package names in order and fall through on failure",
+  "fix_example": "Ensure branch picks lustre-client-drivers-pre that no longer exists for 2.16",
+  "trap": "package names remain stable across gke minor version upgrades",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GoogleCloudPlatform/lustre-csi-driver",
+    "pr_number": 767,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tyuchn (Apache-2.0); verbatim comment not stored. Source: https://github.com/GoogleCloudPlatform/lustre-csi-driver/pull/767#discussion_r4687647574 at pkg/kmod_installer/kmod_installer.go:402.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

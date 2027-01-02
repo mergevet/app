@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-null-annotation-yields-nil-map-panic",
+  "bank": "production",
+  "language": "Go",
+  "class": "null-annotation-yields-nil-map-panic",
+  "category": "api-contract",
+  "trigger": "log annotation contains JSON null element in array",
+  "guard_missing": "unmarshal succeeds with nil map then assignment panics",
+  "root_cause": "unmarshal succeeds with nil map then assignment panics",
+  "example": "handle nil decoded map or reject null elements during validation",
+  "fix_example": "Ensure unmarshal succeeds with nil map then assignment panics",
+  "trap": "annotation JSON validated non-null before reaching assignment",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shopware/shopware-operator",
+    "pr_number": 286,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/shopware/shopware-operator/pull/286#discussion_r4453353021 at internal/util/annotations.go:69. Merged near-duplicate pattern: Generalized pattern from public PR review comment by bradmwilliams (Apache-2.0); verbatim comment not stored. Source: https://github.com/openshift/release-controller/pull/836#discussion_r4446189277 at pkg/release-controller/konflux.go:105. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/goadesign/goa-ai/pull/170#discussion_r3521782699 at features/model/vertex/messages.go:237. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/goadesign/goa-ai/pull/170#discussion_r3521782707 at features/model/vertex/messages.go:197.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

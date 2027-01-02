@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-final-snap-bypasses-acceleration-limit",
+  "bank": "production",
+  "language": "Rust",
+  "class": "final-snap-bypasses-acceleration-limit",
+  "category": "error-handling",
+  "trigger": "final snap near completion commands step beyond profile limit",
+  "guard_missing": "snap branch ignores acceleration limit and velocity change constraint",
+  "root_cause": "snap branch ignores acceleration limit and velocity change constraint",
+  "example": "snap only when displacement and velocity change satisfy profile",
+  "fix_example": "Ensure snap branch ignores acceleration limit and velocity change constraint",
+  "trap": "snap displacement small enough that profile limits never bind",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "semio-ai/arora-sdk",
+    "pr_number": 501,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/semio-ai/arora-sdk/pull/501#discussion_r5119007818 at modules/animation/src/follow.rs:127.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

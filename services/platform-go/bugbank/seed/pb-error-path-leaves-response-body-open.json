@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-error-path-leaves-response-body-open",
+  "bank": "production",
+  "language": "Go",
+  "class": "error-path-leaves-response-body-open",
+  "category": "api-contract",
+  "trigger": "subrequest returns non-206 response with non-nil body",
+  "guard_missing": "flight group error path never closes resp.Body before returning",
+  "root_cause": "flight group error path never closes resp.Body before returning",
+  "example": "close response body on every error path before returning",
+  "fix_example": "Ensure flight group error path now closes resp.Body before returning",
+  "trap": "caller always receives body and is responsible for closing it",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "omalloc/tavern",
+    "pr_number": 56,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/omalloc/tavern/pull/56#discussion_r3240062680 at server/middleware/caching/chunk_flight.go:171.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

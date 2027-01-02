@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-logprobs-yield-max-confidence",
+  "bank": "production",
+  "language": "Python",
+  "class": "empty-logprobs-yield-max-confidence",
+  "category": "error-handling",
+  "trigger": "model returns empty logprobs list for a step",
+  "guard_missing": "sum of empty list is zero and exp of zero yields one",
+  "root_cause": "sum of empty list is zero and exp of zero yields one",
+  "example": "guard empty input and return zero confidence or skip",
+  "fix_example": "Ensure sum of empty list is zero and exp of zero yields one",
+  "trap": "token logprobs list is never empty",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "artefactory/artefactual",
+    "pr_number": 223,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by chicham (MIT); verbatim comment not stored. Source: https://github.com/artefactory/artefactual/pull/223#discussion_r2865017825 at src/artefactual/scoring/probability_methods/sentence_proba.py:24.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

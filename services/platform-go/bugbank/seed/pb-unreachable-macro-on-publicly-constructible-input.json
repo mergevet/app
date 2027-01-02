@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unreachable-macro-on-publicly-constructible-input",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unreachable-macro-on-publicly-constructible-input",
+  "category": "ui-state",
+  "trigger": "public extraction method called with an invalid script value",
+  "guard_missing": "final match arm uses unreachable which panics on caller input",
+  "root_cause": "final match arm uses unreachable which panics on caller input",
+  "example": "return a structured error instead of unreachable for invalid input",
+  "fix_example": "Ensure final match arm uses unreachable which panics on caller input",
+  "trap": "script enum can only be constructed by the clap parser",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "partiql/partiql-beamline",
+    "pr_number": 77,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/partiql/partiql-beamline/pull/77#discussion_r3599290177 at partiql-beamline-cliargs/src/sim_spec.rs:138.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-link-regex-rejects-bracketed-ipv6-urls",
+  "bank": "production",
+  "language": "Go",
+  "class": "link-regex-rejects-bracketed-ipv6-urls",
+  "category": "error-handling",
+  "trigger": "markdown link to bracketed ipv6 host",
+  "guard_missing": "url character class excludes square brackets",
+  "root_cause": "url character class excludes square brackets",
+  "example": "ipv6 local link no longer extracted for checking",
+  "fix_example": "Ensure url character class excludes square brackets",
+  "trap": "urls never contain square bracket characters",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shinagawa-web/gomarklint",
+    "pr_number": 277,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/shinagawa-web/gomarklint/pull/277#discussion_r3207754113 at internal/rule/external_link.go:15.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-chart-auth-map-ignores-release-scope",
+  "bank": "production",
+  "language": "Go",
+  "class": "chart-auth-map-ignores-release-scope",
+  "category": "security",
+  "trigger": "two releases use same chart name from different authenticated repos",
+  "guard_missing": "credential map keyed only by chart name so entries collide",
+  "root_cause": "credential map keyed only by chart name so entries collide",
+  "example": "key stored chart credentials by release namespace and chart identity",
+  "fix_example": "Ensure credential map keyed only by chart name so entries collide",
+  "trap": "chart names globally unique across all configured repositories",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SUSE/elemental",
+    "pr_number": 671,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/SUSE/elemental/pull/671#discussion_r4643706569 at pkg/helm/helm.go:126.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

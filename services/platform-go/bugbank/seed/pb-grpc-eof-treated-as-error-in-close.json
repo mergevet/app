@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-grpc-eof-treated-as-error-in-close",
+  "bank": "production",
+  "language": "Go",
+  "class": "grpc-eof-treated-as-error-in-close",
+  "category": "api-contract",
+  "trigger": "server sends no put result and closes stream with io eof",
+  "guard_missing": "close treats every recv error as fatal and joins eof into result",
+  "root_cause": "close treats every recv error as fatal and joins eof into result",
+  "example": "map io.EOF from recv to nil before joining close errors",
+  "fix_example": "Ensure close treats every recv error as fatal and joins eof into result",
+  "trap": "server always sends a put result before closing the stream",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GreptimeTeam/greptimedb-ingester-go",
+    "pr_number": 97,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/GreptimeTeam/greptimedb-ingester-go/pull/97#discussion_r2971159212 at bulk/bulk.go:113.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

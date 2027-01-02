@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-keepalive-flag-unsupported-in-older-messenger",
+  "bank": "production",
+  "language": "Go",
+  "class": "keepalive-flag-unsupported-in-older-messenger",
+  "category": "data-integrity",
+  "trigger": "worker image uses symfony messenger before 7.2",
+  "guard_missing": "keepalive option added unconditionally to consume command",
+  "root_cause": "keepalive option added unconditionally to consume command",
+  "example": "messages never consumed and worker container restarts",
+  "fix_example": "Ensure keepalive option added unconditionally to consume command",
+  "trap": "all shopware images ship symfony messenger 7.2",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shopware/shopware-operator",
+    "pr_number": 294,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/shopware/shopware-operator/pull/294#discussion_r4469481989 at internal/deployment/worker.go:230. Merged near-duplicate pattern: Generalized pattern from public PR review comment by jskazinski (Apache-2.0); verbatim comment not stored. Source: https://github.com/kubernetes-csi/csi-lib-iscsi/pull/29#discussion_r720602441 at iscsi/iscsi.go:506.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-repeated-client-registration-races",
+  "bank": "production",
+  "language": "Go",
+  "class": "repeated-client-registration-races",
+  "category": "concurrency",
+  "trigger": "CreateDB called repeatedly or concurrently with same settings",
+  "guard_missing": "custom client registered each call without once guard so name collides",
+  "root_cause": "custom client registered each call without once guard so name collides",
+  "example": "cache registration per name with sync.Once so it is idempotent",
+  "fix_example": "Ensure custom client registered each call without once guard so name collides",
+  "trap": "each CreateDB call uses unique client name or registry idempotent",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "adbc-drivers/trino",
+    "pr_number": 97,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/adbc-drivers/trino/pull/97#discussion_r3502387056 at go/db_factory.go:98.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

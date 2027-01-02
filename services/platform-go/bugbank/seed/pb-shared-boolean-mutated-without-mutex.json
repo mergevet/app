@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-shared-boolean-mutated-without-mutex",
+  "bank": "production",
+  "language": "Go",
+  "class": "shared-boolean-mutated-without-mutex",
+  "category": "concurrency",
+  "trigger": "configuration update writes zeroTrustEnabled during requests",
+  "guard_missing": "flag guarded by mutex only in some functions",
+  "root_cause": "flag guarded by mutex only in some functions",
+  "example": "race detector flags concurrent read and write",
+  "fix_example": "Ensure flag guarded by mutex only in some functions",
+  "trap": "configuration updates never overlap request handling",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "edgexfoundry/go-mod-bootstrap",
+    "pr_number": 659,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by cloudxxx8 (Apache-2.0); verbatim comment not stored. Source: https://github.com/edgexfoundry/go-mod-bootstrap/pull/659#discussion_r1511241920 at bootstrap/secret/secure.go:70.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

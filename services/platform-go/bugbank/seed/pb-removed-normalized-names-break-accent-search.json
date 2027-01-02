@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-removed-normalized-names-break-accent-search",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "removed-normalized-names-break-accent-search",
+  "category": "error-handling",
+  "trigger": "user searches for name containing accents",
+  "guard_missing": "normalized name columns removed from query",
+  "root_cause": "normalized name columns removed from query",
+  "example": "cecile search no longer finds cécile user",
+  "fix_example": "Ensure normalized name columns removed from query",
+  "trap": "ilike folds accented characters like unicode normalization",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "timescale/tiger-slack",
+    "pr_number": 40,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by murrayju (Apache-2.0); verbatim comment not stored. Source: https://github.com/timescale/tiger-slack/pull/40#discussion_r2399349710 at mcp/src/apis/getUsers.ts:65.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

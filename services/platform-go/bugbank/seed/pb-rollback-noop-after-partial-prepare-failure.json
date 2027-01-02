@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-rollback-noop-after-partial-prepare-failure",
+  "bank": "production",
+  "language": "Go",
+  "class": "rollback-noop-after-partial-prepare-failure",
+  "category": "data-integrity",
+  "trigger": "prepare activates some outputs then fails",
+  "guard_missing": "rollback skips effects still marked planned",
+  "root_cause": "rollback skips effects still marked planned",
+  "example": "partially materialized artifacts remain on disk after failure",
+  "fix_example": "Ensure rollback skips effects still marked planned",
+  "trap": "prepare never activates outputs before returning success",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "wippyai/runtime",
+    "pr_number": 535,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/wippyai/runtime/pull/535#discussion_r3678565456 at boot/deps/artifact/wapp.go:235.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

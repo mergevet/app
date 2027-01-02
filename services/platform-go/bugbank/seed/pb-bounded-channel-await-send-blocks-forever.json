@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-bounded-channel-await-send-blocks-forever",
+  "bank": "production",
+  "language": "Rust",
+  "class": "bounded-channel-await-send-blocks-forever",
+  "category": "concurrency",
+  "trigger": "bounded mpsc channel fills while receiver is slow",
+  "guard_missing": "await send used with no timeout or try_send",
+  "root_cause": "await send used with no timeout or try_send",
+  "example": "manager task hangs and every later send blocks too",
+  "fix_example": "Ensure await send used with no timeout or try_send",
+  "trap": "channel capacity large enough that it never fills",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "oxidecomputer/sush",
+    "pr_number": 135,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by jgallagher (MPL-2.0); verbatim comment not stored. Source: https://github.com/oxidecomputer/sush/pull/135#discussion_r4917468575 at server/src/manager.rs:175.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

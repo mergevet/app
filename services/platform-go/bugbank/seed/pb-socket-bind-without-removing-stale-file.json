@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-socket-bind-without-removing-stale-file",
+  "bank": "production",
+  "language": "Rust",
+  "class": "socket-bind-without-removing-stale-file",
+  "category": "data-integrity",
+  "trigger": "daemon restarts after crash leaving stale unix socket path",
+  "guard_missing": "bind attempts existing socket path without removing stale file",
+  "root_cause": "bind attempts existing socket path without removing stale file",
+  "example": "remove stale socket file before bind, ignoring only not-found",
+  "fix_example": "Ensure bind attempts existing socket path without removing stale file",
+  "trap": "socket file actively served by live process must not be removed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jbabin91/autocomplete-rs",
+    "pr_number": 35,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/jbabin91/autocomplete-rs/pull/35#discussion_r2784349024 at examples/overlay_tokio.rs:688.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-temp-volume-estimate-omits-database-dump",
+  "bank": "production",
+  "language": "Go",
+  "class": "temp-volume-estimate-omits-database-dump",
+  "category": "error-handling",
+  "trigger": "backup with large database dump plus assets",
+  "guard_missing": "estimate counts only listed s3 objects",
+  "root_cause": "estimate counts only listed s3 objects",
+  "example": "configured hundred gigabyte volume replaced by ten gigabyte request",
+  "fix_example": "Ensure estimate counts only listed s3 objects",
+  "trap": "database dump always fits in configured volume headroom",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shopware/shopware-operator",
+    "pr_number": 317,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/shopware/shopware-operator/pull/317#discussion_r4784609190 at internal/snapshot/precheck.go:98.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

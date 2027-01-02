@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-leading-persistent-flags-break-completion-state",
+  "bank": "production",
+  "language": "Go",
+  "class": "leading-persistent-flags-break-completion-state",
+  "category": "data-integrity",
+  "trigger": "completion invoked with persistent flag before __complete command",
+  "guard_missing": "flag parsing leaves stale state because command detection too late",
+  "root_cause": "flag parsing leaves stale state because command detection too late",
+  "example": "detect completion command before parsing leading persistent flags",
+  "fix_example": "Ensure flag parsing leaves stale state because command detection too late",
+  "trap": "flags after __complete subcommand parsed by completion machinery correctly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "datarobot-oss/cli",
+    "pr_number": 1130,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/datarobot-oss/cli/pull/1130#discussion_r4881243103 at cmd/root.go:109.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

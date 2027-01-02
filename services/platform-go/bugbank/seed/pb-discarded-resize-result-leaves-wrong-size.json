@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-discarded-resize-result-leaves-wrong-size",
+  "bank": "production",
+  "language": "Rust",
+  "class": "discarded-resize-result-leaves-wrong-size",
+  "category": "ui-state",
+  "trigger": "surface size request fails due to platform limitation",
+  "guard_missing": "resize result discarded so failure leaves stale window dimensions",
+  "root_cause": "resize result discarded so failure leaves stale window dimensions",
+  "example": "propagate or retry surface resize failure instead of discarding result",
+  "fix_example": "Ensure resize result discarded so failure leaves stale window dimensions",
+  "trap": "resize failure harmless because window manager sends another configure event",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jbabin91/autocomplete-rs",
+    "pr_number": 38,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/jbabin91/autocomplete-rs/pull/38#discussion_r2785674888 at src/overlay/app.rs:130.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

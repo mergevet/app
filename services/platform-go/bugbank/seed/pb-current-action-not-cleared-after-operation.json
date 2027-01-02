@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-current-action-not-cleared-after-operation",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "current-action-not-cleared-after-operation",
+  "category": "error-handling",
+  "trigger": "bot completes return to home action successfully",
+  "guard_missing": "action label remains set because completion does not reset the label",
+  "root_cause": "action label remains set because completion does not reset the label",
+  "example": "clear current action in finally after the move finishes",
+  "fix_example": "Ensure action label remains set because completion does reset the label",
+  "trap": "another action always overwrites the label right after returning home",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SilkePilon/StorageBot",
+    "pr_number": 12,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/SilkePilon/StorageBot/pull/12#discussion_r2683771929 at backend/src/bot/types/storage/StorageBotInstance.ts:366.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

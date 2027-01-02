@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-temp-cleanup-deletes-other-logs-temps",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stale-temp-cleanup-deletes-other-logs-temps",
+  "category": "data-integrity",
+  "trigger": "two request logs migrate in same directory concurrently",
+  "guard_missing": "cleanup glob matches every log temp file prefix",
+  "root_cause": "cleanup glob matches every log temp file prefix",
+  "example": "in-progress migration temp file deleted causing ENOENT",
+  "fix_example": "Ensure cleanup glob matches every log temp file prefix",
+  "trap": "only one request log exists per directory",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "phylaxsystems/pcl",
+    "pr_number": 140,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by fredo (NOASSERTION); verbatim comment not stored. Source: https://github.com/phylaxsystems/pcl/pull/140#discussion_r5077543813 at crates/pcl/core/src/request_log.rs:546.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

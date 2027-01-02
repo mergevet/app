@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-server-constructor-omits-shared-config-parameter",
+  "bank": "production",
+  "language": "Python",
+  "class": "server-constructor-omits-shared-config-parameter",
+  "category": "api-contract",
+  "trigger": "custom ansible config configured while pihole server instantiated",
+  "guard_missing": "constructor call omits ansible_config passed to every sibling server",
+  "root_cause": "constructor call omits ansible_config passed to every sibling server",
+  "example": "pass ansible_config to pihole server constructor like other servers",
+  "fix_example": "Ensure constructor call omits ansible_config passed to every sibling server",
+  "trap": "pihole server intentionally reads global config and accepts no parameter",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bjeans/homelab-mcp",
+    "pr_number": 33,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/bjeans/homelab-mcp/pull/33#discussion_r2540625589 at homelab_unified_mcp.py:135.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

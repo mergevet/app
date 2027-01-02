@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-graphql-client-ignores-configured-api-origin",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "graphql-client-ignores-configured-api-origin",
+  "category": "api-contract",
+  "trigger": "api hosted on another origin configured via vite api url",
+  "guard_missing": "graphql uses window location while auth uses configured api url",
+  "root_cause": "graphql uses window location while auth uses configured api url",
+  "example": "derive one api base url for http and websocket graphql endpoints",
+  "fix_example": "Ensure graphql uses window location while auth uses configured api url",
+  "trap": "api always served same-origin in every deployment",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OHDSI/trex-runtime",
+    "pr_number": 125,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/OHDSI/trex-runtime/pull/125#discussion_r2840186550 at core/web/src/lib/graphql-client.ts:12.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

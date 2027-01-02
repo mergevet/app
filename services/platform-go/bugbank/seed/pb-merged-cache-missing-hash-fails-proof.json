@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-merged-cache-missing-hash-fails-proof",
+  "bank": "production",
+  "language": "Go",
+  "class": "merged-cache-missing-hash-fails-proof",
+  "category": "data-integrity",
+  "trigger": "merged cache not covering full tree height",
+  "guard_missing": "cache constructed without hash field set",
+  "root_cause": "cache constructed without hash field set",
+  "example": "generate proof fails for partial cache",
+  "fix_example": "Ensure cache constructed without hash field set",
+  "trap": "merged cache always spans entire tree height",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "spacemeshos/merkle-tree",
+    "pr_number": 8,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by noamnelke (Apache-2.0); verbatim comment not stored. Source: https://github.com/spacemeshos/merkle-tree/pull/8#discussion_r283804419 at cache/merge.go:36.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

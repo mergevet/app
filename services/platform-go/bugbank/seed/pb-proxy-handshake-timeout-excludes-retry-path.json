@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-proxy-handshake-timeout-excludes-retry-path",
+  "bank": "production",
+  "language": "Python",
+  "class": "proxy-handshake-timeout-excludes-retry-path",
+  "category": "concurrency",
+  "trigger": "arba ws call through egress proxy with stalled tls",
+  "guard_missing": "retry loop catches ConnectionError but not ReadTimeout",
+  "root_cause": "retry loop catches ConnectionError but not ReadTimeout",
+  "example": "retention stays without certificate after proxy cut",
+  "fix_example": "Ensure retry loop catches ConnectionError but ReadTimeout",
+  "trap": "read timeout always longer than proxy connect timeout",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ingadhoc/odoo-argentina-ee",
+    "pr_number": 1167,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by az-adhoc (unknown); verbatim comment not stored. Source: https://github.com/ingadhoc/odoo-argentina-ee/pull/1167#discussion_r4134607483 at l10n_ar_arba_ws/models/l10n_ar_dj_arba.py:317.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

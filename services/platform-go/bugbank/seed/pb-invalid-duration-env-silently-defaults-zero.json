@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-invalid-duration-env-silently-defaults-zero",
+  "bank": "production",
+  "language": "Go",
+  "class": "invalid-duration-env-silently-defaults-zero",
+  "category": "error-handling",
+  "trigger": "environment duration variable contains malformed non-duration value",
+  "guard_missing": "parse error falls back to zero instead of failing fast",
+  "root_cause": "parse error falls back to zero instead of failing fast",
+  "example": "fail startup on invalid duration like other timeout variables",
+  "fix_example": "Ensure parse error falls back to zero instead of failing fast",
+  "trap": "unset variable intentionally defaults to zero meaning no expiry",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "goadesign/goa-ai",
+    "pr_number": 200,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/goadesign/goa-ai/pull/200#discussion_r3722539548 at registry/cmd/registry/main.go:71.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

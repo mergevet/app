@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unpack-projection-outside-subquery-returns-none-rows",
+  "bank": "production",
+  "language": "Python",
+  "class": "unpack-projection-outside-subquery-returns-none-rows",
+  "category": "api-contract",
+  "trigger": "bigtable query filters test name outside unpack subquery",
+  "guard_missing": "projection applied after unpack expands all qualifiers",
+  "root_cause": "projection applied after unpack expands all qualifiers",
+  "example": "glucose query returns eighteen none rows alongside results",
+  "fix_example": "Ensure projection applied after unpack expands all qualifiers",
+  "trap": "unpack respects projected filters during scan",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GoogleCloudPlatform/cloud-bigtable-ecosystem",
+    "pr_number": 270,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by annguy3n (Apache-2.0); verbatim comment not stored. Source: https://github.com/GoogleCloudPlatform/cloud-bigtable-ecosystem/pull/270#discussion_r4700482756 at examples/agents/bigtable-ai-health-concierge/backend/sub_agents/agent_query.py:140.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

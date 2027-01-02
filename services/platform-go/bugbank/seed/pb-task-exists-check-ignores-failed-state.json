@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-task-exists-check-ignores-failed-state",
+  "bank": "production",
+  "language": "Rust",
+  "class": "task-exists-check-ignores-failed-state",
+  "category": "error-handling",
+  "trigger": "a worker task with the same name exists but has failed",
+  "guard_missing": "existence by name alone treats the failed task as running",
+  "root_cause": "existence by name alone treats the failed task as running",
+  "example": "check task state or purge failed tasks before existence test",
+  "fix_example": "Ensure existence by name alone treats the failed task as running",
+  "trap": "tasks with a given name are never left in failed state",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "banyancomputer/banyan-core",
+    "pr_number": 409,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by recursivepaws (NOASSERTION); verbatim comment not stored. Source: https://github.com/banyancomputer/banyan-core/pull/409#discussion_r1543129113 at crates/banyan-staging-service/src/api/hooks/replicate.rs:20.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

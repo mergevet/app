@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-init-container-races-rdma-interface-availability",
+  "bank": "production",
+  "language": "Go",
+  "class": "init-container-races-rdma-interface-availability",
+  "category": "concurrency",
+  "trigger": "installer init container runs before rdma interfaces become available",
+  "guard_missing": "no wait or retry for rdma device presence at node boot",
+  "root_cause": "no wait or retry for rdma device presence at node boot",
+  "example": "wait for rdma interfaces to appear before configuring them",
+  "fix_example": "Add wait or retry for rdma device presence at node boot",
+  "trap": "init container runs after device plugin guarantees rdma devices ready",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GoogleCloudPlatform/lustre-csi-driver",
+    "pr_number": 750,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tyuchn (Apache-2.0); verbatim comment not stored. Source: https://github.com/GoogleCloudPlatform/lustre-csi-driver/pull/750#discussion_r4570687577 at pkg/network/network.go:693.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-run-classification-lookup-error-fails-messages",
+  "bank": "production",
+  "language": "Go",
+  "class": "run-classification-lookup-error-fails-messages",
+  "category": "error-handling",
+  "trigger": "replicated message missing task queue on uncached run",
+  "guard_missing": "describe namespace error makes system run classification fail",
+  "root_cause": "describe namespace error makes system run classification fail",
+  "example": "transient permission error halts replication for message",
+  "fix_example": "Ensure describe namespace error makes system run classification fail",
+  "trap": "run classification lookups never fail",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "temporalio/s2s-proxy",
+    "pr_number": 357,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by hehaifengcn (MIT); verbatim comment not stored. Source: https://github.com/temporalio/s2s-proxy/pull/357#discussion_r4774844408 at proxy/cluster_connection.go:359.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

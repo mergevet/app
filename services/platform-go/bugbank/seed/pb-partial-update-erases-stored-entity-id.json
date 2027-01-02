@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-partial-update-erases-stored-entity-id",
+  "bank": "production",
+  "language": "Go",
+  "class": "partial-update-erases-stored-entity-id",
+  "category": "error-handling",
+  "trigger": "imported console config updates only active or assertion signed setting",
+  "guard_missing": "metadata-only replacement sent erasing stored idp entity id",
+  "root_cause": "metadata-only replacement sent erasing stored idp entity id",
+  "example": "preserve stored entity id during partial updates or reject lossy changes",
+  "fix_example": "Ensure metadata-only replacement sent erasing stored idp entity id",
+  "trap": "console-imported configs contain no stored entity id to preserve",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "coreweave/terraform-provider-coreweave",
+    "pr_number": 593,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/coreweave/terraform-provider-coreweave/pull/593#discussion_r4864442974 at coreweave/iam/resource_idp_config.go:714.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-authenticated-basic-user-denied-public-project-access",
+  "bank": "production",
+  "language": "Python",
+  "class": "authenticated-basic-user-denied-public-project-access",
+  "category": "security",
+  "trigger": "valid Basic credentials for user without explicit project grant",
+  "guard_missing": "anonymous permission checked only for unauthenticated path",
+  "root_cause": "anonymous permission checked only for unauthenticated path",
+  "example": "public map inaccessible to GIS client with saved credentials",
+  "fix_example": "Ensure anonymous permission checked only for unauthenticated path",
+  "trap": "authenticated users always need an explicit project grant",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "g3w-suite/g3w-admin",
+    "pr_number": 1500,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/g3w-suite/g3w-admin/pull/1500#discussion_r4524292119 at g3w-admin/qdjango/auth.py:54.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

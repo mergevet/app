@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-atomic-write-fails-when-parent-dir-missing",
+  "bank": "production",
+  "language": "Rust",
+  "class": "atomic-write-fails-when-parent-dir-missing",
+  "category": "concurrency",
+  "trigger": "output path puts hash placeholder in directory component",
+  "guard_missing": "write_atomic never creates missing parent directories",
+  "root_cause": "write_atomic never creates missing parent directories",
+  "example": "write fails with ENOENT after full snapshot parse",
+  "fix_example": "Ensure write_atomic now creates missing parent directories",
+  "trap": "all output templates keep hash in the filename only",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "marinade-finance/solana-snapshot-parser",
+    "pr_number": 48,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ochaloup (unknown); verbatim comment not stored. Source: https://github.com/marinade-finance/solana-snapshot-parser/pull/48#discussion_r3829798035 at snapshot-parser-validator-cli/src/bin/cli.rs:368.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

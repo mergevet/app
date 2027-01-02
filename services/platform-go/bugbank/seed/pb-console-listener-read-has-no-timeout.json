@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-console-listener-read-has-no-timeout",
+  "bank": "production",
+  "language": "Rust",
+  "class": "console-listener-read-has-no-timeout",
+  "category": "ui-state",
+  "trigger": "client connects and never sends newline",
+  "guard_missing": "read_until awaited without timeout wrapper",
+  "root_cause": "read_until awaited without timeout wrapper",
+  "example": "hung peer holds console task open indefinitely",
+  "fix_example": "Ensure read_until awaited without timeout wrapper",
+  "trap": "tcp clients always terminate their input promptly",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "tinythings/sysinspect",
+    "pr_number": 144,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/tinythings/sysinspect/pull/144#discussion_r2950175676 at sysmaster/src/master.rs:967.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

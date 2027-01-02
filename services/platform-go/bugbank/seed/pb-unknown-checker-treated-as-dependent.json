@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unknown-checker-treated-as-dependent",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "unknown-checker-treated-as-dependent",
+  "category": "error-handling",
+  "trigger": "coverage derived with custom checker absent from known map",
+  "guard_missing": "independence check looks up static map and defaults unknown false",
+  "root_cause": "independence check looks up static map and defaults unknown false",
+  "example": "handle unknown checker kinds explicitly rather than assuming dependent",
+  "fix_example": "Ensure independence check looks up static map and defaults unknown false",
+  "trap": "custom checkers are always registered in map before coverage derivation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "AOSSIE-Org/OpenVerifiableLLM",
+    "pr_number": 532,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by vinodsingh-dev-gsoc (GPL-3.0); verbatim comment not stored. Source: https://github.com/AOSSIE-Org/OpenVerifiableLLM/pull/532#discussion_r5066704391 at frontend/src/data/facts.ts:130.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-pod-list-stall-blocks-polling-without-violation",
+  "bank": "production",
+  "language": "Go",
+  "class": "pod-list-stall-blocks-polling-without-violation",
+  "category": "ui-state",
+  "trigger": "kubernetes pod list sends headers then stalls its response body",
+  "guard_missing": "pod listing lacks its own deadline so poll loop stalls and misses not counted",
+  "root_cause": "pod listing lacks its own deadline so poll loop stalls and misses not counted",
+  "example": "give pod listing a deadline and count expiry as missed poll",
+  "fix_example": "Ensure pod listing lacks its own deadline so poll loop stalls and misses counted",
+  "trap": "pod list requests always complete within the scrape timeout",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Netcracker/qubership-profiler-agent",
+    "pr_number": 1452,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by denifilatoff (Apache-2.0); verbatim comment not stored. Source: https://github.com/Netcracker/qubership-profiler-agent/pull/1452#discussion_r5101546539 at tools/load-generator/checker/main.go:336.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

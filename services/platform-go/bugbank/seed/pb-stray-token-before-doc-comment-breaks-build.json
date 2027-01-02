@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-stray-token-before-doc-comment-breaks-build",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stray-token-before-doc-comment-breaks-build",
+  "category": "security",
+  "trigger": "compiler parses file beginning with stray clear token",
+  "guard_missing": "typo token precedes inner doc comment at module start",
+  "root_cause": "typo token precedes inner doc comment at module start",
+  "example": "crate fails to compile with unexpected identifier error",
+  "fix_example": "Ensure typo token precedes inner doc comment at module start",
+  "trap": "macro prelude tokens are stripped by the build tooling",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "luminartech/uds_protocol",
+    "pr_number": 43,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/luminartech/uds_protocol/pull/43#discussion_r3414694635 at src/services/request_file_transfer.rs:1.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust",
+      "http-header-trust"
+    ]
+  }
+}

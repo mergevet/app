@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-restore-effect-drops-newly-added-model-ids",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "restore-effect-drops-newly-added-model-ids",
+  "category": "data-integrity",
+  "trigger": "user picks newly added model before authentication redirect",
+  "guard_missing": "restore allowlist excludes new model ids so default used",
+  "root_cause": "restore allowlist excludes new model ids so default used",
+  "example": "selected GPT-6.1 Sol returns as Opus after login",
+  "fix_example": "Ensure restore allowlist excludes new model ids so default used",
+  "trap": "restore allowlist is generated from model options",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "for-real-labs/brickbuilder-ai",
+    "pr_number": 231,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/for-real-labs/brickbuilder-ai/pull/231#discussion_r4243292482 at frontend/tests/landing-page.test.tsx:106.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

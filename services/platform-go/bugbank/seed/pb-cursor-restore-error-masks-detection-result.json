@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cursor-restore-error-masks-detection-result",
+  "bank": "production",
+  "language": "Rust",
+  "class": "cursor-restore-error-masks-detection-result",
+  "category": "data-integrity",
+  "trigger": "seek back to restore cursor fails after detection succeeds",
+  "guard_missing": "restore seek error overwrites successful detection via question mark",
+  "root_cause": "restore seek error overwrites successful detection via question mark",
+  "example": "ignore restore seek failure and return detected format result",
+  "fix_example": "Ensure restore seek error overwrites successful detection via question mark",
+  "trap": "restore failure must abort when following read depends on position",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "JackDanger/isomage",
+    "pr_number": 19,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/JackDanger/isomage/pull/19#discussion_r3235964630 at src/formats/hfsplus.rs:272.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

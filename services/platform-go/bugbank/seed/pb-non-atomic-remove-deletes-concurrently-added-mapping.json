@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-non-atomic-remove-deletes-concurrently-added-mapping",
+  "bank": "production",
+  "language": "Rust",
+  "class": "non-atomic-remove-deletes-concurrently-added-mapping",
+  "category": "concurrency",
+  "trigger": "associate same socket id between the two removes",
+  "guard_missing": "mapping removed without checking value still matches pointer",
+  "root_cause": "mapping removed without checking value still matches pointer",
+  "example": "newly associated ssl mapping silently removed by old cleanup",
+  "fix_example": "Ensure mapping removed without checking value still matches pointer",
+  "trap": "dashmap entries stay consistent without external invariant",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ggielly/fish_11",
+    "pr_number": 48,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/ggielly/fish_11/pull/48#discussion_r2590972821 at fish_11_inject/src/ssl_mapping.rs:106. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/ggielly/fish_11/pull/48#discussion_r2590972730 at fish_11_inject/src/ssl_mapping.rs:136.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

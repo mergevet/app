@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-profile-endpoint-points-to-html-page",
+  "bank": "production",
+  "language": "Python",
+  "class": "profile-endpoint-points-to-html-page",
+  "category": "error-handling",
+  "trigger": "production login fetches user profile from github.com user path",
+  "guard_missing": "endpoint host lacks api prefix returning HTML not JSON",
+  "root_cause": "endpoint host lacks api prefix returning HTML not JSON",
+  "example": "production login fails decoding HTML as JSON",
+  "fix_example": "Ensure endpoint host lacks api prefix returning HTML JSON",
+  "trap": "github.com/user returns the profile JSON document",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "elekto-dev/elekto",
+    "pr_number": 122,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TineoC (Apache-2.0); verbatim comment not stored. Source: https://github.com/elekto-dev/elekto/pull/122#discussion_r5034903459 at elekto/constants.py:32.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-detached-context-defeats-operation-cancellation",
+  "bank": "production",
+  "language": "Go",
+  "class": "detached-context-defeats-operation-cancellation",
+  "category": "concurrency",
+  "trigger": "credential refresh stalls while database backup fails during snapshot",
+  "guard_missing": "refresh adapter calls provider retrieve with background context",
+  "root_cause": "refresh adapter calls provider retrieve with background context",
+  "example": "retain operation context in adapter and pass it to credential retrieval",
+  "fix_example": "Ensure refresh adapter calls provider retrieve with background context",
+  "trap": "credential retrieval always returns promptly without retry",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shopware/shopware-operator",
+    "pr_number": 286,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/shopware/shopware-operator/pull/286#discussion_r4468541587 at internal/snapshot/service.go:137.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-migration-produces-struct-failing-own-validation",
+  "bank": "production",
+  "language": "Go",
+  "class": "migration-produces-struct-failing-own-validation",
+  "category": "data-integrity",
+  "trigger": "valid version zero manifest without elemental image is migrated",
+  "guard_missing": "migration sets metadata without required image and name fields",
+  "root_cause": "migration sets metadata without required image and name fields",
+  "example": "reconcile migrated metadata with v1 validation and round-trip test",
+  "fix_example": "Ensure migration sets metadata without required image and name fields",
+  "trap": "migrated manifests are never validated through core parse again",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SUSE/elemental",
+    "pr_number": 631,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/SUSE/elemental/pull/631#discussion_r4335118090 at pkg/manifest/api/core/manifest.go:61.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

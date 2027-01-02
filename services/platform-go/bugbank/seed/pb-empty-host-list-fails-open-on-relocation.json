@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-empty-host-list-fails-open-on-relocation",
+  "bank": "production",
+  "language": "Go",
+  "class": "empty-host-list-fails-open-on-relocation",
+  "category": "ui-state",
+  "trigger": "retryOther response before any configured host derived",
+  "guard_missing": "isConfiguredHost returns true when hosts list empty",
+  "root_cause": "isConfiguredHost returns true when hosts list empty",
+  "example": "client follows relocation to arbitrary host",
+  "fix_example": "Ensure isConfiguredHost returns true when hosts list empty",
+  "trap": "hosts list always populated from configured URIs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "palantir/conjure-go-runtime",
+    "pr_number": 997,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tabboud (Apache-2.0); verbatim comment not stored. Source: https://github.com/palantir/conjure-go-runtime/pull/997#discussion_r3992571256 at conjure-go-client/httpclient/internal/request_retrier.go:85.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

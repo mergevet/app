@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-archive-apply-error-silently-discarded",
+  "bank": "production",
+  "language": "Go",
+  "class": "failed-archive-apply-error-silently-discarded",
+  "category": "ui-state",
+  "trigger": "archive apply fails on malformed tar or permission error",
+  "guard_missing": "early return skips drain block and discards extraction error",
+  "root_cause": "early return skips drain block and discards extraction error",
+  "example": "capture apply error, run drain cleanup, then return the error",
+  "fix_example": "Ensure early return skips drain block and discards extraction error",
+  "trap": "apply failure deliberately ignored when caller requested best effort",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SUSE/elemental",
+    "pr_number": 703,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/SUSE/elemental/pull/703#discussion_r4979218521 at pkg/containerd/containerd.go:106.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

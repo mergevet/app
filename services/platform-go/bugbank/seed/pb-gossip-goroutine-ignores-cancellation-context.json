@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-gossip-goroutine-ignores-cancellation-context",
+  "bank": "production",
+  "language": "Go",
+  "class": "gossip-goroutine-ignores-cancellation-context",
+  "category": "concurrency",
+  "trigger": "lookup context canceled while gossip subcall runs",
+  "guard_missing": "nested goroutine closure receives no context",
+  "root_cause": "nested goroutine closure receives no context",
+  "example": "gossip continues after content lookup canceled",
+  "fix_example": "Ensure nested goroutine closure receives no context",
+  "trap": "goroutine exits on its own before cancellation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "zen-eth/shisui",
+    "pr_number": 130,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/zen-eth/shisui/pull/130#discussion_r2063080629 at history/history_network.go:559.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

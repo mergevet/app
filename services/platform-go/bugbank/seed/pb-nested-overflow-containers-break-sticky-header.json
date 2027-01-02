@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-nested-overflow-containers-break-sticky-header",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "nested-overflow-containers-break-sticky-header",
+  "category": "security",
+  "trigger": "dashboard list renders table inside scrolling container",
+  "guard_missing": "table wrapper overflow-auto has no height limit",
+  "root_cause": "table wrapper overflow-auto has no height limit",
+  "example": "sticky table header scrolls away with rows",
+  "fix_example": "Ensure table wrapper overflow-auto has no height limit",
+  "trap": "outer scroll container is the table wrapper itself",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "candiedoperation/PeoplePortalUI",
+    "pr_number": 20,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/candiedoperation/PeoplePortalUI/pull/20#discussion_r2760145877 at src/components/ui/table.tsx:9.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "http-header-trust"
+    ]
+  }
+}

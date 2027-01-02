@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-map-reassigned-across-branches-type-confusion",
+  "bank": "production",
+  "language": "Python",
+  "class": "map-reassigned-across-branches-type-confusion",
+  "category": "error-handling",
+  "trigger": "author-date branch reuses citation map that later code expects numeric",
+  "guard_missing": "same variable reused for two incompatible value types across branches",
+  "root_cause": "same variable reused for two incompatible value types across branches",
+  "example": "use separate variables for numeric counts and author-date labels",
+  "fix_example": "Ensure same variable reused for two incompatible value types across branches",
+  "trap": "both branches consume map only as strings so types interchangeable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "HenriquesLab/rxiv-maker",
+    "pr_number": 315,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/HenriquesLab/rxiv-maker/pull/315#discussion_r3751459665 at src/rxiv_maker/exporters/docx_exporter.py:159.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

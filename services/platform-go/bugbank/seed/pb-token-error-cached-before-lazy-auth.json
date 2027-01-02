@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-token-error-cached-before-lazy-auth",
+  "bank": "production",
+  "language": "Go",
+  "class": "token-error-cached-before-lazy-auth",
+  "category": "security",
+  "trigger": "startup telemetry runs before EnsureAuthenticated triggers login",
+  "guard_missing": "token error cached from missing account info before authentication",
+  "root_cause": "token error cached from missing account info before authentication",
+  "example": "defer token error caching until authentication flow has run",
+  "fix_example": "Ensure token error cached from missing account info before authentication",
+  "trap": "telemetry always called after explicit EnsureAuthenticated completes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "datarobot-oss/cli",
+    "pr_number": 493,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/datarobot-oss/cli/pull/493#discussion_r4848804383 at internal/drapi/client.go:54.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "http-header-trust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unwrap-on-payload-capacity-overflow-panics",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unwrap-on-payload-capacity-overflow-panics",
+  "category": "api-contract",
+  "trigger": "encoded string payload longer than const capacity",
+  "guard_missing": "buffer push unwrapped without length validation",
+  "root_cause": "buffer push unwrapped without length validation",
+  "example": "malformed input panics instead of returning decode error",
+  "fix_example": "Ensure buffer push unwrapped without length validation",
+  "trap": "payload length always fits capacity by prior check",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "stellar/rs-stellar-strkey",
+    "pr_number": 99,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/stellar/rs-stellar-strkey/pull/99#discussion_r2694700920 at src/convert.rs:138.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unused-gas-limit-breaks-binary-search",
+  "bank": "production",
+  "language": "Go",
+  "class": "unused-gas-limit-breaks-binary-search",
+  "category": "error-handling",
+  "trigger": "estimate gas binary search narrows range",
+  "guard_missing": "execute drops gasLimit parameter from call",
+  "root_cause": "execute drops gasLimit parameter from call",
+  "example": "eth estimate gas returns wrong limit",
+  "fix_example": "Ensure execute drops gasLimit parameter from call",
+  "trap": "call message gas limit set externally before estimate",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "ronin-chain/ronin",
+    "pr_number": 76,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by hao-phamSM (LGPL-3.0); verbatim comment not stored. Source: https://github.com/ronin-chain/ronin/pull/76#discussion_r2293051443 at eth/gasestimator/gasestimator.go:198.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

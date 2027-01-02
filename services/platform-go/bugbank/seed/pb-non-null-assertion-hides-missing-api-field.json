@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-non-null-assertion-hides-missing-api-field",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "non-null-assertion-hides-missing-api-field",
+  "category": "api-contract",
+  "trigger": "api response omits record_count or returns null value",
+  "guard_missing": "non-null assertion suppresses undefined so wrong numeric used",
+  "root_cause": "non-null assertion suppresses undefined so wrong numeric used",
+  "example": "type field optional and validate value before arithmetic use",
+  "fix_example": "Ensure non-null assertion suppresses undefined so wrong numeric used",
+  "trap": "api contract guarantees record_count always present non-null number",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hackclub/aces",
+    "pr_number": 12,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/hackclub/aces/pull/12#discussion_r2461361885 at src/pages/index.tsx:90.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

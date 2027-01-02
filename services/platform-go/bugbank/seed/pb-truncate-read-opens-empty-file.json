@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-truncate-read-opens-empty-file",
+  "bank": "production",
+  "language": "Rust",
+  "class": "truncate-read-opens-empty-file",
+  "category": "api-contract",
+  "trigger": "file opened with truncate true and read true",
+  "guard_missing": "truncate applied on open before any read occurs",
+  "root_cause": "truncate applied on open before any read occurs",
+  "example": "opened file is emptied so reads return no data",
+  "fix_example": "Ensure truncate applied on open before any read occurs",
+  "trap": "file is written first through another handle before reading",
+  "provenance": {
+    "source": "public-docs-case-study",
+    "repository": "codecrab.app",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public documentation case study (codecrab.app); verbatim page text not stored. Source: https://codecrab.app/lints/nonsensical_open_options.",
+    "held_out": false,
+    "tags": [
+      "public-docs",
+      "rust"
+    ]
+  }
+}

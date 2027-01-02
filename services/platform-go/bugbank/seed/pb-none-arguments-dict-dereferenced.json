@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-none-arguments-dict-dereferenced",
+  "bank": "production",
+  "language": "Python",
+  "class": "none-arguments-dict-dereferenced",
+  "category": "error-handling",
+  "trigger": "MCP handler receives null arguments and calls get",
+  "guard_missing": "arguments parameter not defaulted before attribute access",
+  "root_cause": "arguments parameter not defaulted before attribute access",
+  "example": "search_hosts handler raises AttributeError when arguments omitted",
+  "fix_example": "Ensure arguments parameter defaulted before attribute access",
+  "trap": "framework always supplies a dictionary for arguments",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bjeans/homelab-mcp",
+    "pr_number": 41,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/bjeans/homelab-mcp/pull/41#discussion_r2554320446 at ansible_mcp_server.py:237.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

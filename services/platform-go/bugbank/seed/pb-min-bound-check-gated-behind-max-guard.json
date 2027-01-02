@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-min-bound-check-gated-behind-max-guard",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "min-bound-check-gated-behind-max-guard",
+  "category": "error-handling",
+  "trigger": "threshold configures only minTemp without maxTemp",
+  "guard_missing": "outer maxTemp undefined guard skips the or min check",
+  "root_cause": "outer maxTemp undefined guard skips the or min check",
+  "example": "low temperature alert never fires for min-only threshold",
+  "fix_example": "Ensure outer maxTemp undefined guard skips the or min check",
+  "trap": "every threshold defines both minTemp and maxTemp",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kubeet-labs/ambitwin-backend",
+    "pr_number": 194,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/kubeet-labs/ambitwin-backend/pull/194#discussion_r3328779931 at server/sensor-service/src/services/TemperatureModuleService.ts:159.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

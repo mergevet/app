@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-kernel-global-left-none-skips-core-stage",
+  "bank": "production",
+  "language": "Python",
+  "class": "kernel-global-left-none-skips-core-stage",
+  "category": "error-handling",
+  "trigger": "decide pipeline runs after kernel import removal",
+  "guard_missing": "module global initialized to none with no injection path",
+  "root_cause": "module global initialized to none with no injection path",
+  "example": "core decision stage silently skipped in production",
+  "fix_example": "Ensure module global initialized to none with no injection path",
+  "trap": "higher level orchestrator injects kernel before pipeline",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "veritasfuji-japan/veritas_os",
+    "pr_number": 1824,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/veritasfuji-japan/veritas_os/pull/1824#discussion_r3263720819 at veritas_os/core/pipeline/__init__.py:314.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

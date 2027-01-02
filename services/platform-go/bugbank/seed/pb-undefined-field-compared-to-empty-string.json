@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-undefined-field-compared-to-empty-string",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "undefined-field-compared-to-empty-string",
+  "category": "api-contract",
+  "trigger": "config field absent so value is undefined not empty string",
+  "guard_missing": "condition compares against empty string and misses undefined",
+  "root_cause": "condition compares against empty string and misses undefined",
+  "example": "signup node check never triggers when config omits field",
+  "fix_example": "Ensure condition compares against empty string and misses undefined",
+  "trap": "absent config value is coerced to empty string before check",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "c4dt/omniledger",
+    "pr_number": 324,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by tharvik (unknown); verbatim comment not stored. Source: https://github.com/c4dt/omniledger/pull/324#discussion_r755082503 at webapp/src/app/newuser/newuser.component.ts:38.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

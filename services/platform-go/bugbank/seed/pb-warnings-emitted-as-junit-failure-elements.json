@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-warnings-emitted-as-junit-failure-elements",
+  "bank": "production",
+  "language": "Go",
+  "class": "warnings-emitted-as-junit-failure-elements",
+  "category": "error-handling",
+  "trigger": "lint warning severity issue written to junit",
+  "guard_missing": "all issues emit failure element regardless of severity",
+  "root_cause": "all issues emit failure element regardless of severity",
+  "example": "warning only run fails in junit consumers",
+  "fix_example": "Ensure all issues emit failure element regardless of severity",
+  "trap": "junit consumers honour failure type attribute severity",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shinagawa-web/gomarklint",
+    "pr_number": 276,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/shinagawa-web/gomarklint/pull/276#discussion_r3207681638 at internal/output/junit.go:73.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-phrase-selected-over-newer-short-update",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "stale-phrase-selected-over-newer-short-update",
+  "category": "data-integrity",
+  "trigger": "latest activity note has only one or two words",
+  "guard_missing": "finder skips new phrase searching older long phrase",
+  "root_cause": "finder skips new phrase searching older long phrase",
+  "example": "card keeps showing previous activity instead of new update",
+  "fix_example": "Ensure finder skips new phrase searching older long phrase",
+  "trap": "every valid activity phrase contains at least three words",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "for-real-labs/brickbuilder-ai",
+    "pr_number": 159,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/for-real-labs/brickbuilder-ai/pull/159#discussion_r4151584388 at frontend/src/utils/buildProgress.ts:7.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

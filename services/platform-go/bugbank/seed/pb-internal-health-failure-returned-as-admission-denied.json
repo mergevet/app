@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-internal-health-failure-returned-as-admission-denied",
+  "bank": "production",
+  "language": "Go",
+  "class": "internal-health-failure-returned-as-admission-denied",
+  "category": "error-handling",
+  "trigger": "webhook health dependency has recorded error",
+  "guard_missing": "internal health error returned as admission Denied response",
+  "root_cause": "internal health error returned as admission Denied response",
+  "example": "client sees policy denial for internal dependency failure",
+  "fix_example": "Ensure internal health error returned as admission Denied response",
+  "trap": "health errors are only checked before admission runs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "gardener/test-infra",
+    "pr_number": 374,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by schrodit (Apache-2.0); verbatim comment not stored. Source: https://github.com/gardener/test-infra/pull/374#discussion_r726138588 at pkg/testmachinery/controller/admission/webhooks/validator.go:100.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

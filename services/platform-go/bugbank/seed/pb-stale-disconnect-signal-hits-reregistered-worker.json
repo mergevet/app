@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-disconnect-signal-hits-reregistered-worker",
+  "bank": "production",
+  "language": "Rust",
+  "class": "stale-disconnect-signal-hits-reregistered-worker",
+  "category": "data-integrity",
+  "trigger": "worker restarts reusing uuid while prior force disconnect is queued",
+  "guard_missing": "handler looks up uuid and fires watch of the new worker",
+  "root_cause": "handler looks up uuid and fires watch of the new worker",
+  "example": "tag disconnect with generation or connection id and ignore stale ones",
+  "fix_example": "Ensure handler looks up uuid and fires watch of the new worker",
+  "trap": "force disconnect is processed before any new worker registers",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "OHDSI/trex-runtime",
+    "pr_number": 157,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/OHDSI/trex-runtime/pull/157#discussion_r3254695588 at crates/base/src/inspector_server.rs:485.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

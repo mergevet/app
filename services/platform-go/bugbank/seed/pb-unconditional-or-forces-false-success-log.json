@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unconditional-or-forces-false-success-log",
+  "bank": "production",
+  "language": "Python",
+  "class": "unconditional-or-forces-false-success-log",
+  "category": "concurrency",
+  "trigger": "split-si mode where every bibtex run fails",
+  "guard_missing": "or split_si forces success path and logs bibtex completed successfully",
+  "root_cause": "or split_si forces success path and logs bibtex completed successfully",
+  "example": "separate running second latex pass from bibtex success and warn",
+  "fix_example": "Ensure or split_si forces success path and logs bibtex completed successfully",
+  "trap": "split-si mode never uses bibtex so failures cannot happen",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "HenriquesLab/rxiv-maker",
+    "pr_number": 311,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/HenriquesLab/rxiv-maker/pull/311#discussion_r3434897742 at src/rxiv_maker/engines/operations/build_manager.py:545.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

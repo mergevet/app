@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-after-cap-undercuts-server-backoff",
+  "bank": "production",
+  "language": "Go",
+  "class": "retry-after-cap-undercuts-server-backoff",
+  "category": "concurrency",
+  "trigger": "server sends Retry-After larger than sixty seconds",
+  "guard_missing": "delay clamped to fixed cap ignoring header value",
+  "root_cause": "delay clamped to fixed cap ignoring header value",
+  "example": "client retries too early and gets rate limited again",
+  "fix_example": "Ensure delay clamped to fixed cap ignoring header value",
+  "trap": "server never requests wait longer than sixty seconds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "github/deployment-tracker",
+    "pr_number": 61,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/github/deployment-tracker/pull/61#discussion_r2962733843 at pkg/deploymentrecord/client.go:369.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-subscribe-adds-listener-without-cleanup",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "subscribe-adds-listener-without-cleanup",
+  "category": "ui-state",
+  "trigger": "subscribe called more than once without matching unsubscribe",
+  "guard_missing": "new listener registered each call and never removed",
+  "root_cause": "new listener registered each call and never removed",
+  "example": "register listener once or return cleanup from subscribe",
+  "fix_example": "Ensure new listener registered each call and now removed",
+  "trap": "subscribe documented one-shot called once per engine instance",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "WalletConnect/notify-client-js",
+    "pr_number": 91,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bkrem (Apache-2.0); verbatim comment not stored. Source: https://github.com/WalletConnect/notify-client-js/pull/91#discussion_r1450138333 at packages/notify-client/src/controllers/engine.ts:270.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

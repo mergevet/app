@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-corresponding-author-validation-dead-after-filtering",
+  "bank": "production",
+  "language": "Python",
+  "class": "corresponding-author-validation-dead-after-filtering",
+  "category": "security",
+  "trigger": "manuscript lists multiple corresponding authors",
+  "guard_missing": "handling keeps last author before validation runs",
+  "root_cause": "handling keeps last author before validation runs",
+  "example": "validation never reports multiple corresponding authors",
+  "fix_example": "Ensure handling keeps last author before validation runs",
+  "trap": "corresponding author list always has a single entry",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "HenriquesLab/rxiv-maker",
+    "pr_number": 291,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/HenriquesLab/rxiv-maker/pull/291#discussion_r2769747208 at src/rxiv_maker/engines/operations/prepare_biorxiv.py:200.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

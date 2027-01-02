@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-broker-path-ignores-tenant-connection-shadows",
+  "bank": "production",
+  "language": "Python",
+  "class": "broker-path-ignores-tenant-connection-shadows",
+  "category": "security",
+  "trigger": "call supplies explicit or configured connection shadows",
+  "guard_missing": "refresh path delegates to shared broker ignoring shadows",
+  "root_cause": "refresh path delegates to shared broker ignoring shadows",
+  "example": "custom connection data silently replaced by default parts",
+  "fix_example": "Ensure refresh path delegates to shared broker ignoring shadows",
+  "trap": "broker reconstructs parts using tenant shadow data",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "for-real-labs/brickbuilder-ai",
+    "pr_number": 207,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/for-real-labs/brickbuilder-ai/pull/207#discussion_r4225097068 at backend/nova-service/reference_client.py:53.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

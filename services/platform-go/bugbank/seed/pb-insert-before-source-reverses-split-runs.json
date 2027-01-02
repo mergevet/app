@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-insert-before-source-reverses-split-runs",
+  "bank": "production",
+  "language": "Python",
+  "class": "insert-before-source-reverses-split-runs",
+  "category": "error-handling",
+  "trigger": "paragraph splits into multiple runs across consecutive text elements",
+  "guard_missing": "each clone inserted before source concatenates runs in reverse order",
+  "root_cause": "each clone inserted before source concatenates runs in reverse order",
+  "example": "insert each clone after the source or track last inserted anchor",
+  "fix_example": "Ensure each clone inserted before source concatenates runs in reverse order",
+  "trap": "paragraphs never split across multiple runs when cloning",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "HenriquesLab/rxiv-maker",
+    "pr_number": 333,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/HenriquesLab/rxiv-maker/pull/333#discussion_r4015615981 at src/rxiv_maker/exporters/docx_diff.py:89.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

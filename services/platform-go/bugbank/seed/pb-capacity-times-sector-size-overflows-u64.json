@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-capacity-times-sector-size-overflows-u64",
+  "bank": "production",
+  "language": "Rust",
+  "class": "capacity-times-sector-size-overflows-u64",
+  "category": "error-handling",
+  "trigger": "malformed vmdk header specifies huge disk capacity",
+  "guard_missing": "capacity multiplied by sector size without checked arithmetic",
+  "root_cause": "capacity multiplied by sector size without checked arithmetic",
+  "example": "use checked multiply and reject capacity exceeding maximum size",
+  "fix_example": "Ensure capacity multiplied by sector size without checked arithmetic",
+  "trap": "capacity value bounded by header format limits before multiplication",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "JackDanger/isomage",
+    "pr_number": 16,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/JackDanger/isomage/pull/16#discussion_r3235809364 at src/formats/vmdk.rs:233.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

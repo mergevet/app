@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-public-write-path-skips-input-length-validation",
+  "bank": "production",
+  "language": "Go",
+  "class": "public-write-path-skips-input-length-validation",
+  "category": "ui-state",
+  "trigger": "SaveUserInfo called with userID larger than 16 KiB",
+  "guard_missing": "other write paths validate but SaveUserInfo omits the check",
+  "root_cause": "other write paths validate but SaveUserInfo omits the check",
+  "example": "oversized user id stored verbatim in the json value",
+  "fix_example": "Ensure other write paths validate but SaveUserInfo omits the check",
+  "trap": "hashing the key also bounds the stored value size",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "giantswarm/mcp-oauth",
+    "pr_number": 431,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by QuentinBisson (Apache-2.0); verbatim comment not stored. Source: https://github.com/giantswarm/mcp-oauth/pull/431#discussion_r3355242262 at storage/valkey/token.go:211.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

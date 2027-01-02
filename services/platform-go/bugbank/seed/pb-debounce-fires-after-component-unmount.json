@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-debounce-fires-after-component-unmount",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "debounce-fires-after-component-unmount",
+  "category": "resource-lifecycle",
+  "trigger": "search typed then component unmounts within debounce delay",
+  "guard_missing": "debounce created inline without cancel on unmount",
+  "root_cause": "debounce created inline without cancel on unmount",
+  "example": "setSearchTerm called after choose location component unmounted",
+  "fix_example": "Ensure debounce created inline without cancel on unmount",
+  "trap": "component always stays mounted through debounce window",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "openmrs/openmrs-esm-login",
+    "pr_number": 57,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by FlorianRappl (unknown); verbatim comment not stored. Source: https://github.com/openmrs/openmrs-esm-login/pull/57#discussion_r421799296 at src/choose-location/choose-location.component.tsx:78.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-error-validator-never-wired-into-smoke-tests",
+  "bank": "production",
+  "language": "Rust",
+  "class": "error-validator-never-wired-into-smoke-tests",
+  "category": "api-contract",
+  "trigger": "conformance smoke runs only success responses",
+  "guard_missing": "validate_error has no call site and only warns",
+  "root_cause": "validate_error has no call site and only warns",
+  "example": "error response contract unenforced by conformance suite",
+  "fix_example": "Ensure validate_error has no call site and only warns",
+  "trap": "smoke suite exercises error paths elsewhere",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "subsquid/sqd-portal",
+    "pr_number": 136,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by mo4islona (AGPL-3.0); verbatim comment not stored. Source: https://github.com/subsquid/sqd-portal/pull/136#discussion_r3608157115 at conformance/src/validators.rs:1.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

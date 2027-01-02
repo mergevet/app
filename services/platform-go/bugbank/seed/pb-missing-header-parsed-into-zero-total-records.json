@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-missing-header-parsed-into-zero-total-records",
+  "bank": "production",
+  "language": "Go",
+  "class": "missing-header-parsed-into-zero-total-records",
+  "category": "security",
+  "trigger": "response omits recurly total records header",
+  "guard_missing": "parse error ignored leaving zero valued pointer",
+  "root_cause": "parse error ignored leaving zero valued pointer",
+  "example": "caller sees zero total records though count unknown",
+  "fix_example": "Ensure parse error ignored leaving zero valued pointer",
+  "trap": "missing header and zero count are equivalent",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "recurly/recurly-client-go",
+    "pr_number": 23,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by bhelx (MIT); verbatim comment not stored. Source: https://github.com/recurly/recurly-client-go/pull/23#discussion_r421034824 at client_response.go:42.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "http-header-trust"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-sigint-handler-swallows-keyboard-interrupt",
+  "bank": "production",
+  "language": "Python",
+  "class": "sigint-handler-swallows-keyboard-interrupt",
+  "category": "ui-state",
+  "trigger": "user presses ctrl-c during download",
+  "guard_missing": "installed handler sets event and suppresses default interrupt",
+  "root_cause": "installed handler sets event and suppresses default interrupt",
+  "example": "partial download exits cleanly and later treated cached",
+  "fix_example": "Ensure installed handler sets event and suppresses default interrupt",
+  "trap": "workers notice event and main thread returns interrupted status",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "titom73/eos-downloader",
+    "pr_number": 227,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/titom73/eos-downloader/pull/227#discussion_r3610779381 at eos_downloader/helpers/__init__.py:104.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

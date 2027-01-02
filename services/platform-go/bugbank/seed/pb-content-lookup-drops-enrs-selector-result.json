@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-content-lookup-drops-enrs-selector-result",
+  "bank": "production",
+  "language": "Go",
+  "class": "content-lookup-drops-enrs-selector-result",
+  "category": "concurrency",
+  "trigger": "findContent returns content enrs selector",
+  "guard_missing": "worker switch handles only raw and conn id selectors",
+  "root_cause": "worker switch handles only raw and conn id selectors",
+  "example": "lookup times out despite finding peers",
+  "fix_example": "Ensure worker switch handles only raw and conn id selectors",
+  "trap": "findContent never returns content enrs selector in worker",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "zen-eth/shisui",
+    "pr_number": 188,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/zen-eth/shisui/pull/188#discussion_r2108129472 at portalwire/portal_protocol.go:1967.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

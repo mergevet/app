@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-throttle-wait-outside-retry-loop",
+  "bank": "production",
+  "language": "Go",
+  "class": "throttle-wait-outside-retry-loop",
+  "category": "concurrency",
+  "trigger": "request retried after backoff or server rate-limit delay",
+  "guard_missing": "throttler waited once before loop, not before each send",
+  "root_cause": "throttler waited once before loop, not before each send",
+  "example": "call request throttler wait immediately before every retry attempt",
+  "fix_example": "Ensure throttler waited once before loop, before each send",
+  "trap": "single-attempt requests throttled once before send are correct",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "github/deployment-tracker",
+    "pr_number": 61,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/github/deployment-tracker/pull/61#discussion_r2962733907 at pkg/deploymentrecord/client.go:190.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

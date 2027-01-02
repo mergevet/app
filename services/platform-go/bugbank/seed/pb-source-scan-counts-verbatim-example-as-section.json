@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-source-scan-counts-verbatim-example-as-section",
+  "bank": "production",
+  "language": "Python",
+  "class": "source-scan-counts-verbatim-example-as-section",
+  "category": "error-handling",
+  "trigger": "verbatim or lstlisting block contains suppnotesection command",
+  "guard_missing": "scanner enumerates listing contents as real notes skewing label numbers",
+  "root_cause": "scanner enumerates listing contents as real notes skewing label numbers",
+  "example": "exclude lstlisting and verbatim environments before enumerating notes",
+  "fix_example": "Ensure scanner enumerates listing contents as real notes skewing label numbers",
+  "trap": "verbatim examples never contain sectioning commands",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "HenriquesLab/rxiv-maker",
+    "pr_number": 350,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/HenriquesLab/rxiv-maker/pull/350#discussion_r5116153536 at src/rxiv_maker/processors/supplement_layout.py:161.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

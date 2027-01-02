@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-event-suppressed-swallowed-error-stalls-reconcile",
+  "bank": "production",
+  "language": "Go",
+  "class": "event-suppressed-swallowed-error-stalls-reconcile",
+  "category": "error-handling",
+  "trigger": "partial reconcile creates one resource then a later api call fails",
+  "guard_missing": "create event suppressed and failure returns nil so no requeue occurs",
+  "root_cause": "create event suppressed and failure returns nil so no requeue occurs",
+  "example": "return the error so controller-runtime schedules a rate-limited retry",
+  "fix_example": "Ensure create event suppressed and failure returns nil so no requeue occurs",
+  "trap": "remaining creates always queue another reconcile through watch events",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shopware/shopware-operator",
+    "pr_number": 291,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/shopware/shopware-operator/pull/291#discussion_r4456252422 at internal/controller/store_controller.go:244.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

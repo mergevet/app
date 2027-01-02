@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-object-url-never-revoked-on-retry",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "object-url-never-revoked-on-retry",
+  "category": "concurrency",
+  "trigger": "user retries upload or cropping multiple times with preview",
+  "guard_missing": "blob url created per preview never revoked on replace or unmount",
+  "root_cause": "blob url created per preview never revoked on replace or unmount",
+  "example": "revoke previous object url in cleanup and before creating replacement",
+  "fix_example": "Ensure blob url created per preview now revoked on replace or unmount",
+  "trap": "object url intentionally kept alive for lifetime of page session",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "candiedoperation/PeoplePortalUI",
+    "pr_number": 25,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/candiedoperation/PeoplePortalUI/pull/25#discussion_r2800518728 at src/components/fabric/DashboardPeopleInfo.tsx:311. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/candiedoperation/PeoplePortalUI/pull/11#discussion_r2738435461 at src/pages/UserOnboarding.tsx:509.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

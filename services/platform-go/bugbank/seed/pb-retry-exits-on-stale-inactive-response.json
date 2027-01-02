@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-retry-exits-on-stale-inactive-response",
+  "bank": "production",
+  "language": "Go",
+  "class": "retry-exits-on-stale-inactive-response",
+  "category": "data-integrity",
+  "trigger": "replica returns stale inactive status just after successful activation",
+  "guard_missing": "retry filter only retries NotFound so stale inactive stops polling",
+  "root_cause": "retry filter only retries NotFound so stale inactive stops polling",
+  "example": "retry stale inactive responses until activation state becomes visible",
+  "fix_example": "Ensure retry filter only retries NotFound so stale inactive stops polling",
+  "trap": "inactive response is authoritative and indicates activation truly failed",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "coreweave/terraform-provider-coreweave",
+    "pr_number": 593,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/coreweave/terraform-provider-coreweave/pull/593#discussion_r5089801899 at coreweave/iam/resource_idp_config.go:925.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

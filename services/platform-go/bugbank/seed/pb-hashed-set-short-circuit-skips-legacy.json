@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-hashed-set-short-circuit-skips-legacy",
+  "bank": "production",
+  "language": "Go",
+  "class": "hashed-set-short-circuit-skips-legacy",
+  "category": "ui-state",
+  "trigger": "user client has tokens in both hashed and legacy storage",
+  "guard_missing": "function returns hashed set early without unioning legacy members",
+  "root_cause": "function returns hashed set early without unioning legacy members",
+  "example": "union hashed and legacy token members before returning family set",
+  "fix_example": "Ensure function returns hashed set early without unioning legacy members",
+  "trap": "migration guarantees no user client has tokens in both stores",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "giantswarm/mcp-oauth",
+    "pr_number": 431,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by QuentinBisson (Apache-2.0); verbatim comment not stored. Source: https://github.com/giantswarm/mcp-oauth/pull/431#discussion_r3355649781 at storage/valkey/security.go:354. Merged near-duplicate pattern: Generalized pattern from public PR review comment by QuentinBisson (Apache-2.0); verbatim comment not stored. Source: https://github.com/giantswarm/mcp-oauth/pull/431#discussion_r3355234482 at storage/valkey/security.go:561.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

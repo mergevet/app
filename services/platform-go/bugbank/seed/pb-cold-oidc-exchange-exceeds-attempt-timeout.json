@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cold-oidc-exchange-exceeds-attempt-timeout",
+  "bank": "production",
+  "language": "Go",
+  "class": "cold-oidc-exchange-exceeds-attempt-timeout",
+  "category": "concurrency",
+  "trigger": "cold workload identity authentication waits for oidc exchange",
+  "guard_missing": "default ten second attempt timeout bounds full token exchange",
+  "root_cause": "default ten second attempt timeout bounds full token exchange",
+  "example": "exempt token exchange from short attempt timeout or raise its deadline",
+  "fix_example": "Ensure default ten second attempt timeout bounds full token exchange",
+  "trap": "token exchange always completes within ten seconds when warm",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "coreweave/terraform-provider-coreweave",
+    "pr_number": 585,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/coreweave/terraform-provider-coreweave/pull/585#discussion_r4688947196 at internal/auth/workload_identity.go:81.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

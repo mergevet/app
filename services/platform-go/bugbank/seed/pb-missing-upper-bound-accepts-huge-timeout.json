@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-upper-bound-accepts-huge-timeout",
+  "bank": "production",
+  "language": "Python",
+  "class": "missing-upper-bound-accepts-huge-timeout",
+  "category": "concurrency",
+  "trigger": "user passes timeout of 1e18 via flag or env",
+  "guard_missing": "public parser checks positivity but not finite upper bound",
+  "root_cause": "public parser checks positivity but not finite upper bound",
+  "example": "oversized timeout forwarded to backend failing new tests",
+  "fix_example": "Ensure public parser checks positivity but finite upper bound",
+  "trap": "backend clamps timeout values on its own",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hermes-labs-ai/little-canary",
+    "pr_number": 175,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/hermes-labs-ai/little-canary/pull/175#discussion_r4870063994 at little_canary/cli.py:47.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

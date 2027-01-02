@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dotless-hostname-heuristic-flips-gateway-mode",
+  "bank": "production",
+  "language": "Python",
+  "class": "dotless-hostname-heuristic-flips-gateway-mode",
+  "category": "error-handling",
+  "trigger": "self hosted artifact endpoint uses dotless lan hostname",
+  "guard_missing": "use_gateway flipped true for any dotless host",
+  "root_cause": "use_gateway flipped true for any dotless host",
+  "example": "all video traffic proxied through api event loop",
+  "fix_example": "Ensure use_gateway flipped true for any dotless host",
+  "trap": "self hosted endpoints always use public dns names",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "suiflex/suitest",
+    "pr_number": 222,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by badrus123 (Apache-2.0); verbatim comment not stored. Source: https://github.com/suiflex/suitest/pull/222#discussion_r4057066627 at apps/api/src/suitest_api/routers/runs.py:749.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

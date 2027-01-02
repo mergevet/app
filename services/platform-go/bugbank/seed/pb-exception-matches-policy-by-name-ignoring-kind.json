@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-exception-matches-policy-by-name-ignoring-kind",
+  "bank": "production",
+  "language": "Go",
+  "class": "exception-matches-policy-by-name-ignoring-kind",
+  "category": "error-handling",
+  "trigger": "file or git source has MutatingPolicy exception same name",
+  "guard_missing": "exception filter never checks PolicyRef kind",
+  "root_cause": "exception filter never checks PolicyRef kind",
+  "example": "mutating policy exception suppresses validating policy evaluation",
+  "fix_example": "Ensure exception filter now checks PolicyRef kind",
+  "trap": "static sources only contain validating policies and exceptions",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kyverno/kyverno-authz",
+    "pr_number": 259,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kyverno/kyverno-authz/pull/259#discussion_r4569106083 at pkg/utils/sources.go:51.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

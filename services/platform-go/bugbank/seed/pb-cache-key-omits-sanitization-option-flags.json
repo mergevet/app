@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cache-key-omits-sanitization-option-flags",
+  "bank": "production",
+  "language": "Go",
+  "class": "cache-key-omits-sanitization-option-flags",
+  "category": "security",
+  "trigger": "label namer flags change between calls",
+  "guard_missing": "cache keyed only on raw label text",
+  "root_cause": "cache keyed only on raw label text",
+  "example": "stale sanitized label returned after option change",
+  "fix_example": "Ensure cache keyed only on raw label text",
+  "trap": "sanitization options fixed for process lifetime",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "prometheus/otlptranslator",
+    "pr_number": 67,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by aknuds1 (Apache-2.0); verbatim comment not stored. Source: https://github.com/prometheus/otlptranslator/pull/67#discussion_r4003383660 at label_namer.go:131.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

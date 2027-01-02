@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-valset-signature-check-requires-all-validators",
+  "bank": "production",
+  "language": "Rust",
+  "class": "valset-signature-check-requires-all-validators",
+  "category": "security",
+  "trigger": "validator set update omits signatures from some validators",
+  "guard_missing": "verification demands signature entry for every current validator",
+  "root_cause": "verification demands signature entry for every current validator",
+  "example": "update signed by subset of validators rejected by contract",
+  "fix_example": "Ensure verification demands signature entry for every current validator",
+  "trap": "every validator always signs each valset update",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "palomachain/paloma-rs",
+    "pr_number": 46,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Vizualni (Apache-2.0); verbatim comment not stored. Source: https://github.com/palomachain/paloma-rs/pull/46#discussion_r978486805 at compass/compass-cw/src/contract.rs:72.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust",
+      "http-header-trust"
+    ]
+  }
+}

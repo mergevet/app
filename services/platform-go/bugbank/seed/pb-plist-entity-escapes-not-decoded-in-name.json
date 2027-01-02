@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-plist-entity-escapes-not-decoded-in-name",
+  "bank": "production",
+  "language": "Rust",
+  "class": "plist-entity-escapes-not-decoded-in-name",
+  "category": "security",
+  "trigger": "dmg partition name contains ampersand or quotes in xml plist",
+  "guard_missing": "raw escaped text returned as tree node name without decoding",
+  "root_cause": "raw escaped text returned as tree node name without decoding",
+  "example": "decode predefined xml entities before constructing the partition name",
+  "fix_example": "Ensure raw escaped text returned as tree node name without decoding",
+  "trap": "partition names never contain characters needing xml entity escaping",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "JackDanger/isomage",
+    "pr_number": 22,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/JackDanger/isomage/pull/22#discussion_r3236105905 at src/formats/dmg.rs:305.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

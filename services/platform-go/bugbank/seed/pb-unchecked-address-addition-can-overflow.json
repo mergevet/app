@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-unchecked-address-addition-can-overflow",
+  "bank": "production",
+  "language": "Rust",
+  "class": "unchecked-address-addition-can-overflow",
+  "category": "error-handling",
+  "trigger": "memory allocator near upper u32 address bound adds base and offset",
+  "guard_missing": "plain addition instead of checked_add before memory write",
+  "root_cause": "plain addition instead of checked_add before memory write",
+  "example": "overflow wraps address and writes to invalid host memory",
+  "fix_example": "Ensure plain addition instead of checked_add before memory write",
+  "trap": "base and offset sums stay far below u32 maximum",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "equilibriumco/polkavm-move",
+    "pr_number": 44,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/equilibriumco/polkavm-move/pull/44#discussion_r2114653987 at language/polkavm-move-native/src/host.rs:101.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

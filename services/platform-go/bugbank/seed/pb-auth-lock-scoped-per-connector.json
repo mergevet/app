@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-auth-lock-scoped-per-connector",
+  "bank": "production",
+  "language": "Go",
+  "class": "auth-lock-scoped-per-connector",
+  "category": "security",
+  "trigger": "two databases connect concurrently sharing one token cache",
+  "guard_missing": "authentication lock belongs to each connector so both start interactive login",
+  "root_cause": "authentication lock belongs to each connector so both start interactive login",
+  "example": "coordinate login through a shared lock stored alongside the token cache",
+  "fix_example": "Ensure authentication lock belongs to each connector so both start interactive login",
+  "trap": "databases connect sequentially so only one login runs",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "adbc-drivers/trino",
+    "pr_number": 175,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by lidavidm (Apache-2.0); verbatim comment not stored. Source: https://github.com/adbc-drivers/trino/pull/175#discussion_r4593501515 at go/db_factory.go:94.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

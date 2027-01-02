@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-duplicate-decode-widens-accepted-selection-kinds",
+  "bank": "production",
+  "language": "Go",
+  "class": "duplicate-decode-widens-accepted-selection-kinds",
+  "category": "data-integrity",
+  "trigger": "registered selection with catalog source reaches service execution reader",
+  "guard_missing": "second Read accepts registered kind beyond documented contract",
+  "root_cause": "second Read accepts registered kind beyond documented contract",
+  "example": "service reader accepts selection kind it should reject",
+  "fix_example": "Ensure second Read accepts registered kind beyond documented contract",
+  "trap": "Read filters to direct and service_execution kinds",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "goadesign/goa-ai",
+    "pr_number": 531,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by NeenuAVarghese (MIT); verbatim comment not stored. Source: https://github.com/goadesign/goa-ai/pull/531#discussion_r4777618229 at internal/registrycontract/service_execution.go:197.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

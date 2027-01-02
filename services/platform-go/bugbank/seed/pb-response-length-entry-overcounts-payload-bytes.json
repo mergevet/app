@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-response-length-entry-overcounts-payload-bytes",
+  "bank": "production",
+  "language": "Rust",
+  "class": "response-length-entry-overcounts-payload-bytes",
+  "category": "api-contract",
+  "trigger": "ReportDTCStoredData_ByRecordNumber response sized two bytes",
+  "guard_missing": "payload length table counts one extra byte beyond spec",
+  "root_cause": "payload length table counts one extra byte beyond spec",
+  "example": "request sizing reserves one byte too many for record number",
+  "fix_example": "Ensure payload length table counts one extra byte beyond spec",
+  "trap": "service payload after sub-function spans exactly two bytes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "luminartech/uds_protocol",
+    "pr_number": 43,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by gavin-dunlap-luminar (Apache-2.0); verbatim comment not stored. Source: https://github.com/luminartech/uds_protocol/pull/43#discussion_r3415801943 at src/services/read_dtc_information.rs:394.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

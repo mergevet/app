@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cluster-wait-failure-ignored-at-startup",
+  "bank": "production",
+  "language": "Go",
+  "class": "cluster-wait-failure-ignored-at-startup",
+  "category": "concurrency",
+  "trigger": "WaitForClusterJob fails during startup cluster sync",
+  "guard_missing": "startup path treats wait failure as non-fatal returning nil caches",
+  "root_cause": "startup path treats wait failure as non-fatal returning nil caches",
+  "example": "propagate cluster wait failure so startup retries instead of partial caches",
+  "fix_example": "Ensure startup path treats wait failure as non-fatal returning nil caches",
+  "trap": "startup is best-effort by design and caches refresh later anyway",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "github/deployment-tracker",
+    "pr_number": 90,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/github/deployment-tracker/pull/90#discussion_r3416566780 at internal/controller/reporting.go:176. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/github/deployment-tracker/pull/90#discussion_r3398507781 at internal/controller/reporting.go:150.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

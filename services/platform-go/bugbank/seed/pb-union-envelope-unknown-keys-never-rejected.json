@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-union-envelope-unknown-keys-never-rejected",
+  "bank": "production",
+  "language": "Go",
+  "class": "union-envelope-unknown-keys-never-rejected",
+  "category": "api-contract",
+  "trigger": "payload contains extra keys inside union envelope object",
+  "guard_missing": "allowed-keys builder stops at union type without entry",
+  "root_cause": "allowed-keys builder stops at union type without entry",
+  "example": "out-of-contract union fields silently accepted by decoder",
+  "fix_example": "Ensure allowed-keys builder stops at union type without entry",
+  "trap": "json decoding rejects unknown fields inside union envelopes",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "goadesign/goa-ai",
+    "pr_number": 165,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/goadesign/goa-ai/pull/165#discussion_r3410219501 at codegen/agent/specs_builder_misc.go:189.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

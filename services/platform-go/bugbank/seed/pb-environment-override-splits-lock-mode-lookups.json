@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-environment-override-splits-lock-mode-lookups",
+  "bank": "production",
+  "language": "Python",
+  "class": "environment-override-splits-lock-mode-lookups",
+  "category": "concurrency",
+  "trigger": "custom environment hook changes HOME before driver start",
+  "guard_missing": "one lookup uses session env and other original home",
+  "root_cause": "one lookup uses session env and other original home",
+  "example": "click skips desktop lock and races another run",
+  "fix_example": "Ensure one lookup uses session env and other original home",
+  "trap": "environment hook never alters HOME in practice",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hcompai/hai-agents-python",
+    "pr_number": 429,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by HCompany-JevgenijZ (MIT); verbatim comment not stored. Source: https://github.com/hcompai/hai-agents-python/pull/429#discussion_r4938648178 at src/hai_agents_local/workstation.py:361.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

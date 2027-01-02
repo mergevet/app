@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-closed-listener-accept-loop-spins-unbounded",
+  "bank": "production",
+  "language": "Go",
+  "class": "closed-listener-accept-loop-spins-unbounded",
+  "category": "ui-state",
+  "trigger": "listener closed while accept loop's context stays live",
+  "guard_missing": "accept failure retried without checking net.ErrClosed",
+  "root_cause": "accept failure retried without checking net.ErrClosed",
+  "example": "closed listener spins logging Accept failed at full CPU",
+  "fix_example": "Ensure accept failure retried without checking net.ErrClosed",
+  "trap": "listener closes only when accept context is cancelled",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "doismellburning/samoyed",
+    "pr_number": 915,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/doismellburning/samoyed/pull/915#discussion_r4276756771 at internal/direwolf/server.go:298. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/doismellburning/samoyed/pull/915#discussion_r4276756721 at internal/direwolf/kissnet.go:245.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

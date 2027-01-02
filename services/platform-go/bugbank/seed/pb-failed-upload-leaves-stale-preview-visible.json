@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-failed-upload-leaves-stale-preview-visible",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "failed-upload-leaves-stale-preview-visible",
+  "category": "data-integrity",
+  "trigger": "S3 upload fails after preview state has been set",
+  "guard_missing": "error path does not clear preview so stale image remains",
+  "root_cause": "error path does not clear preview so stale image remains",
+  "example": "clear preview state in upload error handler and show failure notice",
+  "fix_example": "Ensure error path does clear preview so stale image remains",
+  "trap": "preview intentionally kept so user can retry same image upload",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "candiedoperation/PeoplePortalUI",
+    "pr_number": 11,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/candiedoperation/PeoplePortalUI/pull/11#discussion_r2738435306 at src/pages/UserOnboarding.tsx:563. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/candiedoperation/PeoplePortalUI/pull/16#discussion_r2755502145 at src/pages/UserOnboarding.tsx:521. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/for-real-labs/brickbuilder-ai/pull/189#discussion_r4180454355 at frontend/src/hooks/useGenerationActivity.ts:94.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

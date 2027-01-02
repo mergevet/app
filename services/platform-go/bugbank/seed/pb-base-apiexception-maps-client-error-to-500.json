@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-base-apiexception-maps-client-error-to-500",
+  "bank": "production",
+  "language": "Python",
+  "class": "base-apiexception-maps-client-error-to-500",
+  "category": "api-contract",
+  "trigger": "request has missing or invalid authid CRS parameter",
+  "guard_missing": "base APIException raised whose default status is 500",
+  "root_cause": "base APIException raised whose default status is 500",
+  "example": "invalid CRS parameter reported as server failure 500",
+  "fix_example": "Ensure base APIException raised whose default status is 500",
+  "trap": "exception handler treats all APIException as bad input",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "g3w-suite/g3w-admin",
+    "pr_number": 1491,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MPL-2.0); verbatim comment not stored. Source: https://github.com/g3w-suite/g3w-admin/pull/1491#discussion_r4912283137 at g3w-admin/core/api/views.py:365.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

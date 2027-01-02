@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-generated-service-name-contains-invalid-dots",
+  "bank": "production",
+  "language": "Go",
+  "class": "generated-service-name-contains-invalid-dots",
+  "category": "error-handling",
+  "trigger": "store named with a dot admitted by validation",
+  "guard_missing": "name sanitizer appends suffix without replacing dots",
+  "root_cause": "name sanitizer appends suffix without replacing dots",
+  "example": "kubernetes rejects service named with dot as invalid",
+  "fix_example": "Ensure name sanitizer appends suffix without replacing dots",
+  "trap": "admitted store names only contain dns safe characters",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shopware/shopware-operator",
+    "pr_number": 298,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/shopware/shopware-operator/pull/298#discussion_r4525585746 at internal/util/names.go:81.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

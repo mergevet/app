@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-call-passes-table-name-absent-from-allowlist",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "call-passes-table-name-absent-from-allowlist",
+  "category": "security",
+  "trigger": "optimizeTables called with newly added summary table name",
+  "guard_missing": "allowlist not updated so validation throws before optimize runs",
+  "root_cause": "allowlist not updated so validation throws before optimize runs",
+  "example": "discover command crashes before optimizing new summary table",
+  "fix_example": "Ensure allowlist updated so validation throws before optimize runs",
+  "trap": "validation accepts any table existing in the database",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "bruno-garcia/code-review-trends",
+    "pr_number": 261,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (NOASSERTION); verbatim comment not stored. Source: https://github.com/bruno-garcia/code-review-trends/pull/261#discussion_r2971738519 at pipeline/src/cli.ts:908.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript",
+      "http-header-trust"
+    ]
+  }
+}

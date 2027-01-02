@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cached-requested-state-ignores-observed-active",
+  "bank": "production",
+  "language": "Go",
+  "class": "cached-requested-state-ignores-observed-active",
+  "category": "data-integrity",
+  "trigger": "apply requests inactive but read-back reports active",
+  "guard_missing": "cache stores requested value instead of observed activation",
+  "root_cause": "cache stores requested value instead of observed activation",
+  "example": "second create overwrites live SSO using stale inactive read",
+  "fix_example": "Ensure cache stores requested value instead of observed activation",
+  "trap": "read-back always matches requested active value",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "coreweave/terraform-provider-coreweave",
+    "pr_number": 593,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/coreweave/terraform-provider-coreweave/pull/593#discussion_r4876940847 at coreweave/iam/resource_idp_config.go:494.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

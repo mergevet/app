@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-pays-fee-derived-from-signature-presence",
+  "bank": "production",
+  "language": "Rust",
+  "class": "pays-fee-derived-from-signature-presence",
+  "category": "security",
+  "trigger": "v5 general extrinsic without signature field",
+  "guard_missing": "paysFee decided by signature is_some check",
+  "root_cause": "paysFee decided by signature is_some check",
+  "example": "forceBatch utility extrinsic reported as paysFee false",
+  "fix_example": "Ensure paysFee decided by signature is_some check",
+  "trap": "every user transaction carries a signature field",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "paritytech/polkadot-rest-api",
+    "pr_number": 413,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by TarikGul (GPL-3.0); verbatim comment not stored. Source: https://github.com/paritytech/polkadot-rest-api/pull/413#discussion_r4008027991 at crates/server/src/handlers/blocks/common.rs:348.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust",
+      "http-header-trust"
+    ]
+  }
+}

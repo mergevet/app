@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-incompatible-option-pair-rejected-with-confusing-message",
+  "bank": "production",
+  "language": "Python",
+  "class": "incompatible-option-pair-rejected-with-confusing-message",
+  "category": "api-contract",
+  "trigger": "user combines ip-address with network-name options",
+  "guard_missing": "ip-address incompatibility check runs after conflict with network name",
+  "root_cause": "ip-address incompatibility check runs after conflict with network name",
+  "example": "confusing requires start-address message shown instead of conflict",
+  "fix_example": "Ensure ip-address incompatibility check runs after conflict with network name",
+  "trap": "both options are compatible in bridged mode",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nirs/vmnet-helper",
+    "pr_number": 261,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nirs (NOASSERTION); verbatim comment not stored. Source: https://github.com/nirs/vmnet-helper/pull/261#discussion_r3652533921 at testing/validate.py:85.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-caption-regex-misses-label-only-lines",
+  "bank": "production",
+  "language": "Python",
+  "class": "caption-regex-misses-label-only-lines",
+  "category": "error-handling",
+  "trigger": "table caption line contains label but no caption text",
+  "guard_missing": "regex requires one or more characters after label",
+  "root_cause": "regex requires one or more characters after label",
+  "example": "allow optional empty caption text after label token",
+  "fix_example": "Ensure regex requires one or more characters after label",
+  "trap": "label-only caption lines are intentionally treated as normal table rows",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "HenriquesLab/rxiv-maker",
+    "pr_number": 310,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/HenriquesLab/rxiv-maker/pull/310#discussion_r3434158358 at src/rxiv_maker/exporters/docx_content_processor.py:172.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

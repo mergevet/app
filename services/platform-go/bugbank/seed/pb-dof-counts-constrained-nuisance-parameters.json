@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-dof-counts-constrained-nuisance-parameters",
+  "bank": "production",
+  "language": "Python",
+  "class": "dof-counts-constrained-nuisance-parameters",
+  "category": "api-contract",
+  "trigger": "fit includes nuisance parameters with priors",
+  "guard_missing": "degrees of freedom subtract only fixed parameter count",
+  "root_cause": "degrees of freedom subtract only fixed parameter count",
+  "example": "goodness of fit p-value skewed by penalized nuisance parameters",
+  "fix_example": "Ensure degrees of freedom subtract only fixed parameter count",
+  "trap": "nuisance parameters enter fit without prior penalty terms",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "nu-radio/NuRadioMC",
+    "pr_number": 1239,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by MartinRavn (GPL-3.0); verbatim comment not stored. Source: https://github.com/nu-radio/NuRadioMC/pull/1239#discussion_r4859730621 at NuRadioReco/modules/likelihood_reconstruction/neutrinoLikelihoodReconstructor.py:459.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

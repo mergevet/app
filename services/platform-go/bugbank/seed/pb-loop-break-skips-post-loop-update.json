@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-loop-break-skips-post-loop-update",
+  "bank": "production",
+  "language": "Python",
+  "class": "loop-break-skips-post-loop-update",
+  "category": "error-handling",
+  "trigger": "too many big spans triggers break inside the loop",
+  "guard_missing": "enrichment update placed inside loop after break",
+  "root_cause": "enrichment update placed inside loop after break",
+  "example": "dropped span reason never recorded when threshold hit",
+  "fix_example": "Ensure enrichment update placed inside loop after break",
+  "trap": "break condition and update are always reachable together",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "lumigo-io/python_tracer",
+    "pr_number": 313,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by nadav3396 (Apache-2.0); verbatim comment not stored. Source: https://github.com/lumigo-io/python_tracer/pull/313#discussion_r1730852984 at src/lumigo_tracer/lambda_tracer/lambda_reporter.py:302.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

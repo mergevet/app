@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-stale-owner-write-erases-successor-record",
+  "bank": "production",
+  "language": "Go",
+  "class": "stale-owner-write-erases-successor-record",
+  "category": "data-integrity",
+  "trigger": "lease changes hands after ownership check before registry write",
+  "guard_missing": "write unconditional on lease so old owner overwrites successor record",
+  "root_cause": "write unconditional on lease so old owner overwrites successor record",
+  "example": "guard registry update with lease holder resource version check",
+  "fix_example": "Ensure write unconditional on lease so old owner overwrites successor record",
+  "trap": "single owner holds lease for entire process lifetime without transfer",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "Netcracker/qubership-profiler-agent",
+    "pr_number": 1452,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by denifilatoff (Apache-2.0); verbatim comment not stored. Source: https://github.com/Netcracker/qubership-profiler-agent/pull/1452#discussion_r5100821190 at tools/load-generator/runner/faults.go:212.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

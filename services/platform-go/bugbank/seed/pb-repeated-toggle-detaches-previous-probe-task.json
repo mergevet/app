@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-repeated-toggle-detaches-previous-probe-task",
+  "bank": "production",
+  "language": "Rust",
+  "class": "repeated-toggle-detaches-previous-probe-task",
+  "category": "error-handling",
+  "trigger": "user presses t again while connectivity probe running",
+  "guard_missing": "old JoinHandle dropped without abort before spawning new probe",
+  "root_cause": "old JoinHandle dropped without abort before spawning new probe",
+  "example": "multiple connectivity probes run concurrently wasting api calls",
+  "fix_example": "Ensure old JoinHandle dropped without abort before spawning new probe",
+  "trap": "dropping JoinHandle cancels the tokio task",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "glitchySid/noentropy",
+    "pr_number": 27,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/glitchySid/noentropy/pull/27#discussion_r3581534952 at src/tui/events.rs:164.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

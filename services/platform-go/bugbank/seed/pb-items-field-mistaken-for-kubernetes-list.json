@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-items-field-mistaken-for-kubernetes-list",
+  "bank": "production",
+  "language": "Go",
+  "class": "items-field-mistaken-for-kubernetes-list",
+  "category": "api-contract",
+  "trigger": "unsupported CR with items array appears in manifest",
+  "guard_missing": "IsList checked without verifying list kind GVK",
+  "root_cause": "IsList checked without verifying list kind GVK",
+  "example": "scalar items break parsing and valid deployment is skipped",
+  "fix_example": "Ensure isList checked without verifying list kind GVK",
+  "trap": "only core List kinds carry an items array",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kubewarden/runtime-enforcer",
+    "pr_number": 1030,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by dottorblaster (Apache-2.0); verbatim comment not stored. Source: https://github.com/kubewarden/runtime-enforcer/pull/1030#discussion_r4425523422 at internal/manifest/manifest.go:36.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

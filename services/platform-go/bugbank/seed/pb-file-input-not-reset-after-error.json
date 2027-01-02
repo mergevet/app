@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-file-input-not-reset-after-error",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "file-input-not-reset-after-error",
+  "category": "ui-state",
+  "trigger": "user retries selecting same file after validation or upload error",
+  "guard_missing": "error paths leave input value so change event never fires",
+  "root_cause": "error paths leave input value so change event never fires",
+  "example": "same file cannot be selected again after failed upload",
+  "fix_example": "Ensure error paths leave input value so change event now fires",
+  "trap": "input change fires even when value is unchanged",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "candiedoperation/PeoplePortalUI",
+    "pr_number": 11,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/candiedoperation/PeoplePortalUI/pull/11#discussion_r2738435412 at src/pages/UserOnboarding.tsx:567.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

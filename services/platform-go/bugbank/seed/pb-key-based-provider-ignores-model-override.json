@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-key-based-provider-ignores-model-override",
+  "bank": "production",
+  "language": "Python",
+  "class": "key-based-provider-ignores-model-override",
+  "category": "error-handling",
+  "trigger": "explicit claude title model set while both provider keys configured",
+  "guard_missing": "provider inferred from key presence ignoring model override namespace",
+  "root_cause": "provider inferred from key presence ignoring model override namespace",
+  "example": "infer provider from explicit model override before checking available keys",
+  "fix_example": "Ensure provider inferred from key presence ignoring model override namespace",
+  "trap": "model override always matches provider implied by configured keys",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "for-real-labs/brickbuilder-ai",
+    "pr_number": 226,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/for-real-labs/brickbuilder-ai/pull/226#discussion_r4242795384 at backend/src/utils/generation_titles.py:82.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

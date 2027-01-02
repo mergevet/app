@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-undefined-id-sent-in-request-path",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "undefined-id-sent-in-request-path",
+  "category": "error-handling",
+  "trigger": "getQrData called before booth id is loaded",
+  "guard_missing": "parameter typed string or undefined with no guard",
+  "root_cause": "parameter typed string or undefined with no guard",
+  "example": "request sent to booths undefined endpoint",
+  "fix_example": "Ensure parameter typed string or undefined with no guard",
+  "trap": "callers always have defined booth id when calling",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "mju-likelion/mju-festival-frontend",
+    "pr_number": 32,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by hyunyeee (unknown); verbatim comment not stored. Source: https://github.com/mju-likelion/mju-festival-frontend/pull/32#discussion_r1729937707 at src/api/booth.ts:15.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

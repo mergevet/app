@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-status-update-omits-container-id-field",
+  "bank": "production",
+  "language": "Go",
+  "class": "status-update-omits-container-id-field",
+  "category": "api-contract",
+  "trigger": "cancelling a workflow running in a container",
+  "guard_missing": "status update request leaves ContainerId unset",
+  "root_cause": "status update request leaves ContainerId unset",
+  "example": "container job cancellation not linked to its container",
+  "fix_example": "Ensure status update request leaves ContainerId unset",
+  "trap": "container id is carried by another request field",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "hitesh22rana/chronoverse",
+    "pr_number": 54,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/hitesh22rana/chronoverse/pull/54#discussion_r2197727130 at internal/repository/workflow/terminate_workflow.go:38.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-mid-operator-cursor-breaks-segment-start",
+  "bank": "production",
+  "language": "Rust",
+  "class": "mid-operator-cursor-breaks-segment-start",
+  "category": "error-handling",
+  "trigger": "cursor positioned inside two-character operator token",
+  "guard_missing": "segment start computed past boundary for mid-operator cursor",
+  "root_cause": "segment start computed past boundary for mid-operator cursor",
+  "example": "clamp segment start when cursor falls between operator characters",
+  "fix_example": "Ensure segment start computed past boundary for mid-operator cursor",
+  "trap": "cursor always lands on token boundary from tokenizer positions",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "jbabin91/autocomplete-rs",
+    "pr_number": 39,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/jbabin91/autocomplete-rs/pull/39#discussion_r2785722044 at src/parser/context.rs:76.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

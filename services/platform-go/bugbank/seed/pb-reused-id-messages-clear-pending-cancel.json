@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-reused-id-messages-clear-pending-cancel",
+  "bank": "production",
+  "language": "Rust",
+  "class": "reused-id-messages-clear-pending-cancel",
+  "category": "concurrency",
+  "trigger": "log stop message or event arrives while cancellation request pending",
+  "guard_missing": "shared campaign id means unrelated control message clears pending request",
+  "root_cause": "shared campaign id means unrelated control message clears pending request",
+  "example": "use distinct request ids or message kinds for cancellation tracking",
+  "fix_example": "Ensure shared campaign id means unrelated control message clears pending request",
+  "trap": "control messages always processed one at a time before next arrives",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "eclipse-ankaios/ank-sdk-rust",
+    "pr_number": 114,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/eclipse-ankaios/ank-sdk-rust/pull/114#discussion_r4814309400 at src/components/connection/control_interface.rs:371. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/eclipse-ankaios/ank-sdk-rust/pull/114#discussion_r4798939582 at src/components/connection/command_interface.rs:544.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

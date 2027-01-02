@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-cancelled-downlink-still-delivers-data",
+  "bank": "production",
+  "language": "Go",
+  "class": "cancelled-downlink-still-delivers-data",
+  "category": "concurrency",
+  "trigger": "user cancels connection while downlink link establishes",
+  "guard_missing": "downlink path never checks cancelled flag before forwarding",
+  "root_cause": "downlink path never checks cancelled flag before forwarding",
+  "example": "user who sent DISC still receives I-frames from node",
+  "fix_example": "Ensure downlink path now checks cancelled flag before forwarding",
+  "trap": "cancelled connections are torn down before data arrives",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "doismellburning/samoyed",
+    "pr_number": 987,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by doismellburning (unknown); verbatim comment not stored. Source: https://github.com/doismellburning/samoyed/pull/987#discussion_r4286408174 at internal/node/node.go:237.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

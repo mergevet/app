@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-colon-heuristic-misparses-bracketed-ipv6-host",
+  "bank": "production",
+  "language": "Go",
+  "class": "colon-heuristic-misparses-bracketed-ipv6-host",
+  "category": "api-contract",
+  "trigger": "config constructed with bracketed ipv6 literal without port",
+  "guard_missing": "contains colon treats host as host:port and split fails missing port",
+  "root_cause": "contains colon treats host as host:port and split fails missing port",
+  "example": "detect host:port shorthand via successful split host port parse",
+  "fix_example": "Ensure contains colon treats host as host:port and split fails missing port",
+  "trap": "ipv6 hosts always supplied with an explicit port suffix",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "GreptimeTeam/greptimedb-ingester-go",
+    "pr_number": 101,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/GreptimeTeam/greptimedb-ingester-go/pull/101#discussion_r3115575058 at config.go:91.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

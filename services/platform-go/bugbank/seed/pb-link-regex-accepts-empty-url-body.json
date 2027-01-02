@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-link-regex-accepts-empty-url-body",
+  "bank": "production",
+  "language": "Go",
+  "class": "link-regex-accepts-empty-url-body",
+  "category": "api-contract",
+  "trigger": "markdown link with scheme only destination",
+  "guard_missing": "regex star quantifier allows empty url body",
+  "root_cause": "regex star quantifier allows empty url body",
+  "example": "https scheme only link extracted then fails as missing host",
+  "fix_example": "Ensure regex star quantifier allows empty url body",
+  "trap": "links always have a host after the scheme",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "shinagawa-web/gomarklint",
+    "pr_number": 277,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/shinagawa-web/gomarklint/pull/277#discussion_r3207754167 at internal/rule/external_link.go:15.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

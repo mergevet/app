@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-env-subdir-creation-breaks-legacy-state-fallback",
+  "bank": "production",
+  "language": "Go",
+  "class": "env-subdir-creation-breaks-legacy-state-fallback",
+  "category": "error-handling",
+  "trigger": "legacy project links an environment creating nested env dir",
+  "guard_missing": "existence check stops falling back once env dir exists",
+  "root_cause": "existence check stops falling back once env dir exists",
+  "example": "migration offers deleting legacy dir then mints new artifact",
+  "fix_example": "Ensure existence check stops falling back once env dir exists",
+  "trap": "legacy project has no state before environment link",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "datarobot-oss/cli",
+    "pr_number": 1148,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by adamalpi (Apache-2.0); verbatim comment not stored. Source: https://github.com/datarobot-oss/cli/pull/1148#discussion_r4944950468 at internal/workload/wapi/paths.go:182.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-nil-victim-counted-as-enforced-eviction",
+  "bank": "production",
+  "language": "Go",
+  "class": "nil-victim-counted-as-enforced-eviction",
+  "category": "error-handling",
+  "trigger": "concurrent closes claim every candidate while list still shows them",
+  "guard_missing": "eviction counter incremented without checking victim nil",
+  "root_cause": "eviction counter incremented without checking victim nil",
+  "example": "enforced eviction counters overcount failed victim searches",
+  "fix_example": "Ensure eviction counter incremented without checking victim nil",
+  "trap": "victim lookup always returns a candidate when cap is full",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "getlantern/lantern-box",
+    "pr_number": 523,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (GPL-3.0); verbatim comment not stored. Source: https://github.com/getlantern/lantern-box/pull/523#discussion_r5072751086 at tracker/admission/registry.go:1303.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

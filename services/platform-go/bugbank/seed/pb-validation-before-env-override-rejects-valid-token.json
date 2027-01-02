@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "pb-validation-before-env-override-rejects-valid-token",
+  "bank": "production",
+  "language": "Go",
+  "class": "validation-before-env-override-rejects-valid-token",
+  "category": "security",
+  "trigger": "unknown token configured but environment token supplies credentials",
+  "guard_missing": "unknown-token diagnostic runs before environment override applied",
+  "root_cause": "unknown-token diagnostic runs before environment override applied",
+  "example": "previously working config fails despite usable environment token",
+  "fix_example": "Ensure unknown-token diagnostic runs before environment override applied",
+  "trap": "explicit token always overrides the environment variable",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "coreweave/terraform-provider-coreweave",
+    "pr_number": 585,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/coreweave/terraform-provider-coreweave/pull/585#discussion_r4688947286 at internal/provider/authentication.go:138.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go",
+      "http-header-trust"
+    ]
+  }
+}

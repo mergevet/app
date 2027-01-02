@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-refactor-drops-state-persistence-step",
+  "bank": "production",
+  "language": "Rust",
+  "class": "refactor-drops-state-persistence-step",
+  "category": "data-integrity",
+  "trigger": "worker refactor path completes without updating persisted state",
+  "guard_missing": "state update present before refactor was removed in new flow",
+  "root_cause": "state update present before refactor was removed in new flow",
+  "example": "restore state persistence update in refactored worker path",
+  "fix_example": "Ensure state update present before refactor was removed in new flow",
+  "trap": "state update intentionally moved to caller now responsible for persistence",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "banyancomputer/banyan-core",
+    "pr_number": 391,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by sstelfox (NOASSERTION); verbatim comment not stored. Source: https://github.com/banyancomputer/banyan-core/pull/391#discussion_r1548072519 at crates/banyan-task/src/worker.rs:95.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}

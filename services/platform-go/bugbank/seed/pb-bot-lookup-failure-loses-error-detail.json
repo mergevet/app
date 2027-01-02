@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-bot-lookup-failure-loses-error-detail",
+  "bank": "production",
+  "language": "TypeScript",
+  "class": "bot-lookup-failure-loses-error-detail",
+  "category": "error-handling",
+  "trigger": "bot instance missing or fails to load during workflow step",
+  "guard_missing": "lookup error discarded and generic message returned instead",
+  "root_cause": "lookup error discarded and generic message returned instead",
+  "example": "include lookup failure detail in workflow step error message",
+  "fix_example": "Ensure lookup error discarded and generic message returned instead",
+  "trap": "generic message intentionally hides internal errors from workflow users",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "SilkePilon/StorageBot",
+    "pr_number": 7,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (unknown); verbatim comment not stored. Source: https://github.com/SilkePilon/StorageBot/pull/7#discussion_r2682032706 at backend/src/workflows/WorkflowEngine.ts:957.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "typescript"
+    ]
+  }
+}

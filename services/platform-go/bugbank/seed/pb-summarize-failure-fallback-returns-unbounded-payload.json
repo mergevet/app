@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-summarize-failure-fallback-returns-unbounded-payload",
+  "bank": "production",
+  "language": "Python",
+  "class": "summarize-failure-fallback-returns-unbounded-payload",
+  "category": "api-contract",
+  "trigger": "llm summarization fails after fetching many large search pages",
+  "guard_missing": "failure path returns full formatted results including all page text",
+  "root_cause": "failure path returns full formatted results including all page text",
+  "example": "truncate or bound the fallback payload before return",
+  "fix_example": "Ensure failure path returns full formatted results including all page text",
+  "trap": "summarize failure always happens on small result sets",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "YukiSakiko/google_search_plugin",
+    "pr_number": 36,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (AGPL-3.0); verbatim comment not stored. Source: https://github.com/YukiSakiko/google_search_plugin/pull/36#discussion_r3178502930 at pipelines/search_pipeline.py:131.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "python"
+    ]
+  }
+}

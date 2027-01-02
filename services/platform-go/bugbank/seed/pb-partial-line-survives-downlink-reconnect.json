@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-partial-line-survives-downlink-reconnect",
+  "bank": "production",
+  "language": "Go",
+  "class": "partial-line-survives-downlink-reconnect",
+  "category": "error-handling",
+  "trigger": "user types partial line before downlink terminates and reconnects",
+  "guard_missing": "termination resets connected state but leaves buffered partial line",
+  "root_cause": "termination resets connected state but leaves buffered partial line",
+  "example": "clear buffered line in downlinkTerminated alongside connection state",
+  "fix_example": "Ensure termination resets connected state but leaves buffered partial line",
+  "trap": "partial input intentionally preserved so user can finish command",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "doismellburning/samoyed",
+    "pr_number": 987,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by doismellburning (unknown); verbatim comment not stored. Source: https://github.com/doismellburning/samoyed/pull/987#discussion_r4286406191 at internal/node/node.go:265.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

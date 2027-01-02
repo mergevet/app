@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-defer-wait-runs-before-defer-cancel-deadlocks",
+  "bank": "production",
+  "language": "Go",
+  "class": "defer-wait-runs-before-defer-cancel-deadlocks",
+  "category": "resource-lifecycle",
+  "trigger": "deferred wait registered after deferred cancel so it runs first",
+  "guard_missing": "wait blocks on goroutines that only exit after context cancellation",
+  "root_cause": "wait blocks on goroutines that only exit after context cancellation",
+  "example": "register cancel defer after wait defer so cancel runs first",
+  "fix_example": "Ensure wait blocks on goroutines that only exit after context cancellation",
+  "trap": "workers exit without waiting for context cancellation",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kyverno/kyverno-authz",
+    "pr_number": 259,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kyverno/kyverno-authz/pull/259#discussion_r4796842727 at pkg/commands/serve/http/authz-server/command.go:102. Merged near-duplicate pattern: Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kubernetes-csi/external-snapshot-metadata/pull/296#discussion_r4598049721 at client/informers/externalversions/factory.go:256.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

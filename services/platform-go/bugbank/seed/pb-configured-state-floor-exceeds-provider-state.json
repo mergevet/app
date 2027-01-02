@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-configured-state-floor-exceeds-provider-state",
+  "bank": "production",
+  "language": "Go",
+  "class": "configured-state-floor-exceeds-provider-state",
+  "category": "error-handling",
+  "trigger": "operator configures MinStateLength above 43 as allowed",
+  "guard_missing": "configured floor also applied to own 43-char provider state",
+  "root_cause": "configured floor also applied to own 43-char provider state",
+  "example": "all oauth callbacks refused 400 after stricter config",
+  "fix_example": "Ensure configured floor also applied to own 43-char provider state",
+  "trap": "provider state length follows the configured minimum",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "giantswarm/mcp-oauth",
+    "pr_number": 660,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by marians (Apache-2.0); verbatim comment not stored. Source: https://github.com/giantswarm/mcp-oauth/pull/660#discussion_r4467995250 at server/config_validation_security.go:78.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

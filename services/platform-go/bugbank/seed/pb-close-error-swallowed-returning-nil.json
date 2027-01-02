@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-close-error-swallowed-returning-nil",
+  "bank": "production",
+  "language": "Go",
+  "class": "close-error-swallowed-returning-nil",
+  "category": "resource-lifecycle",
+  "trigger": "closing the reader or file fails after successful write",
+  "guard_missing": "error ignored and nil returned hiding close failure",
+  "root_cause": "error ignored and nil returned hiding close failure",
+  "example": "join close error with existing result and return the failure",
+  "fix_example": "Ensure error ignored and nil returned hiding close failure",
+  "trap": "close always succeeds on these filesystems",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "baetyl/baetyl-adapter",
+    "pr_number": 1,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by ludanfeng (Apache-2.0); verbatim comment not stored. Source: https://github.com/baetyl/baetyl-adapter/pull/1#discussion_r341464524 at baetyl-adapter-modbus/modbus.go:85.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

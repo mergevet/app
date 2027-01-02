@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-name-only-readback-marks-deactivated",
+  "bank": "production",
+  "language": "Go",
+  "class": "name-only-readback-marks-deactivated",
+  "category": "error-handling",
+  "trigger": "deactivation response invalid and read-back returns only name",
+  "guard_missing": "fallback treats incomplete read-back as successful deactivation",
+  "root_cause": "fallback treats incomplete read-back as successful deactivation",
+  "example": "require full inactive status read-back before recording deactivation success",
+  "fix_example": "Ensure fallback treats incomplete read-back as successful deactivation",
+  "trap": "name-only read-back proves config removed and deactivation complete",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "coreweave/terraform-provider-coreweave",
+    "pr_number": 593,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/coreweave/terraform-provider-coreweave/pull/593#discussion_r4866159760 at coreweave/iam/resource_idp_config.go:916.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

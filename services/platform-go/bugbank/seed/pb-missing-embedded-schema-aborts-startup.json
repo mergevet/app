@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-missing-embedded-schema-aborts-startup",
+  "bank": "production",
+  "language": "Go",
+  "class": "missing-embedded-schema-aborts-startup",
+  "category": "api-contract",
+  "trigger": "external alpha or beta policy loaded without embedded openapi schema",
+  "guard_missing": "load error made fatal instead of converting supported versions",
+  "root_cause": "load error made fatal instead of converting supported versions",
+  "example": "embed schemas for every supported version or skip unknown schema failures",
+  "fix_example": "Ensure load error made fatal instead of converting supported versions",
+  "trap": "all supported policy versions have embedded schemas in loader set",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "kyverno/kyverno-authz",
+    "pr_number": 266,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (Apache-2.0); verbatim comment not stored. Source: https://github.com/kyverno/kyverno-authz/pull/266#discussion_r5067319543 at pkg/engine/sources/fs.go:70.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "go"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "pb-fat-cluster-index-unbounded-seeks-huge-offset",
+  "bank": "production",
+  "language": "Rust",
+  "class": "fat-cluster-index-unbounded-seeks-huge-offset",
+  "category": "api-contract",
+  "trigger": "malformed fat table contains cluster number outside data range",
+  "guard_missing": "chain walk accepts any cluster and seeks far into image",
+  "root_cause": "chain walk accepts any cluster and seeks far into image",
+  "example": "validate cluster range and stop on bad or reserved markers",
+  "fix_example": "Ensure chain walk accepts any cluster and seeks far into image",
+  "trap": "fat tables always contain only valid data cluster entries",
+  "provenance": {
+    "source": "public-github-pr-review-comment",
+    "repository": "JackDanger/isomage",
+    "pr_number": 12,
+    "adjudicated_by": "manual-excerpt-review",
+    "adjudicated_at": "2027-01-02T00:00:00Z",
+    "note": "Generalized pattern from public PR review comment by Copilot (MIT); verbatim comment not stored. Source: https://github.com/JackDanger/isomage/pull/12#discussion_r3231540697 at src/formats/fat.rs:179.",
+    "held_out": false,
+    "tags": [
+      "public-pr-review",
+      "rust"
+    ]
+  }
+}
