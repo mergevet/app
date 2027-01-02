@@ -134,6 +134,14 @@ def _norm_line(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def _split_lines(text: str) -> list[str]:
+    """Split on \n / \r\n / \r only (never Unicode line separators)."""
+    if not text:
+        return []
+    normalized = text.replace("\r\n", "\n").replace("\r", "\n")
+    return normalized.split("\n")
+
+
 def index_diff(diff: str) -> DiffIndex:
     """Parse a unified diff into changed locations and line texts."""
     index = DiffIndex()
@@ -142,7 +150,10 @@ def index_diff(diff: str) -> DiffIndex:
     in_hunk = False
     remaining_new = 0
     remaining_old = 0
-    for raw in diff.splitlines():
+    # Newline-only splitting: str.splitlines() also breaks on U+2028/U+0085
+    # and friends, which can occur inside a diff line and would desync the
+    # 1-based line math.
+    for raw in _split_lines(diff):
         if in_hunk and current is not None and raw[:1] in ("+", "-", " ", "", "\\"):
             if raw.startswith("\\"):
                 continue
