@@ -335,6 +335,13 @@ services:
       VERIFORGE_AI_REASONING_EFFORT_HEAVY: "${VERIFORGE_AI_REASONING_EFFORT_HEAVY:-high}"
       VERIFORGE_AI_STRUCTURED_OUTPUT: "${VERIFORGE_AI_STRUCTURED_OUTPUT:-1}"
       VERIFORGE_AI_ROUTING_PREFILTER: "${VERIFORGE_AI_ROUTING_PREFILTER:-1}"
+      # Combine mode (opt-in): repo-context pack from a local checkout of the
+      # reviewed revision, static-analysis hints on changed files, and the
+      # hard-prompt verifier. Default off; MERGEVET_AI_REPO_ROOT must point at
+      # a checkout of the reviewed revision for the repo-context stage to run
+      # (it is skipped honestly without one).
+      MERGEVET_AI_COMBINE: "${MERGEVET_AI_COMBINE:-0}"
+      MERGEVET_AI_REPO_ROOT: "${MERGEVET_AI_REPO_ROOT:-}"
       # Usage JSONL (tokens and cost only, mode 0600) on the shared metering
       # volume; the platform admin overview reads the aggregates.
       VERIFORGE_AI_METERING_LOG: "/var/lib/veriforge/metering/ai-usage.jsonl"

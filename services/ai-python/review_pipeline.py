@@ -14,6 +14,7 @@ from typing import Any, Protocol
 from auth_postfinder import merge_auth_findings
 from bank_gate import apply_bank_gate
 from caller_context import attach_caller_context
+from combine_mode import combine_enabled, finalize_result as combine_finalize, prepare_job as combine_prepare_job
 from channel_gate import apply_channel_gate
 from csv_postfinder import merge_csv_findings
 from eviction_postfinder import merge_eviction_findings
@@ -314,7 +315,12 @@ def redact_sensitive(value: Any) -> Any:
     return value
 
 
-_ALLOWED_FINDING_FIELDS = {"severity", "file", "line", "title", "evidence", "validated"}
+# The hard-prompt verifier (combine mode) consumes a verbatim quote list and a
+# reproduction; both are optional model output fields alongside the classic shape.
+_ALLOWED_FINDING_FIELDS = {
+    "severity", "file", "line", "title", "evidence", "validated",
+    "reproduction", "quotes", "quoted_lines",
+}
 _VALID_SEVERITIES = {"critical", "high", "medium", "low", "info"}
 
 
@@ -544,7 +550,9 @@ class ReviewPipeline:
         model_status: str,
         include_model: bool = False,
         model_adapter: ReviewModelAdapter | None = None,
+        combine_meta: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
+        combine_meta = combine_meta if combine_meta is not None else {}
         if status == "completed":
             gate_contents = [
                 {**item, "content": str(redact_sensitive(item["content"]))}
@@ -567,6 +575,18 @@ class ReviewPipeline:
             findings = apply_proof_ticket(
                 job, apply_channel_gate(job, _validate_candidates(merged))
             )
+            # Combine post-generation: static-analysis hints merge with the
+            # model findings and the hard-prompt verifier rejects findings
+            # that quote no diff line, hedge, duplicate, point outside the
+            # diff, or lack a reproduction. Off by default; fail-soft.
+            if combine_enabled():
+                findings = combine_finalize(job, findings, combine_meta)
+                LOGGER.info(
+                    "combine finalize: verification=%s kept=%s rejected=%s",
+                    combine_meta.get("verification"),
+                    combine_meta.get("kept"),
+                    combine_meta.get("rejected"),
+                )
         result: dict[str, Any] = {
             "job_id": job["job_id"],
             "status": status,
@@ -577,6 +597,11 @@ class ReviewPipeline:
             model = self._model_name(model_adapter)
             if model:
                 result["model"] = model
+        if combine_enabled() and combine_meta:
+            # Response metadata for the combine stages: what ran, what was
+            # skipped and why (no checkout, verifier error, ...). Never a
+            # secret: keys and counts only.
+            result["combine"] = combine_meta
         return result
 
     def run(self, job: Mapping[str, Any]) -> dict[str, Any]:
@@ -585,6 +610,18 @@ class ReviewPipeline:
         # Compute deterministic state-machine rubric once per job (zero extra
         # LLM calls, never mutates caller's job mapping, strips spoofed keys).
         prepared_job = attach_caller_context(attach_state_machine_rubric(job))
+        # Combine mode (opt-in via MERGEVET_AI_COMBINE): attach repo-context
+        # snippets and build the hard prompt before the model call. The
+        # input job is never mutated and every stage fails soft.
+        combine_meta: dict[str, Any] = {}
+        if combine_enabled():
+            prepared_job, combine_meta = combine_prepare_job(prepared_job)
+            LOGGER.info(
+                "combine prepare: repo_context=%s snippets=%s hard_prompt=%s",
+                combine_meta.get("repo_context"),
+                combine_meta.get("snippets"),
+                combine_meta.get("hard_prompt"),
+            )
         # Whether ANY primary attempt timed out. The final error alone can
         # hide a timeout: when attempt 1 times out at the pipeline wait the
         # worker thread keeps running and holds the marker, so the retry
@@ -611,6 +648,7 @@ class ReviewPipeline:
                     findings,
                     "skipped" if _ember_empty else (model_status if not self._model_configured else "reviewed"),
                     include_model=self._model_configured and not _ember_empty,
+                    combine_meta=combine_meta,
                 )
             except ModelAdapterError as exc:
                 last_error = exc
@@ -649,6 +687,7 @@ class ReviewPipeline:
                     "skipped" if _ember_empty else "reviewed",
                     include_model=not _ember_empty,
                     model_adapter=self.model_fallback,
+                    combine_meta=combine_meta,
                 )
             except Exception:
                 # Fallback failure: deterministic result below. It must not
@@ -658,11 +697,17 @@ class ReviewPipeline:
 
         try:
             findings = self._guarded_attempt(self.fallback, prepared_job, identity="deterministic-fallback")
-            return self._result(prepared_job, "completed", findings, "skipped" if _ember_empty else model_status)
+            return self._result(
+                prepared_job,
+                "completed",
+                findings,
+                "skipped" if _ember_empty else model_status,
+                combine_meta=combine_meta,
+            )
         except Exception:
             error = last_error or ModelAdapterError("pipeline_error", "review pipeline failed")
             code = str(redact_sensitive(str(error.code))).strip() or "pipeline_error"
             message = str(redact_sensitive(str(error))).strip() or "review pipeline failed"
-            result = self._result(prepared_job, "failed", [], model_status)
+            result = self._result(prepared_job, "failed", [], model_status, combine_meta=combine_meta)
             result["error"] = {"code": code, "message": message, "retryable": bool(error.retryable)}
             return result
